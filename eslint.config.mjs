@@ -27,8 +27,6 @@ export default defineConfig([
     rules: {
       // La interfaz del plugin está en español; la regla asume texto en inglés.
       "obsidianmd/ui/sentence-case": "off",
-      // Requiere migrar los ajustes a la API declarativa de Obsidian 1.13.
-      "obsidianmd/settings-tab/prefer-setting-definitions": "off",
     },
   },
 ]);
