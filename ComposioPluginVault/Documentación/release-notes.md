@@ -2,6 +2,13 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.12
+
+- Cierra 20 parciales: 19 fichas de escritura con formularios, acciones y confirmación —sin ejecutar operaciones— y los commits de un gist con datos reales.
+- Completa seis lecturas de Contenido y archivos: README del repositorio, README de un directorio, emojis, contenido raw, contenido del repositorio y topics.
+- Quedan 14 parciales con bloqueos explícitos: Source Imports retirado, protección y administración de ramas/interacciones, stacks y fusión asíncrona, y protección de tags retirada.
+- El catálogo queda con 108 fichas completadas y 214 bloques `composio`; 80 pruebas y build correctos.
+
 ## 0.4.11
 
 - `optionsFrom` admite paginación: `pages` (hasta 20), `pageParam`, parada en la primera página incompleta y deduplicación. Los 15 selectores piden hasta 10 páginas de 100 elementos y muestran cuántas páginas usaron si hay más de una.

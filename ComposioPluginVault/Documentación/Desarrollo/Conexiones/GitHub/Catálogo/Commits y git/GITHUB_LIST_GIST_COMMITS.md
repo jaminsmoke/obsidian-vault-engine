@@ -6,30 +6,81 @@ slug: "GITHUB_LIST_GIST_COMMITS"
 nombre: "List gist commits"
 familia: "Commits y git"
 tipo: "lectura"
-estado: "parcial"
+bloque_recomendado:
+  - table
+bloque_compatible:
+  - table
+  - list
+  - value
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - fields
+  - chart
+  - timeline
+estado: "completado"
+aliases:
+  - "Commits de un gist"
 ---
 
-# List gist commits
+# Commits de un gist
 
 Tool `GITHUB_LIST_GIST_COMMITS` · lectura · Commits y git.
 
+Parte de [[GitHub]].
+
 ## Ficha
 
-- **Bloques compatibles**: `form`, `table`, `list`
-- **Recomendado**: `form` con el id de un gist existente
-- **Limitaciones**: necesita un `gist_id` real. La cuenta de ejemplo no tiene gists, así que queda pendiente de probar con uno propio o público.
+- **Tools**: `GITHUB_LIST_GIST_COMMITS`
+- **Familia**: Commits y git
+- **Bloques compatibles**: `table`, `list`, `value`, `button`, `actions`, `form`
+- **Recomendado**: `table` con versión, fecha, autor y cambios
+- **Limitaciones**: Solo lee. Necesita un `gist_id` real; el ejemplo usa un gist público con un commit.
 
-## Consulta
+```composio
+type: table
+tool: GITHUB_LIST_GIST_COMMITS
+path: commits
+label: Commits del gist
+link: "{{url}}"
+limit: 20
+empty: Sin commits.
+refresh: manual
+columns:
+  - label: Versión
+    path: version
+    format: short
+    link: true
+  - label: Fecha
+    path: committed_at
+    format: relative
+  - label: Autor
+    path: user.login
+  - label: Cambios
+    path: change_status.total
+    format: number
+args:
+  gist_id: e14e4549d3afca24fa96f0afab405586
+  per_page: 20
+```
+
+## Ejemplo compatible
+
+Formulario alternativo para la misma tool.
 
 ```composio
 type: form
 tool: GITHUB_LIST_GIST_COMMITS
-label: Commits del gist
+label: Commits de un gist
 submit: Consultar
-description: Lista el historial de un gist concreto.
 fields:
-  - key: gist_id
-    label: ID del gist
-    placeholder: 0123456789abcdef0123456789abcdef
-    required: true
+- key: gist_id
+  label: ID del gist
+  default: e14e4549d3afca24fa96f0afab405586
+  required: true
+- key: per_page
+  label: Resultados
+  type: number
+  default: 20
 ```
