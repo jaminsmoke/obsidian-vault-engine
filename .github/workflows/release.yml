@@ -34,6 +34,11 @@ jobs:
             echo "::error::El tag $TAG no coincide con manifest.json ($VERSION)"
             exit 1
           fi
+          MAPPED=$(node -e "const v=require('./versions.json'); process.stdout.write(v[process.argv[1]] ?? '')" "$VERSION")
+          if [ -z "$MAPPED" ]; then
+            echo "::error::versions.json no incluye la version $VERSION. Ejecuta: bun run bump $VERSION"
+            exit 1
+          fi
           echo "Publicando $VERSION"
 
       - name: Compilar

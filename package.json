@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
-    "dev": "node esbuild.config.mjs"
+    "dev": "node esbuild.config.mjs",
+    "bump": "node scripts/bump-version.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

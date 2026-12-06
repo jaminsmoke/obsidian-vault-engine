@@ -10,6 +10,17 @@ Plugin local que conecta Obsidian con [Composio](https://composio.dev) para list
 - Rellena campos de contenido con la nota abierta.
 - Inserta el resultado en la nota actual.
 - Pestaña **Conexiones**: lista las apps de la sesión, marca las conectadas y abre el Connect Link de cada una.
+- Bloques `composio` dentro de las notas: `value`, `fields`, `list`, `table`, `form`, `button` y `actions`.
+
+## Capturas
+
+Panel lateral: catálogo de tools, búsqueda y formulario generado desde el schema.
+
+![Panel de Composio](docs/images/panel.png)
+
+Bloque `fields` en una nota: varios datos de una sola llamada.
+
+![Bloque de nota](docs/images/bloque.png)
 
 ## Configuración
 
@@ -55,12 +66,17 @@ Copia `main.js`, `manifest.json` y `styles.css` a
 
 ## Publicar una versión
 
-1. Sube `version` en `manifest.json` y `package.json` al mismo número.
+1. Sube la versión en los tres ficheros de una vez:
+
+```bash
+bun run bump 0.4.0
+```
+
 2. Crea y sube el tag:
 
 ```bash
-git tag 0.3.0
-git push origin 0.3.0
+git tag 0.4.0
+git push origin 0.4.0
 ```
 
 El workflow **Release** comprueba que el tag coincide con el manifiesto, compila y adjunta `main.js`, `manifest.json` y `styles.css`. El workflow **CI** compila en cada push a `main` y en cada pull request.
