@@ -1,9 +1,9 @@
 {
   "id": "composio-tools",
   "name": "Composio Tools",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "minAppVersion": "1.15.1",
-  "description": "Run your Composio tools from Obsidian with a side panel and embeddable note blocks.",
+  "description": "Run your Composio tools without leaving your notes, from a side panel or embedded blocks.",
   "author": "JaminSmoke",
   "authorUrl": "https://github.com/jaminsmoke",
   "fundingUrl": "https://github.com/sponsors/jaminsmoke",

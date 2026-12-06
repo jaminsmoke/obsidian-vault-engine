@@ -1,0 +1,104 @@
+export function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+export function getByPath(value: unknown, path?: string): unknown {
+  if (!path) return value;
+  const parts = path
+    .replace(/\[(\d+)\]/g, ".$1")
+    .split(".")
+    .map((part) => part.trim())
+    .filter(Boolean);
+  let current: unknown = value;
+  for (const part of parts) {
+    if (current === null || current === undefined) return undefined;
+    if (Array.isArray(current)) {
+      const index = Number(part);
+      if (Number.isNaN(index)) return undefined;
+      current = current[index];
+    } else if (typeof current === "object") {
+      current = (current as Record<string, unknown>)[part];
+    } else {
+      return undefined;
+    }
+  }
+  return current;
+}
+
+export function asText(value: unknown): string {
+  if (value === null || value === undefined) return "";
+  if (typeof value === "string") return value;
+  if (typeof value === "number" || typeof value === "boolean") return String(value);
+  try {
+    return JSON.stringify(value, null, 2);
+  } catch {
+    return Object.prototype.toString.call(value) as string;
+  }
+}
+
+export function safeHref(value: unknown): string | null {
+  const text = asText(value).trim();
+  return /^https?:\/\//i.test(text) ? text : null;
+}
+
+export function renderTemplate(template: string, data: unknown): string {
+  return template.replace(/\{\{\s*([^}]+?)\s*\}\}/g, (_match, key: string) => {
+    const value = getByPath(data, key.trim());
+    return value === undefined ? "" : asText(value);
+  });
+}
+
+export type ScalarOptions = {
+  format?: string;
+  prefix?: string;
+  suffix?: string;
+  decimals?: number;
+  locale?: string;
+};
+
+/** Formatea un valor escalar según el `format` de un bloque. */
+export function formatScalar(value: unknown, options: ScalarOptions = {}): string {
+  const prefix = options.prefix ?? "";
+  const suffix = options.suffix ?? "";
+  const locale = options.locale ?? "es-ES";
+  const text = asText(value);
+  const display = `${prefix}${text}${suffix}`;
+  const format = options.format ?? "text";
+
+  if (format === "number") {
+    const number = Number(value);
+    if (Number.isNaN(number)) return display;
+    const formatted = new Intl.NumberFormat(locale, {
+      maximumFractionDigits: options.decimals ?? 2,
+    }).format(number);
+    return `${prefix}${formatted}${suffix}`;
+  }
+  if (format === "date") {
+    const date = new Date(text);
+    if (Number.isNaN(date.getTime())) return display;
+    return `${prefix}${date.toLocaleDateString(locale)}${suffix}`;
+  }
+  if (format === "boolean") {
+    return `${prefix}${value ? "Sí" : "No"}${suffix}`;
+  }
+  if (format === "short") {
+    return text.slice(0, 7);
+  }
+  if (format === "line") {
+    return text.split("\n")[0];
+  }
+  return display;
+}
+
+/** Convierte el YAML del bloque en configuración; cualquier error devuelve un bloque vacío. */
+export function parseBlockConfig<T extends object>(
+  source: string,
+  parse: (text: string) => unknown,
+): T {
+  try {
+    const parsed = parse(source);
+    return isRecord(parsed) ? (parsed as T) : ({} as T);
+  } catch {
+    return {} as T;
+  }
+}

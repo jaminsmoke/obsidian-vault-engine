@@ -2,6 +2,13 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.3.5
+
+- ESLint con el plugin oficial de Obsidian (`eslint-plugin-obsidianmd`) y `bun run lint`, sin errores ni avisos.
+- 25 pruebas con `bun test` para el parseo de bloques y los formatos (`getByPath`, plantillas, números, fechas, enlaces, booleanos).
+- Descripción del manifiesto sin la palabra «Obsidian», como pide el validador.
+- El CI ejecuta pruebas y lint además del build.
+
 ## 0.3.4
 
 Correcciones para la revisión del catálogo de Obsidian:

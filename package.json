@@ -1,17 +1,22 @@
 {
   "name": "obsidian-composio-tools",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "private": true,
   "author": "JaminSmoke",
   "license": "MIT",
   "scripts": {
     "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
     "dev": "node esbuild.config.mjs",
-    "bump": "node scripts/bump-version.mjs"
+    "bump": "node scripts/bump-version.mjs",
+    "lint": "eslint .",
+    "test": "bun test"
   },
   "devDependencies": {
+    "@types/bun": "^1.4.5",
     "@types/node": "^22.10.0",
     "esbuild": "^0.25.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-obsidianmd": "^0.6.0",
     "obsidian": "^1.8.7",
     "typescript": "^5.7.0"
   }

@@ -24,6 +24,15 @@ import {
   ComposioToolkitStatus,
   JsonSchemaProperty,
 } from "./composio";
+import {
+  asText,
+  formatScalar,
+  getByPath,
+  isRecord,
+  parseBlockConfig,
+  renderTemplate,
+  safeHref,
+} from "./blocks";
 import { decryptSecret, encryptSecret, isEncryptionAvailable } from "./secure";
 
 const VIEW_TYPE = "composio-tools-view";
@@ -424,7 +433,7 @@ export class ComposioView extends ItemView {
       `${project} · ${this.plugin.settings.userId} · ${this.tools.length} herramientas`,
     );
     if (!this.plugin.settings.toolkits.trim()) {
-      root.createEl("div", {
+      root.createDiv({
         text: "Consejo: limita Toolkits permitidos en Ajustes para cargar solo las apps que uses.",
         cls: "composio-hint",
       });
@@ -472,7 +481,7 @@ export class ComposioView extends ItemView {
     });
 
     if (filtered.length === 0) {
-      this.listEl.createEl("div", { text: "Sin resultados.", cls: "composio-hint" });
+      this.listEl.createDiv({ text: "Sin resultados.", cls: "composio-hint" });
       return;
     }
 
@@ -481,9 +490,9 @@ export class ComposioView extends ItemView {
       const item = this.listEl.createEl("button", {
         cls: "composio-tool-item" + (tool.slug === this.selectedSlug ? " is-selected" : ""),
       });
-      item.createEl("div", { text: tool.name || tool.slug, cls: "composio-tool-name" });
+      item.createDiv({ text: tool.name || tool.slug, cls: "composio-tool-name" });
       const meta = tool.toolkit?.name ? `${tool.toolkit.name} · ${tool.slug}` : tool.slug;
-      item.createEl("div", {
+      item.createDiv({
         text: meta + (tool.no_auth ? " · sin conexión" : ""),
         cls: "composio-tool-meta",
       });
@@ -495,7 +504,7 @@ export class ComposioView extends ItemView {
     }
 
     if (filtered.length > visible.length) {
-      this.listEl.createEl("div", {
+      this.listEl.createDiv({
         text: `Mostrando ${visible.length} de ${filtered.length}. Afina la búsqueda.`,
         cls: "composio-hint",
       });
@@ -517,7 +526,7 @@ export class ComposioView extends ItemView {
 
     this.detailEl.createEl("h3", { text: tool.name || tool.slug });
     const meta = [tool.toolkit?.name, tool.slug].filter(Boolean).join(" · ");
-    this.detailEl.createEl("div", { text: meta, cls: "composio-tool-meta" });
+    this.detailEl.createDiv({ text: meta, cls: "composio-tool-meta" });
     if (tool.description) {
       this.detailEl.createEl("p", { text: tool.description, cls: "composio-detail-desc" });
     }
@@ -561,7 +570,7 @@ export class ComposioView extends ItemView {
     const field = parent.createDiv({ cls: "composio-field" });
     field.createEl("label", { text: key + (required ? " *" : "") });
     if (property.description) {
-      field.createEl("div", { text: property.description, cls: "composio-field-desc" });
+      field.createDiv({ text: property.description, cls: "composio-field-desc" });
     }
 
     let input: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
@@ -711,7 +720,7 @@ export class ComposioView extends ItemView {
     );
 
     if (this.plugin.settings.toolkits.trim()) {
-      root.createEl("div", {
+      root.createDiv({
         text: `Solo se listan los toolkits permitidos en Ajustes: ${this.plugin.settings.toolkits}.`,
         cls: "composio-hint",
       });
@@ -729,11 +738,11 @@ export class ComposioView extends ItemView {
     const paint = () => {
       list.empty();
       if (this.toolkitError) {
-        list.createEl("div", { text: this.toolkitError, cls: "composio-block-error" });
+        list.createDiv({ text: this.toolkitError, cls: "composio-block-error" });
         return;
       }
       if (!this.toolkitsLoaded) {
-        list.createEl("div", { text: "Cargando apps…", cls: "composio-hint" });
+        list.createDiv({ text: "Cargando apps…", cls: "composio-hint" });
         return;
       }
       const query = this.toolkitSearch.trim().toLowerCase();
@@ -742,14 +751,14 @@ export class ComposioView extends ItemView {
         return `${toolkit.name} ${toolkit.slug}`.toLowerCase().includes(query);
       });
       if (filtered.length === 0) {
-        list.createEl("div", { text: "Sin resultados.", cls: "composio-hint" });
+        list.createDiv({ text: "Sin resultados.", cls: "composio-hint" });
         return;
       }
       for (const toolkit of filtered.slice(0, 200)) {
         this.renderToolkit(list, toolkit, paint);
       }
       if (filtered.length > 200) {
-        list.createEl("div", {
+        list.createDiv({
           text: `Mostrando 200 de ${filtered.length}. Afina la búsqueda.`,
           cls: "composio-hint",
         });
@@ -783,7 +792,7 @@ export class ComposioView extends ItemView {
     const logo = toolkit.meta?.logo;
     const initial = (toolkit.name || toolkit.slug).slice(0, 1).toUpperCase();
     const placeholder = () => {
-      const box = document.createElement("div");
+      const box = createDiv();
       box.className = "composio-toolkit-logo is-placeholder";
       box.setText(initial);
       return box;
@@ -809,7 +818,7 @@ export class ComposioView extends ItemView {
 
     const action = row.createDiv({ cls: "composio-toolkit-action" });
     if (this.isConnected(toolkit)) {
-      action.createEl("span", { text: "Conectada", cls: "composio-badge is-green" });
+      action.createSpan({ text: "Conectada", cls: "composio-badge is-green" });
       return;
     }
     const connect = action.createEl("button", { text: "Conectar", cls: "mod-cta" });
@@ -824,11 +833,11 @@ export class ComposioView extends ItemView {
     repaint: () => void,
   ): Promise<void> {
     action.empty();
-    action.createEl("span", { text: "Abriendo…", cls: "composio-hint" });
+    action.createSpan({ text: "Abriendo…", cls: "composio-hint" });
     try {
       const accountId = await this.plugin.startToolkitConnection(toolkit.slug);
       action.empty();
-      action.createEl("span", { text: "Esperando autorización…", cls: "composio-hint" });
+      action.createSpan({ text: "Esperando autorización…", cls: "composio-hint" });
       const result = await this.plugin.waitForConnection(accountId);
       if (result === "ACTIVE") {
         new Notice(`Composio: ${toolkit.name || toolkit.slug} conectada.`);
@@ -850,7 +859,7 @@ export class ComposioView extends ItemView {
       const message = errorMessage(error);
       new Notice(`Composio: ${message}`);
       action.empty();
-      action.createEl("span", { text: message, cls: "composio-block-error" });
+      action.createSpan({ text: message, cls: "composio-block-error" });
     }
   }
 
@@ -1155,7 +1164,7 @@ class ComposioSettingTab extends PluginSettingTab {
     try {
       this.projects = await this.plugin.client.listProjects();
       new Notice(`Composio: ${this.projects.length} proyectos encontrados.`);
-      this.display();
+      this.update();
     } catch (error) {
       new Notice(`Composio: ${errorMessage(error)}`);
     }
@@ -1238,56 +1247,6 @@ type ComposioBlockConfig = ComposioButtonConfig & {
   buttons?: ComposioButtonConfig[];
 };
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
-function getByPath(value: unknown, path?: string): unknown {
-  if (!path) return value;
-  const parts = path
-    .replace(/\[(\d+)\]/g, ".$1")
-    .split(".")
-    .map((part) => part.trim())
-    .filter(Boolean);
-  let current: unknown = value;
-  for (const part of parts) {
-    if (current === null || current === undefined) return undefined;
-    if (Array.isArray(current)) {
-      const index = Number(part);
-      if (Number.isNaN(index)) return undefined;
-      current = current[index];
-    } else if (typeof current === "object") {
-      current = (current as Record<string, unknown>)[part];
-    } else {
-      return undefined;
-    }
-  }
-  return current;
-}
-
-function asText(value: unknown): string {
-  if (value === null || value === undefined) return "";
-  if (typeof value === "string") return value;
-  if (typeof value === "number" || typeof value === "boolean") return String(value);
-  try {
-    return JSON.stringify(value, null, 2);
-  } catch {
-    return String(value);
-  }
-}
-
-function safeHref(value: unknown): string | null {
-  const text = asText(value).trim();
-  return /^https?:\/\//i.test(text) ? text : null;
-}
-
-function renderTemplate(template: string, data: unknown): string {
-  return template.replace(/\{\{\s*([^}]+?)\s*\}\}/g, (_match, key: string) => {
-    const value = getByPath(data, key.trim());
-    return value === undefined ? "" : asText(value);
-  });
-}
-
 function isExecutionFailed(result: ComposioExecutionResult): boolean {
   const type = result.result_type ?? result.resultType;
   return type === "failed" || Boolean(result.error);
@@ -1309,12 +1268,7 @@ class ComposioBlock extends MarkdownRenderChild {
     super(containerEl);
     this.plugin = plugin;
     this.ctx = ctx;
-    try {
-      const parsed = parseYaml(source);
-      this.config = isRecord(parsed) ? (parsed as ComposioBlockConfig) : {};
-    } catch {
-      this.config = {};
-    }
+    this.config = parseBlockConfig<ComposioBlockConfig>(source, parseYaml);
   }
 
   onload(): void {
@@ -1327,7 +1281,7 @@ class ComposioBlock extends MarkdownRenderChild {
     root.addClass("composio-block");
 
     if (!this.config.tool && this.config.type !== "actions") {
-      root.createEl("div", {
+      root.createDiv({
         text: "Bloque composio sin `tool`.",
         cls: "composio-block-error",
       });
@@ -1335,7 +1289,7 @@ class ComposioBlock extends MarkdownRenderChild {
     }
 
     const header = root.createDiv({ cls: "composio-block-header" });
-    header.createEl("span", {
+    header.createSpan({
       text: this.config.label || this.config.tool,
       cls: "composio-block-label",
     });
@@ -1387,7 +1341,7 @@ class ComposioBlock extends MarkdownRenderChild {
       return;
     }
     if (this.config.type !== "value") {
-      root.createEl("div", {
+      root.createDiv({
         text: "Tipo de bloque no soportado. Usa `value`, `fields`, `list`, `table`, `button`, `actions` o `form`.",
         cls: "composio-block-error",
       });
@@ -1589,11 +1543,11 @@ class ComposioBlock extends MarkdownRenderChild {
     for (const prop of props) {
       if (!prop?.path && !prop?.template) continue;
       const row = list.createDiv({ cls: "composio-field-row" });
-      row.createEl("span", {
+      row.createSpan({
         text: prop.label || prop.path || "",
         cls: "composio-field-name",
       });
-      const valueEl = row.createEl("span", { cls: "composio-field-value" });
+      const valueEl = row.createSpan({ cls: "composio-field-value" });
 
       const raw = prop.template
         ? renderTemplate(prop.template, data)
@@ -1610,27 +1564,9 @@ class ComposioBlock extends MarkdownRenderChild {
       const display = `${prefix}${text}${suffix}`;
       const format = prop.format ?? "text";
 
-      if (format === "number") {
-        const number = Number(raw);
-        valueEl.setText(
-          Number.isNaN(number)
-            ? display
-            : `${prefix}${new Intl.NumberFormat("es-ES", {
-                maximumFractionDigits: prop.decimals ?? 2,
-              }).format(number)}${suffix}`,
-        );
-      } else if (format === "date") {
-        const date = new Date(String(raw));
-        valueEl.setText(
-          Number.isNaN(date.getTime())
-            ? display
-            : `${prefix}${date.toLocaleDateString("es-ES")}${suffix}`,
-        );
-      } else if (format === "boolean") {
-        valueEl.setText(`${prefix}${raw ? "Sí" : "No"}${suffix}`);
-      } else if (format === "badge") {
-        const badge = valueEl.createEl("span", { text: display, cls: "composio-badge" });
-        const color = prop.map?.[String(raw)];
+      if (format === "badge") {
+        const badge = valueEl.createSpan({ text: display, cls: "composio-badge" });
+        const color = prop.map?.[asText(raw)];
         if (color) badge.addClass(`is-${color}`);
       } else if (format === "link") {
         const href = safeHref(prop.hrefPath ? getByPath(data, prop.hrefPath) : raw);
@@ -1643,7 +1579,9 @@ class ComposioBlock extends MarkdownRenderChild {
       } else if (format === "json") {
         valueEl.createEl("pre", { text: asText(raw) });
       } else {
-        valueEl.setText(display);
+        valueEl.setText(
+          formatScalar(raw, { format, prefix, suffix, decimals: prop.decimals }),
+        );
       }
     }
 
@@ -1693,10 +1631,10 @@ class ComposioBlock extends MarkdownRenderChild {
           const link = li.createEl("a", { text: title, href });
           link.rel = "noopener";
         } else {
-          li.createEl("span", { text: title });
+          li.createSpan({ text: title });
         }
         if (this.config.subtitle) {
-          li.createEl("div", {
+          li.createDiv({
             text: renderTemplate(this.config.subtitle, item),
             cls: "composio-list-sub",
           });
@@ -1766,20 +1704,7 @@ class ComposioBlock extends MarkdownRenderChild {
         for (const column of columns) {
           const td = tr.createEl("td");
           const value = getByPath(item, column.path);
-          let text = asText(value);
-          if (column.format === "date" && value) {
-            const date = new Date(String(value));
-            if (!Number.isNaN(date.getTime())) text = date.toLocaleDateString("es-ES");
-          } else if (column.format === "number") {
-            const number = Number(value);
-            if (!Number.isNaN(number)) {
-              text = new Intl.NumberFormat("es-ES").format(number);
-            }
-          } else if (column.format === "short") {
-            text = text.slice(0, 7);
-          } else if (column.format === "line") {
-            text = text.split("\n")[0];
-          }
+          const text = formatScalar(value, { format: column.format });
           const href =
             column.link && this.config.link
               ? safeHref(renderTemplate(this.config.link, item))
@@ -1885,7 +1810,7 @@ class ComposioBlock extends MarkdownRenderChild {
 
   private renderBadge(text: string, raw: string): void {
     if (!this.valueEl) return;
-    const badge = this.valueEl.createEl("span", {
+    const badge = this.valueEl.createSpan({
       text,
       cls: "composio-badge",
     });
@@ -1904,7 +1829,7 @@ class ComposioBlock extends MarkdownRenderChild {
 
   private async renderButton(root: HTMLElement): Promise<void> {
     if (this.config.description) {
-      root.createEl("div", {
+      root.createDiv({
         text: this.config.description,
         cls: "composio-block-desc",
       });
@@ -1915,7 +1840,7 @@ class ComposioBlock extends MarkdownRenderChild {
     resultEl.setText("");
     const writeDisabled = await this.renderAction(actions, this.config, resultEl);
     if (writeDisabled) {
-      root.createEl("div", {
+      root.createDiv({
         text: "Acciones de escritura desactivadas en Ajustes → Composio Tools.",
         cls: "composio-hint",
       });
@@ -1925,14 +1850,14 @@ class ComposioBlock extends MarkdownRenderChild {
   private async renderActions(root: HTMLElement): Promise<void> {
     const configs = Array.isArray(this.config.buttons) ? this.config.buttons : [];
     if (configs.length === 0) {
-      root.createEl("div", {
+      root.createDiv({
         text: "El bloque `actions` necesita una lista `buttons`.",
         cls: "composio-block-error",
       });
       return;
     }
     if (this.config.description) {
-      root.createEl("div", {
+      root.createDiv({
         text: this.config.description,
         cls: "composio-block-desc",
       });
@@ -1948,7 +1873,7 @@ class ComposioBlock extends MarkdownRenderChild {
         (await this.renderAction(actions, config, resultEl)) || writeDisabled;
     }
     if (writeDisabled) {
-      root.createEl("div", {
+      root.createDiv({
         text: "Algunas acciones de escritura están desactivadas en Ajustes → Composio Tools.",
         cls: "composio-hint",
       });
@@ -1957,20 +1882,20 @@ class ComposioBlock extends MarkdownRenderChild {
 
   private async renderForm(root: HTMLElement): Promise<void> {
     if (this.config.description) {
-      root.createEl("div", { text: this.config.description, cls: "composio-block-desc" });
+      root.createDiv({ text: this.config.description, cls: "composio-block-desc" });
     }
 
     let tool: ComposioTool;
     try {
       tool = await this.getTool();
     } catch (error) {
-      root.createEl("div", { text: errorMessage(error), cls: "composio-block-error" });
+      root.createDiv({ text: errorMessage(error), cls: "composio-block-error" });
       return;
     }
 
     const write = this.isWriteTool(tool);
     if (write && !this.plugin.settings.allowWriteActions) {
-      root.createEl("div", {
+      root.createDiv({
         text: "Acciones de escritura desactivadas en Ajustes → Composio Tools.",
         cls: "composio-hint",
       });
@@ -1979,7 +1904,7 @@ class ComposioBlock extends MarkdownRenderChild {
 
     const fields = Array.isArray(this.config.fields) ? this.config.fields : [];
     if (fields.length === 0) {
-      root.createEl("div", {
+      root.createDiv({
         text: "El bloque `form` necesita una lista `fields`.",
         cls: "composio-block-error",
       });
@@ -2003,20 +1928,20 @@ class ComposioBlock extends MarkdownRenderChild {
         const select = wrapper.createEl("select");
         select.createEl("option", { text: "—", value: "" });
         for (const option of field.options ?? []) {
-          select.createEl("option", { text: String(option), value: String(option) });
+          select.createEl("option", { text: asText(option), value: asText(option) });
         }
-        if (field.default !== undefined) select.value = String(field.default);
+        if (field.default !== undefined) select.value = asText(field.default);
         input = select;
       } else if (type === "textarea") {
         const textarea = wrapper.createEl("textarea");
         textarea.rows = 3;
         if (field.placeholder) textarea.placeholder = field.placeholder;
-        if (field.default !== undefined) textarea.value = String(field.default);
+        if (field.default !== undefined) textarea.value = asText(field.default);
         input = textarea;
       } else if (type === "number") {
         const number = wrapper.createEl("input", { type: "number" });
         if (field.placeholder) number.placeholder = field.placeholder;
-        if (field.default !== undefined) number.value = String(field.default);
+        if (field.default !== undefined) number.value = asText(field.default);
         input = number;
       } else if (type === "checkbox") {
         const checkbox = wrapper.createEl("input", { type: "checkbox" });
@@ -2025,7 +1950,7 @@ class ComposioBlock extends MarkdownRenderChild {
       } else {
         const text = wrapper.createEl("input", { type: "text" });
         if (field.placeholder) text.placeholder = field.placeholder;
-        if (field.default !== undefined) text.value = String(field.default);
+        if (field.default !== undefined) text.value = asText(field.default);
         input = text;
       }
       input.addClass("composio-form-input");
@@ -2136,7 +2061,7 @@ class ComposioBlock extends MarkdownRenderChild {
     try {
       tool = await this.getTool(config.tool);
     } catch (error) {
-      parent.createEl("div", { text: errorMessage(error), cls: "composio-block-error" });
+      parent.createDiv({ text: errorMessage(error), cls: "composio-block-error" });
       return false;
     }
     const button = parent.createEl("button", {

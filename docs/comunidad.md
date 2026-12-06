@@ -8,9 +8,9 @@ Datos para [community.obsidian.md](https://community.obsidian.md/). El alta se h
 | ID | `composio-tools` |
 | Autor | JaminSmoke |
 | Repositorio | https://github.com/jaminsmoke/obsidian-composio-tools |
-| Versión | 0.3.4 |
-| Release | https://github.com/jaminsmoke/obsidian-composio-tools/releases/tag/0.3.4 |
-| Descripción (manifiesto) | Run your Composio tools from Obsidian with a side panel and embeddable note blocks. |
+| Versión | 0.3.5 |
+| Release | https://github.com/jaminsmoke/obsidian-composio-tools/releases/tag/0.3.5 |
+| Descripción (manifiesto) | Run your Composio tools without leaving your notes, from a side panel or embedded blocks. |
 | Versión mínima de Obsidian | 1.15.1 |
 | Licencia | MIT |
 | Plataforma | Solo escritorio |
@@ -31,7 +31,7 @@ Datos para [community.obsidian.md](https://community.obsidian.md/). El alta se h
 - `LICENSE` MIT en la raíz y en `package.json`.
 - Manifiesto con `id`, `name`, `version`, `minAppVersion`, `description`, `author`, `authorUrl`, `fundingUrl`, `isDesktopOnly`; sin campos fuera del esquema.
 - `id` único (sin coincidencias en `community-plugins.json`) y sin `obsidian`.
-- Descripción de 83 caracteres, sin emoji, termina en punto.
+- Descripción de 89 caracteres, sin emoji, termina en punto y sin la palabra «Obsidian».
 - Comandos sin el id del plugin.
 - Solo se llama a `backend.composio.dev`; sin telemetría ni `eval`.
 - Release con tag = versión y assets `main.js`, `manifest.json`, `styles.css` (y `versions.json`).

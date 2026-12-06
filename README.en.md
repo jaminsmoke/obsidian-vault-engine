@@ -95,6 +95,8 @@ If you want to support development: [GitHub Sponsors](https://github.com/sponsor
 ```bash
 bun install
 bun run build
+bun test
+bun run lint
 ```
 
 Copy `main.js`, `manifest.json`, `styles.css` and `versions.json` to

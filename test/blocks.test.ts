@@ -1,0 +1,146 @@
+import { describe, expect, test } from "bun:test";
+import { YAML } from "bun";
+import {
+  asText,
+  formatScalar,
+  getByPath,
+  parseBlockConfig,
+  renderTemplate,
+  safeHref,
+  type ScalarOptions,
+} from "../src/blocks";
+
+const parse = (text: string): unknown => YAML.parse(text);
+
+describe("parseBlockConfig", () => {
+  test("lee un bloque con props, columnas y args", () => {
+    const config = parseBlockConfig<{
+      type?: string;
+      tool?: string;
+      props?: { path: string; label?: string }[];
+      columns?: { path: string }[];
+      args?: Record<string, unknown>;
+    }>(
+      [
+        "type: fields",
+        "tool: GITHUB_GET_A_REPOSITORY",
+        "props:",
+        "  - path: full_name",
+        "    label: Nombre",
+        "columns:",
+        "  - path: name",
+        "args:",
+        "  owner: obsidianmd",
+        "  repo: obsidian-releases",
+      ].join("\n"),
+      parse,
+    );
+
+    expect(config.type).toBe("fields");
+    expect(config.tool).toBe("GITHUB_GET_A_REPOSITORY");
+    expect(config.props?.[0]).toEqual({ path: "full_name", label: "Nombre" });
+    expect(config.columns?.[0]?.path).toBe("name");
+    expect(config.args?.owner).toBe("obsidianmd");
+  });
+
+  test("devuelve un bloque vacío si el YAML es inválido", () => {
+    expect(parseBlockConfig("type: [", parse)).toEqual({});
+  });
+
+  test("devuelve un bloque vacío si el YAML no es un objeto", () => {
+    expect(parseBlockConfig("- uno\n- dos", parse)).toEqual({});
+  });
+
+  test("devuelve un bloque vacío si el parser lanza", () => {
+    const boom = (): unknown => {
+      throw new Error("boom");
+    };
+    expect(parseBlockConfig("type: value", boom)).toEqual({});
+  });
+});
+
+describe("getByPath", () => {
+  const data = {
+    full_name: "obsidianmd/obsidian-releases",
+    user: { login: "jaminsmoke" },
+    items: [{ number: 7 }, { number: 9 }],
+  };
+
+  test("sin path devuelve el objeto completo", () => {
+    expect(getByPath(data)).toBe(data);
+  });
+
+  test("lee rutas anidadas", () => {
+    expect(getByPath(data, "user.login")).toBe("jaminsmoke");
+  });
+
+  test("lee índices con corchetes y con punto", () => {
+    expect(getByPath(data, "items[1].number")).toBe(9);
+    expect(getByPath(data, "items.0.number")).toBe(7);
+  });
+
+  test("devuelve undefined si la ruta no existe", () => {
+    expect(getByPath(data, "user.email")).toBeUndefined();
+    expect(getByPath(data, "items[5]")).toBeUndefined();
+    expect(getByPath(data, "full_name.length")).toBeUndefined();
+  });
+});
+
+describe("renderTemplate", () => {
+  test("sustituye campos y deja vacío lo que falta", () => {
+    const data = { full_name: "obsidianmd/obsidian-releases", stargazers_count: 0 };
+    expect(renderTemplate("{{full_name}} · ★{{stargazers_count}}", data)).toBe(
+      "obsidianmd/obsidian-releases · ★0",
+    );
+    expect(renderTemplate("{{nada}}aquí", data)).toBe("aquí");
+  });
+});
+
+describe("asText y safeHref", () => {
+  test("convierte valores simples", () => {
+    expect(asText(null)).toBe("");
+    expect(asText(undefined)).toBe("");
+    expect(asText(42)).toBe("42");
+    expect(asText(false)).toBe("false");
+  });
+
+  test("serializa objetos", () => {
+    expect(asText({ a: 1 })).toBe('{\n  "a": 1\n}');
+  });
+
+  test("solo acepta http y https", () => {
+    expect(safeHref("https://example.com")).toBe("https://example.com");
+    expect(safeHref("http://example.com")).toBe("http://example.com");
+    expect(safeHref("javascript:alert(1)")).toBeNull();
+    expect(safeHref("mailto:a@b.c")).toBeNull();
+    expect(safeHref("")).toBeNull();
+  });
+});
+
+// Bun y Electron no siempre coinciden en la agrupación de miles; se compara con Intl.
+const numero = (value: number, decimals: number): string =>
+  new Intl.NumberFormat("es-ES", { maximumFractionDigits: decimals }).format(value);
+
+describe("formatScalar", () => {
+  const cases: [string, unknown, ScalarOptions, string][] = [
+    ["texto", "main", {}, "main"],
+    ["número", 1234.5, { format: "number" }, numero(1234.5, 2)],
+    ["número con decimales", 1234.567, { format: "number", decimals: 1 }, numero(1234.567, 1)],
+    ["número inválido", "abc", { format: "number" }, "abc"],
+    ["fecha", "2026-12-05T10:00:00Z", { format: "date" }, "5/12/2026"],
+    ["fecha inválida", "no es fecha", { format: "date" }, "no es fecha"],
+    ["booleano verdadero", true, { format: "boolean" }, "Sí"],
+    ["booleano falso", false, { format: "boolean" }, "No"],
+    ["sha corto", "84fe102abc123", { format: "short" }, "84fe102"],
+    ["primera línea", "asunto\ncuerpo", { format: "line" }, "asunto"],
+    ["prefijo y sufijo", 3, { prefix: "$", suffix: " /mes" }, "$3 /mes"],
+    ["vacío con prefijo", undefined, { prefix: "x" }, "x"],
+    ["formato desconocido", "hola", { format: "inventado" }, "hola"],
+  ];
+
+  for (const [nombre, value, options, expected] of cases) {
+    test(nombre, () => {
+      expect(formatScalar(value, options)).toBe(expected);
+    });
+  }
+});
