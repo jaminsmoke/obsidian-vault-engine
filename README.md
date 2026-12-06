@@ -40,7 +40,7 @@ Settings: connection status, encrypted keys and behaviour controls.
 - Executes the tool and shows the result; write actions ask for confirmation and can be disabled in settings.
 - Fills content fields from the open note.
 - Inserts the result into the note, at the cursor or at the end.
-- **Connections** tab: lists the session apps, marks the connected ones and opens each Connect Link.
+- **Connections** tab: lists every app in the project (with **All** / **Connected** tabs and full-catalogue search), marks the connected ones and opens each Connect Link.
 
 ## Note blocks
 
