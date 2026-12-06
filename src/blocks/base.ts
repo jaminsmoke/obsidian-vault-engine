@@ -353,7 +353,7 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
       const list = this.valueEl.createEl("ul", { cls: "composio-list-block" });
       for (const item of items) {
         const li = list.createEl("li");
-        const title = this.config.item
+        let title = this.config.item
           ? renderTemplate(this.config.item, item)
           : asText(item);
         const href = this.config.link
@@ -424,9 +424,14 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
         const dot = li.createSpan({ cls: "composio-timeline-dot" });
         dot.setAttribute("aria-hidden", "true");
         const body = li.createDiv({ cls: "composio-timeline-body" });
-        const title = this.config.item
+        let title = this.config.item
           ? renderTemplate(this.config.item, item)
           : asText(item);
+        if (this.config.format === "line") {
+          title = title.split(String.fromCharCode(10))[0].trimEnd();
+        } else if (this.config.format === "short") {
+          title = title.slice(0, 7);
+        }
         const href = this.config.link
           ? safeHref(renderTemplate(this.config.link, item))
           : null;

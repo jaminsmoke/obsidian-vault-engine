@@ -24,7 +24,7 @@ Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Bloqu
 ```composio
 type: list
 tool: GITHUB_LIST_ISSUES_ASSIGNED_TO_THE_AUTHENTICATED_USER
-path: items
+path: issues
 label: Mis issues
 item: "#{{number}} {{title}}"
 subtitle: "{{repository.full_name}} · {{state}}"

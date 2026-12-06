@@ -21,9 +21,15 @@ La instalación y los ajustes comunes están en la sección [Configuration del R
 
 ![[ajustes.png|440]]
 
-## MCP local (para agentes)
+## Agentes: CLI primero
 
-El plugin **Local REST API** expone también un servidor MCP con acceso a la bóveda:
+El **CLI oficial de Obsidian** es la vía preferida para trabajar con la bóveda: notas, búsqueda, comandos, ajustes, historial, consola y revisiones visuales con capturas. Funciona en segundo plano y no necesita PowerShell ni traer la ventana al frente.
+
+El **MCP local** (Local REST API) queda como alternativa estructurada para contenido, parches con `ifMatch` y eventos. Comparativa en [[Agents]].
+
+### MCP local
+
+El plugin **Local REST API** expone un servidor MCP con acceso a la bóveda:
 
 - `https://127.0.0.1:27124/mcp` — TLS con la CA del plugin, instalada en el almacén de confianza del usuario.
 - `http://127.0.0.1:27123` — API HTTP local, activa en esta bóveda.
@@ -33,7 +39,7 @@ El plugin **Local REST API** expone también un servidor MCP con acceso a la bó
 
 Obsidian tiene que estar abierto: si se cierra, el agente pierde la conexión.
 
-El CLI oficial (`obsidian`) es la otra vía. Comparativa de las dos en [[Agents]].
+
 
 ## Conexiones
 

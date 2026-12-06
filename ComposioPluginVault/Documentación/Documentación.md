@@ -19,7 +19,7 @@ tags:
 
 - [[Desarrollo]] — estructura del código, API y bóvedas.
 - [[Seguridad]] — claves, `data.json`, MCP y rotación.
-- [[Agents]] — acceso de agentes por MCP y CLI.
+- [[Agents]] — CLI primero y MCP como alternativa.
 
 ## Repositorio
 

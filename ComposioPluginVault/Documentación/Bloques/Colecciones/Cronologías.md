@@ -17,6 +17,7 @@ tool: GITHUB_LIST_COMMITS
 path: commits
 label: Últimos commits
 item: "{{commit.message}}"
+format: line
 subtitle: "{{author.login}} · {{sha}}"
 datePath: commit.author.date
 link: "{{html_url}}"
@@ -33,6 +34,7 @@ args:
 
 - `path`: ruta al array dentro de `result.data`; si la respuesta ya es un array, se puede omitir.
 - `item`: plantilla del título de cada elemento; sin `item` se usa el valor tal cual.
+- `format`: `line` corta en la primera línea (útil para mensajes de commit); `short` recorta a 7 caracteres.
 - `datePath`: ruta de la fecha dentro de cada elemento. Se pinta en relativo, junto al `subtitle` (`anteayer · jaminsmoke`); si falta o no es una fecha válida, no se muestra.
 - `subtitle`: plantilla de la segunda línea, opcional.
 - `link`: plantilla de la URL de cada elemento.

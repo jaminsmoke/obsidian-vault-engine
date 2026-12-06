@@ -8,30 +8,118 @@ tags:
 # 🔌 Composio para Obsidian
 
 > [!summary] Puente entre Obsidian y tus apps
-> Plugin local que usa la API v3.1 de Composio para listar y ejecutar tools, con la API key cifrada.
+> Plugin local que usa la API v3.1 de Composio para listar y ejecutar tools, con la API key cifrada. Esta bóveda es su documentación viva y su banco de pruebas.
 
-## Qué hay hecho
+`composio: tool=GITHUB_GET_THE_AUTHENTICATED_USER path=avatar_url format=image width=40 height=40` **`composio: tool=GITHUB_GET_THE_AUTHENTICATED_USER path=name`** · @`composio: tool=GITHUB_GET_THE_AUTHENTICATED_USER path=login`
+
+Repo en desarrollo: **`jaminsmoke/obsidian-composio-tools`**. El código vive en `src/`, la documentación en `Documentación/` y las pruebas se ejecutan con `bun test`.
+
+## Repositorio
+
+```composio
+type: fields
+tool: GITHUB_GET_A_REPOSITORY
+label: obsidian-composio-tools
+refresh: open
+ttl: 300
+props:
+  - path: full_name
+    label: Repositorio
+    format: link
+    hrefPath: html_url
+  - path: description
+    label: Descripción
+  - path: stargazers_count
+    label: Estrellas
+    format: number
+    decimals: 0
+  - path: forks_count
+    label: Forks
+    format: number
+    decimals: 0
+  - path: open_issues_count
+    label: Issues abiertos
+    format: number
+    decimals: 0
+  - path: default_branch
+    label: Rama por defecto
+  - path: pushed_at
+    label: Último push
+    format: relative
+  - path: visibility
+    label: Visibilidad
+args:
+  owner: jaminsmoke
+  repo: obsidian-composio-tools
+```
+
+## Últimos commits
+
+```composio
+type: timeline
+tool: GITHUB_LIST_COMMITS
+path: commits
+label: Actividad del repositorio
+item: "{{commit.message}}"
+format: line
+subtitle: "{{author.login}}"
+datePath: commit.author.date
+link: "{{html_url}}"
+limit: 5
+empty: Sin commits.
+refresh: open
+ttl: 120
+args:
+  owner: jaminsmoke
+  repo: obsidian-composio-tools
+  per_page: 5
+```
+
+## Releases
+
+```composio
+type: table
+tool: GITHUB_LIST_RELEASES
+path: details
+label: Versiones publicadas
+link: "{{html_url}}"
+limit: 5
+empty: Sin releases.
+refresh: open
+ttl: 300
+columns:
+  - label: Etiqueta
+    path: tag_name
+    link: true
+  - label: Nombre
+    path: name
+  - label: Publicada
+    path: published_at
+    format: relative
+args:
+  owner: jaminsmoke
+  repo: obsidian-composio-tools
+  per_page: 5
+```
+
+## Qué hace el plugin
 
 - Panel lateral con tools agrupadas por app, lectura/escritura y función.
 - Pestaña **Conexiones** con estado de cada app y Connect Link.
 - Caché en disco del catálogo y de las tools para abrir sin esperar a la red.
 - Búsqueda y formulario generado desde el schema.
-- Ejecución y resultado; botón para insertarlo en la nota.
-- Conexión de apps con Connect Link.
+- Nueve tipos de bloque para pintar datos de tools dentro de las notas.
+- Escritura protegida por permiso global y confirmación.
 - API key cifrada con `safeStorage` (DPAPI en Windows).
-- Proyecto `obsidian_plugin_composio`, user ID `jorgemd`.
-- GitHub conectado como `jaminsmoke`.
 
-## Bloques y herramientas
-
-- [[Bloques]] — tipos de bloque, variables y caché.
-- [[Herramientas]] — fichas de tools por app.
-- [[GitHub]] — perfil, repositorios y acciones.
-
-## Enlaces
+## Documentación
 
 - [[Documentación]] — índice de uso, bloques, desarrollo y seguridad.
-- [[Panel y uso]]
-- [[Desarrollo]]
-- [[Seguridad]]
-- [[Agents]] — accesos del agente: MCP y CLI.
+- [[Bloques]] — tipos de bloque, variables y caché.
+- [[Herramientas]] — fichas de tools por app.
+- [[GitHub]] — fichas de GitHub.
+- [[Escritura]] — estado y roadmap de las tools de escritura.
+- [[Panel y uso]] — panel, conexiones y ejecución.
+- [[Desarrollo]] — arquitectura y publicación.
+- [[Seguridad]] — API key, permisos y escritura.
+- [[Agents]] — cómo trabajan los agentes con la bóveda.

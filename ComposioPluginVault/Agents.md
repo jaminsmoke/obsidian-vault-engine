@@ -6,31 +6,33 @@ tags:
 
 # 🤖 Agents
 
-> [!summary] Dos vías de acceso
-> Un agente puede trabajar sobre la bóveda por **MCP** (Local REST API) o por el **CLI** oficial `obsidian`. Las dos necesitan Obsidian abierto; el CLI además necesita `vault=<nombre>` cuando hay más de una bóveda.
+> [!success] Regla: CLI primero
+> El **CLI oficial de Obsidian** es la opción preferida para casi todo: leer y escribir notas, buscar, ejecutar comandos, inspeccionar la interfaz, hacer capturas y revisar el resultado. Funciona en segundo plano, sin traer la ventana al frente ni simular clics.
+>
+> El **MCP local** (Local REST API) queda como alternativa estructurada para contenido, escritura con concurrencia y eventos. No hace falta para revisiones visuales.
 
-## Legends
+## Capacidades
 
-| Capacidad | MCP | CLI |
+| Capacidad | CLI `obsidian` | MCP |
 | --- | --- | --- |
-| Leer / escribir notas | `vault_read`, `vault_write`, `vault_append` | `read`, `create`, `append`, `prepend` |
-| Editar por sección | `vault_patch` (heading, bloque, frontmatter, `ifMatch`) | `append heading=`, `property:set` |
-| Buscar | `search_simple`, `search_query` (JsonLogic) | `search`, `search:context` |
-| Inventario | `vault_list`, `tag_list` | `files`, `folders`, `tags`, `outline` |
-| Mover / copiar / borrar | `vault_move`, `vault_copy`, `vault_delete` | `move`, `rename`, `delete` |
-| Comandos y UI | `command_list`, `command_execute`, `open_file` | `commands`, `command id=`, `open`, `tabs` |
-| Adjuntos | `vault_read_binary`, `vault_get_upload_url` | `files ext=`, `file` |
-| Ajustes del vault | — | `plugins`, `themes`, `snippets`, `properties` |
-| Historial y sync | — | `history:*`, `sync:*`, `diff` |
-| Ver la interfaz | — | `dev:screenshot`, `dev:dom`, `dev:css`, `dev:console`, `eval` |
-| Eventos en vivo | `events_get_listener_url` (SSE) | — |
+| Leer / escribir notas | `read`, `create`, `append`, `prepend` | `vault_read`, `vault_write`, `vault_append` |
+| Editar por sección | `append heading=`, `property:set` | `vault_patch` (heading, bloque, frontmatter, `ifMatch`) |
+| Buscar | `search`, `search:context` | `search_simple`, `search_query` (JsonLogic) |
+| Inventario | `files`, `folders`, `tags`, `outline` | `vault_list`, `tag_list` |
+| Mover / copiar / borrar | `move`, `rename`, `delete` | `vault_move`, `vault_copy`, `vault_delete` |
+| Comandos y UI | `commands`, `command id=`, `open`, `tabs` | `command_list`, `command_execute`, `open_file` |
+| Adjuntos | `files ext=`, `file` | `vault_read_binary`, `vault_get_upload_url` |
+| Ajustes del vault | `plugins`, `themes`, `snippets`, `properties` | — |
+| Historial y sync | `history:*`, `sync:*`, `diff` | — |
+| Revisión visual | `dev:screenshot`, `dev:dom`, `dev:css`, `dev:console`, `dev:errors`, `eval` | — |
+| Eventos en vivo | — | `events_get_listener_url` (SSE) |
 
 ## En corto
 
-- **MCP**: 20 tools, estructuradas y con concurrencia optimista; ideal para leer, parchear y escuchar cambios.
-- **CLI**: cubre más superficie (plugins, temas, sync, historial, tareas, bases) y permite inspeccionar y fotografiar la interfaz.
-- En la práctica: MCP para el contenido, CLI para el entorno.
-- `dev:screenshot` sí funciona: escribe en `%TEMP%` e imprime la ruta (con un detalle tramposo, ver abajo).
+- **CLI oficial**: vía principal. Cubre contenido, búsqueda, comandos, ajustes, historial, sync, consola, DOM, CSS, capturas y `eval`.
+- **MCP**: segunda vía. Útil para lecturas estructuradas, parches con `ifMatch` y escuchar cambios; no sustituye al CLI para revisar la interfaz.
+- Las dos necesitan Obsidian abierto. El CLI acepta `vault=<nombre>` cuando hay más de una bóveda.
+- Para una revisión visual, usa el CLI en segundo plano y evita scripts de PowerShell que activen o minimicen ventanas.
 
 ## Cómo funciona (probado)
 
@@ -43,6 +45,7 @@ tags:
 - `eval` devuelve `=> <json>` y es fiable para consultar `app` (notas, vista activa, workspace).
 - `dev:screenshot` escribe en `%TEMP%` como `obsidian-screenshot-<n>.png`, donde `<n>` lleva **espacios duros (U+00A0)** como separador de miles. La opción `path=` se ignora: hay que copiar con glob, no con la ruta impresa.
 - `dev:dom` devuelve vacío, aunque `dev:errors` y `dev:console` sí responden.
+- `dev:console` y `dev:errors` sirven para comprobar que un bloque no dejó errores tras renderizar.
 
 ### MCP
 
@@ -50,6 +53,31 @@ tags:
 - `vault_patch` acepta `ifMatch` para no pisar cambios ajenos; es la vía buena para editar por sección.
 - `search_query` evalúa JsonLogic sobre frontmatter, tags y `stat`.
 - Requiere Obsidian abierto, igual que el CLI.
+
+## Revisiones visuales
+
+Secuencia preferida, sin traer la ventana al frente ni usar el ratón:
+
+```bash
+# 1. Abrir la nota que se quiere revisar (mejor en pestaña nueva)
+obsidian vault=ComposioPluginVault open file=Inicio newtab
+
+# 2. Esperar a que rendericen los bloques y capturar desde Obsidian
+obsidian vault=ComposioPluginVault dev:screenshot
+
+# 3. Copiar la captura más reciente
+cp "$(ls -t /c/Users/<usuario>/AppData/Local/Temp/obsidian-screenshot-*.png | head -1)" .tmp-visual/inicio.png
+```
+
+Para comprobar un elemento concreto sin captura:
+
+```bash
+obsidian vault=ComposioPluginVault dev:dom selector=".composio-block" total
+obsidian vault=ComposioPluginVault dev:console level=error limit=20
+obsidian vault=ComposioPluginVault eval code="app.workspace.activeLeaf?.view?.getViewType()"
+```
+
+Si no hace falta abrir otra nota, `dev:screenshot` captura la vista actual y no cambia la navegación. Para revisar una nota distinta, usa `newtab` y cierra la pestaña al terminar.
 
 ## Recetas
 
@@ -60,9 +88,10 @@ obsidian vault=ComposioPluginVault search query="MCP" limit=5
 obsidian vault=ComposioPluginVault eval code="app.vault.getMarkdownFiles().length"
 
 # añadir dentro de una sección
-obsidian vault=ComposioPluginVault append file=Agents content="- nota" heading="Legends"
+obsidian vault=ComposioPluginVault append file=Agents content="- nota" heading="En corto"
 
 # captura: copiar la más reciente, no la ruta impresa
+obsidian vault=ComposioPluginVault dev:screenshot
 cp "$(ls -t /c/Users/<usuario>/AppData/Local/Temp/obsidian-screenshot-*.png | head -1)" shot.png
 ```
 
@@ -70,3 +99,4 @@ cp "$(ls -t /c/Users/<usuario>/AppData/Local/Temp/obsidian-screenshot-*.png | he
 
 - [[Panel y uso]] — configuración del MCP local.
 - [[Seguridad]] — token y certificado.
+- [[Desarrollo]] — flujo de trabajo y publicación.
