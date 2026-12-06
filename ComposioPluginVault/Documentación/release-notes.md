@@ -2,6 +2,12 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.17
+
+- 9 lecturas cerradas como parciales con el motivo concreto: `GITHUB_LIST_SPONSORABLES` necesita `read:org`; las dos campañas requieren propietario/security manager y `security_events`; las 6 de Classroom están retiradas desde el 28 de agosto de 2026.
+- Patrocinios queda con 1 lectura parcial y 5 escrituras pendientes; Campañas con 2 parciales y 3 escrituras; Classroom con sus 6 lecturas cerradas.
+- Catálogo: 132 completadas, 35 parciales y 1.165 sin integrar; 246 bloques `composio` y 0 errores de YAML.
+
 ## 0.4.16
 
 - 7 lecturas de **Actividad y feeds** completadas: hilo de notificaciones, feeds, discusión de repositorio y eventos públicos, de red, de usuario y recibidos.
