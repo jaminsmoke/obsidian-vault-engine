@@ -44,3 +44,4 @@ args:
   per_page: 10
 ```
 
+Para comentar en un PR, usa [[Comentario]].

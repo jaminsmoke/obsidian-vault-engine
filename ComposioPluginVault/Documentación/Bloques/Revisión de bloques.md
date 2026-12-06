@@ -8,44 +8,68 @@ tags:
 
 Parte de [[Bloques]].
 
-> [!summary] Estado de la documentación
-> Revisión contra `src/blocks/base.ts`, `values.ts`, `collections.ts`, `actions.ts` y `factory.ts` el 6 de diciembre de 2026. Los nueve tipos y las variables están documentados; los ejemplos viven en las fichas de [[Herramientas]].
+> [!success] Estado: sin tareas abiertas
+> Revisión contra `src/blocks/base.ts`, `values.ts`, `collections.ts`, `actions.ts` y `factory.ts` el 6 de diciembre de 2026. Los nueve tipos, el inline y las variables están implementados y documentados; los ejemplos viven en las fichas de [[Herramientas]].
+
+## Estado por tipo
+
+| Tipo | Nota | Estado |
+| --- | --- | --- |
+| `value` | [[Valores]] | ✅ Formatos, imagen, badge, enlace, JSON, `plain`, `args` y refresco |
+| `fields` | [[Campos]] | ✅ Varios campos por llamada, `template`, `relative` e imagen |
+| `list` | [[Listas]] | ✅ Plantilla, subtítulo, enlace, límite y lista vacía |
+| `table` | [[Tablas]] | ✅ Columnas, formatos, enlaces y booleanos |
+| `chart` | [[Gráficos]] | ✅ Barras y línea, `labelPath`/`valuePath` |
+| `timeline` | [[Cronologías]] | ✅ Fecha relativa, subtítulo y enlace |
+| `button` | [[Botones]] | ✅ Lectura/escritura, confirmación, `insert`, `id` y copiar |
+| `actions` | [[Acciones]] | ✅ Varios botones con resultado y copiar compartidos |
+| `form` | [[Formularios]] | ✅ Campos de texto, número, fecha, select y checkbox |
+
+La variante [[Inline]] se pinta en Live Preview y lectura, con `args.*`.
 
 ## Completado
 
-- [[Valores]]: `args`, imagen/avatar con tamaño configurable, `plain` sin tarjeta, número con decimales, fecha, booleano, enlace con `hrefPath`, `list` con `item`, `json` y `map`.
-- [[Inline]]: variante `composio:` en Live Preview y lectura, con argumentos `args.*` (`args.owner=...`, booleanos y números inferidos).
-- [[Campos]]: `args`, rutas anidadas, `template`, `relative` y un ejemplo de repositorio.
-- [[Listas]]: `args`, ejemplo de issues filtrados, `path` opcional, límites y lista vacía.
+- [[Valores]]: `args`, imagen/avatar con tamaño configurable, `plain`, número con decimales, fecha, relativo, booleano, enlace con `hrefPath`, `list` con `item`, `json`, `short`, `line` y `map`.
+- [[Inline]]: `composio:` en Live Preview y lectura, con argumentos `args.*` (booleanos y números inferidos) y caché por tool y argumentos.
+- [[Campos]]: `args`, rutas anidadas, `template`, `relative`, `image` y ejemplo de repositorio.
+- [[Listas]]: `args`, issues filtrados, `path` opcional, límites, lista vacía y enlaces.
 - [[Gráficos]]: `chart` en barras y línea, `labelPath`/`valuePath`, `item` como etiqueta y elementos no numéricos ignorados.
-- [[Cronologías]]: `timeline` con `datePath` en relativo, `item`, `subtitle` y `link`, sin reordenar la lista.
-- [[Tablas]]: `args`, `relative`, ejemplo de commits y tabla sin enlaces.
-- [[Botones]]: `description`, lectura, inserción, `result: notice`, `variant: danger` y encadenado con `{{value:id}}`.
-- [[Acciones]]: ejemplo mixto de lectura/escritura y campos propios de cada botón.
-- [[Formularios]]: `label`, `description`, tipos de campo, `default`, `result`, `insert`, `id` y confirmación de escritura.
-- [[Variables]]: alcance limitado a `args`, frontmatter, fecha, selección, variable desconocida y `value:id`.
-- [[Botones]], [[Acciones]] y [[Formularios]]: botón de copiar en el resultado y `result: notice` sin pintar en línea.
+- [[Cronologías]]: `timeline` con `datePath` en relativo, `item`, `subtitle` y `link`.
+- [[Tablas]]: `args`, `relative`, commits y tabla sin enlaces.
+- [[Botones]]: `description`, lectura, inserción, `result: notice`, `variant: danger`, `{{value:id}}` y copiar.
+- [[Acciones]]: mezcla de lectura/escritura, campos por botón y copiar.
+- [[Formularios]]: `label`, `description`, tipos de campo, `default`, `result`, `insert`, `id` y confirmación.
+- [[Variables]]: `args`, frontmatter, fecha, selección, variable desconocida y `value:id`.
+- [[Refresco y caché]]: modo `open` por defecto, alcance de `refresh`, `interval` con `ttl: 0`, `manual` con `ttl` y caché en memoria.
+- [[Herramientas]]: cada ficha es un ejemplo completo con tools, bloques compatibles y limitaciones; GitHub queda cubierto de Usuario a Actividad, incluido [[Comentario]].
 
-## Pendiente por nota
+## Verificación
 
-### Refresco y caché
+Comprobado en Obsidian, no solo en compilación:
 
-- Completado: modo por defecto (`open`), alcance de `refresh` en `value`, `fields`, `list` y `table`, ejemplos con `interval` + `ttl: 0` y `manual` + `ttl`, y caché en memoria separada de las cachés en disco.
+- Inline con `args.*`: estrellas de un repositorio concreto.
+- `chart`: barras con valores reales y cifras formateadas.
+- `timeline`: commits con enlace, fecha relativa y autor en una línea.
+- Copiar: aviso «Resultado copiado.» y JSON en el portapapeles.
+- Canvas: los nodos de archivo abren [[Revisión de bloques]] y [[Bloques]].
+- Las menciones a `` `composio:` `` sin opciones ya no muestran error.
 
-### Ejemplos por herramienta
+## Descartados
 
-- Completado: el recetario genérico se eliminó; cada ficha de [[Herramientas]] es un ejemplo completo con su tool, los bloques compatibles y las limitaciones. `fields`, `table`, `form`, `insert`, `result: notice`, variables de nota y formatos `number`, `date`, `boolean`, `json` y `list` quedan cubiertos en GitHub.
+- **Pestañas/acordeón** para agrupar bloques: añade complejidad de estado sin aportar frente a una nota bien organizada.
+- **Base (`.base`)** para esta revisión: exigiría propiedades en cada nota y es una tabla; el roadmap se lee mejor como lista en markdown más el canvas.
 
-## Tipos que faltan
+## Limitaciones asumidas
 
-- **Pestañas/acordeón** para agrupar bloques: descartado por ahora; añade complejidad de estado.
+No son tareas pendientes; son decisiones de diseño:
 
-## Prioridad sugerida
-
-1. Nada pendiente de implementar: argumentos inline y timeline ya están en completado.
+- **Live Preview** solo renderiza los bloques visibles al hacer scroll; los de fuera de pantalla se cargan al hacerse visibles.
+- **Inline** no resuelve variables ni acepta `refresh`/`ttl`; los `args.*` son literales, planos y sin espacios.
+- **`id` en colecciones** guarda el número de elementos; en `value`/`fields`, el texto mostrado.
+- **Timeline** no reordena: pinta en el orden que devuelve la tool.
 
 ## Formato de esta revisión
 
 - Esta nota es la fuente de verdad: buscable, enlazable y versionable en git.
-- `Revisión de bloques.canvas` es el tablero visual del mismo estado, para ver completado, candidatos, descartados y limitaciones de un vistazo.
-- No se usa una Base (`.base`): exigiría propiedades en cada nota y es una tabla; para un roadmap, la lista en markdown más el canvas es más clara.
+- `Revisión de bloques.canvas` es el tablero visual del mismo estado: completado, descartados y limitaciones.
+- No se usa una Base (`.base`): para un roadmap, la lista en markdown más el canvas es más clara.

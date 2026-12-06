@@ -54,7 +54,7 @@ No hay un recetario genérico: cada ejemplo vive en la ficha de su herramienta, 
 
 ## Revisión
 
-- [[Revisión de bloques]] — qué ejemplos y opciones faltan, y tipos candidatos. Tablero visual: `Revisión de bloques.canvas`.
+- [[Revisión de bloques]] — estado completo, descartados y limitaciones. Tablero visual: `Revisión de bloques.canvas`.
 
 ## Añadir un tipo
 

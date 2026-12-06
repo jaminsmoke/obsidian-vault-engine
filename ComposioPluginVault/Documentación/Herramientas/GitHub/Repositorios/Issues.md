@@ -65,5 +65,7 @@ args:
   per_page: 10
 ```
 
+Para responder en un issue, usa [[Comentario]].
+
 ---
 ← [[GitHub]] · [[Repositorio]] →

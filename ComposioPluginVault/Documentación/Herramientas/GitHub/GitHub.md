@@ -27,6 +27,7 @@ tags:
 - [[Pull requests]] — `GITHUB_LIST_PULL_REQUESTS`: `table` con estado, autor y fecha.
 - [[Commits]] — `GITHUB_LIST_COMMITS`: `table` con SHA corto, mensaje y fecha.
 - [[Crear pull request]] — `GITHUB_CREATE_A_PULL_REQUEST`: `form` de escritura.
+- [[Comentario]] — `GITHUB_CREATE_AN_ISSUE_COMMENT`: `form` y `button` para comentar en issues y PRs.
 
 ## Acciones
 
@@ -44,10 +45,6 @@ tags:
 - `GITHUB_GET_THE_AUTHENTICATED_USER`
 - `GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER`
 - `GITHUB_CREATE_AN_ISSUE` (escritura, requiere permiso y confirmación)
-
-## Pendiente
-
-- Comentario en issue o PR: `GITHUB_CREATE_AN_ISSUE_COMMENT` (escritura). Cuando se documente, irá en [[Issues]] o [[Pull requests]] como ejemplo completo.
 
 ## Conexión
 
