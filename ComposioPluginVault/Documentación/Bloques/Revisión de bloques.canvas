@@ -1,80 +1,116 @@
 {
-  "nodes": [
-    {
-      "id": "titulo",
-      "type": "text",
-      "text": "## 🔎 Revisión de bloques\n\nTablero visual. La fuente de verdad es la nota [[Revisión de bloques]] (buscable y versionable en git); este canvas solo ordena el estado de un vistazo.",
-      "x": 0,
-      "y": 0,
-      "width": 560,
-      "height": 140,
-      "color": "#6d9eeb"
-    },
-    {
-      "id": "nota-revision",
-      "type": "file",
-      "file": "ComposioPluginVault/Documentación/Bloques/Revisión de bloques.md",
-      "x": 0,
-      "y": 180,
-      "width": 560,
-      "height": 320
-    },
-    {
-      "id": "nota-bloques",
-      "type": "file",
-      "file": "ComposioPluginVault/Documentación/Bloques/Bloques.md",
-      "x": 0,
-      "y": 540,
-      "width": 560,
-      "height": 320
-    },
-    {
-      "id": "completado",
-      "type": "text",
-      "text": "## ✅ Completado\n\n- 8 tipos: `value`, `fields`, `list`, `table`, `chart`, `button`, `actions`, `form`\n- Inline `composio:` en Live Preview y lectura, **con `args.*`**\n- `chart` en barras y línea\n- Botón de copiar en resultados\n- `result: notice` sin pintar en línea\n- Formatos unificados en todos los bloques\n- Fichas de herramientas como ejemplos completos",
-      "x": 620,
-      "y": 0,
-      "width": 460,
-      "height": 360,
-      "color": "#7bc47f"
-    },
-    {
-      "id": "candidatos",
-      "type": "text",
-      "text": "## 🧭 Candidatos (solo con caso de uso)\n\n- **Timeline** para actividad con fechas: `list` con subtítulo ya cubre casi todo; solo si aparece una necesidad clara.",
-      "x": 620,
-      "y": 400,
-      "width": 460,
-      "height": 180,
-      "color": "#e6c229"
-    },
-    {
-      "id": "descartados",
-      "type": "text",
-      "text": "## 🚫 Descartados\n\n- **Pestañas/acordeón** para agrupar bloques: añade complejidad de estado sin aportar frente a una nota bien organizada.\n- **Base (`.base`)** para la revisión: exigiría propiedades en cada nota y es una tabla; el roadmap se lee mejor como lista en markdown + este tablero.",
-      "x": 620,
-      "y": 620,
-      "width": 460,
-      "height": 240,
-      "color": "#e07856"
-    },
-    {
-      "id": "limitaciones",
-      "type": "text",
-      "text": "## ⚠️ Limitaciones conocidas\n\n- Live Preview: los bloques fuera de pantalla se cargan al hacerse visibles.\n- Inline: sin variables ni `refresh`/`ttl`; los `args.*` son literales y planos.\n- `id` en colecciones guarda el número de elementos; en `value`/`fields`, el texto mostrado.",
-      "x": 1120,
-      "y": 0,
-      "width": 460,
-      "height": 360,
-      "color": "#9e9e9e"
-    }
-  ],
-  "edges": [
-    { "id": "e1", "fromNode": "titulo", "toNode": "nota-revision", "fromSide": "bottom", "toSide": "top" },
-    { "id": "e2", "fromNode": "titulo", "toNode": "completado", "fromSide": "right", "toSide": "left" },
-    { "id": "e3", "fromNode": "nota-revision", "toNode": "nota-bloques", "fromSide": "bottom", "toSide": "top" },
-    { "id": "e4", "fromNode": "completado", "toNode": "candidatos", "fromSide": "bottom", "toSide": "top" },
-    { "id": "e5", "fromNode": "candidatos", "toNode": "descartados", "fromSide": "bottom", "toSide": "top" },
-    { "id": "e6", "fromNode": "titulo", "toNode": "limitaciones", "fromSide": "right", "toSide": "left" }
-  ]
+	"nodes": [
+		{
+			"id": "titulo",
+			"type": "text",
+			"text": "## 🔎 Revisión de bloques\n\nTablero visual. La fuente de verdad es la nota [[Revisión de bloques]] (buscable y versionable en git); este canvas solo ordena el estado de un vistazo.",
+			"x": 0,
+			"y": 0,
+			"width": 560,
+			"height": 140,
+			"color": "#6d9eeb"
+		},
+		{
+			"id": "nota-revision",
+			"type": "file",
+			"file": "Documentación/Bloques/Revisión de bloques.md",
+			"x": 0,
+			"y": 180,
+			"width": 560,
+			"height": 320
+		},
+		{
+			"id": "nota-bloques",
+			"type": "file",
+			"file": "Documentación/Bloques/Bloques.md",
+			"x": 0,
+			"y": 540,
+			"width": 560,
+			"height": 320
+		},
+		{
+			"id": "completado",
+			"type": "text",
+			"text": "## ✅ Completado\n\n- 8 tipos: `value`, `fields`, `list`, `table`, `chart`, `button`, `actions`, `form`\n- Inline `composio:` en Live Preview y lectura, **con `args.*`**\n- `chart` en barras y línea\n- Botón de copiar en resultados\n- `result: notice` sin pintar en línea\n- Formatos unificados en todos los bloques\n- Fichas de herramientas como ejemplos completos",
+			"x": 620,
+			"y": 0,
+			"width": 460,
+			"height": 430,
+			"color": "#7bc47f"
+		},
+		{
+			"id": "candidatos",
+			"type": "text",
+			"text": "## 🧭 Candidatos (solo con caso de uso)\n\n- **Timeline** para actividad con fechas: `list` con subtítulo ya cubre casi todo; solo si aparece una necesidad clara.",
+			"x": 620,
+			"y": 400,
+			"width": 460,
+			"height": 230,
+			"color": "#e6c229"
+		},
+		{
+			"id": "descartados",
+			"type": "text",
+			"text": "## 🚫 Descartados\n\n- **Pestañas/acordeón** para agrupar bloques: añade complejidad de estado sin aportar frente a una nota bien organizada.\n- **Base (`.base`)** para la revisión: exigiría propiedades en cada nota y es una tabla; el roadmap se lee mejor como lista en markdown + este tablero.",
+			"x": 620,
+			"y": 620,
+			"width": 460,
+			"height": 310,
+			"color": "#e07856"
+		},
+		{
+			"id": "limitaciones",
+			"type": "text",
+			"text": "## ⚠️ Limitaciones conocidas\n\n- Live Preview: los bloques fuera de pantalla se cargan al hacerse visibles.\n- Inline: sin variables ni `refresh`/`ttl`; los `args.*` son literales y planos.\n- `id` en colecciones guarda el número de elementos; en `value`/`fields`, el texto mostrado.",
+			"x": 1120,
+			"y": 0,
+			"width": 460,
+			"height": 430,
+			"color": "#9e9e9e"
+		}
+	],
+	"edges": [
+		{
+			"id": "e1",
+			"fromNode": "titulo",
+			"toNode": "nota-revision",
+			"fromSide": "bottom",
+			"toSide": "top"
+		},
+		{
+			"id": "e2",
+			"fromNode": "titulo",
+			"toNode": "completado",
+			"fromSide": "right",
+			"toSide": "left"
+		},
+		{
+			"id": "e3",
+			"fromNode": "nota-revision",
+			"toNode": "nota-bloques",
+			"fromSide": "bottom",
+			"toSide": "top"
+		},
+		{
+			"id": "e4",
+			"fromNode": "completado",
+			"toNode": "candidatos",
+			"fromSide": "bottom",
+			"toSide": "top"
+		},
+		{
+			"id": "e5",
+			"fromNode": "candidatos",
+			"toNode": "descartados",
+			"fromSide": "bottom",
+			"toSide": "top"
+		},
+		{
+			"id": "e6",
+			"fromNode": "completado",
+			"toNode": "limitaciones",
+			"fromSide": "right",
+			"toSide": "left"
+		}
+	]
 }
