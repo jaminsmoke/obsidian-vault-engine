@@ -2,6 +2,13 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.20
+
+- 33 lecturas de **Repositorios** completadas con datos reales: búsqueda, metadatos, lenguajes, métricas, forks, contribuidores, eventos, etiquetas, secretos/variables y plantillas.
+- 12 lecturas quedan parciales por rulesets, secretos o custom properties inexistentes, instalaciones de Apps y permisos de administración.
+- Las lecturas de la familia están cerradas; quedan 16 fichas de escritura.
+- Catálogo: 225 completadas, 93 parciales y 1.014 sin integrar; 339 bloques `composio` y 0 errores de YAML.
+
 ## 0.4.19
 
 - 52 escrituras de **Organizaciones** documentadas con formulario, confirmación y advertencia de permisos; no se ejecutó ninguna.
