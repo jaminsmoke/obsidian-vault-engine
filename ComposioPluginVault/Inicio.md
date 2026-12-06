@@ -120,7 +120,7 @@ args:
 
 - [[Documentación]] — índice de uso, bloques, desarrollo y seguridad.
 - [[Bloques]] — tipos de bloque, variables y caché.
-- [[Herramientas]] — fichas de tools por app.
+- [[Conexiones]] — apps conectadas y sus fichas de tools.
 - [[GitHub]] — fichas de GitHub.
 - [[Catálogo.base|Catálogo de tools de GitHub]] — cobertura de las 1.332 tools.
 - [[Escritura]] — estado y roadmap de las tools de escritura.

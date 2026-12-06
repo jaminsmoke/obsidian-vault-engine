@@ -45,7 +45,7 @@ Las notas se agrupan por familia, en una carpeta cada una:
 
 ## Ejemplos
 
-No hay un recetario genérico: cada ejemplo vive en la ficha de su herramienta, en [[Herramientas]]. Por ejemplo, [[Perfil]] para `value` e inline, [[Repositorios]] para `list`, [[Repositorio]] para `fields` y [[Crear pull request]] para `form`.
+No hay un recetario genérico: cada ejemplo vive en la ficha de su herramienta, en [[Conexiones]]. Por ejemplo, [[Perfil]] para `value` e inline, [[Repositorios]] para `list`, [[Repositorio]] para `fields` y [[Crear pull request]] para `form`.
 
 ## Presentación
 
@@ -58,4 +58,4 @@ No hay un recetario genérico: cada ejemplo vive en la ficha de su herramienta, 
 
 ## Añadir un tipo
 
-El código se divide por familias en `src/blocks/`: `values.ts` para `value` y `fields`, `collections.ts` para `list`, `table`, `chart` y `timeline`, y `actions.ts` para `button`, `actions` y `form`. La lógica compartida está en `base.ts` y `factory.ts` elige la clase según `type`. La documentación sigue la misma organización en esta carpeta. Para una tool concreta, la ficha va en [[Herramientas]].
+El código se divide por familias en `src/blocks/`: `values.ts` para `value` y `fields`, `collections.ts` para `list`, `table`, `chart` y `timeline`, y `actions.ts` para `button`, `actions` y `form`. La lógica compartida está en `base.ts` y `factory.ts` elige la clase según `type`. La documentación sigue la misma organización en esta carpeta. Para una tool concreta, la ficha va en [[Conexiones]].

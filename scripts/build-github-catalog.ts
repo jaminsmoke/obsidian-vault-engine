@@ -24,7 +24,7 @@ type Coverage = {
 };
 
 const VAULT = "ComposioPluginVault";
-const GITHUB = join(VAULT, "Documentación/Desarrollo/Herramientas/GitHub");
+const GITHUB = join(VAULT, "Documentación/Desarrollo/Conexiones/GitHub");
 const OUT = join(GITHUB, "Catálogo");
 const BASE = join(GITHUB, "Catálogo.base");
 const CACHE = join(
@@ -109,7 +109,7 @@ function yamlString(value: string): string {
 function baseDefinition(): string {
   return `filters:
   and:
-    - file.inFolder("Documentación/Desarrollo/Herramientas/GitHub/Catálogo")
+    - file.inFolder("Documentación/Desarrollo/Conexiones/GitHub/Catálogo")
 properties:
   note.nombre:
     displayName: Herramienta
@@ -170,6 +170,20 @@ views:
     filters:
       and:
         - 'note.tipo == "escritura"'
+    order:
+      - file.name
+      - note.nombre
+      - note.familia
+      - note.estado
+      - note.ficha
+    sort:
+      - property: note.estado
+        direction: ASC
+  - type: table
+    name: Lectura
+    filters:
+      and:
+        - 'note.tipo == "lectura"'
     order:
       - file.name
       - note.nombre

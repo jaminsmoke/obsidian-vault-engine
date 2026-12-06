@@ -9,7 +9,7 @@ tags:
 Parte de [[Bloques]].
 
 > [!success] Estado: sin tareas abiertas
-> Revisión contra `src/blocks/base.ts`, `values.ts`, `collections.ts`, `actions.ts` y `factory.ts` el 6 de diciembre de 2026. Los nueve tipos, el inline y las variables están implementados y documentados; los ejemplos viven en las fichas de [[Herramientas]].
+> Revisión contra `src/blocks/base.ts`, `values.ts`, `collections.ts`, `actions.ts` y `factory.ts` el 6 de diciembre de 2026. Los nueve tipos, el inline y las variables están implementados y documentados; los ejemplos viven en las fichas de [[Conexiones]].
 
 ## Estado por tipo
 
@@ -41,7 +41,7 @@ La variante [[Inline]] se pinta en Live Preview y lectura, con `args.*`.
 - [[Formularios]]: `label`, `description`, tipos de campo, `default`, `result`, `insert`, `id` y confirmación.
 - [[Variables]]: `args`, frontmatter, fecha, selección, variable desconocida y `value:id`.
 - [[Refresco y caché]]: modo `open` por defecto, alcance de `refresh`, `interval` con `ttl: 0`, `manual` con `ttl` y caché en memoria.
-- [[Herramientas]]: cada ficha es un ejemplo completo con tools, bloques compatibles y limitaciones; GitHub queda cubierto de Usuario a Actividad, incluido [[Comentario]].
+- [[Conexiones]]: cada ficha es un ejemplo completo con tools, bloques compatibles y limitaciones; GitHub queda cubierto de Usuario a Actividad, incluido [[Comentario]].
 
 ## Verificación
 

@@ -21,6 +21,10 @@ tags:
 - **Parcial**: aparece en la documentación, pero aún no tiene ejemplo propio.
 - **Sin integrar**: todavía no está en ninguna ficha.
 
+## Herramientas
+
+Las fichas están en `Herramientas/`, organizadas por familia. El catálogo y esta ficha quedan fuera para no mezclar tools con índices.
+
 ## Usuario
 
 - [[Perfil]] — `GITHUB_GET_THE_AUTHENTICATED_USER`: login, nombre, avatar, bio, `value`, inline y botones.

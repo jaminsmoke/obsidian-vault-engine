@@ -44,6 +44,6 @@ El plugin está instalado en las dos. La key cifrada se copió con la bóveda; f
 ## Documentación de desarrollo
 
 - `Documentación/Desarrollo/Bloques/` — tipos de bloque, variables y revisión.
-- `Documentación/Desarrollo/Herramientas/` — fichas de tools por app.
+- `Documentación/Desarrollo/Conexiones/` — apps conectadas; cada una guarda sus fichas en `Herramientas/`.
 - `Documentación/Desarrollo/images/` — capturas usadas en la documentación.
 - `Paneles/` — páginas funcionales que usan los bloques, fuera de la documentación.

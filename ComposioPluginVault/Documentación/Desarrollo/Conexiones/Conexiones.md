@@ -3,20 +3,20 @@ tags:
   - composio
   - herramientas
 ---
-# 🧰 Herramientas
+# 🔌 Conexiones
 
-> [!summary] Tools de Composio por aplicación
+> [!summary] Apps conectadas y sus tools
 > Cada ficha es un ejemplo completo con una tool real y los [[Bloques]] que la usan. No hay un recetario genérico: el ejemplo vive en su ficha.
 
-## Aplicaciones
+## Conexiones
 
 - [[GitHub]] — usuario, repositorios, revisión, acciones y actividad.
 - [[Catálogo.base|Catálogo de GitHub]] — cobertura de las 1.332 tools.
 
 ## Cómo se organiza
 
-- Una carpeta por app: `Documentación/Desarrollo/Herramientas/<App>/`.
-- Dentro, una carpeta por familia: `Usuario/`, `Repositorios/`, `Revisión/`, `Acciones/`, `Actividad/`.
+- Una carpeta por conexión: `Documentación/Desarrollo/Conexiones/<App>/`.
+- Dentro, `Herramientas/` guarda una carpeta por familia: `Usuario/`, `Repositorios/`, `Revisión/`, `Acciones/`, `Actividad/`.
 - `<App>.md` es el índice de familias y enlaza sus fichas.
 - Cada ficha es un ejemplo completo: YAML `composio` listo para copiar, no solo la referencia de la tool.
 
@@ -35,8 +35,8 @@ tags:
 - [[Inline]]: solo lecturas simples, sin `refresh` ni `ttl`. Los argumentos van con `args.*` (`args.owner=...`); si no caben en una frase, usa el bloque normal.
 - `list` y `table` fallan si la respuesta no contiene un array en `path`.
 
-## Añadir una app
+## Añadir una conexión
 
-1. Crea `Documentación/Desarrollo/Herramientas/<App>/<App>.md` como índice de familias.
-2. Crea carpetas por familia y una ficha por tool o conjunto de tools afines, con ejemplo completo.
+1. Crea `Documentación/Desarrollo/Conexiones/<App>/<App>.md` como índice de familias.
+2. Dentro de `Herramientas/`, crea carpetas por familia y una ficha por tool o conjunto de tools afines, con ejemplo completo.
 3. Enlázala desde esta página.

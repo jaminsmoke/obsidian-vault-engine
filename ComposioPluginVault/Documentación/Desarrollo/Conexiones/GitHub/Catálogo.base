@@ -1,0 +1,97 @@
+filters:
+  and:
+    - file.inFolder("Documentación/Desarrollo/Conexiones/GitHub/Catálogo")
+properties:
+  note.nombre:
+    displayName: Herramienta
+  note.familia:
+    displayName: Familia
+  note.tipo:
+    displayName: Tipo
+  note.estado:
+    displayName: Estado
+  note.ficha:
+    displayName: Ficha
+views:
+  - type: table
+    name: Catálogo
+    order:
+      - file.name
+      - note.nombre
+      - note.familia
+      - note.tipo
+      - note.estado
+      - note.ficha
+    sort:
+      - property: note.familia
+        direction: ASC
+      - property: note.nombre
+        direction: ASC
+  - type: table
+    name: Completadas
+    filters:
+      and:
+        - 'note.estado == "completado"'
+    order:
+      - file.name
+      - note.nombre
+      - note.familia
+      - note.tipo
+      - note.ficha
+    sort:
+      - property: note.familia
+        direction: ASC
+  - type: table
+    name: Pendientes
+    filters:
+      and:
+        - 'note.estado != "completado"'
+    order:
+      - file.name
+      - note.nombre
+      - note.familia
+      - note.tipo
+      - note.estado
+      - note.ficha
+    sort:
+      - property: note.familia
+        direction: ASC
+  - type: table
+    name: Escritura
+    filters:
+      and:
+        - 'note.tipo == "escritura"'
+    order:
+      - file.name
+      - note.nombre
+      - note.familia
+      - note.estado
+      - note.ficha
+    sort:
+      - property: note.estado
+        direction: ASC
+  - type: table
+    name: Lectura
+    filters:
+      and:
+        - 'note.tipo == "lectura"'
+    order:
+      - file.name
+      - note.nombre
+      - note.familia
+      - note.estado
+      - note.ficha
+    sort:
+      - property: note.estado
+        direction: ASC
+  - type: table
+    name: Por familia
+    groupBy:
+      property: note.familia
+      direction: ASC
+    order:
+      - file.name
+      - note.nombre
+      - note.tipo
+      - note.estado
+      - note.ficha
