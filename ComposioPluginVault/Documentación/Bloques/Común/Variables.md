@@ -23,7 +23,7 @@ Parte de [[Bloques]].
 - `{{time}}` — hora local.
 - `{{datetime}}` — fecha y hora.
 - `{{frontmatter.clave}}` — propiedad del frontmatter; solo el primer nivel.
-- `{{value:id}}` — valor guardado por un bloque con `id`.
+- `{{value:id}}` — valor guardado por un bloque con `id`: el JSON completo de una acción o el campo indicado en `idPath`.
 
 ## Dónde se resuelven
 
@@ -52,6 +52,7 @@ type: button
 tool: GITHUB_GET_THE_AUTHENTICATED_USER
 label: Guardar perfil
 id: perfil
+idPath: login
 result: notice
 successMessage: Perfil guardado.
 ```
@@ -65,10 +66,10 @@ args:
   owner: jaminsmoke
   repo: Freemings
   title: Datos de mi perfil
-  body: "{{value:perfil}}"
+  body: "Mi perfil: {{value:perfil}}"
 ```
 
-`{{value:id}}` vive en la memoria de la sesión del plugin: se pierde al recargar Obsidian y no se comparte entre notas. `{{content}}` puede ser muy largo; para un issue suele ser suficiente, pero `{{body}}` o `{{selection}}` suelen dar un resultado más limpio.
+Con `idPath` guardas un solo campo (por ejemplo, el `id` de un comentario) y evitas pasar el JSON entero. `{{value:id}}` vive en la memoria de la sesión del plugin: se pierde al recargar Obsidian y no se comparte entre notas. `{{content}}` puede ser muy largo; para un issue suele ser suficiente, pero `{{body}}` o `{{selection}}` suelen dar un resultado más limpio.
 
 ---
 

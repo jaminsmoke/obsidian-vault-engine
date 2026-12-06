@@ -11,6 +11,7 @@ import type {
   ComposioTool,
 } from "../api/composio";
 import {
+  actionResultValue,
   asText,
   chartSeries,
   formatScalar,
@@ -22,6 +23,7 @@ import {
   safeHref,
 } from "./helpers";
 import {
+  executionErrorMessage,
   isExecutionFailed,
   type ComposioBlockConfig,
   type ComposioButtonConfig,
@@ -246,7 +248,7 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
     this.valueEl.removeClass("composio-block-error");
 
     if (isExecutionFailed(result)) {
-      this.renderError(result.error || "La tool devolvió un error.");
+      this.renderError(executionErrorMessage(result));
       return;
     }
 
@@ -332,7 +334,7 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
     this.valueEl.removeClass("composio-block-error");
 
     if (isExecutionFailed(result)) {
-      this.renderError(result.error || "La tool devolvió un error.");
+      this.renderError(executionErrorMessage(result));
       return;
     }
 
@@ -400,7 +402,7 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
     this.valueEl.removeClass("composio-block-error");
 
     if (isExecutionFailed(result)) {
-      this.renderError(result.error || "La tool devolvió un error.");
+      this.renderError(executionErrorMessage(result));
       return;
     }
 
@@ -468,7 +470,7 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
     this.valueEl.removeClass("composio-block-error");
 
     if (isExecutionFailed(result)) {
-      this.renderError(result.error || "La tool devolvió un error.");
+      this.renderError(executionErrorMessage(result));
       return;
     }
 
@@ -552,7 +554,7 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
     this.valueEl.removeClass("composio-block-error");
 
     if (isExecutionFailed(result)) {
-      this.renderError(result.error || "La tool devolvió un error.");
+      this.renderError(executionErrorMessage(result));
       return;
     }
 
@@ -619,7 +621,7 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
     this.valueEl.removeClass("composio-block-error");
 
     if (isExecutionFailed(result)) {
-      this.renderError(result.error || "La tool devolvió un error.");
+      this.renderError(executionErrorMessage(result));
       return;
     }
 
@@ -1044,7 +1046,7 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
     try {
       const result = await this.plugin.client.execute(tool.slug, args);
       if (isExecutionFailed(result)) {
-        const message = result.error || "La tool devolvió un error.";
+        const message = executionErrorMessage(result);
         resultEl.setText(message);
         resultEl.addClass("composio-block-error");
         new Notice(`Composio: ${message}`);
@@ -1059,7 +1061,11 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
           config.successMessage || `Composio: ${tool.name || tool.slug} ejecutada.`,
         );
       }
-      if (config.id) this.plugin.setBlockValue(config.id, pretty);
+      if (config.id)
+        this.plugin.setBlockValue(
+          config.id,
+          actionResultValue(result, config.idPath),
+        );
       if (config.insert) this.insertPayload(pretty, config);
     } catch (error) {
       const message = errorMessage(error);

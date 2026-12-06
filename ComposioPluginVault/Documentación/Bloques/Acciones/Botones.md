@@ -36,6 +36,7 @@ args:
 - `result`: `inline` pinta el resultado en la tarjeta; `notice` solo muestra el aviso y no pinta en línea; `both` hace las dos cosas.
 - `successMessage`: aviso personalizado para `notice`/`both`.
 - `id`: guarda el resultado para `{{value:id}}`.
+- `idPath`: ruta dentro del resultado que se guarda; sin ella se guarda el JSON completo. Con `idPath: id` guardas solo el identificador, útil para encadenar escritura y borrado.
 - `insert`: `cursor` o `end`.
 - `insertFormat`: `json` (bloque de código, por defecto) o `text`.
 
@@ -67,13 +68,14 @@ insertFormat: json
 
 ## Encadenar valores
 
-Un botón con `id` guarda su resultado; otro puede usarlo en `args` con `{{value:id}}`. Sirve para encadenar lectura y escritura sin copiar datos a mano.
+Un botón con `id` guarda su resultado; otro puede usarlo en `args` con `{{value:id}}`. Sirve para encadenar lectura y escritura sin copiar datos a mano. Si solo necesitas un campo, añade `idPath`.
 
 ```composio
 type: button
 tool: GITHUB_GET_THE_AUTHENTICATED_USER
 label: Guardar mi perfil
 id: perfil
+idPath: login
 result: notice
 successMessage: Perfil guardado en memoria.
 ```
@@ -87,12 +89,12 @@ args:
   owner: jaminsmoke
   repo: freemings
   title: Datos de mi perfil
-  body: "{{value:perfil}}"
+  body: "Mi perfil: {{value:perfil}}"
 ```
 
 ## Escritura
 
-Las tools con `createHint`, `updateHint` o `destructiveHint` están bloqueadas hasta activar **Permitir acciones de escritura** en Ajustes. Aun así, el bloque pide confirmación salvo que pongas `confirm: false`. Usa `variant: danger` para acciones destructivas.
+Las tools con `createHint`, `updateHint` o `destructiveHint` están bloqueadas hasta activar **Permitir acciones de escritura** en Ajustes. Aun así, el bloque pide confirmación salvo que pongas `confirm: false`. Usa `variant: danger` para acciones destructivas. Si la tool devuelve un error HTTP dentro de `data` (`status >= 400`), se pinta como error y no como resultado correcto.
 
 ---
 

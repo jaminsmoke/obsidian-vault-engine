@@ -31,6 +31,7 @@ export type ComposioValueProp = {
 
 export type ComposioButtonConfig = {
   id?: string;
+  idPath?: string;
   tool?: string;
   label?: string;
   description?: string;
@@ -76,5 +77,23 @@ export type ComposioBlockConfig = ComposioButtonConfig & {
 
 export function isExecutionFailed(result: ComposioExecutionResult): boolean {
   const type = result.result_type ?? result.resultType;
-  return type === "failed" || Boolean(result.error);
+  if (type === "failed" || Boolean(result.error)) return true;
+  const data = result.data;
+  return Boolean(
+    data &&
+      typeof data === "object" &&
+      typeof (data as { status?: unknown }).status === "number" &&
+      (data as { status: number }).status >= 400,
+  );
+}
+
+/** Mensaje legible para un fallo de ejecución o un error HTTP de la tool. */
+export function executionErrorMessage(result: ComposioExecutionResult): string {
+  if (result.error) return result.error;
+  const data = result.data;
+  if (data && typeof data === "object") {
+    const message = (data as { message?: unknown }).message;
+    if (typeof message === "string" && message.trim()) return message;
+  }
+  return "La tool devolvió un error.";
 }

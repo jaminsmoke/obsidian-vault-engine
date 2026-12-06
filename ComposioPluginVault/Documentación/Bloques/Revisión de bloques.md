@@ -21,7 +21,7 @@ Parte de [[Bloques]].
 | `table` | [[Tablas]] | ✅ Columnas, formatos, enlaces y booleanos |
 | `chart` | [[Gráficos]] | ✅ Barras y línea, `labelPath`/`valuePath` |
 | `timeline` | [[Cronologías]] | ✅ Fecha relativa, subtítulo y enlace |
-| `button` | [[Botones]] | ✅ Lectura/escritura, confirmación, `insert`, `id` y copiar |
+| `button` | [[Botones]] | ✅ Lectura/escritura, confirmación, `insert`, `id`, `idPath` y copiar |
 | `actions` | [[Acciones]] | ✅ Varios botones con resultado y copiar compartidos |
 | `form` | [[Formularios]] | ✅ Campos de texto, número, fecha, select y checkbox |
 
@@ -36,7 +36,7 @@ La variante [[Inline]] se pinta en Live Preview y lectura, con `args.*`.
 - [[Gráficos]]: `chart` en barras y línea, `labelPath`/`valuePath`, `item` como etiqueta y elementos no numéricos ignorados.
 - [[Cronologías]]: `timeline` con `datePath` en relativo, `item`, `subtitle` y `link`.
 - [[Tablas]]: `args`, `relative`, commits y tabla sin enlaces.
-- [[Botones]]: `description`, lectura, inserción, `result: notice`, `variant: danger`, `{{value:id}}` y copiar.
+- [[Botones]]: `description`, lectura, inserción, `result: notice`, `variant: danger`, `{{value:id}}`, `idPath` para guardar un campo del resultado y copiar.
 - [[Acciones]]: mezcla de lectura/escritura, campos por botón y copiar.
 - [[Formularios]]: `label`, `description`, tipos de campo, `default`, `result`, `insert`, `id` y confirmación.
 - [[Variables]]: `args`, frontmatter, fecha, selección, variable desconocida y `value:id`.
@@ -53,6 +53,7 @@ Comprobado en Obsidian, no solo en compilación:
 - Copiar: aviso «Resultado copiado.» y JSON en el portapapeles.
 - Canvas: los nodos de archivo abren [[Revisión de bloques]] y [[Bloques]].
 - Las menciones a `` `composio:` `` sin opciones ya no muestran error.
+- Escritura controlada: comentario creado y borrado en un repo privado, con `idPath`; el 404 posterior se pinta como error.
 
 ## Descartados
 
@@ -65,7 +66,7 @@ No son tareas pendientes; son decisiones de diseño:
 
 - **Live Preview** solo renderiza los bloques visibles al hacer scroll; los de fuera de pantalla se cargan al hacerse visibles.
 - **Inline** no resuelve variables ni acepta `refresh`/`ttl`; los `args.*` son literales, planos y sin espacios.
-- **`id` en colecciones** guarda el número de elementos; en `value`/`fields`, el texto mostrado.
+- **`id` en colecciones** guarda el número de elementos; en `value`/`fields`, el texto mostrado. En acciones guarda el JSON completo salvo que uses `idPath`.
 - **Timeline** no reordena: pinta en el orden que devuelve la tool.
 
 ## Formato de esta revisión

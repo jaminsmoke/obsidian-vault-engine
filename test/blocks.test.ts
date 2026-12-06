@@ -3,6 +3,7 @@ import { YAML } from "bun";
 import {
   asText,
   chartSeries,
+  actionResultValue,
   formatScalar,
   getByPath,
   isWriteTool,
@@ -12,6 +13,7 @@ import {
   safeHref,
   type ScalarOptions,
 } from "../src/blocks/helpers";
+import { executionErrorMessage, isExecutionFailed } from "../src/blocks/types";
 
 const parse = (text: string): unknown => YAML.parse(text);
 
@@ -178,6 +180,51 @@ describe("chartSeries", () => {
   });
 });
 
+
+
+
+
+describe("executionErrorMessage", () => {
+  test("usa el message de GitHub", () => {
+    expect(executionErrorMessage({ data: { status: 404, message: "Not Found" } })).toBe(
+      "Not Found",
+    );
+  });
+
+  test("prefiere el error de Composio", () => {
+    expect(executionErrorMessage({ error: "boom", data: { message: "Not Found" } })).toBe(
+      "boom",
+    );
+  });
+});
+
+describe("isExecutionFailed", () => {
+  test("detecta el estado HTTP de GitHub dentro de data", () => {
+    expect(isExecutionFailed({ data: { status: 404, message: "Not Found" } })).toBe(true);
+    expect(isExecutionFailed({ data: { status: 200 } })).toBe(false);
+  });
+
+  test("detecta errores de Composio", () => {
+    expect(isExecutionFailed({ error: "boom" })).toBe(true);
+    expect(isExecutionFailed({ result_type: "failed" })).toBe(true);
+  });
+});
+
+describe("actionResultValue", () => {
+  test("guarda el JSON completo sin idPath", () => {
+    expect(actionResultValue({ data: { id: 42, body: "hola" } })).toBe(
+      JSON.stringify({ id: 42, body: "hola" }, null, 2),
+    );
+  });
+
+  test("guarda solo el campo indicado", () => {
+    expect(actionResultValue({ data: { id: 42, body: "hola" } }, "id")).toBe("42");
+  });
+
+  test("devuelve vacío si el campo no existe", () => {
+    expect(actionResultValue({ data: { id: 42 } }, "comment_id")).toBe("");
+  });
+});
 
 describe("parseInlineArgs", () => {
   test("extrae args.* e infiere tipos", () => {

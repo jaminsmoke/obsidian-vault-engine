@@ -20,6 +20,7 @@ import { errorMessage } from "./lib/errors";
 import { gzipText, gunzipText } from "./lib/gzip";
 import { decryptSecret, encryptSecret } from "./lib/secure";
 import { TOOL_CACHE_SHAPE, compactTool } from "./lib/tool-cache";
+import { executionErrorMessage, isExecutionFailed } from "./blocks/types";
 import { ComposioView, VIEW_TYPE } from "./ui/panel";
 import { ComposioSettingTab } from "./ui/settings";
 
@@ -183,8 +184,8 @@ export default class ComposioToolsPlugin extends Plugin {
       const cached = this.getCachedBlock(cacheKey);
       const result = cached?.result ?? (await this.client.execute(tool.slug, args));
       if (!cached) this.setCachedBlock(cacheKey, result);
-      if (result.result_type === "failed" || result.resultType === "failed" || result.error) {
-        throw new Error(result.error || "La tool devolvió un error.");
+      if (isExecutionFailed(result)) {
+        throw new Error(executionErrorMessage(result));
       }
 
       const data = result.data ?? result;

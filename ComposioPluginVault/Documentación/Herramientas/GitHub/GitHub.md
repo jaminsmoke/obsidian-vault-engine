@@ -46,6 +46,10 @@ tags:
 - `GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER`
 - `GITHUB_CREATE_AN_ISSUE` (escritura, requiere permiso y confirmación)
 
+## Escritura
+
+- [[Escritura]] — qué tools están documentadas, cuáles siguen y cuáles no se exponen por peligrosas.
+
 ## Conexión
 
 La cuenta está conectada como `jaminsmoke` con el user ID `jorgemd`.
