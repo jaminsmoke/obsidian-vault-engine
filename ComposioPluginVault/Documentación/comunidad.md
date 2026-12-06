@@ -37,7 +37,7 @@ Datos para [community.obsidian.md](https://community.obsidian.md/). El alta se h
 - Comandos sin el id del plugin.
 - Solo se llama a `backend.composio.dev`; sin telemetría ni `eval`.
 - Release con tag = versión y assets `main.js`, `manifest.json`, `styles.css` (y `versions.json`).
-- Capturas reales en `docs/images/`.
+- Capturas reales en `Documentación/images/`.
 
 ## Alta realizada
 
@@ -52,7 +52,7 @@ Revisión automática completada sobre 0.3.7 (`28b03fe`), sin fallos:
 - **Recomendaciones** (no bloquean): añadir attestations de GitHub a los assets y no adjuntar `versions.json` al release.
 - **Avisos**: `minimatch` 9.0.9 en dependencias de desarrollo (advisory `>=7.0.0 <11.0.1`) y varios avisos de `@typescript-eslint` en `src/blocks.ts` y `src/secure.ts`.
 
-El cuerpo de la ficha se genera desde `README.md`, que ahora está en inglés; el español vive en `README.es.md`.
+El cuerpo de la ficha se genera desde `README.md`, que ahora está en inglés; el español vive en `README.es.md`. Las capturas viven en esta misma carpeta, en `images/`.
 
 ## 0.3.8
 

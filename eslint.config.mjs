@@ -7,7 +7,6 @@ export default defineConfig([
       "node_modules/**",
       "main.js",
       "ComposioPluginVault/**",
-      "docs/**",
     ],
   },
   ...obsidianmd.configs.recommended,
