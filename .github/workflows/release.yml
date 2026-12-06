@@ -19,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - uses: oven-sh/setup-bun@v2
         with:
@@ -42,9 +44,17 @@ jobs:
             exit 1
           fi
           echo "Publicando $VERSION"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
 
       - name: Compilar
         run: bun run build
+
+      - name: Extraer notas de la versión
+        run: |
+          PREVIOUS=$(git describe --tags --abbrev=0 "${TAG}^" 2>/dev/null || true)
+          bun scripts/release-notes.ts "$VERSION" --repo "$GITHUB_REPOSITORY" --previous-tag "$PREVIOUS" > release-notes.md
+          echo "Notas de $VERSION: $(wc -l < release-notes.md) líneas (versión anterior: ${PREVIOUS:-ninguna})"
 
       - name: Certificar la procedencia de los assets
         uses: actions/attest-build-provenance@v2
@@ -64,4 +74,4 @@ jobs:
             manifest.json
             styles.css
             versions.json
-          generate_release_notes: true
+          body_path: release-notes.md

@@ -19,6 +19,7 @@ export default defineConfig([
             "eslint.config.*",
             "esbuild.config.mjs",
             "scripts/*.mjs",
+            "scripts/*.ts",
             "test/*.ts",
           ],
         },
