@@ -19,6 +19,8 @@ tags:
 - Dentro, `Herramientas/` guarda una carpeta por familia: `Usuario/`, `Repositorios/`, `Revisión/`, `Acciones/`, `Actividad/`.
 - `<App>.md` es el índice de familias y enlaza sus fichas.
 - Cada ficha es un ejemplo completo: YAML `composio` listo para copiar, no solo la referencia de la tool.
+- Cada conexión copia su `Catálogo.base` como plantilla y cambia el filtro de su carpeta.
+- Los estados se gestionan en la vista `Progreso` (Kanban); no hay generador.
 
 ## Qué lleva cada ficha
 

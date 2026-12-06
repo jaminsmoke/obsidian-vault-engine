@@ -13,7 +13,8 @@ tags:
 ## Catálogo
 
 - [[Catálogo.base|Catálogo de tools]] — las 1.332 tools de GitHub, con tipo, familia y estado.
-- Regenerar: `bun run catalog`.
+- Vistas: `Catálogo`, `Progreso`, `Completadas`, `Pendientes`, `Parciales`, `Sin integrar`, `Escritura`, `Lectura` y `Por familia`.
+- Los estados se cambian arrastrando tarjetas en `Progreso`; la nota actualiza su frontmatter.
 
 ### Estados
 
