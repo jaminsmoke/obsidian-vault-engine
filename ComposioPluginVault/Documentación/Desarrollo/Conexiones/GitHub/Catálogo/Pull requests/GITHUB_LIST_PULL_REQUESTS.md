@@ -95,6 +95,12 @@ fields:
   required: true
 - key: state
   label: Estado
+  type: select
+  default: all
+  options:
+  - open
+  - closed
+  - all
 - key: head
   label: Head
   placeholder: user:branch

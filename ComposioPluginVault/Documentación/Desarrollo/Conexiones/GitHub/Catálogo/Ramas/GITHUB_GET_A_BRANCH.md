@@ -77,4 +77,7 @@ fields:
   label: Rama
   default: main
   required: true
+  type: select
+  options:
+  - main
 ```

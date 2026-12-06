@@ -41,18 +41,21 @@ label: Reglas de la rama
 submit: Consultar
 description: Devuelve las reglas activas que afectan a la rama.
 fields:
-  - key: owner
-    label: Propietario
-    default: jaminsmoke
-    required: true
-  - key: repo
-    label: Repositorio
-    default: obsidian-composio-tools
-    required: true
-  - key: branch
-    label: Rama
-    default: main
-    required: true
+- key: owner
+  label: Propietario
+  default: jaminsmoke
+  required: true
+- key: repo
+  label: Repositorio
+  default: obsidian-composio-tools
+  required: true
+- key: branch
+  label: Rama
+  default: main
+  required: true
+  type: select
+  options:
+  - main
 ```
 
 ## Ejemplo compatible

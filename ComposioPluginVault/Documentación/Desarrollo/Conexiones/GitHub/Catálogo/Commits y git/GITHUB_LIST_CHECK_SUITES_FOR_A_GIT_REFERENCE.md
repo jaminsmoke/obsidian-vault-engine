@@ -82,6 +82,10 @@ fields:
   label: Referencia
   default: main
   required: true
+  type: select
+  options:
+  - main
+  - 0.4.7
 - key: check_name
   label: Nombre del check
   placeholder: ci

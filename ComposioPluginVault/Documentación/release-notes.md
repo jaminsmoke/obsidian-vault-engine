@@ -2,6 +2,13 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.8
+
+- 19 formularios del catálogo usan selectores para ramas, referencias, estados, tags y entornos, en lugar de texto libre.
+- `GITHUB_CREATE_A_PULL_REQUEST` usa ramas reales de `SiberIA-Solutions/WebLandingPage`; los campos abiertos (propietario, repositorio, rutas, búsquedas y cuerpos) siguen siendo texto.
+- Las opciones son estáticas y corresponden al ejemplo; la ficha de GitHub explica cómo ajustarlas para otro repositorio.
+- Sin cambios en el código del plugin; 76 pruebas.
+
 ## 0.4.7
 
 - 20 de los 34 formularios compatibles incorporan campos opcionales útiles: paginación, estado, orden, rama, ruta, autor, etiquetas, head o recursivo.

@@ -41,18 +41,21 @@ label: Protección de administradores
 submit: Consultar
 description: Comprueba si los administradores quedan sujetos a la protección.
 fields:
-  - key: owner
-    label: Propietario
-    default: jaminsmoke
-    required: true
-  - key: repo
-    label: Repositorio
-    default: obsidian-composio-tools
-    required: true
-  - key: branch
-    label: Rama
-    default: main
-    required: true
+- key: owner
+  label: Propietario
+  default: jaminsmoke
+  required: true
+- key: repo
+  label: Repositorio
+  default: obsidian-composio-tools
+  required: true
+- key: branch
+  label: Rama
+  default: main
+  required: true
+  type: select
+  options:
+  - main
 ```
 
 ## Ejemplo compatible

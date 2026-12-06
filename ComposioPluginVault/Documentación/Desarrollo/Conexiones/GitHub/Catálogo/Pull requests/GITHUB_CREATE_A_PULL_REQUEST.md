@@ -46,28 +46,44 @@ type: form
 tool: GITHUB_CREATE_A_PULL_REQUEST
 label: Crear pull request
 submit: Crear PR
-description: "Abre un PR en jaminsmoke/Freemings. La rama head ya debe existir."
+description: Abre un PR en SiberIA-Solutions/WebLandingPage. La rama head ya debe
+  existir.
 fields:
-  - key: title
-    label: Título
-    required: true
-  - key: head
-    label: Rama origen
-    placeholder: feature/mi-cambio
-    required: true
-  - key: base
-    label: Rama destino
-    default: main
-    required: true
-  - key: body
-    label: Descripción
-    type: textarea
-  - key: draft
-    label: Borrador
-    type: checkbox
+- key: title
+  label: Título
+  required: true
+- key: head
+  label: Rama origen
+  required: true
+  type: select
+  options:
+  - dev
+  - feat/knowledge-rag-pipeline
+  - feat/logistics-pipeline-sprites
+  - fix-doc-indexing-scene1-lines
+  - hotfix/r8-1-cls-lcp
+  - master
+  - perf/pagespeed-r8
+  - perf/r8-2-structural
+  - refactor/pipeline-shared-r6
+  default: dev
+- key: base
+  label: Rama destino
+  default: main
+  required: true
+  type: select
+  options:
+  - main
+  - master
+- key: body
+  label: Descripción
+  type: textarea
+- key: draft
+  label: Borrador
+  type: checkbox
 args:
-  owner: jaminsmoke
-  repo: Freemings
+  owner: SiberIA-Solutions
+  repo: WebLandingPage
 ```
 
 > [!warning] Escritura
@@ -86,9 +102,9 @@ buttons:
   tool: GITHUB_CREATE_A_PULL_REQUEST
   result: notice
   args:
-    owner: jaminsmoke
-    repo: Freemings
-    head: ''
-    base: ''
+    owner: SiberIA-Solutions
+    repo: WebLandingPage
+    head: dev
+    base: main
   confirm: true
 ```

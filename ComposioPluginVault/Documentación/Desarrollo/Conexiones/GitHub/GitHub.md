@@ -32,6 +32,8 @@ Cada ficha completada declara tres propiedades de lista:
 
 Los ejemplos se ordenan primero por los bloques recomendados y después por un ejemplo compatible. Las fichas parciales quedan sin estas propiedades hasta que tengan un ejemplo propio.
 
+Los formularios usan `select` para ramas, referencias, estados, tags y entornos. Las opciones son las del repositorio de ejemplo; si usas otro repositorio, actualiza `options` en la ficha. Los campos libres (propietario, repositorio, rutas, búsquedas y cuerpos) siguen siendo texto.
+
 ## Herramientas
 
 Las fichas están en `Catálogo/`, una carpeta por familia y una nota por tool. El catálogo y este índice quedan fuera para no mezclar tools con índices.

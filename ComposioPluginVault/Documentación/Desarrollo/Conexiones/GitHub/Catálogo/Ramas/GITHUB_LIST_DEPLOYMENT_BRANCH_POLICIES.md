@@ -80,6 +80,12 @@ fields:
   label: Entorno
   default: bot-approved
   required: true
+  type: select
+  options:
+  - bot-approved
+  - Production
+  - Preview
+  - copilot
 - key: per_page
   label: Resultados por página
   type: number

@@ -93,7 +93,9 @@ fields:
   required: true
 - key: branch
   label: Rama
-  placeholder: main
+  type: select
+  options:
+  - main
 - key: status
   label: Estado
   type: select

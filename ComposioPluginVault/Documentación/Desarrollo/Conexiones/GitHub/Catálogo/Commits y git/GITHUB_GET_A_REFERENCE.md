@@ -76,4 +76,8 @@ fields:
   label: Referencia
   default: heads/main
   required: true
+  type: select
+  options:
+  - heads/main
+  - tags/0.4.7
 ```

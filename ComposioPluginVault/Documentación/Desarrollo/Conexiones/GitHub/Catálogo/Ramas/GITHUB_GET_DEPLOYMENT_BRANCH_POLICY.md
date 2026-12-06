@@ -77,6 +77,12 @@ fields:
   label: Entorno
   default: bot-approved
   required: true
+  type: select
+  options:
+  - bot-approved
+  - Production
+  - Preview
+  - copilot
 - key: branch_policy_id
   label: ID de la política
   type: number
