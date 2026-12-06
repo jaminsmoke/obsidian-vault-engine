@@ -15,7 +15,7 @@ Parte de [[GitHub]].
 - **Familia**: Repositorios
 - **Bloques compatibles**: `table`, `list`, `button`, `actions`
 - **Recomendado**: `table` con SHA corto
-- **Limitaciones**: Necesita `owner`/`repo` en `args`, así que no inline. `protected` es booleano y la tabla lo muestra como `true`/`false`.
+- **Limitaciones**: Necesita `owner`/`repo` en `args` (en inline, `args.owner=` y `args.repo=`). `protected` es booleano y se traduce con `format: boolean`.
 
 Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Bloques/`; aquí solo cambia la tool y sus argumentos.
 

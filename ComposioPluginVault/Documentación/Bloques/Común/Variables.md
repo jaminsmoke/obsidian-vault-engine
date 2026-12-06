@@ -27,7 +27,7 @@ Parte de [[Bloques]].
 
 ## Dónde se resuelven
 
-Solo en las cadenas de `args` de bloques y botones. No se resuelven en `path`, `template`, `item`, `subtitle`, `link`, `columns` ni en la variante inline `composio:`. Una variable desconocida se deja tal cual, así que un `{{owner}}` sin valor llegará literalmente a la tool.
+Solo en las cadenas de `args` de bloques y botones. No se resuelven en `path`, `template`, `item`, `subtitle`, `link`, `columns` ni en la variante inline `composio:`, cuyos `args.*` son literales. Una variable desconocida se deja tal cual, así que un `{{owner}}` sin valor llegará literalmente a la tool.
 
 ## Frontmatter, fecha y selección
 

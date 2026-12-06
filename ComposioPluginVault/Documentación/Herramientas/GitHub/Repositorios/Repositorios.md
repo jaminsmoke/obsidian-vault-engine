@@ -8,7 +8,7 @@ Parte de [[GitHub]].
 - **Familia**: Repositorios
 - **Bloques compatibles**: `list`, `table`, `chart`, `value` con `format: list`, `button`, `actions`
 - **Recomendado**: `list` con `item`, `subtitle` y `link`; `chart` para las estrellas
-- **Limitaciones**: Devuelve la lista en `repositories`; `list`/`table` exigen un array en `path`. No necesita `args`, pero inline no admite filtros.
+- **Limitaciones**: Devuelve la lista en `repositories`; `list`/`table` exigen un array en `path`. No necesita `args`; el inline no admite listas con enlace, para eso usa `list`.
 
 Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Bloques/`; aquí solo cambia la tool y sus argumentos.
 

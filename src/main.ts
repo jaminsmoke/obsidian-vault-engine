@@ -153,7 +153,22 @@ export default class ComposioToolsPlugin extends Plugin {
     return config;
   }
 
-  /** Variante `composio:` en código inline; solo lecturas simples y sin args. */
+  /** Argumentos inline `args.clave=valor`; `true`/`false` y números se infieren. */
+  private parseInlineArgs(config: Record<string, string>): Record<string, unknown> {
+    const args: Record<string, unknown> = {};
+    for (const [key, value] of Object.entries(config)) {
+      if (!key.startsWith("args.")) continue;
+      const name = key.slice(5);
+      if (!name) continue;
+      if (value === "true") args[name] = true;
+      else if (value === "false") args[name] = false;
+      else if (/^-?\d+(\.\d+)?$/.test(value)) args[name] = Number(value);
+      else args[name] = value;
+    }
+    return args;
+  }
+
+  /** Variante `composio:` en código inline; solo lecturas, con `args.*` literales. */
   async renderInline(el: HTMLElement, source: string): Promise<void> {
     const config = this.parseInlineConfig(source);
     if (!config.tool) {
@@ -170,9 +185,10 @@ export default class ComposioToolsPlugin extends Plugin {
       if (isWriteTool(tool)) {
         throw new Error("El código inline solo admite tools de lectura.");
       }
-      const cacheKey = `${tool.slug}:{}`;
+      const args = this.parseInlineArgs(config);
+      const cacheKey = `${tool.slug}:${JSON.stringify(args)}`;
       const cached = this.getCachedBlock(cacheKey);
-      const result = cached?.result ?? (await this.client.execute(tool.slug, {}));
+      const result = cached?.result ?? (await this.client.execute(tool.slug, args));
       if (!cached) this.setCachedBlock(cacheKey, result);
       if (result.result_type === "failed" || result.resultType === "failed" || result.error) {
         throw new Error(result.error || "La tool devolvió un error.");

@@ -15,7 +15,7 @@ Parte de [[GitHub]].
 - **Familia**: Repositorios
 - **Bloques compatibles**: `fields`, `value`, `list`, `table`, `button`, `form`, `actions`
 - **Recomendado**: `fields` para el resumen, `list` para issues y `button`/`form` para crear
-- **Limitaciones**: `owner` y `repo` van en `args`, por eso no cabe inline. `GITHUB_CREATE_AN_ISSUE` es escritura: permiso global y confirmación.
+- **Limitaciones**: `owner` y `repo` van en `args`; en inline se escriben como `args.owner=` y `args.repo=`. `GITHUB_CREATE_AN_ISSUE` es escritura: permiso global y confirmación.
 
 Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Bloques/`; aquí solo cambia la tool y sus argumentos.
 

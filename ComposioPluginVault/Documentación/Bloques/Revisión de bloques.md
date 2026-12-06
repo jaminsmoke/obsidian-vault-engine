@@ -14,7 +14,7 @@ Parte de [[Bloques]].
 ## Completado
 
 - [[Valores]]: `args`, imagen/avatar con tamaño configurable, `plain` sin tarjeta, número con decimales, fecha, booleano, enlace con `hrefPath`, `list` con `item`, `json` y `map`.
-- [[Inline]]: variante `composio:` en Live Preview y lectura.
+- [[Inline]]: variante `composio:` en Live Preview y lectura, con argumentos `args.*` (`args.owner=...`, booleanos y números inferidos).
 - [[Campos]]: `args`, rutas anidadas, `template`, `relative` y un ejemplo de repositorio.
 - [[Listas]]: `args`, ejemplo de issues filtrados, `path` opcional, límites y lista vacía.
 - [[Gráficos]]: `chart` en barras y línea, `labelPath`/`valuePath`, `item` como etiqueta y elementos no numéricos ignorados.
@@ -37,10 +37,15 @@ Parte de [[Bloques]].
 
 ## Tipos que faltan
 
-- **Timeline** para actividad con fechas: esfuerzo medio; `list` con subtítulo ya cubre casi todo.
+- **Timeline** para actividad con fechas: esfuerzo medio; `list` con subtítulo ya cubre casi todo. Solo si aparece un caso de uso claro.
 - **Pestañas/acordeón** para agrupar bloques: descartado por ahora; añade complejidad de estado.
 
 ## Prioridad sugerida
 
-1. Argumentos en la variante inline, para consultar tools que necesitan `args` dentro de una frase.
-2. Timeline para actividad con fechas, solo si aparece un caso de uso claro.
+1. Nada pendiente de implementar: la prioridad anterior (argumentos inline) ya está en completado.
+
+## Formato de esta revisión
+
+- Esta nota es la fuente de verdad: buscable, enlazable y versionable en git.
+- `Revisión de bloques.canvas` es el tablero visual del mismo estado, para ver completado, candidatos, descartados y limitaciones de un vistazo.
+- No se usa una Base (`.base`): exigiría propiedades en cada nota y es una tabla; para un roadmap, la lista en markdown más el canvas es más clara.

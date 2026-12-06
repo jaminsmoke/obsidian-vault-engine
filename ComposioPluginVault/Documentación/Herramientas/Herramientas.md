@@ -31,7 +31,7 @@ tags:
 - `button`, `actions` y `form`: lectura y escritura.
 - Escritura: permiso global en Ajustes y confirmación con los argumentos; `variant: danger` para lo destructivo.
 - Un objeto → `value` o `fields`; un array → `list` o `table`; una mutación → `button`, `form` o `actions`.
-- [[Inline]]: solo lecturas simples, sin `args`, sin `refresh` ni `ttl`. Si la tool necesita `owner`/`repo` u otro argumento, no cabe inline.
+- [[Inline]]: solo lecturas simples, sin `refresh` ni `ttl`. Los argumentos van con `args.*` (`args.owner=...`); si no caben en una frase, usa el bloque normal.
 - `list` y `table` fallan si la respuesta no contiene un array en `path`.
 
 ## Añadir una app

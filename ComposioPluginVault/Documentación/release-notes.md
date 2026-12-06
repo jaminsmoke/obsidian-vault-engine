@@ -2,6 +2,17 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.0
+
+- Nuevo bloque `chart`: arrays numéricos en barras o línea (`labelPath`/`valuePath`), para estrellas, tamaños o cuotas.
+- La variante inline `composio:` ahora admite argumentos con `args.*` (`args.owner=...`), con booleanos y números inferidos y caché por tool y argumentos.
+- Inline también en Live Preview, con el código visible mientras el cursor está dentro.
+- Botón de copiar en los resultados de `button`, `actions` y `form`; `result: notice` ya no pinta el resultado en línea.
+- Formatos unificados: `relative`, `short` y `line` en `value`, `image` en `fields` y campo `date` en formularios.
+- `src/blocks` reorganizado por familias (`values`, `collections`, `actions`) con base compartida y factory.
+- Documentación reorganizada por familias y fichas de herramientas como ejemplos completos (GitHub por Usuario, Repositorios, Revisión, Acciones y Actividad); revisión de bloques también como Canvas.
+- 66 pruebas, incluidas las de la serie del gráfico.
+
 ## 0.3.11
 
 - Panel de herramientas reorganizado en tres niveles: app → lectura/escritura → grupo funcional. Todos los niveles son plegables, muestran su contador y las apps conectadas van primero.
