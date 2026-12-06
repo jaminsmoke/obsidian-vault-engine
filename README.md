@@ -41,6 +41,8 @@ Plugin local que conecta Obsidian con [Composio](https://composio.dev) para list
 
 MIT. Consulta [LICENSE](LICENSE).
 
+Si quieres apoyar el desarrollo: [GitHub Sponsors](https://github.com/sponsors/jaminsmoke).
+
 ## Desarrollo
 
 ```bash
