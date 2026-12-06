@@ -25,6 +25,10 @@ Panel lateral: tools agrupadas por app y por función (lectura/escritura), naveg
 
 ![Panel de Composio](docs/images/panel.png)
 
+Herramientas de un grupo funcional dentro de Lectura, con su contador y el detalle de cada tool.
+
+![Grupos funcionales de herramientas](docs/images/panel-grupos.png)
+
 Ajustes: estado de la conexión, claves cifradas y controles de comportamiento.
 
 ![Ajustes de Composio](docs/images/ajustes.png)

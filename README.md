@@ -25,6 +25,10 @@ Side panel: tools grouped by app and by function (read/write), with list → det
 
 ![Composio panel](docs/images/panel.png)
 
+Tools inside a functional group under Read, with its count and every tool's detail.
+
+![Functional tool groups](docs/images/panel-grupos.png)
+
 Settings: connection status, encrypted keys and behaviour controls.
 
 ![Composio settings](docs/images/ajustes.png)
