@@ -44,7 +44,8 @@ type: form
 tool: GITHUB_UPDATE_A_PULL_REQUEST
 label: Actualizar PR
 submit: Guardar cambios
-description: "Actualiza un PR en SiberIA-Solutions/WebLandingPage. El PR #2 es una referencia ya fusionada."
+description: 'Actualiza un PR en SiberIA-Solutions/WebLandingPage. El PR #2 es una
+  referencia ya fusionada.'
 result: notice
 successMessage: PR actualizado.
 fields:
@@ -75,6 +76,7 @@ fields:
     args:
       owner: '{{owner}}'
       repo: '{{repo}}'
+      per_page: 100
     path: branches
     valuePath: name
     labelPath: name

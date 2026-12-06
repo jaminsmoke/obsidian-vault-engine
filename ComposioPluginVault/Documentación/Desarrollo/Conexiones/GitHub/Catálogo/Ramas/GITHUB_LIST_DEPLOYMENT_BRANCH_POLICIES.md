@@ -86,6 +86,15 @@ fields:
   - Production
   - Preview
   - copilot
+  optionsFrom:
+    tool: GITHUB_LIST_ENVIRONMENTS
+    args:
+      owner: '{{owner}}'
+      repo: '{{repo}}'
+      per_page: 100
+    path: environments
+    valuePath: name
+    labelPath: name
 - key: per_page
   label: Resultados por página
   type: number

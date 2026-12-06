@@ -2,6 +2,12 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.10
+
+- Los tags de release y los entornos de despliegue también usan `optionsFrom`: se cargan desde `GITHUB_LIST_REPOSITORY_TAGS` y `GITHUB_LIST_ENVIRONMENTS` con el `owner`/`repo` del formulario.
+- Seis lecturas nuevas de Pull requests: detalle del PR, commits, archivos, PRs asociados a un commit y las dos comprobaciones de fusión.
+- Sin cambios de comportamiento en el código; las opciones dinámicas ya estaban en 0.4.9; 80 pruebas.
+
 ## 0.4.9
 
 - Los campos `select` admiten `optionsFrom`: cargan opciones desde una tool de lectura, resuelven `{{owner}}`/`{{repo}}` con el formulario y se recargan al cambiar esos campos.

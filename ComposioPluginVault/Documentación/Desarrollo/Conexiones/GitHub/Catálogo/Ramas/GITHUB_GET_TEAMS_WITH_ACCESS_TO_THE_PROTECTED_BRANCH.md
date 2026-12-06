@@ -61,6 +61,7 @@ fields:
     args:
       owner: '{{owner}}'
       repo: '{{repo}}'
+      per_page: 100
     path: branches
     valuePath: name
     labelPath: name

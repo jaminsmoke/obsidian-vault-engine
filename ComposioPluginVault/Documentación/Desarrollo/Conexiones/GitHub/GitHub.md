@@ -32,7 +32,7 @@ Cada ficha completada declara tres propiedades de lista:
 
 Los ejemplos se ordenan primero por los bloques recomendados y después por un ejemplo compatible. Las fichas parciales quedan sin estas propiedades hasta que tengan un ejemplo propio.
 
-Los formularios usan `select` para ramas, referencias, estados, tags y entornos. Las ramas se cargan con `optionsFrom` desde `GITHUB_LIST_BRANCHES`, usando el `owner` y el `repo` actuales; los tags de release y los entornos siguen siendo opciones estáticas del ejemplo. Los campos libres (propietario, repositorio, rutas, búsquedas y cuerpos) siguen siendo texto.
+Los formularios usan `select` para ramas, referencias, estados, tags y entornos. Las ramas se cargan con `optionsFrom` desde `GITHUB_LIST_BRANCHES`, los tags desde `GITHUB_LIST_REPOSITORY_TAGS` y los entornos desde `GITHUB_LIST_ENVIRONMENTS`, usando el `owner` y el `repo` actuales. Los campos libres (propietario, repositorio, rutas, búsquedas y cuerpos) siguen siendo texto.
 
 ## Herramientas
 
@@ -56,6 +56,12 @@ Las fichas están en `Catálogo/`, una carpeta por familia y una nota por tool. 
 ## Revisión
 
 - [[GITHUB_LIST_PULL_REQUESTS|Pull requests]] — `GITHUB_LIST_PULL_REQUESTS`: `table` con estado, autor y fecha.
+- [[GITHUB_GET_A_PULL_REQUEST|Detalle de PR]] — `GITHUB_GET_A_PULL_REQUEST`: `fields` con estado, ramas y cambios.
+- [[GITHUB_LIST_COMMITS_ON_A_PULL_REQUEST|Commits del PR]] — `GITHUB_LIST_COMMITS_ON_A_PULL_REQUEST`: `table` de commits.
+- [[GITHUB_LIST_PULL_REQUESTS_FILES|Archivos del PR]] — `GITHUB_LIST_PULL_REQUESTS_FILES`: `table` con rutas y cambios.
+- [[GITHUB_LIST_PULL_REQUESTS_ASSOCIATED_WITH_A_COMMIT|PRs de un commit]] — `GITHUB_LIST_PULL_REQUESTS_ASSOCIATED_WITH_A_COMMIT`: `table`.
+- [[GITHUB_CHECK_IF_PULL_REQUEST_HAS_BEEN_MERGED|¿PR fusionado?]] — `GITHUB_CHECK_IF_PULL_REQUEST_HAS_BEEN_MERGED`: `value` booleano.
+- [[GITHUB_CHECK_IF_PULL_REQUEST_MERGED|Estado de fusión]] — `GITHUB_CHECK_IF_PULL_REQUEST_MERGED`: `value` booleano.
 - [[GITHUB_LIST_COMMITS|Commits]] — `GITHUB_LIST_COMMITS`: `table` con SHA corto, mensaje y fecha.
 - [[GITHUB_COMPARE_TWO_COMMITS|Comparar commits]] — `fields` con estado y número de cambios.
 - [[GITHUB_GET_A_TREE|Árbol del repositorio]] — `table` con rutas, tipos y tamaños.

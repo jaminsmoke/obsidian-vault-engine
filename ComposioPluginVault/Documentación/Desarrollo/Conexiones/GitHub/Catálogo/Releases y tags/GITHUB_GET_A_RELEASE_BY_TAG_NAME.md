@@ -90,4 +90,13 @@ fields:
   - 0.4.3
   - 0.4.2
   - 0.4.1
+  optionsFrom:
+    tool: GITHUB_LIST_REPOSITORY_TAGS
+    args:
+      owner: '{{owner}}'
+      repo: '{{repo}}'
+      per_page: 100
+    path: tags
+    valuePath: name
+    labelPath: name
 ```

@@ -85,6 +85,8 @@ fields:
 
 La consulta se cachea como cualquier bloque, por `tool + args` y TTL. Si falla, se muestra el error debajo del campo y se conservan las `options` estáticas como respaldo. La tool de `optionsFrom` debe ser de lectura.
 
+El mismo mecanismo se usa para los tags de release (`GITHUB_LIST_REPOSITORY_TAGS`) y los entornos de despliegue (`GITHUB_LIST_ENVIRONMENTS`).
+
 ## Bloque
 
 - `label`: título del bloque y de la confirmación.

@@ -6,9 +6,69 @@ slug: "GITHUB_CHECK_IF_PULL_REQUEST_MERGED"
 nombre: "Check if pull request merged"
 familia: "Pull requests"
 tipo: "lectura"
-estado: "sin integrar"
+bloque_recomendado:
+  - value
+bloque_compatible:
+  - fields
+  - button
+  - actions
+  - form
+  - value
+bloque_incompatible:
+  - list
+  - table
+  - chart
+  - timeline
+estado: "completado"
+aliases:
+  - "Estado de fusión"
 ---
 
-# Check if pull request merged
+# Estado de fusión
 
-Tool `GITHUB_CHECK_IF_PULL_REQUEST_MERGED` · lectura · Pull requests. Sin ficha todavía.
+Tool `GITHUB_CHECK_IF_PULL_REQUEST_MERGED` · lectura · Pull requests.
+
+Parte de [[GitHub]].
+
+## Ficha
+
+- **Tools**: `GITHUB_CHECK_IF_PULL_REQUEST_MERGED`
+- **Familia**: Revisión
+- **Bloques compatibles**: `value`, `fields`, `form`
+- **Recomendado**: `value` booleano
+- **Limitaciones**: Solo lee. Devuelve `merged`, `message` y `status_code`; el PR #2 de ejemplo está fusionado.
+
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+
+```composio
+type: value
+tool: GITHUB_CHECK_IF_PULL_REQUEST_MERGED
+path: merged
+label: Estado de fusión
+format: boolean
+refresh: manual
+args:
+  owner: SiberIA-Solutions
+  repo: WebLandingPage
+  pull_number: 2
+```
+
+## Ejemplo compatible
+
+Formulario alternativo para la misma tool.
+
+```composio
+type: form
+tool: GITHUB_CHECK_IF_PULL_REQUEST_MERGED
+label: Consultar estado de fusión
+submit: Consultar
+fields:
+- key: pull_number
+  label: Número de PR
+  type: number
+  default: 2
+  required: true
+args:
+  owner: SiberIA-Solutions
+  repo: WebLandingPage
+```
