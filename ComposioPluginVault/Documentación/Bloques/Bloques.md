@@ -36,6 +36,10 @@ Pendiente:
 
 - [[Ejemplos]] — recetario general con bloques reales.
 
+## Presentación
+
+- `plain: true` quita la tarjeta, la cabecera y el estado; deja solo el contenido. Útil para un avatar suelto o un dato integrado en el texto. Se explica en [[Valores]].
+
 ## Revisión
 
 - [[Revisión de bloques]] — qué ejemplos y opciones faltan, y tipos candidatos.

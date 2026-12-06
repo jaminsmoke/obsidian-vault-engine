@@ -33,6 +33,8 @@ ttl: 60
 - `prefix` / `suffix`: texto alrededor del valor.
 - `decimals`: decimales para `number`.
 - `hrefPath`: URL para `link` e `image` cuando el valor no es la URL.
+- `imageWidth` / `imageHeight`: tamaño de la imagen en píxeles; si solo pones uno, conserva la proporción.
+- `plain`: quita la tarjeta, la cabecera y el estado; deja solo el contenido.
 - `map`: colores de `badge`, por ejemplo `{ jaminsmoke: green }`.
 - `id`: guarda el valor mostrado para usarlo con `{{value:id}}`.
 
@@ -65,6 +67,25 @@ tool: GITHUB_GET_THE_AUTHENTICATED_USER
 path: avatar_url
 label: Avatar de GitHub
 format: image
+imageWidth: 96
+refresh: open
+ttl: 300
+```
+
+Por defecto la imagen se limita a 160 px de alto. `imageWidth` e `imageHeight` mandan sobre ese límite.
+
+### Imagen limpia, sin tarjeta
+
+`plain: true` quita el borde, el fondo, la cabecera y el estado. Es lo que quieres para un avatar suelto en la nota, sin el contenedor del bloque. Al no haber cabecera tampoco hay botón ↻: usa `refresh: open` o `refresh: interval`.
+
+```composio
+type: value
+tool: GITHUB_GET_THE_AUTHENTICATED_USER
+path: avatar_url
+format: image
+imageWidth: 64
+imageHeight: 64
+plain: true
 refresh: open
 ttl: 300
 ```

@@ -66,6 +66,9 @@ type ComposioButtonConfig = {
 
 type ComposioBlockConfig = ComposioButtonConfig & {
   type?: string;
+  plain?: boolean;
+  imageWidth?: number;
+  imageHeight?: number;
   path?: string;
   template?: string;
   format?: string;
@@ -118,8 +121,9 @@ export class ComposioBlock extends MarkdownRenderChild {
 
   private async render(): Promise<void> {
     const root = this.containerEl;
+    const plain = this.config.plain === true;
     root.empty();
-    root.addClass("composio-block");
+    root.addClass(plain ? "composio-block-plain" : "composio-block");
 
     if (!this.config.tool && this.config.type !== "actions") {
       root.createDiv({
@@ -129,11 +133,14 @@ export class ComposioBlock extends MarkdownRenderChild {
       return;
     }
 
-    const header = root.createDiv({ cls: "composio-block-header" });
-    header.createSpan({
-      text: this.config.label || this.config.tool,
-      cls: "composio-block-label",
-    });
+    let header: HTMLElement | null = null;
+    if (!plain) {
+      header = root.createDiv({ cls: "composio-block-header" });
+      header.createSpan({
+        text: this.config.label || this.config.tool,
+        cls: "composio-block-label",
+      });
+    }
 
     if (this.config.type === "button") {
       await this.renderButton(root);
@@ -148,16 +155,18 @@ export class ComposioBlock extends MarkdownRenderChild {
       return;
     }
     if (this.config.type === "fields") {
-      const refresh = header.createEl("button", {
-        text: "↻",
-        cls: "composio-block-refresh",
-      });
-      refresh.title = "Refrescar valores";
-      refresh.onclick = () => {
-        void this.loadFields(true);
-      };
+      if (header) {
+        const refresh = header.createEl("button", {
+          text: "↻",
+          cls: "composio-block-refresh",
+        });
+        refresh.title = "Refrescar valores";
+        refresh.onclick = () => {
+          void this.loadFields(true);
+        };
+      }
       this.valueEl = root.createDiv({ cls: "composio-block-value" });
-      this.statusEl = root.createDiv({ cls: "composio-block-status" });
+      this.statusEl = plain ? null : root.createDiv({ cls: "composio-block-status" });
       await this.loadFields(false);
       this.scheduleRefresh(() => {
         void this.loadFields(true);
@@ -165,16 +174,18 @@ export class ComposioBlock extends MarkdownRenderChild {
       return;
     }
     if (this.config.type === "list" || this.config.type === "table") {
-      const refresh = header.createEl("button", {
-        text: "↻",
-        cls: "composio-block-refresh",
-      });
-      refresh.title = this.config.type === "table" ? "Refrescar tabla" : "Refrescar lista";
-      refresh.onclick = () => {
-        void this.loadList(true);
-      };
+      if (header) {
+        const refresh = header.createEl("button", {
+          text: "↻",
+          cls: "composio-block-refresh",
+        });
+        refresh.title = this.config.type === "table" ? "Refrescar tabla" : "Refrescar lista";
+        refresh.onclick = () => {
+          void this.loadList(true);
+        };
+      }
       this.valueEl = root.createDiv({ cls: "composio-block-value" });
-      this.statusEl = root.createDiv({ cls: "composio-block-status" });
+      this.statusEl = plain ? null : root.createDiv({ cls: "composio-block-status" });
       await this.loadList(false);
       this.scheduleRefresh(() => {
         void this.loadList(true);
@@ -189,17 +200,19 @@ export class ComposioBlock extends MarkdownRenderChild {
       return;
     }
 
-    const refresh = header.createEl("button", {
-      text: "↻",
-      cls: "composio-block-refresh",
-    });
-    refresh.title = "Refrescar valor";
-    refresh.onclick = () => {
-      void this.loadValue(true);
-    };
+    if (header) {
+      const refresh = header.createEl("button", {
+        text: "↻",
+        cls: "composio-block-refresh",
+      });
+      refresh.title = "Refrescar valor";
+      refresh.onclick = () => {
+        void this.loadValue(true);
+      };
+    }
 
     this.valueEl = root.createDiv({ cls: "composio-block-value" });
-    this.statusEl = root.createDiv({ cls: "composio-block-status" });
+    this.statusEl = plain ? null : root.createDiv({ cls: "composio-block-status" });
     await this.loadValue(false);
 
     this.scheduleRefresh(() => {
@@ -628,6 +641,13 @@ export class ComposioBlock extends MarkdownRenderChild {
         img.loading = "lazy";
         img.decoding = "async";
         img.referrerPolicy = "no-referrer";
+        const width = Number(this.config.imageWidth);
+        const height = Number(this.config.imageHeight);
+        const props: Record<string, string> = {};
+        if (Number.isFinite(width) && width > 0) props.width = `${width}px`;
+        if (Number.isFinite(height) && height > 0) props.height = `${height}px`;
+        if (Object.keys(props).length > 0) props.maxHeight = "none";
+        img.setCssProps(props);
       } else {
         this.valueEl.setText(display);
       }

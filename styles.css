@@ -746,6 +746,21 @@
 
 /* ---------- Bloques ---------- */
 
+.composio-block-plain {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.composio-block-plain .composio-block-value {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+.composio-block-plain .composio-image {
+  display: inline-block;
+  vertical-align: middle;
+}
 .composio-block {
   border: 1px solid var(--background-modifier-border);
   border-radius: 8px;

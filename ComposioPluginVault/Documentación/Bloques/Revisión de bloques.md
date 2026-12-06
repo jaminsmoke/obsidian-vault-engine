@@ -13,7 +13,7 @@ Parte de [[Bloques]].
 
 ## Completado
 
-- [[Valores]]: `args`, imagen/avatar, número con decimales, fecha, booleano, enlace con `hrefPath`, `list` con `item`, `json` y `map`.
+- [[Valores]]: `args`, imagen/avatar con tamaño configurable, `plain` sin tarjeta, número con decimales, fecha, booleano, enlace con `hrefPath`, `list` con `item`, `json` y `map`.
 - [[Campos]]: `args`, rutas anidadas, `template`, `relative` y un ejemplo de repositorio.
 - [[Listas]]: `args`, ejemplo de issues filtrados, `path` opcional, límites y lista vacía.
 - [[Tablas]]: `args`, `relative`, ejemplo de commits y tabla sin enlaces.
