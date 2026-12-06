@@ -1,7 +1,7 @@
 {
   "id": "composio-tools",
   "name": "Composio Tools",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "minAppVersion": "1.15.1",
   "description": "Run your Composio tools from Obsidian with a side panel and embeddable note blocks.",
   "author": "JaminSmoke",

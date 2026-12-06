@@ -2,6 +2,16 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.3.4
+
+Correcciones para la revisión del catálogo de Obsidian:
+
+- La vista del panel ya no se desmonta en `onunload`, como piden las guías.
+- Los intervalos de refresco de los bloques se registran en su ciclo de vida (`registerInterval`).
+- Fuera el `h2` con el nombre del plugin en Ajustes.
+
+Sin cambios de comportamiento visibles.
+
 ## 0.3.3
 
 - Descripción del manifiesto en inglés, para el catálogo internacional: «Run your Composio tools from Obsidian with a side panel and embeddable note blocks.»

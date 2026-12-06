@@ -127,10 +127,6 @@ export default class ComposioToolsPlugin extends Plugin {
 
   }
 
-  onunload(): void {
-    this.app.workspace.detachLeavesOfType(VIEW_TYPE);
-  }
-
   async activateView(): Promise<void> {
     let leaf: WorkspaceLeaf | undefined = this.app.workspace.getLeavesOfType(VIEW_TYPE)[0];
     if (!leaf) {
@@ -973,7 +969,6 @@ class ComposioSettingTab extends PluginSettingTab {
   display(): void {
     const { containerEl } = this;
     containerEl.empty();
-    containerEl.createEl("h2", { text: "Composio Tools" });
     containerEl.createEl("p", {
       text: "Conecta Obsidian con tus apps a través de Composio. La Organization API key es opcional; la Project API key es la que ejecuta las herramientas.",
     });
@@ -1302,7 +1297,6 @@ class ComposioBlock extends MarkdownRenderChild {
   private plugin: ComposioToolsPlugin;
   private ctx: MarkdownPostProcessorContext;
   private config: ComposioBlockConfig;
-  private intervalId: number | null = null;
   private valueEl: HTMLElement | null = null;
   private statusEl: HTMLElement | null = null;
 
@@ -1325,13 +1319,6 @@ class ComposioBlock extends MarkdownRenderChild {
 
   onload(): void {
     void this.render();
-  }
-
-  onunload(): void {
-    if (this.intervalId !== null) {
-      window.clearInterval(this.intervalId);
-      this.intervalId = null;
-    }
   }
 
   private async render(): Promise<void> {
@@ -1430,7 +1417,7 @@ class ComposioBlock extends MarkdownRenderChild {
     const interval = /^interval:(\d+)$/.exec(refreshMode);
     if (interval) {
       const seconds = Math.max(30, Number(interval[1]));
-      this.intervalId = window.setInterval(callback, seconds * 1000);
+      this.registerInterval(window.setInterval(callback, seconds * 1000));
     }
   }
 
