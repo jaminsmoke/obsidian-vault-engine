@@ -2,6 +2,13 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.3.8
+
+- Avisos de la revisión del catálogo resueltos: `src/secure.ts` codifica en base64 sin `Buffer` y `src/blocks.ts` deja de castear un valor ya tipado.
+- `minimatch` 11 en dependencias de desarrollo mediante un override para `eslint-plugin-n`, fuera del advisory `>=7.0.0 <11.0.1`.
+- GitHub certifica la procedencia de `main.js`, `manifest.json` y `styles.css` con `actions/attest-build-provenance`.
+- `README.md` pasa a inglés (el texto que muestra el directorio); el español queda en `README.es.md`.
+
 ## 0.3.7
 
 - El mapeo de los controles de ajustes sale a `src/settings-mapping.ts`, con 11 pruebas nuevas (36 en total).

@@ -8,8 +8,10 @@ Datos para [community.obsidian.md](https://community.obsidian.md/). El alta se h
 | ID | `composio-tools` |
 | Autor | JaminSmoke |
 | Repositorio | https://github.com/jaminsmoke/obsidian-composio-tools |
-| Versión | 0.3.7 |
-| Release | https://github.com/jaminsmoke/obsidian-composio-tools/releases/tag/0.3.7 |
+| Versión | 0.3.8 |
+| Release | https://github.com/jaminsmoke/obsidian-composio-tools/releases/tag/0.3.8 |
+| Ficha pública | https://community.obsidian.md/plugins/composio-tools |
+| Perfil | https://community.obsidian.md/users/jaminsmoke |
 | Descripción (manifiesto) | Run your Composio tools without leaving your notes, from a side panel or embedded blocks. |
 | Versión mínima de Obsidian | 1.15.1 |
 | Licencia | MIT |
@@ -37,9 +39,26 @@ Datos para [community.obsidian.md](https://community.obsidian.md/). El alta se h
 - Release con tag = versión y assets `main.js`, `manifest.json`, `styles.css` (y `versions.json`).
 - Capturas reales en `docs/images/`.
 
-## Pasos manuales
+## Alta realizada
 
-1. Entrar en community.obsidian.md con la cuenta de Obsidian.
-2. Vincular el GitHub `jaminsmoke`.
-3. Añadir el plugin con la URL del repositorio.
-4. Revisar la descripción que propone el directorio y publicar.
+1. Sesión iniciada en community.obsidian.md con la cuenta de Obsidian.
+2. GitHub vinculado: `jaminsmoke`.
+3. Perfil público con el usuario `jaminsmoke`.
+4. Plugin añadido con la URL del repositorio y ficha publicada el 6 de diciembre de 2026.
+
+Revisión automática completada sobre 0.3.7 (`28b03fe`), sin fallos:
+
+- **Pass**: comportamiento (Vault Read), verificación de build (reproduce `main.js` byte a byte) y ausencia de ofuscación.
+- **Recomendaciones** (no bloquean): añadir attestations de GitHub a los assets y no adjuntar `versions.json` al release.
+- **Avisos**: `minimatch` 9.0.9 en dependencias de desarrollo (advisory `>=7.0.0 <11.0.1`) y varios avisos de `@typescript-eslint` en `src/blocks.ts` y `src/secure.ts`.
+
+El cuerpo de la ficha se genera desde `README.md`, que ahora está en inglés; el español vive en `README.es.md`.
+
+## 0.3.8
+
+Pendiente de publicar y de revisar por el directorio:
+
+- `src/secure.ts` codifica en base64 sin `Buffer` y `src/blocks.ts` tipa el valor de respaldo; sin avisos de `@typescript-eslint`.
+- `minimatch` 11.0.10 en el lock (override de `eslint-plugin-n`), fuera del advisory.
+- Attestations de procedencia para `main.js`, `manifest.json` y `styles.css`.
+- `README.md` en inglés como principal y `README.es.md` en español.

@@ -1,0 +1,127 @@
+# Composio Tools para Obsidian
+
+Ejecuta las herramientas de tus apps conectadas a [Composio](https://composio.dev) sin salir de Obsidian: un panel lateral para buscar y ejecutar tools, y bloques dentro de las notas para mostrar datos, tablas, listas y formularios.
+
+Español · [English](README.md)
+
+## Requisitos
+
+- Obsidian **1.15.1** o superior, en escritorio (usa APIs de Electron para cifrar la API key).
+- Una cuenta de [Composio](https://composio.dev) con al menos una app conectada y su **Project API key**.
+
+## Instalación
+
+**Desde la comunidad**: Ajustes → Plugins de la comunidad → Explorar → busca «Composio Tools».
+
+**Manual**:
+
+1. Descarga `main.js`, `manifest.json` y `styles.css` del [último release](https://github.com/jaminsmoke/obsidian-composio-tools/releases/latest).
+2. Cópialos a `<bóveda>/.obsidian/plugins/composio-tools/`.
+3. Activa **Composio Tools** en Ajustes → Plugins de la comunidad.
+
+## Capturas
+
+Panel lateral: catálogo de tools, búsqueda y formulario generado desde el schema.
+
+![Panel de Composio](docs/images/panel.png)
+
+Bloque `fields` en una nota: varios datos de una sola llamada.
+
+![Bloque de nota](docs/images/bloque.png)
+
+## Qué hace
+
+- Crea una sesión de Composio con tu `user_id`.
+- Lista las herramientas disponibles y genera un formulario a partir de su schema.
+- Ejecuta la herramienta y muestra el resultado.
+- Rellena campos de contenido con la nota abierta.
+- Inserta el resultado en la nota actual o al final de ella.
+- Pestaña **Conexiones**: lista las apps de la sesión, marca las conectadas y abre el Connect Link de cada una.
+
+## Bloques de nota
+
+Un bloque de código `composio` con YAML consulta una tool y pinta el resultado en la nota:
+
+````markdown
+```composio
+type: fields
+tool: GITHUB_GET_A_REPOSITORY
+props:
+  - path: full_name
+    label: Repositorio
+  - path: stargazers_count
+    label: Estrellas
+    format: number
+args:
+  owner: obsidianmd
+  repo: obsidian-releases
+```
+````
+
+Tipos disponibles: `value`, `fields`, `list`, `table`, `form`, `button` y `actions`. Todos comparten caché por `tool + args`, TTL, refresco al abrir o por intervalo, variables (`{{title}}`, `{{content}}`, `{{selection}}`…), confirmación antes de escribir y el permiso global de escritura.
+
+## Configuración
+
+1. Abre **Ajustes → Composio Tools**.
+2. Pega la **Project API key** del proyecto de Composio.
+   - Está en Composio → Settings → Project Settings → API Keys.
+3. Elige un **User ID**. Es un identificador tuyo dentro del proyecto (por ejemplo `jorgemd`), no un login.
+4. Opcional: pega la **Organization API key** y pulsa **Descubrir** para elegir el proyecto de una lista. La org key no puede leer la project key completa; hay que pegarla aparte.
+5. Opcional: limita los toolkits con una lista separada por comas (`gmail, github, slack`).
+6. Pulsa **Probar conexión**.
+
+## Uso
+
+- Abre el panel con el icono de puzzle, el comando **Abrir panel de Composio** o el elemento **Composio** de la barra de estado.
+- Busca una herramienta, rellena los campos y pulsa **Ejecutar**.
+- **Usar nota actual** rellena los campos de contenido con la nota abierta.
+- **Insertar resultado** pega el JSON en la nota.
+- En **Conexiones**, pulsa **Conectar** en una app, autoriza en el navegador y el plugin espera a que la cuenta quede activa.
+
+## Privacidad y red
+
+- El plugin habla únicamente con la API de Composio (`https://backend.composio.dev/api/v3.1`). No hay telemetría, analítica ni peticiones a otros servicios.
+- La API key se guarda **cifrada** en `data.json` con `safeStorage` de Electron (DPAPI en Windows). El valor cifrado no se puede descifrar desde otro usuario de Windows ni desde otra máquina; si mueves la bóveda, vuelve a pegar la key.
+- En Ajustes, escribe la key y pulsa **Guardar**. El campo muestra «Guardada y cifrada» cuando ya hay una.
+- No usa el SDK de Composio: habla con la API REST v3.1 directamente.
+
+## Licencia
+
+MIT. Consulta [LICENSE](LICENSE).
+
+Si quieres apoyar el desarrollo: [GitHub Sponsors](https://github.com/sponsors/jaminsmoke).
+
+## Desarrollo
+
+```bash
+bun install
+bun run build
+bun test
+bun run lint
+```
+
+Copia `main.js`, `manifest.json`, `styles.css` y `versions.json` a
+`<bóveda>/.obsidian/plugins/composio-tools/` y activa el plugin.
+
+Activa una vez por clon el hook de pre-commit (lint, pruebas y build):
+
+```bash
+bun run setup:hooks
+```
+
+## Publicar una versión
+
+1. Sube la versión en los tres ficheros de una vez:
+
+```bash
+bun run bump 0.4.0
+```
+
+2. Crea y sube el tag:
+
+```bash
+git tag 0.4.0
+git push origin 0.4.0
+```
+
+El workflow **Release** comprueba que el tag coincide con el manifiesto y que `versions.json` incluye la versión, compila y adjunta `main.js`, `manifest.json`, `styles.css` y `versions.json`. El workflow **CI** compila en cada push a `main` y en cada pull request.

@@ -11,6 +11,8 @@ on:
 
 permissions:
   contents: write
+  id-token: write
+  attestations: write
 
 jobs:
   release:
@@ -43,6 +45,14 @@ jobs:
 
       - name: Compilar
         run: bun run build
+
+      - name: Certificar la procedencia de los assets
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            main.js
+            manifest.json
+            styles.css
 
       - name: Crear release
         uses: softprops/action-gh-release@v3

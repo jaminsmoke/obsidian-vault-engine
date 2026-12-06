@@ -1,6 +1,6 @@
 {
   "name": "obsidian-composio-tools",
-  "version": "0.3.7",
+  "version": "0.3.8",
   "private": true,
   "author": "JaminSmoke",
   "license": "MIT",
@@ -11,6 +11,11 @@
     "lint": "eslint .",
     "test": "bun test",
     "setup:hooks": "git config core.hooksPath .githooks"
+  },
+  "overrides": {
+    "eslint-plugin-n": {
+      "minimatch": "^11.0.5"
+    }
   },
   "devDependencies": {
     "@types/bun": "^1.4.5",

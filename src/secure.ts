@@ -30,12 +30,26 @@ export function isEncryptionAvailable(): boolean {
   return getSafeStorage() !== null;
 }
 
+function toBase64(bytes: Uint8Array): string {
+  let binary = "";
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary);
+}
+
+function fromBase64(value: string): Uint8Array {
+  const binary = atob(value);
+  const bytes = new Uint8Array(binary.length);
+  for (let index = 0; index < binary.length; index += 1) {
+    bytes[index] = binary.charCodeAt(index);
+  }
+  return bytes;
+}
+
 export function encryptSecret(value: string): string | null {
   const storage = getSafeStorage();
   if (!storage || !value) return null;
   try {
-    const encrypted = storage.encryptString(value);
-    return Buffer.from(encrypted).toString("base64");
+    return toBase64(storage.encryptString(value));
   } catch {
     return null;
   }
@@ -45,8 +59,7 @@ export function decryptSecret(value: string): string | null {
   const storage = getSafeStorage();
   if (!storage || !value) return null;
   try {
-    const bytes = Uint8Array.from(Buffer.from(value, "base64"));
-    return storage.decryptString(bytes);
+    return storage.decryptString(fromBase64(value));
   } catch {
     return null;
   }

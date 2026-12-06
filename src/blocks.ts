@@ -32,7 +32,8 @@ export function asText(value: unknown): string {
   try {
     return JSON.stringify(value, null, 2);
   } catch {
-    return Object.prototype.toString.call(value) as string;
+    const tag: unknown = Object.prototype.toString.call(value);
+    return typeof tag === "string" ? tag : "";
   }
 }
 
