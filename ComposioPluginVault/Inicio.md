@@ -22,12 +22,11 @@ tags:
 - Proyecto `obsidian_plugin_composio`, user ID `jorgemd`.
 - GitHub conectado como `jaminsmoke`.
 
-## Herramientas
+## Bloques y herramientas
 
-- [[Herramientas]] — índice de bloques generales y apps.
-- [[Valores]], [[Listas]], [[Botones]], [[Acciones]], [[Variables]] y [[Refresco y caché]].
+- [[Bloques]] — tipos de bloque, variables y caché.
+- [[Herramientas]] — fichas de tools por app.
 - [[GitHub]] — perfil, repositorios y acciones.
-- [[Ejemplos]] — ejemplos generales.
 
 ## Enlaces
 

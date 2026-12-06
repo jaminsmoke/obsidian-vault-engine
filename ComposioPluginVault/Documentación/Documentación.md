@@ -12,7 +12,8 @@ tags:
 ## Uso
 
 - [[Panel y uso]] — abrir el panel, conectar apps y ejecutar tools.
-- [[Herramientas]] — bloques generales y fichas por aplicación.
+- [[Bloques]] — tipos de bloque, variables y caché.
+- [[Herramientas]] — fichas de tools por aplicación.
 
 ## Proyecto
 

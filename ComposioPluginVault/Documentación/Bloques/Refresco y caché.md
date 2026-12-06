@@ -1,8 +1,7 @@
 ---
 tags:
   - composio
-  - herramientas
-  - general
+  - bloques
 ---
 
 # Refresco y caché
