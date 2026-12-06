@@ -6,7 +6,10 @@ import {
   TFile,
   parseYaml,
 } from "obsidian";
-import type { ComposioExecutionResult, ComposioTool } from "../api/composio";
+import type {
+  ComposioExecutionResult,
+  ComposioTool,
+} from "../api/composio";
 import {
   asText,
   formatScalar,
@@ -17,91 +20,29 @@ import {
   renderTemplate,
   safeHref,
 } from "./helpers";
+import {
+  isExecutionFailed,
+  type ComposioBlockConfig,
+  type ComposioButtonConfig,
+  type ComposioFormField,
+} from "./types";
 import { errorMessage } from "../lib/errors";
 import { ConfirmActionModal } from "../ui/modals";
 import type ComposioToolsPlugin from "../main";
 
-type ComposioColumn = {
-  label?: string;
-  path: string;
-  format?: string;
-  link?: boolean;
+export type BlockInternals = {
+  root: HTMLElement;
+  header: HTMLElement | null;
+  plain: boolean;
 };
 
-type ComposioFormField = {
-  key: string;
-  label?: string;
-  type?: string;
-  placeholder?: string;
-  default?: unknown;
-  options?: unknown[];
-  required?: boolean;
-};
-
-type ComposioValueProp = {
-  path?: string;
-  label?: string;
-  template?: string;
-  format?: string;
-  hrefPath?: string;
-  prefix?: string;
-  suffix?: string;
-  decimals?: number;
-  map?: Record<string, string>;
-};
-
-type ComposioButtonConfig = {
-  id?: string;
-  tool?: string;
-  label?: string;
-  description?: string;
-  args?: Record<string, unknown>;
-  confirm?: boolean;
-  variant?: string;
-  result?: string;
-  successMessage?: string;
-  insert?: string;
-  insertFormat?: string;
-};
-
-type ComposioBlockConfig = ComposioButtonConfig & {
-  type?: string;
-  plain?: boolean;
-  imageWidth?: number;
-  imageHeight?: number;
-  path?: string;
-  template?: string;
-  format?: string;
-  prefix?: string;
-  suffix?: string;
-  decimals?: number;
-  hrefPath?: string;
-  item?: string;
-  link?: string;
-  subtitle?: string;
-  limit?: number;
-  empty?: string;
-  map?: Record<string, string>;
-  refresh?: string;
-  ttl?: number;
-  columns?: ComposioColumn[];
-  fields?: ComposioFormField[];
-  props?: ComposioValueProp[];
-  submit?: string;
-  buttons?: ComposioButtonConfig[];
-};
-
-function isExecutionFailed(result: ComposioExecutionResult): boolean {
-  const type = result.result_type ?? result.resultType;
-  return type === "failed" || Boolean(result.error);
-}
-
-export class ComposioBlock extends MarkdownRenderChild {
-  private plugin: ComposioToolsPlugin;
-  private ctx: MarkdownPostProcessorContext;
-  private config: ComposioBlockConfig;
-  private valueEl: HTMLElement | null = null;
-  private statusEl: HTMLElement | null = null;
+/** Lógica compartida por todas las familias de bloques; cada familia implementa `render`. */
+export abstract class BaseComposioBlock extends MarkdownRenderChild {
+  protected plugin: ComposioToolsPlugin;
+  protected ctx: MarkdownPostProcessorContext;
+  protected config: ComposioBlockConfig;
+  protected valueEl: HTMLElement | null = null;
+  protected statusEl: HTMLElement | null = null;
 
   constructor(
     containerEl: HTMLElement,
@@ -119,19 +60,13 @@ export class ComposioBlock extends MarkdownRenderChild {
     void this.render();
   }
 
-  private async render(): Promise<void> {
+  protected abstract render(): Promise<void>;
+
+  protected setupRoot(): BlockInternals {
     const root = this.containerEl;
     const plain = this.config.plain === true;
     root.empty();
     root.addClass(plain ? "composio-block-plain" : "composio-block");
-
-    if (!this.config.tool && this.config.type !== "actions") {
-      root.createDiv({
-        text: "Bloque composio sin `tool`.",
-        cls: "composio-block-error",
-      });
-      return;
-    }
 
     let header: HTMLElement | null = null;
     if (!plain) {
@@ -141,86 +76,25 @@ export class ComposioBlock extends MarkdownRenderChild {
         cls: "composio-block-label",
       });
     }
-
-    if (this.config.type === "button") {
-      await this.renderButton(root);
-      return;
-    }
-    if (this.config.type === "actions") {
-      await this.renderActions(root);
-      return;
-    }
-    if (this.config.type === "form") {
-      await this.renderForm(root);
-      return;
-    }
-    if (this.config.type === "fields") {
-      if (header) {
-        const refresh = header.createEl("button", {
-          text: "↻",
-          cls: "composio-block-refresh",
-        });
-        refresh.title = "Refrescar valores";
-        refresh.onclick = () => {
-          void this.loadFields(true);
-        };
-      }
-      this.valueEl = root.createDiv({ cls: "composio-block-value" });
-      this.statusEl = plain ? null : root.createDiv({ cls: "composio-block-status" });
-      await this.loadFields(false);
-      this.scheduleRefresh(() => {
-        void this.loadFields(true);
-      });
-      return;
-    }
-    if (this.config.type === "list" || this.config.type === "table") {
-      if (header) {
-        const refresh = header.createEl("button", {
-          text: "↻",
-          cls: "composio-block-refresh",
-        });
-        refresh.title = this.config.type === "table" ? "Refrescar tabla" : "Refrescar lista";
-        refresh.onclick = () => {
-          void this.loadList(true);
-        };
-      }
-      this.valueEl = root.createDiv({ cls: "composio-block-value" });
-      this.statusEl = plain ? null : root.createDiv({ cls: "composio-block-status" });
-      await this.loadList(false);
-      this.scheduleRefresh(() => {
-        void this.loadList(true);
-      });
-      return;
-    }
-    if (this.config.type !== "value") {
-      root.createDiv({
-        text: "Tipo de bloque no soportado. Usa `value`, `fields`, `list`, `table`, `button`, `actions` o `form`.",
-        cls: "composio-block-error",
-      });
-      return;
-    }
-
-    if (header) {
-      const refresh = header.createEl("button", {
-        text: "↻",
-        cls: "composio-block-refresh",
-      });
-      refresh.title = "Refrescar valor";
-      refresh.onclick = () => {
-        void this.loadValue(true);
-      };
-    }
-
-    this.valueEl = root.createDiv({ cls: "composio-block-value" });
-    this.statusEl = plain ? null : root.createDiv({ cls: "composio-block-status" });
-    await this.loadValue(false);
-
-    this.scheduleRefresh(() => {
-      void this.loadValue(true);
-    });
+    return { root, header, plain };
   }
 
-  private scheduleRefresh(callback: () => void): void {
+  protected createRefreshButton(header: HTMLElement | null, title: string, load: () => void): void {
+    if (!header) return;
+    const refresh = header.createEl("button", {
+      text: "↻",
+      cls: "composio-block-refresh",
+    });
+    refresh.title = title;
+    refresh.onclick = load;
+  }
+
+  protected createValueStatus(plain: boolean): void {
+    this.valueEl = this.containerEl.createDiv({ cls: "composio-block-value" });
+    this.statusEl = plain ? null : this.containerEl.createDiv({ cls: "composio-block-status" });
+  }
+
+  protected scheduleRefresh(callback: () => void): void {
     const refreshMode = this.config.refresh ?? "open";
     const interval = /^interval:(\d+)$/.exec(refreshMode);
     if (interval) {
@@ -228,8 +102,7 @@ export class ComposioBlock extends MarkdownRenderChild {
       this.registerInterval(window.setInterval(callback, seconds * 1000));
     }
   }
-
-  private async getTool(slug = this.config.tool): Promise<ComposioTool> {
+  protected async getTool(slug = this.config.tool): Promise<ComposioTool> {
     if (!slug) throw new Error("Falta `tool`.");
     const cached = this.plugin.tools.find((tool) => tool.slug === slug);
     if (cached) return cached;
@@ -237,8 +110,7 @@ export class ComposioBlock extends MarkdownRenderChild {
     this.plugin.tools.push(tool);
     return tool;
   }
-
-  private async loadValue(force: boolean): Promise<void> {
+  protected async loadValue(force: boolean): Promise<void> {
     if (!this.valueEl) return;
     try {
       await this.loadValueInner(force);
@@ -246,8 +118,7 @@ export class ComposioBlock extends MarkdownRenderChild {
       this.renderError(errorMessage(error));
     }
   }
-
-  private async loadValueInner(force: boolean): Promise<void> {
+  protected async loadValueInner(force: boolean): Promise<void> {
     if (!this.valueEl) return;
     const tool = await this.getTool();
     if (isWriteTool(tool)) {
@@ -278,8 +149,7 @@ export class ComposioBlock extends MarkdownRenderChild {
       this.renderError(errorMessage(error));
     }
   }
-
-  private async loadList(force: boolean): Promise<void> {
+  protected async loadList(force: boolean): Promise<void> {
     if (!this.valueEl) return;
     try {
       await this.loadListInner(force);
@@ -287,8 +157,7 @@ export class ComposioBlock extends MarkdownRenderChild {
       this.renderError(errorMessage(error));
     }
   }
-
-  private async loadListInner(force: boolean): Promise<void> {
+  protected async loadListInner(force: boolean): Promise<void> {
     if (!this.valueEl) return;
     const kind = this.config.type === "table" ? "table" : "list";
     const tool = await this.getTool();
@@ -320,8 +189,7 @@ export class ComposioBlock extends MarkdownRenderChild {
       this.renderError(errorMessage(error));
     }
   }
-
-  private async loadFields(force: boolean): Promise<void> {
+  protected async loadFields(force: boolean): Promise<void> {
     if (!this.valueEl) return;
     try {
       await this.loadFieldsInner(force);
@@ -329,8 +197,7 @@ export class ComposioBlock extends MarkdownRenderChild {
       this.renderError(errorMessage(error));
     }
   }
-
-  private async loadFieldsInner(force: boolean): Promise<void> {
+  protected async loadFieldsInner(force: boolean): Promise<void> {
     if (!this.valueEl) return;
     const tool = await this.getTool();
     if (isWriteTool(tool)) {
@@ -361,8 +228,7 @@ export class ComposioBlock extends MarkdownRenderChild {
       this.renderError(errorMessage(error));
     }
   }
-
-  private renderFields(
+  protected renderFields(
     tool: ComposioTool,
     result: ComposioExecutionResult,
     at: number,
@@ -436,8 +302,7 @@ export class ComposioBlock extends MarkdownRenderChild {
     if (this.config.id) this.plugin.setBlockValue(this.config.id, this.valueEl.textContent ?? "");
     this.valueEl.title = `${tool.slug} · ${props.length} campos`;
   }
-
-  private renderListData(
+  protected renderListData(
     tool: ComposioTool,
     result: ComposioExecutionResult,
     at: number,
@@ -495,8 +360,7 @@ export class ComposioBlock extends MarkdownRenderChild {
     if (this.config.id) this.plugin.setBlockValue(this.config.id, String(raw.length));
     this.valueEl.title = `${tool.slug} · ${raw.length} elementos`;
   }
-
-  private renderCollection(
+  protected renderCollection(
     tool: ComposioTool,
     result: ComposioExecutionResult,
     at: number,
@@ -504,8 +368,7 @@ export class ComposioBlock extends MarkdownRenderChild {
     if (this.config.type === "table") this.renderTableData(tool, result, at);
     else this.renderListData(tool, result, at);
   }
-
-  private renderTableData(
+  protected renderTableData(
     tool: ComposioTool,
     result: ComposioExecutionResult,
     at: number,
@@ -572,8 +435,7 @@ export class ComposioBlock extends MarkdownRenderChild {
     if (this.config.id) this.plugin.setBlockValue(this.config.id, String(raw.length));
     this.valueEl.title = `${tool.slug} · ${raw.length} elementos`;
   }
-
-  private renderValue(
+  protected renderValue(
     tool: ComposioTool,
     result: ComposioExecutionResult,
     at: number,
@@ -673,8 +535,7 @@ export class ComposioBlock extends MarkdownRenderChild {
     }
     this.valueEl.title = `${tool.slug} · ${JSON.stringify(data).slice(0, 500)}`;
   }
-
-  private renderBadge(text: string, raw: string): void {
+  protected renderBadge(text: string, raw: string): void {
     if (!this.valueEl) return;
     const badge = this.valueEl.createSpan({
       text,
@@ -683,8 +544,7 @@ export class ComposioBlock extends MarkdownRenderChild {
     const color = this.config.map?.[raw];
     if (color) badge.addClass(`is-${color}`);
   }
-
-  private renderError(message: string): void {
+  protected renderError(message: string): void {
     if (this.valueEl) {
       this.valueEl.empty();
       this.valueEl.addClass("composio-block-error");
@@ -692,8 +552,7 @@ export class ComposioBlock extends MarkdownRenderChild {
     }
     if (this.statusEl) this.statusEl.setText("Error");
   }
-
-  private async renderButton(root: HTMLElement): Promise<void> {
+  protected async renderButton(root: HTMLElement): Promise<void> {
     if (this.config.description) {
       root.createDiv({
         text: this.config.description,
@@ -712,8 +571,7 @@ export class ComposioBlock extends MarkdownRenderChild {
       });
     }
   }
-
-  private async renderActions(root: HTMLElement): Promise<void> {
+  protected async renderActions(root: HTMLElement): Promise<void> {
     const configs = Array.isArray(this.config.buttons) ? this.config.buttons : [];
     if (configs.length === 0) {
       root.createDiv({
@@ -745,8 +603,7 @@ export class ComposioBlock extends MarkdownRenderChild {
       });
     }
   }
-
-  private async renderForm(root: HTMLElement): Promise<void> {
+  protected async renderForm(root: HTMLElement): Promise<void> {
     if (this.config.description) {
       root.createDiv({ text: this.config.description, cls: "composio-block-desc" });
     }
@@ -835,8 +692,7 @@ export class ComposioBlock extends MarkdownRenderChild {
       void this.runForm(tool, write, fields, inputs, submit, resultEl);
     };
   }
-
-  private collectForm(
+  protected collectForm(
     fields: ComposioFormField[],
     inputs: Record<string, HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
   ): Record<string, unknown> {
@@ -859,8 +715,7 @@ export class ComposioBlock extends MarkdownRenderChild {
     }
     return values;
   }
-
-  private async runForm(
+  protected async runForm(
     tool: ComposioTool,
     write: boolean,
     fields: ComposioFormField[],
@@ -895,8 +750,7 @@ export class ComposioBlock extends MarkdownRenderChild {
 
     await this.executeAction(tool, args, this.config, button, resultEl);
   }
-
-  private insertPayload(payload: string, config: ComposioButtonConfig): void {
+  protected insertPayload(payload: string, config: ComposioButtonConfig): void {
     const text =
       config.insertFormat === "text" ? payload : "```json\n" + payload + "\n```\n";
     if (config.insert === "end") {
@@ -917,8 +771,7 @@ export class ComposioBlock extends MarkdownRenderChild {
     view.editor.replaceSelection(text);
     new Notice("Resultado insertado en la nota.");
   }
-
-  private async renderAction(
+  protected async renderAction(
     parent: HTMLElement,
     config: ComposioButtonConfig,
     resultEl: HTMLElement,
@@ -946,8 +799,7 @@ export class ComposioBlock extends MarkdownRenderChild {
     };
     return disabled;
   }
-
-  private async runAction(
+  protected async runAction(
     tool: ComposioTool,
     config: ComposioButtonConfig,
     button: HTMLButtonElement,
@@ -971,8 +823,7 @@ export class ComposioBlock extends MarkdownRenderChild {
     }
     await this.executeAction(tool, args, config, button, resultEl);
   }
-
-  private async executeAction(
+  protected async executeAction(
     tool: ComposioTool,
     args: Record<string, unknown>,
     config: ComposioButtonConfig,
@@ -1010,8 +861,7 @@ export class ComposioBlock extends MarkdownRenderChild {
       button.disabled = false;
     }
   }
-
-  private async resolveValue(value: unknown): Promise<unknown> {
+  protected async resolveValue(value: unknown): Promise<unknown> {
     if (typeof value === "string") return this.resolveVariables(value);
     if (Array.isArray(value)) {
       return Promise.all(value.map((item) => this.resolveValue(item)));
@@ -1025,8 +875,7 @@ export class ComposioBlock extends MarkdownRenderChild {
     }
     return value;
   }
-
-  private async resolveVariables(text: string): Promise<string> {
+  protected async resolveVariables(text: string): Promise<string> {
     const file = this.plugin.app.vault.getAbstractFileByPath(this.ctx.sourcePath);
     const tfile = file instanceof TFile ? file : null;
     const content = tfile ? await this.plugin.app.vault.cachedRead(tfile) : "";

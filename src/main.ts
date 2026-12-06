@@ -6,7 +6,7 @@ import type {
   ComposioTool,
   ComposioToolkitStatus,
 } from "./api/composio";
-import { ComposioBlock } from "./blocks/renderer";
+import { createComposioBlock } from "./blocks/factory";
 import { createInlineEditorExtension } from "./blocks/inline-editor";
 import { formatScalar, getByPath, isWriteTool, safeHref } from "./blocks/helpers";
 import { ConnectModal } from "./ui/modals";
@@ -73,7 +73,7 @@ export default class ComposioToolsPlugin extends Plugin {
     this.addSettingTab(new ComposioSettingTab(this.app, this));
 
     this.registerMarkdownCodeBlockProcessor("composio", (source, el, ctx) => {
-      const child = new ComposioBlock(el, this, ctx, source);
+      const child = createComposioBlock(el, this, ctx, source);
       ctx.addChild(child);
     });
 

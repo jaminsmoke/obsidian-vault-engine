@@ -92,16 +92,7 @@ ttl: 300
 
 ## En línea con el texto
 
-Un bloque cercado siempre ocupa su propia línea. Para un dato dentro de una frase, usa código inline con el prefijo `composio:`:
-
-```markdown
-Conectado como `composio: tool=GITHUB_GET_THE_AUTHENTICATED_USER path=avatar_url format=image width=20 height=20` JaminSmoke.
-```
-
-Admite `tool`, `path`, `format`, `width`, `height`, `prefix`, `suffix` y `decimals`. Es para lecturas simples: no acepta `args`, `refresh` ni `ttl`; usa la caché general del plugin. Para argumentos, filtros o refresco, usa el bloque normal.
-
-> [!note] Live Preview y vista de lectura
-> La variante `composio:` se pinta en ambas vistas. Mientras el cursor está dentro del código, se muestra el texto para poder editarlo; al salir, vuelve el valor.
+Un bloque cercado siempre ocupa su propia línea. Para un dato dentro de una frase, usa la variante [[Inline]].
 
 ## Fecha y booleano
 

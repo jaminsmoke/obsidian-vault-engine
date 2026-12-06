@@ -19,13 +19,23 @@ Pendiente:
 
 ## Tipos
 
-- [[Valores]] — un dato de un GET, con formato y refresco.
-- [[Campos]] — varios datos de una llamada, en filas.
-- [[Listas]] — arrays con plantilla por elemento.
-- [[Tablas]] — arrays en columnas, con formatos y enlaces.
-- [[Botones]] — una acción con argumentos, confirmación e inserción.
-- [[Formularios]] — campos rellenables que alimentan una tool.
-- [[Acciones]] — varios botones en una fila.
+Las notas se agrupan por familia, en una carpeta cada una:
+
+### [[Valores]]
+
+- [[Valores]] — un dato de un GET, con formato y refresco (`type: value`).
+- [[Campos]] — varios datos de una llamada, en filas (`type: fields`).
+
+### Colecciones
+
+- [[Listas]] — arrays con plantilla por elemento (`type: list`).
+- [[Tablas]] — arrays en columnas, con formatos y enlaces (`type: table`).
+
+### [[Acciones]]
+
+- [[Botones]] — una acción con argumentos, confirmación e inserción (`type: button`).
+- [[Formularios]] — campos rellenables que alimentan una tool (`type: form`).
+- [[Acciones]] — varios botones en una fila (`type: actions`).
 
 ## Comportamiento común
 
@@ -39,7 +49,7 @@ Pendiente:
 ## Presentación
 
 - `plain: true` quita la tarjeta, la cabecera y el estado; deja solo el contenido.
-- Para meter un dato dentro de una frase, usa la variante inline `composio:` en código. Se explican ambas en [[Valores]].
+- Para meter un dato dentro de una frase, usa [[Inline]]; `plain: true` deja solo el contenido en los bloques cercados.
 
 ## Revisión
 
@@ -47,4 +57,4 @@ Pendiente:
 
 ## Añadir un tipo
 
-Los tipos se implementan en `src/blocks/renderer.ts` y se documentan en esta carpeta. Para una tool concreta, la ficha va en [[Herramientas]].
+El código se divide por familias en `src/blocks/`: `values.ts` para `value` y `fields`, `collections.ts` para `list` y `table`, y `actions.ts` para `button`, `actions` y `form`. La lógica compartida está en `base.ts` y `factory.ts` elige la clase según `type`. La documentación sigue la misma organización en esta carpeta. Para una tool concreta, la ficha va en [[Herramientas]].

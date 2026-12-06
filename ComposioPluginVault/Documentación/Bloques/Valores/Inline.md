@@ -1,0 +1,26 @@
+---
+tags:
+  - composio
+  - bloques
+---
+
+# En línea con el texto (`composio:`)
+
+Parte de [[Bloques]] · [[Valores]].
+
+> [!summary] Un dato dentro de una frase
+> Usa código inline con el prefijo `composio:` cuando un valor tiene que vivir en la misma línea que el texto, en vez de en un bloque cercado.
+
+```markdown
+Conectado como `composio: tool=GITHUB_GET_THE_AUTHENTICATED_USER path=avatar_url format=image width=20 height=20` JaminSmoke.
+```
+
+## Qué admite
+
+Admite `tool`, `path`, `format`, `width`, `height`, `prefix`, `suffix` y `decimals`. Es para lecturas simples: no acepta `args`, `refresh` ni `ttl`; usa la caché general del plugin. Para argumentos, filtros o refresco, usa el bloque normal.
+
+> [!note] Live Preview y vista de lectura
+> La variante `composio:` se pinta en ambas vistas. Mientras el cursor está dentro del código, se muestra el texto para poder editarlo; al salir, vuelve el valor.
+
+---
+← [[Valores]] · [[Bloques]] · [[Campos]] →

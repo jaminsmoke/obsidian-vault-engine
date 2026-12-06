@@ -1,0 +1,76 @@
+import type { ComposioExecutionResult } from "../api/composio";
+
+export type ComposioColumn = {
+  label?: string;
+  path: string;
+  format?: string;
+  link?: boolean;
+};
+
+export type ComposioFormField = {
+  key: string;
+  label?: string;
+  type?: string;
+  placeholder?: string;
+  default?: unknown;
+  options?: unknown[];
+  required?: boolean;
+};
+
+export type ComposioValueProp = {
+  path?: string;
+  label?: string;
+  template?: string;
+  format?: string;
+  hrefPath?: string;
+  prefix?: string;
+  suffix?: string;
+  decimals?: number;
+  map?: Record<string, string>;
+};
+
+export type ComposioButtonConfig = {
+  id?: string;
+  tool?: string;
+  label?: string;
+  description?: string;
+  args?: Record<string, unknown>;
+  confirm?: boolean;
+  variant?: string;
+  result?: string;
+  successMessage?: string;
+  insert?: string;
+  insertFormat?: string;
+};
+
+export type ComposioBlockConfig = ComposioButtonConfig & {
+  type?: string;
+  plain?: boolean;
+  imageWidth?: number;
+  imageHeight?: number;
+  path?: string;
+  template?: string;
+  format?: string;
+  prefix?: string;
+  suffix?: string;
+  decimals?: number;
+  hrefPath?: string;
+  item?: string;
+  link?: string;
+  subtitle?: string;
+  limit?: number;
+  empty?: string;
+  map?: Record<string, string>;
+  refresh?: string;
+  ttl?: number;
+  columns?: ComposioColumn[];
+  fields?: ComposioFormField[];
+  props?: ComposioValueProp[];
+  submit?: string;
+  buttons?: ComposioButtonConfig[];
+};
+
+export function isExecutionFailed(result: ComposioExecutionResult): boolean {
+  const type = result.result_type ?? result.resultType;
+  return type === "failed" || Boolean(result.error);
+}

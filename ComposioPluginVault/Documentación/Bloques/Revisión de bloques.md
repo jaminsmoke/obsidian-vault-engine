@@ -9,11 +9,12 @@ tags:
 Parte de [[Bloques]].
 
 > [!summary] Estado de la documentación
-> Revisión contra `src/blocks/renderer.ts` el 6 de diciembre de 2026. Los siete tipos y las variables están documentados con ejemplos; quedan Refresco y Ejemplos.
+> Revisión contra `src/blocks/base.ts`, `values.ts`, `collections.ts`, `actions.ts` y `factory.ts` el 6 de diciembre de 2026. Los siete tipos y las variables están documentados con ejemplos; quedan Refresco y Ejemplos.
 
 ## Completado
 
-- [[Valores]]: `args`, imagen/avatar con tamaño configurable, `plain` sin tarjeta, variante inline `composio:` en Live Preview y lectura, número con decimales, fecha, booleano, enlace con `hrefPath`, `list` con `item`, `json` y `map`.
+- [[Valores]]: `args`, imagen/avatar con tamaño configurable, `plain` sin tarjeta, número con decimales, fecha, booleano, enlace con `hrefPath`, `list` con `item`, `json` y `map`.
+- [[Inline]]: variante `composio:` en Live Preview y lectura.
 - [[Campos]]: `args`, rutas anidadas, `template`, `relative` y un ejemplo de repositorio.
 - [[Listas]]: `args`, ejemplo de issues filtrados, `path` opcional, límites y lista vacía.
 - [[Tablas]]: `args`, `relative`, ejemplo de commits y tabla sin enlaces.
@@ -26,15 +27,11 @@ Parte de [[Bloques]].
 
 ### Refresco y caché
 
-- Falta el modo por defecto (`open`) y que `refresh` solo afecta a `value`, `fields`, `list` y `table`.
-- Faltan ejemplos combinando `refresh: interval` con `ttl: 0` y con `refresh: manual`.
-- Aclarar que la caché de bloques es en memoria, separada de las cachés en disco del catálogo y las tools.
+- Completado: modo por defecto (`open`), alcance de `refresh` en `value`, `fields`, `list` y `table`, ejemplos con `interval` + `ttl: 0` y `manual` + `ttl`, y caché en memoria separada de las cachés en disco.
 
 ### Ejemplos
 
-- Faltan ejemplos de `fields`, `table`, `form`, `insert`, `result: notice` y variables de nota.
-- Faltan formatos de `value`: `number`, `date`, `boolean`, `json` y `list`.
-- El aviso de estado de escritura conviene actualizarlo cuando cambie el permiso por defecto.
+- Completado: `fields`, `table`, `form`, `insert`, `result: notice`, variables de nota y formatos `number`, `date`, `boolean`, `json` y `list`.
 
 ## Tipos que faltan
 
@@ -45,6 +42,5 @@ Parte de [[Bloques]].
 
 ## Prioridad sugerida
 
-1. Completar [[Refresco y caché]] y [[Ejemplos]].
-2. Botón de copiar en resultados.
-3. Gráfico, solo si aparece un caso de uso claro.
+1. Botón de copiar en resultados.
+2. Gráfico, solo si aparece un caso de uso claro.
