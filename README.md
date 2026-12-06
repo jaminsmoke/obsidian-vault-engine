@@ -50,3 +50,15 @@ bun run build
 
 Copia `main.js`, `manifest.json` y `styles.css` a
 `<vault>/.obsidian/plugins/composio-tools/` y activa el plugin.
+
+## Publicar una versión
+
+1. Sube `version` en `manifest.json` y `package.json` al mismo número.
+2. Crea y sube el tag:
+
+```bash
+git tag 0.3.0
+git push origin 0.3.0
+```
+
+El workflow **Release** comprueba que el tag coincide con el manifiesto, compila y adjunta `main.js`, `manifest.json` y `styles.css`. El workflow **CI** compila en cada push a `main` y en cada pull request.
