@@ -2,6 +2,14 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.22
+
+- 41 lecturas de **Actions y workflows** completadas con datos reales: workflows, ejecuciones, jobs, artefactos, descargas firmadas, retención, permisos, consumos, runners y ajustes de fork.
+- Datos verificados: 2 workflows (`CI` y `Release`), 106 ejecuciones, la ejecución `47710616899` con su job, 7 artefactos `capturas-diff` (79.173 bytes) en `Freemings`, retención de 90 días, permisos `read`, `allowed_actions: all` y deprecación del runner 2.320.0.
+- 48 lecturas quedan parciales por permisos de administración en `SiberIA-Solutions`, runners alojados no disponibles, límites de caché con 402, ausencia de grupos de concurrencia activos, comentarios de commit y discusiones de equipo.
+- La familia queda cerrada en lecturas: **45 completadas y 48 parciales**; quedan 85 fichas de escritura.
+- Catálogo: 291 completadas, 141 parciales y 900 sin integrar; 410 bloques `composio` y 0 errores de YAML.
+
 ## 0.4.21
 
 - 16 escrituras de **Repositorios** documentadas con formulario, confirmación y advertencia; no se ejecutó ninguna. La familia queda cerrada: **54 completadas y 12 parciales**.

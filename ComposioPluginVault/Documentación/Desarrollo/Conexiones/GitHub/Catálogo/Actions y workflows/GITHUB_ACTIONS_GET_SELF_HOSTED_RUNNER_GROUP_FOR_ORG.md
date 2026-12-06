@@ -6,9 +6,22 @@ slug: "GITHUB_ACTIONS_GET_SELF_HOSTED_RUNNER_GROUP_FOR_ORG"
 nombre: "Get a self-hosted runner group for an organization"
 familia: "Actions y workflows"
 tipo: "lectura"
-estado: "sin integrar"
+estado: "parcial"
+aliases:
+  - "Grupo de runners"
 ---
 
-# Get a self-hosted runner group for an organization
+# Grupo de runners self-hosted
 
-Tool `GITHUB_ACTIONS_GET_SELF_HOSTED_RUNNER_GROUP_FOR_ORG` · lectura · Actions y workflows. Sin ficha todavía.
+Tool `GITHUB_ACTIONS_GET_SELF_HOSTED_RUNNER_GROUP_FOR_ORG` · lectura · Actions y workflows.
+
+Parte de [[GitHub]].
+
+## Ficha
+
+- **Estado**: parcial, pendiente de un recurso o permiso
+- **Limitación**: 403 `You must be an org admin or have the runners and runner groups fine-grained permission`.
+
+## Pendiente
+
+La tool existe y el formulario puede construirse con sus argumentos, pero no hay una respuesta reproducible con las credenciales actuales. Se deja sin bloque de ejemplo para no publicar una ficha que falle al abrirse.

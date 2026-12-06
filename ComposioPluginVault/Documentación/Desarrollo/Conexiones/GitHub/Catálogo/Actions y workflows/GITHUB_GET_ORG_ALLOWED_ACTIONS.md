@@ -6,9 +6,22 @@ slug: "GITHUB_GET_ORG_ALLOWED_ACTIONS"
 nombre: "Get allowed actions and workflows for an org"
 familia: "Actions y workflows"
 tipo: "lectura"
-estado: "sin integrar"
+estado: "parcial"
+aliases:
+  - "Acciones permitidas (organización)"
 ---
 
-# Get allowed actions and workflows for an org
+# Acciones permitidas en la organización
 
-Tool `GITHUB_GET_ORG_ALLOWED_ACTIONS` · lectura · Actions y workflows. Sin ficha todavía.
+Tool `GITHUB_GET_ORG_ALLOWED_ACTIONS` · lectura · Actions y workflows.
+
+Parte de [[GitHub]].
+
+## Ficha
+
+- **Estado**: parcial, pendiente de un recurso o permiso
+- **Limitación**: 403 `You must be an org admin or have the actions policies fine-grained permission`: el token no administra `SiberIA-Solutions`.
+
+## Pendiente
+
+La tool existe y el formulario puede construirse con sus argumentos, pero no hay una respuesta reproducible con las credenciales actuales. Se deja sin bloque de ejemplo para no publicar una ficha que falle al abrirse.
