@@ -7,6 +7,8 @@ estado: diseno
 
 # 🧪 Ejemplos
 
+Parte de [[Bloques]].
+
 > [!success] Estado
 > Estos bloques ya se renderizan con el procesador `composio`. El botón de escritura sigue desactivado hasta activar el permiso en Ajustes.
 
@@ -95,3 +97,6 @@ tool: GITHUB_GET_THE_AUTHENTICATED_USER
 label: Actualizar perfil
 result: inline
 ```
+
+---
+← [[Refresco y caché]] · [[Bloques]] · [[Valores]] →

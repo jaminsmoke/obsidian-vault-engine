@@ -36,6 +36,10 @@ Pendiente:
 
 - [[Ejemplos]] — recetario general con bloques reales.
 
+## Revisión
+
+- [[Revisión de bloques]] — qué ejemplos y opciones faltan, y tipos candidatos.
+
 ## Añadir un tipo
 
 Los tipos se implementan en `src/blocks/renderer.ts` y se documentan en esta carpeta. Para una tool concreta, la ficha va en [[Herramientas]].

@@ -6,6 +6,8 @@ tags:
 
 # Formularios
 
+Parte de [[Bloques]].
+
 > [!summary] Campos + botón
 > Ejecuta una tool con argumentos que se escriben en la propia nota.
 
@@ -36,3 +38,6 @@ args:
 - `submit`: texto del botón.
 - `args`: valores fijos; lo que se escribe en el formulario tiene prioridad.
 - En tools de escritura pide confirmación, igual que `button`.
+
+---
+← [[Acciones]] · [[Bloques]] · [[Variables]] →

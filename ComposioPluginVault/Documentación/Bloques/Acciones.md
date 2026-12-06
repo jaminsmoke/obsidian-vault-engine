@@ -6,6 +6,8 @@ tags:
 
 # Acciones
 
+Parte de [[Bloques]].
+
 > [!summary] Varios botones en una fila
 > Para paneles: agrupa acciones relacionadas y comparte el área de resultado.
 
@@ -28,3 +30,6 @@ buttons:
 - `buttons`: lista de botones con los mismos campos que `button`.
 
 Cada botón resuelve sus propios `args` y comparte el `<pre>` de resultado. Las acciones de escritura siguen el mismo control de permiso y confirmación.
+
+---
+← [[Botones]] · [[Bloques]] · [[Formularios]] →

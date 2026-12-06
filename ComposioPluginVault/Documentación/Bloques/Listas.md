@@ -6,6 +6,8 @@ tags:
 
 # Listas
 
+Parte de [[Bloques]].
+
 > [!summary] Un array con plantilla por elemento
 > Lista repositorios, issues, correos o cualquier array que devuelva una tool.
 
@@ -31,3 +33,6 @@ refresh: manual
 - `empty`: texto si la lista viene vacía.
 
 Solo admite tools de lectura. Comparte caché y refresco con `value`.
+
+---
+← [[Campos]] · [[Bloques]] · [[Tablas]] →

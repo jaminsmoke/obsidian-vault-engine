@@ -6,6 +6,8 @@ tags:
 
 # Variables
 
+Parte de [[Bloques]].
+
 > [!summary] Datos de la nota en el momento de ejecutar
 > Las variables se resuelven al refrescar un valor o al pulsar un botón.
 
@@ -38,3 +40,6 @@ args:
 ```
 
 `{{content}}` puede ser muy largo. Para un issue, suele ser suficiente.
+
+---
+← [[Formularios]] · [[Bloques]] · [[Refresco y caché]] →

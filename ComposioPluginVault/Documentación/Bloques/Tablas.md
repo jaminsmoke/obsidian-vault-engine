@@ -6,6 +6,8 @@ tags:
 
 # Tablas
 
+Parte de [[Bloques]].
+
 > [!summary] Un array en columnas
 > Como `list`, pero cada elemento se pinta en una tabla con las columnas que definas.
 
@@ -44,3 +46,6 @@ args:
 - Comparte `path`, `limit`, `empty`, `refresh`, `ttl` y `args` con `list`.
 
 Ejemplos reales: [[Pull requests]], [[Commits]] y [[Releases]].
+
+---
+← [[Listas]] · [[Bloques]] · [[Botones]] →

@@ -6,6 +6,8 @@ tags:
 
 # Botones
 
+Parte de [[Bloques]].
+
 > [!summary] Una acción con argumentos
 > Ejecuta cualquier tool, de lectura o de escritura, con variables resueltas al pulsar.
 
@@ -42,3 +44,6 @@ args:
 ## Escritura
 
 Las tools con `createHint`, `updateHint` o `destructiveHint` están bloqueadas hasta activar **Permitir acciones de escritura** en Ajustes. Aun así, el bloque pide confirmación salvo que pongas `confirm: false`.
+
+---
+← [[Tablas]] · [[Bloques]] · [[Acciones]] →

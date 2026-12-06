@@ -6,6 +6,8 @@ tags:
 
 # Campos
 
+Parte de [[Bloques]].
+
 > [!summary] Varios datos de una sola llamada
 > Ejecuta una tool de lectura **una vez** y muestra varios campos con etiqueta, formato y enlace.
 
@@ -51,3 +53,6 @@ Un campo vacío se muestra como `—`.
 
 > [!tip] Cuándo usarlo
 > Sustituye a varios bloques `value` seguidos que consultan la misma tool. Una llamada, un bloque, una caché.
+
+---
+← [[Valores]] · [[Bloques]] · [[Listas]] →

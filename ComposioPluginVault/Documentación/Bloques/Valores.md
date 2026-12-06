@@ -6,6 +6,8 @@ tags:
 
 # Valores
 
+Parte de [[Bloques]].
+
 > [!summary] Un dato de un GET
 > Ejecuta una tool de lectura y muestra un campo con formato y refresco.
 
@@ -43,3 +45,6 @@ ttl: 60
 - `json` — bloque JSON.
 
 Solo admite tools de lectura.
+
+---
+← [[Ejemplos]] · [[Bloques]] · [[Campos]] →
