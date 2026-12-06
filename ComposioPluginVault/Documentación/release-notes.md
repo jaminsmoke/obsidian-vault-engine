@@ -2,6 +2,12 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.19
+
+- 52 escrituras de **Organizaciones** documentadas con formulario, confirmación y advertencia de permisos; no se ejecutó ninguna.
+- La familia queda cerrada: **60 completadas y 46 parciales**, sin fichas pendientes.
+- Catálogo: 192 completadas, 81 parciales y 1.059 sin integrar; 306 bloques `composio` y 0 errores de YAML.
+
 ## 0.4.18
 
 - 8 lecturas de **Organizaciones** completadas con datos públicos: detalle, listas de organizaciones y membresías, repositorios y eventos.
