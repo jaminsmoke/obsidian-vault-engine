@@ -2,6 +2,13 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.23
+
+- 29 lecturas de **Seguridad** completadas con datos reales: avisos globales (Log4Shell, CVSS 10), 71.715 vulnerabilidades del catálogo GraphQL, alertas de Dependabot (`PersonalBar`, 30 alertas; la 50 en `fixed`), code scanning (alerta 1 de `PersonalComander`, 30 análisis de `PersonalBar`), base CodeQL de Java, subida SARIF completa, escaneo con IA y avisos de la organización.
+- 17 lecturas quedan parciales con motivo concreto: las configuraciones de seguridad de código y los patrones personalizados exigen GitHub Advanced Security, la organización no tiene avisos ni alertas agregadas, no hay ningún variant analysis creado y el autofix de la alerta probada no existe.
+- La familia queda cerrada en lecturas: **29 completadas y 17 parciales**; quedan 40 fichas de escritura.
+- Catálogo: 320 completadas, 158 parciales y 854 sin integrar; 467 bloques `composio` y 0 errores de YAML.
+
 ## 0.4.22
 
 - 41 lecturas de **Actions y workflows** completadas con datos reales: workflows, ejecuciones, jobs, artefactos, descargas firmadas, retención, permisos, consumos, runners y ajustes de fork.
