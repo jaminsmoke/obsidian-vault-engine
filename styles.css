@@ -1050,6 +1050,24 @@
 .composio-table a {
   font-weight: 500;
 }
+.composio-table-pager {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: 2px 0 4px;
+  font-size: 11px;
+}
+.composio-pager-button {
+  padding: 2px 7px;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.composio-pager-status {
+  color: var(--text-muted);
+  min-width: 92px;
+  text-align: center;
+}
 
 .composio-fields {
   display: flex;

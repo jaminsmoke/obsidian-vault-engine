@@ -49,6 +49,7 @@ args:
 - `empty`: texto si no hay filas; por defecto «Sin resultados.».
 - `pages`: número máximo de páginas a acumular; `1` desactiva la paginación y el límite es 20.
 - `pageParam`: nombre del argumento de página; por defecto `page`.
+- `pageSize`: filas visibles por página; por defecto 10 cuando `pages` > 1. Si es `0`, se muestra todo de una vez.
 - `args`: argumentos de la tool; las cadenas resuelven variables.
 
 Comparte `path`, `limit`, `empty`, `refresh`, `ttl`, `id` y `args` con [[Listas]] y [[Gráficos]].
@@ -85,7 +86,9 @@ args:
 
 ## Con paginación
 
-`pages` acumula varias páginas antes de aplicar `limit`. Usa el mismo `per_page` que la tool; la consulta se detiene en la primera página incompleta y el estado indica cuántas páginas se usaron.
+`pages` acumula varias páginas antes de aplicar `limit`. Usa el mismo `per_page` que la tool; la consulta se detiene en la primera página incompleta y el estado indica cuántas páginas se cargaron.
+
+La tabla muestra una página cada vez con los botones **Anterior** y **Siguiente**. `pageSize` decide cuántas filas se ven; por defecto 10. Los botones solo mueven las filas ya cargadas, sin volver a consultar la API.
 
 ```composio
 type: table
@@ -93,6 +96,7 @@ tool: GITHUB_LIST_REPOSITORY_TAGS
 path: tags
 label: Tags del repositorio
 pages: 10
+pageSize: 5
 limit: 100
 empty: Sin tags.
 refresh: manual
@@ -105,7 +109,7 @@ args:
   per_page: 100
 ```
 
-Cada página se cachea por `tool + args`; si falla una página posterior se conservan las filas ya cargadas.
+Cada página se cachea por `tool + args`; si falla una página posterior se conservan las filas ya cargadas. Los controles aparecen solo en `table`, no en `list`.
 
 ## Sin enlaces
 

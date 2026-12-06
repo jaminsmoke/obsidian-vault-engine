@@ -78,6 +78,8 @@ export type ComposioBlockConfig = ComposioButtonConfig & {
   pages?: number;
   /** Nombre del argumento de página; por defecto `page`. */
   pageParam?: string;
+  /** Filas por página en tablas paginadas; por defecto 10 si `pages` > 1. */
+  pageSize?: number;
   map?: Record<string, string>;
   refresh?: string;
   ttl?: number;

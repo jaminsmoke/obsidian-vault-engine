@@ -2,6 +2,13 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.14
+
+- Las tablas paginadas muestran controles **Anterior/Siguiente** y un indicador de página.
+- `pageSize` decide las filas visibles; por defecto 10 cuando `pages` > 1 y `0` desactiva los controles.
+- Los controles reutilizan las páginas ya cargadas, sin nuevas llamadas a la API.
+- Probado en Obsidian con 23 tags, 5 páginas de 5 filas y navegación entre páginas.
+
 ## 0.4.13
 
 - `list` y `table` admiten paginación con `pages` y `pageParam`: acumulan hasta 20 páginas, se detienen en la primera incompleta y cachean cada página por `tool + args`.

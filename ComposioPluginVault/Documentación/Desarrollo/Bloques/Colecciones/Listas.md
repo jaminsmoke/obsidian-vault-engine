@@ -78,7 +78,7 @@ args:
   per_page: 100
 ```
 
-Cada página se cachea por `tool + args`; si falla una página posterior se conservan los elementos ya cargados.
+Cada página se cachea por `tool + args`; si falla una página posterior se conservan los elementos ya cargados. Los controles manuales de página están disponibles solo en [[Tablas]].
 
 > [!tip] Cuándo usarlo
 > Para arrays con título, subtítulo y enlace. Si solo necesitas los nombres, `value` con `format: list` es más corto; si necesitas columnas, usa [[Tablas]]; para ver los números de un vistazo, [[Gráficos]].

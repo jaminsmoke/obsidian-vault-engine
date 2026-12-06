@@ -55,6 +55,7 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
   protected valueEl: HTMLElement | null = null;
   protected statusEl: HTMLElement | null = null;
   private dynamicOptionsRequest = 0;
+  private tablePage = 1;
 
   constructor(
     containerEl: HTMLElement,
@@ -171,6 +172,7 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
   }
   protected async loadListInner(force: boolean): Promise<void> {
     if (!this.valueEl) return;
+    if (force) this.tablePage = 1;
     const kind =
       this.config.type === "table"
         ? "table"
@@ -676,7 +678,20 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
     }
 
     const limit = Math.min(Math.max(this.config.limit ?? 50, 1), 200);
-    const rows = raw.slice(0, limit);
+    const available = raw.slice(0, limit);
+    const defaultPageSize = Number(this.config.pages ?? 1) > 1 ? 10 : 0;
+    const pageSize = Math.min(
+      Math.max(Math.trunc(Number(this.config.pageSize ?? defaultPageSize)) || 0, 0),
+      200,
+    );
+    const pageCount = pageSize > 0 ? Math.max(1, Math.ceil(available.length / pageSize)) : 1;
+    const currentPage =
+      pageSize > 0 ? Math.min(Math.max(this.tablePage, 1), pageCount) : 1;
+    this.tablePage = currentPage;
+    const rows =
+      pageSize > 0
+        ? available.slice((currentPage - 1) * pageSize, currentPage * pageSize)
+        : available;
 
     if (rows.length === 0) {
       this.valueEl.setText(this.config.empty ?? "Sin resultados.");
@@ -707,9 +722,37 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
       }
     }
 
+    if (pageSize > 0 && pageCount > 1) {
+      const pager = this.valueEl.createDiv({ cls: "composio-table-pager" });
+      const go = (page: number) => {
+        this.tablePage = page;
+        this.renderTableData(tool, result, at, rawOverride, pagesLoaded);
+      };
+      const prev = pager.createEl("button", {
+        text: "← Anterior",
+        cls: "composio-pager-button",
+      });
+      prev.type = "button";
+      prev.disabled = currentPage <= 1;
+      prev.addEventListener("click", () => go(currentPage - 1));
+      pager.createSpan({
+        text: `Página ${currentPage} de ${pageCount}`,
+        cls: "composio-pager-status",
+      });
+      const next = pager.createEl("button", {
+        text: "Siguiente →",
+        cls: "composio-pager-button",
+      });
+      next.type = "button";
+      next.disabled = currentPage >= pageCount;
+      next.addEventListener("click", () => go(currentPage + 1));
+    }
+
     if (this.statusEl) {
+      const pageInfo = pageCount > 1 ? ` · página ${currentPage} de ${pageCount}` : "";
+      const loadedInfo = pagesLoaded > 1 ? ` · ${pagesLoaded} cargadas` : "";
       this.statusEl.setText(
-        `${raw.length} elementos${pagesLoaded > 1 ? ` · ${pagesLoaded} páginas` : ""} · ${new Date(at).toLocaleTimeString("es-ES")}`,
+        `${raw.length} elementos${pageInfo}${loadedInfo} · ${new Date(at).toLocaleTimeString("es-ES")}`,
       );
     }
     if (this.config.id) this.plugin.setBlockValue(this.config.id, String(raw.length));
