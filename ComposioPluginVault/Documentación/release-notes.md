@@ -2,6 +2,12 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.7
+
+- 20 de los 34 formularios compatibles incorporan campos opcionales útiles: paginación, estado, orden, rama, ruta, autor, etiquetas, head o recursivo.
+- Los campos vacíos se omiten; `per_page` parte de 10 y `recursive` de `true` cuando aplica.
+- Sin cambios en el código del plugin; 76 pruebas.
+
 ## 0.4.6
 
 - Las 60 fichas completadas incorporan un ejemplo del bloque compatible además del recomendado: 34 formularios, 25 acciones y 1 `fields`.

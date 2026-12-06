@@ -80,6 +80,10 @@ fields:
   label: Referencia
   default: main
   required: true
+- key: per_page
+  label: Resultados por página
+  type: number
+  default: 10
 args:
   per_page: 20
 ```

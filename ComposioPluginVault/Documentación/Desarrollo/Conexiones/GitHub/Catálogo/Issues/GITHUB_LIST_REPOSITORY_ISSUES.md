@@ -111,4 +111,18 @@ fields:
   label: Repositorio
   default: obsidian-composio-tools
   required: true
+- key: state
+  label: Estado
+  type: select
+  options:
+  - open
+  - closed
+  - all
+- key: labels
+  label: Etiquetas
+  placeholder: bug,ui
+- key: per_page
+  label: Resultados por página
+  type: number
+  default: 10
 ```

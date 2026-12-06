@@ -83,6 +83,10 @@ fields:
   type: number
   default: 471490723
   required: true
+- key: per_page
+  label: Resultados por página
+  type: number
+  default: 10
 args:
   per_page: 20
 ```

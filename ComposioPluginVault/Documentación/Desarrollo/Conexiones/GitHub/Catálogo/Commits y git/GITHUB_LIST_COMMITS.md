@@ -113,6 +113,16 @@ fields:
   label: Repositorio
   default: Freemings
   required: true
+- key: path
+  label: Ruta
+  placeholder: src/main.ts
+- key: author
+  label: Autor
+  placeholder: jaminsmoke
+- key: per_page
+  label: Resultados por página
+  type: number
+  default: 10
 args:
   per_page: 10
 ```

@@ -93,6 +93,15 @@ fields:
   label: Repositorio
   default: Freemings
   required: true
+- key: state
+  label: Estado
+- key: head
+  label: Head
+  placeholder: user:branch
+- key: per_page
+  label: Resultados por página
+  type: number
+  default: 10
 args:
   state: all
   per_page: 10

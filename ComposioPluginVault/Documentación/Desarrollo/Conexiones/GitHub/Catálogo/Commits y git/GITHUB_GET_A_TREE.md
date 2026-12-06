@@ -80,6 +80,10 @@ fields:
   label: Tree sha
   default: main
   required: true
+- key: recursive
+  label: Recursivo
+  type: checkbox
+  default: true
 args:
   recursive: true
 ```

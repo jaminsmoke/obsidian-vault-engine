@@ -80,4 +80,8 @@ fields:
   label: Basehead
   default: 0.4.1...0.4.3
   required: true
+- key: per_page
+  label: Resultados por página
+  type: number
+  default: 10
 ```

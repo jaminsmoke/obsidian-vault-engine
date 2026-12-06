@@ -66,6 +66,23 @@ fields:
   label: Consulta
   default: jaminsmoke
   required: true
+- key: sort
+  label: Ordenar por
+  type: select
+  options:
+  - followers
+  - repositories
+  - joined
+- key: order
+  label: Dirección
+  type: select
+  options:
+  - desc
+  - asc
+- key: per_page
+  label: Resultados por página
+  type: number
+  default: 10
 args:
   sort: followers
   per_page: 10

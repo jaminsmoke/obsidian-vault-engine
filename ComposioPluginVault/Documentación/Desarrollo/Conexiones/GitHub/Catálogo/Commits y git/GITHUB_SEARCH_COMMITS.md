@@ -72,6 +72,22 @@ fields:
   label: Consulta
   default: repo:jaminsmoke/obsidian-composio-tools catalogo
   required: true
+- key: sort
+  label: Ordenar por
+  type: select
+  options:
+  - author-date
+  - committer-date
+- key: order
+  label: Dirección
+  type: select
+  options:
+  - desc
+  - asc
+- key: per_page
+  label: Resultados por página
+  type: number
+  default: 10
 args:
   per_page: 10
 ```

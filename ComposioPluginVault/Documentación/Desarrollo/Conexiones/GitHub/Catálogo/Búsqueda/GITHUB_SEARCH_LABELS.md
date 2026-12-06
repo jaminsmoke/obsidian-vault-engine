@@ -75,6 +75,22 @@ fields:
   label: Consulta
   default: bug
   required: true
+- key: sort
+  label: Ordenar por
+  type: select
+  options:
+  - created
+  - updated
+- key: order
+  label: Dirección
+  type: select
+  options:
+  - desc
+  - asc
+- key: per_page
+  label: Resultados por página
+  type: number
+  default: 10
 args:
   per_page: 10
 ```

@@ -91,6 +91,31 @@ fields:
   label: Repositorio
   default: Freemings
   required: true
+- key: branch
+  label: Rama
+  placeholder: main
+- key: status
+  label: Estado
+  type: select
+  options:
+  - completed
+  - action_required
+  - cancelled
+  - failure
+  - neutral
+  - skipped
+  - stale
+  - success
+  - timed_out
+  - in_progress
+  - queued
+  - requested
+  - waiting
+  - pending
+- key: per_page
+  label: Resultados por página
+  type: number
+  default: 10
 args:
   per_page: 10
 ```

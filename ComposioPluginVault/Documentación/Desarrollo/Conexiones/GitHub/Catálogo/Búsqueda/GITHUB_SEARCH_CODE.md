@@ -65,6 +65,10 @@ fields:
   label: Consulta
   default: composio repo:jaminsmoke/obsidian-composio-tools
   required: true
+- key: per_page
+  label: Resultados por página
+  type: number
+  default: 10
 args:
   per_page: 10
 ```
