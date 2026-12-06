@@ -1,0 +1,18 @@
+# Dependencias y build
+node_modules/
+main.js
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Configuración local de Obsidian y credenciales de los plugins
+ComposioPluginVault/.obsidian/workspace.json
+ComposioPluginVault/.obsidian/plugins/*/data.json*
+ComposioPluginVault/.obsidian/plugins/*/main.js
+ComposioPluginVault/.obsidian/plugins/*/styles.css
+ComposioPluginVault/.obsidian/plugins/*/manifest.json
+
+# Configuración local de agentes
+.agents/
+skills-lock.json

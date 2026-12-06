@@ -1,0 +1,305 @@
+import { requestUrl } from "obsidian";
+
+export interface ComposioSettings {
+  baseUrl: string;
+  orgApiKey: string;
+  projectApiKey: string;
+  orgApiKeyEncrypted: string;
+  projectApiKeyEncrypted: string;
+  projectId: string;
+  projectName: string;
+  userId: string;
+  toolkits: string;
+  sessionId: string;
+  allowWriteActions: boolean;
+  blockCacheTtl: number;
+}
+
+export interface ComposioExecutionResult {
+  data?: unknown;
+  error?: string | null;
+  result_type?: string;
+  resultType?: string;
+  log_id?: string;
+  logId?: string;
+}
+
+export interface ComposioProject {
+  id: string;
+  name: string;
+  org_id?: string;
+}
+
+export interface JsonSchemaProperty {
+  type?: string;
+  description?: string;
+  enum?: unknown[];
+  default?: unknown;
+  items?: unknown;
+}
+
+export interface JsonSchema {
+  type?: string;
+  properties?: Record<string, JsonSchemaProperty>;
+  required?: string[];
+}
+
+export interface ComposioTool {
+  slug: string;
+  name: string;
+  description: string;
+  toolkit?: { slug: string; name: string; logo?: string };
+  input_parameters?: JsonSchema;
+  tags?: string[];
+  no_auth?: boolean;
+}
+
+export interface ComposioToolkitStatus {
+  slug: string;
+  name: string;
+  enabled?: boolean;
+  is_no_auth?: boolean;
+  meta?: { logo?: string; description?: string };
+  connection?: {
+    is_active?: boolean;
+    connected_account?: { id: string; status?: string } | null;
+  } | null;
+  connected_account?: { id: string; status?: string } | null;
+}
+
+export interface ComposioLinkResponse {
+  redirect_url: string;
+  connected_account_id: string;
+}
+
+export interface ComposioAccount {
+  id: string;
+  status?: string;
+  toolkit?: { slug?: string; name?: string };
+}
+
+export class ComposioError extends Error {
+  constructor(message: string, public status?: number) {
+    super(message);
+    this.name = "ComposioError";
+  }
+}
+
+type RequestOptions = {
+  method?: string;
+  body?: unknown;
+  headers?: Record<string, string>;
+};
+
+export class ComposioClient {
+  constructor(
+    private getSettings: () => ComposioSettings,
+    private save: () => Promise<void>,
+  ) {}
+
+  private settings(): ComposioSettings {
+    return this.getSettings();
+  }
+
+  private base(): string {
+    return this.settings().baseUrl.replace(/\/+$/, "");
+  }
+
+  private async request<T>(path: string, options: RequestOptions = {}): Promise<T> {
+    const url = `${this.base()}${path}`;
+    const headers: Record<string, string> = {
+      Accept: "application/json",
+      ...(options.headers ?? {}),
+    };
+    if (options.body !== undefined) headers["Content-Type"] = "application/json";
+
+    let response;
+    try {
+      response = await requestUrl({
+        url,
+        method: options.method ?? "GET",
+        headers,
+        body: options.body === undefined ? undefined : JSON.stringify(options.body),
+        throw: false,
+      });
+    } catch (error) {
+      throw new ComposioError(
+        `No se pudo conectar con Composio: ${error instanceof Error ? error.message : String(error)}`,
+      );
+    }
+
+    let data: unknown;
+    try {
+      data = response.json;
+    } catch {
+      // Some error responses are not JSON.
+    }
+    if (data === undefined) {
+      try {
+        data = response.text ? JSON.parse(response.text) : {};
+      } catch {
+        data = { raw: response.text };
+      }
+    }
+
+    if (response.status >= 400) {
+      const record = data as Record<string, unknown> | undefined;
+      const errorRecord = record?.error as Record<string, unknown> | undefined;
+      const message =
+        (typeof errorRecord?.message === "string" && errorRecord.message) ||
+        (typeof record?.message === "string" && record.message) ||
+        (typeof record?.raw === "string" && record.raw.slice(0, 240)) ||
+        `HTTP ${response.status}`;
+      throw new ComposioError(message, response.status);
+    }
+
+    return data as T;
+  }
+
+  private projectHeaders(): Record<string, string> {
+    const key = this.settings().projectApiKey.trim();
+    if (!key) throw new ComposioError("Falta la Project API key en los ajustes del plugin.");
+    return { "x-api-key": key };
+  }
+
+  private orgHeaders(): Record<string, string> {
+    const key = this.settings().orgApiKey.trim();
+    if (!key) throw new ComposioError("Falta la Organization API key.");
+    return { "x-org-api-key": key };
+  }
+
+  async listProjects(): Promise<ComposioProject[]> {
+    const data = await this.request<{ data?: ComposioProject[] }>(
+      "/org/owner/project/list?limit=50",
+      { headers: this.orgHeaders() },
+    );
+    return data.data ?? [];
+  }
+
+  async createSession(force = false): Promise<string> {
+    const settings = this.settings();
+    if (!force && settings.sessionId) return settings.sessionId;
+    if (!settings.projectApiKey.trim()) {
+      throw new ComposioError("Configura la Project API key en los ajustes del plugin.");
+    }
+
+    const body: Record<string, unknown> = {
+      user_id: settings.userId.trim() || "obsidian-user",
+      manage_connections: { enable: false },
+    };
+    const toolkits = settings.toolkits
+      .split(",")
+      .map((value) => value.trim())
+      .filter(Boolean);
+    if (toolkits.length > 0) body.toolkits = { enable: toolkits };
+
+    const data = await this.request<{ session_id?: string }>("/tool_router/session", {
+      method: "POST",
+      headers: this.projectHeaders(),
+      body,
+    });
+    if (!data.session_id) throw new ComposioError("Composio no devolvió un session_id.");
+    settings.sessionId = data.session_id;
+    await this.save();
+    return data.session_id;
+  }
+
+  async listTools(): Promise<ComposioTool[]> {
+    const toolkits = this.settings()
+      .toolkits.split(",")
+      .map((value) => value.trim())
+      .filter(Boolean);
+    const tools: ComposioTool[] = [];
+    let cursor: string | undefined;
+    // Sin filtro de toolkits el catálogo es enorme; carga la primera página
+    // y deja que el usuario acote en Ajustes.
+    const maxPages = toolkits.length > 0 ? 20 : 1;
+    for (let page = 0; page < maxPages; page += 1) {
+      const params = new URLSearchParams({ limit: "1000" });
+      if (toolkits.length > 0) params.set("toolkit_slug", toolkits.join(","));
+      if (cursor) params.set("cursor", cursor);
+      const data = await this.request<{
+        items?: ComposioTool[];
+        next_cursor?: string | null;
+      }>(`/tools?${params.toString()}`, { headers: this.projectHeaders() });
+      tools.push(...(data.items ?? []));
+      cursor = data.next_cursor ?? undefined;
+      if (!cursor) break;
+    }
+    return tools;
+  }
+
+  async listToolkits(search?: string): Promise<ComposioToolkitStatus[]> {
+    const sessionId = await this.createSession();
+    const items: ComposioToolkitStatus[] = [];
+    let cursor: string | undefined;
+    for (let page = 0; page < 10; page += 1) {
+      const params = new URLSearchParams({ limit: "50" });
+      if (cursor) params.set("cursor", cursor);
+      if (search?.trim()) params.set("search", search.trim());
+      const data = await this.request<{
+        items?: ComposioToolkitStatus[];
+        next_cursor?: string | null;
+      }>(
+        `/tool_router/session/${encodeURIComponent(sessionId)}/toolkits?${params.toString()}`,
+        { headers: this.projectHeaders() },
+      );
+      items.push(...(data.items ?? []));
+      cursor = data.next_cursor ?? undefined;
+      if (!cursor) break;
+    }
+    return items;
+  }
+
+  async getTool(toolSlug: string): Promise<ComposioTool> {
+    return this.request<ComposioTool>(`/tools/${encodeURIComponent(toolSlug)}`, {
+      headers: this.projectHeaders(),
+    });
+  }
+
+  async execute(
+    toolSlug: string,
+    args: Record<string, unknown>,
+  ): Promise<ComposioExecutionResult> {
+    const sessionId = await this.createSession();
+    return this.request<ComposioExecutionResult>(
+      `/tool_router/session/${encodeURIComponent(sessionId)}/execute`,
+      {
+        method: "POST",
+        headers: this.projectHeaders(),
+        body: { tool_slug: toolSlug, arguments: args },
+      },
+    );
+  }
+
+  async connectToolkit(toolkit: string): Promise<ComposioLinkResponse> {
+    const sessionId = await this.createSession();
+    return this.request<ComposioLinkResponse>(
+      `/tool_router/session/${encodeURIComponent(sessionId)}/link`,
+      {
+        method: "POST",
+        headers: this.projectHeaders(),
+        body: { toolkit },
+      },
+    );
+  }
+
+  async getConnectedAccount(id: string): Promise<ComposioAccount> {
+    return this.request<ComposioAccount>(
+      `/connected_accounts/${encodeURIComponent(id)}`,
+      { headers: this.projectHeaders() },
+    );
+  }
+
+  async validateProjectKey(): Promise<number> {
+    await this.createSession(true);
+    const data = await this.request<{ total_items?: number }>("/tools?limit=1", {
+      headers: this.projectHeaders(),
+    });
+    return data.total_items ?? 0;
+  }
+
+  resetSession(): void {
+    this.settings().sessionId = "";
+  }
+}
