@@ -2,6 +2,12 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.3.6
+
+- Ajustes migrados a la API declarativa de Obsidian (`getSettingDefinitions`): ahora aparecen en la búsqueda de ajustes y están agrupados en Conexión, Bloques y Diagnóstico.
+- Los controles simples (URL, User ID, toolkits, TTL, permiso de escritura) se guardan solos; las API keys mantienen su campo con botón Guardar y el cifrado.
+- `setControlValue` pasa por `saveSettings`, así que nunca se escriben claves en claro.
+
 ## 0.3.5
 
 - ESLint con el plugin oficial de Obsidian (`eslint-plugin-obsidianmd`) y `bun run lint`, sin errores ni avisos.

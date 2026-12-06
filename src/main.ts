@@ -9,6 +9,7 @@ import {
   Plugin,
   PluginSettingTab,
   Setting,
+  type SettingDefinitionItem,
   TFile,
   TextComponent,
   WorkspaceLeaf,
@@ -975,189 +976,239 @@ class ComposioSettingTab extends PluginSettingTab {
     this.plugin = plugin;
   }
 
-  display(): void {
-    const { containerEl } = this;
-    containerEl.empty();
-    containerEl.createEl("p", {
-      text: "Conecta Obsidian con tus apps a través de Composio. La Organization API key es opcional; la Project API key es la que ejecuta las herramientas.",
-    });
-    containerEl.createEl("p", {
-      text: isEncryptionAvailable()
-        ? "Las API keys se guardan cifradas con el almacén seguro del sistema."
-        : "Aviso: el almacén seguro no está disponible; las API keys no se guardarán.",
-      cls: "setting-item-description",
-    });
+  getControlValue(key: string): unknown {
+    if (key === "projectApiKey" || key === "orgApiKey") return "";
+    return (this.plugin.settings as unknown as Record<string, unknown>)[key];
+  }
 
-    new Setting(containerEl)
-      .setName("URL base")
-      .setDesc("Normalmente https://backend.composio.dev/api/v3.1")
-      .addText((text) =>
-        text.setValue(this.plugin.settings.baseUrl).onChange(async (value) => {
-          this.plugin.settings.baseUrl = value.trim().replace(/\/+$/, "");
-          await this.plugin.saveSettings();
-        }),
-      );
+  async setControlValue(key: string, value: unknown): Promise<void> {
+    const settings = this.plugin.settings;
 
-    let orgDraft = "";
-    let orgText: TextComponent | null = null;
-    new Setting(containerEl)
-      .setName("Organization API key (opcional)")
-      .setDesc("Sirve para listar los proyectos de tu organización. Se guarda cifrada.")
-      .addText((text) => {
-        orgText = text;
-        text.inputEl.type = "password";
-        text.inputEl.autocomplete = "off";
-        text.setPlaceholder(
-          this.plugin.settings.orgApiKey ? "Guardada y cifrada" : "x-org-api-key",
-        );
-        text.onChange((value) => {
-          orgDraft = value;
-        });
-      })
-      .addButton((button) =>
-        button.setButtonText("Guardar").onClick(async () => {
-          if (await this.plugin.setOrgApiKey(orgDraft)) {
-            orgDraft = "";
-            orgText?.setValue("");
-            new Notice("Composio: Organization API key guardada y cifrada.");
-          }
-        }),
-      );
-
-    new Setting(containerEl)
-      .setName("Proyectos")
-      .setDesc("Descubre los proyectos de la organización y elige uno.")
-      .addButton((button) =>
-        button.setButtonText("Descubrir").onClick(async () => {
-          await this.discoverProjects();
-        }),
-      );
-
-    if (this.projects.length > 0) {
-      new Setting(containerEl)
-        .setName("Proyecto")
-        .setDesc("Se guarda para etiquetar la sesión. La Project API key se pega abajo.")
-        .addDropdown((dropdown) => {
-          dropdown.addOption("", "— elige un proyecto —");
-          for (const project of this.projects) dropdown.addOption(project.id, project.name);
-          dropdown.setValue(this.plugin.settings.projectId);
-          dropdown.onChange(async (value) => {
-            const project = this.projects.find((item) => item.id === value);
-            this.plugin.settings.projectId = value;
-            this.plugin.settings.projectName = project?.name ?? "";
-            this.plugin.settings.sessionId = "";
-            await this.plugin.saveSettings();
-          });
-        });
+    switch (key) {
+      case "projectApiKey":
+        if (await this.plugin.setProjectApiKey(asText(value))) {
+          new Notice("Composio: Project API key guardada y cifrada.");
+          this.update();
+        }
+        return;
+      case "orgApiKey":
+        if (await this.plugin.setOrgApiKey(asText(value))) {
+          new Notice("Composio: Organization API key guardada y cifrada.");
+          this.update();
+        }
+        return;
+      case "baseUrl":
+        settings.baseUrl = asText(value).trim().replace(/\/+$/, "");
+        break;
+      case "userId":
+        settings.userId = asText(value).trim() || "obsidian-user";
+        settings.sessionId = "";
+        break;
+      case "toolkits":
+        settings.toolkits = asText(value).trim();
+        settings.sessionId = "";
+        break;
+      case "projectId": {
+        settings.projectId = asText(value);
+        settings.projectName =
+          this.projects.find((project) => project.id === settings.projectId)?.name ?? "";
+        settings.sessionId = "";
+        break;
+      }
+      case "allowWriteActions":
+        settings.allowWriteActions = Boolean(value);
+        break;
+      case "blockCacheTtl": {
+        const ttl = Number(value);
+        if (Number.isFinite(ttl) && ttl >= 0) settings.blockCacheTtl = ttl;
+        break;
+      }
+      default:
+        return;
     }
 
-    let projectDraft = "";
-    let projectText: TextComponent | null = null;
-    new Setting(containerEl)
-      .setName("Project API key")
-      .setDesc("Cópiala en Composio → Settings → Project Settings → API Keys. Se guarda cifrada.")
-      .addText((text) => {
-        projectText = text;
-        text.inputEl.type = "password";
-        text.inputEl.autocomplete = "off";
-        text.setPlaceholder(
-          this.plugin.settings.projectApiKey ? "Guardada y cifrada" : "ak_...",
-        );
-        text.onChange((value) => {
-          projectDraft = value;
-        });
-      })
-      .addButton((button) =>
-        button.setButtonText("Guardar").onClick(async () => {
-          if (await this.plugin.setProjectApiKey(projectDraft)) {
-            projectDraft = "";
-            projectText?.setValue("");
-            new Notice("Composio: Project API key guardada y cifrada.");
-          }
-        }),
-      );
+    await this.plugin.saveSettings();
+  }
 
-    new Setting(containerEl)
-      .setName("User ID")
-      .setDesc("Identificador tuyo dentro del proyecto. Separa tus cuentas conectadas; no es un login.")
-      .addText((text) =>
-        text.setValue(this.plugin.settings.userId).onChange(async (value) => {
-          this.plugin.settings.userId = value.trim() || "obsidian-user";
-          this.plugin.settings.sessionId = "";
-          await this.plugin.saveSettings();
-        }),
-      );
+  getSettingDefinitions(): SettingDefinitionItem[] {
+    const settings = this.plugin.settings;
+    const projectOptions: Record<string, string> = {
+      "": "— elige un proyecto —",
+    };
+    for (const project of this.projects) projectOptions[project.id] = project.name;
 
-    new Setting(containerEl)
-      .setName("Toolkits permitidos")
-      .setDesc("Lista separada por comas (gmail, github, slack…). Vacío = todos los toolkits.")
-      .addText((text) =>
-        text.setValue(this.plugin.settings.toolkits).onChange(async (value) => {
-          this.plugin.settings.toolkits = value.trim();
-          this.plugin.settings.sessionId = "";
-          await this.plugin.saveSettings();
-        }),
-      );
-
-    new Setting(containerEl)
-      .setName("Permitir acciones de escritura")
-      .setDesc("Los bloques button podrán ejecutar tools de creación, edición o borrado, siempre con confirmación.")
-      .addToggle((toggle) =>
-        toggle.setValue(this.plugin.settings.allowWriteActions).onChange(async (value) => {
-          this.plugin.settings.allowWriteActions = value;
-          await this.plugin.saveSettings();
-        }),
-      );
-
-    new Setting(containerEl)
-      .setName("TTL de valores de bloque")
-      .setDesc("Segundos que un bloque value reutiliza el dato antes de refrescarlo. 0 = siempre.")
-      .addText((text) =>
-        text
-          .setValue(String(this.plugin.settings.blockCacheTtl))
-          .onChange(async (value) => {
-            const parsed = Number(value);
-            if (!Number.isNaN(parsed) && parsed >= 0) {
-              this.plugin.settings.blockCacheTtl = parsed;
-              await this.plugin.saveSettings();
-            }
-          }),
-      );
-
-    new Setting(containerEl)
-      .setName("Caché de bloques")
-      .setDesc("Borra los valores y resultados guardados en memoria.")
-      .addButton((button) =>
-        button.setButtonText("Limpiar caché").onClick(() => {
-          this.plugin.clearBlockCache();
-          new Notice("Composio: caché de bloques limpiada.");
-        }),
-      );
-
-    new Setting(containerEl)
-      .setName("Conexión")
-      .setDesc("Crea una sesión y comprueba que la Project API key funciona.")
-      .addButton((button) =>
-        button.setButtonText("Probar conexión").onClick(async () => {
-          await this.testConnection();
-        }),
-      );
-
-    new Setting(containerEl)
-      .setName("Sesión")
-      .setDesc("Borra el session_id guardado para forzar una sesión nueva.")
-      .addButton((button) =>
-        button.setButtonText("Borrar sesión").onClick(async () => {
-          this.plugin.settings.sessionId = "";
-          await this.plugin.saveSettings();
-          new Notice("Composio: sesión borrada.");
-        }),
-      );
-
-    containerEl.createEl("p", {
-      text: "Si solo tienes una Project API key, puedes dejar la Organization API key vacía: el plugin usará directamente esa key.",
-      cls: "setting-item-description",
-    });
+    return [
+      {
+        type: "group",
+        heading: "Conexión",
+        items: [
+          {
+            name: "Cifrado de las API keys",
+            desc: isEncryptionAvailable()
+              ? "Las API keys se guardan cifradas con el almacén seguro del sistema."
+              : "Aviso: el almacén seguro no está disponible; las API keys no se guardarán.",
+          },
+          {
+            name: "URL base",
+            desc: "Normalmente https://backend.composio.dev/api/v3.1",
+            control: {
+              type: "text",
+              key: "baseUrl",
+              placeholder: "https://backend.composio.dev/api/v3.1",
+            },
+          },
+          {
+            name: "Organization API key (opcional)",
+            desc: "Sirve para listar los proyectos de tu organización. Se guarda cifrada.",
+            render: (setting) => {
+              let draft = "";
+              let input: TextComponent | null = null;
+              setting.addText((text) => {
+                input = text;
+                text.inputEl.type = "password";
+                text.inputEl.autocomplete = "off";
+                text.setPlaceholder(
+                  settings.orgApiKey ? "Guardada y cifrada" : "x-org-api-key",
+                );
+                text.onChange((value) => {
+                  draft = value;
+                });
+              });
+              setting.addButton((button) =>
+                button.setButtonText("Guardar").onClick(async () => {
+                  if (await this.plugin.setOrgApiKey(draft)) {
+                    draft = "";
+                    input?.setValue("");
+                    new Notice("Composio: Organization API key guardada y cifrada.");
+                  }
+                }),
+              );
+            },
+          },
+          {
+            name: "Proyectos",
+            desc: "Descubre los proyectos de la organización y elige uno.",
+            render: (setting) => {
+              setting.addButton((button) =>
+                button.setButtonText("Descubrir").onClick(async () => {
+                  await this.discoverProjects();
+                }),
+              );
+            },
+          },
+          {
+            name: "Proyecto",
+            desc: "Se guarda para etiquetar la sesión. La Project API key se pega abajo.",
+            visible: () => this.projects.length > 0,
+            control: {
+              type: "dropdown",
+              key: "projectId",
+              options: projectOptions,
+            },
+          },
+          {
+            name: "Project API key",
+            desc: "Cópiala en Composio → Settings → Project Settings → API Keys. Se guarda cifrada.",
+            render: (setting) => {
+              let draft = "";
+              let input: TextComponent | null = null;
+              setting.addText((text) => {
+                input = text;
+                text.inputEl.type = "password";
+                text.inputEl.autocomplete = "off";
+                text.setPlaceholder(
+                  settings.projectApiKey ? "Guardada y cifrada" : "ak_...",
+                );
+                text.onChange((value) => {
+                  draft = value;
+                });
+              });
+              setting.addButton((button) =>
+                button.setButtonText("Guardar").onClick(async () => {
+                  if (await this.plugin.setProjectApiKey(draft)) {
+                    draft = "";
+                    input?.setValue("");
+                    new Notice("Composio: Project API key guardada y cifrada.");
+                  }
+                }),
+              );
+            },
+          },
+          {
+            name: "User ID",
+            desc: "Identificador tuyo dentro del proyecto. Separa tus cuentas conectadas; no es un login.",
+            control: { type: "text", key: "userId", placeholder: "obsidian-user" },
+          },
+          {
+            name: "Toolkits permitidos",
+            desc: "Lista separada por comas (gmail, github, slack…). Vacío = todos los toolkits.",
+            control: { type: "text", key: "toolkits", placeholder: "gmail, github, slack" },
+          },
+        ],
+      },
+      {
+        type: "group",
+        heading: "Bloques",
+        items: [
+          {
+            name: "Permitir acciones de escritura",
+            desc: "Los bloques button podrán ejecutar tools de creación, edición o borrado, siempre con confirmación.",
+            control: { type: "toggle", key: "allowWriteActions" },
+          },
+          {
+            name: "TTL de valores de bloque",
+            desc: "Segundos que un bloque value reutiliza el dato antes de refrescarlo. 0 = siempre.",
+            control: { type: "number", key: "blockCacheTtl", min: 0, step: 1 },
+          },
+          {
+            name: "Caché de bloques",
+            desc: "Borra los valores y resultados guardados en memoria.",
+            render: (setting) => {
+              setting.addButton((button) =>
+                button.setButtonText("Limpiar caché").onClick(() => {
+                  this.plugin.clearBlockCache();
+                  new Notice("Composio: caché de bloques limpiada.");
+                }),
+              );
+            },
+          },
+        ],
+      },
+      {
+        type: "group",
+        heading: "Diagnóstico",
+        items: [
+          {
+            name: "Probar conexión",
+            desc: "Crea una sesión y comprueba que la Project API key funciona.",
+            render: (setting) => {
+              setting.addButton((button) =>
+                button.setButtonText("Probar conexión").onClick(async () => {
+                  await this.testConnection();
+                }),
+              );
+            },
+          },
+          {
+            name: "Sesión",
+            desc: "Borra el session_id guardado para forzar una sesión nueva.",
+            render: (setting) => {
+              setting.addButton((button) =>
+                button.setButtonText("Borrar sesión").onClick(async () => {
+                  this.plugin.settings.sessionId = "";
+                  await this.plugin.saveSettings();
+                  new Notice("Composio: sesión borrada.");
+                }),
+              );
+            },
+          },
+          {
+            name: "Organization API key opcional",
+            desc: "Si solo tienes una Project API key, puedes dejar la Organization API key vacía: el plugin usará directamente esa key.",
+          },
+        ],
+      },
+    ];
   }
 
   private async discoverProjects(): Promise<void> {
