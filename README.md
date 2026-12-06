@@ -2,6 +2,8 @@
 
 Ejecuta las herramientas de tus apps conectadas a [Composio](https://composio.dev) sin salir de Obsidian: un panel lateral para buscar y ejecutar tools, y bloques dentro de las notas para mostrar datos, tablas, listas y formularios.
 
+Español · [English](README.en.md)
+
 ## Requisitos
 
 - Obsidian **1.15.1** o superior, en escritorio (usa APIs de Electron para cifrar la API key).

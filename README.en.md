@@ -1,0 +1,118 @@
+# Composio Tools for Obsidian
+
+Run the tools of your connected apps from [Composio](https://composio.dev) without leaving Obsidian: a side panel to browse and execute tools, and note blocks to render data, tables, lists and forms.
+
+[Español](README.md) · English
+
+## Requirements
+
+- Obsidian **1.15.1** or later, on desktop (uses Electron APIs to encrypt the API key).
+- A [Composio](https://composio.dev) account with at least one connected app and its **Project API key**.
+
+## Installation
+
+**From the community directory** (once published): Settings → Community plugins → Browse → search for “Composio Tools”.
+
+**Manual**:
+
+1. Download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/jaminsmoke/obsidian-composio-tools/releases/latest).
+2. Copy them to `<vault>/.obsidian/plugins/composio-tools/`.
+3. Enable **Composio Tools** in Settings → Community plugins.
+
+## Screenshots
+
+Side panel: tool catalog, search and a form generated from the tool schema.
+
+![Composio panel](docs/images/panel.png)
+
+`fields` block in a note: several values from a single call.
+
+![Note block](docs/images/bloque.png)
+
+## What it does
+
+- Creates a Composio session with your `user_id`.
+- Lists the available tools and builds a form from their schema.
+- Executes the tool and shows the result.
+- Fills content fields from the open note.
+- Inserts the result into the note, at the cursor or at the end.
+- **Connections** tab: lists the session apps, marks the connected ones and opens each Connect Link.
+
+## Note blocks
+
+A `composio` code block with YAML calls a tool and renders the result inside the note:
+
+````markdown
+```composio
+type: fields
+tool: GITHUB_GET_A_REPOSITORY
+props:
+  - path: full_name
+    label: Repository
+  - path: stargazers_count
+    label: Stars
+    format: number
+args:
+  owner: obsidianmd
+  repo: obsidian-releases
+```
+````
+
+Available types: `value`, `fields`, `list`, `table`, `form`, `button` and `actions`. All of them share a cache keyed by `tool + args`, TTL, refresh on open or on an interval, variables (`{{title}}`, `{{content}}`, `{{selection}}`…), confirmation before writing and the global write permission.
+
+## Configuration
+
+1. Open **Settings → Composio Tools**.
+2. Paste the **Project API key** of your Composio project.
+   - Composio → Settings → Project Settings → API Keys.
+3. Choose a **User ID**. It is your identifier inside the project (for example `jorgemd`), not a login.
+4. Optional: paste the **Organization API key** and press **Discover** to pick a project from a list. The org key cannot read the full project key, so it must be pasted separately.
+5. Optional: limit toolkits with a comma-separated list (`gmail, github, slack`).
+6. Press **Test connection**.
+
+## Usage
+
+- Open the panel from the puzzle icon, the **Open Composio panel** command or the **Composio** status bar item.
+- Search for a tool, fill in the fields and press **Run**.
+- **Use current note** fills content fields from the open note.
+- **Insert result** pastes the JSON into the note.
+- In **Connections**, press **Connect**, authorize in the browser and the plugin waits for the account to become active.
+
+## Privacy and network
+
+- The plugin only talks to the Composio API (`https://backend.composio.dev/api/v3.1`). There is no telemetry, analytics or requests to other services.
+- The API key is stored **encrypted** in `data.json` with Electron's `safeStorage` (DPAPI on Windows). The encrypted value cannot be decrypted from another Windows user or another machine; if you move the vault, paste the key again.
+- It does not use the Composio SDK: it talks to the REST v3.1 API directly.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
+
+If you want to support development: [GitHub Sponsors](https://github.com/sponsors/jaminsmoke).
+
+## Development
+
+```bash
+bun install
+bun run build
+```
+
+Copy `main.js`, `manifest.json`, `styles.css` and `versions.json` to
+`<vault>/.obsidian/plugins/composio-tools/` and enable the plugin.
+
+## Releasing a version
+
+1. Bump the version in the three files at once:
+
+```bash
+bun run bump 0.4.0
+```
+
+2. Create and push the tag:
+
+```bash
+git tag 0.4.0
+git push origin 0.4.0
+```
+
+The **Release** workflow checks that the tag matches the manifest and that `versions.json` contains the version, builds, and attaches `main.js`, `manifest.json`, `styles.css` and `versions.json`. The **CI** workflow builds on every push to `main` and on every pull request.
