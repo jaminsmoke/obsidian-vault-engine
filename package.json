@@ -1,6 +1,6 @@
 {
   "name": "obsidian-composio-tools",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "private": true,
   "author": "JaminSmoke",
   "license": "MIT",
@@ -9,7 +9,8 @@
     "dev": "node esbuild.config.mjs",
     "bump": "node scripts/bump-version.mjs",
     "lint": "eslint .",
-    "test": "bun test"
+    "test": "bun test",
+    "setup:hooks": "git config core.hooksPath .githooks"
   },
   "devDependencies": {
     "@types/bun": "^1.4.5",

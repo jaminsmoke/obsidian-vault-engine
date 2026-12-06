@@ -2,6 +2,11 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.3.7
+
+- El mapeo de los controles de ajustes sale a `src/settings-mapping.ts`, con 11 pruebas nuevas (36 en total).
+- Hook de pre-commit en `.githooks` que ejecuta lint, pruebas y build; se activa una vez con `bun run setup:hooks`.
+
 ## 0.3.6
 
 - Ajustes migrados a la API declarativa de Obsidian (`getSettingDefinitions`): ahora aparecen en la búsqueda de ajustes y están agrupados en Conexión, Bloques y Diagnóstico.

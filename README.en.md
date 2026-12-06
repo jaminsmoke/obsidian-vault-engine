@@ -102,6 +102,12 @@ bun run lint
 Copy `main.js`, `manifest.json`, `styles.css` and `versions.json` to
 `<vault>/.obsidian/plugins/composio-tools/` and enable the plugin.
 
+Enable the pre-commit hook (lint, tests and build) once per clone:
+
+```bash
+bun run setup:hooks
+```
+
 ## Releasing a version
 
 1. Bump the version in the three files at once:

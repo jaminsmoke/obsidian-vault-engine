@@ -34,6 +34,7 @@ import {
   renderTemplate,
   safeHref,
 } from "./blocks";
+import { applyControlValue, readControlValue } from "./settings-mapping";
 import { decryptSecret, encryptSecret, isEncryptionAvailable } from "./secure";
 
 const VIEW_TYPE = "composio-tools-view";
@@ -977,57 +978,27 @@ class ComposioSettingTab extends PluginSettingTab {
   }
 
   getControlValue(key: string): unknown {
-    if (key === "projectApiKey" || key === "orgApiKey") return "";
-    return (this.plugin.settings as unknown as Record<string, unknown>)[key];
+    return readControlValue(this.plugin.settings, key);
   }
 
   async setControlValue(key: string, value: unknown): Promise<void> {
-    const settings = this.plugin.settings;
+    const update = applyControlValue(this.plugin.settings, key, value, this.projects);
 
-    switch (key) {
-      case "projectApiKey":
-        if (await this.plugin.setProjectApiKey(asText(value))) {
-          new Notice("Composio: Project API key guardada y cifrada.");
-          this.update();
-        }
-        return;
-      case "orgApiKey":
-        if (await this.plugin.setOrgApiKey(asText(value))) {
-          new Notice("Composio: Organization API key guardada y cifrada.");
-          this.update();
-        }
-        return;
-      case "baseUrl":
-        settings.baseUrl = asText(value).trim().replace(/\/+$/, "");
-        break;
-      case "userId":
-        settings.userId = asText(value).trim() || "obsidian-user";
-        settings.sessionId = "";
-        break;
-      case "toolkits":
-        settings.toolkits = asText(value).trim();
-        settings.sessionId = "";
-        break;
-      case "projectId": {
-        settings.projectId = asText(value);
-        settings.projectName =
-          this.projects.find((project) => project.id === settings.projectId)?.name ?? "";
-        settings.sessionId = "";
-        break;
+    if (update.secret === "project") {
+      if (await this.plugin.setProjectApiKey(asText(value))) {
+        new Notice("Composio: Project API key guardada y cifrada.");
+        this.update();
       }
-      case "allowWriteActions":
-        settings.allowWriteActions = Boolean(value);
-        break;
-      case "blockCacheTtl": {
-        const ttl = Number(value);
-        if (Number.isFinite(ttl) && ttl >= 0) settings.blockCacheTtl = ttl;
-        break;
-      }
-      default:
-        return;
+      return;
     }
-
-    await this.plugin.saveSettings();
+    if (update.secret === "org") {
+      if (await this.plugin.setOrgApiKey(asText(value))) {
+        new Notice("Composio: Organization API key guardada y cifrada.");
+        this.update();
+      }
+      return;
+    }
+    if (update.persist) await this.plugin.saveSettings();
   }
 
   getSettingDefinitions(): SettingDefinitionItem[] {

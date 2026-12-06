@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+
+echo "pre-commit: lint"
+bun run lint
+
+echo "pre-commit: pruebas"
+bun test
+
+echo "pre-commit: build"
+bun run build
+
+echo "pre-commit: ok"

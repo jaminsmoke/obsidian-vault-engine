@@ -103,6 +103,12 @@ bun run lint
 Copia `main.js`, `manifest.json`, `styles.css` y `versions.json` a
 `<bóveda>/.obsidian/plugins/composio-tools/` y activa el plugin.
 
+Activa una vez por clon el hook de pre-commit (lint, pruebas y build):
+
+```bash
+bun run setup:hooks
+```
+
 ## Publicar una versión
 
 1. Sube la versión en los tres ficheros de una vez:
