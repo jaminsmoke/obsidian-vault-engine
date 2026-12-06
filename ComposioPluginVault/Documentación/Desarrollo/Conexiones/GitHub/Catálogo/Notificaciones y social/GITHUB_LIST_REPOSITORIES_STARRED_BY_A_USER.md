@@ -6,9 +6,64 @@ slug: "GITHUB_LIST_REPOSITORIES_STARRED_BY_A_USER"
 nombre: "List repositories starred by a user"
 familia: "Notificaciones y social"
 tipo: "lectura"
-estado: "sin integrar"
+bloque_recomendado:
+  - table
+bloque_compatible:
+  - value
+  - list
+  - table
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - fields
+  - chart
+  - timeline
+estado: "completado"
+aliases:
+  - "Destacados de un usuario"
 ---
 
-# List repositories starred by a user
+# Destacados de un usuario
 
-Tool `GITHUB_LIST_REPOSITORIES_STARRED_BY_A_USER` · lectura · Notificaciones y social. Sin ficha todavía.
+Tool `GITHUB_LIST_REPOSITORIES_STARRED_BY_A_USER` · lectura · Notificaciones y social.
+
+Parte de [[GitHub]].
+
+## Ficha
+
+- **Tools**: `GITHUB_LIST_REPOSITORIES_STARRED_BY_A_USER`
+- **Familia**: Notificaciones y social
+- **Bloques compatibles**: `value`, `list`, `table`, `button`, `actions`, `form`
+- **Recomendado**: `table` con nombre, estrellas e idioma
+- **Limitaciones**: `username` es obligatorio. La lista va en `repositories`.
+
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+
+## Tabla
+
+```composio
+type: table
+tool: GITHUB_LIST_REPOSITORIES_STARRED_BY_A_USER
+path: repositories
+label: Destacados
+link: "{{html_url}}"
+limit: 10
+empty: Sin repositorios destacados.
+refresh: manual
+columns:
+  - label: Repositorio
+    path: full_name
+    link: true
+  - label: Estrellas
+    path: stargazers_count
+    format: text
+  - label: Lenguaje
+    path: language
+  - label: Actualizado
+    path: updated_at
+    format: relative
+args:
+  username: jaminsmoke
+  per_page: 10
+```

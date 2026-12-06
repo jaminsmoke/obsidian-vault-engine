@@ -2,6 +2,13 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.15
+
+- 17 lecturas de **Notificaciones y social** completadas con datos reales: notificaciones, seguidores, destacados, historial de estrellas, suscripciones de repositorio e hilo y comprobaciones de destacados.
+- Quedan 5 lecturas parciales: dos endpoints legacy sin cuerpo booleano, `stargazers` con 404 en repositorios públicos, watchers con 404 fuera del repositorio propio y el marketplace stub de prueba.
+- Todas las lecturas de la familia están cerradas; solo quedan las 14 fichas de escritura pendientes.
+- Catálogo: 125 completadas, 26 parciales y 1.181 sin integrar; 236 bloques `composio` y 0 errores de YAML.
+
 ## 0.4.14
 
 - Las tablas paginadas muestran controles **Anterior/Siguiente** y un indicador de página.
