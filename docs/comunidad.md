@@ -56,9 +56,11 @@ El cuerpo de la ficha se genera desde `README.md`, que ahora está en inglés; e
 
 ## 0.3.8
 
-Pendiente de publicar y de revisar por el directorio:
+Publicada el 6 de diciembre de 2026 (`111c18b`) y revisada por el directorio:
 
 - `src/secure.ts` codifica en base64 sin `Buffer` y `src/blocks.ts` tipa el valor de respaldo; sin avisos de `@typescript-eslint`.
-- `minimatch` 11.0.10 en el lock (override de `eslint-plugin-n`), fuera del advisory.
-- Attestations de procedencia para `main.js`, `manifest.json` y `styles.css`.
+- `minimatch` 11.0.10 en el lock (override de `eslint-plugin-n`): **Pass** en dependencias.
+- Attestations de procedencia para `main.js` y `styles.css`: **Pass**.
+- Verificación de build: reproduce `main.js` byte a byte. Comportamiento: **Pass**.
 - `README.md` en inglés como principal y `README.es.md` en español.
+- Única recomendación restante: no adjuntar `versions.json` al release.
