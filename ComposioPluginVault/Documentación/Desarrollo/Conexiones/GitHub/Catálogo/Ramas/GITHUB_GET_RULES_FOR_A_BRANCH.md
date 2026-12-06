@@ -6,9 +6,38 @@ slug: "GITHUB_GET_RULES_FOR_A_BRANCH"
 nombre: "Get rules for a branch"
 familia: "Ramas"
 tipo: "lectura"
-estado: "sin integrar"
+estado: "completado"
 ---
 
 # Get rules for a branch
 
-Tool `GITHUB_GET_RULES_FOR_A_BRANCH` · lectura · Ramas. Sin ficha todavía.
+Tool `GITHUB_GET_RULES_FOR_A_BRANCH` · lectura · Ramas.
+
+## Ficha
+
+- **Bloques compatibles**: `form`, `table`, `list`
+- **Recomendado**: `form` para consultar las reglas activas de una rama concreta
+- **Limitaciones**: solo devuelve reglas activas; las reglas en `evaluate` o `disabled` quedan fuera. `branch` no acepta comodines.
+
+## Consulta
+
+```composio
+type: form
+tool: GITHUB_GET_RULES_FOR_A_BRANCH
+label: Reglas de la rama
+submit: Consultar
+description: Devuelve las reglas activas que afectan a la rama.
+fields:
+  - key: owner
+    label: Propietario
+    default: jaminsmoke
+    required: true
+  - key: repo
+    label: Repositorio
+    default: obsidian-composio-tools
+    required: true
+  - key: branch
+    label: Rama
+    default: main
+    required: true
+```

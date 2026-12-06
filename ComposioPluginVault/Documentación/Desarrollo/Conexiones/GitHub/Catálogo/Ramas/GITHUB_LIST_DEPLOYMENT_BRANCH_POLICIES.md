@@ -6,9 +6,40 @@ slug: "GITHUB_LIST_DEPLOYMENT_BRANCH_POLICIES"
 nombre: "List deployment branch policies"
 familia: "Ramas"
 tipo: "lectura"
-estado: "sin integrar"
+estado: "completado"
 ---
 
 # List deployment branch policies
 
-Tool `GITHUB_LIST_DEPLOYMENT_BRANCH_POLICIES` · lectura · Ramas. Sin ficha todavía.
+Tool `GITHUB_LIST_DEPLOYMENT_BRANCH_POLICIES` · lectura · Ramas.
+
+## Ficha
+
+- **Bloques compatibles**: `table`, `list`, `value`, `form`
+- **Recomendado**: `table` con patrón y tipo
+- **Limitaciones**: el repositorio debe tener entornos. El ejemplo usa `vercel/next.js`, que tiene el entorno `bot-approved`.
+
+## Políticas del entorno
+
+```composio
+type: table
+tool: GITHUB_LIST_DEPLOYMENT_BRANCH_POLICIES
+path: branch_policies
+label: Políticas de despliegue
+limit: 20
+empty: Sin políticas.
+refresh: manual
+columns:
+  - label: Patrón
+    path: name
+  - label: Tipo
+    path: type
+  - label: ID
+    path: id
+    format: number
+args:
+  owner: vercel
+  repo: next.js
+  environment_name: bot-approved
+  per_page: 20
+```

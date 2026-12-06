@@ -37,6 +37,9 @@ Las fichas están en `Catálogo/`, una carpeta por familia y una nota por tool. 
 - [[GITHUB_LIST_REPOSITORY_ISSUES|Issues]] — `GITHUB_LIST_ISSUES_ASSIGNED_TO_THE_AUTHENTICATED_USER` y `GITHUB_LIST_REPOSITORY_ISSUES`: `list` y `table`.
 - [[GITHUB_CREATE_AN_ISSUE|Crear issue]] — `GITHUB_CREATE_AN_ISSUE`: `button` con variables de nota y `form`.
 - [[GITHUB_LIST_BRANCHES|Ramas]] — `GITHUB_LIST_BRANCHES`: `table` con SHA y protección.
+- [[GITHUB_GET_A_BRANCH|Detalle de rama]] — `fields` con SHA y estado.
+- [[GITHUB_GET_BRANCH_PROTECTION|Protección]] — `form` para checks, revisiones y restricciones.
+- [[GITHUB_LIST_DEPLOYMENT_BRANCH_POLICIES|Políticas de despliegue]] — `table` con patrón y tipo.
 
 ## Revisión
 

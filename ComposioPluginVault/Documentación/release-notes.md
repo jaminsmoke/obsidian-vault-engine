@@ -2,6 +2,12 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.3
+
+- Catálogo de GitHub: familia `Ramas` completa (11 tools de lectura; 10 fichas nuevas), con detalle de rama, protección clásica, rulesets, accesos y políticas de despliegue.
+- Los ejemplos de protección y permisos usan formularios; el detalle de rama y las políticas de despliegue se probaron en Obsidian.
+- Sin cambios en el código del plugin; 76 pruebas.
+
 ## 0.4.2
 
 - Catálogo de GitHub: completadas las familias de lectura `Búsqueda` (6 tools) y `Releases y tags` (9 fichas nuevas completadas y 2 parciales), con ejemplos de listas, tags y políticas de inmutabilidad.

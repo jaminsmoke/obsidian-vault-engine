@@ -6,9 +6,38 @@ slug: "GITHUB_GET_BRANCH_PROTECTION"
 nombre: "Get branch protection"
 familia: "Ramas"
 tipo: "lectura"
-estado: "sin integrar"
+estado: "completado"
 ---
 
 # Get branch protection
 
-Tool `GITHUB_GET_BRANCH_PROTECTION` · lectura · Ramas. Sin ficha todavía.
+Tool `GITHUB_GET_BRANCH_PROTECTION` · lectura · Ramas.
+
+## Ficha
+
+- **Bloques compatibles**: `form`, `value`, `fields`
+- **Recomendado**: `form` con propietario, repositorio y rama
+- **Limitaciones**: devuelve la protección clásica; las reglas nuevas pueden vivir en rulesets y consultarse con `GITHUB_GET_RULES_FOR_A_BRANCH`. Requiere permiso de lectura de administración.
+
+## Consulta
+
+```composio
+type: form
+tool: GITHUB_GET_BRANCH_PROTECTION
+label: Protección de rama
+submit: Consultar
+description: Devuelve checks, revisiones y restricciones de la rama.
+fields:
+  - key: owner
+    label: Propietario
+    default: jaminsmoke
+    required: true
+  - key: repo
+    label: Repositorio
+    default: obsidian-composio-tools
+    required: true
+  - key: branch
+    label: Rama
+    default: main
+    required: true
+```

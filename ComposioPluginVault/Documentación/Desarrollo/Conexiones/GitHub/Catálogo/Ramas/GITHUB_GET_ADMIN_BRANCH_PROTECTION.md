@@ -6,9 +6,38 @@ slug: "GITHUB_GET_ADMIN_BRANCH_PROTECTION"
 nombre: "Get admin branch protection"
 familia: "Ramas"
 tipo: "lectura"
-estado: "sin integrar"
+estado: "completado"
 ---
 
 # Get admin branch protection
 
-Tool `GITHUB_GET_ADMIN_BRANCH_PROTECTION` · lectura · Ramas. Sin ficha todavía.
+Tool `GITHUB_GET_ADMIN_BRANCH_PROTECTION` · lectura · Ramas.
+
+## Ficha
+
+- **Bloques compatibles**: `form`, `value`, `fields`
+- **Recomendado**: `form` para indicar la rama protegida
+- **Limitaciones**: solo funciona con protección clásica de rama. Si la rama no está protegida o faltan permisos de administración, GitHub responde `404`.
+
+## Consulta
+
+```composio
+type: form
+tool: GITHUB_GET_ADMIN_BRANCH_PROTECTION
+label: Protección de administradores
+submit: Consultar
+description: Comprueba si los administradores quedan sujetos a la protección.
+fields:
+  - key: owner
+    label: Propietario
+    default: jaminsmoke
+    required: true
+  - key: repo
+    label: Repositorio
+    default: obsidian-composio-tools
+    required: true
+  - key: branch
+    label: Rama
+    default: main
+    required: true
+```
