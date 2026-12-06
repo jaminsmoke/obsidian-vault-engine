@@ -7,6 +7,7 @@ import type {
   ComposioToolkitStatus,
 } from "./api/composio";
 import { ComposioBlock } from "./blocks/renderer";
+import { formatScalar, getByPath, isWriteTool, safeHref } from "./blocks/helpers";
 import { ConnectModal } from "./ui/modals";
 import { errorMessage } from "./lib/errors";
 import { gzipText, gunzipText } from "./lib/gzip";
@@ -75,6 +76,21 @@ export default class ComposioToolsPlugin extends Plugin {
       ctx.addChild(child);
     });
 
+    this.registerMarkdownPostProcessor((element) => {
+      const processInline = (): void => {
+        for (const code of Array.from(element.querySelectorAll("code"))) {
+          if (code.closest("pre")) continue;
+          const source = code.textContent?.trim() ?? "";
+          if (!source.startsWith("composio:")) continue;
+          const span = createSpan({ cls: "composio-inline", text: "…" });
+          code.replaceWith(span);
+          void this.renderInline(span, source);
+        }
+      };
+      processInline();
+      window.setTimeout(processInline, 50);
+    });
+
     this.addRibbonIcon("puzzle", "Composio Tools", () => {
       void this.activateView();
     });
@@ -122,6 +138,75 @@ export default class ComposioToolsPlugin extends Plugin {
       }
     });
 
+  }
+
+  private parseInlineConfig(source: string): Record<string, string> {
+    const config: Record<string, string> = {};
+    for (const token of source.replace(/^composio:\s*/, "").split(/\s+/)) {
+      const at = token.indexOf("=");
+      if (at <= 0) continue;
+      config[token.slice(0, at)] = token.slice(at + 1);
+    }
+    return config;
+  }
+
+  /** Variante `composio:` en código inline; solo lecturas simples y sin args. */
+  private async renderInline(el: HTMLElement, source: string): Promise<void> {
+    const config = this.parseInlineConfig(source);
+    if (!config.tool) {
+      el.setText("Falta tool= en el bloque inline.");
+      el.addClass("composio-inline-error");
+      return;
+    }
+    try {
+      let tool = this.tools.find((item) => item.slug === config.tool);
+      if (!tool) {
+        tool = await this.client.getTool(config.tool);
+        this.tools.push(tool);
+      }
+      if (isWriteTool(tool)) {
+        throw new Error("El código inline solo admite tools de lectura.");
+      }
+      const cacheKey = `${tool.slug}:{}`;
+      const cached = this.getCachedBlock(cacheKey);
+      const result = cached?.result ?? (await this.client.execute(tool.slug, {}));
+      if (!cached) this.setCachedBlock(cacheKey, result);
+      if (result.result_type === "failed" || result.resultType === "failed" || result.error) {
+        throw new Error(result.error || "La tool devolvió un error.");
+      }
+
+      const data = result.data ?? result;
+      if (config.format === "image") {
+        const src = safeHref(getByPath(data, config.path));
+        if (!src) throw new Error("La ruta no contiene una URL de imagen.");
+        const img = el.createEl("img", { cls: "composio-inline-image" });
+        img.src = src;
+        img.alt = tool.name || tool.slug;
+        img.loading = "lazy";
+        img.referrerPolicy = "no-referrer";
+        const props: Record<string, string> = {};
+        const width = Number(config.width);
+        const height = Number(config.height);
+        if (Number.isFinite(width) && width > 0) props.width = `${width}px`;
+        if (Number.isFinite(height) && height > 0) props.height = `${height}px`;
+        if (Object.keys(props).length > 0) props.maxHeight = "none";
+        img.setCssProps(props);
+        return;
+      }
+
+      const raw = config.path ? getByPath(data, config.path) : data;
+      el.setText(
+        formatScalar(raw, {
+          format: config.format,
+          prefix: config.prefix,
+          suffix: config.suffix,
+          decimals: config.decimals ? Number(config.decimals) : undefined,
+        }),
+      );
+    } catch (error) {
+      el.setText(errorMessage(error));
+      el.addClass("composio-inline-error");
+    }
   }
 
   async activateView(): Promise<void> {

@@ -15,6 +15,26 @@ map:
 refresh: manual
 ```
 
+## Avatar limpio
+
+Sin tarjeta ni cabecera, solo la imagen:
+
+```composio
+type: value
+tool: GITHUB_GET_THE_AUTHENTICATED_USER
+path: avatar_url
+format: image
+imageWidth: 64
+imageHeight: 64
+plain: true
+refresh: open
+ttl: 300
+```
+
+## Avatar en línea
+
+Conectado como `composio: tool=GITHUB_GET_THE_AUTHENTICATED_USER path=avatar_url format=image width=24 height=24` JaminSmoke.
+
 Nombre:
 
 ```composio

@@ -761,6 +761,22 @@
   display: inline-block;
   vertical-align: middle;
 }
+.composio-inline {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  gap: 3px;
+}
+.composio-inline-image {
+  width: auto;
+  max-height: 1.6em;
+  border-radius: 4px;
+  object-fit: cover;
+}
+.composio-inline-error {
+  color: var(--text-error);
+  font-size: 0.9em;
+}
 .composio-block {
   border: 1px solid var(--background-modifier-border);
   border-radius: 8px;

@@ -38,7 +38,8 @@ Pendiente:
 
 ## Presentación
 
-- `plain: true` quita la tarjeta, la cabecera y el estado; deja solo el contenido. Útil para un avatar suelto o un dato integrado en el texto. Se explica en [[Valores]].
+- `plain: true` quita la tarjeta, la cabecera y el estado; deja solo el contenido.
+- Para meter un dato dentro de una frase, usa la variante inline `composio:` en código. Se explican ambas en [[Valores]].
 
 ## Revisión
 
