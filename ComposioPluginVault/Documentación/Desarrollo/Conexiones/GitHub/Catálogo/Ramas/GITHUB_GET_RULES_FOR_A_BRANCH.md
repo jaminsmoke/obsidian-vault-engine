@@ -56,6 +56,14 @@ fields:
   type: select
   options:
   - main
+  optionsFrom:
+    tool: GITHUB_LIST_BRANCHES
+    args:
+      owner: '{{owner}}'
+      repo: '{{repo}}'
+    path: branches
+    valuePath: name
+    labelPath: name
 ```
 
 ## Ejemplo compatible

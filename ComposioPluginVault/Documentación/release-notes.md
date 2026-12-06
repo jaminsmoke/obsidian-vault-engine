@@ -2,6 +2,13 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.9
+
+- Los campos `select` admiten `optionsFrom`: cargan opciones desde una tool de lectura, resuelven `{{owner}}`/`{{repo}}` con el formulario y se recargan al cambiar esos campos.
+- 12 campos de rama usan `GITHUB_LIST_BRANCHES` como fuente dinámica; las opciones se cachean por `tool + args` y las `options` estáticas quedan como respaldo.
+- Completadas las cinco fichas de escritura de Pull requests que estaban parciales: crear review, enviar review, actualizar PR, marcar listo y fusionar.
+- 80 pruebas, incluidas las de extracción de opciones y claves de plantilla.
+
 ## 0.4.8
 
 - 19 formularios del catálogo usan selectores para ramas, referencias, estados, tags y entornos, en lugar de texto libre.

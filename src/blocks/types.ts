@@ -7,6 +7,14 @@ export type ComposioColumn = {
   link?: boolean;
 };
 
+export type ComposioFormOptionsSource = {
+  tool: string;
+  args?: Record<string, unknown>;
+  path?: string;
+  labelPath?: string;
+  valuePath?: string;
+};
+
 export type ComposioFormField = {
   key: string;
   label?: string;
@@ -14,6 +22,7 @@ export type ComposioFormField = {
   placeholder?: string;
   default?: unknown;
   options?: unknown[];
+  optionsFrom?: ComposioFormOptionsSource;
   required?: boolean;
 };
 

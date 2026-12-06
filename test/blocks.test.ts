@@ -4,6 +4,7 @@ import {
   asText,
   chartSeries,
   actionResultValue,
+  formOptions,
   formatScalar,
   getByPath,
   isWriteTool,
@@ -11,6 +12,7 @@ import {
   parseInlineArgs,
   renderTemplate,
   safeHref,
+  templateKeys,
   type ScalarOptions,
 } from "../src/blocks/helpers";
 import { executionErrorMessage, isExecutionFailed } from "../src/blocks/types";
@@ -98,6 +100,51 @@ describe("renderTemplate", () => {
       "obsidianmd/obsidian-releases · ★0",
     );
     expect(renderTemplate("{{nada}}aquí", data)).toBe("aquí");
+  });
+});
+
+describe("formOptions", () => {
+  const data = {
+    branches: [
+      { name: "main", commit: { sha: "a" } },
+      { name: "dev", commit: { sha: "b" } },
+      { name: "main", commit: { sha: "c" } },
+      { name: "", commit: { sha: "d" } },
+    ],
+  };
+
+  test("extrae valor y etiqueta con rutas", () => {
+    expect(
+      formOptions(data, { path: "branches", valuePath: "name", labelPath: "name" }),
+    ).toEqual([
+      { label: "main", value: "main" },
+      { label: "dev", value: "dev" },
+    ]);
+  });
+
+  test("usa el valor como etiqueta si no hay labelPath", () => {
+    expect(formOptions(data, { path: "branches", valuePath: "name" })).toEqual([
+      { label: "main", value: "main" },
+      { label: "dev", value: "dev" },
+    ]);
+  });
+
+  test("devuelve una lista vacía si la ruta no es un array", () => {
+    expect(formOptions(data, { path: "nada" })).toEqual([]);
+    expect(formOptions({}, {})).toEqual([]);
+  });
+});
+
+describe("templateKeys", () => {
+  test("encuentra claves anidadas y repetidas", () => {
+    expect(
+      [...templateKeys({
+        owner: "{{owner}}",
+        nested: { repo: "{{ repo }}", again: "{{owner}}" },
+        list: ["{{frontmatter.repo}}"],
+        plain: "sin variables",
+      })],
+    ).toEqual(["owner", "repo", "frontmatter.repo"]);
   });
 });
 

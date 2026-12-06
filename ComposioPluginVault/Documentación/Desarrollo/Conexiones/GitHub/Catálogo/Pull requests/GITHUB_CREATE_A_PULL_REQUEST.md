@@ -67,14 +67,30 @@ fields:
   - perf/r8-2-structural
   - refactor/pipeline-shared-r6
   default: dev
+  optionsFrom:
+    tool: GITHUB_LIST_BRANCHES
+    args:
+      owner: '{{owner}}'
+      repo: '{{repo}}'
+    path: branches
+    valuePath: name
+    labelPath: name
 - key: base
   label: Rama destino
-  default: main
+  default: master
   required: true
   type: select
   options:
   - main
   - master
+  optionsFrom:
+    tool: GITHUB_LIST_BRANCHES
+    args:
+      owner: '{{owner}}'
+      repo: '{{repo}}'
+    path: branches
+    valuePath: name
+    labelPath: name
 - key: body
   label: Descripción
   type: textarea
@@ -105,6 +121,6 @@ buttons:
     owner: SiberIA-Solutions
     repo: WebLandingPage
     head: dev
-    base: main
+    base: master
   confirm: true
 ```

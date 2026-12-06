@@ -57,6 +57,46 @@ export function renderTemplate(template: string, data: unknown): string {
   });
 }
 
+export type FormOption = { label: string; value: string };
+
+/** Opciones de un `select` a partir de la respuesta de una tool de lectura. */
+export function formOptions(
+  data: unknown,
+  source: { path?: string; labelPath?: string; valuePath?: string },
+): FormOption[] {
+  const raw = source.path ? getByPath(data, source.path) : data;
+  if (!Array.isArray(raw)) return [];
+  const seen = new Set<string>();
+  const options: FormOption[] = [];
+  for (const item of raw) {
+    const value = asText(
+      source.valuePath ? getByPath(item, source.valuePath) : item,
+    ).trim();
+    if (!value || seen.has(value)) continue;
+    const label = asText(
+      source.labelPath ? getByPath(item, source.labelPath) : value,
+    ).trim();
+    seen.add(value);
+    options.push({ label: label || value, value });
+  }
+  return options;
+}
+
+/** Claves `{{clave}}` de una configuración, incluidas las anidadas. */
+export function templateKeys(value: unknown, keys = new Set<string>()): Set<string> {
+  if (typeof value === "string") {
+    for (const match of value.matchAll(/\{\{\s*([^}]+?)\s*\}\}/g)) {
+      const key = match[1]?.trim();
+      if (key) keys.add(key);
+    }
+  } else if (Array.isArray(value)) {
+    for (const item of value) templateKeys(item, keys);
+  } else if (isRecord(value)) {
+    for (const item of Object.values(value)) templateKeys(item, keys);
+  }
+  return keys;
+}
+
 export type ScalarOptions = {
   format?: string;
   prefix?: string;

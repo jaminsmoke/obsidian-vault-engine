@@ -43,11 +43,47 @@ args:
 - `key`: nombre del argumento (obligatorio).
 - `label`: etiqueta del campo.
 - `type`: `text`, `textarea`, `number`, `date`, `select` o `checkbox`.
-- `options`: valores del `select`.
+- `options`: valores estáticos del `select`.
+- `optionsFrom`: opciones dinámicas de un `select` desde una tool de lectura.
 - `default`: valor inicial; en `checkbox` se compara con `true`.
 - `placeholder`, `required`.
 
 `textarea` ocupa varias líneas; `number` convierte el valor a número; `date` usa el selector de fecha nativo; `checkbox` envía `true`/`false`; `select` añade una opción vacía al principio. Si un campo `required` queda vacío, el formulario muestra el error y no ejecuta.
+
+## Opciones dinámicas
+
+Un `select` puede cargar sus opciones desde otra tool de lectura. Es útil para ramas: el formulario consulta las ramas reales del repositorio y evita escribir una rama que no existe.
+
+```composio
+type: form
+tool: GITHUB_GET_A_BRANCH
+label: Ver rama
+fields:
+  - key: owner
+    label: Propietario
+    default: SiberIA-Solutions
+    required: true
+  - key: repo
+    label: Repositorio
+    default: WebLandingPage
+    required: true
+  - key: branch
+    label: Rama
+    type: select
+    required: true
+    optionsFrom:
+      tool: GITHUB_LIST_BRANCHES
+      args:
+        owner: "{{owner}}"
+        repo: "{{repo}}"
+      path: branches
+      valuePath: name
+      labelPath: name
+```
+
+`optionsFrom` admite `tool`, `args`, `path`, `valuePath` y `labelPath`. Las variables de `args` se resuelven primero con los campos del formulario y los `args` fijos del bloque; después siguen las [[Variables]] normales. Al cambiar `owner` o `repo`, el selector se vuelve a cargar.
+
+La consulta se cachea como cualquier bloque, por `tool + args` y TTL. Si falla, se muestra el error debajo del campo y se conservan las `options` estáticas como respaldo. La tool de `optionsFrom` debe ser de lectura.
 
 ## Bloque
 

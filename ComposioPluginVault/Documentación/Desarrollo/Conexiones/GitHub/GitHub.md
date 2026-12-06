@@ -32,7 +32,7 @@ Cada ficha completada declara tres propiedades de lista:
 
 Los ejemplos se ordenan primero por los bloques recomendados y después por un ejemplo compatible. Las fichas parciales quedan sin estas propiedades hasta que tengan un ejemplo propio.
 
-Los formularios usan `select` para ramas, referencias, estados, tags y entornos. Las opciones son las del repositorio de ejemplo; si usas otro repositorio, actualiza `options` en la ficha. Los campos libres (propietario, repositorio, rutas, búsquedas y cuerpos) siguen siendo texto.
+Los formularios usan `select` para ramas, referencias, estados, tags y entornos. Las ramas se cargan con `optionsFrom` desde `GITHUB_LIST_BRANCHES`, usando el `owner` y el `repo` actuales; los tags de release y los entornos siguen siendo opciones estáticas del ejemplo. Los campos libres (propietario, repositorio, rutas, búsquedas y cuerpos) siguen siendo texto.
 
 ## Herramientas
 
@@ -61,6 +61,11 @@ Las fichas están en `Catálogo/`, una carpeta por familia y una nota por tool. 
 - [[GITHUB_GET_A_TREE|Árbol del repositorio]] — `table` con rutas, tipos y tamaños.
 - [[GITHUB_SEARCH_COMMITS|Buscar commits]] — `table` con mensaje, autor y enlace.
 - [[GITHUB_CREATE_A_PULL_REQUEST|Crear pull request]] — `GITHUB_CREATE_A_PULL_REQUEST`: `form` de escritura.
+- [[GITHUB_CREATE_A_REVIEW_FOR_A_PULL_REQUEST|Crear review]] — `GITHUB_CREATE_A_REVIEW_FOR_A_PULL_REQUEST`: `form` con evento y cuerpo.
+- [[GITHUB_SUBMIT_A_REVIEW_FOR_A_PULL_REQUEST|Enviar review]] — `GITHUB_SUBMIT_A_REVIEW_FOR_A_PULL_REQUEST`: revisión pendiente con `review_id`.
+- [[GITHUB_UPDATE_A_PULL_REQUEST|Actualizar PR]] — `GITHUB_UPDATE_A_PULL_REQUEST`: título, cuerpo, estado y rama base dinámica.
+- [[GITHUB_MARK_PULL_REQUEST_READY_FOR_REVIEW|PR listo]] — `GITHUB_MARK_PULL_REQUEST_READY_FOR_REVIEW`: Node ID del PR.
+- [[GITHUB_MERGE_A_PULL_REQUEST|Fusionar PR]] — `GITHUB_MERGE_A_PULL_REQUEST`: método de merge y confirmación.
 - [[GITHUB_CREATE_AN_ISSUE_COMMENT|Comentario]] — `GITHUB_CREATE_AN_ISSUE_COMMENT`: `form` y `button` para comentar en issues y PRs.
 
 ## Acciones

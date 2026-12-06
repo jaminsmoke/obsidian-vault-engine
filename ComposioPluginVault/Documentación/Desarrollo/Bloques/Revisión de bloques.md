@@ -23,7 +23,7 @@ Parte de [[Bloques]].
 | `timeline` | [[Cronologías]] | ✅ Fecha relativa, subtítulo y enlace |
 | `button` | [[Botones]] | ✅ Lectura/escritura, confirmación, `insert`, `id`, `idPath` y copiar |
 | `actions` | [[Acciones]] | ✅ Varios botones con resultado y copiar compartidos |
-| `form` | [[Formularios]] | ✅ Campos de texto, número, fecha, select y checkbox |
+| `form` | [[Formularios]] | ✅ Campos de texto, número, fecha, select estático o dinámico y checkbox |
 
 La variante [[Inline]] se pinta en Live Preview y lectura, con `args.*`.
 

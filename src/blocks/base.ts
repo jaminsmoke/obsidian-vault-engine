@@ -14,6 +14,7 @@ import {
   actionResultValue,
   asText,
   chartSeries,
+  formOptions,
   formatScalar,
   getByPath,
   isRecord,
@@ -21,6 +22,7 @@ import {
   parseBlockConfig,
   renderTemplate,
   safeHref,
+  templateKeys,
 } from "./helpers";
 import {
   executionErrorMessage,
@@ -39,6 +41,12 @@ export type BlockInternals = {
   plain: boolean;
 };
 
+type DynamicFormField = {
+  field: ComposioFormField;
+  select: HTMLSelectElement;
+  status: HTMLElement;
+};
+
 /** Lógica compartida por todas las familias de bloques; cada familia implementa `render`. */
 export abstract class BaseComposioBlock extends MarkdownRenderChild {
   protected plugin: ComposioToolsPlugin;
@@ -46,6 +54,7 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
   protected config: ComposioBlockConfig;
   protected valueEl: HTMLElement | null = null;
   protected statusEl: HTMLElement | null = null;
+  private dynamicOptionsRequest = 0;
 
   constructor(
     containerEl: HTMLElement,
@@ -852,6 +861,7 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
       string,
       HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
     > = {};
+    const dynamicFields: DynamicFormField[] = [];
 
     for (const field of fields) {
       if (!field?.key) continue;
@@ -867,6 +877,13 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
           select.createEl("option", { text: asText(option), value: asText(option) });
         }
         if (field.default !== undefined) select.value = asText(field.default);
+        if (field.optionsFrom?.tool) {
+          const status = wrapper.createSpan({
+            text: "Cargando opciones…",
+            cls: "composio-field-status",
+          });
+          dynamicFields.push({ field, select, status });
+        }
         input = select;
       } else if (type === "textarea") {
         const textarea = wrapper.createEl("textarea");
@@ -895,6 +912,11 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
       }
       input.addClass("composio-form-input");
       inputs[field.key] = input;
+    }
+
+    for (const item of dynamicFields) {
+      this.bindDynamicOptions(item, inputs);
+      void this.loadDynamicOptions(item, inputs);
     }
 
     const actions = root.createDiv({ cls: "composio-block-actions" });
@@ -930,6 +952,97 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
       values[field.key] = field.type === "number" ? Number(raw) : raw;
     }
     return values;
+  }
+  private bindDynamicOptions(
+    item: DynamicFormField,
+    inputs: Record<string, HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
+  ): void {
+    const source = item.field.optionsFrom;
+    if (!source) return;
+    for (const key of templateKeys(source.args ?? {})) {
+      const dependency = inputs[key];
+      if (!dependency) continue;
+      dependency.addEventListener("change", () => {
+        item.select.value = "";
+        void this.loadDynamicOptions(item, inputs, false);
+      });
+    }
+  }
+  private async formContext(
+    inputs: Record<string, HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
+  ): Promise<Record<string, unknown>> {
+    const fixed = (await this.resolveValue(this.config.args ?? {})) as Record<
+      string,
+      unknown
+    >;
+    const values: Record<string, unknown> = {};
+    for (const [key, input] of Object.entries(inputs)) {
+      if (input instanceof HTMLInputElement && input.type === "checkbox") {
+        values[key] = input.checked;
+        continue;
+      }
+      const raw = input.value.trim();
+      if (!raw) continue;
+      values[key] =
+        input instanceof HTMLInputElement && input.type === "number" ? Number(raw) : raw;
+    }
+    return { ...fixed, ...values };
+  }
+  private async loadDynamicOptions(
+    item: DynamicFormField,
+    inputs: Record<string, HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
+    preserve = true,
+  ): Promise<void> {
+    const source = item.field.optionsFrom;
+    if (!source?.tool) return;
+    const request = ++this.dynamicOptionsRequest;
+    item.select.dataset.optionsRequest = String(request);
+    const previous = preserve ? item.select.value : "";
+    item.select.disabled = true;
+    item.status.removeClass("is-error");
+    item.status.setText("Cargando opciones…");
+    try {
+      const tool = await this.getTool(source.tool);
+      if (isWriteTool(tool)) {
+        throw new Error("`optionsFrom` solo admite tools de lectura.");
+      }
+      const context = await this.formContext(inputs);
+      const args = (await this.resolveValueWithContext(
+        source.args ?? {},
+        context,
+      )) as Record<string, unknown>;
+      const cacheKey = `${tool.slug}:${JSON.stringify(args)}`;
+      const ttl = this.config.ttl ?? this.plugin.settings.blockCacheTtl;
+      let result = this.plugin.getCachedBlock(cacheKey, ttl)?.result;
+      if (!result) {
+        result = await this.plugin.client.execute(tool.slug, args);
+        this.plugin.setCachedBlock(cacheKey, result);
+      }
+      if (item.select.dataset.optionsRequest !== String(request)) return;
+      if (isExecutionFailed(result)) {
+        throw new Error(executionErrorMessage(result));
+      }
+      const options = formOptions(result.data ?? result, source);
+      if (options.length === 0) throw new Error("La tool no devolvió opciones.");
+      item.select.empty();
+      item.select.createEl("option", { text: "—", value: "" });
+      for (const option of options) {
+        item.select.createEl("option", { text: option.label, value: option.value });
+      }
+      item.select.value = options.some((option) => option.value === previous)
+        ? previous
+        : "";
+      item.status.setText(`${options.length} opciones`);
+    } catch (error) {
+      if (item.select.dataset.optionsRequest === String(request)) {
+        item.status.setText(errorMessage(error));
+        item.status.addClass("is-error");
+      }
+    } finally {
+      if (item.select.dataset.optionsRequest === String(request)) {
+        item.select.disabled = false;
+      }
+    }
   }
   protected async runForm(
     tool: ComposioTool,
@@ -1094,6 +1207,35 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
       return out;
     }
     return value;
+  }
+  protected async resolveValueWithContext(
+    value: unknown,
+    context: Record<string, unknown>,
+  ): Promise<unknown> {
+    if (typeof value === "string") return this.resolveVariablesWithContext(value, context);
+    if (Array.isArray(value)) {
+      return Promise.all(value.map((item) => this.resolveValueWithContext(item, context)));
+    }
+    if (isRecord(value)) {
+      const out: Record<string, unknown> = {};
+      for (const [key, item] of Object.entries(value)) {
+        out[key] = await this.resolveValueWithContext(item, context);
+      }
+      return out;
+    }
+    return value;
+  }
+  protected async resolveVariablesWithContext(
+    text: string,
+    context: Record<string, unknown>,
+  ): Promise<string> {
+    const withContext = text.replace(/\{\{\s*([^}]+?)\s*\}\}/g, (match, rawKey: string) => {
+      const key = rawKey.trim();
+      return Object.prototype.hasOwnProperty.call(context, key)
+        ? asText(context[key])
+        : match;
+    });
+    return this.resolveVariables(withContext);
   }
   protected async resolveVariables(text: string): Promise<string> {
     const file = this.plugin.app.vault.getAbstractFileByPath(this.ctx.sourcePath);

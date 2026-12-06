@@ -1086,3 +1086,14 @@
 .composio-block-form .composio-field select {
   width: 100%;
 }
+
+.composio-block-form .composio-field-status {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+}
+
+.composio-block-form .composio-field-status.is-error {
+  color: var(--text-error);
+}
