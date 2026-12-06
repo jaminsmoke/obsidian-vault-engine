@@ -2,6 +2,13 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.1
+
+- El catálogo de GitHub pasa a ser una Base con vistas de catálogo, progreso, estados, lectura/escritura y familia; el estado se cambia arrastrando tarjetas en el Kanban `Progreso`.
+- La documentación de tools se agrupa en `Conexiones/GitHub/Herramientas/`, dejando fuera el catálogo, la Base y los índices.
+- Se elimina el generador del catálogo (`bun run catalog`): la Base y sus 1.332 notas son la fuente de verdad.
+- Sin cambios en el código del plugin; 76 pruebas.
+
 ## 0.4.0
 
 - Nuevo bloque `chart`: arrays numéricos en barras o línea (`labelPath`/`valuePath`), para estrellas, tamaños o cuotas.
