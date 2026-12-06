@@ -6,9 +6,29 @@ slug: "GITHUB_REPOS_CHECK_IMMUTABLE_RELEASES"
 nombre: "Check if immutable releases are enabled for a repository"
 familia: "Releases y tags"
 tipo: "lectura"
-estado: "sin integrar"
+estado: "completado"
 ---
 
 # Check if immutable releases are enabled for a repository
 
-Tool `GITHUB_REPOS_CHECK_IMMUTABLE_RELEASES` · lectura · Releases y tags. Sin ficha todavía.
+Tool `GITHUB_REPOS_CHECK_IMMUTABLE_RELEASES` · lectura · Releases y tags.
+
+## Ficha
+
+- **Bloques compatibles**: `value`, `fields`
+- **Recomendado**: `value` con formato booleano
+- **Limitaciones**: el usuario autenticado necesita acceso de administración de lectura al repositorio.
+
+## Estado de inmutabilidad
+
+```composio
+type: value
+tool: GITHUB_REPOS_CHECK_IMMUTABLE_RELEASES
+path: enabled
+label: Releases inmutables
+format: boolean
+refresh: manual
+args:
+  owner: jaminsmoke
+  repo: obsidian-composio-tools
+```

@@ -6,9 +6,41 @@ slug: "GITHUB_GET_A_RELEASE_BY_TAG_NAME"
 nombre: "Get a release by tag name"
 familia: "Releases y tags"
 tipo: "lectura"
-estado: "sin integrar"
+estado: "completado"
 ---
 
 # Get a release by tag name
 
-Tool `GITHUB_GET_A_RELEASE_BY_TAG_NAME` · lectura · Releases y tags. Sin ficha todavía.
+Tool `GITHUB_GET_A_RELEASE_BY_TAG_NAME` · lectura · Releases y tags.
+
+## Ficha
+
+- **Bloques compatibles**: `fields`, `value`, `table`, `button`, `actions`
+- **Recomendado**: `fields` cuando ya conoces la etiqueta
+- **Limitaciones**: La release y el tag deben existir. `tag` es el nombre visible, por ejemplo `0.4.1`.
+
+## Release por etiqueta
+
+```composio
+type: fields
+tool: GITHUB_GET_A_RELEASE_BY_TAG_NAME
+label: Release por tag
+refresh: manual
+props:
+  - path: name
+    label: Nombre
+  - path: tag_name
+    label: Etiqueta
+    format: link
+    hrefPath: html_url
+  - path: published_at
+    label: Publicada
+    format: date
+  - path: prerelease
+    label: Prerelease
+    format: boolean
+args:
+  owner: jaminsmoke
+  repo: obsidian-composio-tools
+  tag: 0.4.1
+```

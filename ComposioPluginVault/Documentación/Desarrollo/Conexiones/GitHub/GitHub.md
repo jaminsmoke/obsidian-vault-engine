@@ -60,6 +60,10 @@ Las fichas están en `Catálogo/`, una carpeta por familia y una nota por tool. 
 - [[GITHUB_SEARCH_LABELS|Etiquetas]] — búsqueda por `repository_id` y texto.
 - [[GITHUB_SEARCH_GITHUB_GRAPHQL|GraphQL]] — formulario para issues, repos, usuarios y discusiones.
 - [[GITHUB_LIST_RELEASES|Releases]] — `GITHUB_LIST_RELEASES`: `table` con etiqueta enlazada.
+- [[GITHUB_GET_THE_LATEST_RELEASE|Última release]] — `fields` con etiqueta enlazada.
+- [[GITHUB_GET_A_RELEASE|Detalle de release]] — `fields` con estado y fecha.
+- [[GITHUB_LIST_REPOSITORY_TAGS|Tags]] — `table` con SHA corto.
+- [[GITHUB_REPOS_CHECK_IMMUTABLE_RELEASES|Inmutabilidad]] — `value` booleano.
 
 ## Tools útiles
 

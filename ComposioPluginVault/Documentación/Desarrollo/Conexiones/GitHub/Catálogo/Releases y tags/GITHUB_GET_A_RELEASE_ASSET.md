@@ -6,9 +6,44 @@ slug: "GITHUB_GET_A_RELEASE_ASSET"
 nombre: "Get a release asset"
 familia: "Releases y tags"
 tipo: "lectura"
-estado: "sin integrar"
+estado: "completado"
 ---
 
 # Get a release asset
 
-Tool `GITHUB_GET_A_RELEASE_ASSET` · lectura · Releases y tags. Sin ficha todavía.
+Tool `GITHUB_GET_A_RELEASE_ASSET` · lectura · Releases y tags.
+
+## Ficha
+
+- **Bloques compatibles**: `fields`, `value`, `table`, `button`, `actions`
+- **Recomendado**: `fields` con el nombre enlazado a la descarga
+- **Limitaciones**: `asset_id` es numérico; se obtiene de `GITHUB_LIST_RELEASE_ASSETS`. `browser_download_url` apunta al archivo.
+
+## Metadatos del asset
+
+```composio
+type: fields
+tool: GITHUB_GET_A_RELEASE_ASSET
+label: Asset de la release
+refresh: manual
+props:
+  - path: name
+    label: Archivo
+    format: link
+    hrefPath: browser_download_url
+  - path: size
+    label: Tamaño
+    format: number
+  - path: download_count
+    label: Descargas
+    format: number
+  - path: content_type
+    label: Tipo
+  - path: created_at
+    label: Creado
+    format: date
+args:
+  owner: jaminsmoke
+  repo: obsidian-composio-tools
+  asset_id: 842339744
+```

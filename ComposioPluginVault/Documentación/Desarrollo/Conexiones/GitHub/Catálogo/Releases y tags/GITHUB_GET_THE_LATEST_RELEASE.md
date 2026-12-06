@@ -6,9 +6,38 @@ slug: "GITHUB_GET_THE_LATEST_RELEASE"
 nombre: "Get the latest release"
 familia: "Releases y tags"
 tipo: "lectura"
-estado: "sin integrar"
+estado: "completado"
 ---
 
 # Get the latest release
 
-Tool `GITHUB_GET_THE_LATEST_RELEASE` · lectura · Releases y tags. Sin ficha todavía.
+Tool `GITHUB_GET_THE_LATEST_RELEASE` · lectura · Releases y tags.
+
+## Ficha
+
+- **Bloques compatibles**: `value`, `fields`, `button`, `actions`
+- **Recomendado**: `value` para la etiqueta y `fields` para el resumen
+- **Limitaciones**: Solo devuelve la última release publicada, no borrador ni prerelease. El repositorio debe tener al menos una.
+
+## Última release
+
+```composio
+type: fields
+tool: GITHUB_GET_THE_LATEST_RELEASE
+label: Última release
+refresh: open
+ttl: 300
+props:
+  - path: name
+    label: Nombre
+  - path: tag_name
+    label: Etiqueta
+    format: link
+    hrefPath: html_url
+  - path: published_at
+    label: Publicada
+    format: date
+args:
+  owner: jaminsmoke
+  repo: obsidian-composio-tools
+```

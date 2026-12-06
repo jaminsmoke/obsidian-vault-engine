@@ -6,9 +6,44 @@ slug: "GITHUB_GET_A_RELEASE"
 nombre: "Get a release"
 familia: "Releases y tags"
 tipo: "lectura"
-estado: "sin integrar"
+estado: "completado"
 ---
 
 # Get a release
 
-Tool `GITHUB_GET_A_RELEASE` · lectura · Releases y tags. Sin ficha todavía.
+Tool `GITHUB_GET_A_RELEASE` · lectura · Releases y tags.
+
+## Ficha
+
+- **Bloques compatibles**: `fields`, `value`, `table`, `button`, `actions`
+- **Recomendado**: `fields` para el resumen de una release
+- **Limitaciones**: `release_id` es numérico; se obtiene de `GITHUB_LIST_RELEASES`. El `html_url` sirve como enlace.
+
+## Resumen de la release
+
+```composio
+type: fields
+tool: GITHUB_GET_A_RELEASE
+label: Release 0.4.1
+refresh: manual
+props:
+  - path: name
+    label: Nombre
+  - path: tag_name
+    label: Etiqueta
+    format: link
+    hrefPath: html_url
+  - path: draft
+    label: Borrador
+    format: boolean
+  - path: prerelease
+    label: Prerelease
+    format: boolean
+  - path: published_at
+    label: Publicada
+    format: date
+args:
+  owner: jaminsmoke
+  repo: obsidian-composio-tools
+  release_id: 471490723
+```

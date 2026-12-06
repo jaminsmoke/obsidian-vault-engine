@@ -6,9 +6,38 @@ slug: "GITHUB_LIST_REPOSITORY_TAGS"
 nombre: "List repository tags"
 familia: "Releases y tags"
 tipo: "lectura"
-estado: "sin integrar"
+estado: "completado"
 ---
 
 # List repository tags
 
-Tool `GITHUB_LIST_REPOSITORY_TAGS` · lectura · Releases y tags. Sin ficha todavía.
+Tool `GITHUB_LIST_REPOSITORY_TAGS` · lectura · Releases y tags.
+
+## Ficha
+
+- **Bloques compatibles**: `table`, `list`, `value`, `button`, `actions`
+- **Recomendado**: `table` con el SHA corto
+- **Limitaciones**: La lista va en `tags`. El SHA es el del commit asociado al tag.
+
+## Tags del repositorio
+
+```composio
+type: table
+tool: GITHUB_LIST_REPOSITORY_TAGS
+path: tags
+label: Tags
+link: "https://github.com/jaminsmoke/obsidian-composio-tools/releases/tag/{{name}}"
+limit: 20
+empty: Sin tags.
+refresh: manual
+columns:
+  - label: Tag
+    path: name
+  - label: SHA
+    path: commit.sha
+    format: short
+args:
+  owner: jaminsmoke
+  repo: obsidian-composio-tools
+  per_page: 20
+```
