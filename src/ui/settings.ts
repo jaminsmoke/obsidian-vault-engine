@@ -13,6 +13,12 @@ import { isEncryptionAvailable } from "../lib/secure";
 import { applyControlValue, readControlValue } from "../lib/settings-mapping";
 import type ComposioToolsPlugin from "../main";
 
+function formatBytes(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
 export class ComposioSettingTab extends PluginSettingTab {
   plugin: ComposioToolsPlugin;
   private projects: ComposioProject[] = [];
@@ -143,6 +149,30 @@ export class ComposioSettingTab extends PluginSettingTab {
                 button.setButtonText("Limpiar caché").onClick(() => {
                   this.plugin.clearBlockCache();
                   new Notice("Composio: caché de bloques limpiada.");
+                }),
+              );
+            },
+          },
+          {
+            name: "Caché del catálogo",
+            desc: "Apps y herramientas guardadas en disco para abrir el panel al instante. Se renueva sola y caduca a los 7 días.",
+            render: (setting) => {
+              const refreshDesc = async (): Promise<void> => {
+                const info = await this.plugin.getCacheInfo();
+                const total = info.toolkitsBytes + info.toolsBytes;
+                const text = total
+                  ? `Copia en disco: ${formatBytes(total)} (apps ${formatBytes(info.toolkitsBytes)}, herramientas ${formatBytes(info.toolsBytes)}).`
+                  : "Todavía no hay copia en disco; se creará al abrir el panel o refrescar.";
+                if (setting.descEl.isConnected) setting.descEl.setText(text);
+              };
+              void refreshDesc();
+              setting.addButton((button) =>
+                button.setButtonText("Vaciar caché").onClick(async () => {
+                  button.setDisabled(true);
+                  await this.plugin.clearCaches();
+                  new Notice("Composio: caché del catálogo vaciada.");
+                  await refreshDesc();
+                  button.setDisabled(false);
                 }),
               );
             },

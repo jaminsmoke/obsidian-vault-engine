@@ -234,16 +234,20 @@ export class ComposioClient {
     return tools;
   }
 
-  async listToolkits(search?: string): Promise<ComposioToolkitStatus[]> {
+  async listToolkits(
+    search?: string,
+    connectedOnly = false,
+  ): Promise<ComposioToolkitStatus[]> {
     const sessionId = await this.createSession();
     const items: ComposioToolkitStatus[] = [];
     let cursor: string | undefined;
-    // Con búsqueda el servidor ya acota; sin ella se recorre el catálogo.
-    const maxPages = search?.trim() ? 5 : 20;
+    // Con búsqueda o solo conectadas el servidor ya acota; sin filtros se recorre el catálogo.
+    const maxPages = search?.trim() || connectedOnly ? 5 : 20;
     for (let page = 0; page < maxPages; page += 1) {
       const params = new URLSearchParams({ limit: "50" });
       if (cursor) params.set("cursor", cursor);
       if (search?.trim()) params.set("search", search.trim());
+      if (connectedOnly) params.set("is_connected", "true");
       const data = await this.request<{
         items?: ComposioToolkitStatus[];
         next_cursor?: string | null;

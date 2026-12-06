@@ -21,7 +21,7 @@ Español · [English](README.md)
 
 ## Capturas
 
-Panel lateral: tools agrupadas por app, navegación lista → detalle y aviso cuando una app no está conectada.
+Panel lateral: tools agrupadas por app y por función (lectura/escritura), navegación lista → detalle y aviso cuando una app no está conectada.
 
 ![Panel de Composio](docs/images/panel.png)
 
@@ -41,6 +41,7 @@ Bloque `fields` en una nota: varios datos de una sola llamada.
 - Rellena campos de contenido con la nota abierta.
 - Inserta el resultado en la nota actual o al final de ella.
 - Pestaña **Conexiones**: lista todas las apps del proyecto (con subpestañas **Todas** / **Conectadas** y búsqueda en el catálogo completo), marca las conectadas y abre el Connect Link de cada una.
+- Guarda en disco el catálogo de apps y las herramientas comprimidas para abrir el panel sin esperar a la red; el tamaño y el borrado están en Ajustes.
 
 ## Bloques de nota
 

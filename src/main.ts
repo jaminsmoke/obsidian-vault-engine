@@ -9,7 +9,9 @@ import type {
 import { ComposioBlock } from "./blocks/renderer";
 import { ConnectModal } from "./ui/modals";
 import { errorMessage } from "./lib/errors";
+import { gzipText, gunzipText } from "./lib/gzip";
 import { decryptSecret, encryptSecret } from "./lib/secure";
+import { TOOL_CACHE_SHAPE, compactTool } from "./lib/tool-cache";
 import { ComposioView, VIEW_TYPE } from "./ui/panel";
 import { ComposioSettingTab } from "./ui/settings";
 
@@ -38,11 +40,18 @@ export default class ComposioToolsPlugin extends Plugin {
   client: ComposioClient;
   tools: ComposioTool[] = [];
   toolsLoaded = false;
+  private toolsAt = 0;
+  private toolsRefreshing = false;
+  private toolListeners = new Set<() => void>();
   toolkits: ComposioToolkitStatus[] = [];
   toolkitsLoaded = false;
   private toolkitsAt = 0;
   private toolkitsPromise: Promise<ComposioToolkitStatus[]> | null = null;
+  private toolkitListeners = new Set<() => void>();
   private static readonly TOOLKITS_TTL_MS = 10 * 60 * 1000;
+  private static readonly TOOLKITS_DISK_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+  private static readonly TOOLS_TTL_MS = 10 * 60 * 1000;
+  private static readonly TOOLS_DISK_TTL_MS = 7 * 24 * 60 * 60 * 1000;
   private blockCache = new Map<
     string,
     { result: ComposioExecutionResult; at: number }
@@ -55,6 +64,8 @@ export default class ComposioToolsPlugin extends Plugin {
       () => this.settings,
       () => this.saveSettings(),
     );
+    await this.loadToolkitsCache();
+    await this.loadToolsCache();
 
     this.registerView(VIEW_TYPE, (leaf) => new ComposioView(leaf, this));
     this.addSettingTab(new ComposioSettingTab(this.app, this));
@@ -125,33 +136,217 @@ export default class ComposioToolsPlugin extends Plugin {
   }
 
   async refreshTools(force = false): Promise<ComposioTool[]> {
-    if (force) {
-      this.settings.sessionId = "";
-      this.invalidateToolkits();
-    }
+    if (force) this.settings.sessionId = "";
     this.tools = await this.client.listTools();
     this.toolsLoaded = true;
+    this.toolsAt = Date.now();
+    await this.persistTools();
+    this.notifyToolsChanged();
     await this.saveSettings();
     new Notice(`Composio: ${this.tools.length} herramientas disponibles.`);
     return this.tools;
   }
 
+  get toolsUpdatedAt(): number {
+    return this.toolsAt;
+  }
+
+  get toolsStale(): boolean {
+    return this.toolsLoaded && Date.now() - this.toolsAt > ComposioToolsPlugin.TOOLS_TTL_MS;
+  }
+
+  onToolsChanged(listener: () => void): () => void {
+    this.toolListeners.add(listener);
+    return () => this.toolListeners.delete(listener);
+  }
+
+  /** Revalida las herramientas sin avisar ni bloquear el panel. */
+  async refreshToolsSilently(): Promise<void> {
+    if (this.toolsRefreshing) return;
+    this.toolsRefreshing = true;
+    try {
+      this.tools = await this.client.listTools();
+      this.toolsLoaded = true;
+      this.toolsAt = Date.now();
+      await this.persistTools();
+      this.notifyToolsChanged();
+    } catch {
+      // La copia cacheada sigue sirviendo para mostrar.
+    } finally {
+      this.toolsRefreshing = false;
+    }
+  }
+
+  private notifyToolsChanged(): void {
+    for (const listener of this.toolListeners) listener();
+  }
+
+  private toolsFingerprint(): string {
+    return `${this.settings.projectId}|${this.settings.userId}|${this.settings.toolkits}`;
+  }
+
+  private toolsCachePath(): string | null {
+    return this.manifest.dir ? `${this.manifest.dir}/tools-cache.json.gz` : null;
+  }
+
+  private legacyToolsCachePath(): string | null {
+    return this.manifest.dir ? `${this.manifest.dir}/tools-cache.json` : null;
+  }
+
+  private async readToolsCache(): Promise<string | null> {
+    const path = this.toolsCachePath();
+    if (path) {
+      try {
+        const data = await this.app.vault.adapter.readBinary(path);
+        const text = gunzipText(data);
+        if (text) return text;
+      } catch {
+        // Sin copia comprimida: se prueba el JSON antiguo.
+      }
+    }
+    const legacy = this.legacyToolsCachePath();
+    if (!legacy) return null;
+    try {
+      return await this.app.vault.adapter.read(legacy);
+    } catch {
+      return null;
+    }
+  }
+
+  private async loadToolsCache(): Promise<void> {
+    try {
+      const raw = await this.readToolsCache();
+      if (!raw) return;
+      const parsed = JSON.parse(raw) as {
+        shape?: number;
+        at?: number;
+        key?: string;
+        items?: ComposioTool[];
+      };
+      const at = parsed.at ?? 0;
+      if (
+        parsed.shape === TOOL_CACHE_SHAPE &&
+        Date.now() - at < ComposioToolsPlugin.TOOLS_DISK_TTL_MS &&
+        parsed.key === this.toolsFingerprint() &&
+        Array.isArray(parsed.items) &&
+        parsed.items.length > 0
+      ) {
+        this.tools = parsed.items;
+        this.toolsLoaded = true;
+        this.toolsAt = at;
+        this.notifyToolsChanged();
+      }
+    } catch {
+      // Sin caché en disco: se cargará del servidor.
+    }
+  }
+
+  private async persistTools(): Promise<void> {
+    const path = this.toolsCachePath();
+    if (!path) return;
+    const json = JSON.stringify({
+      shape: TOOL_CACHE_SHAPE,
+      at: this.toolsAt,
+      key: this.toolsFingerprint(),
+      items: this.tools.map(compactTool),
+    });
+    const compressed = gzipText(json);
+    try {
+      if (compressed) {
+        await this.app.vault.adapter.writeBinary(path, compressed);
+        const legacy = this.legacyToolsCachePath();
+        if (legacy) await this.app.vault.adapter.remove(legacy).catch(() => {});
+      } else {
+        const legacy = this.legacyToolsCachePath();
+        if (legacy) await this.app.vault.adapter.write(legacy, json);
+      }
+    } catch {
+      // La caché en disco es opcional.
+    }
+  }
+
+  invalidateTools(): void {
+    this.toolsLoaded = false;
+    this.toolsAt = 0;
+    const paths = [this.toolsCachePath(), this.legacyToolsCachePath()];
+    for (const path of paths) {
+      if (path) void this.app.vault.adapter.remove(path).catch(() => {});
+    }
+  }
+
+  async getCacheInfo(): Promise<{
+    toolkitsBytes: number;
+    toolsBytes: number;
+    toolkitsAt: number;
+    toolsAt: number;
+  }> {
+    const sizeOf = async (path: string | null): Promise<number> => {
+      if (!path) return 0;
+      try {
+        const stat = await this.app.vault.adapter.stat(path);
+        return stat?.size ?? 0;
+      } catch {
+        return 0;
+      }
+    };
+    const compressedTools = await sizeOf(this.toolsCachePath());
+    return {
+      toolkitsBytes: await sizeOf(this.toolkitsCachePath()),
+      toolsBytes: compressedTools || (await sizeOf(this.legacyToolsCachePath())),
+      toolkitsAt: this.toolkitsAt,
+      toolsAt: this.toolsAt,
+    };
+  }
+
+  /** Borra las copias en disco; la sesión del panel sigue en memoria. */
+  async clearCaches(): Promise<void> {
+    this.toolkitsAt = 0;
+    this.toolsAt = 0;
+    const paths = [
+      this.toolkitsCachePath(),
+      this.toolsCachePath(),
+      this.legacyToolsCachePath(),
+    ].filter((path): path is string => Boolean(path));
+    await Promise.all(paths.map((path) => this.app.vault.adapter.remove(path).catch(() => {})));
+  }
+
   /**
-   * Catálogo de apps del proyecto, cacheado en el plugin: sobrevive al cierre
-   * del panel para que Conexiones se pinte al instante al volver a abrirlo.
+   * Catálogo de apps: memoria y fichero en la carpeta del plugin. Devuelve al
+   * instante la última copia y, si está vieja, la revalida en segundo plano.
    */
   async loadToolkits(force = false): Promise<ComposioToolkitStatus[]> {
-    const fresh =
-      this.toolkitsLoaded && Date.now() - this.toolkitsAt < ComposioToolsPlugin.TOOLKITS_TTL_MS;
-    if (!force && fresh) return this.toolkits;
-    if (this.toolkitsPromise) return this.toolkitsPromise;
+    if (!force && this.toolkitsLoaded) {
+      if (Date.now() - this.toolkitsAt > ComposioToolsPlugin.TOOLKITS_TTL_MS) {
+        this.revalidateToolkits();
+      }
+      return this.toolkits;
+    }
+    return this.fetchToolkits();
+  }
 
+  get toolkitsUpdatedAt(): number {
+    return this.toolkitsAt;
+  }
+
+  /** Apps conectadas según el servidor, sin depender del catálogo cacheado. */
+  async listConnectedToolkits(): Promise<ComposioToolkitStatus[]> {
+    return this.client.listToolkits(undefined, true);
+  }
+
+  onToolkitsChanged(listener: () => void): () => void {
+    this.toolkitListeners.add(listener);
+    return () => this.toolkitListeners.delete(listener);
+  }
+
+  private fetchToolkits(): Promise<ComposioToolkitStatus[]> {
+    if (this.toolkitsPromise) return this.toolkitsPromise;
     this.toolkitsPromise = this.client
       .listToolkits()
-      .then((items) => {
+      .then(async (items) => {
         this.toolkits = items;
         this.toolkitsLoaded = true;
         this.toolkitsAt = Date.now();
+        await this.persistToolkits();
         return items;
       })
       .finally(() => {
@@ -160,14 +355,81 @@ export default class ComposioToolsPlugin extends Plugin {
     return this.toolkitsPromise;
   }
 
+  private notifyToolkitsChanged(): void {
+    for (const listener of this.toolkitListeners) listener();
+  }
+
+  private revalidateToolkits(): void {
+    if (this.toolkitsPromise) return;
+    void this.fetchToolkits()
+      .then(() => {
+        this.notifyToolkitsChanged();
+      })
+      .catch(() => {
+        // La copia cacheada sigue sirviendo para mostrar.
+      });
+  }
+
   /** Búsqueda en el catálogo completo, más allá de las apps ya cargadas. */
   async searchToolkits(query: string): Promise<ComposioToolkitStatus[]> {
     return this.client.listToolkits(query);
   }
 
+  private toolkitsCachePath(): string | null {
+    return this.manifest.dir ? `${this.manifest.dir}/toolkits-cache.json` : null;
+  }
+
+  private async loadToolkitsCache(): Promise<void> {
+    const path = this.toolkitsCachePath();
+    if (!path) return;
+    try {
+      const raw = await this.app.vault.adapter.read(path);
+      const parsed = JSON.parse(raw) as {
+        at?: number;
+        sessionId?: string;
+        items?: ComposioToolkitStatus[];
+      };
+      const at = parsed.at ?? 0;
+      const fresh = Date.now() - at < ComposioToolsPlugin.TOOLKITS_DISK_TTL_MS;
+      if (
+        fresh &&
+        parsed.sessionId &&
+        parsed.sessionId === this.settings.sessionId &&
+        Array.isArray(parsed.items) &&
+        parsed.items.length > 0
+      ) {
+        this.toolkits = parsed.items;
+        this.toolkitsLoaded = true;
+        this.toolkitsAt = at;
+        this.notifyToolkitsChanged();
+      }
+    } catch {
+      // Sin caché en disco: se cargará del servidor.
+    }
+  }
+
+  private async persistToolkits(): Promise<void> {
+    const path = this.toolkitsCachePath();
+    if (!path) return;
+    try {
+      await this.app.vault.adapter.write(
+        path,
+        JSON.stringify({
+          at: this.toolkitsAt,
+          sessionId: this.settings.sessionId,
+          items: this.toolkits,
+        }),
+      );
+    } catch {
+      // La caché en disco es opcional.
+    }
+  }
+
   invalidateToolkits(): void {
     this.toolkitsLoaded = false;
     this.toolkitsAt = 0;
+    const path = this.toolkitsCachePath();
+    if (path) void this.app.vault.adapter.remove(path).catch(() => {});
   }
 
   async startToolkitConnection(toolkit: string): Promise<string> {
@@ -265,6 +527,7 @@ export default class ComposioToolsPlugin extends Plugin {
       this.settings.projectApiKeyEncrypted = "";
       this.settings.sessionId = "";
       this.invalidateToolkits();
+      this.invalidateTools();
       await this.saveSettings();
       return true;
     }
@@ -279,6 +542,7 @@ export default class ComposioToolsPlugin extends Plugin {
     this.settings.projectApiKeyEncrypted = encrypted;
     this.settings.sessionId = "";
     this.invalidateToolkits();
+    this.invalidateTools();
     await this.saveSettings();
     return true;
   }

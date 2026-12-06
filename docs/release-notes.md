@@ -2,6 +2,17 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.3.11
+
+- Panel de herramientas reorganizado en tres niveles: app → lectura/escritura → grupo funcional. Todos los niveles son plegables, muestran su contador y las apps conectadas van primero.
+- 34 grupos funcionales para GitHub (pull requests, issues, actions, organizaciones, equipos, colaboradores, codespaces, agentes, seguridad, etc.). Las 1332 herramientas quedan clasificadas: ninguna cae en «Otras».
+- Fuera el límite de 300 y el botón «Mostrar más»: los contadores suman el total (703 de lectura + 629 de escritura) y las filas se crean solo al abrir cada grupo.
+- El catálogo de apps se guarda en disco 7 días (`toolkits-cache.json`) y se revalida en segundo plano; el panel muestra la hora de la última actualización.
+- Las herramientas se cachean comprimidas en `tools-cache.json.gz`, solo con los campos que usa el panel (~237 KB para 1332 herramientas), con TTL de 10 minutos y 7 días de gracia. Reiniciar Obsidian ya no espera a la red.
+- Ajustes → «Caché del catálogo» muestra el tamaño en disco y permite vaciarla.
+- El refresco de herramientas y la recarga del panel ya no invalidan la caché de apps al arrancar.
+- 58 pruebas, incluidas las de la caché comprimida y la clasificación funcional.
+
 ## 0.3.10
 
 - Conexiones deja de mostrar solo lo conectado: lista todas las apps del proyecto (1000 en el catálogo actual), con las conectadas primero y subpestañas **Todas / Conectadas** con contadores.

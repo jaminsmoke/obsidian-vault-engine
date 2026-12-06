@@ -21,7 +21,7 @@ Run the tools of your connected apps from [Composio](https://composio.dev) witho
 
 ## Screenshots
 
-Side panel: tools grouped by app, with list → detail navigation and a warning when an app is not connected.
+Side panel: tools grouped by app and by function (read/write), with list → detail navigation and a warning when an app is not connected.
 
 ![Composio panel](docs/images/panel.png)
 
@@ -41,6 +41,7 @@ Settings: connection status, encrypted keys and behaviour controls.
 - Fills content fields from the open note.
 - Inserts the result into the note, at the cursor or at the end.
 - **Connections** tab: lists every app in the project (with **All** / **Connected** tabs and full-catalogue search), marks the connected ones and opens each Connect Link.
+- Caches the app catalogue and the compressed tool list on disk so the panel opens without waiting for the network; size and clearing live in Settings.
 
 ## Note blocks
 

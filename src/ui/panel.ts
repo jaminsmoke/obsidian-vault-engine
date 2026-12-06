@@ -15,6 +15,7 @@ import type {
 import { isWriteTool } from "../blocks/helpers";
 import { errorMessage } from "../lib/errors";
 import { prettyJson } from "../lib/json";
+import { functionalGroup, functionalGroupRank } from "../lib/tool-groups";
 import { ConfirmActionModal } from "./modals";
 import type ComposioToolsPlugin from "../main";
 
@@ -36,6 +37,16 @@ function iconButton(
   return button;
 }
 
+function formatCatalogTime(at: number): string {
+  if (!at) return "";
+  const date = new Date(at);
+  const now = new Date();
+  const time = date.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
+  if (date.toDateString() === now.toDateString()) return `actualizado ${time}`;
+  const day = date.toLocaleDateString(undefined, { day: "2-digit", month: "2-digit" });
+  return `actualizado ${day} ${time}`;
+}
+
 export class ComposioView extends ItemView {
   plugin: ComposioToolsPlugin;
   private tools: ComposioTool[] = [];
@@ -44,7 +55,9 @@ export class ComposioView extends ItemView {
   private search = "";
   private listEl: HTMLElement | null = null;
   private listStatusEl: HTMLElement | null = null;
-  private visibleCount = 300;
+  private collapsedApps = new Set<string>();
+  private expandedKinds = new Set<string>();
+  private expandedFunctional = new Set<string>();
   private formValues: Record<string, FieldInput> = {};
   private resultEl: HTMLElement | null = null;
   private resultActionsEl: HTMLElement | null = null;
@@ -65,6 +78,12 @@ export class ComposioView extends ItemView {
   private searchTimer: number | null = null;
   private searchRequestId = 0;
   private repaintConnections: (() => void) | null = null;
+  private connectedToolkits: ComposioToolkitStatus[] = [];
+  private connectedLoaded = false;
+  private connectedLoading = false;
+  private connectedError = "";
+  private unsubscribeToolkits: (() => void) | null = null;
+  private unsubscribeTools: (() => void) | null = null;
 
   constructor(leaf: WorkspaceLeaf, plugin: ComposioToolsPlugin) {
     super(leaf);
@@ -89,14 +108,31 @@ export class ComposioView extends ItemView {
       this.toolkits = this.plugin.toolkits;
       this.toolkitsLoaded = true;
     }
+    this.unsubscribeToolkits = this.plugin.onToolkitsChanged(() => {
+      if (this.plugin.toolkitsLoaded) {
+        this.toolkits = this.plugin.toolkits;
+        this.toolkitsLoaded = true;
+      }
+      this.repaintConnections?.();
+    });
+    this.unsubscribeTools = this.plugin.onToolsChanged(() => {
+      if (this.plugin.toolsLoaded) this.tools = this.plugin.tools;
+      if (this.mode === "tools" && !this.detailOpen && !this.search.trim()) void this.render();
+    });
     await this.render();
-    if (
-      !this.tools.length &&
-      !this.plugin.toolsLoaded &&
-      this.plugin.settings.projectApiKey.trim()
-    ) {
+    const hasKey = Boolean(this.plugin.settings.projectApiKey.trim());
+    if (!this.tools.length && !this.plugin.toolsLoaded && hasKey) {
       await this.refresh();
+    } else if (hasKey && this.plugin.toolsStale) {
+      void this.plugin.refreshToolsSilently();
     }
+  }
+
+  async onClose(): Promise<void> {
+    this.unsubscribeToolkits?.();
+    this.unsubscribeToolkits = null;
+    this.unsubscribeTools?.();
+    this.unsubscribeTools = null;
   }
 
   private async render(): Promise<void> {
@@ -197,10 +233,9 @@ export class ComposioView extends ItemView {
     });
     connectionsTab.createSpan({ text: "Conexiones" });
     if (this.toolkitsLoaded) {
-      const connected = this.toolkits.filter((toolkit) => this.isConnected(toolkit)).length;
       connectionsTab.createSpan({
         cls: "composio-tab-count",
-        text: `${connected}/${this.toolkits.length}`,
+        text: `${this.connectedCount()}/${this.toolkits.length}`,
       });
     }
     connectionsTab.onclick = () => {
@@ -228,7 +263,6 @@ export class ComposioView extends ItemView {
     search.setValue(this.search);
     search.onChange((value) => {
       this.search = value;
-      this.visibleCount = 300;
       this.paintTools();
     });
     this.listStatusEl = searchWrap.createDiv({ cls: "composio-list-status" });
@@ -267,51 +301,144 @@ export class ComposioView extends ItemView {
       return;
     }
 
-    const visible = filtered.slice(0, this.visibleCount);
-    const groups = new Map<string, ComposioTool[]>();
-    const totals = new Map<string, number>();
+    type AppGroup = { slug: string; name: string; total: number; tools: ComposioTool[] };
+    const apps = new Map<string, AppGroup>();
     for (const tool of filtered) {
+      const slug = tool.toolkit?.slug ?? "otros";
       const name = tool.toolkit?.name || tool.toolkit?.slug || "Otros";
-      totals.set(name, (totals.get(name) ?? 0) + 1);
+      const entry = apps.get(slug) ?? { slug, name, total: 0, tools: [] };
+      entry.total += 1;
+      entry.tools.push(tool);
+      apps.set(slug, entry);
     }
-    for (const tool of visible) {
-      const name = tool.toolkit?.name || tool.toolkit?.slug || "Otros";
-      const list = groups.get(name) ?? [];
-      list.push(tool);
-      groups.set(name, list);
-    }
+    const ordered = [...apps.values()].sort(
+      (a, b) => this.appRank(a.slug) - this.appRank(b.slug) || a.name.localeCompare(b.name),
+    );
 
-    for (const [name, tools] of [...groups.entries()].sort((a, b) =>
-      a[0].localeCompare(b[0]),
-    )) {
-      const label = this.listEl.createDiv({ cls: "composio-group-label" });
-      label.createSpan({ text: name });
-      label.createSpan({ text: String(totals.get(name) ?? tools.length) });
-      for (const tool of tools) this.renderToolRow(tool);
+    for (const app of ordered) {
+      const details = this.listEl.createEl("details", { cls: "composio-app-group" });
+      details.open = query.length > 0 || !this.collapsedApps.has(app.slug);
+      details.addEventListener("toggle", () => {
+        if (query) return;
+        if (details.open) this.collapsedApps.delete(app.slug);
+        else this.collapsedApps.add(app.slug);
+      });
+
+      const summary = details.createEl("summary", { cls: "composio-app-summary" });
+      const logo = app.tools[0]?.toolkit?.logo;
+      if (logo) {
+        const img = summary.createEl("img", { cls: "composio-app-logo" });
+        img.src = logo;
+        img.alt = "";
+        img.referrerPolicy = "no-referrer";
+        img.onerror = () => img.remove();
+      }
+      summary.createSpan({ text: app.name, cls: "composio-app-name" });
+      const toolkit = this.toolkits.find((item) => item.slug === app.slug);
+      if (toolkit && this.isConnected(toolkit)) {
+        summary.createSpan({ cls: "composio-badge is-green", text: "Conectada" });
+      }
+      summary.createSpan({ text: String(app.total), cls: "composio-app-count" });
+
+      this.renderToolKind(
+        details,
+        app.slug,
+        "read",
+        "Lectura",
+        app.tools.filter((tool) => !isWriteTool(tool)),
+        query,
+      );
+      this.renderToolKind(
+        details,
+        app.slug,
+        "write",
+        "Escritura",
+        app.tools.filter((tool) => isWriteTool(tool)),
+        query,
+      );
     }
 
     if (!this.listStatusEl) return;
-    this.listStatusEl.empty();
-    if (filtered.length > visible.length) {
-      this.listStatusEl.createSpan({
-        text: `Mostrando ${visible.length} de ${filtered.length}`,
-      });
-      const more = this.listStatusEl.createEl("button", {
-        cls: "composio-ghost-button",
-        text: "Mostrar más",
-      });
-      more.onclick = () => {
-        this.visibleCount += 300;
-        this.paintTools();
-      };
-    } else if (filtered.length > 40) {
-      this.listStatusEl.setText(`${filtered.length} herramientas`);
+    this.listStatusEl.setText(
+      query ? `${filtered.length} resultados` : `${filtered.length} herramientas`,
+    );
+  }
+
+  private appRank(slug: string): number {
+    const toolkit = this.toolkits.find((item) => item.slug === slug);
+    return toolkit && this.isConnected(toolkit) ? 0 : 1;
+  }
+
+  private renderToolKind(
+    parent: HTMLElement,
+    appSlug: string,
+    kind: "read" | "write",
+    label: string,
+    tools: ComposioTool[],
+    query: string,
+  ): void {
+    if (!tools.length) return;
+    const key = `${appSlug}:${kind}`;
+    const details = parent.createEl("details", { cls: "composio-tool-subgroup" });
+    details.open = query.length > 0 || this.expandedKinds.has(key);
+    details.addEventListener("toggle", () => {
+      if (query) return;
+      if (details.open) this.expandedKinds.add(key);
+      else this.expandedKinds.delete(key);
+    });
+
+    const summary = details.createEl("summary", { cls: "composio-tool-subgroup-summary" });
+    summary.createSpan({ text: label });
+    summary.createSpan({ text: String(tools.length), cls: "composio-tool-subgroup-count" });
+
+    const groups = new Map<string, ComposioTool[]>();
+    for (const tool of tools) {
+      const groupLabel = functionalGroup(tool);
+      const list = groups.get(groupLabel) ?? [];
+      list.push(tool);
+      groups.set(groupLabel, list);
+    }
+    const ordered = [...groups.entries()].sort(
+      (a, b) =>
+        functionalGroupRank(a[0]) - functionalGroupRank(b[0]) || a[0].localeCompare(b[0]),
+    );
+    for (const [groupLabel, groupTools] of ordered) {
+      this.renderFunctionalGroup(details, appSlug, kind, groupLabel, groupTools, query);
     }
   }
 
-  private renderToolRow(tool: ComposioTool): void {
-    if (!this.listEl) return;
-    const item = this.listEl.createEl("button", { cls: "composio-tool-item" });
+  private renderFunctionalGroup(
+    parent: HTMLElement,
+    appSlug: string,
+    kind: "read" | "write",
+    label: string,
+    tools: ComposioTool[],
+    query: string,
+  ): void {
+    const key = `${appSlug}:${kind}:${label}`;
+    const details = parent.createEl("details", { cls: "composio-function-group" });
+    details.open = query.length > 0 || this.expandedFunctional.has(key);
+
+    const summary = details.createEl("summary", { cls: "composio-function-summary" });
+    summary.createSpan({ text: label });
+    summary.createSpan({ text: String(tools.length), cls: "composio-function-count" });
+
+    const body = details.createDiv({ cls: "composio-function-body" });
+    const renderRows = (): void => {
+      if (body.childElementCount > 0) return;
+      for (const tool of tools) this.renderToolRow(body, tool);
+    };
+    if (details.open) renderRows();
+    details.addEventListener("toggle", () => {
+      if (details.open) renderRows();
+      if (query) return;
+      if (details.open) this.expandedFunctional.add(key);
+      else this.expandedFunctional.delete(key);
+    });
+  }
+
+  private renderToolRow(parent: HTMLElement, tool: ComposioTool): void {
+    const item = parent.createEl("button", { cls: "composio-tool-item" });
     const text = item.createDiv({ cls: "composio-tool-text" });
     text.createDiv({ text: tool.name || tool.slug, cls: "composio-tool-name" });
     const meta = [tool.toolkit?.name, tool.slug].filter(Boolean).join(" · ");
@@ -658,6 +785,7 @@ export class ComposioView extends ItemView {
       banner.createSpan({ text: "Esperando autorización…", cls: "composio-hint" });
       const result = await this.plugin.waitForConnection(accountId);
       await this.ensureToolkits(true);
+      await this.ensureConnectedToolkits(true);
       if (this.detailOpen && this.selectedSlug === tool.slug) {
         this.paintConnectionBanner(tool);
       }
@@ -675,13 +803,20 @@ export class ComposioView extends ItemView {
   }
 
   private renderConnections(root: HTMLElement): void {
-    const connected = this.toolkits.filter((toolkit) => this.isConnected(toolkit)).length;
+    if (!this.toolkitsLoaded && this.plugin.toolkitsLoaded) {
+      this.toolkits = this.plugin.toolkits;
+      this.toolkitsLoaded = true;
+    }
+    const connected = this.connectedCount();
     const summary = root.createDiv({ cls: "composio-summary" });
-    summary.setText(
-      this.toolkitsLoaded
-        ? `${connected} conectadas · ${this.toolkits.length} apps disponibles`
-        : "Consultando apps y conexiones…",
-    );
+    if (this.toolkitsLoaded) {
+      const updated = formatCatalogTime(this.plugin.toolkitsUpdatedAt);
+      summary.setText(
+        `${connected} conectadas · ${this.toolkits.length} apps disponibles${updated ? ` · ${updated}` : ""}`,
+      );
+    } else {
+      summary.setText("Consultando apps y conexiones…");
+    }
 
     const subtabs = root.createDiv({ cls: "composio-subtabs" });
     const allTab = subtabs.createEl("button", {
@@ -695,7 +830,7 @@ export class ComposioView extends ItemView {
     };
     const connectedTab = subtabs.createEl("button", {
       cls: "composio-subtab" + (this.toolkitFilter === "connected" ? " is-active" : ""),
-      text: this.toolkitsLoaded ? `Conectadas ${connected}` : "Conectadas",
+      text: this.connectedLoaded || this.toolkitsLoaded ? `Conectadas ${connected}` : "Conectadas",
     });
     connectedTab.onclick = () => {
       if (this.toolkitFilter === "connected") return;
@@ -726,7 +861,17 @@ export class ComposioView extends ItemView {
         retry.onclick = () => void this.refreshToolkits();
         return;
       }
-      if (!this.toolkitsLoaded) {
+      if (this.toolkitFilter === "connected" && !this.connectedLoaded) {
+        if (this.connectedError) {
+          list.createDiv({ text: this.connectedError, cls: "composio-block-error" });
+          const retry = list.createEl("button", { text: "Reintentar" });
+          retry.onclick = () => void this.ensureConnectedToolkits(true);
+        } else {
+          list.createDiv({ text: "Consultando apps conectadas…", cls: "composio-hint" });
+        }
+        return;
+      }
+      if (this.toolkitFilter === "all" && !this.toolkitsLoaded) {
         list.createDiv({ text: "Cargando apps…", cls: "composio-hint" });
         return;
       }
@@ -734,9 +879,7 @@ export class ComposioView extends ItemView {
       const query = this.toolkitSearch.trim().toLowerCase();
       const remoteQuery = this.toolkitSearch.trim();
       const base =
-        this.toolkitFilter === "connected"
-          ? this.toolkits.filter((toolkit) => this.isConnected(toolkit))
-          : this.toolkits;
+        this.toolkitFilter === "connected" ? this.connectedToolkits : this.toolkits;
       const local = base.filter((toolkit) => {
         if (!query) return true;
         return `${toolkit.name} ${toolkit.slug}`.toLowerCase().includes(query);
@@ -745,12 +888,10 @@ export class ComposioView extends ItemView {
       // local no mostró todavía, aunque ya estuvieran precargadas.
       const shownSlugs = new Set(local.map((toolkit) => toolkit.slug));
       const remoteExtra =
-        remoteQuery.length >= 2 && this.remoteQuery === remoteQuery
-          ? this.remoteToolkits.filter(
-              (toolkit) =>
-                !shownSlugs.has(toolkit.slug) &&
-                (this.toolkitFilter !== "connected" || this.isConnected(toolkit)),
-            )
+        this.toolkitFilter === "all" &&
+        remoteQuery.length >= 2 &&
+        this.remoteQuery === remoteQuery
+          ? this.remoteToolkits.filter((toolkit) => !shownSlugs.has(toolkit.slug))
           : [];
       const filtered = [...local, ...remoteExtra];
       if (filtered.length === 0) {
@@ -817,11 +958,19 @@ export class ComposioView extends ItemView {
 
     paint();
 
-    if (!this.toolkitsLoaded && !this.toolkitsLoading) {
+    if (this.toolkitFilter === "connected" && !this.connectedLoaded && !this.connectedLoading) {
+      void this.ensureConnectedToolkits();
+    } else if (!this.toolkitsLoaded && !this.toolkitsLoading) {
       void this.ensureToolkits().then(() => {
         if (this.mode === "connections") void this.render();
       });
     }
+  }
+
+  private connectedCount(): number {
+    return this.connectedLoaded
+      ? this.connectedToolkits.length
+      : this.toolkits.filter((toolkit) => this.isConnected(toolkit)).length;
   }
 
   private isConnected(toolkit: ComposioToolkitStatus): boolean {
@@ -892,6 +1041,7 @@ export class ComposioView extends ItemView {
       if (result === "ACTIVE") {
         new Notice(`Composio: ${toolkit.name || toolkit.slug} conectada.`);
         await this.ensureToolkits(true);
+        await this.ensureConnectedToolkits(true);
         await this.render();
         return;
       }
@@ -917,7 +1067,7 @@ export class ComposioView extends ItemView {
     if (this.searchTimer !== null) window.clearTimeout(this.searchTimer);
     const query = this.toolkitSearch.trim();
     const requestId = ++this.searchRequestId;
-    if (query.length < 2) {
+    if (query.length < 2 || this.toolkitFilter === "connected") {
       this.remoteToolkits = [];
       this.remoteQuery = "";
       this.remoteLoading = false;
@@ -945,6 +1095,24 @@ export class ComposioView extends ItemView {
     }, 400);
   }
 
+  private async ensureConnectedToolkits(force = false): Promise<void> {
+    if (this.connectedLoading) return;
+    if (this.connectedLoaded && !force) return;
+    this.connectedLoading = true;
+    if (force) this.connectedError = "";
+    try {
+      this.connectedToolkits = await this.plugin.listConnectedToolkits();
+      this.connectedLoaded = true;
+    } catch (error) {
+      this.connectedError = errorMessage(error);
+    } finally {
+      this.connectedLoading = false;
+    }
+    if (this.mode === "connections" && this.toolkitFilter === "connected") {
+      this.repaintConnections?.();
+    }
+  }
+
   private async ensureToolkits(force = false): Promise<void> {
     if (this.toolkitsLoading) return;
     if (this.toolkitsLoaded && !force) return;
@@ -966,7 +1134,11 @@ export class ComposioView extends ItemView {
     this.toolkitError = "";
     this.remoteToolkits = [];
     this.remoteQuery = "";
+    this.connectedLoaded = false;
+    this.connectedToolkits = [];
+    this.connectedError = "";
     await this.ensureToolkits(true);
+    if (this.toolkitFilter === "connected") await this.ensureConnectedToolkits(true);
     await this.render();
   }
 
@@ -977,7 +1149,6 @@ export class ComposioView extends ItemView {
         this.selectedSlug = this.tools[0]?.slug ?? null;
         this.detailOpen = false;
       }
-      this.plugin.invalidateToolkits();
       this.toolkitsLoaded = false;
       this.remoteToolkits = [];
       this.remoteQuery = "";
