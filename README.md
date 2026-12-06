@@ -37,6 +37,10 @@ Plugin local que conecta Obsidian con [Composio](https://composio.dev) para list
 - El plugin es `isDesktopOnly` porque usa la API de Obsidian de escritorio.
 - No usa el SDK de Composio: habla con la API REST v3.1 directamente.
 
+## Licencia
+
+MIT. Consulta [LICENSE](LICENSE).
+
 ## Desarrollo
 
 ```bash

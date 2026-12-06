@@ -5,5 +5,6 @@
   "minAppVersion": "1.5.0",
   "description": "Conecta Obsidian con Composio: proyectos, cuentas y herramientas.",
   "author": "Freemings",
+  "license": "MIT",
   "isDesktopOnly": true
 }
