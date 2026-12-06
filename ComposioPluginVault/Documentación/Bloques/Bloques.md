@@ -10,7 +10,7 @@ tags:
 
 ## Estado
 
-Implementados: `value`, `fields`, `list`, `table`, `chart`, `button`, `actions` y `form`, más la opción `insert` en botones y el botón de copiar en resultados.
+Implementados: `value`, `fields`, `list`, `table`, `chart`, `timeline`, `button`, `actions` y `form`, más la opción `insert` en botones y el botón de copiar en resultados.
 
 Limitación conocida:
 
@@ -30,6 +30,7 @@ Las notas se agrupan por familia, en una carpeta cada una:
 - [[Listas]] — arrays con plantilla por elemento (`type: list`).
 - [[Tablas]] — arrays en columnas, con formatos y enlaces (`type: table`).
 - [[Gráficos]] — arrays numéricos en barras o línea (`type: chart`).
+- [[Cronologías]] — actividad con fecha relativa (`type: timeline`).
 
 ### [[Acciones]]
 
@@ -57,4 +58,4 @@ No hay un recetario genérico: cada ejemplo vive en la ficha de su herramienta, 
 
 ## Añadir un tipo
 
-El código se divide por familias en `src/blocks/`: `values.ts` para `value` y `fields`, `collections.ts` para `list` y `table`, y `actions.ts` para `button`, `actions` y `form`. La lógica compartida está en `base.ts` y `factory.ts` elige la clase según `type`. La documentación sigue la misma organización en esta carpeta. Para una tool concreta, la ficha va en [[Herramientas]].
+El código se divide por familias en `src/blocks/`: `values.ts` para `value` y `fields`, `collections.ts` para `list`, `table`, `chart` y `timeline`, y `actions.ts` para `button`, `actions` y `form`. La lógica compartida está en `base.ts` y `factory.ts` elige la clase según `type`. La documentación sigue la misma organización en esta carpeta. Para una tool concreta, la ficha va en [[Herramientas]].

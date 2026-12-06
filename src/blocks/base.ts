@@ -165,7 +165,9 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
         ? "table"
         : this.config.type === "chart"
           ? "chart"
-          : "list";
+          : this.config.type === "timeline"
+            ? "timeline"
+            : "list";
     const tool = await this.getTool();
     if (isWriteTool(tool)) {
       this.valueEl.setText(`Los bloques \`${kind}\` solo admiten tools de lectura.`);
@@ -385,7 +387,76 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
   ): void {
     if (this.config.type === "table") this.renderTableData(tool, result, at);
     else if (this.config.type === "chart") this.renderChartData(tool, result, at);
+    else if (this.config.type === "timeline") this.renderTimelineData(tool, result, at);
     else this.renderListData(tool, result, at);
+  }
+  protected renderTimelineData(
+    tool: ComposioTool,
+    result: ComposioExecutionResult,
+    at: number,
+  ): void {
+    if (!this.valueEl) return;
+    this.valueEl.empty();
+    this.valueEl.removeClass("composio-block-error");
+
+    if (isExecutionFailed(result)) {
+      this.renderError(result.error || "La tool devolvió un error.");
+      return;
+    }
+
+    const data = result.data ?? result;
+    const raw = this.config.path ? getByPath(data, this.config.path) : data;
+    if (!Array.isArray(raw)) {
+      this.renderError("La tool no devolvió una lista. Revisa `path`.");
+      return;
+    }
+
+    const limit = Math.min(Math.max(this.config.limit ?? 50, 1), 200);
+    const items = raw.slice(0, limit);
+    if (items.length === 0) {
+      this.valueEl.setText(this.config.empty ?? "Sin resultados.");
+    } else {
+      const list = this.valueEl.createEl("ul", { cls: "composio-timeline" });
+      for (const item of items) {
+        const li = list.createEl("li", { cls: "composio-timeline-item" });
+        const dot = li.createSpan({ cls: "composio-timeline-dot" });
+        dot.setAttribute("aria-hidden", "true");
+        const body = li.createDiv({ cls: "composio-timeline-body" });
+        const title = this.config.item
+          ? renderTemplate(this.config.item, item)
+          : asText(item);
+        const href = this.config.link
+          ? safeHref(renderTemplate(this.config.link, item))
+          : null;
+        if (href) {
+          const link = body.createEl("a", { text: title, href });
+          link.rel = "noopener";
+        } else {
+          body.createSpan({ text: title });
+        }
+        const meta: string[] = [];
+        if (this.config.datePath) {
+          const when = getByPath(item, this.config.datePath);
+          if (when !== undefined && when !== null && when !== "") {
+            meta.push(formatScalar(when, { format: "relative" }));
+          }
+        }
+        if (this.config.subtitle) {
+          meta.push(renderTemplate(this.config.subtitle, item));
+        }
+        if (meta.length > 0) {
+          body.createDiv({ text: meta.join(" · "), cls: "composio-timeline-meta" });
+        }
+      }
+    }
+
+    if (this.statusEl) {
+      this.statusEl.setText(
+        `${raw.length} elementos · ${new Date(at).toLocaleTimeString("es-ES")}`,
+      );
+    }
+    if (this.config.id) this.plugin.setBlockValue(this.config.id, String(raw.length));
+    this.valueEl.title = `${tool.slug} · ${raw.length} elementos`;
   }
   protected renderChartData(
     tool: ComposioTool,

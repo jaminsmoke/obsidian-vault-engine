@@ -8,7 +8,13 @@ import type {
 } from "./api/composio";
 import { createComposioBlock } from "./blocks/factory";
 import { createInlineEditorExtension } from "./blocks/inline-editor";
-import { formatScalar, getByPath, isWriteTool, safeHref } from "./blocks/helpers";
+import {
+  formatScalar,
+  getByPath,
+  isWriteTool,
+  parseInlineArgs,
+  safeHref,
+} from "./blocks/helpers";
 import { ConnectModal } from "./ui/modals";
 import { errorMessage } from "./lib/errors";
 import { gzipText, gunzipText } from "./lib/gzip";
@@ -85,6 +91,8 @@ export default class ComposioToolsPlugin extends Plugin {
           if (code.closest("pre")) continue;
           const source = code.textContent?.trim() ?? "";
           if (!source.startsWith("composio:")) continue;
+          // `composio:` a secas se menciona en la documentación; solo se pinta con opciones.
+          if (!/^composio:\s*\S+=/.test(source)) continue;
           const span = createSpan({ cls: "composio-inline", text: "…" });
           code.replaceWith(span);
           void this.renderInline(span, source);
@@ -153,21 +161,6 @@ export default class ComposioToolsPlugin extends Plugin {
     return config;
   }
 
-  /** Argumentos inline `args.clave=valor`; `true`/`false` y números se infieren. */
-  private parseInlineArgs(config: Record<string, string>): Record<string, unknown> {
-    const args: Record<string, unknown> = {};
-    for (const [key, value] of Object.entries(config)) {
-      if (!key.startsWith("args.")) continue;
-      const name = key.slice(5);
-      if (!name) continue;
-      if (value === "true") args[name] = true;
-      else if (value === "false") args[name] = false;
-      else if (/^-?\d+(\.\d+)?$/.test(value)) args[name] = Number(value);
-      else args[name] = value;
-    }
-    return args;
-  }
-
   /** Variante `composio:` en código inline; solo lecturas, con `args.*` literales. */
   async renderInline(el: HTMLElement, source: string): Promise<void> {
     const config = this.parseInlineConfig(source);
@@ -185,7 +178,7 @@ export default class ComposioToolsPlugin extends Plugin {
       if (isWriteTool(tool)) {
         throw new Error("El código inline solo admite tools de lectura.");
       }
-      const args = this.parseInlineArgs(config);
+      const args = parseInlineArgs(config);
       const cacheKey = `${tool.slug}:${JSON.stringify(args)}`;
       const cached = this.getCachedBlock(cacheKey);
       const result = cached?.result ?? (await this.client.execute(tool.slug, args));

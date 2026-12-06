@@ -162,3 +162,18 @@ export function chartSeries(data: unknown, options: ChartSeriesOptions = {}): Ch
   }
   return points;
 }
+
+/** Argumentos inline `args.clave=valor`; infiere booleanos y números. */
+export function parseInlineArgs(config: Record<string, string>): Record<string, unknown> {
+  const args: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(config)) {
+    if (!key.startsWith("args.")) continue;
+    const name = key.slice(5);
+    if (!name) continue;
+    if (value === "true") args[name] = true;
+    else if (value === "false") args[name] = false;
+    else if (/^-?\d+(\.\d+)?$/.test(value)) args[name] = Number(value);
+    else args[name] = value;
+  }
+  return args;
+}

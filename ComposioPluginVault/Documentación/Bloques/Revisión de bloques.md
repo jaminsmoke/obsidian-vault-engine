@@ -9,7 +9,7 @@ tags:
 Parte de [[Bloques]].
 
 > [!summary] Estado de la documentación
-> Revisión contra `src/blocks/base.ts`, `values.ts`, `collections.ts`, `actions.ts` y `factory.ts` el 6 de diciembre de 2026. Los ocho tipos y las variables están documentados; los ejemplos viven en las fichas de [[Herramientas]].
+> Revisión contra `src/blocks/base.ts`, `values.ts`, `collections.ts`, `actions.ts` y `factory.ts` el 6 de diciembre de 2026. Los nueve tipos y las variables están documentados; los ejemplos viven en las fichas de [[Herramientas]].
 
 ## Completado
 
@@ -18,6 +18,7 @@ Parte de [[Bloques]].
 - [[Campos]]: `args`, rutas anidadas, `template`, `relative` y un ejemplo de repositorio.
 - [[Listas]]: `args`, ejemplo de issues filtrados, `path` opcional, límites y lista vacía.
 - [[Gráficos]]: `chart` en barras y línea, `labelPath`/`valuePath`, `item` como etiqueta y elementos no numéricos ignorados.
+- [[Cronologías]]: `timeline` con `datePath` en relativo, `item`, `subtitle` y `link`, sin reordenar la lista.
 - [[Tablas]]: `args`, `relative`, ejemplo de commits y tabla sin enlaces.
 - [[Botones]]: `description`, lectura, inserción, `result: notice`, `variant: danger` y encadenado con `{{value:id}}`.
 - [[Acciones]]: ejemplo mixto de lectura/escritura y campos propios de cada botón.
@@ -37,12 +38,11 @@ Parte de [[Bloques]].
 
 ## Tipos que faltan
 
-- **Timeline** para actividad con fechas: esfuerzo medio; `list` con subtítulo ya cubre casi todo. Solo si aparece un caso de uso claro.
 - **Pestañas/acordeón** para agrupar bloques: descartado por ahora; añade complejidad de estado.
 
 ## Prioridad sugerida
 
-1. Nada pendiente de implementar: la prioridad anterior (argumentos inline) ya está en completado.
+1. Nada pendiente de implementar: argumentos inline y timeline ya están en completado.
 
 ## Formato de esta revisión
 

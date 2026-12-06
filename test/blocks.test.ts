@@ -7,6 +7,7 @@ import {
   getByPath,
   isWriteTool,
   parseBlockConfig,
+  parseInlineArgs,
   renderTemplate,
   safeHref,
   type ScalarOptions,
@@ -174,6 +175,37 @@ describe("chartSeries", () => {
         limit: 1,
       }),
     ).toEqual([{ label: "repo a", value: 10 }]);
+  });
+});
+
+
+describe("parseInlineArgs", () => {
+  test("extrae args.* e infiere tipos", () => {
+    expect(
+      parseInlineArgs({
+        tool: "GITHUB_GET_A_REPOSITORY",
+        path: "stargazers_count",
+        "args.owner": "jaminsmoke",
+        "args.repo": "Freemings",
+        "args.per_page": "5",
+        "args.draft": "false",
+        "args.archived": "true",
+      }),
+    ).toEqual({
+      owner: "jaminsmoke",
+      repo: "Freemings",
+      per_page: 5,
+      draft: false,
+      archived: true,
+    });
+  });
+
+  test("ignora claves que no son args y nombres vacíos", () => {
+    expect(parseInlineArgs({ tool: "X", "args.": "nada" })).toEqual({});
+  });
+
+  test("no convierte números con formato raro", () => {
+    expect(parseInlineArgs({ "args.q": "12abc" })).toEqual({ q: "12abc" });
   });
 });
 

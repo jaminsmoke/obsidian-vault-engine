@@ -10,7 +10,7 @@ import {
 import type { EditorState, Range } from "@codemirror/state";
 import type ComposioToolsPlugin from "../main";
 
-const INLINE_PATTERN = /`composio:[^`\n]*`/g;
+const INLINE_PATTERN = /`composio:[^`\n]*=[^`\n]*`/g;
 
 class InlineWidget extends WidgetType {
   constructor(

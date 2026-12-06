@@ -71,6 +71,7 @@ export type ComposioBlockConfig = ComposioButtonConfig & {
   chartType?: string;
   labelPath?: string;
   valuePath?: string;
+  datePath?: string;
 };
 
 export function isExecutionFailed(result: ComposioExecutionResult): boolean {

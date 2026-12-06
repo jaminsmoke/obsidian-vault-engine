@@ -13,9 +13,10 @@ export class CollectionsBlock extends BaseComposioBlock {
       return;
     }
 
-    if (this.config.type !== "list" && this.config.type !== "table" && this.config.type !== "chart") {
+    const supported = ["list", "table", "chart", "timeline"];
+    if (!supported.includes(this.config.type ?? "value")) {
       root.createDiv({
-        text: "Tipo de bloque no soportado. Usa `list`, `table` o `chart`.",
+        text: "Tipo de bloque no soportado. Usa `list`, `table`, `chart` o `timeline`.",
         cls: "composio-block-error",
       });
       return;
@@ -23,7 +24,13 @@ export class CollectionsBlock extends BaseComposioBlock {
 
     this.createRefreshButton(
       header,
-      this.config.type === "table" ? "Refrescar tabla" : this.config.type === "chart" ? "Refrescar gráfico" : "Refrescar lista",
+      this.config.type === "table"
+        ? "Refrescar tabla"
+        : this.config.type === "chart"
+          ? "Refrescar gráfico"
+          : this.config.type === "timeline"
+            ? "Refrescar cronología"
+            : "Refrescar lista",
       () => {
         void this.loadList(true);
       },

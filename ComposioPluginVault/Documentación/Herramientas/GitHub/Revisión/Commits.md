@@ -6,8 +6,8 @@ Parte de [[GitHub]].
 
 - **Tools**: `GITHUB_LIST_COMMITS`
 - **Familia**: Revisión
-- **Bloques compatibles**: `table`, `list`, `button`, `actions`
-- **Recomendado**: `table` con `format: short` y `format: line`
+- **Bloques compatibles**: `table`, `list`, `timeline`, `button`, `actions`
+- **Recomendado**: `table` para columnas; `timeline` para la actividad reciente
 - **Limitaciones**: Necesita `owner`/`repo` en `args`. La lista va en `commits`; sin array, `list`/`table` dan error.
 
 Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Bloques/`; aquí solo cambia la tool y sus argumentos.
@@ -37,6 +37,28 @@ columns:
   - label: Fecha
     path: commit.author.date
     format: date
+args:
+  owner: jaminsmoke
+  repo: Freemings
+  per_page: 10
+```
+
+## Cronología de commits
+
+Con fecha relativa («hace 2 días»), ideal para ver la actividad reciente:
+
+```composio
+type: timeline
+tool: GITHUB_LIST_COMMITS
+path: commits
+label: Actividad reciente
+item: "{{commit.message}}"
+subtitle: "{{author.login}}"
+datePath: commit.author.date
+link: "{{html_url}}"
+limit: 10
+empty: Sin commits.
+refresh: manual
 args:
   owner: jaminsmoke
   repo: Freemings
