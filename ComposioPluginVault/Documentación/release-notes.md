@@ -2,6 +2,16 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.24
+
+- 35 lecturas de **Usuarios y perfil** completadas con datos reales: perfil (`jaminsmoke`, id 80690017, 15 repos públicos, alta 2021-03-15), los 2 correos de la cuenta, 30 eventos propios y 25 públicos, 15 repositorios, 5 usuarios globales, permiso `admin` en `obsidian-composio-tools` y salud comunitaria del 42 % con licencia MIT.
+- Claves y gists: clave SSH ed25519 (id 125765722), clave pública de firma (`key_id 3380189982652154440`), gist público `67c8397a…` y su revisión `db0e88b5…` (+567 líneas), además de listas vacías de GPG, firma SSH, redes y correos públicos.
+- Facturación: 56 líneas de consumo (Copilot Premium Request, 1.499,12 peticiones), resumen de 4 SKU con neto 0 y créditos de IA sin consumo.
+- 12 lecturas quedan parciales: API Insights retirada por GitHub (3), cuenta sin secretos de Codespaces (2), gist sin comentarios (1) y endpoints `/user/*` de claves SSH/GPG bloqueados por permisos de cuenta (6).
+- La familia queda con **37 completadas y 12 parciales**; quedan 32 fichas de escritura.
+- Verificado el render en vista lectura: la ficha `GITHUB_GET_A_USER` pinta sus 2 bloques con datos reales y 0 errores. El `sizer` vacío de las comprobaciones anteriores era el preview de Obsidian en una ventana oculta: sin frames de animación no ejecuta su cola de render.
+- Catálogo: 355 completadas, 170 parciales y 807 sin integrar; 537 bloques `composio` y 0 errores de YAML.
+
 ## 0.4.23
 
 - 29 lecturas de **Seguridad** completadas con datos reales: avisos globales (Log4Shell, CVSS 10), 71.715 vulnerabilidades del catálogo GraphQL, alertas de Dependabot (`PersonalBar`, 30 alertas; la 50 en `fixed`), code scanning (alerta 1 de `PersonalComander`, 30 análisis de `PersonalBar`), base CodeQL de Java, subida SARIF completa, escaneo con IA y avisos de la organización.

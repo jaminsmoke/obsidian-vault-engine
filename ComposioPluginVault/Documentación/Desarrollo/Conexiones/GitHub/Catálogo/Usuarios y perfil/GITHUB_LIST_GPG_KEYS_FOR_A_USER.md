@@ -3,12 +3,64 @@ tags:
   - composio
   - github-tool
 slug: "GITHUB_LIST_GPG_KEYS_FOR_A_USER"
-nombre: "List GPG keys for a user"
+nombre: "Claves GPG de un usuario"
 familia: "Usuarios y perfil"
 tipo: "lectura"
-estado: "sin integrar"
+bloque_recomendado:
+  - fields
+bloque_compatible:
+  - list
+  - table
+  - timeline
+  - value
+  - fields
+  - button
+  - actions
+bloque_incompatible:
+  - chart
+estado: "completado"
+aliases:
+  - "Claves GPG"
 ---
+# Claves GPG de un usuario
 
-# List GPG keys for a user
+Tool `GITHUB_LIST_GPG_KEYS_FOR_A_USER` · lectura · Usuarios y perfil.
 
-Tool `GITHUB_LIST_GPG_KEYS_FOR_A_USER` · lectura · Usuarios y perfil. Sin ficha todavía.
+Parte de [[GitHub]].
+
+## Ficha
+
+- **Tools**: `GITHUB_LIST_GPG_KEYS_FOR_A_USER`
+- **Familia**: Usuarios y perfil
+- **Bloques compatibles**: `list`, `table`, `timeline`, `value`, `fields`, `button`, `actions`
+- **Recomendado**: `fields`
+- **Datos verificados**: `gpg_keys: []` para `jaminsmoke`.
+
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+
+Claves GPG públicas del usuario, con las que firma commits. Esta cuenta no tiene.
+
+```composio
+type: list
+tool: GITHUB_LIST_GPG_KEYS_FOR_A_USER
+label: "Claves GPG"
+path: "gpg_keys"
+limit: 20
+item: "{{key_id}}"
+empty: "Este usuario no tiene claves GPG."
+refresh: open
+args:
+  username: "jaminsmoke"
+```
+
+## Ejemplo compatible
+
+Segunda forma de pintar la misma tool, con los mismos datos.
+
+```composio
+type: button
+tool: GITHUB_LIST_GPG_KEYS_FOR_A_USER
+label: "Revisar claves GPG"
+args:
+  username: "jaminsmoke"
+```
