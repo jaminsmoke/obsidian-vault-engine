@@ -2,6 +2,13 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.13
+
+- `list` y `table` admiten paginación con `pages` y `pageParam`: acumulan hasta 20 páginas, se detienen en la primera incompleta y cachean cada página por `tool + args`.
+- Probado en Obsidian con 23 tags reales repartidos en 5 páginas de 5 elementos, tanto en tabla como en lista.
+- Discusiones de equipo y Code Quality quedan documentadas como parciales: los endpoints de discusiones están retirados y Code Quality devuelve 404/403 sin la función habilitada.
+- 21 parciales restantes con bloqueos explícitos; 108 fichas completadas y 80 pruebas correctas.
+
 ## 0.4.12
 
 - Cierra 20 parciales: 19 fichas de escritura con formularios, acciones y confirmación —sin ejecutar operaciones— y los commits de un gist con datos reales.

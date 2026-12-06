@@ -74,6 +74,10 @@ export type ComposioBlockConfig = ComposioButtonConfig & {
   subtitle?: string;
   limit?: number;
   empty?: string;
+  /** Número máximo de páginas para listas y tablas; 1 desactiva la paginación. */
+  pages?: number;
+  /** Nombre del argumento de página; por defecto `page`. */
+  pageParam?: string;
   map?: Record<string, string>;
   refresh?: string;
   ttl?: number;

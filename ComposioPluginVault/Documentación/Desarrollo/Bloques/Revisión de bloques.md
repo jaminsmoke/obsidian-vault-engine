@@ -17,8 +17,8 @@ Parte de [[Bloques]].
 | --- | --- | --- |
 | `value` | [[Valores]] | ✅ Formatos, imagen, badge, enlace, JSON, `plain`, `args` y refresco |
 | `fields` | [[Campos]] | ✅ Varios campos por llamada, `template`, `relative` e imagen |
-| `list` | [[Listas]] | ✅ Plantilla, subtítulo, enlace, límite y lista vacía |
-| `table` | [[Tablas]] | ✅ Columnas, formatos, enlaces y booleanos |
+| `list` | [[Listas]] | ✅ Plantilla, subtítulo, enlace, límite, lista vacía y paginación |
+| `table` | [[Tablas]] | ✅ Columnas, formatos, enlaces, booleanos y paginación |
 | `chart` | [[Gráficos]] | ✅ Barras y línea, `labelPath`/`valuePath` |
 | `timeline` | [[Cronologías]] | ✅ Fecha relativa, subtítulo y enlace |
 | `button` | [[Botones]] | ✅ Lectura/escritura, confirmación, `insert`, `id`, `idPath` y copiar |
@@ -32,10 +32,10 @@ La variante [[Inline]] se pinta en Live Preview y lectura, con `args.*`.
 - [[Valores]]: `args`, imagen/avatar con tamaño configurable, `plain`, número con decimales, fecha, relativo, booleano, enlace con `hrefPath`, `list` con `item`, `json`, `short`, `line` y `map`.
 - [[Inline]]: `composio:` en Live Preview y lectura, con argumentos `args.*` (booleanos y números inferidos) y caché por tool y argumentos.
 - [[Campos]]: `args`, rutas anidadas, `template`, `relative`, `image` y ejemplo de repositorio.
-- [[Listas]]: `args`, issues filtrados, `path` opcional, límites, lista vacía y enlaces.
+- [[Listas]]: `args`, issues filtrados, `path` opcional, límites, lista vacía, enlaces y `pages`/`pageParam`.
 - [[Gráficos]]: `chart` en barras y línea, `labelPath`/`valuePath`, `item` como etiqueta y elementos no numéricos ignorados.
 - [[Cronologías]]: `timeline` con `datePath` en relativo, `item`, `subtitle` y `link`.
-- [[Tablas]]: `args`, `relative`, commits y tabla sin enlaces.
+- [[Tablas]]: `args`, `relative`, commits, tabla sin enlaces y paginación con `pages`/`pageParam`.
 - [[Botones]]: `description`, lectura, inserción, `result: notice`, `variant: danger`, `{{value:id}}`, `idPath` para guardar un campo del resultado y copiar.
 - [[Acciones]]: mezcla de lectura/escritura, campos por botón y copiar.
 - [[Formularios]]: `label`, `description`, tipos de campo, `default`, `result`, `insert`, `id` y confirmación.

@@ -31,6 +31,8 @@ refresh: manual
 - `link`: plantilla de la URL de cada elemento.
 - `limit`: máximo de elementos; por defecto 50, hasta 200.
 - `empty`: texto si la lista viene vacía; por defecto «Sin resultados.».
+- `pages`: número máximo de páginas a acumular; `1` desactiva la paginación y el límite es 20.
+- `pageParam`: nombre del argumento de página; por defecto `page`.
 - `args`: argumentos de la tool; las cadenas resuelven variables.
 
 Solo admite tools de lectura. Comparte caché y refresco con `value`; `refresh`, `ttl` e `id` funcionan igual que en [[Valores]].
@@ -56,6 +58,27 @@ args:
   state: open
   per_page: 5
 ```
+
+## Con paginación
+
+Si la tool pagina, `pages` acumula varias páginas en una sola lista. Debes poner el mismo `per_page` que usa la tool; se detiene en la primera página incompleta y muestra cuántas páginas usó.
+
+```composio
+type: list
+tool: GITHUB_LIST_REPOSITORY_TAGS
+path: tags
+label: Tags del repositorio
+item: "{{name}}"
+pages: 10
+empty: Sin tags.
+refresh: manual
+args:
+  owner: jaminsmoke
+  repo: obsidian-composio-tools
+  per_page: 100
+```
+
+Cada página se cachea por `tool + args`; si falla una página posterior se conservan los elementos ya cargados.
 
 > [!tip] Cuándo usarlo
 > Para arrays con título, subtítulo y enlace. Si solo necesitas los nombres, `value` con `format: list` es más corto; si necesitas columnas, usa [[Tablas]]; para ver los números de un vistazo, [[Gráficos]].

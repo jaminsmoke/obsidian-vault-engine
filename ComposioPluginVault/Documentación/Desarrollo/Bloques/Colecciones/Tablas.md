@@ -47,6 +47,8 @@ args:
 - `link`: plantilla de URL por fila, por ejemplo `"{{html_url}}"`. Hace falta para que `columns.link` funcione.
 - `limit`: máximo de filas; por defecto 50, hasta 200.
 - `empty`: texto si no hay filas; por defecto «Sin resultados.».
+- `pages`: número máximo de páginas a acumular; `1` desactiva la paginación y el límite es 20.
+- `pageParam`: nombre del argumento de página; por defecto `page`.
 - `args`: argumentos de la tool; las cadenas resuelven variables.
 
 Comparte `path`, `limit`, `empty`, `refresh`, `ttl`, `id` y `args` con [[Listas]] y [[Gráficos]].
@@ -80,6 +82,30 @@ args:
   repo: Freemings
   per_page: 10
 ```
+
+## Con paginación
+
+`pages` acumula varias páginas antes de aplicar `limit`. Usa el mismo `per_page` que la tool; la consulta se detiene en la primera página incompleta y el estado indica cuántas páginas se usaron.
+
+```composio
+type: table
+tool: GITHUB_LIST_REPOSITORY_TAGS
+path: tags
+label: Tags del repositorio
+pages: 10
+limit: 100
+empty: Sin tags.
+refresh: manual
+columns:
+  - label: Etiqueta
+    path: name
+args:
+  owner: jaminsmoke
+  repo: obsidian-composio-tools
+  per_page: 100
+```
+
+Cada página se cachea por `tool + args`; si falla una página posterior se conservan las filas ya cargadas.
 
 ## Sin enlaces
 

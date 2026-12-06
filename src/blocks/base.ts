@@ -190,8 +190,21 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
       string,
       unknown
     >;
-    const cacheKey = `${tool.slug}:${JSON.stringify(args)}`;
     const ttl = this.config.ttl ?? this.plugin.settings.blockCacheTtl;
+    const pages =
+      kind === "list" || kind === "table"
+        ? Math.min(
+            Math.max(Math.trunc(Number(this.config.pages ?? 1)) || 1, 1),
+            20,
+          )
+        : 1;
+
+    if (pages > 1) {
+      await this.loadPagedCollection(tool, args, ttl, force);
+      return;
+    }
+
+    const cacheKey = `${tool.slug}:${JSON.stringify(args)}`;
     const cached = force ? null : this.plugin.getCachedBlock(cacheKey, ttl);
 
     if (cached) {
@@ -207,6 +220,70 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
     } catch (error) {
       this.renderError(errorMessage(error));
     }
+  }
+  private async loadPagedCollection(
+    tool: ComposioTool,
+    baseArgs: Record<string, unknown>,
+    ttl: number,
+    force: boolean,
+  ): Promise<void> {
+    if (!this.valueEl) return;
+    const pages = Math.min(
+      Math.max(Math.trunc(Number(this.config.pages ?? 1)) || 1, 1),
+      20,
+    );
+    const pageParam = this.config.pageParam || "page";
+    const perPage = Number(baseArgs.per_page);
+    const combined: unknown[] = [];
+    let firstResult: ComposioExecutionResult | null = null;
+    let latestAt = Date.now();
+    let loadedPages = 0;
+
+    if (this.statusEl) this.statusEl.setText("Cargando…");
+
+    for (let page = 1; page <= pages; page += 1) {
+      const args = { ...baseArgs, [pageParam]: page };
+      try {
+        const cacheKey = `${tool.slug}:${JSON.stringify(args)}`;
+        const cached = force ? null : this.plugin.getCachedBlock(cacheKey, ttl);
+        let result = cached?.result;
+        if (!result) {
+          result = await this.plugin.client.execute(tool.slug, args);
+          this.plugin.setCachedBlock(cacheKey, result);
+        }
+        latestAt = cached?.at ?? Date.now();
+        firstResult ??= result;
+
+        if (isExecutionFailed(result)) {
+          if (page === 1) {
+            this.renderCollection(tool, result, latestAt);
+            return;
+          }
+          break;
+        }
+
+        const data = result.data ?? result;
+        const raw = this.config.path ? getByPath(data, this.config.path) : data;
+        if (!Array.isArray(raw)) {
+          if (page === 1) {
+            throw new Error("La tool no devolvió una lista. Revisa `path`.");
+          }
+          break;
+        }
+        if (raw.length === 0) break;
+        combined.push(...(raw as unknown[]));
+        loadedPages += 1;
+        if (!(perPage > 0) || raw.length < perPage) break;
+      } catch (error) {
+        if (page > 1) break;
+        throw error;
+      }
+    }
+
+    if (!firstResult) {
+      throw new Error("La tool no devolvió una lista. Revisa `path`.");
+    }
+    this.renderCollection(tool, firstResult, latestAt, combined, loadedPages);
   }
   protected async loadFields(force: boolean): Promise<void> {
     if (!this.valueEl) return;
@@ -337,6 +414,8 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
     tool: ComposioTool,
     result: ComposioExecutionResult,
     at: number,
+    rawOverride?: unknown,
+    pagesLoaded = 1,
   ): void {
     if (!this.valueEl) return;
     this.valueEl.empty();
@@ -348,7 +427,8 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
     }
 
     const data = result.data ?? result;
-    const raw = this.config.path ? getByPath(data, this.config.path) : data;
+    const raw =
+      rawOverride ?? (this.config.path ? getByPath(data, this.config.path) : data);
     if (!Array.isArray(raw)) {
       this.renderError("La tool no devolvió una lista. Revisa `path`.");
       return;
@@ -385,7 +465,7 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
 
     if (this.statusEl) {
       this.statusEl.setText(
-        `${raw.length} elementos · ${new Date(at).toLocaleTimeString("es-ES")}`,
+        `${raw.length} elementos${pagesLoaded > 1 ? ` · ${pagesLoaded} páginas` : ""} · ${new Date(at).toLocaleTimeString("es-ES")}`,
       );
     }
     if (this.config.id) this.plugin.setBlockValue(this.config.id, String(raw.length));
@@ -395,11 +475,18 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
     tool: ComposioTool,
     result: ComposioExecutionResult,
     at: number,
+    rawOverride?: unknown,
+    pagesLoaded = 1,
   ): void {
-    if (this.config.type === "table") this.renderTableData(tool, result, at);
-    else if (this.config.type === "chart") this.renderChartData(tool, result, at);
-    else if (this.config.type === "timeline") this.renderTimelineData(tool, result, at);
-    else this.renderListData(tool, result, at);
+    if (this.config.type === "table") {
+      this.renderTableData(tool, result, at, rawOverride, pagesLoaded);
+    } else if (this.config.type === "chart") {
+      this.renderChartData(tool, result, at);
+    } else if (this.config.type === "timeline") {
+      this.renderTimelineData(tool, result, at);
+    } else {
+      this.renderListData(tool, result, at, rawOverride, pagesLoaded);
+    }
   }
   protected renderTimelineData(
     tool: ComposioTool,
@@ -562,6 +649,8 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
     tool: ComposioTool,
     result: ComposioExecutionResult,
     at: number,
+    rawOverride?: unknown,
+    pagesLoaded = 1,
   ): void {
     if (!this.valueEl) return;
     this.valueEl.empty();
@@ -573,7 +662,8 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
     }
 
     const data = result.data ?? result;
-    const raw = this.config.path ? getByPath(data, this.config.path) : data;
+    const raw =
+      rawOverride ?? (this.config.path ? getByPath(data, this.config.path) : data);
     if (!Array.isArray(raw)) {
       this.renderError("La tool no devolvió una lista. Revisa `path`.");
       return;
@@ -619,7 +709,7 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
 
     if (this.statusEl) {
       this.statusEl.setText(
-        `${raw.length} elementos · ${new Date(at).toLocaleTimeString("es-ES")}`,
+        `${raw.length} elementos${pagesLoaded > 1 ? ` · ${pagesLoaded} páginas` : ""} · ${new Date(at).toLocaleTimeString("es-ES")}`,
       );
     }
     if (this.config.id) this.plugin.setBlockValue(this.config.id, String(raw.length));
