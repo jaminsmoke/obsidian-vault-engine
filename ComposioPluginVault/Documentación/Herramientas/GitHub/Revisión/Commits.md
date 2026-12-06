@@ -2,6 +2,17 @@
 
 Parte de [[GitHub]].
 
+## Ficha
+
+- **Tools**: `GITHUB_LIST_COMMITS`
+- **Familia**: Revisión
+- **Bloques compatibles**: `table`, `list`, `button`, `actions`
+- **Recomendado**: `table` con `format: short` y `format: line`
+- **Limitaciones**: Necesita `owner`/`repo` en `args`. La lista va en `commits`; sin array, `list`/`table` dan error.
+
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Bloques/`; aquí solo cambia la tool y sus argumentos.
+
+
 Últimos commits de `jaminsmoke/Freemings`:
 
 ```composio

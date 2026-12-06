@@ -1,0 +1,69 @@
+---
+tags:
+  - composio
+  - herramientas
+  - github
+---
+
+# Issues
+
+Parte de [[GitHub]].
+
+## Ficha
+
+- **Tools**: `GITHUB_LIST_ISSUES_ASSIGNED_TO_THE_AUTHENTICATED_USER` · `GITHUB_LIST_REPOSITORY_ISSUES`
+- **Familia**: Repositorios
+- **Bloques compatibles**: `list`, `table`, `button`, `actions`
+- **Recomendado**: `list` con enlace y subtítulo de estado
+- **Limitaciones**: Solo lectura. La lista va en `issues`; `list`/`table` exigen un array en `path`. Para un repo concreto, `GITHUB_LIST_REPOSITORY_ISSUES` necesita `owner`/`repo` en `args` y por eso no cabe inline.
+
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Bloques/`; aquí solo cambia la tool y sus argumentos.
+
+## Issues asignados a mí
+
+```composio
+type: list
+tool: GITHUB_LIST_ISSUES_ASSIGNED_TO_THE_AUTHENTICATED_USER
+path: items
+label: Mis issues
+item: "#{{number}} {{title}}"
+subtitle: "{{repository.full_name}} · {{state}}"
+link: "{{html_url}}"
+limit: 10
+empty: Sin issues asignados.
+refresh: manual
+```
+
+## Issues de un repositorio
+
+```composio
+type: table
+tool: GITHUB_LIST_REPOSITORY_ISSUES
+path: issues
+label: Issues
+link: "{{html_url}}"
+limit: 10
+empty: Sin issues abiertos.
+refresh: manual
+columns:
+  - label: "#"
+    path: number
+  - label: Título
+    path: title
+    link: true
+  - label: Estado
+    path: state
+  - label: Autor
+    path: user.login
+  - label: Creado
+    path: created_at
+    format: date
+args:
+  owner: jaminsmoke
+  repo: Freemings
+  state: open
+  per_page: 10
+```
+
+---
+← [[GitHub]] · [[Repositorio]] →

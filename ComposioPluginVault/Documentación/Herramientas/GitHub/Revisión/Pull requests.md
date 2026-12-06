@@ -2,6 +2,17 @@
 
 Parte de [[GitHub]].
 
+## Ficha
+
+- **Tools**: `GITHUB_LIST_PULL_REQUESTS`
+- **Familia**: Revisión
+- **Bloques compatibles**: `table`, `list`, `button`, `actions`
+- **Recomendado**: `table` con enlace en el título
+- **Limitaciones**: Necesita `owner`/`repo` en `args`. `state: all` trae abiertos y cerrados; la lista va en `pull_requests`.
+
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Bloques/`; aquí solo cambia la tool y sus argumentos.
+
+
 Pull requests de `jaminsmoke/Freemings`:
 
 ```composio

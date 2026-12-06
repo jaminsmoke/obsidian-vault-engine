@@ -9,6 +9,17 @@ tags:
 
 Parte de [[GitHub]].
 
+## Ficha
+
+- **Tools**: `GITHUB_SEARCH_REPOSITORIES`
+- **Familia**: Actividad
+- **Bloques compatibles**: `list`, `table`, `form`, `button`, `actions`
+- **Recomendado**: `list` para resultados fijos y `form` cuando la consulta se escribe
+- **Limitaciones**: `q` es obligatorio y va en `args` o en el formulario. El `form` de lectura devuelve JSON; para una lista formateada, usa `list` con `args`.
+
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Bloques/`; aquí solo cambia la tool y sus argumentos.
+
+
 ## Búsqueda fija
 
 ```composio

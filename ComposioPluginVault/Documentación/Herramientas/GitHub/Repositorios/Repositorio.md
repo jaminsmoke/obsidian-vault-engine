@@ -9,6 +9,17 @@ tags:
 
 Parte de [[GitHub]].
 
+## Ficha
+
+- **Tools**: `GITHUB_GET_A_REPOSITORY · GITHUB_LIST_REPOSITORY_ISSUES · GITHUB_CREATE_AN_ISSUE`
+- **Familia**: Repositorios
+- **Bloques compatibles**: `fields`, `value`, `list`, `table`, `button`, `form`, `actions`
+- **Recomendado**: `fields` para el resumen, `list` para issues y `button`/`form` para crear
+- **Limitaciones**: `owner` y `repo` van en `args`, por eso no cabe inline. `GITHUB_CREATE_AN_ISSUE` es escritura: permiso global y confirmación.
+
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Bloques/`; aquí solo cambia la tool y sus argumentos.
+
+
 > [!summary] Ficha de `jaminsmoke/Freemings`
 > Cambia `owner` y `repo` en los `args` para apuntar a otro repositorio.
 

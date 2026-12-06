@@ -2,6 +2,17 @@
 
 Parte de [[GitHub]].
 
+## Ficha
+
+- **Tools**: `GITHUB_GET_THE_AUTHENTICATED_USER · GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER`
+- **Familia**: Usuario
+- **Bloques compatibles**: `value`, `fields`, [[Inline]], `button`, `actions`
+- **Recomendado**: `value` para un dato, `fields` para varios, inline para una frase
+- **Limitaciones**: Solo lectura en los ejemplos de datos. No necesita `args`, así que inline funciona. La bio puede estar vacía y entonces no se pinta.
+
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Bloques/`; aquí solo cambia la tool y sus argumentos.
+
+
 Valor dinámico desde GitHub:
 
 ```composio

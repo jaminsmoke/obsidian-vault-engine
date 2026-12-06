@@ -7,23 +7,37 @@ tags:
 
 # GitHub
 
-> [!summary] Perfil, repositorios y acciones
-> Fichas de ejemplo con las tools de GitHub conectadas a `jaminsmoke`.
+> [!summary] Usuario, repositorios, revisión, acciones y actividad
+> Cada ficha es un ejemplo completo con una tool real de GitHub. La implementación de los bloques vive en [[Bloques]].
 
-## Fichas
+## Usuario
 
-- [[Perfil]] — login, nombre, badge y botón.
-- [[Repositorio]] — resumen con `fields`, issues y escritura.
-- [[Repositorios]] — lista de repos con enlace y descripción.
-- [[Pull requests]] — tabla de PRs con estado, autor y fecha.
-- [[Commits]] — tabla de commits con SHA corto y mensaje.
-- [[Ramas]] — tabla de ramas con SHA y protección.
-- [[Workflows]] — tabla de ejecuciones de Actions.
-- [[Notificaciones]] — tabla de notificaciones con motivo y repo.
-- [[Releases]] — tabla de releases.
-- [[Búsqueda]] — búsqueda de repos fija y con formulario.
-- [[Crear pull request]] — formulario de escritura para abrir un PR.
-- [[Acciones de GitHub]] — fila de botones de GitHub.
+- [[Perfil]] — `GITHUB_GET_THE_AUTHENTICATED_USER`: login, nombre, avatar, bio, `value`, inline y botones.
+
+## Repositorios
+
+- [[Repositorios]] — `GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER`: `list` con enlace y descripción.
+- [[Repositorio]] — `GITHUB_GET_A_REPOSITORY`, `GITHUB_LIST_REPOSITORY_ISSUES`, `GITHUB_CREATE_AN_ISSUE`: `fields`, `list` y escritura.
+- [[Issues]] — `GITHUB_LIST_ISSUES_ASSIGNED_TO_THE_AUTHENTICATED_USER` y `GITHUB_LIST_REPOSITORY_ISSUES`: `list` y `table`.
+- [[Crear issue]] — `GITHUB_CREATE_AN_ISSUE`: `button` con variables de nota y `form`.
+- [[Ramas]] — `GITHUB_LIST_BRANCHES`: `table` con SHA y protección.
+
+## Revisión
+
+- [[Pull requests]] — `GITHUB_LIST_PULL_REQUESTS`: `table` con estado, autor y fecha.
+- [[Commits]] — `GITHUB_LIST_COMMITS`: `table` con SHA corto, mensaje y fecha.
+- [[Crear pull request]] — `GITHUB_CREATE_A_PULL_REQUEST`: `form` de escritura.
+
+## Acciones
+
+- [[Workflows]] — `GITHUB_LIST_WORKFLOW_RUNS_FOR_A_REPOSITORY`: `table` de ejecuciones.
+- [[Acciones de GitHub]] — varias tools de lectura: `actions` en una fila.
+
+## Actividad
+
+- [[Notificaciones]] — `GITHUB_LIST_NOTIFICATIONS_FOR_THE_AUTHENTICATED_USER`: `table` sin enlace web.
+- [[Búsqueda]] — `GITHUB_SEARCH_REPOSITORIES`: `list` fija y `form` de consulta.
+- [[Releases]] — `GITHUB_LIST_RELEASES`: `table` con etiqueta enlazada.
 
 ## Tools útiles
 
@@ -33,8 +47,7 @@ tags:
 
 ## Pendiente
 
-- Issues asignados: `GITHUB_LIST_ISSUES_ASSIGNED_TO_THE_AUTHENTICATED_USER`.
-- Comentario en issue o PR: `GITHUB_CREATE_AN_ISSUE_COMMENT` (escritura).
+- Comentario en issue o PR: `GITHUB_CREATE_AN_ISSUE_COMMENT` (escritura). Cuando se documente, irá en [[Issues]] o [[Pull requests]] como ejemplo completo.
 
 ## Conexión
 

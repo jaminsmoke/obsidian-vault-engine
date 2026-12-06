@@ -9,6 +9,17 @@ tags:
 
 Parte de [[GitHub]].
 
+## Ficha
+
+- **Tools**: `GITHUB_LIST_WORKFLOW_RUNS_FOR_A_REPOSITORY`
+- **Familia**: Acciones
+- **Bloques compatibles**: `table`, `list`, `button`, `actions`
+- **Recomendado**: `table` con estado, resultado y fecha
+- **Limitaciones**: Necesita `owner`/`repo`. Si el repo no tiene Actions, la lista está vacía y se muestra `empty`.
+
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Bloques/`; aquí solo cambia la tool y sus argumentos.
+
+
 Ejecuciones de GitHub Actions:
 
 ```composio

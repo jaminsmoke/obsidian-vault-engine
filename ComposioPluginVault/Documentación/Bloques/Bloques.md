@@ -44,7 +44,7 @@ Las notas se agrupan por familia, en una carpeta cada una:
 
 ## Ejemplos
 
-- [[Ejemplos]] — recetario general con bloques reales.
+No hay un recetario genérico: cada ejemplo vive en la ficha de su herramienta, en [[Herramientas]]. Por ejemplo, [[Perfil]] para `value` e inline, [[Repositorios]] para `list`, [[Repositorio]] para `fields` y [[Crear pull request]] para `form`.
 
 ## Presentación
 

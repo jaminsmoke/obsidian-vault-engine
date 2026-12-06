@@ -6,20 +6,36 @@ tags:
 # 🧰 Herramientas
 
 > [!summary] Tools de Composio por aplicación
-> Cada ficha reúne herramientas reales de una app y cómo usarlas con los [[Bloques]] dentro de una nota.
+> Cada ficha es un ejemplo completo con una tool real y los [[Bloques]] que la usan. No hay un recetario genérico: el ejemplo vive en su ficha.
 
 ## Aplicaciones
 
-- [[GitHub]] — perfil, repositorios, commits, pull requests, workflows, notificaciones, búsqueda y releases.
+- [[GitHub]] — usuario, repositorios, revisión, acciones y actividad.
 
 ## Cómo se organiza
 
 - Una carpeta por app: `Documentación/Herramientas/<App>/`.
-- `<App>.md` es el índice y enlaza sus fichas.
-- Cada ficha combina un tipo de bloque con una o varias tools de esa app.
+- Dentro, una carpeta por familia: `Usuario/`, `Repositorios/`, `Revisión/`, `Acciones/`, `Actividad/`.
+- `<App>.md` es el índice de familias y enlaza sus fichas.
+- Cada ficha es un ejemplo completo: YAML `composio` listo para copiar, no solo la referencia de la tool.
+
+## Qué lleva cada ficha
+
+1. **Ficha**: tool, familia, bloques compatibles, recomendado y limitaciones.
+2. **Ejemplo**: uno o varios bloques reales con esa tool.
+3. La implementación de cada bloque vive en [[Bloques]]; aquí solo cambia la tool y sus `args`.
+
+## Reglas de uso
+
+- `value`, `fields`, `list` y `table`: solo tools de lectura.
+- `button`, `actions` y `form`: lectura y escritura.
+- Escritura: permiso global en Ajustes y confirmación con los argumentos; `variant: danger` para lo destructivo.
+- Un objeto → `value` o `fields`; un array → `list` o `table`; una mutación → `button`, `form` o `actions`.
+- [[Inline]]: solo lecturas simples, sin `args`, sin `refresh` ni `ttl`. Si la tool necesita `owner`/`repo` u otro argumento, no cabe inline.
+- `list` y `table` fallan si la respuesta no contiene un array en `path`.
 
 ## Añadir una app
 
-1. Crea `Documentación/Herramientas/<App>/<App>.md`.
-2. Añade fichas con los bloques que uses y las tools correspondientes.
+1. Crea `Documentación/Herramientas/<App>/<App>.md` como índice de familias.
+2. Crea carpetas por familia y una ficha por tool o conjunto de tools afines, con ejemplo completo.
 3. Enlázala desde esta página.

@@ -155,4 +155,4 @@ Solo admite tools de lectura.
 
 ---
 
-← [[Ejemplos]] · [[Bloques]] · [[Campos]] →
+← [[Valores]] · [[Bloques]] · [[Campos]] →

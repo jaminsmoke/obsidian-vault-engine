@@ -56,4 +56,4 @@ ttl: 60
 - Para paneles, `manual` o `ttl` de 60–300 s suele ser suficiente.
 
 ---
-← [[Variables]] · [[Bloques]] · [[Ejemplos]] →
+← [[Variables]] · [[Bloques]] →

@@ -2,6 +2,17 @@
 
 Parte de [[GitHub]].
 
+## Ficha
+
+- **Tools**: `GITHUB_LIST_RELEASES`
+- **Familia**: Actividad
+- **Bloques compatibles**: `table`, `list`, `button`, `actions`
+- **Recomendado**: `table` con etiqueta enlazada
+- **Limitaciones**: Necesita `owner`/`repo`. La lista va en `details`, no en `releases`. `draft` es booleano y se muestra crudo.
+
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Bloques/`; aquí solo cambia la tool y sus argumentos.
+
+
 Releases de `jaminsmoke/Freemings`:
 
 ```composio

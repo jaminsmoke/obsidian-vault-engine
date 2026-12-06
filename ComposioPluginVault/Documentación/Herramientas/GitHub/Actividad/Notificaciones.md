@@ -9,6 +9,17 @@ tags:
 
 Parte de [[GitHub]].
 
+## Ficha
+
+- **Tools**: `GITHUB_LIST_NOTIFICATIONS_FOR_THE_AUTHENTICATED_USER`
+- **Familia**: Actividad
+- **Bloques compatibles**: `table`, `list`, `button`, `actions`
+- **Recomendado**: `table` sin enlace
+- **Limitaciones**: `subject.url` es la URL de la API, no la web, por eso no se enlaza. La lista va en `notifications`.
+
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Bloques/`; aquí solo cambia la tool y sus argumentos.
+
+
 ```composio
 type: table
 tool: GITHUB_LIST_NOTIFICATIONS_FOR_THE_AUTHENTICATED_USER

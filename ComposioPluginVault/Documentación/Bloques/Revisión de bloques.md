@@ -9,7 +9,7 @@ tags:
 Parte de [[Bloques]].
 
 > [!summary] Estado de la documentación
-> Revisión contra `src/blocks/base.ts`, `values.ts`, `collections.ts`, `actions.ts` y `factory.ts` el 6 de diciembre de 2026. Los siete tipos y las variables están documentados con ejemplos; quedan Refresco y Ejemplos.
+> Revisión contra `src/blocks/base.ts`, `values.ts`, `collections.ts`, `actions.ts` y `factory.ts` el 6 de diciembre de 2026. Los siete tipos y las variables están documentados; los ejemplos viven en las fichas de [[Herramientas]].
 
 ## Completado
 
@@ -29,9 +29,9 @@ Parte de [[Bloques]].
 
 - Completado: modo por defecto (`open`), alcance de `refresh` en `value`, `fields`, `list` y `table`, ejemplos con `interval` + `ttl: 0` y `manual` + `ttl`, y caché en memoria separada de las cachés en disco.
 
-### Ejemplos
+### Ejemplos por herramienta
 
-- Completado: `fields`, `table`, `form`, `insert`, `result: notice`, variables de nota y formatos `number`, `date`, `boolean`, `json` y `list`.
+- Completado: el recetario genérico se eliminó; cada ficha de [[Herramientas]] es un ejemplo completo con su tool, los bloques compatibles y las limitaciones. `fields`, `table`, `form`, `insert`, `result: notice`, variables de nota y formatos `number`, `date`, `boolean`, `json` y `list` quedan cubiertos en GitHub.
 
 ## Tipos que faltan
 
