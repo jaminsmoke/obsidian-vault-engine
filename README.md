@@ -1,16 +1,21 @@
 # Composio Tools para Obsidian
 
-Plugin local que conecta Obsidian con [Composio](https://composio.dev) para listar y ejecutar herramientas de tus apps conectadas.
+Ejecuta las herramientas de tus apps conectadas a [Composio](https://composio.dev) sin salir de Obsidian: un panel lateral para buscar y ejecutar tools, y bloques dentro de las notas para mostrar datos, tablas, listas y formularios.
 
-## Qué hace
+## Requisitos
 
-- Crea una sesión de Composio con tu `user_id`.
-- Lista las herramientas disponibles y genera un formulario a partir de su schema.
-- Ejecuta la herramienta y muestra el resultado.
-- Rellena campos de contenido con la nota abierta.
-- Inserta el resultado en la nota actual.
-- Pestaña **Conexiones**: lista las apps de la sesión, marca las conectadas y abre el Connect Link de cada una.
-- Bloques `composio` dentro de las notas: `value`, `fields`, `list`, `table`, `form`, `button` y `actions`.
+- Obsidian **1.15.1** o superior, en escritorio (usa APIs de Electron para cifrar la API key).
+- Una cuenta de [Composio](https://composio.dev) con al menos una app conectada y su **Project API key**.
+
+## Instalación
+
+**Desde la comunidad** (cuando esté publicado): Ajustes → Plugins de la comunidad → Explorar → busca «Composio Tools».
+
+**Manual**:
+
+1. Descarga `main.js`, `manifest.json` y `styles.css` del [último release](https://github.com/jaminsmoke/obsidian-composio-tools/releases/latest).
+2. Cópialos a `<bóveda>/.obsidian/plugins/composio-tools/`.
+3. Activa **Composio Tools** en Ajustes → Plugins de la comunidad.
 
 ## Capturas
 
@@ -21,6 +26,37 @@ Panel lateral: catálogo de tools, búsqueda y formulario generado desde el sche
 Bloque `fields` en una nota: varios datos de una sola llamada.
 
 ![Bloque de nota](docs/images/bloque.png)
+
+## Qué hace
+
+- Crea una sesión de Composio con tu `user_id`.
+- Lista las herramientas disponibles y genera un formulario a partir de su schema.
+- Ejecuta la herramienta y muestra el resultado.
+- Rellena campos de contenido con la nota abierta.
+- Inserta el resultado en la nota actual o al final de ella.
+- Pestaña **Conexiones**: lista las apps de la sesión, marca las conectadas y abre el Connect Link de cada una.
+
+## Bloques de nota
+
+Un bloque de código `composio` con YAML consulta una tool y pinta el resultado en la nota:
+
+````markdown
+```composio
+type: fields
+tool: GITHUB_GET_A_REPOSITORY
+props:
+  - path: full_name
+    label: Repositorio
+  - path: stargazers_count
+    label: Estrellas
+    format: number
+args:
+  owner: obsidianmd
+  repo: obsidian-releases
+```
+````
+
+Tipos disponibles: `value`, `fields`, `list`, `table`, `form`, `button` y `actions`. Todos comparten caché por `tool + args`, TTL, refresco al abrir o por intervalo, variables (`{{title}}`, `{{content}}`, `{{selection}}`…), confirmación antes de escribir y el permiso global de escritura.
 
 ## Configuración
 
@@ -39,13 +75,12 @@ Bloque `fields` en una nota: varios datos de una sola llamada.
 - **Usar nota actual** rellena los campos de contenido con la nota abierta.
 - **Insertar resultado** pega el JSON en la nota.
 - En **Conexiones**, pulsa **Conectar** en una app, autoriza en el navegador y el plugin espera a que la cuenta quede activa.
-- **Conectar una app** (comando) hace lo mismo desde un diálogo si prefieres escribir el slug.
 
-## Notas
+## Privacidad y red
 
+- El plugin habla únicamente con la API de Composio (`https://backend.composio.dev/api/v3.1`). No hay telemetría, analítica ni peticiones a otros servicios.
 - La API key se guarda **cifrada** en `data.json` con `safeStorage` de Electron (DPAPI en Windows). El valor cifrado no se puede descifrar desde otro usuario de Windows ni desde otra máquina; si mueves la bóveda, vuelve a pegar la key.
 - En Ajustes, escribe la key y pulsa **Guardar**. El campo muestra «Guardada y cifrada» cuando ya hay una.
-- El plugin es `isDesktopOnly` porque usa la API de Obsidian de escritorio.
 - No usa el SDK de Composio: habla con la API REST v3.1 directamente.
 
 ## Licencia
@@ -61,8 +96,8 @@ bun install
 bun run build
 ```
 
-Copia `main.js`, `manifest.json` y `styles.css` a
-`<vault>/.obsidian/plugins/composio-tools/` y activa el plugin.
+Copia `main.js`, `manifest.json`, `styles.css` y `versions.json` a
+`<bóveda>/.obsidian/plugins/composio-tools/` y activa el plugin.
 
 ## Publicar una versión
 
@@ -79,4 +114,4 @@ git tag 0.4.0
 git push origin 0.4.0
 ```
 
-El workflow **Release** comprueba que el tag coincide con el manifiesto, compila y adjunta `main.js`, `manifest.json` y `styles.css`. El workflow **CI** compila en cada push a `main` y en cada pull request.
+El workflow **Release** comprueba que el tag coincide con el manifiesto y que `versions.json` incluye la versión, compila y adjunta `main.js`, `manifest.json`, `styles.css` y `versions.json`. El workflow **CI** compila en cada push a `main` y en cada pull request.

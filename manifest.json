@@ -1,9 +1,9 @@
 {
   "id": "composio-tools",
   "name": "Composio Tools",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "minAppVersion": "1.15.1",
-  "description": "Conecta Obsidian con Composio: proyectos, cuentas y herramientas.",
+  "description": "Run your Composio tools from Obsidian with a side panel and embeddable note blocks.",
   "author": "JaminSmoke",
   "authorUrl": "https://github.com/jaminsmoke",
   "fundingUrl": "https://github.com/sponsors/jaminsmoke",

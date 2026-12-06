@@ -1,0 +1,59 @@
+# Notas de release
+
+Cuerpo publicado en cada release de GitHub.
+
+## 0.3.3
+
+- Descripción del manifiesto en inglés, para el catálogo internacional: «Run your Composio tools from Obsidian with a side panel and embeddable note blocks.»
+- Ficha de la comunidad y notas de release guardadas en `docs/`.
+- README ampliado: requisitos, instalación, ejemplo de bloque y privacidad de red.
+
+## 0.3.2
+
+Plugin de Obsidian que conecta con Composio para listar y ejecutar las herramientas de tus apps conectadas, tanto desde un panel lateral como desde bloques dentro de las notas.
+
+### Bloques de nota
+
+Todo se escribe en un bloque de código `composio` con YAML:
+
+- `value` — un dato de una tool de lectura, con formato, enlace y refresco.
+- `fields` — varios datos de una sola llamada en filas etiqueta/valor.
+- `list` — un array con plantilla por elemento.
+- `table` — un array en columnas, con formatos y enlaces.
+- `form` — campos rellenables que alimentan una tool.
+- `button` y `actions` — una o varias acciones, con confirmación e inserción del resultado en la nota.
+- `insert` — pega el resultado en el cursor o al final de la nota.
+
+Todos comparten caché por `tool + args`, TTL, refresco manual o por intervalo, variables (`{{title}}`, `{{content}}`, `{{selection}}`…) y respeto al permiso de escritura.
+
+### Capturas
+
+![Panel de Composio](images/panel.png)
+
+![Bloque de nota](images/bloque.png)
+
+### Instalación
+
+1. Descarga `main.js`, `manifest.json` y `styles.css` del release.
+2. Cópialos a `<bóveda>/.obsidian/plugins/composio-tools/`.
+3. Activa **Composio Tools** en Ajustes → Plugins de la comunidad.
+4. Pega tu Project API key de Composio en Ajustes → Composio Tools.
+
+### Requisitos
+
+- Obsidian 1.15.1 o superior, en escritorio.
+- Cuenta de Composio con al menos una app conectada.
+
+### Cambios
+
+- Autor corregido a JaminSmoke.
+- `minAppVersion` ajustado a 1.15.1 y campo `license` fuera del manifiesto.
+
+## 0.3.1
+
+- Corrige el autor del plugin a JaminSmoke y sube la versión para republicar el manifiesto.
+
+## 0.3.0
+
+- Añade `type: fields`, fichas de GitHub (ramas, workflows, notificaciones, búsqueda, crear PR) y documentación de la bóveda.
+- Añade `type: form`, `type: table` e inserción de resultados en botones.
