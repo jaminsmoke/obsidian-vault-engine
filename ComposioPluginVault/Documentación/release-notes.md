@@ -2,6 +2,13 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.21
+
+- 16 escrituras de **Repositorios** documentadas con formulario, confirmación y advertencia; no se ejecutó ninguna. La familia queda cerrada: **54 completadas y 12 parciales**.
+- 9 lecturas de **Licencias y cumplimiento** completadas con datos reales: 13 licencias de uso común, 3 destacadas, MIT y el `LICENSE` del repositorio, 2 códigos de conducta y sus versiones GraphQL. La familia queda **cerrada sin pendientes**.
+- Documentadas las diferencias de respuesta: `licenses` en ambas APIs, `details` para códigos de conducta en REST y `codesOfConduct`/`codeOfConduct` en GraphQL, con `url` nula en GraphQL.
+- Catálogo: 250 completadas, 93 parciales y 989 sin integrar; 368 bloques `composio` y 0 errores de YAML.
+
 ## 0.4.20
 
 - 33 lecturas de **Repositorios** completadas con datos reales: búsqueda, metadatos, lenguajes, métricas, forks, contribuidores, eventos, etiquetas, secretos/variables y plantillas.
