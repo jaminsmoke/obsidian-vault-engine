@@ -122,6 +122,7 @@ args:
 - [[Bloques]] — tipos de bloque, variables y caché.
 - [[Herramientas]] — fichas de tools por app.
 - [[GitHub]] — fichas de GitHub.
+- [[Catálogo.base|Catálogo de tools de GitHub]] — cobertura de las 1.332 tools.
 - [[Escritura]] — estado y roadmap de las tools de escritura.
 - [[Panel y uso]] — panel, conexiones y ejecución.
 - [[Desarrollo]] — arquitectura y publicación.

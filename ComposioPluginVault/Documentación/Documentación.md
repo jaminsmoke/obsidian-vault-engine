@@ -14,6 +14,7 @@ tags:
 - [[Panel y uso]] — abrir el panel, conectar apps y ejecutar tools.
 - [[Bloques]] — tipos de bloque, variables y caché.
 - [[Herramientas]] — fichas de tools por aplicación.
+- [[Catálogo.base|Catálogo de tools de GitHub]] — cobertura por tool y familia.
 
 ## Proyecto
 

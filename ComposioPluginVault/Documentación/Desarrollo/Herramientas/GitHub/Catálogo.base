@@ -1,0 +1,83 @@
+filters:
+  and:
+    - file.inFolder("Documentación/Desarrollo/Herramientas/GitHub/Catálogo")
+properties:
+  note.nombre:
+    displayName: Herramienta
+  note.familia:
+    displayName: Familia
+  note.tipo:
+    displayName: Tipo
+  note.estado:
+    displayName: Estado
+  note.ficha:
+    displayName: Ficha
+views:
+  - type: table
+    name: Catálogo
+    order:
+      - file.name
+      - nombre
+      - familia
+      - tipo
+      - estado
+      - ficha
+    sort:
+      - property: familia
+        direction: ASC
+      - property: nombre
+        direction: ASC
+  - type: table
+    name: Completadas
+    filters:
+      and:
+        - note.estado == "completado"
+    order:
+      - file.name
+      - nombre
+      - familia
+      - tipo
+      - ficha
+    sort:
+      - property: familia
+        direction: ASC
+  - type: table
+    name: Pendientes
+    filters:
+      and:
+        - note.estado != "completado"
+    order:
+      - file.name
+      - nombre
+      - familia
+      - tipo
+      - estado
+      - ficha
+    sort:
+      - property: familia
+        direction: ASC
+  - type: table
+    name: Escritura
+    filters:
+      and:
+        - note.tipo == "escritura"
+    order:
+      - file.name
+      - nombre
+      - familia
+      - estado
+      - ficha
+    sort:
+      - property: estado
+        direction: ASC
+  - type: table
+    name: Por familia
+    groupBy:
+      property: familia
+      direction: ASC
+    order:
+      - file.name
+      - nombre
+      - tipo
+      - estado
+      - ficha

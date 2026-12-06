@@ -11,6 +11,7 @@ tags:
 ## Aplicaciones
 
 - [[GitHub]] — usuario, repositorios, revisión, acciones y actividad.
+- [[Catálogo.base|Catálogo de GitHub]] — cobertura de las 1.332 tools.
 
 ## Cómo se organiza
 

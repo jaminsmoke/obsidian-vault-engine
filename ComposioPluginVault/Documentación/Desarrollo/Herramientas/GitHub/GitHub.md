@@ -10,6 +10,17 @@ tags:
 > [!summary] Usuario, repositorios, revisión, acciones y actividad
 > Cada ficha es un ejemplo completo con una tool real de GitHub. La implementación de los bloques vive en [[Bloques]].
 
+## Catálogo
+
+- [[Catálogo.base|Catálogo de tools]] — las 1.332 tools de GitHub, con tipo, familia y estado.
+- Regenerar: `bun run catalog`.
+
+### Estados
+
+- **Completado**: tiene un ejemplo real en una ficha.
+- **Parcial**: aparece en la documentación, pero aún no tiene ejemplo propio.
+- **Sin integrar**: todavía no está en ninguna ficha.
+
 ## Usuario
 
 - [[Perfil]] — `GITHUB_GET_THE_AUTHENTICATED_USER`: login, nombre, avatar, bio, `value`, inline y botones.

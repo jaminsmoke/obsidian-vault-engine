@@ -10,7 +10,8 @@
     "bump": "node scripts/bump-version.mjs",
     "lint": "eslint .",
     "test": "bun test",
-    "setup:hooks": "git config core.hooksPath .githooks"
+    "setup:hooks": "git config core.hooksPath .githooks",
+    "catalog": "bun scripts/build-github-catalog.ts"
   },
   "overrides": {
     "eslint-plugin-n": {
