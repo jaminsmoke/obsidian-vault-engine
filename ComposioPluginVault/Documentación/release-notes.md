@@ -2,6 +2,12 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.2
+
+- Catálogo de GitHub: completadas las familias de lectura `Búsqueda` (6 tools) y `Releases y tags` (9 fichas nuevas completadas y 2 parciales), con ejemplos de listas, tags y políticas de inmutabilidad.
+- Nueva vista `Lectura pendiente` en la Base para trabajar las 677 tools de lectura pendientes por lotes.
+- Sin cambios en el código del plugin; 76 pruebas.
+
 ## 0.4.1
 
 - El catálogo de GitHub pasa a ser una Base con vistas de catálogo, progreso, estados, lectura/escritura y familia; el estado se cambia arrastrando tarjetas en el Kanban `Progreso`.
