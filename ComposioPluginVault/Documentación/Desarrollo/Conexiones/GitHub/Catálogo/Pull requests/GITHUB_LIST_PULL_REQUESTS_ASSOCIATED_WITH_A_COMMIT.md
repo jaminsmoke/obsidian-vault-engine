@@ -64,8 +64,8 @@ columns:
       closed: red
   - label: Autor
     path: user.login
-  - label: Fusión
-    path: merged_at
+  - label: Cerrado
+    path: closed_at
     format: relative
 args:
   owner: SiberIA-Solutions

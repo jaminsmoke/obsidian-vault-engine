@@ -32,7 +32,7 @@ Cada ficha completada declara tres propiedades de lista:
 
 Los ejemplos se ordenan primero por los bloques recomendados y después por un ejemplo compatible. Las fichas parciales quedan sin estas propiedades hasta que tengan un ejemplo propio.
 
-Los formularios usan `select` para ramas, referencias, estados, tags y entornos. Las ramas se cargan con `optionsFrom` desde `GITHUB_LIST_BRANCHES`, los tags desde `GITHUB_LIST_REPOSITORY_TAGS` y los entornos desde `GITHUB_LIST_ENVIRONMENTS`, usando el `owner` y el `repo` actuales. Los campos libres (propietario, repositorio, rutas, búsquedas y cuerpos) siguen siendo texto.
+Los formularios usan `select` para ramas, referencias, estados, tags y entornos. Las ramas se cargan con `optionsFrom` desde `GITHUB_LIST_BRANCHES`, los tags desde `GITHUB_LIST_REPOSITORY_TAGS` y los entornos desde `GITHUB_LIST_ENVIRONMENTS`, usando el `owner` y el `repo` actuales. Cada selector pide hasta 10 páginas de 100 elementos y se detiene en la primera página incompleta. Los campos libres (propietario, repositorio, rutas, búsquedas y cuerpos) siguen siendo texto.
 
 ## Herramientas
 

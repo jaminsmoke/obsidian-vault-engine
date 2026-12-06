@@ -13,6 +13,10 @@ export type ComposioFormOptionsSource = {
   path?: string;
   labelPath?: string;
   valuePath?: string;
+  /** Número máximo de páginas a consultar; 1 desactiva la paginación. */
+  pages?: number;
+  /** Nombre del argumento de página; por defecto `page`. */
+  pageParam?: string;
 };
 
 export type ComposioFormField = {

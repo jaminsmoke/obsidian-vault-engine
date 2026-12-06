@@ -35,7 +35,7 @@ Parte de [[GitHub]].
 - **Tools**: `GITHUB_LIST_PULL_REQUESTS_FILES`
 - **Familia**: Revisión
 - **Bloques compatibles**: `table`, `list`, `form`
-- **Recomendado**: `table` con ruta, estado y cambios
+- **Recomendado**: `table` con ruta, estado y líneas añadidas/borradas
 - **Limitaciones**: Solo lee. La respuesta agrupa los archivos en `details`.
 
 Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
@@ -66,9 +66,6 @@ columns:
     format: number
   - label: Borradas
     path: deletions
-    format: number
-  - label: Cambios
-    path: changes
     format: number
 args:
   owner: SiberIA-Solutions

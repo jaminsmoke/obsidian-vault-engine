@@ -23,7 +23,7 @@ Parte de [[Bloques]].
 | `timeline` | [[Cronologías]] | ✅ Fecha relativa, subtítulo y enlace |
 | `button` | [[Botones]] | ✅ Lectura/escritura, confirmación, `insert`, `id`, `idPath` y copiar |
 | `actions` | [[Acciones]] | ✅ Varios botones con resultado y copiar compartidos |
-| `form` | [[Formularios]] | ✅ Campos de texto, número, fecha, select estático o dinámico y checkbox |
+| `form` | [[Formularios]] | ✅ Campos de texto, número, fecha, select estático o dinámico con paginación y checkbox |
 
 La variante [[Inline]] se pinta en Live Preview y lectura, con `args.*`.
 
@@ -39,6 +39,7 @@ La variante [[Inline]] se pinta en Live Preview y lectura, con `args.*`.
 - [[Botones]]: `description`, lectura, inserción, `result: notice`, `variant: danger`, `{{value:id}}`, `idPath` para guardar un campo del resultado y copiar.
 - [[Acciones]]: mezcla de lectura/escritura, campos por botón y copiar.
 - [[Formularios]]: `label`, `description`, tipos de campo, `default`, `result`, `insert`, `id` y confirmación.
+- [[Formularios]]: `optionsFrom` con `pages`/`pageParam`, páginas incompletas, deduplicación y caché por página.
 - [[Variables]]: `args`, frontmatter, fecha, selección, variable desconocida y `value:id`.
 - [[Refresco y caché]]: modo `open` por defecto, alcance de `refresh`, `interval` con `ttl: 0`, `manual` con `ttl` y caché en memoria.
 - [[Conexiones]]: cada ficha es un ejemplo completo con tools, bloques compatibles y limitaciones; GitHub queda cubierto de Usuario a Actividad, incluido [[GITHUB_CREATE_AN_ISSUE_COMMENT|Comentario]].

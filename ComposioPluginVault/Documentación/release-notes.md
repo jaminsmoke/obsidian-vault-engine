@@ -2,6 +2,14 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.11
+
+- `optionsFrom` admite paginación: `pages` (hasta 20), `pageParam`, parada en la primera página incompleta y deduplicación. Los 15 selectores piden hasta 10 páginas de 100 elementos y muestran cuántas páginas usaron si hay más de una.
+- Once lecturas nuevas de Pull requests: búsqueda, listado, reviews, comentarios de revisión, revisores solicitados, reacciones, auditoría de comentarios y búsqueda combinada de issues y PRs.
+- Siete lecturas quedan parciales por permisos de administración o por falta de datos reproducibles: protección de reviews, tres límites de interacción y las tres operaciones de stacks/fusión asíncrona.
+- Tablas de Pull requests ajustadas: archivos sin la columna redundante «Cambios», PRs por commit con fecha de cierre y texto de tabla con corte seguro para rutas largas.
+- 80 pruebas y build correctos; la documentación de formularios explica `pages` y `pageParam`.
+
 ## 0.4.10
 
 - Los tags de release y los entornos de despliegue también usan `optionsFrom`: se cargan desde `GITHUB_LIST_REPOSITORY_TAGS` y `GITHUB_LIST_ENVIRONMENTS` con el `owner`/`repo` del formulario.

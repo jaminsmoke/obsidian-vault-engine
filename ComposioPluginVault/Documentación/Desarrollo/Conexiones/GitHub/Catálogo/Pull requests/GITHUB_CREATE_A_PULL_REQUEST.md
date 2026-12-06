@@ -69,6 +69,7 @@ fields:
   default: dev
   optionsFrom:
     tool: GITHUB_LIST_BRANCHES
+    pages: 10
     args:
       owner: '{{owner}}'
       repo: '{{repo}}'
@@ -86,6 +87,7 @@ fields:
   - master
   optionsFrom:
     tool: GITHUB_LIST_BRANCHES
+    pages: 10
     args:
       owner: '{{owner}}'
       repo: '{{repo}}'

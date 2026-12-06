@@ -92,6 +92,7 @@ fields:
   - 0.4.1
   optionsFrom:
     tool: GITHUB_LIST_REPOSITORY_TAGS
+    pages: 10
     args:
       owner: '{{owner}}'
       repo: '{{repo}}'

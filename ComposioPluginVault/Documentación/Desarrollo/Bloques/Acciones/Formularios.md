@@ -73,17 +73,21 @@ fields:
     required: true
     optionsFrom:
       tool: GITHUB_LIST_BRANCHES
+      pages: 10
       args:
         owner: "{{owner}}"
         repo: "{{repo}}"
+        per_page: 100
       path: branches
       valuePath: name
       labelPath: name
 ```
 
-`optionsFrom` admite `tool`, `args`, `path`, `valuePath` y `labelPath`. Las variables de `args` se resuelven primero con los campos del formulario y los `args` fijos del bloque; después siguen las [[Variables]] normales. Al cambiar `owner` o `repo`, el selector se vuelve a cargar.
+`optionsFrom` admite `tool`, `args`, `path`, `valuePath`, `labelPath`, `pages` y `pageParam`. Las variables de `args` se resuelven primero con los campos del formulario y los `args` fijos del bloque; después siguen las [[Variables]] normales. Al cambiar `owner` o `repo`, el selector se vuelve a cargar.
 
-La consulta se cachea como cualquier bloque, por `tool + args` y TTL. Si falla, se muestra el error debajo del campo y se conservan las `options` estáticas como respaldo. La tool de `optionsFrom` debe ser de lectura.
+Con `pages: 10` la consulta pide hasta 10 páginas y acumula los resultados. Se detiene en la primera página incompleta, así que un repositorio con 9 ramas hace una sola petición y uno con más de 100 sigue con la siguiente. `per_page` debe coincidir con el tamaño de página de la tool (100 en el catálogo de GitHub); `pageParam` permite cambiar el nombre del argumento de página y vale `page` por defecto. El límite es de 20 páginas por campo.
+
+Cada página se cachea como cualquier bloque, por `tool + args` y TTL. Si falla una página posterior, se conservan las opciones ya cargadas; si falla la primera, se muestra el error debajo del campo y se conservan las `options` estáticas como respaldo. La tool de `optionsFrom` debe ser de lectura.
 
 El mismo mecanismo se usa para los tags de release (`GITHUB_LIST_REPOSITORY_TAGS`) y los entornos de despliegue (`GITHUB_LIST_ENVIRONMENTS`).
 

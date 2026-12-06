@@ -88,6 +88,7 @@ fields:
   - copilot
   optionsFrom:
     tool: GITHUB_LIST_ENVIRONMENTS
+    pages: 10
     args:
       owner: '{{owner}}'
       repo: '{{repo}}'

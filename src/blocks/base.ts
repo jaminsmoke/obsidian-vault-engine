@@ -1007,22 +1007,51 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
         throw new Error("`optionsFrom` solo admite tools de lectura.");
       }
       const context = await this.formContext(inputs);
-      const args = (await this.resolveValueWithContext(
+      const baseArgs = (await this.resolveValueWithContext(
         source.args ?? {},
         context,
       )) as Record<string, unknown>;
-      const cacheKey = `${tool.slug}:${JSON.stringify(args)}`;
+      const pages = Math.min(
+        Math.max(Math.trunc(Number(source.pages ?? 1)) || 1, 1),
+        20,
+      );
+      const pageParam = source.pageParam || "page";
+      const perPage = Number(baseArgs.per_page);
       const ttl = this.config.ttl ?? this.plugin.settings.blockCacheTtl;
-      let result = this.plugin.getCachedBlock(cacheKey, ttl)?.result;
-      if (!result) {
-        result = await this.plugin.client.execute(tool.slug, args);
-        this.plugin.setCachedBlock(cacheKey, result);
+      const options: ReturnType<typeof formOptions> = [];
+      const seen = new Set<string>();
+      let loadedPages = 0;
+
+      for (let page = 1; page <= pages; page += 1) {
+        const args =
+          pages > 1 ? { ...baseArgs, [pageParam]: page } : baseArgs;
+        try {
+          const cacheKey = `${tool.slug}:${JSON.stringify(args)}`;
+          let result = this.plugin.getCachedBlock(cacheKey, ttl)?.result;
+          if (!result) {
+            result = await this.plugin.client.execute(tool.slug, args);
+            this.plugin.setCachedBlock(cacheKey, result);
+          }
+          if (item.select.dataset.optionsRequest !== String(request)) return;
+          if (isExecutionFailed(result)) {
+            throw new Error(executionErrorMessage(result));
+          }
+          const batch = formOptions(result.data ?? result, source);
+          for (const option of batch) {
+            if (seen.has(option.value)) continue;
+            seen.add(option.value);
+            options.push(option);
+          }
+          if (batch.length === 0) break;
+          loadedPages += 1;
+          if (!(perPage > 0) || batch.length < perPage) break;
+        } catch (error) {
+          if (page > 1) break;
+          throw error;
+        }
       }
+
       if (item.select.dataset.optionsRequest !== String(request)) return;
-      if (isExecutionFailed(result)) {
-        throw new Error(executionErrorMessage(result));
-      }
-      const options = formOptions(result.data ?? result, source);
       if (options.length === 0) throw new Error("La tool no devolvió opciones.");
       item.select.empty();
       item.select.createEl("option", { text: "—", value: "" });
@@ -1032,7 +1061,9 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
       item.select.value = options.some((option) => option.value === previous)
         ? previous
         : "";
-      item.status.setText(`${options.length} opciones`);
+      item.status.setText(
+        `${options.length} opciones${loadedPages > 1 ? ` · ${loadedPages} páginas` : ""}`,
+      );
     } catch (error) {
       if (item.select.dataset.optionsRequest === String(request)) {
         item.status.setText(errorMessage(error));
