@@ -1,0 +1,32 @@
+---
+tags:
+  - composio
+  - documentación
+---
+
+# 📚 Documentación
+
+> [!summary] Una sola puerta de entrada
+> El **README** del repositorio es la ficha pública: instalación, configuración, privacidad y desarrollo. Esta carpeta guarda la documentación de uso, las fichas de bloques y el estado del proyecto.
+
+## Uso
+
+- [[Panel y uso]] — abrir el panel, conectar apps y ejecutar tools.
+- [[Herramientas]] — bloques generales y fichas por aplicación.
+
+## Proyecto
+
+- [[Desarrollo]] — estructura del código, API y bóvedas.
+- [[Seguridad]] — claves, `data.json`, MCP y rotación.
+- [[Agents]] — acceso de agentes por MCP y CLI.
+
+## Repositorio
+
+- [[comunidad|Ficha del catálogo]] — datos y textos para community.obsidian.md.
+- [[release-notes|Notas de release]] — changelog publicado en GitHub.
+- Capturas en `images/`.
+
+## Fuera de la bóveda
+
+- [README.md](https://github.com/jaminsmoke/obsidian-composio-tools/blob/main/README.md) — ficha en inglés.
+- [README.es.md](https://github.com/jaminsmoke/obsidian-composio-tools/blob/main/README.es.md) — ficha en español.

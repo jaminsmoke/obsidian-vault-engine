@@ -15,21 +15,14 @@ tags:
 
 ## Configuración
 
-En **Ajustes → Composio Tools**:
-
-- **Project API key**: se pega y se guarda cifrada.
-- **Organization API key** (opcional): solo para descubrir proyectos.
-- **User ID**: `jorgemd` para compartir conexiones entre bóvedas.
-- **Toolkits permitidos**: `github` ahora; se puede ampliar a `github,gmail,slack`.
-- **Probar conexión**: crea una sesión y cuenta las tools.
-- **Borrar sesión**: fuerza una sesión nueva.
+La instalación y los ajustes comunes están en la sección [Configuration del README](https://github.com/jaminsmoke/obsidian-composio-tools#configuration). En esta bóveda: proyecto `obsidian_plugin_composio`, user ID `jorgemd` y `github` como toolkit permitido.
 
 ## MCP local (para agentes)
 
 El plugin **Local REST API** expone también un servidor MCP con acceso a la bóveda:
 
 - `https://127.0.0.1:27124/mcp` — TLS con la CA del plugin, instalada en el almacén de confianza del usuario.
-- El puerto HTTP (`27123`) está desactivado.
+- `http://127.0.0.1:27123` — API HTTP local, activa en esta bóveda.
 - Cabecera `Authorization: Bearer <API key>`.
 - 20 tools: `vault_list`, `vault_read`, `vault_write`, `vault_patch`, `search_query`, `command_execute`, `open_file`, `events_get_listener_url`…
 - Registrado como `obsidian` en `~/.config/opencode/opencode.json`, con el puente `mcp-remote` y `NODE_EXTRA_CA_CERTS` apuntando a `~/.config/opencode/obsidian-ca.pem`.
@@ -42,8 +35,8 @@ El CLI oficial (`obsidian`) es la otra vía. Comparativa de las dos en [[Agents]
 
 Pestaña **Conexiones** del panel:
 
-- Lista las apps de la sesión con su estado: **Conectada** o botón **Conectar**.
-- Filtra por nombre o slug.
+- Lista todas las apps del proyecto, con las conectadas primero.
+- Subpestañas **Todas** / **Conectadas**, búsqueda local y búsqueda en el catálogo completo.
 - **Conectar** abre el Connect Link y espera hasta que la cuenta queda `ACTIVE`.
 - **Refrescar** vuelve a consultar los estados.
 
@@ -60,17 +53,7 @@ El comando **Conectar una app con Composio** sigue disponible y usa el mismo flu
 **Usar nota actual** rellena los campos de contenido con la nota abierta.
 **Insertar resultado** pega el JSON en la nota.
 
-## Conectar una app
-
-- Comando **Conectar una app con Composio**.
-- Escribe el slug (`github`, `gmail`, `slack`…).
-- Pulsa **Conectar** y autoriza en el navegador.
-- El plugin espera hasta que la cuenta queda `ACTIVE`.
-
 ## Estado actual
 
-- Proyecto: `obsidian_plugin_composio`.
-- User ID: `jorgemd`.
-- GitHub: conectado como `jaminsmoke`.
-- Catálogo: 1.332 tools de GitHub.
-- Panel con pestañas **Herramientas** y **Conexiones**.
+- Catálogo: 1.332 tools de GitHub, agrupadas por app, lectura/escritura y función.
+- Panel con pestañas **Herramientas** y **Conexiones**, con caché en disco para abrir sin red.

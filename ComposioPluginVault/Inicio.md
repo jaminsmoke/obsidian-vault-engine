@@ -12,8 +12,9 @@ tags:
 
 ## Qué hay hecho
 
-- Panel lateral con catálogo global de tools.
+- Panel lateral con tools agrupadas por app, lectura/escritura y función.
 - Pestaña **Conexiones** con estado de cada app y Connect Link.
+- Caché en disco del catálogo y de las tools para abrir sin esperar a la red.
 - Búsqueda y formulario generado desde el schema.
 - Ejecución y resultado; botón para insertarlo en la nota.
 - Conexión de apps con Connect Link.
@@ -30,6 +31,7 @@ tags:
 
 ## Enlaces
 
+- [[Documentación]] — índice de uso, bloques, desarrollo y seguridad.
 - [[Panel y uso]]
 - [[Desarrollo]]
 - [[Seguridad]]

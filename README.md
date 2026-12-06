@@ -4,6 +4,8 @@ Run the tools of your connected apps from [Composio](https://composio.dev) witho
 
 [Español](README.es.md) · English
 
+Detailed usage, block references and development notes live in [`ComposioPluginVault/Documentación`](ComposioPluginVault/Documentación/Documentación.md).
+
 ## Requirements
 
 - Obsidian **1.15.1** or later, on desktop (uses Electron APIs to encrypt the API key).

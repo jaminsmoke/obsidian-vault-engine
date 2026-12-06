@@ -4,6 +4,8 @@ Ejecuta las herramientas de tus apps conectadas a [Composio](https://composio.de
 
 Español · [English](README.md)
 
+La documentación detallada de uso, bloques y desarrollo vive en [`ComposioPluginVault/Documentación`](ComposioPluginVault/Documentación/Documentación.md).
+
 ## Requisitos
 
 - Obsidian **1.15.1** o superior, en escritorio (usa APIs de Electron para cifrar la API key).

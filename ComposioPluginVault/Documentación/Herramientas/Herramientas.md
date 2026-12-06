@@ -36,6 +36,6 @@ Pendiente:
 
 ## Añadir una app
 
-1. Crea `Herramientas/<App>/<App>.md`.
+1. Crea `Documentación/Herramientas/<App>/<App>.md`.
 2. Añade fichas con los bloques que uses.
 3. Enlázala desde esta página.
