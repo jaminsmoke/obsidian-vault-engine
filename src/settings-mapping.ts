@@ -57,6 +57,9 @@ export function applyControlValue(
         projects.find((project) => project.id === settings.projectId)?.name ?? "";
       settings.sessionId = "";
       return { persist: true };
+    case "projectName":
+      settings.projectName = asText(value).trim();
+      return { persist: true };
     case "allowWriteActions":
       settings.allowWriteActions = Boolean(value);
       return { persist: true };

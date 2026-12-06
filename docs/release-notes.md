@@ -2,6 +2,18 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.3.9
+
+- Ajustes rediseñados: tarjeta de estado con cifrado, sesión y proyecto; «Probar conexión» con el resultado en línea y un botón para copiar el diagnóstico.
+- Las API keys se guardan y se borran desde su propia fila: Enter guarda, la papelera elimina y un campo vacío ya no borra la clave guardada.
+- Organización y proyecto separados de lo esencial: la key de organización queda como opcional y el proyecto como etiqueta editable o desplegable tras descubrirlo.
+- Panel lateral con navegación lista → detalle, herramientas agrupadas por app, insignia de escritura y contador fijo con «Mostrar más».
+- El panel avisa cuando la app de una herramienta no está conectada y permite conectarla sin salir del detalle.
+- Las acciones de escritura del panel respetan el permiso de Ajustes y piden confirmación mostrando los argumentos.
+- Resultado con Copiar e Insertar, y conexiones ordenadas con las conectadas primero.
+- Código del panel y de los ajustes en `src/view.ts` y `src/settings.ts`; `isWriteTool` se comparte desde `src/blocks.ts`.
+- Capturas nuevas del panel y de los ajustes en `docs/images/`.
+
 ## 0.3.8
 
 - Avisos de la revisión del catálogo resueltos: `src/secure.ts` codifica en base64 sin `Buffer` y `src/blocks.ts` deja de castear un valor ya tipado.

@@ -1,0 +1,423 @@
+import {
+  App,
+  Notice,
+  PluginSettingTab,
+  Setting,
+  TextComponent,
+  type SettingDefinitionItem,
+} from "obsidian";
+import { asText } from "./blocks";
+import { applyControlValue, readControlValue } from "./settings-mapping";
+import type { ComposioProject } from "./composio";
+import { isEncryptionAvailable } from "./secure";
+import type ComposioToolsPlugin from "./main";
+
+function errorMessage(error: unknown): string {
+  if (error instanceof Error) return error.message;
+  return String(error);
+}
+
+export class ComposioSettingTab extends PluginSettingTab {
+  plugin: ComposioToolsPlugin;
+  private projects: ComposioProject[] = [];
+
+  constructor(app: App, plugin: ComposioToolsPlugin) {
+    super(app, plugin);
+    this.plugin = plugin;
+  }
+
+  getControlValue(key: string): unknown {
+    return readControlValue(this.plugin.settings, key);
+  }
+
+  async setControlValue(key: string, value: unknown): Promise<void> {
+    const update = applyControlValue(this.plugin.settings, key, value, this.projects);
+
+    if (update.secret === "project") {
+      if (await this.plugin.setProjectApiKey(asText(value))) {
+        new Notice("Composio: Project API key guardada y cifrada.");
+        this.update();
+      }
+      return;
+    }
+    if (update.secret === "org") {
+      if (await this.plugin.setOrgApiKey(asText(value))) {
+        new Notice("Composio: Organization API key guardada y cifrada.");
+        this.update();
+      }
+      return;
+    }
+    if (update.persist) await this.plugin.saveSettings();
+  }
+
+  getSettingDefinitions(): SettingDefinitionItem[] {
+    const settings = this.plugin.settings;
+    const hasProjectKey = Boolean(settings.projectApiKey.trim());
+    const hasOrgKey = Boolean(settings.orgApiKey.trim());
+    const encrypted = isEncryptionAvailable();
+    const project =
+      settings.projectName || settings.projectId || "";
+    const sessionText = settings.sessionId
+      ? "Hay una sesión guardada y se reutiliza hasta que la borres."
+      : "No hay sesión guardada; se creará en el primer uso.";
+    const toolsText = this.plugin.toolsLoaded
+      ? `${this.plugin.tools.length} herramientas cargadas en memoria.`
+      : "Todavía no has cargado el catálogo de herramientas.";
+
+    return [
+      {
+        type: "group",
+        heading: "Estado",
+        items: [
+          {
+            name: "Resumen de la conexión",
+            aliases: ["estado", "diagnóstico", "api key", "conexión"],
+            render: (setting) => this.renderStatusCard(setting),
+          },
+        ],
+      },
+      {
+        type: "group",
+        heading: "Conexión con Composio",
+        items: [
+          {
+            name: "Project API key",
+            desc: hasProjectKey
+              ? "Guardada y cifrada. Escribe otra para reemplazarla; pulsa Enter para guardar."
+              : "Obligatoria. Cópiala en Composio → Project Settings → API keys.",
+            render: (setting) => this.renderKeyRow(setting, "project", hasProjectKey),
+          },
+          {
+            name: "User ID",
+            desc: "Identifica tus cuentas conectadas dentro del proyecto. No es un login y no cambia de proyecto.",
+            control: { type: "text", key: "userId", placeholder: "obsidian-user" },
+          },
+          {
+            name: "Cifrado de las claves",
+            desc: encrypted
+              ? "El sistema guarda las API keys cifradas; nunca se escriben en claro en los datos del plugin."
+              : "Aviso: el almacén seguro del sistema no está disponible, así que las API keys no se podrán guardar.",
+          },
+        ],
+      },
+      {
+        type: "group",
+        heading: "Organización y proyecto",
+        items: [
+          {
+            name: "Organization API key (opcional)",
+            desc: hasOrgKey
+              ? "Guardada y cifrada. Solo se usa para descubrir los proyectos de tu organización."
+              : "Solo hace falta para descubrir proyectos. El plugin funciona sin ella.",
+            render: (setting) => this.renderKeyRow(setting, "org", hasOrgKey),
+          },
+          {
+            name: "Proyecto",
+            desc: project
+              ? `Etiqueta actual: ${project}. La Project API key ya decide a qué proyecto se conecta.`
+              : "Se usa como etiqueta en el panel. La Project API key ya decide a qué proyecto se conecta.",
+            render: (setting) => this.renderProjectRow(setting),
+          },
+        ],
+      },
+      {
+        type: "group",
+        heading: "Panel y bloques",
+        items: [
+          {
+            name: "Permitir acciones de escritura",
+            desc: "El panel y los bloques podrán ejecutar herramientas que crean, editan o borran; siempre piden confirmación.",
+            control: { type: "toggle", key: "allowWriteActions" },
+          },
+          {
+            name: "Refresco de valores de bloque",
+            desc: "Segundos que un bloque value reutiliza el dato antes de refrescarlo. 0 = siempre.",
+            control: { type: "number", key: "blockCacheTtl", min: 0, step: 1 },
+          },
+          {
+            name: "Caché de bloques",
+            desc: "Borra los valores y resultados guardados en memoria.",
+            render: (setting) => {
+              setting.addButton((button) =>
+                button.setButtonText("Limpiar caché").onClick(() => {
+                  this.plugin.clearBlockCache();
+                  new Notice("Composio: caché de bloques limpiada.");
+                }),
+              );
+            },
+          },
+        ],
+      },
+      {
+        type: "group",
+        heading: "Avanzado",
+        items: [
+          {
+            name: "URL base de la API",
+            desc: "Cámbiala solo si usas un proxy o una versión distinta de la API v3.1.",
+            control: {
+              type: "text",
+              key: "baseUrl",
+              placeholder: "https://backend.composio.dev/api/v3.1",
+            },
+          },
+          {
+            name: "Sesión de Composio",
+            desc: sessionText,
+            render: (setting) => {
+              setting.addButton((button) =>
+                button.setButtonText("Borrar sesión").onClick(async () => {
+                  this.plugin.settings.sessionId = "";
+                  await this.plugin.saveSettings();
+                  new Notice("Composio: sesión borrada.");
+                  this.update();
+                }),
+              );
+            },
+          },
+          {
+            name: "Herramientas cargadas",
+            desc: toolsText,
+            render: (setting) => {
+              setting.addButton((button) =>
+                button
+                  .setButtonText("Refrescar")
+                  .setDisabled(!hasProjectKey)
+                  .onClick(async () => {
+                    button.setDisabled(true);
+                    try {
+                      await this.plugin.refreshTools(true);
+                      this.update();
+                    } catch (error) {
+                      new Notice(`Composio: ${errorMessage(error)}`);
+                      button.setDisabled(false);
+                    }
+                  }),
+              );
+            },
+          },
+        ],
+      },
+    ];
+  }
+
+  private renderStatusCard(setting: Setting): void {
+    const settings = this.plugin.settings;
+    const configured = Boolean(settings.projectApiKey.trim());
+    const encrypted = isEncryptionAvailable();
+
+    setting.settingEl.empty();
+    setting.settingEl.addClass("composio-status-card-row");
+
+    const card = setting.settingEl.createDiv({ cls: "composio-status-card" });
+    const head = card.createDiv({ cls: "composio-status-head" });
+    head.createSpan({ cls: `composio-dot ${configured ? "is-ok" : "is-warn"}` });
+    head.createEl("strong", {
+      text: configured ? "Plugin configurado" : "Falta la Project API key",
+    });
+    head.createSpan({
+      cls: `composio-badge ${encrypted ? "is-green" : "is-red"}`,
+      text: encrypted ? "Claves cifradas" : "Sin cifrado",
+    });
+    if (configured && settings.sessionId) {
+      head.createSpan({ cls: "composio-badge is-blue", text: "Sesión activa" });
+    }
+
+    const summary: string[] = [];
+    if (configured) {
+      const project = settings.projectName || settings.projectId;
+      if (project) summary.push(project);
+      summary.push(settings.userId);
+      summary.push(
+        this.plugin.toolsLoaded
+          ? `${this.plugin.tools.length} herramientas`
+          : "herramientas sin cargar",
+      );
+      if (!settings.sessionId) summary.push("sin sesión");
+    }
+    card.createDiv({
+      cls: "composio-hint",
+      text: configured
+        ? summary.join(" · ")
+        : "Añade tu Project API key para cargar el catálogo y ejecutar acciones.",
+    });
+
+    const actions = card.createDiv({ cls: "composio-actions" });
+    const test = actions.createEl("button", { text: "Probar conexión" });
+    test.disabled = !configured;
+    const panel = actions.createEl("button", { text: "Abrir panel", cls: "mod-cta" });
+    panel.onclick = () => void this.plugin.activateView();
+    const copy = actions.createEl("button", { text: "Copiar diagnóstico" });
+    copy.onclick = () => void this.copyDiagnostic();
+
+    const feedback = card.createDiv({ cls: "composio-status-feedback" });
+    test.onclick = () => void this.testConnection(test, feedback);
+  }
+
+  private renderKeyRow(
+    setting: Setting,
+    kind: "project" | "org",
+    saved: boolean,
+  ): void {
+    const isProject = kind === "project";
+    const label = isProject ? "Project" : "Organization";
+    let captured: TextComponent | null = null;
+
+    setting.addText((text) => {
+      captured = text;
+      text.inputEl.type = "password";
+      text.inputEl.autocomplete = "off";
+      text.inputEl.addClass("composio-secret-input");
+      text.setPlaceholder(
+        saved ? "•••••••• (guardada)" : isProject ? "ak_…" : "x-org-api-key",
+      );
+    });
+
+    const save = async (): Promise<void> => {
+      const input = captured;
+      if (!input) return;
+      const value = input.getValue();
+      if (!value.trim()) {
+        new Notice(
+          saved
+            ? "Composio: escribe una clave nueva o usa la papelera para borrar la guardada."
+            : "Composio: escribe una clave antes de guardar.",
+        );
+        return;
+      }
+      const ok = isProject
+        ? await this.plugin.setProjectApiKey(value)
+        : await this.plugin.setOrgApiKey(value);
+      if (!ok) return;
+      input.setValue("");
+      new Notice(`Composio: ${label} API key guardada y cifrada.`);
+      this.update();
+    };
+
+    setting.addButton((button) =>
+      button.setButtonText("Guardar").setCta().onClick(() => void save()),
+    );
+
+    if (saved) {
+      setting.addExtraButton((button) =>
+        button
+          .setIcon("trash-2")
+          .setTooltip(`Borrar la ${label} API key`)
+          .onClick(async () => {
+            const ok = isProject
+              ? await this.plugin.setProjectApiKey("")
+              : await this.plugin.setOrgApiKey("");
+            if (!ok) return;
+            new Notice(`Composio: ${label} API key borrada.`);
+            this.update();
+          }),
+      );
+    }
+
+    if (captured) {
+      const input = captured as TextComponent;
+      input.inputEl.onkeydown = (event: KeyboardEvent) => {
+        if (event.key !== "Enter") return;
+        event.preventDefault();
+        void save();
+      };
+    }
+  }
+
+  private renderProjectRow(setting: Setting): void {
+    if (this.projects.length > 0) {
+      const options: Record<string, string> = { "": "— sin etiqueta —" };
+      for (const project of this.projects) options[project.id] = project.name;
+
+      setting.addDropdown((dropdown) => {
+        dropdown.addOptions(options);
+        dropdown.setValue(this.plugin.settings.projectId);
+        dropdown.onChange((value) => {
+          void this.setControlValue("projectId", value);
+        });
+      });
+      setting.addExtraButton((button) =>
+        button
+          .setIcon("refresh-cw")
+          .setTooltip("Volver a descubrir proyectos")
+          .onClick(() => void this.discoverProjects()),
+      );
+      return;
+    }
+
+    setting.addText((text) => {
+      text.setPlaceholder("Etiqueta del proyecto (opcional)");
+      text.setValue(this.plugin.settings.projectName);
+      text.onChange((value) => {
+        void this.setControlValue("projectName", value);
+      });
+    });
+    setting.addButton((button) =>
+      button.setButtonText("Descubrir").onClick(() => void this.discoverProjects()),
+    );
+  }
+
+  private async discoverProjects(): Promise<void> {
+    if (!this.plugin.settings.orgApiKey.trim()) {
+      new Notice(
+        "Composio: añade la Organization API key para descubrir los proyectos.",
+      );
+      return;
+    }
+    try {
+      this.projects = await this.plugin.client.listProjects();
+      if (this.projects.length === 1 && !this.plugin.settings.projectId) {
+        this.plugin.settings.projectId = this.projects[0].id;
+        this.plugin.settings.projectName = this.projects[0].name;
+        await this.plugin.saveSettings();
+      }
+      new Notice(`Composio: ${this.projects.length} proyectos encontrados.`);
+      this.update();
+    } catch (error) {
+      new Notice(`Composio: ${errorMessage(error)}`);
+    }
+  }
+
+  private async testConnection(
+    button: HTMLButtonElement,
+    feedback: HTMLElement,
+  ): Promise<void> {
+    button.disabled = true;
+    feedback.removeClass("is-ok", "is-error");
+    feedback.setText("Comprobando conexión…");
+    try {
+      const count = await this.plugin.client.validateProjectKey();
+      feedback.addClass("is-ok");
+      feedback.setText(
+        `Conexión correcta · sesión creada · ${count} herramientas disponibles.`,
+      );
+    } catch (error) {
+      feedback.addClass("is-error");
+      feedback.setText(errorMessage(error));
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  private async copyDiagnostic(): Promise<void> {
+    const settings = this.plugin.settings;
+    const lines = [
+      `Composio Tools ${this.plugin.manifest.version}`,
+      `Base URL: ${settings.baseUrl}`,
+      `Project API key: ${settings.projectApiKey ? "sí" : "no"}`,
+      `Organization API key: ${settings.orgApiKey ? "sí" : "no"}`,
+      `Cifrado del sistema: ${isEncryptionAvailable() ? "sí" : "no"}`,
+      `Proyecto: ${settings.projectName || settings.projectId || "—"}`,
+      `User ID: ${settings.userId}`,
+      `Toolkits: ${settings.toolkits || "todos"}`,
+      `Herramientas cargadas: ${this.plugin.tools.length}`,
+      `Sesión: ${settings.sessionId ? "sí" : "no"}`,
+    ];
+    try {
+      await navigator.clipboard.writeText(lines.join("\n"));
+      new Notice("Composio: diagnóstico copiado.");
+    } catch {
+      new Notice("Composio: no se pudo copiar el diagnóstico.");
+    }
+  }
+}

@@ -1,3 +1,11 @@
+/** Heurística compartida: tools que modifican datos frente a tools de solo lectura. */
+export function isWriteTool(tool: { tags?: string[] }): boolean {
+  const tags = (tool.tags ?? []).map((tag) => tag.toLowerCase());
+  const readOnly = tags.some((tag) => tag.includes("readonly"));
+  const write = tags.some((tag) => /(create|update|delete|destructive|write)/.test(tag));
+  return write || (!readOnly && tags.length === 0);
+}
+
 export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }

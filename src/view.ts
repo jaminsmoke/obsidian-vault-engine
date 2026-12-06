@@ -1,0 +1,982 @@
+import {
+  App,
+  ItemView,
+  MarkdownView,
+  Modal,
+  Notice,
+  SearchComponent,
+  setIcon,
+  WorkspaceLeaf,
+} from "obsidian";
+import type {
+  ComposioExecutionResult,
+  ComposioTool,
+  ComposioToolkitStatus,
+  JsonSchemaProperty,
+} from "./composio";
+import { isWriteTool } from "./blocks";
+import type ComposioToolsPlugin from "./main";
+
+export const VIEW_TYPE = "composio-tools-view";
+
+type FieldInput = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
+
+function errorMessage(error: unknown): string {
+  if (error instanceof Error) return error.message;
+  return String(error);
+}
+
+function prettyJson(value: unknown): string {
+  try {
+    return JSON.stringify(value, null, 2) ?? String(value);
+  } catch {
+    return String(value);
+  }
+}
+
+function iconButton(
+  parent: HTMLElement,
+  icon: string,
+  label: string,
+  onClick: () => void,
+): HTMLButtonElement {
+  const button = parent.createEl("button", { cls: "composio-icon-button" });
+  setIcon(button, icon);
+  button.setAttribute("aria-label", label);
+  button.setAttribute("title", label);
+  button.onclick = onClick;
+  return button;
+}
+
+export class ComposioView extends ItemView {
+  plugin: ComposioToolsPlugin;
+  private tools: ComposioTool[] = [];
+  private selectedSlug: string | null = null;
+  private detailOpen = false;
+  private search = "";
+  private listEl: HTMLElement | null = null;
+  private listStatusEl: HTMLElement | null = null;
+  private visibleCount = 300;
+  private formValues: Record<string, FieldInput> = {};
+  private resultEl: HTMLElement | null = null;
+  private resultActionsEl: HTMLElement | null = null;
+  private connectionEl: HTMLElement | null = null;
+  private lastResult: unknown = null;
+  private mode: "tools" | "connections" = "tools";
+  private toolkits: ComposioToolkitStatus[] = [];
+  private toolkitsLoaded = false;
+  private toolkitsLoading = false;
+  private toolkitSearch = "";
+  private toolkitError = "";
+
+  constructor(leaf: WorkspaceLeaf, plugin: ComposioToolsPlugin) {
+    super(leaf);
+    this.plugin = plugin;
+  }
+
+  getViewType(): string {
+    return VIEW_TYPE;
+  }
+
+  getDisplayText(): string {
+    return "Composio";
+  }
+
+  getIcon(): string {
+    return "puzzle";
+  }
+
+  async onOpen(): Promise<void> {
+    this.tools = this.plugin.tools;
+    await this.render();
+    if (
+      !this.tools.length &&
+      !this.plugin.toolsLoaded &&
+      this.plugin.settings.projectApiKey.trim()
+    ) {
+      await this.refresh();
+    }
+  }
+
+  private async render(): Promise<void> {
+    const root = this.contentEl;
+    root.empty();
+    root.addClass("composio-view");
+    this.listEl = null;
+    this.resultEl = null;
+    this.resultActionsEl = null;
+    this.connectionEl = null;
+
+    this.renderHeader(root);
+
+    if (!this.plugin.settings.projectApiKey.trim()) {
+      this.renderSetup(root);
+      return;
+    }
+
+    this.renderTabs(root);
+
+    if (this.mode === "connections") {
+      this.renderConnections(root);
+      return;
+    }
+    if (this.detailOpen && this.selectedSlug) {
+      this.renderDetail(root);
+      return;
+    }
+    this.renderTools(root);
+  }
+
+  private renderHeader(root: HTMLElement): void {
+    const header = root.createDiv({ cls: "composio-header" });
+    const title = header.createDiv({ cls: "composio-title" });
+    const icon = title.createSpan({ cls: "composio-title-icon" });
+    setIcon(icon, "puzzle");
+    title.createSpan({ text: "Composio" });
+
+    const actions = header.createDiv({ cls: "composio-header-actions" });
+    iconButton(actions, "refresh-cw", "Refrescar", () => {
+      if (this.mode === "connections") void this.refreshToolkits();
+      else void this.refresh();
+    });
+    iconButton(actions, "settings", "Ajustes del plugin", () => {
+      this.plugin.openSettings();
+    });
+
+    const subtitle = root.createDiv({ cls: "composio-subtitle" });
+    if (!this.plugin.settings.projectApiKey.trim()) {
+      subtitle.setText("Sin configurar");
+      return;
+    }
+    const project =
+      this.plugin.settings.projectName ||
+      this.plugin.settings.projectId ||
+      "Proyecto actual";
+    const parts = [project, this.plugin.settings.userId];
+    parts.push(
+      this.plugin.toolsLoaded ? `${this.tools.length} herramientas` : "herramientas sin cargar",
+    );
+    subtitle.setText(parts.join(" · "));
+  }
+
+  private renderSetup(root: HTMLElement): void {
+    const empty = root.createDiv({ cls: "composio-empty" });
+    empty.createEl("p", {
+      text: "Añade tu Project API key para cargar las herramientas y ejecutar acciones.",
+    });
+    empty.createEl("p", {
+      text: "La encontrarás en Composio → Project Settings → API keys.",
+      cls: "composio-hint",
+    });
+    const button = empty.createEl("button", { text: "Abrir ajustes", cls: "mod-cta" });
+    button.onclick = () => this.plugin.openSettings();
+  }
+
+  private renderTabs(root: HTMLElement): void {
+    const tabs = root.createDiv({ cls: "composio-tabs" });
+
+    const toolsTab = tabs.createEl("button", {
+      cls: "composio-tab" + (this.mode === "tools" ? " is-active" : ""),
+    });
+    toolsTab.createSpan({ text: "Herramientas" });
+    if (this.tools.length > 0) {
+      toolsTab.createSpan({ cls: "composio-tab-count", text: String(this.tools.length) });
+    }
+    toolsTab.onclick = () => {
+      if (this.mode === "tools") return;
+      this.mode = "tools";
+      this.detailOpen = false;
+      void this.render();
+    };
+
+    const connectionsTab = tabs.createEl("button", {
+      cls: "composio-tab" + (this.mode === "connections" ? " is-active" : ""),
+    });
+    connectionsTab.createSpan({ text: "Conexiones" });
+    if (this.toolkitsLoaded) {
+      const connected = this.toolkits.filter((toolkit) => this.isConnected(toolkit)).length;
+      connectionsTab.createSpan({
+        cls: "composio-tab-count",
+        text: `${connected}/${this.toolkits.length}`,
+      });
+    }
+    connectionsTab.onclick = () => {
+      if (this.mode === "connections") return;
+      this.mode = "connections";
+      this.detailOpen = false;
+      void this.render();
+    };
+  }
+
+  private renderTools(root: HTMLElement): void {
+    if (!this.tools.length && !this.plugin.toolsLoaded) {
+      const empty = root.createDiv({ cls: "composio-empty" });
+      empty.createEl("p", {
+        text: "Todo listo. Carga el catálogo de herramientas para empezar.",
+      });
+      const button = empty.createEl("button", { text: "Cargar herramientas", cls: "mod-cta" });
+      button.onclick = () => void this.refresh();
+      return;
+    }
+
+    const searchWrap = root.createDiv({ cls: "composio-search-wrap" });
+    const search = new SearchComponent(searchWrap);
+    search.setPlaceholder("Buscar herramienta o app…");
+    search.setValue(this.search);
+    search.onChange((value) => {
+      this.search = value;
+      this.visibleCount = 300;
+      this.paintTools();
+    });
+    this.listStatusEl = searchWrap.createDiv({ cls: "composio-list-status" });
+
+    this.listEl = root.createDiv({ cls: "composio-tool-list" });
+    this.paintTools();
+  }
+
+  private paintTools(): void {
+    if (!this.listEl) return;
+    this.listEl.empty();
+
+    const query = this.search.trim().toLowerCase();
+    const filtered = query
+      ? this.tools.filter((tool) => {
+          const text = [
+            tool.slug,
+            tool.name,
+            tool.description,
+            tool.toolkit?.slug,
+            tool.toolkit?.name,
+          ]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase();
+          return text.includes(query);
+        })
+      : this.tools;
+
+    if (filtered.length === 0) {
+      this.listEl.createDiv({
+        cls: "composio-empty-inline",
+        text: query ? `Sin resultados para «${this.search.trim()}».` : "Sin herramientas.",
+      });
+      if (this.listStatusEl) this.listStatusEl.empty();
+      return;
+    }
+
+    const visible = filtered.slice(0, this.visibleCount);
+    const groups = new Map<string, ComposioTool[]>();
+    const totals = new Map<string, number>();
+    for (const tool of filtered) {
+      const name = tool.toolkit?.name || tool.toolkit?.slug || "Otros";
+      totals.set(name, (totals.get(name) ?? 0) + 1);
+    }
+    for (const tool of visible) {
+      const name = tool.toolkit?.name || tool.toolkit?.slug || "Otros";
+      const list = groups.get(name) ?? [];
+      list.push(tool);
+      groups.set(name, list);
+    }
+
+    for (const [name, tools] of [...groups.entries()].sort((a, b) =>
+      a[0].localeCompare(b[0]),
+    )) {
+      const label = this.listEl.createDiv({ cls: "composio-group-label" });
+      label.createSpan({ text: name });
+      label.createSpan({ text: String(totals.get(name) ?? tools.length) });
+      for (const tool of tools) this.renderToolRow(tool);
+    }
+
+    if (!this.listStatusEl) return;
+    this.listStatusEl.empty();
+    if (filtered.length > visible.length) {
+      this.listStatusEl.createSpan({
+        text: `Mostrando ${visible.length} de ${filtered.length}`,
+      });
+      const more = this.listStatusEl.createEl("button", {
+        cls: "composio-ghost-button",
+        text: "Mostrar más",
+      });
+      more.onclick = () => {
+        this.visibleCount += 300;
+        this.paintTools();
+      };
+    } else if (filtered.length > 40) {
+      this.listStatusEl.setText(`${filtered.length} herramientas`);
+    }
+  }
+
+  private renderToolRow(tool: ComposioTool): void {
+    if (!this.listEl) return;
+    const item = this.listEl.createEl("button", { cls: "composio-tool-item" });
+    const text = item.createDiv({ cls: "composio-tool-text" });
+    text.createDiv({ text: tool.name || tool.slug, cls: "composio-tool-name" });
+    const meta = [tool.toolkit?.name, tool.slug].filter(Boolean).join(" · ");
+    text.createDiv({ text: meta, cls: "composio-tool-meta" });
+
+    if (isWriteTool(tool)) {
+      const flag = item.createSpan({ cls: "composio-tool-flag" });
+      setIcon(flag, "pencil");
+      flag.setAttribute("aria-label", "Acción de escritura");
+      flag.setAttribute("title", "Acción de escritura");
+    }
+    const chevron = item.createSpan({ cls: "composio-tool-chevron" });
+    setIcon(chevron, "chevron-right");
+
+    item.onclick = () => {
+      this.selectedSlug = tool.slug;
+      this.detailOpen = true;
+      void this.render();
+    };
+  }
+
+  private renderDetail(root: HTMLElement): void {
+    const tool = this.tools.find((item) => item.slug === this.selectedSlug) ?? null;
+    if (!tool) {
+      this.detailOpen = false;
+      this.renderTools(root);
+      return;
+    }
+
+    this.formValues = {};
+    this.lastResult = null;
+
+    const back = root.createEl("button", { cls: "composio-back" });
+    const backIcon = back.createSpan({ cls: "composio-back-icon" });
+    setIcon(backIcon, "chevron-left");
+    back.createSpan({ text: "Herramientas" });
+    back.onclick = () => {
+      this.detailOpen = false;
+      void this.render();
+    };
+
+    const detail = root.createDiv({ cls: "composio-detail" });
+    const titleRow = detail.createDiv({ cls: "composio-detail-title" });
+    titleRow.createEl("h3", { text: tool.name || tool.slug });
+    if (isWriteTool(tool)) {
+      titleRow.createSpan({ cls: "composio-badge is-yellow", text: "Escritura" });
+    }
+
+    const meta = [tool.toolkit?.name, tool.slug].filter(Boolean).join(" · ");
+    detail.createDiv({ text: meta, cls: "composio-tool-meta" });
+    if (tool.description) {
+      detail.createEl("p", { text: tool.description, cls: "composio-detail-desc" });
+    }
+
+    this.connectionEl = detail.createDiv({ cls: "composio-connect-banner" });
+    this.paintConnectionBanner(tool);
+    if (tool.toolkit && !tool.no_auth) {
+      void this.ensureToolkits().then(() => {
+        if (this.detailOpen && this.selectedSlug === tool.slug) {
+          this.paintConnectionBanner(tool);
+        }
+      });
+    }
+
+    const schema = tool.input_parameters;
+    const properties = schema?.properties ?? {};
+    const required = new Set(Array.isArray(schema?.required) ? schema.required : []);
+    const entries = Object.entries(properties);
+
+    if (entries.length === 0) {
+      detail.createEl("p", {
+        text: "Esta herramienta no necesita argumentos.",
+        cls: "composio-hint",
+      });
+    } else {
+      const form = detail.createDiv({ cls: "composio-form" });
+      for (const [key, property] of entries) {
+        this.renderField(form, key, property, required.has(key));
+      }
+    }
+
+    const actions = detail.createDiv({ cls: "composio-detail-actions" });
+    const useNote = actions.createEl("button", { text: "Usar nota actual" });
+    useNote.onclick = () => void this.useActiveNote();
+    const execute = actions.createEl("button", { text: "Ejecutar", cls: "mod-cta" });
+    execute.onclick = () => void this.execute(tool);
+
+    const resultHead = detail.createDiv({ cls: "composio-result-head" });
+    resultHead.createSpan({ cls: "composio-result-label", text: "Resultado" });
+    this.resultActionsEl = resultHead.createDiv({ cls: "composio-result-actions" });
+    const copy = this.resultActionsEl.createEl("button", {
+      cls: "composio-ghost-button",
+      text: "Copiar",
+    });
+    copy.disabled = true;
+    copy.onclick = () => void this.copyResult();
+    const insert = this.resultActionsEl.createEl("button", {
+      cls: "composio-ghost-button",
+      text: "Insertar",
+    });
+    insert.disabled = true;
+    insert.onclick = () => this.insertResult();
+
+    this.resultEl = detail.createEl("pre", { cls: "composio-result" });
+    this.resultEl.setText("Ejecuta la herramienta para ver aquí la respuesta.");
+  }
+
+  private renderField(
+    parent: HTMLElement,
+    key: string,
+    property: JsonSchemaProperty,
+    required: boolean,
+  ): void {
+    const field = parent.createDiv({ cls: "composio-field" });
+    field.createEl("label", { text: key + (required ? " *" : "") });
+    if (property.description) {
+      field.createDiv({ text: property.description, cls: "composio-field-desc" });
+    }
+
+    let input: FieldInput;
+
+    if (Array.isArray(property.enum) && property.enum.length > 0) {
+      const select = field.createEl("select");
+      select.createEl("option", { text: "—", value: "" });
+      for (const value of property.enum) {
+        select.createEl("option", { text: String(value), value: String(value) });
+      }
+      if (typeof property.default === "string") select.value = property.default;
+      input = select;
+    } else if (property.type === "boolean") {
+      const checkbox = field.createEl("input", { type: "checkbox" });
+      if (property.default === true) checkbox.checked = true;
+      input = checkbox;
+    } else if (property.type === "number" || property.type === "integer") {
+      const number = field.createEl("input", { type: "number" });
+      if (typeof property.default === "number") number.value = String(property.default);
+      input = number;
+    } else if (property.type === "object" || property.type === "array") {
+      const textarea = field.createEl("textarea");
+      textarea.rows = 3;
+      textarea.placeholder = "JSON";
+      if (property.default !== undefined) {
+        textarea.value = JSON.stringify(property.default, null, 2);
+      }
+      input = textarea;
+    } else {
+      const long = /content|body|text|message|markdown|note|description|prompt/i.test(key);
+      const text = long
+        ? field.createEl("textarea")
+        : field.createEl("input", { type: "text" });
+      if (long) (text as HTMLTextAreaElement).rows = 4;
+      if (typeof property.default === "string") text.value = property.default;
+      input = text;
+    }
+
+    this.formValues[key] = input;
+  }
+
+  private collectArgs(tool: ComposioTool): Record<string, unknown> {
+    const schema = tool.input_parameters;
+    const properties = schema?.properties ?? {};
+    const required = new Set(Array.isArray(schema?.required) ? schema.required : []);
+    const args: Record<string, unknown> = {};
+
+    for (const [key, property] of Object.entries(properties)) {
+      const input = this.formValues[key];
+      if (!input) continue;
+      let raw: string | boolean;
+      if (input instanceof HTMLInputElement && input.type === "checkbox") {
+        raw = input.checked;
+      } else {
+        raw = input.value;
+      }
+
+      if (typeof raw === "string" && raw.trim() === "") {
+        if (required.has(key)) throw new Error(`Falta el campo obligatorio: ${key}`);
+        continue;
+      }
+
+      if (property.type === "number" || property.type === "integer") {
+        const number = Number(raw);
+        if (Number.isNaN(number)) throw new Error(`${key} debe ser un número.`);
+        args[key] = number;
+      } else if (property.type === "boolean") {
+        args[key] = Boolean(raw);
+      } else if (property.type === "object" || property.type === "array") {
+        try {
+          args[key] = JSON.parse(String(raw));
+        } catch {
+          throw new Error(`${key} no es JSON válido.`);
+        }
+      } else {
+        args[key] = raw;
+      }
+    }
+
+    return args;
+  }
+
+  private async useActiveNote(): Promise<void> {
+    const file = this.app.workspace.getActiveFile();
+    if (!file) {
+      new Notice("Abre una nota antes de usar esta acción.");
+      return;
+    }
+    const text = await this.app.vault.read(file);
+    let filled = 0;
+    for (const [key, input] of Object.entries(this.formValues)) {
+      if (!/content|body|text|message|markdown|note|description|prompt/i.test(key)) continue;
+      if (input instanceof HTMLInputElement || input instanceof HTMLTextAreaElement) {
+        input.value = text;
+        filled += 1;
+      }
+    }
+    new Notice(
+      filled > 0
+        ? `Nota insertada en ${filled} campo(s).`
+        : "Esta herramienta no tiene campos de contenido.",
+    );
+  }
+
+  private async execute(tool: ComposioTool): Promise<void> {
+    let args: Record<string, unknown>;
+    try {
+      args = this.collectArgs(tool);
+    } catch (error) {
+      new Notice(errorMessage(error));
+      return;
+    }
+
+    const write = isWriteTool(tool);
+    if (write && !this.plugin.settings.allowWriteActions) {
+      this.setResultError(
+        "Las acciones de escritura están desactivadas. Actívalas en Ajustes → Panel y bloques.",
+      );
+      new Notice("Composio: las acciones de escritura están desactivadas en Ajustes.");
+      return;
+    }
+
+    const run = async (): Promise<void> => {
+      this.setResultText("Ejecutando…");
+      try {
+        const result: ComposioExecutionResult = await this.plugin.client.execute(
+          tool.slug,
+          args,
+        );
+        this.lastResult = result;
+        this.setResultText(prettyJson(result));
+        this.enableResultActions(true);
+        new Notice("Composio: herramienta ejecutada.");
+      } catch (error) {
+        this.lastResult = null;
+        this.enableResultActions(false);
+        this.setResultError(errorMessage(error));
+        new Notice(`Composio: ${errorMessage(error)}`);
+      }
+    };
+
+    if (write) {
+      new ConfirmActionModal(this.app, tool.name || tool.slug, args, () => void run()).open();
+    } else {
+      await run();
+    }
+  }
+
+  private setResultText(text: string): void {
+    if (!this.resultEl) return;
+    this.resultEl.removeClass("is-error");
+    this.resultEl.setText(text);
+  }
+
+  private setResultError(text: string): void {
+    if (!this.resultEl) return;
+    this.resultEl.addClass("is-error");
+    this.resultEl.setText(text);
+  }
+
+  private enableResultActions(enabled: boolean): void {
+    if (!this.resultActionsEl) return;
+    for (const button of Array.from(this.resultActionsEl.querySelectorAll("button"))) {
+      button.disabled = !enabled;
+    }
+  }
+
+  private async copyResult(): Promise<void> {
+    if (this.lastResult === null) return;
+    try {
+      await navigator.clipboard.writeText(prettyJson(this.lastResult));
+      new Notice("Composio: resultado copiado.");
+    } catch {
+      new Notice("Composio: no se pudo copiar el resultado.");
+    }
+  }
+
+  private insertResult(): void {
+    if (this.lastResult === null) {
+      new Notice("Ejecuta una herramienta primero.");
+      return;
+    }
+    const view = this.app.workspace.getActiveViewOfType(MarkdownView);
+    if (!view) {
+      new Notice("Abre una nota para insertar el resultado.");
+      return;
+    }
+    const text = "```json\n" + prettyJson(this.lastResult) + "\n```\n";
+    view.editor.replaceSelection(text);
+    new Notice("Composio: resultado insertado en la nota.");
+  }
+
+  private paintConnectionBanner(tool: ComposioTool): void {
+    const banner = this.connectionEl;
+    if (!banner) return;
+    banner.empty();
+    banner.removeClass("is-visible");
+
+    const slug = tool.toolkit?.slug;
+    if (!slug || tool.no_auth) return;
+    const toolkit = this.toolkits.find((item) => item.slug === slug);
+    if (!toolkit || toolkit.is_no_auth) return;
+    if (!this.toolkitsLoaded) return;
+    if (this.isConnected(toolkit)) return;
+
+    banner.addClass("is-visible");
+    banner.createSpan({
+      text: `${toolkit.name || slug} no está conectada.`,
+      cls: "composio-connect-text",
+    });
+    const connect = banner.createEl("button", { text: "Conectar", cls: "mod-cta" });
+    connect.onclick = () => {
+      void this.connectFromDetail(toolkit, banner, tool);
+    };
+  }
+
+  private async connectFromDetail(
+    toolkit: ComposioToolkitStatus,
+    banner: HTMLElement,
+    tool: ComposioTool,
+  ): Promise<void> {
+    banner.empty();
+    banner.createSpan({ text: "Abriendo autorización…", cls: "composio-hint" });
+    try {
+      const accountId = await this.plugin.startToolkitConnection(toolkit.slug);
+      banner.empty();
+      banner.createSpan({ text: "Esperando autorización…", cls: "composio-hint" });
+      const result = await this.plugin.waitForConnection(accountId);
+      await this.ensureToolkits(true);
+      if (this.detailOpen && this.selectedSlug === tool.slug) {
+        this.paintConnectionBanner(tool);
+      }
+      if (result === "ACTIVE") {
+        new Notice(`Composio: ${toolkit.name || toolkit.slug} conectada.`);
+      } else {
+        new Notice(`Composio: la conexión terminó en estado ${result}.`);
+      }
+    } catch (error) {
+      if (this.detailOpen && this.selectedSlug === tool.slug) {
+        this.paintConnectionBanner(tool);
+      }
+      new Notice(`Composio: ${errorMessage(error)}`);
+    }
+  }
+
+  private renderConnections(root: HTMLElement): void {
+    const connected = this.toolkits.filter((toolkit) => this.isConnected(toolkit)).length;
+    const summary = root.createDiv({ cls: "composio-summary" });
+    summary.setText(
+      this.toolkitsLoaded
+        ? `${connected} de ${this.toolkits.length} apps conectadas`
+        : "Consultando apps y conexiones…",
+    );
+    if (this.plugin.settings.toolkits.trim()) {
+      root.createDiv({
+        text: `Solo se listan los toolkits permitidos: ${this.plugin.settings.toolkits}.`,
+        cls: "composio-hint",
+      });
+    }
+
+    const searchWrap = root.createDiv({ cls: "composio-search-wrap" });
+    const search = new SearchComponent(searchWrap);
+    search.setPlaceholder("Buscar app…");
+    search.setValue(this.toolkitSearch);
+    search.onChange((value) => {
+      this.toolkitSearch = value;
+      paint();
+    });
+
+    const list = root.createDiv({ cls: "composio-connections" });
+
+    const paint = (): void => {
+      list.empty();
+      if (this.toolkitError) {
+        list.createDiv({ text: this.toolkitError, cls: "composio-block-error" });
+        const retry = list.createEl("button", { text: "Reintentar" });
+        retry.onclick = () => void this.refreshToolkits();
+        return;
+      }
+      if (!this.toolkitsLoaded) {
+        list.createDiv({ text: "Cargando apps…", cls: "composio-hint" });
+        return;
+      }
+
+      const query = this.toolkitSearch.trim().toLowerCase();
+      const filtered = this.toolkits.filter((toolkit) => {
+        if (!query) return true;
+        return `${toolkit.name} ${toolkit.slug}`.toLowerCase().includes(query);
+      });
+      if (filtered.length === 0) {
+        list.createDiv({ text: "Sin resultados.", cls: "composio-empty-inline" });
+        return;
+      }
+
+      const rank = (toolkit: ComposioToolkitStatus): number => {
+        if (this.isConnected(toolkit)) return 0;
+        if (toolkit.is_no_auth) return 2;
+        return 1;
+      };
+      const sorted = [...filtered].sort(
+        (a, b) => rank(a) - rank(b) || (a.name || a.slug).localeCompare(b.name || b.slug),
+      );
+      for (const toolkit of sorted.slice(0, 200)) {
+        this.renderToolkit(list, toolkit, paint);
+      }
+      if (sorted.length > 200) {
+        list.createDiv({
+          text: `Mostrando 200 de ${sorted.length}. Afina la búsqueda.`,
+          cls: "composio-hint",
+        });
+      }
+    };
+
+    paint();
+
+    if (!this.toolkitsLoaded && !this.toolkitsLoading) {
+      void this.ensureToolkits().then(paint);
+    }
+  }
+
+  private isConnected(toolkit: ComposioToolkitStatus): boolean {
+    const account = toolkit.connection?.connected_account ?? toolkit.connected_account ?? null;
+    if (!account) return false;
+    if (account.status) return account.status === "ACTIVE";
+    return toolkit.connection?.is_active ?? true;
+  }
+
+  private renderToolkit(
+    parent: HTMLElement,
+    toolkit: ComposioToolkitStatus,
+    repaint: () => void,
+  ): void {
+    const row = parent.createDiv({ cls: "composio-toolkit" });
+    const logo = toolkit.meta?.logo;
+    const initial = (toolkit.name || toolkit.slug).slice(0, 1).toUpperCase();
+    const placeholder = (): HTMLDivElement => {
+      const box = createDiv();
+      box.className = "composio-toolkit-logo is-placeholder";
+      box.setText(initial);
+      return box;
+    };
+    if (logo) {
+      const img = row.createEl("img", { cls: "composio-toolkit-logo" });
+      img.src = logo;
+      img.alt = "";
+      img.loading = "lazy";
+      img.referrerPolicy = "no-referrer";
+      img.onerror = () => img.replaceWith(placeholder());
+    } else {
+      row.appendChild(placeholder());
+    }
+
+    const info = row.createDiv({ cls: "composio-toolkit-info" });
+    info.createDiv({ text: toolkit.name || toolkit.slug, cls: "composio-toolkit-name" });
+    const meta = [toolkit.slug];
+    if (toolkit.is_no_auth) meta.push("sin conexión");
+    info.createDiv({ text: meta.join(" · "), cls: "composio-tool-meta" });
+
+    if (toolkit.is_no_auth) return;
+
+    const action = row.createDiv({ cls: "composio-toolkit-action" });
+    if (this.isConnected(toolkit)) {
+      action.createSpan({ text: "Conectada", cls: "composio-badge is-green" });
+      return;
+    }
+    const connect = action.createEl("button", { text: "Conectar", cls: "mod-cta" });
+    connect.onclick = () => {
+      void this.connectToolkit(toolkit, action, repaint);
+    };
+  }
+
+  private async connectToolkit(
+    toolkit: ComposioToolkitStatus,
+    action: HTMLElement,
+    repaint: () => void,
+  ): Promise<void> {
+    action.empty();
+    action.createSpan({ text: "Abriendo…", cls: "composio-hint" });
+    try {
+      const accountId = await this.plugin.startToolkitConnection(toolkit.slug);
+      action.empty();
+      action.createSpan({ text: "Esperando autorización…", cls: "composio-hint" });
+      const result = await this.plugin.waitForConnection(accountId);
+      if (result === "ACTIVE") {
+        new Notice(`Composio: ${toolkit.name || toolkit.slug} conectada.`);
+        await this.ensureToolkits(true);
+        await this.render();
+        return;
+      }
+      new Notice(
+        result === "PENDING"
+          ? "Composio: no se confirmó la conexión. Revisa el navegador o el dashboard."
+          : `Composio: la conexión terminó en estado ${result}.`,
+      );
+      action.empty();
+      const retry = action.createEl("button", { text: "Reintentar" });
+      retry.onclick = () => {
+        void this.connectToolkit(toolkit, action, repaint);
+      };
+    } catch (error) {
+      const message = errorMessage(error);
+      new Notice(`Composio: ${message}`);
+      action.empty();
+      action.createSpan({ text: message, cls: "composio-block-error" });
+    }
+  }
+
+  private async ensureToolkits(force = false): Promise<void> {
+    if (this.toolkitsLoading) return;
+    if (this.toolkitsLoaded && !force) return;
+    this.toolkitsLoading = true;
+    if (force) this.toolkitError = "";
+    try {
+      this.toolkits = await this.plugin.client.listToolkits();
+      this.toolkitsLoaded = true;
+    } catch (error) {
+      this.toolkitError = errorMessage(error);
+    } finally {
+      this.toolkitsLoading = false;
+    }
+  }
+
+  private async refreshToolkits(): Promise<void> {
+    this.toolkitsLoaded = false;
+    this.toolkitError = "";
+    await this.ensureToolkits(true);
+    await this.render();
+  }
+
+  private async refresh(): Promise<void> {
+    try {
+      this.tools = await this.plugin.refreshTools(true);
+      if (!this.tools.some((tool) => tool.slug === this.selectedSlug)) {
+        this.selectedSlug = this.tools[0]?.slug ?? null;
+        this.detailOpen = false;
+      }
+      this.toolkitsLoaded = false;
+      await this.render();
+    } catch (error) {
+      new Notice(`Composio: ${errorMessage(error)}`);
+    }
+  }
+}
+
+export class ConnectModal extends Modal {
+  plugin: ComposioToolsPlugin;
+  private toolkit = "gmail";
+  private statusEl: HTMLElement | null = null;
+
+  constructor(app: App, plugin: ComposioToolsPlugin) {
+    super(app);
+    this.plugin = plugin;
+  }
+
+  onOpen(): void {
+    const { contentEl } = this;
+    contentEl.createEl("h3", { text: "Conectar una app con Composio" });
+    contentEl.createEl("p", {
+      text: "Escribe el slug del toolkit (por ejemplo gmail, github, slack o notion). Se abrirá el Connect Link de Composio.",
+    });
+
+    let input: HTMLInputElement | null = null;
+    const status = contentEl.createEl("p", { cls: "composio-hint" });
+    this.statusEl = status;
+
+    const row = contentEl.createDiv({ cls: "composio-actions" });
+    const field = row.createEl("input", {
+      type: "text",
+      placeholder: "gmail",
+      value: this.toolkit,
+    });
+    input = field;
+    const button = row.createEl("button", { text: "Conectar", cls: "mod-cta" });
+    button.onclick = () => {
+      this.toolkit = (input?.value || "").trim().toLowerCase();
+      if (!this.toolkit) {
+        status.setText("Escribe el slug de una app.");
+        return;
+      }
+      void this.connect();
+    };
+  }
+
+  private async connect(): Promise<void> {
+    if (!this.statusEl) return;
+    this.statusEl.removeClass("composio-block-error");
+    this.statusEl.setText("Abriendo el enlace de autorización…");
+    try {
+      const accountId = await this.plugin.startToolkitConnection(this.toolkit);
+      this.statusEl.setText("Esperando autorización en el navegador…");
+      const result = await this.plugin.waitForConnection(accountId);
+      if (result === "ACTIVE") {
+        this.statusEl.setText("Conexión completada.");
+        new Notice(`Composio: ${this.toolkit} conectada.`);
+        this.close();
+        return;
+      }
+      this.statusEl.setText(`La conexión terminó en estado ${result}.`);
+    } catch (error) {
+      this.statusEl.addClass("composio-block-error");
+      this.statusEl.setText(errorMessage(error));
+    }
+  }
+
+  onClose(): void {
+    this.contentEl.empty();
+  }
+}
+
+export class ConfirmActionModal extends Modal {
+  private title: string;
+  private args: Record<string, unknown>;
+  private onConfirm: () => void;
+
+  constructor(
+    app: App,
+    title: string,
+    args: Record<string, unknown>,
+    onConfirm: () => void,
+  ) {
+    super(app);
+    this.title = title;
+    this.args = args;
+    this.onConfirm = onConfirm;
+  }
+
+  onOpen(): void {
+    const { contentEl } = this;
+    contentEl.createEl("h3", { text: `Ejecutar ${this.title}?` });
+    contentEl.createEl("p", {
+      text: "Revisa los argumentos antes de ejecutar la acción.",
+      cls: "composio-hint",
+    });
+    contentEl.createEl("pre", {
+      text: prettyJson(this.args),
+      cls: "composio-block-result",
+    });
+    const actions = contentEl.createDiv({ cls: "composio-actions" });
+    const cancel = actions.createEl("button", { text: "Cancelar" });
+    cancel.onclick = () => this.close();
+    const confirm = actions.createEl("button", {
+      text: "Ejecutar",
+      cls: "mod-cta",
+    });
+    confirm.onclick = () => {
+      this.close();
+      this.onConfirm();
+    };
+  }
+
+  onClose(): void {
+    this.contentEl.empty();
+  }
+}

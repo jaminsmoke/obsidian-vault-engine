@@ -4,6 +4,7 @@ import {
   asText,
   formatScalar,
   getByPath,
+  isWriteTool,
   parseBlockConfig,
   renderTemplate,
   safeHref,
@@ -114,6 +115,21 @@ describe("asText y safeHref", () => {
     expect(safeHref("javascript:alert(1)")).toBeNull();
     expect(safeHref("mailto:a@b.c")).toBeNull();
     expect(safeHref("")).toBeNull();
+  });
+});
+
+describe("isWriteTool", () => {
+  test("detecta tools de escritura por sus tags", () => {
+    expect(isWriteTool({ tags: ["write", "gmail"] })).toBe(true);
+    expect(isWriteTool({ tags: ["destructive"] })).toBe(true);
+  });
+
+  test("las tools de solo lectura no son de escritura", () => {
+    expect(isWriteTool({ tags: ["readonly", "github"] })).toBe(false);
+  });
+
+  test("sin tags se asume escritura para no ejecutar a ciegas", () => {
+    expect(isWriteTool({})).toBe(true);
   });
 });
 

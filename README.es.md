@@ -21,9 +21,13 @@ Español · [English](README.md)
 
 ## Capturas
 
-Panel lateral: catálogo de tools, búsqueda y formulario generado desde el schema.
+Panel lateral: tools agrupadas por app, navegación lista → detalle y aviso cuando una app no está conectada.
 
 ![Panel de Composio](docs/images/panel.png)
+
+Ajustes: estado de la conexión, claves cifradas y controles de comportamiento.
+
+![Ajustes de Composio](docs/images/ajustes.png)
 
 Bloque `fields` en una nota: varios datos de una sola llamada.
 
@@ -33,7 +37,7 @@ Bloque `fields` en una nota: varios datos de una sola llamada.
 
 - Crea una sesión de Composio con tu `user_id`.
 - Lista las herramientas disponibles y genera un formulario a partir de su schema.
-- Ejecuta la herramienta y muestra el resultado.
+- Ejecuta la herramienta y muestra el resultado; las acciones de escritura piden confirmación y se pueden desactivar en Ajustes.
 - Rellena campos de contenido con la nota abierta.
 - Inserta el resultado en la nota actual o al final de ella.
 - Pestaña **Conexiones**: lista las apps de la sesión, marca las conectadas y abre el Connect Link de cada una.

@@ -83,6 +83,14 @@ describe("applyControlValue", () => {
     expect(settings.sessionId).toBe("");
   });
 
+  test("la etiqueta del proyecto se recorta y se guarda", () => {
+    const settings = baseSettings();
+    expect(applyControlValue(settings, "projectName", "  Mi espacio  ")).toEqual({
+      persist: true,
+    });
+    expect(settings.projectName).toBe("Mi espacio");
+  });
+
   test("un proyecto desconocido deja el nombre vacío", () => {
     const settings = baseSettings();
     applyControlValue(settings, "projectId", "proj_9", []);

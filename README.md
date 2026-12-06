@@ -21,9 +21,13 @@ Run the tools of your connected apps from [Composio](https://composio.dev) witho
 
 ## Screenshots
 
-Side panel: tool catalog, search and a form generated from the tool schema.
+Side panel: tools grouped by app, with list → detail navigation and a warning when an app is not connected.
 
 ![Composio panel](docs/images/panel.png)
+
+Settings: connection status, encrypted keys and behaviour controls.
+
+![Composio settings](docs/images/ajustes.png)
 
 `fields` block in a note: several values from a single call.
 
@@ -33,7 +37,7 @@ Side panel: tool catalog, search and a form generated from the tool schema.
 
 - Creates a Composio session with your `user_id`.
 - Lists the available tools and builds a form from their schema.
-- Executes the tool and shows the result.
+- Executes the tool and shows the result; write actions ask for confirmation and can be disabled in settings.
 - Fills content fields from the open note.
 - Inserts the result into the note, at the cursor or at the end.
 - **Connections** tab: lists the session apps, marks the connected ones and opens each Connect Link.
