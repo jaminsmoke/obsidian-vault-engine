@@ -24,7 +24,7 @@ export function createComposioBlock(
   ) {
     return new ActionsBlock(el, plugin, ctx, source);
   }
-  if (config.type === "list" || config.type === "table") {
+  if (config.type === "list" || config.type === "table" || config.type === "chart") {
     return new CollectionsBlock(el, plugin, ctx, source);
   }
   return new ValuesBlock(el, plugin, ctx, source);

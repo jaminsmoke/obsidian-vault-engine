@@ -6,8 +6,8 @@ Parte de [[GitHub]].
 
 - **Tools**: `GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER`
 - **Familia**: Repositorios
-- **Bloques compatibles**: `list`, `table`, `value` con `format: list`, `button`, `actions`
-- **Recomendado**: `list` con `item`, `subtitle` y `link`
+- **Bloques compatibles**: `list`, `table`, `chart`, `value` con `format: list`, `button`, `actions`
+- **Recomendado**: `list` con `item`, `subtitle` y `link`; `chart` para las estrellas
 - **Limitaciones**: Devuelve la lista en `repositories`; `list`/`table` exigen un array en `path`. No necesita `args`, pero inline no admite filtros.
 
 Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Bloques/`; aquí solo cambia la tool y sus argumentos.
@@ -23,6 +23,21 @@ label: Repositorios
 item: "{{full_name}}"
 subtitle: "{{description}}"
 link: "{{html_url}}"
+limit: 10
+refresh: manual
+```
+
+## Estrellas por repo
+
+El mismo array, en gráfico de barras con [[Gráficos]]:
+
+```composio
+type: chart
+tool: GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER
+path: repositories
+labelPath: full_name
+valuePath: stargazers_count
+label: Estrellas por repo
 limit: 10
 refresh: manual
 ```

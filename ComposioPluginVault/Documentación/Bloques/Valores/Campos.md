@@ -40,7 +40,7 @@ Cada elemento de `props`:
 - `path`: ruta dentro de `result.data`, también anidada: `owner.login`.
 - `label`: etiqueta de la fila.
 - `template`: alternativa a `path`, con `{{campo}}` o `{{owner.login}}`.
-- `format`: `text`, `number`, `date`, `relative`, `boolean`, `badge`, `link`, `json`.
+- `format`: `text`, `number`, `date`, `relative`, `boolean`, `badge`, `link`, `image`, `json`. Con `image`, `hrefPath` es la URL de la imagen cuando el valor no lo es.
 - `prefix` / `suffix`: texto alrededor del valor.
 - `decimals`: decimales para `number`.
 - `hrefPath`: URL para `link` cuando el texto no es la URL.

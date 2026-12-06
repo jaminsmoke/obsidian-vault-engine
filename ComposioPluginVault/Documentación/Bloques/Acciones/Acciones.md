@@ -44,7 +44,7 @@ buttons:
 
 Cada elemento de `buttons` tiene sus propios `tool`, `label`, `description`, `args`, `confirm`, `variant`, `result`, `successMessage`, `insert`, `insertFormat` e `id`. No hay `args` en el bloque: si quieres los mismos argumentos en varios botones, repítelos.
 
-Todos comparten el mismo `<pre>` de resultado, así que el último botón pulsado reemplaza lo que hubiera. Los botones de escritura siguen el permiso global y piden confirmación salvo `confirm: false`.
+Todos comparten el mismo `<pre>` de resultado, con su botón **Copiar**, así que el último botón pulsado reemplaza lo que hubiera. Los botones de escritura siguen el permiso global y piden confirmación salvo `confirm: false`.
 
 ---
 

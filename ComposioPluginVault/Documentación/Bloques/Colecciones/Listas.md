@@ -58,7 +58,7 @@ args:
 ```
 
 > [!tip] Cuándo usarlo
-> Para arrays con título, subtítulo y enlace. Si solo necesitas los nombres, `value` con `format: list` es más corto; si necesitas columnas, usa [[Tablas]].
+> Para arrays con título, subtítulo y enlace. Si solo necesitas los nombres, `value` con `format: list` es más corto; si necesitas columnas, usa [[Tablas]]; para ver los números de un vistazo, [[Gráficos]].
 
 ---
 

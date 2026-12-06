@@ -9,7 +9,7 @@ tags:
 Parte de [[Bloques]].
 
 > [!summary] Una acción con argumentos
-> Ejecuta cualquier tool, de lectura o de escritura, con variables resueltas al pulsar.
+> Ejecuta cualquier tool, de lectura o de escritura, con variables resueltas al pulsar. El resultado se puede copiar con el botón **Copiar**.
 
 ```composio
 type: button
@@ -33,7 +33,7 @@ args:
 - `args`: argumentos; las cadenas resuelven [[Variables]].
 - `confirm`: pide confirmación antes de ejecutar; por defecto en escritura.
 - `variant`: `primary` o `danger`. El resto de valores usa el botón principal.
-- `result`: `inline`, `notice` o `both`.
+- `result`: `inline` pinta el resultado en la tarjeta; `notice` solo muestra el aviso y no pinta en línea; `both` hace las dos cosas.
 - `successMessage`: aviso personalizado para `notice`/`both`.
 - `id`: guarda el resultado para `{{value:id}}`.
 - `insert`: `cursor` o `end`.

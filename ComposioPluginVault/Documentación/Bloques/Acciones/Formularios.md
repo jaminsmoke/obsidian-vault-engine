@@ -42,12 +42,12 @@ args:
 
 - `key`: nombre del argumento (obligatorio).
 - `label`: etiqueta del campo.
-- `type`: `text`, `textarea`, `number`, `select` o `checkbox`.
+- `type`: `text`, `textarea`, `number`, `date`, `select` o `checkbox`.
 - `options`: valores del `select`.
 - `default`: valor inicial; en `checkbox` se compara con `true`.
 - `placeholder`, `required`.
 
-`textarea` ocupa varias líneas; `number` convierte el valor a número; `checkbox` envía `true`/`false`; `select` añade una opción vacía al principio. Si un campo `required` queda vacío, el formulario muestra el error y no ejecuta.
+`textarea` ocupa varias líneas; `number` convierte el valor a número; `date` usa el selector de fecha nativo; `checkbox` envía `true`/`false`; `select` añade una opción vacía al principio. Si un campo `required` queda vacío, el formulario muestra el error y no ejecuta.
 
 ## Bloque
 

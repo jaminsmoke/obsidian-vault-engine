@@ -10,12 +10,11 @@ tags:
 
 ## Estado
 
-Implementados: `value`, `fields`, `list`, `table`, `button`, `actions` y `form`, más la opción `insert` en botones.
+Implementados: `value`, `fields`, `list`, `table`, `chart`, `button`, `actions` y `form`, más la opción `insert` en botones y el botón de copiar en resultados.
 
-Pendiente:
+Limitación conocida:
 
-1. Revisar el refresco en Live Preview: solo se renderizan los bloques visibles al hacer scroll.
-2. `result: notice` sigue pintando el resultado en línea.
+- En Live Preview solo se renderizan los bloques visibles al hacer scroll; los de fuera de pantalla se cargan al hacerse visibles.
 
 ## Tipos
 
@@ -30,6 +29,7 @@ Las notas se agrupan por familia, en una carpeta cada una:
 
 - [[Listas]] — arrays con plantilla por elemento (`type: list`).
 - [[Tablas]] — arrays en columnas, con formatos y enlaces (`type: table`).
+- [[Gráficos]] — arrays numéricos en barras o línea (`type: chart`).
 
 ### [[Acciones]]
 

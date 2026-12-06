@@ -68,6 +68,9 @@ export type ComposioBlockConfig = ComposioButtonConfig & {
   props?: ComposioValueProp[];
   submit?: string;
   buttons?: ComposioButtonConfig[];
+  chartType?: string;
+  labelPath?: string;
+  valuePath?: string;
 };
 
 export function isExecutionFailed(result: ComposioExecutionResult): boolean {

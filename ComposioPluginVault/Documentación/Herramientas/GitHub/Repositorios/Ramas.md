@@ -36,10 +36,11 @@ columns:
     format: short
   - label: Protegida
     path: protected
+    format: boolean
 args:
   owner: jaminsmoke
   repo: Freemings
   per_page: 20
 ```
 
-`protected` sale como `true` / `false`; la tabla no traduce booleanos, así que se lee tal cual.
+`protected` es booleano y se traduce con `format: boolean`.

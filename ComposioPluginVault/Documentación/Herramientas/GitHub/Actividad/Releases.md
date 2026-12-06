@@ -32,6 +32,7 @@ columns:
     path: name
   - label: Borrador
     path: draft
+    format: boolean
   - label: Publicada
     path: published_at
     format: date

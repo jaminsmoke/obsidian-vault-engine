@@ -49,7 +49,7 @@ args:
 - `empty`: texto si no hay filas; por defecto «Sin resultados.».
 - `args`: argumentos de la tool; las cadenas resuelven variables.
 
-Comparte `path`, `limit`, `empty`, `refresh`, `ttl`, `id` y `args` con [[Listas]].
+Comparte `path`, `limit`, `empty`, `refresh`, `ttl`, `id` y `args` con [[Listas]] y [[Gráficos]].
 
 ## Commits con args
 

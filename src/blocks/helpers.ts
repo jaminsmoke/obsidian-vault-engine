@@ -133,3 +133,32 @@ export function parseBlockConfig<T extends object>(
     return {} as T;
   }
 }
+
+export type ChartPoint = { label: string; value: number };
+
+export type ChartSeriesOptions = {
+  path?: string;
+  labelPath?: string;
+  labelTemplate?: string;
+  valuePath?: string;
+  limit?: number;
+};
+
+/** Extrae label/valor de un array para el bloque `chart`; null si no hay array. */
+export function chartSeries(data: unknown, options: ChartSeriesOptions = {}): ChartPoint[] | null {
+  const raw = options.path ? getByPath(data, options.path) : data;
+  if (!Array.isArray(raw)) return null;
+  const limit = Math.min(Math.max(options.limit ?? 50, 1), 200);
+  const points: ChartPoint[] = [];
+  for (const [index, item] of raw.slice(0, limit).entries()) {
+    const value = Number(options.valuePath ? getByPath(item, options.valuePath) : item);
+    if (Number.isNaN(value)) continue;
+    const label = options.labelTemplate
+      ? renderTemplate(options.labelTemplate, item)
+      : options.labelPath
+        ? asText(getByPath(item, options.labelPath))
+        : asText(item);
+    points.push({ label: label || `#${index + 1}`, value });
+  }
+  return points;
+}

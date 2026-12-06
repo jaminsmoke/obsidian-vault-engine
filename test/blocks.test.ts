@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { YAML } from "bun";
 import {
   asText,
+  chartSeries,
   formatScalar,
   getByPath,
   isWriteTool,
@@ -130,6 +131,49 @@ describe("isWriteTool", () => {
 
   test("sin tags se asume escritura para no ejecutar a ciegas", () => {
     expect(isWriteTool({})).toBe(true);
+  });
+});
+
+describe("chartSeries", () => {
+  const data = {
+    repositories: [
+      { full_name: "a", stargazers_count: 10 },
+      { full_name: "b", stargazers_count: 30 },
+      { full_name: "c", stargazers_count: "sin número" },
+    ],
+  };
+
+  test("extrae etiqueta y valor con rutas", () => {
+    expect(
+      chartSeries(data, {
+        path: "repositories",
+        labelPath: "full_name",
+        valuePath: "stargazers_count",
+      }),
+    ).toEqual([
+      { label: "a", value: 10 },
+      { label: "b", value: 30 },
+    ]);
+  });
+
+  test("sin array devuelve null", () => {
+    expect(chartSeries({ a: 1 }, { path: "a" })).toBeNull();
+    expect(chartSeries({ a: 1 })).toBeNull();
+  });
+
+  test("respeta el límite", () => {
+    expect(chartSeries(data, { path: "repositories", valuePath: "stargazers_count", limit: 1 })).toHaveLength(1);
+  });
+
+  test("acepta una plantilla de etiqueta", () => {
+    expect(
+      chartSeries(data, {
+        path: "repositories",
+        labelTemplate: "repo {{full_name}}",
+        valuePath: "stargazers_count",
+        limit: 1,
+      }),
+    ).toEqual([{ label: "repo a", value: 10 }]);
   });
 });
 

@@ -12,6 +12,7 @@ import type {
 } from "../api/composio";
 import {
   asText,
+  chartSeries,
   formatScalar,
   getByPath,
   isRecord,
@@ -159,7 +160,12 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
   }
   protected async loadListInner(force: boolean): Promise<void> {
     if (!this.valueEl) return;
-    const kind = this.config.type === "table" ? "table" : "list";
+    const kind =
+      this.config.type === "table"
+        ? "table"
+        : this.config.type === "chart"
+          ? "chart"
+          : "list";
     const tool = await this.getTool();
     if (isWriteTool(tool)) {
       this.valueEl.setText(`Los bloques \`${kind}\` solo admiten tools de lectura.`);
@@ -275,7 +281,19 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
       const display = `${prefix}${text}${suffix}`;
       const format = prop.format ?? "text";
 
-      if (format === "badge") {
+      if (format === "image") {
+        const src = safeHref(prop.hrefPath ? getByPath(data, prop.hrefPath) : raw);
+        if (src) {
+          const img = valueEl.createEl("img", { cls: "composio-image" });
+          img.src = src;
+          img.alt = prop.label || text;
+          img.loading = "lazy";
+          img.decoding = "async";
+          img.referrerPolicy = "no-referrer";
+        } else {
+          valueEl.setText(display);
+        }
+      } else if (format === "badge") {
         const badge = valueEl.createSpan({ text: display, cls: "composio-badge" });
         const color = prop.map?.[asText(raw)];
         if (color) badge.addClass(`is-${color}`);
@@ -366,7 +384,92 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
     at: number,
   ): void {
     if (this.config.type === "table") this.renderTableData(tool, result, at);
+    else if (this.config.type === "chart") this.renderChartData(tool, result, at);
     else this.renderListData(tool, result, at);
+  }
+  protected renderChartData(
+    tool: ComposioTool,
+    result: ComposioExecutionResult,
+    at: number,
+  ): void {
+    if (!this.valueEl) return;
+    this.valueEl.empty();
+    this.valueEl.removeClass("composio-block-error");
+
+    if (isExecutionFailed(result)) {
+      this.renderError(result.error || "La tool devolvió un error.");
+      return;
+    }
+
+    const data = result.data ?? result;
+    const points = chartSeries(data, {
+      path: this.config.path,
+      labelPath: this.config.labelPath,
+      labelTemplate: this.config.item,
+      valuePath: this.config.valuePath,
+      limit: this.config.limit,
+    });
+    if (points === null) {
+      this.renderError("La tool no devolvió una lista. Revisa `path`.");
+      return;
+    }
+    if (points.length === 0) {
+      this.valueEl.setText(this.config.empty ?? "Sin resultados.");
+    } else if (this.config.chartType === "line") {
+      const max = Math.max(...points.map((point) => point.value));
+      const min = Math.min(...points.map((point) => point.value));
+      const range = max - min || 1;
+      const step = points.length > 1 ? 100 / (points.length - 1) : 0;
+      const coords = points
+        .map((point, index) => {
+          const x = index * step;
+          const y = 28 - ((point.value - min) / range) * 26;
+          return `${x.toFixed(2)},${y.toFixed(2)}`;
+        })
+        .join(" ");
+      const svg = createSvg("svg");
+      svg.setAttribute("viewBox", "0 0 100 30");
+      svg.setAttribute("preserveAspectRatio", "none");
+      svg.addClass("composio-chart-line");
+      const polyline = createSvg("polyline");
+      polyline.setAttribute("points", coords);
+      polyline.setAttribute("fill", "none");
+      polyline.setAttribute("stroke", "currentColor");
+      polyline.setAttribute("stroke-width", "1.5");
+      svg.appendChild(polyline);
+      this.valueEl.appendChild(svg);
+      const labels = this.valueEl.createDiv({ cls: "composio-chart-labels" });
+      labels.createSpan({ text: points[0]?.label ?? "" });
+      labels.createSpan({ text: points[points.length - 1]?.label ?? "" });
+    } else {
+      const max = Math.max(...points.map((point) => point.value), 0);
+      const chart = this.valueEl.createDiv({ cls: "composio-chart" });
+      for (const point of points) {
+        const pct = max > 0 ? Math.max(0, (point.value / max) * 100) : 0;
+        const row = chart.createDiv({ cls: "composio-chart-row" });
+        row.createSpan({ text: point.label, cls: "composio-chart-name" });
+        const track = row.createSpan({ cls: "composio-chart-track" });
+        track.createSpan({
+          cls: "composio-chart-bar",
+          attr: { style: `width:${pct.toFixed(1)}%` },
+        });
+        row.createSpan({
+          text: formatScalar(point.value, {
+            format: "number",
+            decimals: this.config.decimals,
+          }),
+          cls: "composio-chart-num",
+        });
+      }
+    }
+
+    if (this.statusEl) {
+      this.statusEl.setText(
+        `${points.length} elementos · ${new Date(at).toLocaleTimeString("es-ES")}`,
+      );
+    }
+    if (this.config.id) this.plugin.setBlockValue(this.config.id, String(points.length));
+    this.valueEl.title = `${tool.slug} · ${points.length} elementos`;
   }
   protected renderTableData(
     tool: ComposioTool,
@@ -523,6 +626,14 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
       }
     } else if (format === "json") {
       this.valueEl.createEl("pre", { text: asText(raw) });
+    } else if (format === "relative" || format === "short" || format === "line") {
+      this.valueEl.setText(
+        formatScalar(raw, {
+          format,
+          prefix: this.config.prefix,
+          suffix: this.config.suffix,
+        }),
+      );
     } else {
       this.valueEl.setText(display);
     }
@@ -552,6 +663,32 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
     }
     if (this.statusEl) this.statusEl.setText("Error");
   }
+
+  protected createResultArea(root: HTMLElement): HTMLElement {
+    const wrap = root.createDiv({ cls: "composio-block-result-wrap" });
+    const resultEl = wrap.createEl("pre", { cls: "composio-block-result" });
+    resultEl.setText("");
+    const copy = wrap.createEl("button", {
+      text: "Copiar",
+      cls: "composio-block-copy",
+    });
+    copy.title = "Copiar resultado";
+    copy.onclick = () => {
+      const text = resultEl.textContent ?? "";
+      if (!text) return;
+      const done = (): void => {
+        new Notice("Resultado copiado.");
+      };
+      if (navigator.clipboard?.writeText) {
+        void navigator.clipboard
+          .writeText(text)
+          .then(done, () => new Notice("No se pudo copiar el resultado."));
+        return;
+      }
+      new Notice("No se pudo copiar el resultado.");
+    };
+    return resultEl;
+  }
   protected async renderButton(root: HTMLElement): Promise<void> {
     if (this.config.description) {
       root.createDiv({
@@ -561,8 +698,7 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
     }
 
     const actions = root.createDiv({ cls: "composio-block-actions" });
-    const resultEl = root.createEl("pre", { cls: "composio-block-result" });
-    resultEl.setText("");
+    const resultEl = this.createResultArea(root);
     const writeDisabled = await this.renderAction(actions, this.config, resultEl);
     if (writeDisabled) {
       root.createDiv({
@@ -588,8 +724,7 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
     }
 
     const actions = root.createDiv({ cls: "composio-block-actions" });
-    const resultEl = root.createEl("pre", { cls: "composio-block-result" });
-    resultEl.setText("");
+    const resultEl = this.createResultArea(root);
     let writeDisabled = false;
     for (const config of configs) {
       if (!config.tool) continue;
@@ -666,6 +801,10 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
         if (field.placeholder) number.placeholder = field.placeholder;
         if (field.default !== undefined) number.value = asText(field.default);
         input = number;
+      } else if (type === "date") {
+        const date = wrapper.createEl("input", { type: "date" });
+        if (field.default !== undefined) date.value = asText(field.default);
+        input = date;
       } else if (type === "checkbox") {
         const checkbox = wrapper.createEl("input", { type: "checkbox" });
         checkbox.checked = field.default === true;
@@ -685,8 +824,7 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
       text: this.config.submit || "Ejecutar",
       cls: "mod-cta",
     });
-    const resultEl = root.createEl("pre", { cls: "composio-block-result" });
-    resultEl.setText("");
+    const resultEl = this.createResultArea(root);
 
     submit.onclick = () => {
       void this.runForm(tool, write, fields, inputs, submit, resultEl);
@@ -843,8 +981,8 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
       }
       const pretty = JSON.stringify(result.data ?? result, null, 2);
       resultEl.removeClass("composio-block-error");
-      resultEl.setText(pretty);
       const mode = config.result ?? "inline";
+      resultEl.setText(mode === "notice" ? "" : pretty);
       if (mode === "notice" || mode === "both") {
         new Notice(
           config.successMessage || `Composio: ${tool.name || tool.slug} ejecutada.`,

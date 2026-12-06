@@ -9,7 +9,7 @@ tags:
 Parte de [[Bloques]].
 
 > [!summary] Estado de la documentación
-> Revisión contra `src/blocks/base.ts`, `values.ts`, `collections.ts`, `actions.ts` y `factory.ts` el 6 de diciembre de 2026. Los siete tipos y las variables están documentados; los ejemplos viven en las fichas de [[Herramientas]].
+> Revisión contra `src/blocks/base.ts`, `values.ts`, `collections.ts`, `actions.ts` y `factory.ts` el 6 de diciembre de 2026. Los ocho tipos y las variables están documentados; los ejemplos viven en las fichas de [[Herramientas]].
 
 ## Completado
 
@@ -17,11 +17,13 @@ Parte de [[Bloques]].
 - [[Inline]]: variante `composio:` en Live Preview y lectura.
 - [[Campos]]: `args`, rutas anidadas, `template`, `relative` y un ejemplo de repositorio.
 - [[Listas]]: `args`, ejemplo de issues filtrados, `path` opcional, límites y lista vacía.
+- [[Gráficos]]: `chart` en barras y línea, `labelPath`/`valuePath`, `item` como etiqueta y elementos no numéricos ignorados.
 - [[Tablas]]: `args`, `relative`, ejemplo de commits y tabla sin enlaces.
 - [[Botones]]: `description`, lectura, inserción, `result: notice`, `variant: danger` y encadenado con `{{value:id}}`.
 - [[Acciones]]: ejemplo mixto de lectura/escritura y campos propios de cada botón.
 - [[Formularios]]: `label`, `description`, tipos de campo, `default`, `result`, `insert`, `id` y confirmación de escritura.
 - [[Variables]]: alcance limitado a `args`, frontmatter, fecha, selección, variable desconocida y `value:id`.
+- [[Botones]], [[Acciones]] y [[Formularios]]: botón de copiar en el resultado y `result: notice` sin pintar en línea.
 
 ## Pendiente por nota
 
@@ -35,12 +37,10 @@ Parte de [[Bloques]].
 
 ## Tipos que faltan
 
-- **Botón de copiar** en resultados de `button`, `form` y `actions`: no es un tipo, pero falta en la UI.
-- **Gráfico** (`chart`: barras o línea) para arrays numéricos: esfuerzo medio; útil para estrellas, uso o cuotas.
 - **Timeline** para actividad con fechas: esfuerzo medio; `list` con subtítulo ya cubre casi todo.
 - **Pestañas/acordeón** para agrupar bloques: descartado por ahora; añade complejidad de estado.
 
 ## Prioridad sugerida
 
-1. Botón de copiar en resultados.
-2. Gráfico, solo si aparece un caso de uso claro.
+1. Argumentos en la variante inline, para consultar tools que necesitan `args` dentro de una frase.
+2. Timeline para actividad con fechas, solo si aparece un caso de uso claro.

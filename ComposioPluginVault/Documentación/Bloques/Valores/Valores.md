@@ -29,7 +29,7 @@ ttl: 60
 - `args`: argumentos de la tool; las cadenas resuelven variables.
 - `path`: ruta simple dentro de `result.data`: `login`, `data.login`, `[0].full_name`.
 - `template`: alternativa a `path`: `"{{name}} (@{{login}})"`.
-- `format`: `text`, `number`, `date`, `boolean`, `badge`, `link`, `image`, `list`, `json`.
+- `format`: `text`, `number`, `date`, `relative`, `boolean`, `badge`, `link`, `image`, `list`, `json`, `short` (7 caracteres) o `line` (primera línea).
 - `prefix` / `suffix`: texto alrededor del valor.
 - `decimals`: decimales para `number`.
 - `hrefPath`: URL para `link` e `image` cuando el valor no es la URL.
