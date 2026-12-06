@@ -87,6 +87,9 @@ views:
     filters:
       and:
         - note.estado == "sin integrar"
+    groupBy:
+      property: familia
+      direction: ASC
     order:
       - file.name
       - nombre
@@ -120,6 +123,20 @@ views:
       - estado
     sort:
       - property: estado
+        direction: ASC
+  - type: table
+    name: Lectura pendiente
+    filters:
+      and:
+        - note.tipo == "lectura"
+        - note.estado != "completado"
+    order:
+      - file.name
+      - nombre
+      - familia
+      - estado
+    sort:
+      - property: familia
         direction: ASC
   - type: table
     name: Por familia

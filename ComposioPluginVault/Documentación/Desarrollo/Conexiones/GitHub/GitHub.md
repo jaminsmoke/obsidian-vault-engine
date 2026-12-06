@@ -13,7 +13,7 @@ tags:
 ## Catálogo
 
 - [[Catálogo.base|Catálogo de tools]] — las 1.332 tools de GitHub, con tipo, familia y estado.
-- Vistas: `Catálogo`, `Progreso`, `Completadas`, `Pendientes`, `Parciales`, `Sin integrar`, `Escritura`, `Lectura` y `Por familia`.
+- Vistas: `Catálogo`, `Progreso`, `Completadas`, `Pendientes`, `Parciales`, `Sin integrar`, `Escritura`, `Lectura`, `Lectura pendiente` y `Por familia`.
 - Los estados se cambian arrastrando tarjetas en `Progreso`; la nota actualiza su frontmatter.
 
 ### Estados
@@ -53,7 +53,12 @@ Las fichas están en `Catálogo/`, una carpeta por familia y una nota por tool. 
 ## Actividad
 
 - [[GITHUB_LIST_NOTIFICATIONS_FOR_THE_AUTHENTICATED_USER|Notificaciones]] — `GITHUB_LIST_NOTIFICATIONS_FOR_THE_AUTHENTICATED_USER`: `table` sin enlace web.
-- [[GITHUB_SEARCH_REPOSITORIES|Búsqueda]] — `GITHUB_SEARCH_REPOSITORIES`: `list` fija y `form` de consulta.
+- [[GITHUB_SEARCH_REPOSITORIES|Repositorios]] — `list` fija y `form` de consulta.
+- [[GITHUB_SEARCH_CODE|Código]] — búsqueda de código con `q` y `repo:`.
+- [[GITHUB_SEARCH_USERS|Usuarios]] — búsqueda por login, seguidores o fecha de alta.
+- [[GITHUB_SEARCH_TOPICS|Topics]] — búsqueda de temas con enlace a GitHub.
+- [[GITHUB_SEARCH_LABELS|Etiquetas]] — búsqueda por `repository_id` y texto.
+- [[GITHUB_SEARCH_GITHUB_GRAPHQL|GraphQL]] — formulario para issues, repos, usuarios y discusiones.
 - [[GITHUB_LIST_RELEASES|Releases]] — `GITHUB_LIST_RELEASES`: `table` con etiqueta enlazada.
 
 ## Tools útiles

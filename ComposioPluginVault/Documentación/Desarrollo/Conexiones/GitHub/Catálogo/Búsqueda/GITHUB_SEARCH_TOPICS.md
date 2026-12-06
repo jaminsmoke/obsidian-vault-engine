@@ -6,9 +6,33 @@ slug: "GITHUB_SEARCH_TOPICS"
 nombre: "Search topics"
 familia: "Búsqueda"
 tipo: "lectura"
-estado: "sin integrar"
+estado: "completado"
 ---
 
 # Search topics
 
-Tool `GITHUB_SEARCH_TOPICS` · lectura · Búsqueda. Sin ficha todavía.
+Tool `GITHUB_SEARCH_TOPICS` · lectura · Búsqueda.
+
+## Ficha
+
+- **Bloques compatibles**: `list`, `table`, `value`, `form`
+- **Recomendado**: `list` con enlace a la página del topic
+- **Limitaciones**: `q` es obligatorio. Los resultados van en `items`; `name` es el identificador y `display_name` puede estar vacío.
+
+## Búsqueda fija
+
+```composio
+type: list
+tool: GITHUB_SEARCH_TOPICS
+path: items
+label: Topics
+item: "{{name}}"
+subtitle: "{{short_description}}"
+link: "https://github.com/topics/{{name}}"
+limit: 10
+empty: Sin topics.
+refresh: manual
+args:
+  q: obsidian
+  per_page: 10
+```

@@ -6,9 +6,33 @@ slug: "GITHUB_SEARCH_CODE"
 nombre: "Search code"
 familia: "Búsqueda"
 tipo: "lectura"
-estado: "sin integrar"
+estado: "completado"
 ---
 
 # Search code
 
-Tool `GITHUB_SEARCH_CODE` · lectura · Búsqueda. Sin ficha todavía.
+Tool `GITHUB_SEARCH_CODE` · lectura · Búsqueda.
+
+## Ficha
+
+- **Bloques compatibles**: `list`, `table`, `value`, `form`
+- **Recomendado**: `list` para una búsqueda fija; `form` para escribir la consulta
+- **Limitaciones**: `q` es obligatorio. Solo busca código indexado y archivos menores de 384 KB; los resultados van en `items`.
+
+## Búsqueda fija
+
+```composio
+type: list
+tool: GITHUB_SEARCH_CODE
+path: items
+label: Código del plugin
+item: "{{path}}"
+subtitle: "{{repository.full_name}}"
+link: "{{html_url}}"
+limit: 10
+empty: Sin resultados.
+refresh: manual
+args:
+  q: composio repo:jaminsmoke/obsidian-composio-tools
+  per_page: 10
+```
