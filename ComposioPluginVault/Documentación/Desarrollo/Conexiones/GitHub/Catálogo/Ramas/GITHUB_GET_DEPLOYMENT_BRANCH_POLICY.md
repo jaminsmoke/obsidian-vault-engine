@@ -53,3 +53,33 @@ args:
   environment_name: bot-approved
   branch_policy_id: 62938307
 ```
+
+## Ejemplo compatible
+
+Formulario alternativo para la misma tool.
+
+```composio
+type: form
+tool: GITHUB_GET_DEPLOYMENT_BRANCH_POLICY
+label: Formulario compatible
+description: Mismos argumentos que el ejemplo, con campos editables.
+submit: Ejecutar
+fields:
+- key: owner
+  label: Propietario
+  default: vercel
+  required: true
+- key: repo
+  label: Repositorio
+  default: next.js
+  required: true
+- key: environment_name
+  label: Entorno
+  default: bot-approved
+  required: true
+- key: branch_policy_id
+  label: ID de la política
+  type: number
+  default: 62938307
+  required: true
+```

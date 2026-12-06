@@ -53,3 +53,28 @@ args:
   repo: obsidian-composio-tools
   commit_sha: 4c761bf19e36eafdaed3d7fd9130062628cb42c0
 ```
+
+## Ejemplo compatible
+
+Formulario alternativo para la misma tool.
+
+```composio
+type: form
+tool: GITHUB_GET_COMMIT_OBJECT
+label: Formulario compatible
+description: Mismos argumentos que el ejemplo, con campos editables.
+submit: Ejecutar
+fields:
+- key: owner
+  label: Propietario
+  default: jaminsmoke
+  required: true
+- key: repo
+  label: Repositorio
+  default: obsidian-composio-tools
+  required: true
+- key: commit_sha
+  label: SHA del commit
+  default: 4c761bf19e36eafdaed3d7fd9130062628cb42c0
+  required: true
+```

@@ -50,3 +50,20 @@ fields:
     default: obsidian-composio-tools
     required: true
 ```
+
+## Ejemplo compatible
+
+Acción alternativa para la misma tool.
+
+```composio
+type: actions
+label: Acción compatible
+description: Ejecuta la tool desde un botón.
+buttons:
+- label: Ejecutar
+  tool: GITHUB_GET_THE_LAST_YEAR_OF_COMMIT_ACTIVITY
+  result: notice
+  args:
+    owner: jaminsmoke
+    repo: obsidian-composio-tools
+```

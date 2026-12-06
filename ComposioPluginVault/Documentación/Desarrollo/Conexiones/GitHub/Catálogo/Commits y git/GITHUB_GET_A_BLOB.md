@@ -53,3 +53,28 @@ args:
   repo: obsidian-composio-tools
   file_sha: be32c552fc92dbd5339e7538e9ba10e9c0177dce
 ```
+
+## Ejemplo compatible
+
+Formulario alternativo para la misma tool.
+
+```composio
+type: form
+tool: GITHUB_GET_A_BLOB
+label: Formulario compatible
+description: Mismos argumentos que el ejemplo, con campos editables.
+submit: Ejecutar
+fields:
+- key: owner
+  label: Propietario
+  default: jaminsmoke
+  required: true
+- key: repo
+  label: Repositorio
+  default: obsidian-composio-tools
+  required: true
+- key: file_sha
+  label: File sha
+  default: be32c552fc92dbd5339e7538e9ba10e9c0177dce
+  required: true
+```

@@ -54,3 +54,21 @@ fields:
     default: 4c761bf19e36eafdaed3d7fd9130062628cb42c0
     required: true
 ```
+
+## Ejemplo compatible
+
+Acción alternativa para la misma tool.
+
+```composio
+type: actions
+label: Acción compatible
+description: Ejecuta la tool desde un botón.
+buttons:
+- label: Ejecutar
+  tool: GITHUB_LIST_COMMIT_COMMENTS
+  result: notice
+  args:
+    owner: jaminsmoke
+    repo: obsidian-composio-tools
+    commit_sha: 146c59ccf7d6f39d7b0350ce2abbfd26e81fb35b
+```

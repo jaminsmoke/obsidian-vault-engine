@@ -95,3 +95,23 @@ fields:
 
 ---
 ← [[GitHub]] · [[GITHUB_GET_A_REPOSITORY|Repositorio]] →
+
+## Ejemplo compatible
+
+Acción alternativa para la misma tool.
+
+```composio
+type: actions
+label: Acción compatible
+description: Ejecuta la tool desde un botón.
+buttons:
+- label: Ejecutar
+  tool: GITHUB_CREATE_AN_ISSUE
+  result: notice
+  args:
+    owner: jaminsmoke
+    repo: Freemings
+    title: '{{title}}'
+    body: '{{selection}}'
+  confirm: true
+```

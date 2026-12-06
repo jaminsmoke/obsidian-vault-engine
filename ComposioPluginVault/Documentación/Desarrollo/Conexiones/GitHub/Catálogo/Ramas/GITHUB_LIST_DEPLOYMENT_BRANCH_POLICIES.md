@@ -56,3 +56,30 @@ args:
   environment_name: bot-approved
   per_page: 20
 ```
+
+## Ejemplo compatible
+
+Formulario alternativo para la misma tool.
+
+```composio
+type: form
+tool: GITHUB_LIST_DEPLOYMENT_BRANCH_POLICIES
+label: Formulario compatible
+description: Mismos argumentos que el ejemplo, con campos editables.
+submit: Ejecutar
+fields:
+- key: owner
+  label: Propietario
+  default: vercel
+  required: true
+- key: repo
+  label: Repositorio
+  default: next.js
+  required: true
+- key: environment_name
+  label: Entorno
+  default: bot-approved
+  required: true
+args:
+  per_page: 20
+```

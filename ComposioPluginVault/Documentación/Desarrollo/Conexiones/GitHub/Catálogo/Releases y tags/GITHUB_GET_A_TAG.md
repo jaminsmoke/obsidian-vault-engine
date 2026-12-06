@@ -54,3 +54,28 @@ args:
   repo: git
   tag_sha: 4ec4435df758668055cc904ef64c275bc8d1089b
 ```
+
+## Ejemplo compatible
+
+Formulario alternativo para la misma tool.
+
+```composio
+type: form
+tool: GITHUB_GET_A_TAG
+label: Formulario compatible
+description: Mismos argumentos que el ejemplo, con campos editables.
+submit: Ejecutar
+fields:
+- key: owner
+  label: Propietario
+  default: git
+  required: true
+- key: repo
+  label: Repositorio
+  default: git
+  required: true
+- key: tag_sha
+  label: Tag sha
+  default: 4ec4435df758668055cc904ef64c275bc8d1089b
+  required: true
+```

@@ -60,3 +60,20 @@ fields:
     type: number
     default: 5
 ```
+
+## Ejemplo compatible
+
+Acción alternativa para la misma tool.
+
+```composio
+type: actions
+label: Acción compatible
+description: Ejecuta la tool desde un botón.
+buttons:
+- label: Ejecutar
+  tool: GITHUB_SEARCH_GITHUB_GRAPHQL
+  result: notice
+  args:
+    query: ''
+    type: ''
+```

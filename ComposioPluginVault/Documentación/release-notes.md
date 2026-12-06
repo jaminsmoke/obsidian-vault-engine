@@ -2,6 +2,12 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.6
+
+- Las 60 fichas completadas incorporan un ejemplo del bloque compatible además del recomendado: 34 formularios, 25 acciones y 1 `fields`.
+- Cada ejemplo compatible usa la misma tool y argumentos que el ejemplo principal; los formularios permiten editar los campos obligatorios y las acciones ejecutan desde un botón.
+- Sin cambios en el código del plugin; 76 pruebas.
+
 ## 0.4.5
 
 - Las 60 fichas completadas del catálogo de GitHub incorporan `bloque_recomendado`, `bloque_compatible` y `bloque_incompatible` como propiedades de lista, además del contenido existente.

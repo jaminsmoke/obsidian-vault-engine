@@ -119,3 +119,24 @@ args:
 
 > [!note] Permiso
 > El botón está desactivado hasta activar **Permitir acciones de escritura** en Ajustes → Composio Tools. Al pulsarlo, pide confirmación antes de crear el issue.
+
+## Ejemplo compatible
+
+Formulario alternativo para la misma tool.
+
+```composio
+type: form
+tool: GITHUB_GET_A_REPOSITORY
+label: Formulario compatible
+description: Mismos argumentos que el ejemplo, con campos editables.
+submit: Ejecutar
+fields:
+- key: owner
+  label: Propietario
+  default: jaminsmoke
+  required: true
+- key: repo
+  label: Repositorio
+  default: Freemings
+  required: true
+```

@@ -63,3 +63,29 @@ args:
 ```
 
 El comentario base se crea desde [[GITHUB_CREATE_AN_ISSUE_COMMENT|Comentario]].
+
+## Ejemplo compatible
+
+Formulario alternativo para la misma tool.
+
+```composio
+type: form
+tool: GITHUB_DELETE_ISSUE_COMMENT
+label: Formulario compatible
+description: Mismos argumentos que el ejemplo, con campos editables.
+submit: Ejecutar
+fields:
+- key: owner
+  label: Propietario
+  default: jaminsmoke
+  required: true
+- key: repo
+  label: Repositorio
+  default: Freemings
+  required: true
+- key: comment_id
+  label: ID del comentario
+  type: number
+  default: 1
+  required: true
+```

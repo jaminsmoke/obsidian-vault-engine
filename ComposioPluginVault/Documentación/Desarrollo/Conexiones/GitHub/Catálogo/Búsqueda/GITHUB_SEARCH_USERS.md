@@ -50,3 +50,23 @@ args:
   sort: followers
   per_page: 10
 ```
+
+## Ejemplo compatible
+
+Formulario alternativo para la misma tool.
+
+```composio
+type: form
+tool: GITHUB_SEARCH_USERS
+label: Formulario compatible
+description: Mismos argumentos que el ejemplo, con campos editables.
+submit: Ejecutar
+fields:
+- key: q
+  label: Consulta
+  default: jaminsmoke
+  required: true
+args:
+  sort: followers
+  per_page: 10
+```

@@ -54,3 +54,27 @@ args:
   q: bug
   per_page: 10
 ```
+
+## Ejemplo compatible
+
+Formulario alternativo para la misma tool.
+
+```composio
+type: form
+tool: GITHUB_SEARCH_LABELS
+label: Formulario compatible
+description: Mismos argumentos que el ejemplo, con campos editables.
+submit: Ejecutar
+fields:
+- key: repository_id
+  label: Repository id
+  type: number
+  default: 1480195604
+  required: true
+- key: q
+  label: Consulta
+  default: bug
+  required: true
+args:
+  per_page: 10
+```

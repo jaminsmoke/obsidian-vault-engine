@@ -84,3 +84,21 @@ fields:
 args:
   per_page: 3
 ```
+
+## Ejemplo compatible
+
+Acción alternativa para la misma tool.
+
+```composio
+type: actions
+label: Acción compatible
+description: Ejecuta la tool desde un botón.
+buttons:
+- label: Ejecutar
+  tool: GITHUB_SEARCH_REPOSITORIES
+  result: notice
+  args:
+    q: obsidian
+    sort: stars
+    per_page: 5
+```

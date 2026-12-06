@@ -71,3 +71,26 @@ args:
 ```
 
 Si un repo no tiene Actions, la tool devuelve la lista vacía y se muestra el texto de `empty`.
+
+## Ejemplo compatible
+
+Formulario alternativo para la misma tool.
+
+```composio
+type: form
+tool: GITHUB_LIST_WORKFLOW_RUNS_FOR_A_REPOSITORY
+label: Formulario compatible
+description: Mismos argumentos que el ejemplo, con campos editables.
+submit: Ejecutar
+fields:
+- key: owner
+  label: Propietario
+  default: jaminsmoke
+  required: true
+- key: repo
+  label: Repositorio
+  default: Freemings
+  required: true
+args:
+  per_page: 10
+```

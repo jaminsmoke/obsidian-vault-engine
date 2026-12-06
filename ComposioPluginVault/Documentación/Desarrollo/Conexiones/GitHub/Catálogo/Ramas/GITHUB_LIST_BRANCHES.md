@@ -65,3 +65,26 @@ args:
 ```
 
 `protected` es booleano y se traduce con `format: boolean`.
+
+## Ejemplo compatible
+
+Formulario alternativo para la misma tool.
+
+```composio
+type: form
+tool: GITHUB_LIST_BRANCHES
+label: Formulario compatible
+description: Mismos argumentos que el ejemplo, con campos editables.
+submit: Ejecutar
+fields:
+- key: owner
+  label: Propietario
+  default: jaminsmoke
+  required: true
+- key: repo
+  label: Repositorio
+  default: Freemings
+  required: true
+args:
+  per_page: 20
+```

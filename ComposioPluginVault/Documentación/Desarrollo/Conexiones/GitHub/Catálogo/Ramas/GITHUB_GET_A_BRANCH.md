@@ -53,3 +53,28 @@ args:
   repo: obsidian-composio-tools
   branch: main
 ```
+
+## Ejemplo compatible
+
+Formulario alternativo para la misma tool.
+
+```composio
+type: form
+tool: GITHUB_GET_A_BRANCH
+label: Formulario compatible
+description: Mismos argumentos que el ejemplo, con campos editables.
+submit: Ejecutar
+fields:
+- key: owner
+  label: Propietario
+  default: jaminsmoke
+  required: true
+- key: repo
+  label: Repositorio
+  default: obsidian-composio-tools
+  required: true
+- key: branch
+  label: Rama
+  default: main
+  required: true
+```

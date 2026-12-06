@@ -56,3 +56,28 @@ args:
   repo: obsidian-composio-tools
   basehead: 0.4.1...0.4.3
 ```
+
+## Ejemplo compatible
+
+Formulario alternativo para la misma tool.
+
+```composio
+type: form
+tool: GITHUB_COMPARE_TWO_COMMITS
+label: Formulario compatible
+description: Mismos argumentos que el ejemplo, con campos editables.
+submit: Ejecutar
+fields:
+- key: owner
+  label: Propietario
+  default: jaminsmoke
+  required: true
+- key: repo
+  label: Repositorio
+  default: obsidian-composio-tools
+  required: true
+- key: basehead
+  label: Basehead
+  default: 0.4.1...0.4.3
+  required: true
+```

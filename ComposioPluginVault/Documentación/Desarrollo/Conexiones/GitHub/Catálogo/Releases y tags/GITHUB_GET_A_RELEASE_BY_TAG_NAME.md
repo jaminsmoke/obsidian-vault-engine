@@ -57,3 +57,28 @@ args:
   repo: obsidian-composio-tools
   tag: 0.4.1
 ```
+
+## Ejemplo compatible
+
+Formulario alternativo para la misma tool.
+
+```composio
+type: form
+tool: GITHUB_GET_A_RELEASE_BY_TAG_NAME
+label: Formulario compatible
+description: Mismos argumentos que el ejemplo, con campos editables.
+submit: Ejecutar
+fields:
+- key: owner
+  label: Propietario
+  default: jaminsmoke
+  required: true
+- key: repo
+  label: Repositorio
+  default: obsidian-composio-tools
+  required: true
+- key: tag
+  label: Etiqueta
+  default: 0.4.1
+  required: true
+```

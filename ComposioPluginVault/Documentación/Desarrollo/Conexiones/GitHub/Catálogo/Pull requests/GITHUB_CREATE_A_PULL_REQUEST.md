@@ -72,3 +72,23 @@ args:
 
 > [!warning] Escritura
 > Requiere **Permitir acciones de escritura** y pide confirmación con los argumentos antes de llamar a la tool.
+
+## Ejemplo compatible
+
+Acción alternativa para la misma tool.
+
+```composio
+type: actions
+label: Acción compatible
+description: Ejecuta la tool desde un botón.
+buttons:
+- label: Ejecutar
+  tool: GITHUB_CREATE_A_PULL_REQUEST
+  result: notice
+  args:
+    owner: jaminsmoke
+    repo: Freemings
+    head: ''
+    base: ''
+  confirm: true
+```

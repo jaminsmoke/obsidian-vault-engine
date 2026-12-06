@@ -134,3 +134,23 @@ args:
 
 ---
 ← [[GitHub]] · [[GITHUB_LIST_REPOSITORY_ISSUES|Issues]] · [[GITHUB_LIST_PULL_REQUESTS|Pull requests]] →
+
+## Ejemplo compatible
+
+Acción alternativa para la misma tool.
+
+```composio
+type: actions
+label: Acción compatible
+description: Ejecuta la tool desde un botón.
+buttons:
+- label: Ejecutar
+  tool: GITHUB_CREATE_AN_ISSUE_COMMENT
+  result: notice
+  args:
+    owner: jaminsmoke
+    repo: obsidian-composio-tools
+    issue_number: ''
+    body: ''
+  confirm: true
+```

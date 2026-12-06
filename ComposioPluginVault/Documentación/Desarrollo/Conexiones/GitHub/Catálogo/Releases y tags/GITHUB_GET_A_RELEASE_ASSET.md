@@ -60,3 +60,29 @@ args:
   repo: obsidian-composio-tools
   asset_id: 842339744
 ```
+
+## Ejemplo compatible
+
+Formulario alternativo para la misma tool.
+
+```composio
+type: form
+tool: GITHUB_GET_A_RELEASE_ASSET
+label: Formulario compatible
+description: Mismos argumentos que el ejemplo, con campos editables.
+submit: Ejecutar
+fields:
+- key: owner
+  label: Propietario
+  default: jaminsmoke
+  required: true
+- key: repo
+  label: Repositorio
+  default: obsidian-composio-tools
+  required: true
+- key: asset_id
+  label: Asset id
+  type: number
+  default: 842339744
+  required: true
+```

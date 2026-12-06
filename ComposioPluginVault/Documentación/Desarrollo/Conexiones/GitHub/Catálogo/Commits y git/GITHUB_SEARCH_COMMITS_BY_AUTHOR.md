@@ -60,3 +60,19 @@ fields:
       - asc
     default: desc
 ```
+
+## Ejemplo compatible
+
+Acción alternativa para la misma tool.
+
+```composio
+type: actions
+label: Acción compatible
+description: Ejecuta la tool desde un botón.
+buttons:
+- label: Ejecutar
+  tool: GITHUB_SEARCH_COMMITS_BY_AUTHOR
+  result: notice
+  args:
+    q: ''
+```

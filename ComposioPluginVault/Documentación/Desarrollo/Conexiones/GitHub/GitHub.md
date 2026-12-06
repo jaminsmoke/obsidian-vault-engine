@@ -30,7 +30,7 @@ Cada ficha completada declara tres propiedades de lista:
 - `bloque_compatible`: los tipos que pueden usarse con esa tool, incluidos los recomendados. `value`, `form`, `button` y `actions` son universales; los de colección dependen de la forma de la respuesta.
 - `bloque_incompatible`: los tipos que no encajan; no llevan ejemplo.
 
-Los ejemplos se ordenan primero por los bloques recomendados. Las fichas parciales quedan sin estas propiedades hasta que tengan un ejemplo propio.
+Los ejemplos se ordenan primero por los bloques recomendados y después por un ejemplo compatible. Las fichas parciales quedan sin estas propiedades hasta que tengan un ejemplo propio.
 
 ## Herramientas
 

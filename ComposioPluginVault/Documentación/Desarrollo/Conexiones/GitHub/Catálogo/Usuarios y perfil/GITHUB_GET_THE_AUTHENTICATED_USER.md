@@ -116,3 +116,22 @@ buttons:
     tool: GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER
     result: inline
 ```
+
+## Ejemplo compatible
+
+Campos del perfil en formato de filas.
+
+```composio
+type: fields
+tool: GITHUB_GET_THE_AUTHENTICATED_USER
+label: Perfil en filas
+refresh: manual
+props:
+  - path: login
+    label: Login
+  - path: name
+    label: Nombre
+  - path: public_repos
+    label: Repos públicos
+    format: number
+```

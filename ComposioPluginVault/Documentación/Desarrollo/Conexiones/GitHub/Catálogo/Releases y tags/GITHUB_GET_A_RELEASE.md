@@ -60,3 +60,29 @@ args:
   repo: obsidian-composio-tools
   release_id: 471490723
 ```
+
+## Ejemplo compatible
+
+Formulario alternativo para la misma tool.
+
+```composio
+type: form
+tool: GITHUB_GET_A_RELEASE
+label: Formulario compatible
+description: Mismos argumentos que el ejemplo, con campos editables.
+submit: Ejecutar
+fields:
+- key: owner
+  label: Propietario
+  default: jaminsmoke
+  required: true
+- key: repo
+  label: Repositorio
+  default: obsidian-composio-tools
+  required: true
+- key: release_id
+  label: ID de la release
+  type: number
+  default: 471490723
+  required: true
+```

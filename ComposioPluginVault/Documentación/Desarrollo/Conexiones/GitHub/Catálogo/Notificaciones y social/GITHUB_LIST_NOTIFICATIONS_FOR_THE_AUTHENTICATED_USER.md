@@ -66,3 +66,17 @@ args:
 ```
 
 El enlace `subject.url` es la URL de la API, no la web; por eso la tabla no enlaza.
+
+## Ejemplo compatible
+
+Acción alternativa para la misma tool.
+
+```composio
+type: actions
+label: Acción compatible
+description: Ejecuta la tool desde un botón.
+buttons:
+  - label: Ejecutar
+    tool: GITHUB_LIST_NOTIFICATIONS_FOR_THE_AUTHENTICATED_USER
+    result: notice
+```

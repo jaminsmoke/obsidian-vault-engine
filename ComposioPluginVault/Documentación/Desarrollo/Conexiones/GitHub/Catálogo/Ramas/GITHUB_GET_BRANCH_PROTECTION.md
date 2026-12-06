@@ -54,3 +54,21 @@ fields:
     default: main
     required: true
 ```
+
+## Ejemplo compatible
+
+Acción alternativa para la misma tool.
+
+```composio
+type: actions
+label: Acción compatible
+description: Ejecuta la tool desde un botón.
+buttons:
+- label: Ejecutar
+  tool: GITHUB_GET_BRANCH_PROTECTION
+  result: notice
+  args:
+    owner: jaminsmoke
+    repo: obsidian-composio-tools
+    branch: main
+```

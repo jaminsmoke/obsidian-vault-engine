@@ -43,4 +43,18 @@ empty: Sin issues asignados.
 refresh: manual
 ```
 
+## Ejemplo compatible
+
+Acción alternativa para la misma tool.
+
+```composio
+type: actions
+label: Acción compatible
+description: Ejecuta la tool desde un botón.
+buttons:
+  - label: Ejecutar
+    tool: GITHUB_LIST_ISSUES_ASSIGNED_TO_THE_AUTHENTICATED_USER
+    result: notice
+```
+
 Relacionado: [[GITHUB_LIST_REPOSITORY_ISSUES|Issues de un repositorio]].

@@ -73,3 +73,27 @@ args:
 ```
 
 Para comentar en un PR, usa [[GITHUB_CREATE_AN_ISSUE_COMMENT|Comentario]].
+
+## Ejemplo compatible
+
+Formulario alternativo para la misma tool.
+
+```composio
+type: form
+tool: GITHUB_LIST_PULL_REQUESTS
+label: Formulario compatible
+description: Mismos argumentos que el ejemplo, con campos editables.
+submit: Ejecutar
+fields:
+- key: owner
+  label: Propietario
+  default: jaminsmoke
+  required: true
+- key: repo
+  label: Repositorio
+  default: Freemings
+  required: true
+args:
+  state: all
+  per_page: 10
+```

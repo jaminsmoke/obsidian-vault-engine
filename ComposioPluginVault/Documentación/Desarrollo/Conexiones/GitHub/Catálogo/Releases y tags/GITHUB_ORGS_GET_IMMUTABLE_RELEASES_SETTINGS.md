@@ -43,3 +43,20 @@ refresh: manual
 args:
   org: SiberIA-Solutions
 ```
+
+## Ejemplo compatible
+
+Formulario alternativo para la misma tool.
+
+```composio
+type: form
+tool: GITHUB_ORGS_GET_IMMUTABLE_RELEASES_SETTINGS
+label: Formulario compatible
+description: Mismos argumentos que el ejemplo, con campos editables.
+submit: Ejecutar
+fields:
+- key: org
+  label: Org
+  default: SiberIA-Solutions
+  required: true
+```

@@ -49,3 +49,22 @@ args:
   q: composio repo:jaminsmoke/obsidian-composio-tools
   per_page: 10
 ```
+
+## Ejemplo compatible
+
+Formulario alternativo para la misma tool.
+
+```composio
+type: form
+tool: GITHUB_SEARCH_CODE
+label: Formulario compatible
+description: Mismos argumentos que el ejemplo, con campos editables.
+submit: Ejecutar
+fields:
+- key: q
+  label: Consulta
+  default: composio repo:jaminsmoke/obsidian-composio-tools
+  required: true
+args:
+  per_page: 10
+```
