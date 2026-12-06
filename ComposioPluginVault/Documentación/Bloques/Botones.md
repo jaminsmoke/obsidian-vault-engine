@@ -15,6 +15,7 @@ Parte de [[Bloques]].
 type: button
 tool: GITHUB_CREATE_AN_ISSUE
 label: Crear issue desde esta nota
+description: Abre un issue en el repositorio con el título de la nota.
 confirm: true
 variant: primary
 args:
@@ -28,22 +29,71 @@ args:
 
 - `tool`: slug de la tool.
 - `label`: texto del botón.
-- `args`: argumentos; las cadenas resuelven variables.
+- `description`: texto bajo el botón y tooltip.
+- `args`: argumentos; las cadenas resuelven [[Variables]].
 - `confirm`: pide confirmación antes de ejecutar; por defecto en escritura.
-- `variant`: `primary` o `danger`.
+- `variant`: `primary` o `danger`. El resto de valores usa el botón principal.
 - `result`: `inline`, `notice` o `both`.
-- `successMessage`: aviso personalizado.
+- `successMessage`: aviso personalizado para `notice`/`both`.
 - `id`: guarda el resultado para `{{value:id}}`.
-
-## Insertar en la nota
-
-- `insert: cursor` — pega el resultado donde esté el cursor de la nota activa.
-- `insert: end` — lo añade al final de la nota del bloque.
+- `insert`: `cursor` o `end`.
 - `insertFormat`: `json` (bloque de código, por defecto) o `text`.
+
+## Botón de lectura
+
+No necesita permiso de escritura. El resultado se queda en la tarjeta.
+
+```composio
+type: button
+tool: GITHUB_GET_THE_AUTHENTICATED_USER
+label: Actualizar perfil
+description: Consulta el perfil autenticado.
+result: inline
+```
+
+## Insertar el resultado
+
+`insert: end` añade el resultado al final de la nota del bloque; `insert: cursor` lo pega donde esté el cursor de la nota activa. Con `result: notice` además muestra un aviso.
+
+```composio
+type: button
+tool: GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER
+label: Insertar repos al final
+result: notice
+successMessage: Repositorios insertados.
+insert: end
+insertFormat: json
+```
+
+## Encadenar valores
+
+Un botón con `id` guarda su resultado; otro puede usarlo en `args` con `{{value:id}}`. Sirve para encadenar lectura y escritura sin copiar datos a mano.
+
+```composio
+type: button
+tool: GITHUB_GET_THE_AUTHENTICATED_USER
+label: Guardar mi perfil
+id: perfil
+result: notice
+successMessage: Perfil guardado en memoria.
+```
+
+```composio
+type: button
+tool: GITHUB_CREATE_AN_ISSUE
+label: Crear issue con mi perfil
+confirm: true
+args:
+  owner: jaminsmoke
+  repo: freemings
+  title: Datos de mi perfil
+  body: "{{value:perfil}}"
+```
 
 ## Escritura
 
-Las tools con `createHint`, `updateHint` o `destructiveHint` están bloqueadas hasta activar **Permitir acciones de escritura** en Ajustes. Aun así, el bloque pide confirmación salvo que pongas `confirm: false`.
+Las tools con `createHint`, `updateHint` o `destructiveHint` están bloqueadas hasta activar **Permitir acciones de escritura** en Ajustes. Aun así, el bloque pide confirmación salvo que pongas `confirm: false`. Usa `variant: danger` para acciones destructivas.
 
 ---
+
 ← [[Tablas]] · [[Bloques]] · [[Acciones]] →

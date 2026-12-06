@@ -35,6 +35,14 @@ ttl: 300
 
 Conectado como `composio: tool=GITHUB_GET_THE_AUTHENTICATED_USER path=avatar_url format=image width=24 height=24` JaminSmoke.
 
+## Perfil completo
+
+Avatar, nombre, usuario y bio en una sola ficha, sin bloques alrededor:
+
+`composio: tool=GITHUB_GET_THE_AUTHENTICATED_USER path=avatar_url format=image width=40 height=40` **`composio: tool=GITHUB_GET_THE_AUTHENTICATED_USER path=name`** · @`composio: tool=GITHUB_GET_THE_AUTHENTICATED_USER path=login`
+
+`composio: tool=GITHUB_GET_THE_AUTHENTICATED_USER path=bio`
+
 Nombre:
 
 ```composio

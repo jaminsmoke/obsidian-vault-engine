@@ -7,6 +7,7 @@ import type {
   ComposioToolkitStatus,
 } from "./api/composio";
 import { ComposioBlock } from "./blocks/renderer";
+import { createInlineEditorExtension } from "./blocks/inline-editor";
 import { formatScalar, getByPath, isWriteTool, safeHref } from "./blocks/helpers";
 import { ConnectModal } from "./ui/modals";
 import { errorMessage } from "./lib/errors";
@@ -75,6 +76,8 @@ export default class ComposioToolsPlugin extends Plugin {
       const child = new ComposioBlock(el, this, ctx, source);
       ctx.addChild(child);
     });
+
+    this.registerEditorExtension(createInlineEditorExtension(this));
 
     this.registerMarkdownPostProcessor((element) => {
       const processInline = (): void => {
@@ -151,7 +154,7 @@ export default class ComposioToolsPlugin extends Plugin {
   }
 
   /** Variante `composio:` en código inline; solo lecturas simples y sin args. */
-  private async renderInline(el: HTMLElement, source: string): Promise<void> {
+  async renderInline(el: HTMLElement, source: string): Promise<void> {
     const config = this.parseInlineConfig(source);
     if (!config.tool) {
       el.setText("Falta tool= en el bloque inline.");
@@ -179,6 +182,7 @@ export default class ComposioToolsPlugin extends Plugin {
       if (config.format === "image") {
         const src = safeHref(getByPath(data, config.path));
         if (!src) throw new Error("La ruta no contiene una URL de imagen.");
+        el.empty();
         const img = el.createEl("img", { cls: "composio-inline-image" });
         img.src = src;
         img.alt = tool.name || tool.slug;
