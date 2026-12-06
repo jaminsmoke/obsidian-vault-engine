@@ -14,7 +14,7 @@ tags:
 
 ## Cómo se organiza
 
-- Una carpeta por app: `Documentación/Herramientas/<App>/`.
+- Una carpeta por app: `Documentación/Desarrollo/Herramientas/<App>/`.
 - Dentro, una carpeta por familia: `Usuario/`, `Repositorios/`, `Revisión/`, `Acciones/`, `Actividad/`.
 - `<App>.md` es el índice de familias y enlaza sus fichas.
 - Cada ficha es un ejemplo completo: YAML `composio` listo para copiar, no solo la referencia de la tool.
@@ -36,6 +36,6 @@ tags:
 
 ## Añadir una app
 
-1. Crea `Documentación/Herramientas/<App>/<App>.md` como índice de familias.
+1. Crea `Documentación/Desarrollo/Herramientas/<App>/<App>.md` como índice de familias.
 2. Crea carpetas por familia y una ficha por tool o conjunto de tools afines, con ejemplo completo.
 3. Enlázala desde esta página.

@@ -17,7 +17,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `list` con enlace y subtítulo de estado
 - **Limitaciones**: Solo lectura. La lista va en `issues`; `list`/`table` exigen un array en `path`. Para un repo concreto, `GITHUB_LIST_REPOSITORY_ISSUES` necesita `owner`/`repo` en `args` (en inline, `args.owner=` y `args.repo=`).
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
 
 ## Issues asignados a mí
 

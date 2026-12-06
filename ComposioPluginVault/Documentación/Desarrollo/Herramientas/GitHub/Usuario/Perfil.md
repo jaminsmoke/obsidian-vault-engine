@@ -10,7 +10,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `value` para un dato, `fields` para varios, inline para una frase
 - **Limitaciones**: Solo lectura en los ejemplos de datos. No necesita `args`, así que inline funciona. La bio puede estar vacía y entonces no se pinta.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
 
 
 Valor dinámico desde GitHub:

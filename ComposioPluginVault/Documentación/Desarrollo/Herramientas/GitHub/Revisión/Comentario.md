@@ -17,7 +17,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `form` con `owner`, `repo` e `issue_number` fijos y el cuerpo editable
 - **Limitaciones**: Escritura: permiso global más confirmación con los argumentos. `issue_number` es un número entero y sirve tanto para issues como para pull requests.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
 
 ## Comentar con un formulario
 

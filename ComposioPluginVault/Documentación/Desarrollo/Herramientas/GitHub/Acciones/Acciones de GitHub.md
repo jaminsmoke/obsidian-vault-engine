@@ -10,7 +10,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `actions` para agrupar botones de lectura en una fila
 - **Limitaciones**: Cada botón hereda las reglas de su tool: lectura en `value`/`list`, escritura solo con permiso y confirmación. Un botón de escritura desactivado no bloquea los demás.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
 
 
 ```composio

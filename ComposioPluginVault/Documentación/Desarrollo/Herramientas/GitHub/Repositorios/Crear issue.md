@@ -17,7 +17,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `button` con variables de nota, `form` cuando los campos se rellenan
 - **Limitaciones**: Escritura: permiso global más confirmación con los argumentos. `owner` y `repo` van en `args`; en el formulario pueden ir como `default`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
 
 ## Con variables de la nota
 

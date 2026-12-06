@@ -37,7 +37,7 @@ Datos para [community.obsidian.md](https://community.obsidian.md/). El alta se h
 - Comandos sin el id del plugin.
 - Solo se llama a `backend.composio.dev`; sin telemetría ni `eval`.
 - Release con tag = versión y assets `main.js`, `manifest.json`, `styles.css` (y `versions.json`).
-- Capturas reales en `Documentación/images/`.
+- Capturas reales en `Documentación/Desarrollo/images/`.
 
 ## Alta realizada
 

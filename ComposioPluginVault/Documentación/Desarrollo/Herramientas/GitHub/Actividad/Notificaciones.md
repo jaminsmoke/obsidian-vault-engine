@@ -17,7 +17,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `table` sin enlace
 - **Limitaciones**: `subject.url` es la URL de la API, no la web, por eso no se enlaza. La lista va en `notifications`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
 
 
 ```composio

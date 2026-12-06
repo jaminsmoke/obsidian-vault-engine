@@ -112,6 +112,10 @@ args:
 - Escritura protegida por permiso global y confirmación.
 - API key cifrada con `safeStorage` (DPAPI en Windows).
 
+## Paneles
+
+- [[Issues de GitHub]] — ver y crear issues del repositorio.
+
 ## Documentación
 
 - [[Documentación]] — índice de uso, bloques, desarrollo y seguridad.

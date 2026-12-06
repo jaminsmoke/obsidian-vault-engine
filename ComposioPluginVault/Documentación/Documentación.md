@@ -21,11 +21,15 @@ tags:
 - [[Seguridad]] — claves, `data.json`, MCP y rotación.
 - [[Agents]] — CLI primero y MCP como alternativa.
 
+## Paneles
+
+- [[Issues de GitHub]] — panel de trabajo con issues de un repositorio.
+
 ## Repositorio
 
 - [[comunidad|Ficha del catálogo]] — datos y textos para community.obsidian.md.
 - [[release-notes|Notas de release]] — changelog publicado en GitHub.
-- Capturas en `images/`.
+- Capturas en `Desarrollo/images/`.
 
 ## Fuera de la bóveda
 

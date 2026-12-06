@@ -41,3 +41,9 @@ El plugin está instalado en las dos. La key cifrada se copió con la bóveda; f
 - Conexión: `POST /tool_router/session/{id}/link`.
 - Cuentas: `GET /connected_accounts`.
 
+## Documentación de desarrollo
+
+- `Documentación/Desarrollo/Bloques/` — tipos de bloque, variables y revisión.
+- `Documentación/Desarrollo/Herramientas/` — fichas de tools por app.
+- `Documentación/Desarrollo/images/` — capturas usadas en la documentación.
+- `Paneles/` — páginas funcionales que usan los bloques, fuera de la documentación.

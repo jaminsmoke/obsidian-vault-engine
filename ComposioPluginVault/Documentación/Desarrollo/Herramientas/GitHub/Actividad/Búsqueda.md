@@ -17,7 +17,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `list` para resultados fijos y `form` cuando la consulta se escribe
 - **Limitaciones**: `q` es obligatorio y va en `args` o en el formulario. El `form` de lectura devuelve JSON; para una lista formateada, usa `list` con `args`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
 
 
 ## Búsqueda fija
