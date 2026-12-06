@@ -20,7 +20,7 @@ Parte de [[GitHub]].
 ## Ficha
 
 - **Estado**: parcial, pendiente de un recurso o permiso
-- **Limitación**: 403 `You must be an org admin or have the actions policies fine-grained permission`: el token no administra `SiberIA-Solutions`.
+- **Limitación**: 403 `You must be an org admin or have the actions policies fine-grained permission`: la cuenta es administradora de `SiberIA-Solutions`, pero la conexión no incluye el permiso `admin:org` que exige el endpoint.
 
 ## Pendiente
 

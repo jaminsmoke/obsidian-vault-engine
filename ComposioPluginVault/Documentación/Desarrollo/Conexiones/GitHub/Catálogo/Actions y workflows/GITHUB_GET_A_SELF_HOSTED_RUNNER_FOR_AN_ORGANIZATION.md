@@ -20,7 +20,7 @@ Parte de [[GitHub]].
 ## Ficha
 
 - **Estado**: parcial, pendiente de un recurso o permiso
-- **Limitación**: 403 `You must be an org admin or have the runners and runner groups fine-grained permission`: el token conectado no administra los runners de `SiberIA-Solutions`.
+- **Limitación**: 403 `You must be an org admin or have the runners and runner groups fine-grained permission`: la cuenta es administradora de `SiberIA-Solutions`, pero la conexión no incluye el permiso `admin:org` que exigen los endpoints de runners.
 
 ## Pendiente
 
