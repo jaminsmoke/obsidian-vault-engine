@@ -1,7 +1,8 @@
 {
   "name": "obsidian-composio-tools",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": true,
+  "author": "JaminSmoke",
   "scripts": {
     "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
     "dev": "node esbuild.config.mjs",

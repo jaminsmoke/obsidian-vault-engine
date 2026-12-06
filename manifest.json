@@ -1,10 +1,10 @@
 {
   "id": "composio-tools",
   "name": "Composio Tools",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "minAppVersion": "1.5.0",
   "description": "Conecta Obsidian con Composio: proyectos, cuentas y herramientas.",
-  "author": "Freemings",
+  "author": "JaminSmoke",
   "authorUrl": "https://github.com/jaminsmoke",
   "fundingUrl": "https://github.com/sponsors/jaminsmoke",
   "license": "MIT",
