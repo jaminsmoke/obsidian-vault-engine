@@ -1,0 +1,54 @@
+---
+tags:
+  - composio
+  - github-tool
+slug: "GITHUB_LIST_BRANCHES"
+nombre: "List branches"
+familia: "Ramas"
+tipo: "lectura"
+estado: "completado"
+aliases:
+  - "Ramas"
+---
+
+# Ramas
+
+Tool `GITHUB_LIST_BRANCHES` · lectura · Ramas.
+
+Parte de [[GitHub]].
+
+## Ficha
+
+- **Tools**: `GITHUB_LIST_BRANCHES`
+- **Familia**: Repositorios
+- **Bloques compatibles**: `table`, `list`, `button`, `actions`
+- **Recomendado**: `table` con SHA corto
+- **Limitaciones**: Necesita `owner`/`repo` en `args` (en inline, `args.owner=` y `args.repo=`). `protected` es booleano y se traduce con `format: boolean`.
+
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+
+
+```composio
+type: table
+tool: GITHUB_LIST_BRANCHES
+path: branches
+label: Ramas
+limit: 20
+empty: Sin ramas.
+refresh: manual
+columns:
+  - label: Rama
+    path: name
+  - label: SHA
+    path: commit.sha
+    format: short
+  - label: Protegida
+    path: protected
+    format: boolean
+args:
+  owner: jaminsmoke
+  repo: Freemings
+  per_page: 20
+```
+
+`protected` es booleano y se traduce con `format: boolean`.

@@ -1,0 +1,52 @@
+---
+tags:
+  - composio
+  - github-tool
+slug: "GITHUB_DELETE_ISSUE_COMMENT"
+nombre: "Delete an issue comment"
+familia: "Issues"
+tipo: "escritura"
+estado: "completado"
+aliases:
+  - "Borrar comentario"
+---
+
+# Borrar un comentario
+
+Tool `GITHUB_DELETE_ISSUE_COMMENT` · escritura · Issues.
+
+## Borrar el comentario creado
+
+La creación guarda el `id` del comentario con `idPath`, y el botón de borrado lo reutiliza. Es la forma controlada de probar escritura: se crea y se elimina en la misma sesión.
+
+```composio
+type: button
+tool: GITHUB_CREATE_AN_ISSUE_COMMENT
+label: Crear comentario de prueba
+confirm: true
+result: notice
+successMessage: Comentario creado.
+id: comentarioId
+idPath: id
+args:
+  owner: jaminsmoke
+  repo: Freemings
+  issue_number: 1
+  body: "[prueba] Comentario temporal desde Obsidian."
+```
+
+```composio
+type: button
+tool: GITHUB_DELETE_ISSUE_COMMENT
+label: Borrar el comentario de prueba
+confirm: true
+variant: danger
+result: notice
+successMessage: Comentario eliminado.
+args:
+  owner: jaminsmoke
+  repo: Freemings
+  comment_id: "{{value:comentarioId}}"
+```
+
+El comentario base se crea desde [[GITHUB_CREATE_AN_ISSUE_COMMENT|Comentario]].

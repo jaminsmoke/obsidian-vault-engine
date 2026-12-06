@@ -108,7 +108,7 @@ args:
   per_page: 20
 ```
 
-Ejemplos reales: [[Pull requests]], [[Commits]] y [[Releases]].
+Ejemplos reales: [[GITHUB_LIST_PULL_REQUESTS|Pull requests]], [[GITHUB_LIST_COMMITS|Commits]] y [[GITHUB_LIST_RELEASES|Releases]].
 
 ---
 

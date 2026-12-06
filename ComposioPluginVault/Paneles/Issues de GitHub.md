@@ -105,4 +105,4 @@ args:
 
 ---
 
-← [[Inicio]] · [[GitHub]] · [[Issues]]
+← [[Inicio]] · [[GitHub]] · [[GITHUB_LIST_REPOSITORY_ISSUES|Issues]]

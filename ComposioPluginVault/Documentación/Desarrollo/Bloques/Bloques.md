@@ -45,7 +45,7 @@ Las notas se agrupan por familia, en una carpeta cada una:
 
 ## Ejemplos
 
-No hay un recetario genérico: cada ejemplo vive en la ficha de su herramienta, en [[Conexiones]]. Por ejemplo, [[Perfil]] para `value` e inline, [[Repositorios]] para `list`, [[Repositorio]] para `fields` y [[Crear pull request]] para `form`.
+No hay un recetario genérico: cada ejemplo vive en la ficha de su herramienta, en [[Conexiones]]. Por ejemplo, [[GITHUB_GET_THE_AUTHENTICATED_USER|Perfil]] para `value` e inline, [[GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER|Repositorios]] para `list`, [[GITHUB_GET_A_REPOSITORY|Repositorio]] para `fields` y [[GITHUB_CREATE_A_PULL_REQUEST|Crear pull request]] para `form`.
 
 ## Presentación
 

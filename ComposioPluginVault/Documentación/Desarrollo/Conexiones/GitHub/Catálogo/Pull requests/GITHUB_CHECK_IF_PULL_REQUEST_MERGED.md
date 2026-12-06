@@ -1,0 +1,14 @@
+---
+tags:
+  - composio
+  - github-tool
+slug: "GITHUB_CHECK_IF_PULL_REQUEST_MERGED"
+nombre: "Check if pull request merged"
+familia: "Pull requests"
+tipo: "lectura"
+estado: "sin integrar"
+---
+
+# Check if pull request merged
+
+Tool `GITHUB_CHECK_IF_PULL_REQUEST_MERGED` · lectura · Pull requests. Sin ficha todavía.

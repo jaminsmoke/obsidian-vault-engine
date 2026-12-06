@@ -24,37 +24,37 @@ tags:
 
 ## Herramientas
 
-Las fichas están en `Herramientas/`, organizadas por familia. El catálogo y esta ficha quedan fuera para no mezclar tools con índices.
+Las fichas están en `Catálogo/`, una carpeta por familia y una nota por tool. El catálogo y este índice quedan fuera para no mezclar tools con índices.
 
 ## Usuario
 
-- [[Perfil]] — `GITHUB_GET_THE_AUTHENTICATED_USER`: login, nombre, avatar, bio, `value`, inline y botones.
+- [[GITHUB_GET_THE_AUTHENTICATED_USER|Perfil]] — `GITHUB_GET_THE_AUTHENTICATED_USER`: login, nombre, avatar, bio, `value`, inline y botones.
 
 ## Repositorios
 
-- [[Repositorios]] — `GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER`: `list` con enlace y descripción.
-- [[Repositorio]] — `GITHUB_GET_A_REPOSITORY`, `GITHUB_LIST_REPOSITORY_ISSUES`, `GITHUB_CREATE_AN_ISSUE`: `fields`, `list` y escritura.
-- [[Issues]] — `GITHUB_LIST_ISSUES_ASSIGNED_TO_THE_AUTHENTICATED_USER` y `GITHUB_LIST_REPOSITORY_ISSUES`: `list` y `table`.
-- [[Crear issue]] — `GITHUB_CREATE_AN_ISSUE`: `button` con variables de nota y `form`.
-- [[Ramas]] — `GITHUB_LIST_BRANCHES`: `table` con SHA y protección.
+- [[GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER|Repositorios]] — `GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER`: `list` con enlace y descripción.
+- [[GITHUB_GET_A_REPOSITORY|Repositorio]] — `GITHUB_GET_A_REPOSITORY`, `GITHUB_LIST_REPOSITORY_ISSUES`, `GITHUB_CREATE_AN_ISSUE`: `fields`, `list` y escritura.
+- [[GITHUB_LIST_REPOSITORY_ISSUES|Issues]] — `GITHUB_LIST_ISSUES_ASSIGNED_TO_THE_AUTHENTICATED_USER` y `GITHUB_LIST_REPOSITORY_ISSUES`: `list` y `table`.
+- [[GITHUB_CREATE_AN_ISSUE|Crear issue]] — `GITHUB_CREATE_AN_ISSUE`: `button` con variables de nota y `form`.
+- [[GITHUB_LIST_BRANCHES|Ramas]] — `GITHUB_LIST_BRANCHES`: `table` con SHA y protección.
 
 ## Revisión
 
-- [[Pull requests]] — `GITHUB_LIST_PULL_REQUESTS`: `table` con estado, autor y fecha.
-- [[Commits]] — `GITHUB_LIST_COMMITS`: `table` con SHA corto, mensaje y fecha.
-- [[Crear pull request]] — `GITHUB_CREATE_A_PULL_REQUEST`: `form` de escritura.
-- [[Comentario]] — `GITHUB_CREATE_AN_ISSUE_COMMENT`: `form` y `button` para comentar en issues y PRs.
+- [[GITHUB_LIST_PULL_REQUESTS|Pull requests]] — `GITHUB_LIST_PULL_REQUESTS`: `table` con estado, autor y fecha.
+- [[GITHUB_LIST_COMMITS|Commits]] — `GITHUB_LIST_COMMITS`: `table` con SHA corto, mensaje y fecha.
+- [[GITHUB_CREATE_A_PULL_REQUEST|Crear pull request]] — `GITHUB_CREATE_A_PULL_REQUEST`: `form` de escritura.
+- [[GITHUB_CREATE_AN_ISSUE_COMMENT|Comentario]] — `GITHUB_CREATE_AN_ISSUE_COMMENT`: `form` y `button` para comentar en issues y PRs.
 
 ## Acciones
 
-- [[Workflows]] — `GITHUB_LIST_WORKFLOW_RUNS_FOR_A_REPOSITORY`: `table` de ejecuciones.
-- [[Acciones de GitHub]] — varias tools de lectura: `actions` en una fila.
+- [[GITHUB_LIST_WORKFLOW_RUNS_FOR_A_REPOSITORY|Workflows]] — `GITHUB_LIST_WORKFLOW_RUNS_FOR_A_REPOSITORY`: `table` de ejecuciones.
+- [[GITHUB_GET_THE_AUTHENTICATED_USER|Acciones de GitHub]] — ejemplo de `actions` en una fila.
 
 ## Actividad
 
-- [[Notificaciones]] — `GITHUB_LIST_NOTIFICATIONS_FOR_THE_AUTHENTICATED_USER`: `table` sin enlace web.
-- [[Búsqueda]] — `GITHUB_SEARCH_REPOSITORIES`: `list` fija y `form` de consulta.
-- [[Releases]] — `GITHUB_LIST_RELEASES`: `table` con etiqueta enlazada.
+- [[GITHUB_LIST_NOTIFICATIONS_FOR_THE_AUTHENTICATED_USER|Notificaciones]] — `GITHUB_LIST_NOTIFICATIONS_FOR_THE_AUTHENTICATED_USER`: `table` sin enlace web.
+- [[GITHUB_SEARCH_REPOSITORIES|Búsqueda]] — `GITHUB_SEARCH_REPOSITORIES`: `list` fija y `form` de consulta.
+- [[GITHUB_LIST_RELEASES|Releases]] — `GITHUB_LIST_RELEASES`: `table` con etiqueta enlazada.
 
 ## Tools útiles
 

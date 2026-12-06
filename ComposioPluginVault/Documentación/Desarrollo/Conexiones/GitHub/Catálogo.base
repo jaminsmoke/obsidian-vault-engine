@@ -10,8 +10,6 @@ properties:
     displayName: Tipo
   note.estado:
     displayName: Estado
-  note.ficha:
-    displayName: Ficha
 views:
   - type: table
     name: Catálogo
@@ -21,7 +19,6 @@ views:
       - familia
       - tipo
       - estado
-      - ficha
     sort:
       - property: familia
         direction: ASC
@@ -40,7 +37,6 @@ views:
       - nombre
       - familia
       - tipo
-      - ficha
     sort:
       - property: familia
         direction: ASC
@@ -56,7 +52,6 @@ views:
       - nombre
       - familia
       - tipo
-      - ficha
     sort:
       - property: familia
         direction: ASC
@@ -71,7 +66,6 @@ views:
       - familia
       - tipo
       - estado
-      - ficha
     sort:
       - property: familia
         direction: ASC
@@ -85,7 +79,6 @@ views:
       - nombre
       - familia
       - tipo
-      - ficha
     sort:
       - property: familia
         direction: ASC
@@ -99,7 +92,6 @@ views:
       - nombre
       - familia
       - tipo
-      - ficha
     sort:
       - property: familia
         direction: ASC
@@ -113,7 +105,6 @@ views:
       - nombre
       - familia
       - estado
-      - ficha
     sort:
       - property: estado
         direction: ASC
@@ -127,7 +118,6 @@ views:
       - nombre
       - familia
       - estado
-      - ficha
     sort:
       - property: estado
         direction: ASC
@@ -141,4 +131,3 @@ views:
       - nombre
       - tipo
       - estado
-      - ficha

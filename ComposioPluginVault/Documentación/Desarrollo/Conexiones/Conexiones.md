@@ -16,7 +16,7 @@ tags:
 ## Cómo se organiza
 
 - Una carpeta por conexión: `Documentación/Desarrollo/Conexiones/<App>/`.
-- Dentro, `Herramientas/` guarda una carpeta por familia: `Usuario/`, `Repositorios/`, `Revisión/`, `Acciones/`, `Actividad/`.
+- Dentro, `Catálogo/` se organiza por familias: una carpeta por familia y una nota por tool.
 - `<App>.md` es el índice de familias y enlaza sus fichas.
 - Cada ficha es un ejemplo completo: YAML `composio` listo para copiar, no solo la referencia de la tool.
 - Cada conexión copia su `Catálogo.base` como plantilla y cambia el filtro de su carpeta.
@@ -40,5 +40,5 @@ tags:
 ## Añadir una conexión
 
 1. Crea `Documentación/Desarrollo/Conexiones/<App>/<App>.md` como índice de familias.
-2. Dentro de `Herramientas/`, crea carpetas por familia y una ficha por tool o conjunto de tools afines, con ejemplo completo.
+2. Dentro de `Catálogo/`, crea una carpeta por familia y una ficha por tool, con ejemplo completo.
 3. Enlázala desde esta página.

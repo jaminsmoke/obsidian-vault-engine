@@ -22,9 +22,9 @@ No conviene exponer las 629 tools de escritura de GitHub de golpe. Se documentan
 
 ## Ya documentadas
 
-- [x] `GITHUB_CREATE_AN_ISSUE` — [[Crear issue]]
-- [x] `GITHUB_CREATE_A_PULL_REQUEST` — [[Crear pull request]]
-- [x] `GITHUB_CREATE_AN_ISSUE_COMMENT` + `GITHUB_DELETE_ISSUE_COMMENT` — [[Comentario]]
+- [x] `GITHUB_CREATE_AN_ISSUE` — [[GITHUB_CREATE_AN_ISSUE|Crear issue]]
+- [x] `GITHUB_CREATE_A_PULL_REQUEST` — [[GITHUB_CREATE_A_PULL_REQUEST|Crear pull request]]
+- [x] `GITHUB_CREATE_AN_ISSUE_COMMENT` + `GITHUB_DELETE_ISSUE_COMMENT` — [[GITHUB_CREATE_AN_ISSUE_COMMENT|Comentario]]
 - [x] `idPath` para guardar el `id` de una escritura y borrarla después
 - [x] Detección de errores HTTP de GitHub (`status >= 400`) como error, no como éxito
 
@@ -89,4 +89,4 @@ El comentario no queda en el issue. El `id` vive en memoria y se pierde al recar
 - **Candidato**: `default` de formulario desde frontmatter o desde otra acción, para no repetir `owner`/`repo`.
 
 ---
-← [[GitHub]] · [[Comentario]] · [[Botones]] →
+← [[GitHub]] · [[GITHUB_CREATE_AN_ISSUE_COMMENT|Comentario]] · [[Botones]] →
