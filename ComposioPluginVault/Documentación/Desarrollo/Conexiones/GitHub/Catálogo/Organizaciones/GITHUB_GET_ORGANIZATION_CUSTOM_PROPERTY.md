@@ -6,9 +6,20 @@ slug: "GITHUB_GET_ORGANIZATION_CUSTOM_PROPERTY"
 nombre: "Get a custom property for an organization"
 familia: "Organizaciones"
 tipo: "lectura"
-estado: "sin integrar"
+estado: "parcial"
 ---
 
 # Get a custom property for an organization
 
-Tool `GITHUB_GET_ORGANIZATION_CUSTOM_PROPERTY` · lectura · Organizaciones. Sin ficha todavía.
+Tool `GITHUB_GET_ORGANIZATION_CUSTOM_PROPERTY` · lectura · Organizaciones.
+
+Parte de [[GitHub]].
+
+## Ficha
+
+- **Estado**: parcial, pendiente de una organización con permisos
+- **Limitación**: Requiere el permiso de lectura de custom properties de la organización; `github` devolvió 404 con la cuenta actual.
+
+## Pendiente
+
+La tool existe y el formulario puede construirse con sus argumentos, pero no hay una respuesta reproducible con las credenciales actuales. Se deja sin bloque de ejemplo para no publicar una ficha que falle al abrirse.

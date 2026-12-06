@@ -6,9 +6,20 @@ slug: "GITHUB_PRIVATE_REGISTRIES_LIST_ORG_PRIVATE_REGISTRIES"
 nombre: "List private registries for an organization"
 familia: "Organizaciones"
 tipo: "lectura"
-estado: "sin integrar"
+estado: "parcial"
 ---
 
 # List private registries for an organization
 
-Tool `GITHUB_PRIVATE_REGISTRIES_LIST_ORG_PRIVATE_REGISTRIES` · lectura · Organizaciones. Sin ficha todavía.
+Tool `GITHUB_PRIVATE_REGISTRIES_LIST_ORG_PRIVATE_REGISTRIES` · lectura · Organizaciones.
+
+Parte de [[GitHub]].
+
+## Ficha
+
+- **Estado**: parcial, pendiente de una organización con permisos
+- **Limitación**: Requiere ser org admin o tener el permiso de private registries; `github` devolvió 403.
+
+## Pendiente
+
+La tool existe y el formulario puede construirse con sus argumentos, pero no hay una respuesta reproducible con las credenciales actuales. Se deja sin bloque de ejemplo para no publicar una ficha que falle al abrirse.

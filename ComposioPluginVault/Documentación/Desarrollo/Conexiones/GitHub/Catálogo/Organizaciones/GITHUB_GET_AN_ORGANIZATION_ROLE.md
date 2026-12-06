@@ -6,9 +6,20 @@ slug: "GITHUB_GET_AN_ORGANIZATION_ROLE"
 nombre: "Get an organization role"
 familia: "Organizaciones"
 tipo: "lectura"
-estado: "sin integrar"
+estado: "parcial"
 ---
 
 # Get an organization role
 
-Tool `GITHUB_GET_AN_ORGANIZATION_ROLE` · lectura · Organizaciones. Sin ficha todavía.
+Tool `GITHUB_GET_AN_ORGANIZATION_ROLE` · lectura · Organizaciones.
+
+Parte de [[GitHub]].
+
+## Ficha
+
+- **Estado**: parcial, pendiente de una organización con permisos
+- **Limitación**: Requiere ser org admin para leer roles y asignaciones; `github` devolvió 404.
+
+## Pendiente
+
+La tool existe y el formulario puede construirse con sus argumentos, pero no hay una respuesta reproducible con las credenciales actuales. Se deja sin bloque de ejemplo para no publicar una ficha que falle al abrirse.

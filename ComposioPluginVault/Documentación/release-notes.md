@@ -2,6 +2,13 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.18
+
+- 8 lecturas de **Organizaciones** completadas con datos públicos: detalle, listas de organizaciones y membresías, repositorios y eventos.
+- 46 lecturas quedan parciales por permisos de administración: facturación, secretos/variables, audit log, custom properties, roles, rulesets, hosted compute, private registries y tokens.
+- Todas las lecturas de la familia están cerradas; solo quedan 52 fichas de escritura.
+- Catálogo: 140 completadas, 81 parciales y 1.111 sin integrar; 254 bloques `composio` y 0 errores de YAML.
+
 ## 0.4.17
 
 - 9 lecturas cerradas como parciales con el motivo concreto: `GITHUB_LIST_SPONSORABLES` necesita `read:org`; las dos campañas requieren propietario/security manager y `security_events`; las 6 de Classroom están retiradas desde el 28 de agosto de 2026.

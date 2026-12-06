@@ -6,9 +6,20 @@ slug: "GITHUB_HOSTED_COMPUTE_GET_NETWORK_CONFIGURATION_FOR_ORG"
 nombre: "Get a hosted compute network configuration for an organization"
 familia: "Organizaciones"
 tipo: "lectura"
-estado: "sin integrar"
+estado: "parcial"
 ---
 
 # Get a hosted compute network configuration for an organization
 
-Tool `GITHUB_HOSTED_COMPUTE_GET_NETWORK_CONFIGURATION_FOR_ORG` · lectura · Organizaciones. Sin ficha todavía.
+Tool `GITHUB_HOSTED_COMPUTE_GET_NETWORK_CONFIGURATION_FOR_ORG` · lectura · Organizaciones.
+
+Parte de [[GitHub]].
+
+## Ficha
+
+- **Estado**: parcial, pendiente de una organización con permisos
+- **Limitación**: Requiere ser org admin o tener el permiso de network configurations; `github` devolvió 403.
+
+## Pendiente
+
+La tool existe y el formulario puede construirse con sus argumentos, pero no hay una respuesta reproducible con las credenciales actuales. Se deja sin bloque de ejemplo para no publicar una ficha que falle al abrirse.

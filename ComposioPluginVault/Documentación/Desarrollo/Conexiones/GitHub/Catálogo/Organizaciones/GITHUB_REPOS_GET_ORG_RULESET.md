@@ -6,9 +6,20 @@ slug: "GITHUB_REPOS_GET_ORG_RULESET"
 nombre: "Get an organization repository ruleset"
 familia: "Organizaciones"
 tipo: "lectura"
-estado: "sin integrar"
+estado: "parcial"
 ---
 
 # Get an organization repository ruleset
 
-Tool `GITHUB_REPOS_GET_ORG_RULESET` · lectura · Organizaciones. Sin ficha todavía.
+Tool `GITHUB_REPOS_GET_ORG_RULESET` · lectura · Organizaciones.
+
+Parte de [[GitHub]].
+
+## Ficha
+
+- **Estado**: parcial, pendiente de una organización con permisos
+- **Limitación**: Requiere acceso de administración a los rulesets de la organización; `github` devolvió 404.
+
+## Pendiente
+
+La tool existe y el formulario puede construirse con sus argumentos, pero no hay una respuesta reproducible con las credenciales actuales. Se deja sin bloque de ejemplo para no publicar una ficha que falle al abrirse.

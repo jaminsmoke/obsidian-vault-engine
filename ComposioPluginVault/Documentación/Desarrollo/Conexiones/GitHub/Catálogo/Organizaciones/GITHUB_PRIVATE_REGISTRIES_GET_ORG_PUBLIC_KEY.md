@@ -6,9 +6,20 @@ slug: "GITHUB_PRIVATE_REGISTRIES_GET_ORG_PUBLIC_KEY"
 nombre: "Get private registries public key for an organization"
 familia: "Organizaciones"
 tipo: "lectura"
-estado: "sin integrar"
+estado: "parcial"
 ---
 
 # Get private registries public key for an organization
 
-Tool `GITHUB_PRIVATE_REGISTRIES_GET_ORG_PUBLIC_KEY` · lectura · Organizaciones. Sin ficha todavía.
+Tool `GITHUB_PRIVATE_REGISTRIES_GET_ORG_PUBLIC_KEY` · lectura · Organizaciones.
+
+Parte de [[GitHub]].
+
+## Ficha
+
+- **Estado**: parcial, pendiente de una organización con permisos
+- **Limitación**: Requiere ser org admin o tener el permiso de private registries; `github` devolvió 403.
+
+## Pendiente
+
+La tool existe y el formulario puede construirse con sus argumentos, pero no hay una respuesta reproducible con las credenciales actuales. Se deja sin bloque de ejemplo para no publicar una ficha que falle al abrirse.
