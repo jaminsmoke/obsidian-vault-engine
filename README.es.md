@@ -29,6 +29,10 @@ Herramientas de un grupo funcional dentro de Lectura, con su contador y el detal
 
 ![Grupos funcionales de herramientas](docs/images/panel-grupos.png)
 
+Conexiones: todas las apps del proyecto, con las conectadas primero, búsqueda y Connect Link en cada una.
+
+![Conexiones de Composio](docs/images/conexiones.png)
+
 Ajustes: estado de la conexión, claves cifradas y controles de comportamiento.
 
 ![Ajustes de Composio](docs/images/ajustes.png)

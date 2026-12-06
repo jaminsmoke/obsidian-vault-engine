@@ -29,6 +29,10 @@ Tools inside a functional group under Read, with its count and every tool's deta
 
 ![Functional tool groups](docs/images/panel-grupos.png)
 
+Connections: every app in the project, connected ones first, with search and a Connect Link for each.
+
+![Composio connections](docs/images/conexiones.png)
+
 Settings: connection status, encrypted keys and behaviour controls.
 
 ![Composio settings](docs/images/ajustes.png)
