@@ -6,16 +6,12 @@ import {
   TextComponent,
   type SettingDefinitionItem,
 } from "obsidian";
-import { asText } from "./blocks";
-import { applyControlValue, readControlValue } from "./settings-mapping";
-import type { ComposioProject } from "./composio";
-import { isEncryptionAvailable } from "./secure";
-import type ComposioToolsPlugin from "./main";
-
-function errorMessage(error: unknown): string {
-  if (error instanceof Error) return error.message;
-  return String(error);
-}
+import type { ComposioProject } from "../api/composio";
+import { asText } from "../blocks/helpers";
+import { errorMessage } from "../lib/errors";
+import { isEncryptionAvailable } from "../lib/secure";
+import { applyControlValue, readControlValue } from "../lib/settings-mapping";
+import type ComposioToolsPlugin from "../main";
 
 export class ComposioSettingTab extends PluginSettingTab {
   plugin: ComposioToolsPlugin;
@@ -124,6 +120,11 @@ export class ComposioSettingTab extends PluginSettingTab {
         type: "group",
         heading: "Panel y bloques",
         items: [
+          {
+            name: "Toolkits permitidos",
+            desc: "Lista separada por comas para limitar las herramientas que carga el panel (gmail, github…). Vacío = todas. Conexiones sigue mostrando todas las apps.",
+            control: { type: "text", key: "toolkits", placeholder: "gmail, github, slack" },
+          },
           {
             name: "Permitir acciones de escritura",
             desc: "El panel y los bloques podrán ejecutar herramientas que crean, editan o borran; siempre piden confirmación.",

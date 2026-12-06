@@ -138,6 +138,37 @@
   font-size: 12px;
 }
 
+.composio-subtabs {
+  display: flex;
+  gap: 4px;
+  margin: 0 0 8px;
+}
+
+.composio-subtab {
+  flex: 1 1 0;
+  height: auto;
+  margin: 0;
+  padding: 3px 6px;
+  background: transparent;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 5px;
+  box-shadow: none;
+  color: var(--text-muted);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.composio-subtab:hover {
+  color: var(--text-normal);
+  background: var(--background-modifier-hover);
+}
+
+.composio-subtab.is-active {
+  border-color: var(--interactive-accent);
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
 .composio-tool-list {
   display: flex;
   flex-direction: column;

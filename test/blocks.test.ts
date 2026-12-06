@@ -9,7 +9,7 @@ import {
   renderTemplate,
   safeHref,
   type ScalarOptions,
-} from "../src/blocks";
+} from "../src/blocks/helpers";
 
 const parse = (text: string): unknown => YAML.parse(text);
 

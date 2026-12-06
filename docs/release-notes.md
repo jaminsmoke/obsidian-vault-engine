@@ -2,6 +2,15 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.3.10
+
+- Conexiones deja de mostrar solo lo conectado: lista todas las apps del proyecto (1000 en el catálogo actual), con las conectadas primero y subpestañas **Todas / Conectadas** con contadores.
+- La sesión ya no se crea con un allowlist de toolkits, que era lo que limitaba el listado; «Toolkits permitidos» sigue filtrando solo las herramientas del panel. Las sesiones antiguas se renuevan una vez solas.
+- El catálogo de apps se guarda en memoria 10 minutos: cerrar y abrir el panel ya no vuelve a esperar la carga.
+- Búsqueda de apps en el servidor tras 400 ms sin teclear, para encontrar toolkits fuera de las 1000 precargadas; los resultados se marcan como «del catálogo completo».
+- Restaurado el control «Toolkits permitidos» en Ajustes, ausente desde el rediseño de la 0.3.9.
+- `src` reorganizado en `api/`, `ui/`, `blocks/` y `lib/`: `main.ts` pasa de ~1340 a ~330 líneas, con los modales, el renderizador de bloques y los helpers compartidos en módulos propios.
+
 ## 0.3.9
 
 - Ajustes rediseñados: tarjeta de estado con cifrado, sesión y proyecto; «Probar conexión» con el resultado en línea y un botón para copiar el diagnóstico.

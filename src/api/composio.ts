@@ -1,5 +1,8 @@
 import { requestUrl } from "obsidian";
 
+/** Sube cuando cambia la forma de crear la sesión y hay que renovarla. */
+export const SESSION_VERSION = 2;
+
 export interface ComposioSettings {
   baseUrl: string;
   orgApiKey: string;
@@ -11,6 +14,7 @@ export interface ComposioSettings {
   userId: string;
   toolkits: string;
   sessionId: string;
+  sessionVersion: number;
   allowWriteActions: boolean;
   blockCacheTtl: number;
 }
@@ -178,20 +182,21 @@ export class ComposioClient {
 
   async createSession(force = false): Promise<string> {
     const settings = this.settings();
+    if (settings.sessionVersion < SESSION_VERSION) {
+      settings.sessionId = "";
+      settings.sessionVersion = SESSION_VERSION;
+    }
     if (!force && settings.sessionId) return settings.sessionId;
     if (!settings.projectApiKey.trim()) {
       throw new ComposioError("Configura la Project API key en los ajustes del plugin.");
     }
 
+    // Sin allowlist en la sesión: así Conexiones puede listar todas las apps,
+    // mientras que listTools sigue filtrando por los toolkits permitidos.
     const body: Record<string, unknown> = {
       user_id: settings.userId.trim() || "obsidian-user",
       manage_connections: { enable: false },
     };
-    const toolkits = settings.toolkits
-      .split(",")
-      .map((value) => value.trim())
-      .filter(Boolean);
-    if (toolkits.length > 0) body.toolkits = { enable: toolkits };
 
     const data = await this.request<{ session_id?: string }>("/tool_router/session", {
       method: "POST",
@@ -233,7 +238,9 @@ export class ComposioClient {
     const sessionId = await this.createSession();
     const items: ComposioToolkitStatus[] = [];
     let cursor: string | undefined;
-    for (let page = 0; page < 10; page += 1) {
+    // Con búsqueda el servidor ya acota; sin ella se recorre el catálogo.
+    const maxPages = search?.trim() ? 5 : 20;
+    for (let page = 0; page < maxPages; page += 1) {
       const params = new URLSearchParams({ limit: "50" });
       if (cursor) params.set("cursor", cursor);
       if (search?.trim()) params.set("search", search.trim());

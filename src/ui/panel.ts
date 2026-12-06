@@ -1,8 +1,6 @@
 import {
-  App,
   ItemView,
   MarkdownView,
-  Modal,
   Notice,
   SearchComponent,
   setIcon,
@@ -13,26 +11,16 @@ import type {
   ComposioTool,
   ComposioToolkitStatus,
   JsonSchemaProperty,
-} from "./composio";
-import { isWriteTool } from "./blocks";
-import type ComposioToolsPlugin from "./main";
+} from "../api/composio";
+import { isWriteTool } from "../blocks/helpers";
+import { errorMessage } from "../lib/errors";
+import { prettyJson } from "../lib/json";
+import { ConfirmActionModal } from "./modals";
+import type ComposioToolsPlugin from "../main";
 
 export const VIEW_TYPE = "composio-tools-view";
 
 type FieldInput = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
-
-function errorMessage(error: unknown): string {
-  if (error instanceof Error) return error.message;
-  return String(error);
-}
-
-function prettyJson(value: unknown): string {
-  try {
-    return JSON.stringify(value, null, 2) ?? String(value);
-  } catch {
-    return String(value);
-  }
-}
 
 function iconButton(
   parent: HTMLElement,
@@ -67,7 +55,16 @@ export class ComposioView extends ItemView {
   private toolkitsLoaded = false;
   private toolkitsLoading = false;
   private toolkitSearch = "";
+  private toolkitFilter: "all" | "connected" = "all";
+  private visibleToolkits = 100;
+  private connectionStatusEl: HTMLElement | null = null;
   private toolkitError = "";
+  private remoteToolkits: ComposioToolkitStatus[] = [];
+  private remoteQuery = "";
+  private remoteLoading = false;
+  private searchTimer: number | null = null;
+  private searchRequestId = 0;
+  private repaintConnections: (() => void) | null = null;
 
   constructor(leaf: WorkspaceLeaf, plugin: ComposioToolsPlugin) {
     super(leaf);
@@ -88,6 +85,10 @@ export class ComposioView extends ItemView {
 
   async onOpen(): Promise<void> {
     this.tools = this.plugin.tools;
+    if (this.plugin.toolkitsLoaded) {
+      this.toolkits = this.plugin.toolkits;
+      this.toolkitsLoaded = true;
+    }
     await this.render();
     if (
       !this.tools.length &&
@@ -106,6 +107,8 @@ export class ComposioView extends ItemView {
     this.resultEl = null;
     this.resultActionsEl = null;
     this.connectionEl = null;
+    this.connectionStatusEl = null;
+    this.repaintConnections = null;
 
     this.renderHeader(root);
 
@@ -676,15 +679,29 @@ export class ComposioView extends ItemView {
     const summary = root.createDiv({ cls: "composio-summary" });
     summary.setText(
       this.toolkitsLoaded
-        ? `${connected} de ${this.toolkits.length} apps conectadas`
+        ? `${connected} conectadas · ${this.toolkits.length} apps disponibles`
         : "Consultando apps y conexiones…",
     );
-    if (this.plugin.settings.toolkits.trim()) {
-      root.createDiv({
-        text: `Solo se listan los toolkits permitidos: ${this.plugin.settings.toolkits}.`,
-        cls: "composio-hint",
-      });
-    }
+
+    const subtabs = root.createDiv({ cls: "composio-subtabs" });
+    const allTab = subtabs.createEl("button", {
+      cls: "composio-subtab" + (this.toolkitFilter === "all" ? " is-active" : ""),
+      text: this.toolkitsLoaded ? `Todas ${this.toolkits.length}` : "Todas",
+    });
+    allTab.onclick = () => {
+      if (this.toolkitFilter === "all") return;
+      this.toolkitFilter = "all";
+      void this.render();
+    };
+    const connectedTab = subtabs.createEl("button", {
+      cls: "composio-subtab" + (this.toolkitFilter === "connected" ? " is-active" : ""),
+      text: this.toolkitsLoaded ? `Conectadas ${connected}` : "Conectadas",
+    });
+    connectedTab.onclick = () => {
+      if (this.toolkitFilter === "connected") return;
+      this.toolkitFilter = "connected";
+      void this.render();
+    };
 
     const searchWrap = root.createDiv({ cls: "composio-search-wrap" });
     const search = new SearchComponent(searchWrap);
@@ -692,12 +709,16 @@ export class ComposioView extends ItemView {
     search.setValue(this.toolkitSearch);
     search.onChange((value) => {
       this.toolkitSearch = value;
+      this.visibleToolkits = 100;
       paint();
+      this.scheduleRemoteSearch();
     });
+    this.connectionStatusEl = searchWrap.createDiv({ cls: "composio-list-status" });
 
     const list = root.createDiv({ cls: "composio-connections" });
 
     const paint = (): void => {
+      this.repaintConnections = paint;
       list.empty();
       if (this.toolkitError) {
         list.createDiv({ text: this.toolkitError, cls: "composio-block-error" });
@@ -711,12 +732,45 @@ export class ComposioView extends ItemView {
       }
 
       const query = this.toolkitSearch.trim().toLowerCase();
-      const filtered = this.toolkits.filter((toolkit) => {
+      const remoteQuery = this.toolkitSearch.trim();
+      const base =
+        this.toolkitFilter === "connected"
+          ? this.toolkits.filter((toolkit) => this.isConnected(toolkit))
+          : this.toolkits;
+      const local = base.filter((toolkit) => {
         if (!query) return true;
         return `${toolkit.name} ${toolkit.slug}`.toLowerCase().includes(query);
       });
+      // Coincidencias del servidor (nombre, slug o descripción) que el filtro
+      // local no mostró todavía, aunque ya estuvieran precargadas.
+      const shownSlugs = new Set(local.map((toolkit) => toolkit.slug));
+      const remoteExtra =
+        remoteQuery.length >= 2 && this.remoteQuery === remoteQuery
+          ? this.remoteToolkits.filter(
+              (toolkit) =>
+                !shownSlugs.has(toolkit.slug) &&
+                (this.toolkitFilter !== "connected" || this.isConnected(toolkit)),
+            )
+          : [];
+      const filtered = [...local, ...remoteExtra];
       if (filtered.length === 0) {
-        list.createDiv({ text: "Sin resultados.", cls: "composio-empty-inline" });
+        if (this.remoteLoading) {
+          list.createDiv({ text: "Buscando en el catálogo completo…", cls: "composio-hint" });
+          return;
+        }
+        if (this.toolkitFilter === "connected" && !query) {
+          list.createDiv({
+            text: "Todavía no hay apps conectadas.",
+            cls: "composio-empty-inline",
+          });
+          const browse = list.createEl("button", { text: "Ver todas las apps" });
+          browse.onclick = () => {
+            this.toolkitFilter = "all";
+            void this.render();
+          };
+        } else {
+          list.createDiv({ text: "Sin resultados.", cls: "composio-empty-inline" });
+        }
         return;
       }
 
@@ -728,21 +782,45 @@ export class ComposioView extends ItemView {
       const sorted = [...filtered].sort(
         (a, b) => rank(a) - rank(b) || (a.name || a.slug).localeCompare(b.name || b.slug),
       );
-      for (const toolkit of sorted.slice(0, 200)) {
+      const visible = sorted.slice(0, this.visibleToolkits);
+      for (const toolkit of visible) {
         this.renderToolkit(list, toolkit, paint);
       }
-      if (sorted.length > 200) {
-        list.createDiv({
-          text: `Mostrando 200 de ${sorted.length}. Afina la búsqueda.`,
-          cls: "composio-hint",
+      if (!this.connectionStatusEl) return;
+      this.connectionStatusEl.empty();
+      if (sorted.length > visible.length) {
+        this.connectionStatusEl.createSpan({
+          text: `Mostrando ${visible.length} de ${sorted.length}`,
         });
+        const more = this.connectionStatusEl.createEl("button", {
+          cls: "composio-ghost-button",
+          text: "Mostrar más",
+        });
+        more.onclick = () => {
+          this.visibleToolkits += 100;
+          paint();
+        };
+      } else if (sorted.length > 20 && !remoteQuery) {
+        this.connectionStatusEl.setText(`${sorted.length} apps`);
+      }
+      if (remoteQuery.length >= 2) {
+        const remoteLabel = this.remoteLoading
+          ? "buscando en el catálogo completo…"
+          : remoteExtra.length > 0
+            ? `${remoteExtra.length} del catálogo completo`
+            : "";
+        if (remoteLabel) {
+          this.connectionStatusEl.createSpan({ text: remoteLabel, cls: "composio-hint" });
+        }
       }
     };
 
     paint();
 
     if (!this.toolkitsLoaded && !this.toolkitsLoading) {
-      void this.ensureToolkits().then(paint);
+      void this.ensureToolkits().then(() => {
+        if (this.mode === "connections") void this.render();
+      });
     }
   }
 
@@ -784,14 +862,16 @@ export class ComposioView extends ItemView {
     if (toolkit.is_no_auth) meta.push("sin conexión");
     info.createDiv({ text: meta.join(" · "), cls: "composio-tool-meta" });
 
-    if (toolkit.is_no_auth) return;
-
     const action = row.createDiv({ cls: "composio-toolkit-action" });
+    if (toolkit.is_no_auth) {
+      action.createSpan({ text: "Sin conexión", cls: "composio-badge is-gray" });
+      return;
+    }
     if (this.isConnected(toolkit)) {
       action.createSpan({ text: "Conectada", cls: "composio-badge is-green" });
       return;
     }
-    const connect = action.createEl("button", { text: "Conectar", cls: "mod-cta" });
+    const connect = action.createEl("button", { text: "Conectar" });
     connect.onclick = () => {
       void this.connectToolkit(toolkit, action, repaint);
     };
@@ -833,13 +913,45 @@ export class ComposioView extends ItemView {
     }
   }
 
+  private scheduleRemoteSearch(): void {
+    if (this.searchTimer !== null) window.clearTimeout(this.searchTimer);
+    const query = this.toolkitSearch.trim();
+    const requestId = ++this.searchRequestId;
+    if (query.length < 2) {
+      this.remoteToolkits = [];
+      this.remoteQuery = "";
+      this.remoteLoading = false;
+      return;
+    }
+    this.remoteLoading = true;
+    this.searchTimer = window.setTimeout(() => {
+      void this.plugin
+        .searchToolkits(query)
+        .then((items) => {
+          if (requestId !== this.searchRequestId) return;
+          this.remoteToolkits = items;
+          this.remoteQuery = query;
+        })
+        .catch(() => {
+          if (requestId !== this.searchRequestId) return;
+          this.remoteToolkits = [];
+          this.remoteQuery = "";
+        })
+        .finally(() => {
+          if (requestId !== this.searchRequestId) return;
+          this.remoteLoading = false;
+          this.repaintConnections?.();
+        });
+    }, 400);
+  }
+
   private async ensureToolkits(force = false): Promise<void> {
     if (this.toolkitsLoading) return;
     if (this.toolkitsLoaded && !force) return;
     this.toolkitsLoading = true;
     if (force) this.toolkitError = "";
     try {
-      this.toolkits = await this.plugin.client.listToolkits();
+      this.toolkits = await this.plugin.loadToolkits(force);
       this.toolkitsLoaded = true;
     } catch (error) {
       this.toolkitError = errorMessage(error);
@@ -849,8 +961,11 @@ export class ComposioView extends ItemView {
   }
 
   private async refreshToolkits(): Promise<void> {
+    this.plugin.invalidateToolkits();
     this.toolkitsLoaded = false;
     this.toolkitError = "";
+    this.remoteToolkits = [];
+    this.remoteQuery = "";
     await this.ensureToolkits(true);
     await this.render();
   }
@@ -862,121 +977,13 @@ export class ComposioView extends ItemView {
         this.selectedSlug = this.tools[0]?.slug ?? null;
         this.detailOpen = false;
       }
+      this.plugin.invalidateToolkits();
       this.toolkitsLoaded = false;
+      this.remoteToolkits = [];
+      this.remoteQuery = "";
       await this.render();
     } catch (error) {
       new Notice(`Composio: ${errorMessage(error)}`);
     }
-  }
-}
-
-export class ConnectModal extends Modal {
-  plugin: ComposioToolsPlugin;
-  private toolkit = "gmail";
-  private statusEl: HTMLElement | null = null;
-
-  constructor(app: App, plugin: ComposioToolsPlugin) {
-    super(app);
-    this.plugin = plugin;
-  }
-
-  onOpen(): void {
-    const { contentEl } = this;
-    contentEl.createEl("h3", { text: "Conectar una app con Composio" });
-    contentEl.createEl("p", {
-      text: "Escribe el slug del toolkit (por ejemplo gmail, github, slack o notion). Se abrirá el Connect Link de Composio.",
-    });
-
-    let input: HTMLInputElement | null = null;
-    const status = contentEl.createEl("p", { cls: "composio-hint" });
-    this.statusEl = status;
-
-    const row = contentEl.createDiv({ cls: "composio-actions" });
-    const field = row.createEl("input", {
-      type: "text",
-      placeholder: "gmail",
-      value: this.toolkit,
-    });
-    input = field;
-    const button = row.createEl("button", { text: "Conectar", cls: "mod-cta" });
-    button.onclick = () => {
-      this.toolkit = (input?.value || "").trim().toLowerCase();
-      if (!this.toolkit) {
-        status.setText("Escribe el slug de una app.");
-        return;
-      }
-      void this.connect();
-    };
-  }
-
-  private async connect(): Promise<void> {
-    if (!this.statusEl) return;
-    this.statusEl.removeClass("composio-block-error");
-    this.statusEl.setText("Abriendo el enlace de autorización…");
-    try {
-      const accountId = await this.plugin.startToolkitConnection(this.toolkit);
-      this.statusEl.setText("Esperando autorización en el navegador…");
-      const result = await this.plugin.waitForConnection(accountId);
-      if (result === "ACTIVE") {
-        this.statusEl.setText("Conexión completada.");
-        new Notice(`Composio: ${this.toolkit} conectada.`);
-        this.close();
-        return;
-      }
-      this.statusEl.setText(`La conexión terminó en estado ${result}.`);
-    } catch (error) {
-      this.statusEl.addClass("composio-block-error");
-      this.statusEl.setText(errorMessage(error));
-    }
-  }
-
-  onClose(): void {
-    this.contentEl.empty();
-  }
-}
-
-export class ConfirmActionModal extends Modal {
-  private title: string;
-  private args: Record<string, unknown>;
-  private onConfirm: () => void;
-
-  constructor(
-    app: App,
-    title: string,
-    args: Record<string, unknown>,
-    onConfirm: () => void,
-  ) {
-    super(app);
-    this.title = title;
-    this.args = args;
-    this.onConfirm = onConfirm;
-  }
-
-  onOpen(): void {
-    const { contentEl } = this;
-    contentEl.createEl("h3", { text: `Ejecutar ${this.title}?` });
-    contentEl.createEl("p", {
-      text: "Revisa los argumentos antes de ejecutar la acción.",
-      cls: "composio-hint",
-    });
-    contentEl.createEl("pre", {
-      text: prettyJson(this.args),
-      cls: "composio-block-result",
-    });
-    const actions = contentEl.createDiv({ cls: "composio-actions" });
-    const cancel = actions.createEl("button", { text: "Cancelar" });
-    cancel.onclick = () => this.close();
-    const confirm = actions.createEl("button", {
-      text: "Ejecutar",
-      cls: "mod-cta",
-    });
-    confirm.onclick = () => {
-      this.close();
-      this.onConfirm();
-    };
-  }
-
-  onClose(): void {
-    this.contentEl.empty();
   }
 }

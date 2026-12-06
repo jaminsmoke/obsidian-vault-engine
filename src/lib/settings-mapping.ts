@@ -1,4 +1,4 @@
-import { asText } from "./blocks";
+import { asText } from "../blocks/helpers";
 
 export type SettingsLike = {
   baseUrl: string;

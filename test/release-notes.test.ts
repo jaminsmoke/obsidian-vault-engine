@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { extractReleaseNotes } from "../src/release-notes";
+import { extractReleaseNotes } from "../src/lib/release-notes";
 
 const markdown = [
   "# Notas de release",
