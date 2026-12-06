@@ -17,6 +17,8 @@ tool: GITHUB_GET_THE_AUTHENTICATED_USER
 path: login
 label: GitHub
 format: badge
+map:
+  jaminsmoke: green
 refresh: open
 ttl: 60
 ```
@@ -24,27 +26,108 @@ ttl: 60
 ## Campos
 
 - `tool`: slug de la tool.
+- `args`: argumentos de la tool; las cadenas resuelven variables.
 - `path`: ruta simple dentro de `result.data`: `login`, `data.login`, `[0].full_name`.
 - `template`: alternativa a `path`: `"{{name}} (@{{login}})"`.
-- `format`: `text`, `number`, `date`, `boolean`, `badge`, `link`, `list`, `json`.
+- `format`: `text`, `number`, `date`, `boolean`, `badge`, `link`, `image`, `list`, `json`.
 - `prefix` / `suffix`: texto alrededor del valor.
 - `decimals`: decimales para `number`.
-- `hrefPath`: URL para `link` cuando el texto no es la URL.
+- `hrefPath`: URL para `link` e `image` cuando el valor no es la URL.
 - `map`: colores de `badge`, por ejemplo `{ jaminsmoke: green }`.
-- `id`: guarda el valor para usarlo con `{{value:id}}`.
+- `id`: guarda el valor mostrado para usarlo con `{{value:id}}`.
 
-## Formatos
+## Argumentos
 
-- `text` — texto plano.
-- `number` — número formateado en español.
-- `date` — fecha local.
-- `boolean` — Sí / No.
-- `badge` — etiqueta con color.
-- `link` — enlace si empieza por `http`.
-- `list` — lista simple de un array.
-- `json` — bloque JSON.
+`args` pasa parámetros a la tool. Acepta texto, números, booleanos y listas, y resuelve variables en las cadenas. Es la diferencia entre consultar «el usuario autenticado» y consultar un repositorio concreto.
+
+```composio
+type: value
+tool: GITHUB_GET_A_REPOSITORY
+path: stargazers_count
+label: Estrellas
+format: number
+decimals: 0
+prefix: "★ "
+suffix: " estrellas"
+refresh: manual
+args:
+  owner: jaminsmoke
+  repo: Freemings
+```
+
+## Avatar
+
+`format: image` pinta la URL como imagen. Usa `hrefPath` si el texto que quieres mostrar no es la URL de la imagen.
+
+```composio
+type: value
+tool: GITHUB_GET_THE_AUTHENTICATED_USER
+path: avatar_url
+label: Avatar de GitHub
+format: image
+refresh: open
+ttl: 300
+```
+
+## Fecha y booleano
+
+```composio
+type: value
+tool: GITHUB_GET_THE_AUTHENTICATED_USER
+path: created_at
+label: Cuenta creada
+format: date
+refresh: manual
+```
+
+```composio
+type: value
+tool: GITHUB_GET_THE_AUTHENTICATED_USER
+path: site_admin
+label: Administrador
+format: boolean
+refresh: manual
+```
+
+## Enlace con texto propio
+
+`path` es el texto y `hrefPath` la URL. Sin `hrefPath`, el texto tiene que ser ya una URL `http` o `https`.
+
+```composio
+type: value
+tool: GITHUB_GET_THE_AUTHENTICATED_USER
+path: login
+hrefPath: html_url
+label: Perfil
+format: link
+refresh: manual
+```
+
+## Lista y JSON
+
+`format: list` pinta un array simple; `item` elige qué campo se ve en cada línea. Para listas con enlaces o subtítulos, usa [[Listas]].
+
+```composio
+type: value
+tool: GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER
+path: repositories
+label: Nombres de repos
+format: list
+item: "{{full_name}}"
+refresh: manual
+```
+
+```composio
+type: value
+tool: GITHUB_GET_THE_AUTHENTICATED_USER
+path: plan
+label: Plan
+format: json
+refresh: manual
+```
 
 Solo admite tools de lectura.
 
 ---
+
 ← [[Ejemplos]] · [[Bloques]] · [[Campos]] →

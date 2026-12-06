@@ -8,35 +8,17 @@ tags:
 
 Parte de [[Bloques]].
 
-> [!summary] Qué falta, nota a nota
-> Revisión contra `src/blocks/renderer.ts` el 6 de diciembre de 2026. Separa ejemplos que faltan de opciones ya implementadas y de tipos nuevos.
+> [!summary] Estado tras completar args y formatos
+> Revisión contra `src/blocks/renderer.ts` el 6 de diciembre de 2026. `args` está documentado en [[Valores]], [[Campos]], [[Listas]] y [[Tablas]]; `format: image` y `format: relative` ya están implementados.
 
-## Nota a nota
+## Completado
 
-### Valores
+- [[Valores]]: `args`, imagen/avatar, número con decimales, fecha, booleano, enlace con `hrefPath`, `list` con `item`, `json` y `map`.
+- [[Campos]]: `args`, rutas anidadas, `template`, `relative` y un ejemplo de repositorio.
+- [[Listas]]: `args`, ejemplo de issues filtrados, `path` opcional, límites y lista vacía.
+- [[Tablas]]: `args`, `relative`, ejemplo de commits y tabla sin enlaces.
 
-- Ya documentado: `tool`, `path`, `template`, formatos, `prefix`/`suffix`, `decimals`, `hrefPath`, `map` e `id`.
-- Falta explicar `args`, que es lo que permite pasar `owner`, `repo`, `per_page`, etc.
-- Faltan ejemplos de `number` con decimales, `date`, `boolean`, `json` y `list` con `item`.
-- Falta un ejemplo de `hrefPath` (texto distinto de la URL) y de `map` con varios colores.
-
-### Campos
-
-- Falta `args` y un ejemplo con `path` anidado (`user.login`) y con `template`.
-- Faltan ejemplos de `hrefPath` y `map`; el bloque solo muestra un caso plano.
-- Aclarar que `props` no admite `item` ni arrays: para eso está [[Listas]].
-
-### Listas
-
-- Falta `args`, `label`, `refresh`, `ttl` e `id`; solo se dice que comparte caché con `value`.
-- Faltan ejemplos con el array en la raíz (sin `path`), sin `link`/`subtitle`, con `empty` y con `limit` bajo.
-- Aclarar el límite por defecto (50) además del máximo (200).
-
-### Tablas
-
-- Falta `args`, `label`, `refresh`, `ttl`, `id` y un ejemplo sin enlaces.
-- Faltan ejemplos de `format: short` (SHA) y `format: line` (primera línea), y de tabla vacía.
-- Aclarar que `columns.link: true` necesita el `link` del bloque.
+## Pendiente por nota
 
 ### Botones
 
@@ -75,8 +57,6 @@ Parte de [[Bloques]].
 
 ## Tipos que faltan
 
-- **Imagen/avatar** como formato de `value` (`format: image` + `hrefPath`): bajo esfuerzo y muy útil para APIs con fotos.
-- **Fecha relativa** (`hace 2 días`) como formato de tabla y campos: bajo esfuerzo, mejora tablas de actividad.
 - **Botón de copiar** en resultados de `button`, `form` y `actions`: no es un tipo, pero falta en la UI.
 - **Gráfico** (`chart`: barras o línea) para arrays numéricos: esfuerzo medio; útil para estrellas, uso o cuotas.
 - **Timeline** para actividad con fechas: esfuerzo medio; `list` con subtítulo ya cubre casi todo.
@@ -84,7 +64,7 @@ Parte de [[Bloques]].
 
 ## Prioridad sugerida
 
-1. Completar ejemplos y `args` en las notas existentes.
-2. `format: image` y fechas relativas.
+1. Completar [[Botones]], [[Acciones]], [[Formularios]] y [[Variables]].
+2. Actualizar [[Ejemplos]] con los formatos ya disponibles.
 3. Botón de copiar en resultados.
 4. Gráfico, solo si aparece un caso de uso claro.

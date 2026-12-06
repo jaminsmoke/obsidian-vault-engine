@@ -25,14 +25,41 @@ refresh: manual
 
 ## Campos
 
-- `path`: ruta al array dentro de `result.data`.
-- `item`: plantilla del título de cada elemento.
+- `path`: ruta al array dentro de `result.data`; si la respuesta ya es un array, se puede omitir.
+- `item`: plantilla del título de cada elemento; sin `item` se usa el valor tal cual.
 - `subtitle`: plantilla de la segunda línea.
 - `link`: plantilla de la URL de cada elemento.
-- `limit`: máximo de elementos, hasta 200.
-- `empty`: texto si la lista viene vacía.
+- `limit`: máximo de elementos; por defecto 50, hasta 200.
+- `empty`: texto si la lista viene vacía; por defecto «Sin resultados.».
+- `args`: argumentos de la tool; las cadenas resuelven variables.
 
-Solo admite tools de lectura. Comparte caché y refresco con `value`.
+Solo admite tools de lectura. Comparte caché y refresco con `value`; `refresh`, `ttl` e `id` funcionan igual que en [[Valores]].
+
+## Con argumentos
+
+Los `args` permiten filtrar sin escribir varios bloques: aquí se piden solo issues abiertos del repositorio.
+
+```composio
+type: list
+tool: GITHUB_LIST_REPOSITORY_ISSUES
+path: issues
+label: Issues abiertos
+item: "#{{number}} {{title}}"
+subtitle: "{{user.login}} · {{state}}"
+link: "{{html_url}}"
+limit: 5
+empty: Sin issues abiertos.
+refresh: manual
+args:
+  owner: jaminsmoke
+  repo: Freemings
+  state: open
+  per_page: 5
+```
+
+> [!tip] Cuándo usarlo
+> Para arrays con título, subtítulo y enlace. Si solo necesitas los nombres, `value` con `format: list` es más corto; si necesitas columnas, usa [[Tablas]].
 
 ---
+
 ← [[Campos]] · [[Bloques]] · [[Tablas]] →

@@ -617,6 +617,20 @@ export class ComposioBlock extends MarkdownRenderChild {
       } else {
         this.valueEl.setText(display);
       }
+    } else if (format === "image") {
+      const src = safeHref(
+        this.config.hrefPath ? getByPath(data, this.config.hrefPath) : raw,
+      );
+      if (src) {
+        const img = this.valueEl.createEl("img", { cls: "composio-image" });
+        img.src = src;
+        img.alt = this.config.label || asText(raw);
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.referrerPolicy = "no-referrer";
+      } else {
+        this.valueEl.setText(display);
+      }
     } else if (format === "list" && Array.isArray(raw)) {
       const list = this.valueEl.createEl("ul");
       for (const item of raw.slice(0, 100)) {
