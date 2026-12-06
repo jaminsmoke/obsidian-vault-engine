@@ -6,6 +6,19 @@ slug: "GITHUB_GET_DEPLOYMENT_BRANCH_POLICY"
 nombre: "Get a deployment branch policy"
 familia: "Ramas"
 tipo: "lectura"
+bloque_recomendado:
+  - fields
+bloque_compatible:
+  - value
+  - fields
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - list
+  - table
+  - chart
+  - timeline
 estado: "completado"
 ---
 

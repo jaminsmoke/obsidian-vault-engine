@@ -6,6 +6,20 @@ slug: "GITHUB_SEARCH_REPOSITORIES"
 nombre: "Search repositories"
 familia: "Búsqueda"
 tipo: "lectura"
+bloque_recomendado:
+  - list
+  - form
+bloque_compatible:
+  - value
+  - list
+  - table
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - fields
+  - chart
+  - timeline
 estado: "completado"
 aliases:
   - "Búsqueda"

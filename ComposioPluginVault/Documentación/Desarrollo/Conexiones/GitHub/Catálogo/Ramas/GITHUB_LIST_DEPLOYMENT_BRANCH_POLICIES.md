@@ -6,6 +6,19 @@ slug: "GITHUB_LIST_DEPLOYMENT_BRANCH_POLICIES"
 nombre: "List deployment branch policies"
 familia: "Ramas"
 tipo: "lectura"
+bloque_recomendado:
+  - table
+bloque_compatible:
+  - value
+  - list
+  - table
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - fields
+  - chart
+  - timeline
 estado: "completado"
 ---
 

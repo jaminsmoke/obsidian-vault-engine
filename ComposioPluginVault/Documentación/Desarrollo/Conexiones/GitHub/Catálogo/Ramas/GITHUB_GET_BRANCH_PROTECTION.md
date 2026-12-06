@@ -6,6 +6,19 @@ slug: "GITHUB_GET_BRANCH_PROTECTION"
 nombre: "Get branch protection"
 familia: "Ramas"
 tipo: "lectura"
+bloque_recomendado:
+  - form
+bloque_compatible:
+  - value
+  - fields
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - list
+  - table
+  - chart
+  - timeline
 estado: "completado"
 ---
 

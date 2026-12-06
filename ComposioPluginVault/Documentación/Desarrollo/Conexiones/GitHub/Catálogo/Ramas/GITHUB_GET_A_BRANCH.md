@@ -6,6 +6,19 @@ slug: "GITHUB_GET_A_BRANCH"
 nombre: "Get a branch"
 familia: "Ramas"
 tipo: "lectura"
+bloque_recomendado:
+  - fields
+bloque_compatible:
+  - value
+  - fields
+  - table
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - list
+  - chart
+  - timeline
 estado: "completado"
 ---
 

@@ -6,6 +6,20 @@ slug: "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER"
 nombre: "List repositories for the authenticated user"
 familia: "Usuarios y perfil"
 tipo: "lectura"
+bloque_recomendado:
+  - list
+  - chart
+bloque_compatible:
+  - value
+  - list
+  - table
+  - chart
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - fields
+  - timeline
 estado: "completado"
 aliases:
   - "Repositorios"

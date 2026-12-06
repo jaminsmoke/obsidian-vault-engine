@@ -6,6 +6,20 @@ slug: "GITHUB_LIST_REPOSITORY_ISSUES"
 nombre: "List repository issues"
 familia: "Issues"
 tipo: "lectura"
+bloque_recomendado:
+  - list
+  - table
+bloque_compatible:
+  - value
+  - list
+  - table
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - fields
+  - chart
+  - timeline
 estado: "completado"
 aliases:
   - "Issues"

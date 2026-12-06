@@ -6,6 +6,19 @@ slug: "GITHUB_GET_THE_COMBINED_STATUS_FOR_A_SPECIFIC_REFERENCE"
 nombre: "Get the combined status for a specific reference"
 familia: "Commits y git"
 tipo: "lectura"
+bloque_recomendado:
+  - fields
+bloque_compatible:
+  - value
+  - fields
+  - table
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - list
+  - chart
+  - timeline
 estado: "completado"
 ---
 

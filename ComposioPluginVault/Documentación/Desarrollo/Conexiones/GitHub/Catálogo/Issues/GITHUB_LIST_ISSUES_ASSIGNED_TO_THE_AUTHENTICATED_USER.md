@@ -6,6 +6,19 @@ slug: "GITHUB_LIST_ISSUES_ASSIGNED_TO_THE_AUTHENTICATED_USER"
 nombre: "List issues for user"
 familia: "Issues"
 tipo: "lectura"
+bloque_recomendado:
+  - list
+bloque_compatible:
+  - value
+  - list
+  - table
+  - timeline
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - fields
+  - chart
 estado: "completado"
 aliases:
   - "Issues asignados"

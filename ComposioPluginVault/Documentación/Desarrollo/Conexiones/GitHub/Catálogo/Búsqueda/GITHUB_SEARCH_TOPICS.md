@@ -6,6 +6,19 @@ slug: "GITHUB_SEARCH_TOPICS"
 nombre: "Search topics"
 familia: "Búsqueda"
 tipo: "lectura"
+bloque_recomendado:
+  - list
+bloque_compatible:
+  - value
+  - list
+  - table
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - fields
+  - chart
+  - timeline
 estado: "completado"
 ---
 

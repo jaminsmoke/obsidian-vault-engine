@@ -6,6 +6,19 @@ slug: "GITHUB_LIST_NOTIFICATIONS_FOR_THE_AUTHENTICATED_USER"
 nombre: "List notifications for the authenticated user (Deprecated)"
 familia: "Notificaciones y social"
 tipo: "lectura"
+bloque_recomendado:
+  - table
+bloque_compatible:
+  - value
+  - list
+  - table
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - fields
+  - chart
+  - timeline
 estado: "completado"
 aliases:
   - "Notificaciones"

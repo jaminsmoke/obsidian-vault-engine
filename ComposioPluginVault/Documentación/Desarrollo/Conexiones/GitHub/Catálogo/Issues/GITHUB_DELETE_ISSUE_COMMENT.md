@@ -6,6 +6,19 @@ slug: "GITHUB_DELETE_ISSUE_COMMENT"
 nombre: "Delete an issue comment"
 familia: "Issues"
 tipo: "escritura"
+bloque_recomendado:
+  - button
+bloque_compatible:
+  - value
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - fields
+  - list
+  - table
+  - chart
+  - timeline
 estado: "completado"
 aliases:
   - "Borrar comentario"

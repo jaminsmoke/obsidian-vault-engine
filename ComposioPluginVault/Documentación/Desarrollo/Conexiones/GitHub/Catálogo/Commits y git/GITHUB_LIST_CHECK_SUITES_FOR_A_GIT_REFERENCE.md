@@ -6,6 +6,19 @@ slug: "GITHUB_LIST_CHECK_SUITES_FOR_A_GIT_REFERENCE"
 nombre: "List check suites for a git reference"
 familia: "Commits y git"
 tipo: "lectura"
+bloque_recomendado:
+  - table
+bloque_compatible:
+  - value
+  - list
+  - table
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - fields
+  - chart
+  - timeline
 estado: "completado"
 ---
 

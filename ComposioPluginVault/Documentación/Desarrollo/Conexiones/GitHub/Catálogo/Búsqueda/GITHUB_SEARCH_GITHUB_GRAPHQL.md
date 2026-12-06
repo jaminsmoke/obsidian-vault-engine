@@ -6,6 +6,19 @@ slug: "GITHUB_SEARCH_GITHUB_GRAPHQL"
 nombre: "GitHub GraphQL Search"
 familia: "Búsqueda"
 tipo: "lectura"
+bloque_recomendado:
+  - form
+bloque_compatible:
+  - value
+  - table
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - fields
+  - list
+  - chart
+  - timeline
 estado: "completado"
 ---
 

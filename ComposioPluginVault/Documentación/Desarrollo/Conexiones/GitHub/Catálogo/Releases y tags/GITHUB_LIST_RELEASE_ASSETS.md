@@ -6,6 +6,19 @@ slug: "GITHUB_LIST_RELEASE_ASSETS"
 nombre: "List release assets"
 familia: "Releases y tags"
 tipo: "lectura"
+bloque_recomendado:
+  - table
+bloque_compatible:
+  - value
+  - list
+  - table
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - fields
+  - chart
+  - timeline
 estado: "completado"
 ---
 

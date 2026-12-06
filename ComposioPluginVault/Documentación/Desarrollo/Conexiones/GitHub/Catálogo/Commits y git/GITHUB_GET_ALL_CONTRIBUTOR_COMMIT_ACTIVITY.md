@@ -6,6 +6,19 @@ slug: "GITHUB_GET_ALL_CONTRIBUTOR_COMMIT_ACTIVITY"
 nombre: "Get all contributor commit activity"
 familia: "Commits y git"
 tipo: "lectura"
+bloque_recomendado:
+  - form
+bloque_compatible:
+  - value
+  - list
+  - table
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - fields
+  - chart
+  - timeline
 estado: "completado"
 ---
 

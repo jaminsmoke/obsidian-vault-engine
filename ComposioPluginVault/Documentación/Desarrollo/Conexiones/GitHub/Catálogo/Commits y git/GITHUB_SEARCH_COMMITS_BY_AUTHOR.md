@@ -6,6 +6,19 @@ slug: "GITHUB_SEARCH_COMMITS_BY_AUTHOR"
 nombre: "Search commits by author across repos"
 familia: "Commits y git"
 tipo: "lectura"
+bloque_recomendado:
+  - form
+bloque_compatible:
+  - value
+  - list
+  - table
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - fields
+  - chart
+  - timeline
 estado: "completado"
 ---
 

@@ -6,6 +6,19 @@ slug: "GITHUB_GET_THE_WEEKLY_COMMIT_COUNT"
 nombre: "Get the weekly commit count"
 familia: "Commits y git"
 tipo: "lectura"
+bloque_recomendado:
+  - form
+bloque_compatible:
+  - value
+  - list
+  - table
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - fields
+  - chart
+  - timeline
 estado: "completado"
 ---
 

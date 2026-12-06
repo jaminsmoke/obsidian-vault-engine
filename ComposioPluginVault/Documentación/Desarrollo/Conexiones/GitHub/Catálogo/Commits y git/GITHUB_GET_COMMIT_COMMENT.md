@@ -6,6 +6,19 @@ slug: "GITHUB_GET_COMMIT_COMMENT"
 nombre: "Get a commit comment"
 familia: "Commits y git"
 tipo: "lectura"
+bloque_recomendado:
+  - form
+bloque_compatible:
+  - value
+  - fields
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - list
+  - table
+  - chart
+  - timeline
 estado: "completado"
 ---
 

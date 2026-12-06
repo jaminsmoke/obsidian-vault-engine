@@ -6,6 +6,19 @@ slug: "GITHUB_SEARCH_LABELS"
 nombre: "Search labels"
 familia: "Búsqueda"
 tipo: "lectura"
+bloque_recomendado:
+  - table
+bloque_compatible:
+  - value
+  - list
+  - table
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - fields
+  - chart
+  - timeline
 estado: "completado"
 ---
 

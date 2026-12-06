@@ -6,6 +6,19 @@ slug: "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT"
 nombre: "List branches for head commit"
 familia: "Ramas"
 tipo: "lectura"
+bloque_recomendado:
+  - form
+bloque_compatible:
+  - value
+  - list
+  - table
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - fields
+  - chart
+  - timeline
 estado: "completado"
 ---
 

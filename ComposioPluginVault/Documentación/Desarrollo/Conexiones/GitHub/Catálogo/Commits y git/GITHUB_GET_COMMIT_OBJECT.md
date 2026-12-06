@@ -6,6 +6,19 @@ slug: "GITHUB_GET_COMMIT_OBJECT"
 nombre: "Get a commit object"
 familia: "Commits y git"
 tipo: "lectura"
+bloque_recomendado:
+  - fields
+bloque_compatible:
+  - value
+  - fields
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - list
+  - table
+  - chart
+  - timeline
 estado: "completado"
 ---
 

@@ -6,6 +6,21 @@ slug: "GITHUB_GET_A_REPOSITORY"
 nombre: "Get a repository"
 familia: "Repositorios"
 tipo: "lectura"
+bloque_recomendado:
+  - fields
+  - list
+  - button
+bloque_compatible:
+  - value
+  - fields
+  - list
+  - table
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - chart
+  - timeline
 estado: "completado"
 aliases:
   - "Repositorio"

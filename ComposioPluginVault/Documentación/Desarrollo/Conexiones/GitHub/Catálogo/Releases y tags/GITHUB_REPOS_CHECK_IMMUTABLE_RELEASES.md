@@ -6,6 +6,19 @@ slug: "GITHUB_REPOS_CHECK_IMMUTABLE_RELEASES"
 nombre: "Check if immutable releases are enabled for a repository"
 familia: "Releases y tags"
 tipo: "lectura"
+bloque_recomendado:
+  - value
+bloque_compatible:
+  - value
+  - fields
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - list
+  - table
+  - chart
+  - timeline
 estado: "completado"
 ---
 

@@ -6,6 +6,19 @@ slug: "GITHUB_GET_THE_HOURLY_COMMIT_COUNT_FOR_EACH_DAY"
 nombre: "Get the hourly commit count for each day"
 familia: "Commits y git"
 tipo: "lectura"
+bloque_recomendado:
+  - form
+bloque_compatible:
+  - value
+  - list
+  - table
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - fields
+  - chart
+  - timeline
 estado: "completado"
 ---
 

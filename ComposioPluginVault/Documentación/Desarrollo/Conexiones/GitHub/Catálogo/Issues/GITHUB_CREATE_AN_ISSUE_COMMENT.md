@@ -6,6 +6,20 @@ slug: "GITHUB_CREATE_AN_ISSUE_COMMENT"
 nombre: "Create an issue comment"
 familia: "Issues"
 tipo: "escritura"
+bloque_recomendado:
+  - form
+  - button
+bloque_compatible:
+  - value
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - fields
+  - list
+  - table
+  - chart
+  - timeline
 estado: "completado"
 aliases:
   - "Comentario"

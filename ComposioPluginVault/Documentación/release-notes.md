@@ -2,6 +2,12 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.5
+
+- Las 60 fichas completadas del catálogo de GitHub incorporan `bloque_recomendado`, `bloque_compatible` y `bloque_incompatible` como propiedades de lista, además del contenido existente.
+- Los ejemplos quedan como recomendados; los bloques universales (`value`, `form`, `button`, `actions`) se marcan compatibles y los de colección solo cuando la respuesta o la ficha los respalda.
+- Sin cambios en el código del plugin; 76 pruebas.
+
 ## 0.4.4
 
 - Catálogo de GitHub: familia `Commits y git` con 24 fichas nuevas (20 completadas y 4 parciales), incluyendo árbol, blobs, comparaciones, estados, check suites y búsqueda de commits.

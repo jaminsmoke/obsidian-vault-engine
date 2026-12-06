@@ -6,6 +6,19 @@ slug: "GITHUB_SEARCH_CODE"
 nombre: "Search code"
 familia: "Búsqueda"
 tipo: "lectura"
+bloque_recomendado:
+  - list
+bloque_compatible:
+  - value
+  - list
+  - table
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - fields
+  - chart
+  - timeline
 estado: "completado"
 ---
 

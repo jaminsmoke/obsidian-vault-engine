@@ -6,6 +6,19 @@ slug: "GITHUB_CREATE_A_PULL_REQUEST"
 nombre: "Create a pull request"
 familia: "Pull requests"
 tipo: "escritura"
+bloque_recomendado:
+  - form
+bloque_compatible:
+  - value
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - fields
+  - list
+  - table
+  - chart
+  - timeline
 estado: "completado"
 aliases:
   - "Crear pull request"

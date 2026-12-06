@@ -6,6 +6,19 @@ slug: "GITHUB_LIST_APPS_WITH_ACCESS_TO_THE_PROTECTED_BRANCH"
 nombre: "Get apps with access to the protected branch"
 familia: "Ramas"
 tipo: "lectura"
+bloque_recomendado:
+  - form
+bloque_compatible:
+  - value
+  - list
+  - table
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - fields
+  - chart
+  - timeline
 estado: "completado"
 ---
 

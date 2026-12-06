@@ -6,6 +6,19 @@ slug: "GITHUB_LIST_BRANCHES"
 nombre: "List branches"
 familia: "Ramas"
 tipo: "lectura"
+bloque_recomendado:
+  - table
+bloque_compatible:
+  - value
+  - list
+  - table
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - fields
+  - chart
+  - timeline
 estado: "completado"
 aliases:
   - "Ramas"

@@ -6,6 +6,19 @@ slug: "GITHUB_LIST_PULL_REQUESTS"
 nombre: "List pull requests"
 familia: "Pull requests"
 tipo: "lectura"
+bloque_recomendado:
+  - table
+bloque_compatible:
+  - value
+  - list
+  - table
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - fields
+  - chart
+  - timeline
 estado: "completado"
 aliases:
   - "Pull requests"

@@ -6,6 +6,19 @@ slug: "GITHUB_LIST_WORKFLOW_RUNS_FOR_A_REPOSITORY"
 nombre: "List workflow runs for a repository"
 familia: "Actions y workflows"
 tipo: "lectura"
+bloque_recomendado:
+  - table
+bloque_compatible:
+  - value
+  - list
+  - table
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - fields
+  - chart
+  - timeline
 estado: "completado"
 aliases:
   - "Workflows"

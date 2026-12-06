@@ -6,6 +6,19 @@ slug: "GITHUB_GET_RULES_FOR_A_BRANCH"
 nombre: "Get rules for a branch"
 familia: "Ramas"
 tipo: "lectura"
+bloque_recomendado:
+  - form
+bloque_compatible:
+  - value
+  - list
+  - table
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - fields
+  - chart
+  - timeline
 estado: "completado"
 ---
 

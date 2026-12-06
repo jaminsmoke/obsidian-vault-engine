@@ -6,6 +6,19 @@ slug: "GITHUB_GET_A_RELEASE_BY_TAG_NAME"
 nombre: "Get a release by tag name"
 familia: "Releases y tags"
 tipo: "lectura"
+bloque_recomendado:
+  - fields
+bloque_compatible:
+  - value
+  - fields
+  - table
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - list
+  - chart
+  - timeline
 estado: "completado"
 ---
 

@@ -6,6 +6,19 @@ slug: "GITHUB_LIST_MATCHING_REFERENCES"
 nombre: "List matching references"
 familia: "Commits y git"
 tipo: "lectura"
+bloque_recomendado:
+  - form
+bloque_compatible:
+  - value
+  - list
+  - table
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - fields
+  - chart
+  - timeline
 estado: "completado"
 ---
 

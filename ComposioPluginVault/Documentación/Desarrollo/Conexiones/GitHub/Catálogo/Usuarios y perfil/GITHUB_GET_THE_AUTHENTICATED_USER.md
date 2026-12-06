@@ -6,6 +6,21 @@ slug: "GITHUB_GET_THE_AUTHENTICATED_USER"
 nombre: "Get the authenticated user"
 familia: "Usuarios y perfil"
 tipo: "lectura"
+bloque_recomendado:
+  - value
+  - button
+  - actions
+bloque_compatible:
+  - value
+  - fields
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - list
+  - table
+  - chart
+  - timeline
 estado: "completado"
 aliases:
   - "Perfil"

@@ -6,6 +6,20 @@ slug: "GITHUB_CREATE_AN_ISSUE"
 nombre: "Create an issue"
 familia: "Issues"
 tipo: "escritura"
+bloque_recomendado:
+  - button
+  - form
+bloque_compatible:
+  - value
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - fields
+  - list
+  - table
+  - chart
+  - timeline
 estado: "completado"
 aliases:
   - "Crear issue"

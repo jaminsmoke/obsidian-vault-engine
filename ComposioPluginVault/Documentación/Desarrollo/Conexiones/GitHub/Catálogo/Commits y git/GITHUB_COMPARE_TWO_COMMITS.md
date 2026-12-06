@@ -6,6 +6,19 @@ slug: "GITHUB_COMPARE_TWO_COMMITS"
 nombre: "Compare two commits"
 familia: "Commits y git"
 tipo: "lectura"
+bloque_recomendado:
+  - fields
+bloque_compatible:
+  - value
+  - fields
+  - table
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - list
+  - chart
+  - timeline
 estado: "completado"
 ---
 

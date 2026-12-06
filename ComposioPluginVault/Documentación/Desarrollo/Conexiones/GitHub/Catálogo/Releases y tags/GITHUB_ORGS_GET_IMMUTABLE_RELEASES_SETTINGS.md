@@ -6,6 +6,19 @@ slug: "GITHUB_ORGS_GET_IMMUTABLE_RELEASES_SETTINGS"
 nombre: "Get immutable releases settings for an organization"
 familia: "Releases y tags"
 tipo: "lectura"
+bloque_recomendado:
+  - value
+bloque_compatible:
+  - value
+  - fields
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - list
+  - table
+  - chart
+  - timeline
 estado: "completado"
 ---
 

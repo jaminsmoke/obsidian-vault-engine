@@ -6,6 +6,19 @@ slug: "GITHUB_GET_A_REFERENCE"
 nombre: "Get a reference"
 familia: "Commits y git"
 tipo: "lectura"
+bloque_recomendado:
+  - fields
+bloque_compatible:
+  - value
+  - fields
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - list
+  - table
+  - chart
+  - timeline
 estado: "completado"
 ---
 

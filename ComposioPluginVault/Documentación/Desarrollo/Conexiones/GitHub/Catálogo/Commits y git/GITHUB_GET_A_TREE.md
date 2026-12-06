@@ -6,6 +6,19 @@ slug: "GITHUB_GET_A_TREE"
 nombre: "List repository files and directories"
 familia: "Commits y git"
 tipo: "lectura"
+bloque_recomendado:
+  - table
+bloque_compatible:
+  - value
+  - list
+  - table
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - fields
+  - chart
+  - timeline
 estado: "completado"
 ---
 

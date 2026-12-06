@@ -22,6 +22,16 @@ tags:
 - **Parcial**: aparece en la documentación, pero aún no tiene ejemplo propio.
 - **Sin integrar**: todavía no está en ninguna ficha.
 
+### Bloques por ficha
+
+Cada ficha completada declara tres propiedades de lista:
+
+- `bloque_recomendado`: los tipos que usan los ejemplos principales.
+- `bloque_compatible`: los tipos que pueden usarse con esa tool, incluidos los recomendados. `value`, `form`, `button` y `actions` son universales; los de colección dependen de la forma de la respuesta.
+- `bloque_incompatible`: los tipos que no encajan; no llevan ejemplo.
+
+Los ejemplos se ordenan primero por los bloques recomendados. Las fichas parciales quedan sin estas propiedades hasta que tengan un ejemplo propio.
+
 ## Herramientas
 
 Las fichas están en `Catálogo/`, una carpeta por familia y una nota por tool. El catálogo y este índice quedan fuera para no mezclar tools con índices.

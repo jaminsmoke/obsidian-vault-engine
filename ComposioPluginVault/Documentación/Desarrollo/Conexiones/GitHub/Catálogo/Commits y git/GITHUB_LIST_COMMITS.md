@@ -6,6 +6,20 @@ slug: "GITHUB_LIST_COMMITS"
 nombre: "List commits"
 familia: "Commits y git"
 tipo: "lectura"
+bloque_recomendado:
+  - table
+  - timeline
+bloque_compatible:
+  - value
+  - list
+  - table
+  - timeline
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - fields
+  - chart
 estado: "completado"
 aliases:
   - "Commits"

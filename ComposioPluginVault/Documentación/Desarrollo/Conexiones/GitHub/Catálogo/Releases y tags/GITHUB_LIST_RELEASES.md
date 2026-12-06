@@ -6,6 +6,19 @@ slug: "GITHUB_LIST_RELEASES"
 nombre: "List releases"
 familia: "Releases y tags"
 tipo: "lectura"
+bloque_recomendado:
+  - table
+bloque_compatible:
+  - value
+  - list
+  - table
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - fields
+  - chart
+  - timeline
 estado: "completado"
 aliases:
   - "Releases"
