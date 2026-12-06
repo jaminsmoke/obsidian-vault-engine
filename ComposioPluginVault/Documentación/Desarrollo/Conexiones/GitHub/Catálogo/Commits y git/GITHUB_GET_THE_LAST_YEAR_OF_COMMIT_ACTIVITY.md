@@ -6,9 +6,34 @@ slug: "GITHUB_GET_THE_LAST_YEAR_OF_COMMIT_ACTIVITY"
 nombre: "Get the last year of commit activity"
 familia: "Commits y git"
 tipo: "lectura"
-estado: "sin integrar"
+estado: "completado"
 ---
 
 # Get the last year of commit activity
 
-Tool `GITHUB_GET_THE_LAST_YEAR_OF_COMMIT_ACTIVITY` · lectura · Commits y git. Sin ficha todavía.
+Tool `GITHUB_GET_THE_LAST_YEAR_OF_COMMIT_ACTIVITY` · lectura · Commits y git.
+
+## Ficha
+
+- **Bloques compatibles**: `form`, `table`, `list`
+- **Recomendado**: `form` para obtener las 52 semanas completas
+- **Limitaciones**: GitHub puede devolver `202` mientras prepara los datos; reintenta después.
+
+## Actividad anual
+
+```composio
+type: form
+tool: GITHUB_GET_THE_LAST_YEAR_OF_COMMIT_ACTIVITY
+label: Últimas 52 semanas
+submit: Consultar
+description: Devuelve los commits por semana y por día.
+fields:
+  - key: owner
+    label: Propietario
+    default: jaminsmoke
+    required: true
+  - key: repo
+    label: Repositorio
+    default: obsidian-composio-tools
+    required: true
+```

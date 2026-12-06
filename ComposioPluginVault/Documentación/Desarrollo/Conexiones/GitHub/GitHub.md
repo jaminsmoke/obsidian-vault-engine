@@ -45,6 +45,9 @@ Las fichas están en `Catálogo/`, una carpeta por familia y una nota por tool. 
 
 - [[GITHUB_LIST_PULL_REQUESTS|Pull requests]] — `GITHUB_LIST_PULL_REQUESTS`: `table` con estado, autor y fecha.
 - [[GITHUB_LIST_COMMITS|Commits]] — `GITHUB_LIST_COMMITS`: `table` con SHA corto, mensaje y fecha.
+- [[GITHUB_COMPARE_TWO_COMMITS|Comparar commits]] — `fields` con estado y número de cambios.
+- [[GITHUB_GET_A_TREE|Árbol del repositorio]] — `table` con rutas, tipos y tamaños.
+- [[GITHUB_SEARCH_COMMITS|Buscar commits]] — `table` con mensaje, autor y enlace.
 - [[GITHUB_CREATE_A_PULL_REQUEST|Crear pull request]] — `GITHUB_CREATE_A_PULL_REQUEST`: `form` de escritura.
 - [[GITHUB_CREATE_AN_ISSUE_COMMENT|Comentario]] — `GITHUB_CREATE_AN_ISSUE_COMMENT`: `form` y `button` para comentar en issues y PRs.
 

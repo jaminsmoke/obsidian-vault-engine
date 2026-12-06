@@ -6,9 +6,42 @@ slug: "GITHUB_LIST_CHECK_SUITES_FOR_A_GIT_REFERENCE"
 nombre: "List check suites for a git reference"
 familia: "Commits y git"
 tipo: "lectura"
-estado: "sin integrar"
+estado: "completado"
 ---
 
 # List check suites for a git reference
 
-Tool `GITHUB_LIST_CHECK_SUITES_FOR_A_GIT_REFERENCE` · lectura · Commits y git. Sin ficha todavía.
+Tool `GITHUB_LIST_CHECK_SUITES_FOR_A_GIT_REFERENCE` · lectura · Commits y git.
+
+## Ficha
+
+- **Bloques compatibles**: `table`, `list`, `value`, `form`
+- **Recomendado**: `table` con app, estado y conclusión
+- **Limitaciones**: necesita una referencia con check suites. `ref` puede ser SHA, rama o tag.
+
+## Check suites de main
+
+```composio
+type: table
+tool: GITHUB_LIST_CHECK_SUITES_FOR_A_GIT_REFERENCE
+path: check_suites
+label: Check suites
+limit: 20
+empty: Sin check suites.
+refresh: manual
+columns:
+  - label: App
+    path: app.name
+  - label: Estado
+    path: status
+  - label: Conclusión
+    path: conclusion
+  - label: Actualizado
+    path: updated_at
+    format: date
+args:
+  owner: jaminsmoke
+  repo: obsidian-composio-tools
+  ref: main
+  per_page: 20
+```

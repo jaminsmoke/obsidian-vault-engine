@@ -6,9 +6,40 @@ slug: "GITHUB_GET_A_COMMIT"
 nombre: "Get a commit"
 familia: "Commits y git"
 tipo: "lectura"
-estado: "sin integrar"
+estado: "completado"
 ---
 
 # Get a commit
 
-Tool `GITHUB_GET_A_COMMIT` · lectura · Commits y git. Sin ficha todavía.
+Tool `GITHUB_GET_A_COMMIT` · lectura · Commits y git.
+
+## Ficha
+
+- **Bloques compatibles**: `fields`, `value`, `form`
+- **Recomendado**: `fields` con mensaje, autor y cambios
+- **Limitaciones**: `ref` admite SHA, rama o tag; el diff puede paginarse en commits grandes.
+
+## Detalle del commit
+
+```composio
+type: fields
+tool: GITHUB_GET_A_COMMIT
+label: Commit de Ramas
+refresh: manual
+props:
+  - path: commit.message
+    label: Mensaje
+    format: line
+  - path: commit.author.name
+    label: Autor
+  - path: stats.total
+    label: Cambios
+    format: number
+  - path: html_url
+    label: Ver en GitHub
+    format: link
+args:
+  owner: jaminsmoke
+  repo: obsidian-composio-tools
+  ref: main
+```

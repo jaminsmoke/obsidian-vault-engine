@@ -6,9 +6,34 @@ slug: "GITHUB_GET_ALL_CONTRIBUTOR_COMMIT_ACTIVITY"
 nombre: "Get all contributor commit activity"
 familia: "Commits y git"
 tipo: "lectura"
-estado: "sin integrar"
+estado: "completado"
 ---
 
 # Get all contributor commit activity
 
-Tool `GITHUB_GET_ALL_CONTRIBUTOR_COMMIT_ACTIVITY` · lectura · Commits y git. Sin ficha todavía.
+Tool `GITHUB_GET_ALL_CONTRIBUTOR_COMMIT_ACTIVITY` · lectura · Commits y git.
+
+## Ficha
+
+- **Bloques compatibles**: `form`, `table`, `list`
+- **Recomendado**: `form` para lanzar el cálculo y ver el JSON completo
+- **Limitaciones**: GitHub puede responder `202` mientras calcula las estadísticas; reintenta más tarde. El resultado puede tardar.
+
+## Consulta
+
+```composio
+type: form
+tool: GITHUB_GET_ALL_CONTRIBUTOR_COMMIT_ACTIVITY
+label: Actividad por contribuidor
+submit: Consultar
+description: Totales y semanas de commits por autor.
+fields:
+  - key: owner
+    label: Propietario
+    default: jaminsmoke
+    required: true
+  - key: repo
+    label: Repositorio
+    default: obsidian-composio-tools
+    required: true
+```

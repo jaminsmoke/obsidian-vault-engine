@@ -6,9 +6,34 @@ slug: "GITHUB_GET_THE_WEEKLY_COMMIT_COUNT"
 nombre: "Get the weekly commit count"
 familia: "Commits y git"
 tipo: "lectura"
-estado: "sin integrar"
+estado: "completado"
 ---
 
 # Get the weekly commit count
 
-Tool `GITHUB_GET_THE_WEEKLY_COMMIT_COUNT` · lectura · Commits y git. Sin ficha todavía.
+Tool `GITHUB_GET_THE_WEEKLY_COMMIT_COUNT` · lectura · Commits y git.
+
+## Ficha
+
+- **Bloques compatibles**: `form`, `table`, `list`
+- **Recomendado**: `form` para ver la serie del propietario y del total
+- **Limitaciones**: devuelve las últimas 52 semanas. GitHub puede responder `202` o vacío mientras calcula.
+
+## Recuento semanal
+
+```composio
+type: form
+tool: GITHUB_GET_THE_WEEKLY_COMMIT_COUNT
+label: Commits por semana
+submit: Consultar
+description: Serie semanal del propietario y de todos los contribuidores.
+fields:
+  - key: owner
+    label: Propietario
+    default: jaminsmoke
+    required: true
+  - key: repo
+    label: Repositorio
+    default: obsidian-composio-tools
+    required: true
+```

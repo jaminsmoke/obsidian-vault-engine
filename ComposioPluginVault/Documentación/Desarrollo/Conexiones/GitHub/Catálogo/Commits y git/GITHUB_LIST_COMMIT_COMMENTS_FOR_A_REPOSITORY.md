@@ -6,9 +6,34 @@ slug: "GITHUB_LIST_COMMIT_COMMENTS_FOR_A_REPOSITORY"
 nombre: "List commit comments for a repository"
 familia: "Commits y git"
 tipo: "lectura"
-estado: "sin integrar"
+estado: "completado"
 ---
 
 # List commit comments for a repository
 
-Tool `GITHUB_LIST_COMMIT_COMMENTS_FOR_A_REPOSITORY` · lectura · Commits y git. Sin ficha todavía.
+Tool `GITHUB_LIST_COMMIT_COMMENTS_FOR_A_REPOSITORY` · lectura · Commits y git.
+
+## Ficha
+
+- **Bloques compatibles**: `form`, `table`, `list`
+- **Recomendado**: `form` para listar todos los comentarios del repositorio
+- **Limitaciones**: puede devolver una lista vacía si no hay comentarios de commit.
+
+## Consulta
+
+```composio
+type: form
+tool: GITHUB_LIST_COMMIT_COMMENTS_FOR_A_REPOSITORY
+label: Comentarios del repositorio
+submit: Consultar
+description: Lista los comentarios de commit de todo el repositorio.
+fields:
+  - key: owner
+    label: Propietario
+    default: jaminsmoke
+    required: true
+  - key: repo
+    label: Repositorio
+    default: obsidian-composio-tools
+    required: true
+```

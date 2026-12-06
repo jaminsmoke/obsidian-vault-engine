@@ -6,9 +6,37 @@ slug: "GITHUB_GET_A_BLOB"
 nombre: "Get a blob"
 familia: "Commits y git"
 tipo: "lectura"
-estado: "sin integrar"
+estado: "completado"
 ---
 
 # Get a blob
 
-Tool `GITHUB_GET_A_BLOB` · lectura · Commits y git. Sin ficha todavía.
+Tool `GITHUB_GET_A_BLOB` · lectura · Commits y git.
+
+## Ficha
+
+- **Bloques compatibles**: `fields`, `value`, `form`
+- **Recomendado**: `fields` con tamaño y codificación
+- **Limitaciones**: necesita el SHA del **blob**, no el del commit. El contenido suele venir en base64; este ejemplo evita mostrarlo entero.
+
+## Metadatos del blob
+
+```composio
+type: fields
+tool: GITHUB_GET_A_BLOB
+label: .githooks/pre-commit
+refresh: manual
+props:
+  - path: sha
+    label: SHA
+    format: short
+  - path: size
+    label: Tamaño
+    format: number
+  - path: encoding
+    label: Codificación
+args:
+  owner: jaminsmoke
+  repo: obsidian-composio-tools
+  file_sha: be32c552fc92dbd5339e7538e9ba10e9c0177dce
+```

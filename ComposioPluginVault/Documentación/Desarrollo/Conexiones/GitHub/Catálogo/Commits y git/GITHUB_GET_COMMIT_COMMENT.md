@@ -6,9 +6,39 @@ slug: "GITHUB_GET_COMMIT_COMMENT"
 nombre: "Get a commit comment"
 familia: "Commits y git"
 tipo: "lectura"
-estado: "sin integrar"
+estado: "completado"
 ---
 
 # Get a commit comment
 
-Tool `GITHUB_GET_COMMIT_COMMENT` · lectura · Commits y git. Sin ficha todavía.
+Tool `GITHUB_GET_COMMIT_COMMENT` · lectura · Commits y git.
+
+## Ficha
+
+- **Bloques compatibles**: `form`, `fields`, `value`
+- **Recomendado**: `form` con el id del comentario
+- **Limitaciones**: necesita un `comment_id` existente; puedes obtenerlo con `GITHUB_LIST_COMMIT_COMMENTS_FOR_A_REPOSITORY`.
+
+## Consulta
+
+```composio
+type: form
+tool: GITHUB_GET_COMMIT_COMMENT
+label: Comentario de commit
+submit: Consultar
+description: Consulta un comentario por su id numérico.
+fields:
+  - key: owner
+    label: Propietario
+    default: jaminsmoke
+    required: true
+  - key: repo
+    label: Repositorio
+    default: obsidian-composio-tools
+    required: true
+  - key: comment_id
+    label: ID del comentario
+    type: number
+    default: 1
+    required: true
+```

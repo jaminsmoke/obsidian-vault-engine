@@ -2,6 +2,12 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.4
+
+- Catálogo de GitHub: familia `Commits y git` con 24 fichas nuevas (20 completadas y 4 parciales), incluyendo árbol, blobs, comparaciones, estados, check suites y búsqueda de commits.
+- Las parciales quedan así por el endpoint retirado de autores, los autolinks sin datos, la ausencia de gists y la falta de protección clásica en la rama de ejemplo.
+- Sin cambios en el código del plugin; 76 pruebas.
+
 ## 0.4.3
 
 - Catálogo de GitHub: familia `Ramas` completa (11 tools de lectura; 10 fichas nuevas), con detalle de rama, protección clásica, rulesets, accesos y políticas de despliegue.

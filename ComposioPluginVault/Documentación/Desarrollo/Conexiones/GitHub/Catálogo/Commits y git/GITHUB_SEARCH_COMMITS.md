@@ -6,9 +6,40 @@ slug: "GITHUB_SEARCH_COMMITS"
 nombre: "Search commits"
 familia: "Commits y git"
 tipo: "lectura"
-estado: "sin integrar"
+estado: "completado"
 ---
 
 # Search commits
 
-Tool `GITHUB_SEARCH_COMMITS` · lectura · Commits y git. Sin ficha todavía.
+Tool `GITHUB_SEARCH_COMMITS` · lectura · Commits y git.
+
+## Ficha
+
+- **Bloques compatibles**: `table`, `list`, `value`, `form`
+- **Recomendado**: `table` con mensaje, autor y enlace
+- **Limitaciones**: `q` debe incluir texto de búsqueda además de cualificadores. Los resultados van en `items`; solo busca commits indexados.
+
+## Búsqueda de commits
+
+```composio
+type: table
+tool: GITHUB_SEARCH_COMMITS
+path: items
+label: Commits encontrados
+link: "{{html_url}}"
+limit: 10
+empty: Sin resultados.
+refresh: manual
+columns:
+  - label: Mensaje
+    path: commit.message
+    format: line
+  - label: Autor
+    path: commit.author.name
+  - label: Fecha
+    path: commit.author.date
+    format: date
+args:
+  q: repo:jaminsmoke/obsidian-composio-tools catalogo
+  per_page: 10
+```

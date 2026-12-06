@@ -6,9 +6,34 @@ slug: "GITHUB_GET_THE_COMBINED_STATUS_FOR_A_SPECIFIC_REFERENCE"
 nombre: "Get the combined status for a specific reference"
 familia: "Commits y git"
 tipo: "lectura"
-estado: "sin integrar"
+estado: "completado"
 ---
 
 # Get the combined status for a specific reference
 
-Tool `GITHUB_GET_THE_COMBINED_STATUS_FOR_A_SPECIFIC_REFERENCE` · lectura · Commits y git. Sin ficha todavía.
+Tool `GITHUB_GET_THE_COMBINED_STATUS_FOR_A_SPECIFIC_REFERENCE` · lectura · Commits y git.
+
+## Ficha
+
+- **Bloques compatibles**: `fields`, `value`, `table`, `form`
+- **Recomendado**: `fields` con el estado global y el número de estados
+- **Limitaciones**: el estado combinado puede ser `pending` aunque no haya estados; es el comportamiento de GitHub cuando no existen checks.
+
+## Estado combinado
+
+```composio
+type: fields
+tool: GITHUB_GET_THE_COMBINED_STATUS_FOR_A_SPECIFIC_REFERENCE
+label: Estado de main
+refresh: manual
+props:
+  - path: state
+    label: Estado
+  - path: total_count
+    label: Estados
+    format: number
+args:
+  owner: jaminsmoke
+  repo: obsidian-composio-tools
+  ref: main
+```
