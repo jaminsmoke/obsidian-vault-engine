@@ -13,9 +13,13 @@ tags:
 - Comando **Abrir panel de Composio**.
 - Elemento **Composio** de la barra de estado.
 
+![[panel.png|380]]
+
 ## Configuración
 
 La instalación y los ajustes comunes están en la sección [Configuration del README](https://github.com/jaminsmoke/obsidian-composio-tools#configuration). En esta bóveda: proyecto `obsidian_plugin_composio`, user ID `jorgemd` y `github` como toolkit permitido.
+
+![[ajustes.png|440]]
 
 ## MCP local (para agentes)
 
@@ -40,6 +44,8 @@ Pestaña **Conexiones** del panel:
 - **Conectar** abre el Connect Link y espera hasta que la cuenta queda `ACTIVE`.
 - **Refrescar** vuelve a consultar los estados.
 
+![[conexiones.png|380]]
+
 El comando **Conectar una app con Composio** sigue disponible y usa el mismo flujo.
 
 ## Ejecutar una tool
@@ -52,6 +58,12 @@ El comando **Conectar una app con Composio** sigue disponible y usa el mismo flu
 
 **Usar nota actual** rellena los campos de contenido con la nota abierta.
 **Insertar resultado** pega el JSON en la nota.
+
+## Herramientas por grupos
+
+Las tools se agrupan por app, lectura/escritura y función. Cada nivel es plegable y muestra su contador.
+
+![[panel-grupos.png|380]]
 
 ## Estado actual
 

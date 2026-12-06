@@ -8,6 +8,8 @@ tags:
 > [!summary] Bloques generales y fichas por aplicación
 > Los bloques generales sirven para cualquier tool. Las fichas por app añaden ejemplos concretos.
 
+![[bloque.png|420]]
+
 ## Estado
 
 Implementados en Obsidian: `value`, `fields`, `list`, `table`, `button`, `actions` y `form`, más la opción `insert` en botones. Todos con caché por `tool + args`, TTL, refresco manual/intervalo, variables y permiso de escritura.
