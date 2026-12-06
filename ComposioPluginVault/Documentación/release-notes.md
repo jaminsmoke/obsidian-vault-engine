@@ -2,6 +2,13 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.16
+
+- 7 lecturas de **Actividad y feeds** completadas: hilo de notificaciones, feeds, discusión de repositorio y eventos públicos, de red, de usuario y recibidos.
+- Documentadas las rutas reales `details` para eventos públicos/red, `events` para usuario/recibidos y `comments.nodes` para comentarios de una discusión.
+- La familia queda con 7 lecturas completadas y solo 2 escrituras pendientes.
+- Catálogo: 132 completadas, 26 parciales y 1.174 sin integrar; 246 bloques `composio` y 0 errores de YAML.
+
 ## 0.4.15
 
 - 17 lecturas de **Notificaciones y social** completadas con datos reales: notificaciones, seguidores, destacados, historial de estrellas, suscripciones de repositorio e hilo y comprobaciones de destacados.
