@@ -3,28 +3,28 @@ tags:
   - composio
   - github-tool
 slug: "GITHUB_AGENTS_LIST_REPO_ORGANIZATION_SECRETS"
-nombre: "Secretos de organización visibles en el repositorio"
+nombre: "Listar los secretos de organización de un repositorio"
 familia: "Agentes y automatizaciones"
 tipo: "lectura"
 bloque_recomendado:
-  - value
-bloque_compatible:
-  - value
-  - fields
-  - button
-  - actions
   - form
+bloque_compatible:
+  - form
+  - actions
+  - button
+  - value
 bloque_incompatible:
+  - fields
   - list
   - table
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
-  - "Secretos de organización visibles en el repositorio"
+  - "Listar los secretos de organización de un repositorio"
 ---
 
-# Secretos de organización visibles en el repositorio
+# Listar los secretos de organización de un repositorio
 
 Tool `GITHUB_AGENTS_LIST_REPO_ORGANIZATION_SECRETS` · lectura · Agentes y automatizaciones.
 
@@ -34,8 +34,33 @@ Parte de [[GitHub]].
 
 - **Tools**: `GITHUB_AGENTS_LIST_REPO_ORGANIZATION_SECRETS`
 - **Familia**: Agentes y automatizaciones
-- **Bloques compatibles**: `value`, `fields`, `button`, `actions`, `form`
-- **Recomendado**: `fields` cuando la cuenta tenga acceso; hoy la lectura está bloqueada o vacía
-- **Limitaciones**: Devuelve 422 `Validation Failed`: el repositorio no pertenece a ninguna organización, así que no hay secretos de organización que listar.
+- **Bloques compatibles**: `form`, `actions`, `button`, `value`
+- **Recomendado**: `form` con los argumentos obligatorios
+- **Permisos**: lectura, sin necesidad de activar las acciones de escritura
+- **Limitaciones**: El repositorio tiene que pertenecer a una organización y la cuenta tiene que ver sus secretos. En un repositorio personal la API responde 422.
 
-Sin ejemplo: el repositorio no pertenece a una organización.
+Lista los secretos de organización visibles desde un repositorio del que forma parte.
+
+> [!note] Respuesta verificada
+> En `SiberIA-Solutions/WebLandingPage` devuelve `{ "secrets": [], "total_count": 0 }`: la organización no tiene secretos.
+
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+
+```composio
+type: form
+tool: GITHUB_AGENTS_LIST_REPO_ORGANIZATION_SECRETS
+label: Listar los secretos de organización de un repositorio
+description: Lista los secretos de organización visibles desde un repositorio del que forma parte.
+submit: Listar secretos
+result: notice
+fields:
+  - key: owner
+    label: "Propietario"
+    required: true
+    default: "jaminsmoke"
+  - key: repo
+    label: "Repositorio"
+    required: true
+    default: "obsidian-composio-tools"
+
+```

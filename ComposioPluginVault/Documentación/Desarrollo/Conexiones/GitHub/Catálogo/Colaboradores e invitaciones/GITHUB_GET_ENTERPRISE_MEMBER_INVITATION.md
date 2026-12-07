@@ -3,28 +3,28 @@ tags:
   - composio
   - github-tool
 slug: "GITHUB_GET_ENTERPRISE_MEMBER_INVITATION"
-nombre: "Invitación de miembro de una empresa"
+nombre: "Ver una invitación de miembro de empresa"
 familia: "Colaboradores e invitaciones"
 tipo: "lectura"
 bloque_recomendado:
-  - fields
-bloque_compatible:
-  - fields
-  - value
-  - button
-  - actions
   - form
+bloque_compatible:
+  - form
+  - actions
+  - button
+  - value
 bloque_incompatible:
+  - fields
   - list
   - table
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
-  - "Invitación de miembro de una empresa"
+  - "Ver una invitación de miembro de empresa"
 ---
 
-# Invitación de miembro de una empresa
+# Ver una invitación de miembro de empresa
 
 Tool `GITHUB_GET_ENTERPRISE_MEMBER_INVITATION` · lectura · Colaboradores e invitaciones.
 
@@ -34,11 +34,33 @@ Parte de [[GitHub]].
 
 - **Tools**: `GITHUB_GET_ENTERPRISE_MEMBER_INVITATION`
 - **Familia**: Colaboradores e invitaciones
-- **Bloques compatibles**: `fields`, `value`, `button`, `actions`, `form`
-- **Recomendado**: `fields` cuando la cuenta pertenezca a una empresa con invitaciones
-- **Limitaciones**: Devuelve `data: {}` con `result_type: completed` para `enterprise_slug: jaminsmoke`, sin error ni mensaje. La cuenta no pertenece a ninguna empresa y el resto de tools de empresa fallan por falta de `read:enterprise`, así que no hay invitación que devolver.
+- **Bloques compatibles**: `form`, `actions`, `button`, `value`
+- **Recomendado**: `form` con los argumentos obligatorios
+- **Permisos**: lectura, sin necesidad de activar las acciones de escritura
+- **Limitaciones**: Sin empresa de verdad la respuesta es `{}`: la cuenta no tiene invitaciones pendientes ni acceso a la empresa indicada.
 
-Consulta el estado de la invitación de una persona a una empresa de GitHub Enterprise.
+Devuelve la invitación pendiente de un usuario en una empresa.
 
-Sin ejemplo: no existe la empresa consultada y la tool responde con un objeto vacío.
+> [!note] Respuesta verificada
+> Con `enterprise_slug: "jaminsmoke"` y `user_login: "jaminsmoke"` devuelve `{}` sin error, que es la respuesta correcta cuando no hay invitación.
 
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+
+```composio
+type: form
+tool: GITHUB_GET_ENTERPRISE_MEMBER_INVITATION
+label: Ver una invitación de miembro de empresa
+description: Devuelve la invitación pendiente de un usuario en una empresa.
+submit: Ver invitación
+result: notice
+fields:
+  - key: enterprise_slug
+    label: "Slug de la empresa"
+    required: true
+    default: "jaminsmoke"
+  - key: user_login
+    label: "Usuario"
+    required: true
+    default: "jaminsmoke"
+
+```

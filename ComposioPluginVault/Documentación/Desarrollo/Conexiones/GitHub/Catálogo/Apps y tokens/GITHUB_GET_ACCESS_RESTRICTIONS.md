@@ -3,28 +3,28 @@ tags:
   - composio
   - github-tool
 slug: "GITHUB_GET_ACCESS_RESTRICTIONS"
-nombre: "Restricciones de acceso de una rama"
+nombre: "Ver las restricciones de acceso de una rama"
 familia: "Apps y tokens"
 tipo: "lectura"
 bloque_recomendado:
-  - fields
-bloque_compatible:
-  - fields
-  - value
-  - button
-  - actions
   - form
+bloque_compatible:
+  - form
+  - actions
+  - button
+  - value
 bloque_incompatible:
+  - fields
   - list
   - table
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
-  - "Restricciones de acceso de una rama"
+  - "Ver las restricciones de acceso de una rama"
 ---
 
-# Restricciones de acceso de una rama
+# Ver las restricciones de acceso de una rama
 
 Tool `GITHUB_GET_ACCESS_RESTRICTIONS` · lectura · Apps y tokens.
 
@@ -34,11 +34,37 @@ Parte de [[GitHub]].
 
 - **Tools**: `GITHUB_GET_ACCESS_RESTRICTIONS`
 - **Familia**: Apps y tokens
-- **Bloques compatibles**: `fields`, `value`, `button`, `actions`, `form`
-- **Recomendado**: `fields` cuando la rama protegida restrinja apps o equipos
-- **Limitaciones**: Devuelve `apps`, `teams`, `users` y sus URLs en `null` con `composio_execution_message` explicando el caso, tanto en `jaminsmoke/PersonalBar` como en `SiberIA-Solutions/dehesa-official-plugins` sobre `main`: ninguna de las dos ramas está protegida con restricciones de acceso.
+- **Bloques compatibles**: `form`, `actions`, `button`, `value`
+- **Recomendado**: `form` con los argumentos obligatorios
+- **Permisos**: lectura, sin necesidad de activar las acciones de escritura
+- **Limitaciones**: Necesita `branch`. Si la rama no existe o no está protegida, devuelve los campos en `null` y un `composio_execution_message` que lo explica.
 
-Lista las apps, equipos y personas autorizados a empujar a una rama protegida.
+Devuelve las apps, equipos y usuarios con acceso a una rama protegida.
 
-Sin ejemplo: ninguna rama probada tiene restricciones de acceso configuradas.
+> [!note] Respuesta verificada
+> En la rama `main` de `obsidian-composio-tools`, que no está protegida, devuelve `apps: null`, `apps_url: null` y el mensaje de que no hay restricciones.
 
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+
+```composio
+type: form
+tool: GITHUB_GET_ACCESS_RESTRICTIONS
+label: Ver las restricciones de acceso de una rama
+description: Devuelve las apps, equipos y usuarios con acceso a una rama protegida.
+submit: Ver restricciones
+result: notice
+fields:
+  - key: owner
+    label: "Propietario"
+    required: true
+    default: "jaminsmoke"
+  - key: repo
+    label: "Repositorio"
+    required: true
+    default: "obsidian-composio-tools"
+  - key: branch
+    label: "Rama"
+    required: true
+    default: "main"
+
+```

@@ -2,6 +2,15 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.68
+
+- **6 lecturas más pasan a completado**: comentario de un gist, secretos y variables de organización vistos desde un repositorio de la organización, anotaciones de una comprobación real, restricciones de acceso de una rama e invitación de empresa sin datos.
+- Gist temporal creado con `gh` y borrado después; el repositorio del gist queda en 404, verificado.
+- Estas fichas descubren argumentos obligatorios que no estaban documentados: `branch` en las restricciones de acceso y `user_login` en la invitación de empresa.
+- Auditoría: el conector tampoco pide `read:org`, lo que explica los fallos de las consultas GraphQL de organización.
+- Revisión visual de las seis fichas nuevas: 2 bloques y 0 errores en cada una. Pestañas de Obsidian cerradas tras la revisión.
+- Catálogo: **1.050 completadas, 282 parciales y 0 sin integrar**; 1.278 bloques `composio` y 0 errores de YAML.
+
 ## 0.4.67
 
 - **Diagnóstico de permisos confirmado**: con `admin:org` y `read:packages` en el token de `gh`, los endpoints que el conector devuelve en 403 responden 200 (`actions/permissions`, runners, secretos, Copilot, paquetes). La cuenta tiene permisos; lo que falta son los scopes de la app OAuth gestionada por Composio.

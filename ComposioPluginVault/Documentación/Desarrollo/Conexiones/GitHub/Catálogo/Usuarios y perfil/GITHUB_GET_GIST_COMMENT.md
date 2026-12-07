@@ -3,14 +3,28 @@ tags:
   - composio
   - github-tool
 slug: "GITHUB_GET_GIST_COMMENT"
-nombre: "Comentario de un gist"
+nombre: "Ver un comentario de un gist"
 familia: "Usuarios y perfil"
 tipo: "lectura"
-estado: "parcial"
+bloque_recomendado:
+  - form
+bloque_compatible:
+  - form
+  - actions
+  - button
+  - value
+bloque_incompatible:
+  - fields
+  - list
+  - table
+  - chart
+  - timeline
+estado: "completado"
 aliases:
-  - "Comentario de gist"
+  - "Ver un comentario de un gist"
 ---
-# Comentario de un gist
+
+# Ver un comentario de un gist
 
 Tool `GITHUB_GET_GIST_COMMENT` · lectura · Usuarios y perfil.
 
@@ -18,9 +32,36 @@ Parte de [[GitHub]].
 
 ## Ficha
 
-- **Estado**: parcial, pendiente de un recurso o permiso
-- **Limitación**: El gist `67c8397a…` tiene `comments: 0` y `GITHUB_LIST_GIST_COMMENTS` devuelve `data: []`. No hay `comment_id` que consultar; haría falta un gist con al menos un comentario.
+- **Tools**: `GITHUB_GET_GIST_COMMENT`
+- **Familia**: Usuarios y perfil
+- **Bloques compatibles**: `form`, `actions`, `button`, `value`
+- **Recomendado**: `form` con los argumentos obligatorios
+- **Permisos**: lectura, sin necesidad de activar las acciones de escritura
+- **Limitaciones**: El gist tiene que tener comentarios. Con `comment_id` inventado la API responde 404.
 
-## Pendiente
+Devuelve el comentario indicado de un gist.
 
-La tool existe y el formulario puede construirse con sus argumentos, pero no hay una respuesta reproducible con las credenciales actuales. Se deja sin bloque de ejemplo para no publicar una ficha que falle al abrirse.
+> [!note] Respuesta verificada
+> Con el gist `acf116bc…` y el comentario `6515866` devuelve `body: "Comentario de prueba"`, `author_association: "OWNER"` y las URLs del comentario.
+
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+
+```composio
+type: form
+tool: GITHUB_GET_GIST_COMMENT
+label: Ver un comentario de un gist
+description: Devuelve el comentario indicado de un gist.
+submit: Ver comentario
+result: notice
+fields:
+  - key: gist_id
+    label: "ID del gist"
+    required: true
+    default: ""
+  - key: comment_id
+    label: "ID del comentario"
+    type: number
+    required: true
+    default: 6515866
+
+```

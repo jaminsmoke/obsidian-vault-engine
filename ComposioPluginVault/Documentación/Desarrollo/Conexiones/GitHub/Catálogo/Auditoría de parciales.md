@@ -28,6 +28,7 @@ Revisión de las fichas en estado `parcial`, hecha con llamadas reales contra la
 - **6** en la quinta, con un segundo repositorio temporal y recursos preparados con `gh`: protección de reviews, checks obligatorios, firma de commits, autolink y secretos de Actions y Dependabot.
 - **3** en la sexta, con un tercer repositorio temporal: secreto de entorno, variable de entorno y deploy key, más una release con asset para comprobar que esas rutas responden con datos.
 - **3** en la séptima: issue padre de un sub-issue (las dos variantes) y sugerencias de un issue, con un cuarto repositorio temporal de padre e hijo.
+- **6** en la octava: comentario de gist (con un gist temporal y su comentario), secretos y variables de organización vistos desde un repositorio de la organización, anotaciones de una comprobación real, restricciones de acceso de una rama e invitación de empresa vacía.
 
 ## Parciales por causa principal
 
@@ -45,7 +46,7 @@ Cada ficha puede citar varios códigos; aquí cuenta el primero que explica el b
 | Credenciales de GitHub App | 1 | JWT o installation token |
 | `read:packages` | 1 | Scope de paquetes |
 
-Las cifras suman 288.
+Las cifras suman 282.
 
 ## Prueba con repositorio temporal
 
@@ -76,7 +77,7 @@ Tercera ronda: repositorio privado con un entorno `produccion`, un secreto y una
 
 La conexión de GitHub es una app OAuth **gestionada por Composio** (`is_composio_managed: true`, `managed_app_id: ma_-ZW-azT13zAd`) y sus scopes están fijados en el servidor de Composio: `repo, user, gist, notifications, project, workflow, codespace`. El toolkit solo ofrece `OAUTH2`, sin alternativa de token propio, así que ni `admin:org` ni `read:packages` ni `delete_repo` se pueden añadir desde aquí. Para cubrir esos grupos haría falta una app OAuth propia y una configuración de autenticación personalizada en Composio: el toolkit admite `client_id`, `client_secret` y un campo `scopes` libre.
 
-**Comprobación del diagnóstico.** Ampliando el token de `gh` con `admin:org` y `read:packages`, los mismos endpoints que el conector devuelve en 403 responden 200: `orgs/SiberIA-Solutions/actions/permissions` → `enabled_repositories: all`, `allowed_actions: all`; runners `0`; secretos `0`; asientos de Copilot `0`; paquetes `1`. La cuenta puede, el conector no. Los webhooks de organización necesitan además `admin:org_hook`, un tercer scope.
+**Comprobación del diagnóstico.** Ampliando el token de `gh` con `admin:org` y `read:packages`, los mismos endpoints que el conector devuelve en 403 responden 200: `orgs/SiberIA-Solutions/actions/permissions` → `enabled_repositories: all`, `allowed_actions: all`; runners `0`; secretos `0`; asientos de Copilot `0`; paquetes `1`. La cuenta puede, el conector no. Los webhooks de organización necesitan además `admin:org_hook`, un tercer scope. El conector tampoco pide `read:org`, así que las consultas GraphQL de organización fallan aunque `gh` sí las resuelva.
 
 ## El techo de los 403 de organización
 

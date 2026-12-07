@@ -3,28 +3,28 @@ tags:
   - composio
   - github-tool
 slug: "GITHUB_LIST_CHECK_RUN_ANNOTATIONS"
-nombre: "Anotaciones de una comprobación"
+nombre: "Listar las anotaciones de una comprobación"
 familia: "Checks y estado"
 tipo: "lectura"
 bloque_recomendado:
-  - fields
-bloque_compatible:
-  - fields
-  - value
-  - button
-  - actions
   - form
+bloque_compatible:
+  - form
+  - actions
+  - button
+  - value
 bloque_incompatible:
+  - fields
   - list
   - table
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
-  - "Anotaciones de una comprobación"
+  - "Listar las anotaciones de una comprobación"
 ---
 
-# Anotaciones de una comprobación
+# Listar las anotaciones de una comprobación
 
 Tool `GITHUB_LIST_CHECK_RUN_ANNOTATIONS` · lectura · Checks y estado.
 
@@ -34,8 +34,38 @@ Parte de [[GitHub]].
 
 - **Tools**: `GITHUB_LIST_CHECK_RUN_ANNOTATIONS`
 - **Familia**: Checks y estado
-- **Bloques compatibles**: `value`, `fields`, `button`, `actions`, `form`
-- **Recomendado**: `fields` cuando existan datos; hoy la lectura no devuelve nada
-- **Limitaciones**: Responde `details: []`: la comprobación `Analyze (java-kotlin)` terminó sin anotaciones, así que no hay campos que validar.
+- **Bloques compatibles**: `form`, `actions`, `button`, `value`
+- **Recomendado**: `form` con los argumentos obligatorios
+- **Permisos**: lectura, sin necesidad de activar las acciones de escritura
+- **Limitaciones**: Necesita un `check_run_id` real; con un id inexistente responde 404.
 
-Sin ejemplo: la comprobación no tiene anotaciones.
+Lista las anotaciones que una comprobación dejó sobre el código.
+
+> [!note] Respuesta verificada
+> Con la comprobación `146770186372` de `obsidian-composio-tools` devuelve `details` con anotaciones reales, por ejemplo `annotation_level: "warning"` sobre el aviso de que Node.js 20 está obsoleto.
+
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+
+```composio
+type: form
+tool: GITHUB_LIST_CHECK_RUN_ANNOTATIONS
+label: Listar las anotaciones de una comprobación
+description: Lista las anotaciones que una comprobación dejó sobre el código.
+submit: Listar anotaciones
+result: notice
+fields:
+  - key: owner
+    label: "Propietario"
+    required: true
+    default: "jaminsmoke"
+  - key: repo
+    label: "Repositorio"
+    required: true
+    default: "obsidian-composio-tools"
+  - key: check_run_id
+    label: "ID de la comprobación"
+    type: number
+    required: true
+    default: 146770186372
+
+```
