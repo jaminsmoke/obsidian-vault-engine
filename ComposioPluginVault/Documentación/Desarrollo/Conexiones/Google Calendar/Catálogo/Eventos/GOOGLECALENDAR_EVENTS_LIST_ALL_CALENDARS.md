@@ -18,7 +18,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "List events from all calendars"
 ---
@@ -34,7 +34,10 @@ Parte de [[Google Calendar]].
 - **Bloques compatibles**: `value`, `actions`, `button`, `list`, `table`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: lectura, sin necesidad de activar las acciones de escritura
-- **Limitaciones**: Sin verificar contra el calendario conectado: la ficha sale del esquema, falta ejecutarla. Los eventos usan RFC 3339 para fechas y timeZone aparte.
+- **Limitaciones**: Verificada contra un calendario secundario y eventos de prueba el 7 de diciembre de 2026. Los eventos usan RFC 3339 para fechas y timeZone aparte.
+
+> [!note] Respuesta verificada
+> {"calendars_queried":[{"id":"b7434d32bcfd02ed5ff7db8d23d719dbce4aa731aceb49f35cfa062299a1bde1@group.calendar.google.com","summary":null}],"composio_ex
 
 ## Formulario
 
@@ -72,4 +75,16 @@ fields:
       - minimal
       - full
     default: "minimal"
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLECALENDAR_EVENTS_LIST_ALL_CALENDARS
+label: "Ejecutar"
+args:
+  time_min: "2026-12-09T00:00:00Z"
+  time_max: "2026-12-12T00:00:00Z"
+  calendar_ids: ["b7434d32bcfd02ed5ff7db8d23d719dbce4aa731aceb49f35cfa062299a1bde1@group.calendar.google.com"]
 ```

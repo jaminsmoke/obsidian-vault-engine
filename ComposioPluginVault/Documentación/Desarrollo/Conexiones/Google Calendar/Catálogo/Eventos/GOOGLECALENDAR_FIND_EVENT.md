@@ -18,7 +18,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Find event"
 ---
@@ -34,7 +34,10 @@ Parte de [[Google Calendar]].
 - **Bloques compatibles**: `value`, `actions`, `button`, `list`, `table`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: lectura, sin necesidad de activar las acciones de escritura
-- **Limitaciones**: Sin verificar contra el calendario conectado: la ficha sale del esquema, falta ejecutarla. Los eventos usan RFC 3339 para fechas y timeZone aparte.
+- **Limitaciones**: Verificada contra un calendario secundario y eventos de prueba el 7 de diciembre de 2026. Los eventos usan RFC 3339 para fechas y timeZone aparte.
+
+> [!note] Respuesta verificada
+> {"accessRole":"owner","defaultReminders":[],"description":"Calendario de verificación","display_url":null,"etag":"\"p32npbo45vb0pg0o\"","event_data":{
 
 ## Formulario
 
@@ -65,4 +68,17 @@ fields:
     label: "Calendar Id"
     type: text
     default: "primary"
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLECALENDAR_FIND_EVENT
+label: "Ejecutar"
+args:
+  calendar_id: "<calendar_id>"
+  query: "Evento"
+  time_min: "2026-12-09T00:00:00Z"
+  time_max: "2026-12-12T00:00:00Z"
 ```

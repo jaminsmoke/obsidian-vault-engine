@@ -34,7 +34,7 @@ Parte de [[Google Calendar]].
 - **Bloques compatibles**: `value`, `actions`, `button`, `list`, `table`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: lectura, sin necesidad de activar las acciones de escritura
-- **Limitaciones**: Sin verificar contra el calendario conectado: la ficha sale del esquema, falta ejecutarla. Los eventos usan RFC 3339 para fechas y timeZone aparte.
+- **Limitaciones**: Sin verificar: { "error": { "code": 403, "message": "Request had insufficient authentication scopes.", "errors": [ { "message": "Insufficient Permission", "domain":  Requiere un dominio de Workspace con scopes de admin; con una cuenta de Gmail da 403. Los eventos usan RFC 3339 para fechas y timeZone aparte.
 
 ## Formulario
 
@@ -57,4 +57,14 @@ fields:
     label: "Max Results"
     type: number
     default: 25
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLECALENDAR_LIST_BUILDINGS
+label: "Ejecutar"
+args:
+
 ```

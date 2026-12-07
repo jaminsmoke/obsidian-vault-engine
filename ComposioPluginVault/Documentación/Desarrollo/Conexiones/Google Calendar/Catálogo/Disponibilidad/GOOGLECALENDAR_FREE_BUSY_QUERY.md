@@ -18,7 +18,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Query calendar availability"
 ---
@@ -34,7 +34,10 @@ Parte de [[Google Calendar]].
 - **Bloques compatibles**: `value`, `actions`, `button`, `list`, `table`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: lectura, sin necesidad de activar las acciones de escritura
-- **Limitaciones**: Sin verificar contra el calendario conectado: la ficha sale del esquema, falta ejecutarla. Los eventos usan RFC 3339 para fechas y timeZone aparte.
+- **Limitaciones**: Verificada contra un calendario secundario y eventos de prueba el 7 de diciembre de 2026. Los eventos usan RFC 3339 para fechas y timeZone aparte.
+
+> [!note] Respuesta verificada
+> {"calendars":{"b7434d32bcfd02ed5ff7db8d23d719dbce4aa731aceb49f35cfa062299a1bde1@group.calendar.google.com":{"busy":[{"end":"2026-12-09T11:00:00Z","sta
 
 ## Formulario
 
@@ -63,4 +66,16 @@ fields:
   - key: calendarExpansionMax
     label: "Calendar Expansion Max"
     type: number
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLECALENDAR_FREE_BUSY_QUERY
+label: "Ejecutar"
+args:
+  timeMin: "2026-12-09T00:00:00Z"
+  timeMax: "2026-12-09T23:59:59Z"
+  items: [{"id":"b7434d32bcfd02ed5ff7db8d23d719dbce4aa731aceb49f35cfa062299a1bde1@group.calendar.google.com"}]
 ```

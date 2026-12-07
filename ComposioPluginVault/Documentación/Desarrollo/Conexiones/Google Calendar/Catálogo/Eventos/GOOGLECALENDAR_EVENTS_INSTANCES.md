@@ -18,7 +18,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Get event instances"
 ---
@@ -34,7 +34,10 @@ Parte de [[Google Calendar]].
 - **Bloques compatibles**: `value`, `actions`, `button`, `list`, `table`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: lectura, sin necesidad de activar las acciones de escritura
-- **Limitaciones**: Sin verificar contra el calendario conectado: la ficha sale del esquema, falta ejecutarla. Los eventos usan RFC 3339 para fechas y timeZone aparte.
+- **Limitaciones**: Verificada contra un calendario secundario y eventos de prueba el 7 de diciembre de 2026. Los eventos usan RFC 3339 para fechas y timeZone aparte.
+
+> [!note] Respuesta verificada
+> {"accessRole":"owner","defaultReminders":[],"description":"","display_url":null,"etag":"\"p33vobj5hvb0pg0o\"","items":[{"attendees":[{"email":"jaminsm
 
 ## Formulario
 
@@ -66,4 +69,17 @@ fields:
   - key: pageToken
     label: "Page Token"
     type: text
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLECALENDAR_EVENTS_INSTANCES
+label: "Ejecutar"
+args:
+  calendarId: "<calendar_id>"
+  eventId: "<event_id>"
+  timeMin: "2026-12-09T00:00:00Z"
+  timeMax: "2026-12-13T00:00:00Z"
 ```

@@ -16,7 +16,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Watch calendar list"
 ---
@@ -32,7 +32,10 @@ Parte de [[Google Calendar]].
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: escritura; requiere el permiso global de acciones de escritura
-- **Limitaciones**: Sin verificar contra el calendario conectado: la ficha sale del esquema, falta ejecutarla. Los eventos usan RFC 3339 para fechas y timeZone aparte.
+- **Limitaciones**: Verificada contra un calendario secundario y eventos de prueba el 7 de diciembre de 2026. Los eventos usan RFC 3339 para fechas y timeZone aparte.
+
+> [!note] Respuesta verificada
+> {"display_url":null,"expiration":"1797273945000","id":"prueba-1796669143815-list","kind":"api#channel","resourceId":"hMsYF_6liIux8jP_0C53aq7T7Mw","res
 
 ## Formulario
 
@@ -62,4 +65,16 @@ fields:
   - key: expiration
     label: "Expiration"
     type: number
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLECALENDAR_CALENDAR_LIST_WATCH
+label: "Ejecutar"
+args:
+  id: "<channel_id>"
+  type: "web_hook"
+  address: "https://example.com/composio-hook"
 ```

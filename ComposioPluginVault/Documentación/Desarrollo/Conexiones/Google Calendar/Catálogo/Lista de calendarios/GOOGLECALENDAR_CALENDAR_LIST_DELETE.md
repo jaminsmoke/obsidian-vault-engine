@@ -32,7 +32,7 @@ Parte de [[Google Calendar]].
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: escritura; requiere el permiso global de acciones de escritura
-- **Limitaciones**: Sin verificar contra el calendario conectado: la ficha sale del esquema, falta ejecutarla. Los eventos usan RFC 3339 para fechas y timeZone aparte.
+- **Limitaciones**: Sin verificar: Cannot remove calendar with ID 'b***@group.calendar.google.com' from the list. This may be because you are the owner of this calendar (owners cannot u El propietario no puede sacarse su propio calendario de la lista; Google devuelve error. Los eventos usan RFC 3339 para fechas y timeZone aparte.
 
 ## Formulario
 
@@ -48,4 +48,14 @@ fields:
     label: "Calendar Id"
     type: text
     required: true
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLECALENDAR_CALENDAR_LIST_DELETE
+label: "Ejecutar"
+args:
+  calendar_id: "<calendar_id>"
 ```

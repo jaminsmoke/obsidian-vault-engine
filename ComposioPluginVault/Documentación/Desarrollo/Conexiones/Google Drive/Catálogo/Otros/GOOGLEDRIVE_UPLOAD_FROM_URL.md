@@ -1,0 +1,69 @@
+---
+tags:
+  - composio
+  - google-drive-tool
+slug: "GOOGLEDRIVE_UPLOAD_FROM_URL"
+toolkit: "googledrive"
+nombre: "Upload file from url to drive"
+familia: "Otros"
+tipo: "escritura"
+bloque_recomendado:
+  - form
+bloque_compatible:
+  - value
+  - actions
+  - button
+bloque_incompatible:
+  - chart
+  - timeline
+estado: "parcial"
+aliases:
+  - "Upload file from url to drive"
+---
+
+# Upload file from url to drive
+
+Tool `GOOGLEDRIVE_UPLOAD_FROM_URL` · escritura · Otros.
+
+Parte de [[Google Drive]].
+
+## Ficha
+
+- **Bloques compatibles**: `value`, `actions`, `button`
+- **Recomendado**: `form` con los argumentos del esquema
+- **Permisos**: escritura; requiere el permiso global de acciones de escritura
+- **Limitaciones**: Sin verificar contra el Drive conectado: la ficha sale del esquema, falta ejecutarla. Los argumentos con objetos o arrays (`file`, `parents`, `permissions`) no caben en el formulario.
+
+## Formulario
+
+```composio
+type: form
+tool: GOOGLEDRIVE_UPLOAD_FROM_URL
+label: "Upload file from url to drive"
+description: "Tool to fetch a file from a provided URL server-side and upload it into Google Drive."
+submit: Ejecutar
+result: notice
+fields:
+  - key: name
+    label: "Name"
+    type: text
+    required: true
+  - key: source_url
+    label: "Source Url"
+    type: text
+    required: true
+  - key: mime_type
+    label: "Mime Type"
+    type: text
+  - key: verify_ssl
+    label: "Verify Ssl"
+    type: toggle
+    default: true
+  - key: parent_folder_id
+    label: "Parent Folder Id"
+    type: text
+  - key: supports_all_drives
+    label: "Supports All Drives"
+    type: toggle
+    default: true
+```

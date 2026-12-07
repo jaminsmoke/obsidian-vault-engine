@@ -16,7 +16,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Remove attendee from event"
 ---
@@ -32,7 +32,10 @@ Parte de [[Google Calendar]].
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: escritura; requiere el permiso global de acciones de escritura
-- **Limitaciones**: Sin verificar contra el calendario conectado: la ficha sale del esquema, falta ejecutarla. Los eventos usan RFC 3339 para fechas y timeZone aparte.
+- **Limitaciones**: Verificada contra un calendario secundario y eventos de prueba el 7 de diciembre de 2026. Los eventos usan RFC 3339 para fechas y timeZone aparte.
+
+> [!note] Respuesta verificada
+> {"display_url":"https://www.google.com/calendar/event?eid=NnY2MG83ZmJvNXM5b3RkMjcwM2NxNnRiMW8gMGEyZGYzMjdiZDBkMmU3M2ViOGQ2YzVkMGIwNDliZmE3NjU4YWYzODky
 
 ## Formulario
 
@@ -56,4 +59,16 @@ fields:
     label: "Calendar Id"
     type: text
     default: "primary"
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLECALENDAR_REMOVE_ATTENDEE
+label: "Ejecutar"
+args:
+  calendar_id: "<calendar_id>"
+  event_id: "<event_id>"
+  attendee_email: "jaminsmoke@gmail.com"
 ```

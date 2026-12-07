@@ -2,6 +2,15 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.88
+
+- **46 de las 50 tools de Google Calendar verificadas** con un calendario secundario y eventos propios: las 20 de lectura y 26 de escritura, incluidas recurrencia, instancias, mover entre calendarios, asistentes, batch, disponibilidad y canales de notificación. El panel lo deja en **Lectura 20 · Escritura 26 · No probadas 4**.
+- Las 4 parciales son límites de Google, no del bloque: `LIST_BUILDINGS` y `LIST_CALENDAR_RESOURCES` exigen un dominio de Workspace, `CLEAR_CALENDAR` solo vacía el primario y el propietario no puede sacarse su calendario de la lista.
+- **Google Drive conectado** con **105 tools en 12 familias** (Archivos 25, Otros 13, Unidades compartidas 12, Carpetas 10, Permisos 10, Comentarios 9, Hojas 8, Propiedades 6, Revisiones 5, Cambios 4, Apps 2, Exportación 1): 47 de lectura y 58 de escritura, todas en `parcial` hasta probarlas.
+- Los ejemplos de Calendar se añaden con los argumentos ejecutados, igual que Docs y Sheets.
+- Limpieza: eventos, copia y calendarios de prueba borrados; 0 calendarios visibles.
+- El panel queda en **1.718 herramientas** y **7 conexiones**.
+
 ## 0.4.87
 
 - **57 de las 58 tools de Google Sheets verificadas** contra una hoja con datos: las 22 de lectura y 35 de las 36 de escritura, incluidas valores y filtros por rango, dimensiones, formato condicional, validación, gráficos y el libro desde JSON. Solo queda `EXPORT_SHEET_AS_PDF`, porque Google redirige la exportación con el consentimiento gestionado.

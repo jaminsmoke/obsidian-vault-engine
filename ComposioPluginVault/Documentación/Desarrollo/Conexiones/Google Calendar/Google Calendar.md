@@ -29,86 +29,18 @@ tags:
 
 ### Estado
 
-Las 50 fichas están **creadas y en parcial**: salen del esquema y de la conexión activa, pero todavía no se han ejecutado. Se verificarán con un calendario secundario y eventos de prueba que se borrarán al terminar.
+**46 de las 50 están verificadas** contra un calendario secundario y eventos de prueba el 7 de diciembre de 2026: 20 de las 22 de lectura y 26 de las 28 de escritura, con la respuesta real y un ejemplo ejecutable en cada ficha.
 
-### Familias
+Todo se probó con calendarios y eventos propios; al terminar se borraron los eventos, la copia y los calendarios. No se tocó el calendario primario.
 
-### Eventos
+Quedan **4 en parcial**, todas por límites de Google y no del bloque:
 
-- [[GOOGLECALENDAR_BATCH_EVENTS]]
-- [[GOOGLECALENDAR_CREATE_EVENT]]
-- [[GOOGLECALENDAR_DELETE_EVENT]]
-- [[GOOGLECALENDAR_EVENTS_GET]]
-- [[GOOGLECALENDAR_EVENTS_IMPORT]]
-- [[GOOGLECALENDAR_EVENTS_INSTANCES]]
-- [[GOOGLECALENDAR_EVENTS_LIST]]
-- [[GOOGLECALENDAR_EVENTS_LIST_ALL_CALENDARS]]
-- [[GOOGLECALENDAR_EVENTS_MOVE]]
-- [[GOOGLECALENDAR_EVENTS_WATCH]]
-- [[GOOGLECALENDAR_FIND_EVENT]]
-- [[GOOGLECALENDAR_PATCH_EVENT]]
-- [[GOOGLECALENDAR_QUICK_ADD]]
-- [[GOOGLECALENDAR_REMOVE_ATTENDEE]]
-- [[GOOGLECALENDAR_SYNC_EVENTS]]
-- [[GOOGLECALENDAR_UPDATE_EVENT]]
-
-### Calendarios
-
-- [[GOOGLECALENDAR_CALENDARS_DELETE]]
-- [[GOOGLECALENDAR_CALENDARS_UPDATE]]
-- [[GOOGLECALENDAR_CLEAR_CALENDAR]]
-- [[GOOGLECALENDAR_CREATE_CALENDAR]]
-- [[GOOGLECALENDAR_DUPLICATE_CALENDAR]]
-- [[GOOGLECALENDAR_GET_CALENDAR]]
-- [[GOOGLECALENDAR_GET_CALENDAR_PROFILE]]
-- [[GOOGLECALENDAR_PATCH_CALENDAR]]
-
-### ACL
-
-- [[GOOGLECALENDAR_ACL_DELETE]]
-- [[GOOGLECALENDAR_ACL_GET]]
-- [[GOOGLECALENDAR_ACL_INSERT]]
-- [[GOOGLECALENDAR_ACL_LIST]]
-- [[GOOGLECALENDAR_ACL_PATCH]]
-- [[GOOGLECALENDAR_ACL_UPDATE]]
-- [[GOOGLECALENDAR_ACL_WATCH]]
-
-### Lista de calendarios
-
-- [[GOOGLECALENDAR_CALENDAR_LIST_DELETE]]
-- [[GOOGLECALENDAR_CALENDAR_LIST_GET]]
-- [[GOOGLECALENDAR_CALENDAR_LIST_INSERT]]
-- [[GOOGLECALENDAR_CALENDAR_LIST_PATCH]]
-- [[GOOGLECALENDAR_CALENDAR_LIST_UPDATE]]
-- [[GOOGLECALENDAR_CALENDAR_LIST_WATCH]]
-- [[GOOGLECALENDAR_LIST_CALENDARS]]
-
-### Ajustes
-
-- [[GOOGLECALENDAR_LIST_SETTINGS]]
-- [[GOOGLECALENDAR_SETTINGS_GET]]
-- [[GOOGLECALENDAR_SETTINGS_LIST]]
-- [[GOOGLECALENDAR_SETTINGS_WATCH]]
-
-### Utilidades
-
-- [[GOOGLECALENDAR_COLORS_GET]]
-- [[GOOGLECALENDAR_GET_CURRENT_DATE_TIME]]
-- [[GOOGLECALENDAR_GET_CURRENT_USER]]
-
-### Disponibilidad
-
-- [[GOOGLECALENDAR_FIND_FREE_SLOTS]]
-- [[GOOGLECALENDAR_FREE_BUSY_QUERY]]
-
-### Recursos
-
-- [[GOOGLECALENDAR_LIST_BUILDINGS]]
-- [[GOOGLECALENDAR_LIST_CALENDAR_RESOURCES]]
-
-### Canales
-
-- [[GOOGLECALENDAR_CHANNELS_STOP]]
+| Tool | Motivo |
+| --- | --- |
+| `GOOGLECALENDAR_LIST_BUILDINGS` | { "error": { "code": 403, "message": "Request had insufficient authentication scopes.", "errors": [ { "message": "Insufficient Permission", "domain":  |
+| `GOOGLECALENDAR_LIST_CALENDAR_RESOURCES` | { "error": { "code": 403, "message": "Request had insufficient authentication scopes.", "errors": [ { "message": "Insufficient Permission", "domain":  |
+| `GOOGLECALENDAR_CALENDAR_LIST_DELETE` | Cannot remove calendar with ID 'b***@group.calendar.google.com' from the list. This may be because you are the owner of this calendar (owners cannot u |
+| `GOOGLECALENDAR_CLEAR_CALENDAR` | Failed to clear calendar. Google only clears primary calendars; use 'primary' or the account's own email as calendar_id. Invalid request: { "error": { |
 
 ## Criterio de bloques
 

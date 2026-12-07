@@ -16,7 +16,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Watch acl changes"
 ---
@@ -32,7 +32,10 @@ Parte de [[Google Calendar]].
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: escritura; requiere el permiso global de acciones de escritura
-- **Limitaciones**: Sin verificar contra el calendario conectado: la ficha sale del esquema, falta ejecutarla. Los eventos usan RFC 3339 para fechas y timeZone aparte.
+- **Limitaciones**: Verificada contra un calendario secundario y eventos de prueba el 7 de diciembre de 2026. Los eventos usan RFC 3339 para fechas y timeZone aparte.
+
+> [!note] Respuesta verificada
+> {"display_url":null,"expiration":"1797273944000","id":"prueba-1796669143815-acl","kind":"api#channel","resourceId":"tjjvvw13LZ0-zXi2NwmpsN8r4gA","reso
 
 ## Formulario
 
@@ -63,4 +66,17 @@ fields:
   - key: token
     label: "Token"
     type: text
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLECALENDAR_ACL_WATCH
+label: "Ejecutar"
+args:
+  calendarId: "<calendar_id>"
+  id: "<channel_id>"
+  type: "web_hook"
+  address: "https://example.com/composio-hook"
 ```

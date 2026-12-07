@@ -16,7 +16,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Get current date and time"
 ---
@@ -32,7 +32,10 @@ Parte de [[Google Calendar]].
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: lectura, sin necesidad de activar las acciones de escritura
-- **Limitaciones**: Sin verificar contra el calendario conectado: la ficha sale del esquema, falta ejecutarla. Los eventos usan RFC 3339 para fechas y timeZone aparte.
+- **Limitaciones**: Verificada contra un calendario secundario y eventos de prueba el 7 de diciembre de 2026. Los eventos usan RFC 3339 para fechas y timeZone aparte.
+
+> [!note] Respuesta verificada
+> {"current_datetime":"2026-12-07T19:45:40.654373+01:00","display_url":null,"yyyymmdd_datetime":"2026,12,7,19,45,40"}
 
 ## Formulario
 
@@ -48,4 +51,14 @@ fields:
     label: "Timezone"
     type: text
     default: 0
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLECALENDAR_GET_CURRENT_DATE_TIME
+label: "Ejecutar"
+args:
+  timezone: "Europe/Madrid"
 ```

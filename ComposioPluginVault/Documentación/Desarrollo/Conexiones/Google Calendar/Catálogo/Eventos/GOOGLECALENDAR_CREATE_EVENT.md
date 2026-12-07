@@ -16,7 +16,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Create event"
 ---
@@ -32,7 +32,10 @@ Parte de [[Google Calendar]].
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: escritura; requiere el permiso global de acciones de escritura
-- **Limitaciones**: Sin verificar contra el calendario conectado: la ficha sale del esquema, falta ejecutarla. Los eventos usan RFC 3339 para fechas y timeZone aparte.
+- **Limitaciones**: Verificada contra un calendario secundario y eventos de prueba el 7 de diciembre de 2026. Los eventos con hora usan `start_datetime`/`end_datetime`; `start_date`/`end_date` solo valen para eventos de día completo. Los eventos usan RFC 3339 para fechas y timeZone aparte.
+
+> [!note] Respuesta verificada
+> {"composio_execution_message":null,"display_url":"https://www.google.com/calendar/event?eid=NnY2MG83ZmJvNXM5b3RkMjcwM2NxNnRiMW8gMGEyZGYzMjdiZDBkMmU3M2
 
 ## Formulario
 
@@ -69,4 +72,19 @@ fields:
   - key: start_date
     label: "Start Date"
     type: text
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLECALENDAR_CREATE_EVENT
+label: "Ejecutar"
+args:
+  calendar_id: "<calendar_id>"
+  summary: "Con asistente"
+  start_datetime: "2026-12-11T10:00:00Z"
+  end_datetime: "2026-12-11T11:00:00Z"
+  timezone: "UTC"
+  attendees: ["jaminsmoke@gmail.com"]
 ```
