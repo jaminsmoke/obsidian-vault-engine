@@ -2,6 +2,15 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.37
+
+- 10 lecturas de **Webhooks** cerradas: 3 completadas y 7 parciales con el motivo.
+- Datos reales de `PersonalBar`: existe el webhook 719668938, activo, de tipo `Repository`, con los eventos `issues`, `push` y `repository`, apuntando a un flujo de n8n y con `content_type: form` e `insecure_ssl: 0`. El secreto siempre llega enmascarado como `********`, nunca su valor.
+- Los webhooks de organización dan 404 en `SiberIA-Solutions` y también en `github`: exigen el scope `admin:org`, que la conexión no tiene, así que las cinco lecturas de organización quedan en parcial.
+- El webhook no ha recibido ninguna entrega (`details: []` y `last_response.status` en `unused`), de modo que la lista de entregas no tiene elementos con los que validar la plantilla y el detalle de entrega no tiene un `delivery_id` real.
+- Webhooks queda con **3 completadas, 7 parciales** y 13 escrituras pendientes.
+- Catálogo: 667 completadas, 304 parciales y 361 sin integrar; 897 bloques `composio` y 0 errores de YAML.
+
 ## 0.4.36
 
 - 14 lecturas de **Codespaces** cerradas: 6 completadas y 8 parciales con el motivo.
