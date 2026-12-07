@@ -2,6 +2,29 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.55
+
+- Las 18 escrituras de **Codespaces**: 4 destructivas (`> [!danger]`) y 14 con `> [!warning]`. No se ejecutó ninguna.
+- Codespaces propios: crear en un repositorio o por id, editar máquina y nombre, parar, exportar y borrar; publicar un codespace sin publicar como repositorio nuevo.
+- Administración de organización: política de acceso a Codespaces, alta y baja de usuarios en esa política (endpoint obsoleto según GitHub), parar y borrar el codespace de un miembro.
+- Secretos: crear o reemplazar en repositorio y organización, borrar por nombre, reemplazar los repositorios con acceso y quitar uno. Las fichas avisan de **no escribir el secreto real en la nota** y de que el valor va cifrado.
+- Catálogo: 925 completadas, 333 parciales y 74 sin integrar; 1.155 bloques `composio` y 0 errores de YAML.
+
+## 0.4.54
+
+- Las 7 escrituras de **Dependencias y SBOM**: guardar una atestación de artefacto y borrarlas por id, por digest y en lote, tanto en organización como en cuenta de usuario. 6 destructivas (`> [!danger]`) y 1 con `> [!warning]`. No se ejecutó ninguna.
+- Las atestaciones no se pudieron probar: el repositorio de pruebas no tiene ninguna y el borrado por organización exige `admin:org`. Las fichas lo dicen en vez de fingir un ejemplo.
+- `bundle` va en `args` como objeto JSON de formato in-toto, y los borrados en lote aceptan ids **o** digests, nunca ambos.
+- Catálogo: 907 completadas, 333 parciales y 92 sin integrar; 1.137 bloques `composio`.
+
+## 0.4.53
+
+- 20 escrituras de **runners autohospedados y grupos**: 9 de grupos (crear, editar, borrar, meter y sacar runners, definir los runners del grupo y el acceso de repositorios), 6 de runners de organización (etiquetas, JIT y borrado) y 5 de runners de repositorio. 5 destructivas (`> [!danger]`) y 15 con `> [!warning]`. No se ejecutó ninguna.
+- Las de organización requieren `admin:org`, que el token actual no tiene, así que se documentan como formulario y responden 403 al ejecutarse: está dicho en cada ficha.
+- Las listas (`labels`, `runners`, `selected_repository_ids`) van en `args`, porque el formulario no puede enviar arrays.
+- Los JIT avisan de que el token de registro es una credencial de un solo uso que caduca en una hora.
+- Catálogo: 900 completadas, 333 parciales y 99 sin integrar; 1.130 bloques `composio`.
+
 ## 0.4.52
 
 - Arranca **Actions y workflows** por lo más usado: 12 escrituras de **artefactos, cachés y ejecuciones**. 4 destructivas (`> [!danger]`) y 8 con `> [!warning]`. No se ejecutó ninguna.
