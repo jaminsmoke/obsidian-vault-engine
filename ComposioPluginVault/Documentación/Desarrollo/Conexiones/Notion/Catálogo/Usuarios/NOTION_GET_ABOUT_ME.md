@@ -16,7 +16,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Get About Me (Deprecated)"
 ---
@@ -32,7 +32,10 @@ Parte de [[Notion]].
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: lectura, sin necesidad de activar las acciones de escritura
-- **Limitaciones**: Sin verificar contra el workspace: la ficha está creada desde el esquema, falta ejecutarla. La tool está marcada como deprecada por Composio.
+- **Limitaciones**: Verificada contra el workspace «Proyectos de Programacion» el 7 de diciembre de 2026. La tool está marcada como deprecada por Composio.
+
+> [!note] Respuesta verificada
+> "avatar_url":"https://s3-us-west-2.amazonaws.com/public.notion-static.com/b00d04c6-ef12-4ad3-ad9f-699ce83b1a21/eb16534a-eedc-4957-9a6c-b0b78c95f273png
 
 ## Formulario
 

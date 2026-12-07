@@ -16,7 +16,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Send file upload"
 ---
@@ -32,7 +32,10 @@ Parte de [[Notion]].
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: escritura; el panel pide confirmación antes de ejecutar
-- **Limitaciones**: Sin verificar contra el workspace: la ficha está creada desde el esquema, falta ejecutarla. Argumentos que el formulario no cubre por ser estructurados: `file`.
+- **Limitaciones**: Verificada contra el workspace «Proyectos de Programacion» el 7 de diciembre de 2026. Argumentos que el formulario no cubre por ser estructurados: `file`.
+
+> [!note] Respuesta verificada
+> "archived":false,"content_length":6,"content_type":"text/plain","created_by":{"id":"42d41ebe-623c-8120-a8a6-00277e4af604","type":"bot"},"created_time"
 
 ## Formulario
 

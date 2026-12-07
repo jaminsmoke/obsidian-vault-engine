@@ -16,7 +16,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Upsert database rows"
 ---
@@ -32,7 +32,10 @@ Parte de [[Notion]].
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: escritura; el panel pide confirmación antes de ejecutar
-- **Limitaciones**: Sin verificar contra el workspace: la ficha está creada desde el esquema, falta ejecutarla. Argumentos que el formulario no cubre por ser estructurados: `items`.
+- **Limitaciones**: Verificada contra el workspace «Proyectos de Programacion» el 7 de diciembre de 2026. Argumentos que el formulario no cubre por ser estructurados: `items`.
+
+> [!note] Respuesta verificada
+> "error_count":0,"results":[{"action":"updated","error_code":null,"error_message":null,"index":0,"ok":true,"page_id":"42f41ebe-623c-81a7-93db-f3525220b
 
 ## Formulario
 

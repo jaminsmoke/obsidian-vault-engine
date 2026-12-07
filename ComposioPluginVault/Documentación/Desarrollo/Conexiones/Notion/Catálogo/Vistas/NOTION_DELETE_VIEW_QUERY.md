@@ -16,7 +16,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Delete Notion view query"
 ---
@@ -32,7 +32,10 @@ Parte de [[Notion]].
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: escritura; el panel pide confirmación antes de ejecutar
-- **Limitaciones**: Sin verificar contra el workspace: la ficha está creada desde el esquema, falta ejecutarla.
+- **Limitaciones**: Verificada contra el workspace «Proyectos de Programacion» el 7 de diciembre de 2026.
+
+> [!note] Respuesta verificada
+> "deleted":true,"id":"ad90bd3a-dcab-4aaf-b755-1cae0fcc9d1b","object":"view_query",
 
 ## Formulario
 

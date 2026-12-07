@@ -86,6 +86,6 @@ El desplegable respeta la ficha de la tool: primero los bloques **recomendados**
 ## Estado actual
 
 - Catálogo: 1.457 tools (1.332 de GitHub, 63 de Gmail y 62 de Notion), agrupadas por app y por lectura, escritura y no probadas.
-- 1.128 tools con ficha completada: 447 de lectura y 628 de escritura de GitHub más las 53 de Gmail.
-- 329 en **No probadas** hasta que se resuelvan sus bloqueos o se prueben.
+- 1.189 tools con ficha completada: 447 de lectura y 628 de escritura de GitHub, 53 de Gmail y 61 de Notion.
+- 268 en **No probadas** hasta que se resuelvan sus bloqueos o se prueben.
 - Panel con pestañas **Herramientas** y **Conexiones**, con caché en disco para abrir sin red.

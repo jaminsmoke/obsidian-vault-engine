@@ -18,7 +18,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "List Notion views"
 ---
@@ -34,7 +34,10 @@ Parte de [[Notion]].
 - **Bloques compatibles**: `value`, `actions`, `button`, `list`, `table`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: lectura, sin necesidad de activar las acciones de escritura
-- **Limitaciones**: Sin verificar contra el workspace: la ficha está creada desde el esquema, falta ejecutarla.
+- **Limitaciones**: Verificada contra el workspace «Proyectos de Programacion» el 7 de diciembre de 2026.
+
+> [!note] Respuesta verificada
+> "has_more":false,"object":"list","results":[{"id":"42f41ebe-623c-81a7-ab87-000ccb0fe183","object":"view"}],"type":"view","vie...
 
 ## Formulario
 

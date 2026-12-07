@@ -16,7 +16,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Insert Row From Natural Language"
 ---
@@ -32,7 +32,10 @@ Parte de [[Notion]].
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: escritura; el panel pide confirmación antes de ejecutar
-- **Limitaciones**: Sin verificar contra el workspace: la ficha está creada desde el esquema, falta ejecutarla.
+- **Limitaciones**: Verificada contra el workspace «Proyectos de Programacion» el 7 de diciembre de 2026.
+
+> [!note] Respuesta verificada
+> "created_time":"2026-12-07T18:14:00.000Z","id":"42f41ebe-623c-8192-9a0d-caf00cd1bc2d","llm_generated_fields":{"Estado":{"select":{"name":"Alta"}},"Nom
 
 ## Formulario
 

@@ -2,6 +2,13 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.84
+
+- **61 de las 62 tools de Notion verificadas** contra el workspace real: las 29 de lectura y 32 de escritura, con la respuesta en cada ficha. Incluye el ciclo completo de bases de datos (crear, consultar, insertar, actualizar, upsert, cambiar esquema y propiedades) y de vistas (crear, editar, consultar y borrar), además de comentarios, bloques, markdown, duplicar, mover y archivos de una parte.
+- **1 queda en parcial**: `NOTION_COMPLETE_FILE_UPLOAD` porque el plan gratuito de Notion no admite subidas multiparte. No es un fallo de permisos ni del bloque.
+- Todo se probó en una página y una base temporales; al terminar se archivaron la página, la base, la copia y la vista, y no se tocó contenido real.
+- El panel muestra Notion en **Lectura 29 · Escritura 32 · No probadas 1**.
+
 ## 0.4.83
 
 - **Conectar una app la añade sola a la lista de Ajustes**: antes se conectaba pero sus tools no se cargaban si la lista de toolkits ya tenía otras apps. Notion se conectaba y no aparecía en el panel; ahora se añade el slug y se refresca la caché.

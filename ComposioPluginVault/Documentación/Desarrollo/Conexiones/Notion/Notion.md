@@ -29,7 +29,11 @@ tags:
 
 ### Estado
 
-Las 62 fichas están **creadas y en parcial**: salen del esquema de Composio y de la conexión activa, pero todavía no se han ejecutado contra el workspace. Las lecturas se verificarán primero; las escrituras solo se probarán en una página de prueba propia.
+**61 de las 62 están verificadas** contra el workspace «Proyectos de Programacion» el 7 de diciembre de 2026: las 29 de lectura y 32 de las 33 de escritura, con la respuesta real en cada ficha.
+
+Las escrituras se probaron en una página y una base temporales, con comentarios, bloques, vistas y filas creadas para la prueba; al terminar se archivaron la página, la base, la copia duplicada y la vista. No se tocó contenido real.
+
+Queda **1 en parcial**: `NOTION_COMPLETE_FILE_UPLOAD`. La cuenta está en plan gratuito y Notion rechaza las subidas multiparte; `complete` solo aplica a ese modo. Las de una parte (`CREATE_FILE_UPLOAD`, `SEND_FILE_UPLOAD`, `RETRIEVE_FILE_UPLOAD`, `LIST_FILE_UPLOADS`) sí responden.
 
 ## Criterio de bloques
 
