@@ -2,6 +2,15 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.36
+
+- 14 lecturas de **Codespaces** cerradas: 6 completadas y 8 parciales con el motivo.
+- Datos reales: la cuenta no tiene ningún codespace (`total_count: 0`), la región por defecto es `UsEast` con `devcontainer_path: null` para `jaminsmoke/obsidian-composio-tools@main`, el propietario facturable es `jaminsmoke` (id 80690017) y la clave pública de secretos del repositorio tiene `key_id` 3380189982652154440.
+- Los tres listados vacíos (codespaces propios, del repositorio y secretos de Codespaces) se documentan como completadas porque `total_count: 0` es la respuesta real, no un fallo.
+- Parciales: los codespaces de organización y sus secretos dan 404 también en `github`, así que falta plan con Codespaces y administración; `GET_CODESPACE`, los tipos de máquina y las exportaciones dan 404 porque no existe ningún codespace; `GET_REPO_DEV_ENV_SECRET` da 404 porque el repositorio no tiene secretos; y `VERIFY_DEV_CONTAINER_PERMISSIONS_ACCEPTED` devuelve 500 sin cuerpo en dos repositorios y con dos rutas, un fallo del propio endpoint.
+- Codespaces queda con **6 completadas, 8 parciales** y 18 escrituras pendientes.
+- Catálogo: 664 completadas, 297 parciales y 371 sin integrar; 894 bloques `composio` y 0 errores de YAML.
+
 ## 0.4.35
 
 - 14 lecturas de **Paquetes** cerradas: 0 completadas y 14 parciales con el motivo exacto.
