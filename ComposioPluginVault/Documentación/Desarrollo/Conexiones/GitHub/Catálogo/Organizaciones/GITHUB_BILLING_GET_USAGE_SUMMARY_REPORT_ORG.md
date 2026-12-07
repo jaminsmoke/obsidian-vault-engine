@@ -3,13 +3,28 @@ tags:
   - composio
   - github-tool
 slug: "GITHUB_BILLING_GET_USAGE_SUMMARY_REPORT_ORG"
-nombre: "Get billing usage summary for an organization"
+nombre: "Resumen de uso de la organización"
 familia: "Organizaciones"
 tipo: "lectura"
-estado: "parcial"
+bloque_recomendado:
+  - form
+bloque_compatible:
+  - form
+  - actions
+  - button
+  - value
+bloque_incompatible:
+  - fields
+  - list
+  - table
+  - chart
+  - timeline
+estado: "completado"
+aliases:
+  - "Resumen de uso de la organización"
 ---
 
-# Get billing usage summary for an organization
+# Resumen de uso de la organización
 
 Tool `GITHUB_BILLING_GET_USAGE_SUMMARY_REPORT_ORG` · lectura · Organizaciones.
 
@@ -17,9 +32,41 @@ Parte de [[GitHub]].
 
 ## Ficha
 
-- **Estado**: parcial, pendiente de una organización con permisos
-- **Limitación**: Requiere permisos de facturación de la organización; `github` devolvió 404 y la cuenta no tiene una organización con facturación accesible.
+- **Tools**: `GITHUB_BILLING_GET_USAGE_SUMMARY_REPORT_ORG`
+- **Familia**: Organizaciones
+- **Bloques compatibles**: `form`, `actions`, `button`, `value`
+- **Recomendado**: `form` con los argumentos obligatorios
+- **Permisos**: lectura, sin necesidad de activar las acciones de escritura
+- **Limitaciones**: Mismo periodo mensual que el informe detallado.
 
-## Pendiente
+Devuelve el resumen agregado del consumo de la organización.
 
-La tool existe y el formulario puede construirse con sus argumentos, pero no hay una respuesta reproducible con las credenciales actuales. Se deja sin bloque de ejemplo para no publicar una ficha que falle al abrirse.
+> [!note] Respuesta verificada
+> En `SiberIA-Solutions`, diciembre de 2026, devuelve `usageItems` con `discountAmount: 0.036` y el periodo.
+
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+
+```composio
+type: form
+tool: GITHUB_BILLING_GET_USAGE_SUMMARY_REPORT_ORG
+label: Resumen de uso de la organización
+description: Devuelve el resumen agregado del consumo de la organización.
+submit: Ver resumen
+result: notice
+fields:
+  - key: org
+    label: "Organización"
+    required: true
+    default: "SiberIA-Solutions"
+  - key: year
+    label: "Año"
+    type: number
+    required: true
+    default: 2026
+  - key: month
+    label: "Mes"
+    type: number
+    required: true
+    default: 12
+
+```

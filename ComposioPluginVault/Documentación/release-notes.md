@@ -2,6 +2,16 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.71
+
+- **Barrido completo de las 275 parciales de lectura**: se ejecutaron todas con los argumentos obligatorios que pide su esquema y se clasificó la respuesta real, en vez de ir ficha a ficha.
+- **14 pasan a completado**: cinco informes de facturación de organización (créditos de IA, presupuestos, peticiones premium, uso y resumen), secretos y variables de organización vistos desde un repositorio de la organización, y siete tools de equipos.
+- Hallazgo: la facturación funcionaba; fallaba porque se probaba contra la organización `github`. Con `SiberIA-Solutions` devuelve datos reales.
+- Hallazgo: las tools de equipos solo necesitaban un equipo que existir. Se creó el equipo `core` en la organización, con acceso de lectura a `WebLandingPage`, y se verificaron siete tools; el equipo se conserva.
+- Reparto de las 262 restantes: 105 con 404 de recurso o endpoint retirado, 74 con scopes de organización, 21 con otros errores, 17 de Copilot, 13 de paquetes, 10 de JWT de app, 10 de GHAS, 6 de migraciones y 6 de Classroom.
+- Catálogo: **1.070 completadas, 262 parciales y 0 sin integrar**; 1.298 bloques `composio` y 0 errores de YAML.
+- Revisión visual de las 14 fichas nuevas y pestañas cerradas después.
+
 ## 0.4.70
 
 - **3 lecturas más pasan a completado**: reacciones de un comentario de commit y las dos variantes de «repositorio destacado».

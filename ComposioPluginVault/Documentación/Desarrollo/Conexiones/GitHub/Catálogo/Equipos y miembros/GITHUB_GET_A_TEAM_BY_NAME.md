@@ -3,28 +3,28 @@ tags:
   - composio
   - github-tool
 slug: "GITHUB_GET_A_TEAM_BY_NAME"
-nombre: "Datos de un equipo"
+nombre: "Ver un equipo por su slug"
 familia: "Equipos y miembros"
 tipo: "lectura"
 bloque_recomendado:
-  - fields
-bloque_compatible:
-  - fields
-  - value
-  - button
-  - actions
   - form
+bloque_compatible:
+  - form
+  - actions
+  - button
+  - value
 bloque_incompatible:
+  - fields
   - list
   - table
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
-  - "Datos de un equipo"
+  - "Ver un equipo por su slug"
 ---
 
-# Datos de un equipo
+# Ver un equipo por su slug
 
 Tool `GITHUB_GET_A_TEAM_BY_NAME` · lectura · Equipos y miembros.
 
@@ -34,8 +34,33 @@ Parte de [[GitHub]].
 
 - **Tools**: `GITHUB_GET_A_TEAM_BY_NAME`
 - **Familia**: Equipos y miembros
-- **Bloques compatibles**: `value`, `fields`, `button`, `actions`, `form`
-- **Recomendado**: `fields` cuando existan datos; hoy la lectura no devuelve nada
-- **Limitaciones**: La organización `SiberIA-Solutions` no tiene ningún equipo (0), así que el slug `core` no existe y la API responde 404.
+- **Bloques compatibles**: `form`, `actions`, `button`, `value`
+- **Recomendado**: `form` con los argumentos obligatorios
+- **Permisos**: lectura, sin necesidad de activar las acciones de escritura
+- **Limitaciones**: La organización tiene que tener ese equipo; con un slug inexistente responde 404.
 
-Sin ejemplo: la organización no tiene equipos.
+Devuelve los datos del equipo indicado de la organización.
+
+> [!note] Respuesta verificada
+> Con `SiberIA-Solutions` y el equipo `core` devuelve `id: 21040817`, `slug: "core"`, `privacy: "closed"` y `members_count: 1`.
+
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+
+```composio
+type: form
+tool: GITHUB_GET_A_TEAM_BY_NAME
+label: Ver un equipo por su slug
+description: Devuelve los datos del equipo indicado de la organización.
+submit: Ver equipo
+result: notice
+fields:
+  - key: org
+    label: "Organización"
+    required: true
+    default: "SiberIA-Solutions"
+  - key: team_slug
+    label: "Equipo"
+    required: true
+    default: "core"
+
+```

@@ -3,13 +3,28 @@ tags:
   - composio
   - github-tool
 slug: "GITHUB_LIST_REPOSITORY_ORGANIZATION_SECRETS"
-nombre: "List repository organization secrets"
+nombre: "Listar los secretos de organización desde un repositorio"
 familia: "Organizaciones"
 tipo: "lectura"
-estado: "parcial"
+bloque_recomendado:
+  - form
+bloque_compatible:
+  - form
+  - actions
+  - button
+  - value
+bloque_incompatible:
+  - fields
+  - list
+  - table
+  - chart
+  - timeline
+estado: "completado"
+aliases:
+  - "Listar los secretos de organización desde un repositorio"
 ---
 
-# List repository organization secrets
+# Listar los secretos de organización desde un repositorio
 
 Tool `GITHUB_LIST_REPOSITORY_ORGANIZATION_SECRETS` · lectura · Organizaciones.
 
@@ -17,9 +32,35 @@ Parte de [[GitHub]].
 
 ## Ficha
 
-- **Estado**: parcial, pendiente de una organización con permisos
-- **Limitación**: Requiere ser org admin o tener el permiso fine-grained de Actions secrets/variables; `github` devolvió 403. La cuenta no administra una organización donde probarlo.
+- **Tools**: `GITHUB_LIST_REPOSITORY_ORGANIZATION_SECRETS`
+- **Familia**: Organizaciones
+- **Bloques compatibles**: `form`, `actions`, `button`, `value`
+- **Recomendado**: `form` con los argumentos obligatorios
+- **Permisos**: lectura, sin necesidad de activar las acciones de escritura
+- **Limitaciones**: El repositorio tiene que pertenecer a la organización; en uno personal la API responde 422.
 
-## Pendiente
+Lista los secretos de organización visibles desde un repositorio de la organización.
 
-La tool existe y el formulario puede construirse con sus argumentos, pero no hay una respuesta reproducible con las credenciales actuales. Se deja sin bloque de ejemplo para no publicar una ficha que falle al abrirse.
+> [!note] Respuesta verificada
+> En `SiberIA-Solutions/WebLandingPage` devuelve `{ "secrets": [], "total_count": 0 }`.
+
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+
+```composio
+type: form
+tool: GITHUB_LIST_REPOSITORY_ORGANIZATION_SECRETS
+label: Listar los secretos de organización desde un repositorio
+description: Lista los secretos de organización visibles desde un repositorio de la organización.
+submit: Listar secretos
+result: notice
+fields:
+  - key: owner
+    label: "Propietario"
+    required: true
+    default: "SiberIA-Solutions"
+  - key: repo
+    label: "Repositorio"
+    required: true
+    default: "WebLandingPage"
+
+```

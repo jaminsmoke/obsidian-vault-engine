@@ -3,13 +3,28 @@ tags:
   - composio
   - github-tool
 slug: "GITHUB_BILLING_GET_ALL_BUDGETS_ORG"
-nombre: "Get all budgets for an organization"
+nombre: "Listar los presupuestos de la organización"
 familia: "Organizaciones"
 tipo: "lectura"
-estado: "parcial"
+bloque_recomendado:
+  - form
+bloque_compatible:
+  - form
+  - actions
+  - button
+  - value
+bloque_incompatible:
+  - fields
+  - list
+  - table
+  - chart
+  - timeline
+estado: "completado"
+aliases:
+  - "Listar los presupuestos de la organización"
 ---
 
-# Get all budgets for an organization
+# Listar los presupuestos de la organización
 
 Tool `GITHUB_BILLING_GET_ALL_BUDGETS_ORG` · lectura · Organizaciones.
 
@@ -17,9 +32,31 @@ Parte de [[GitHub]].
 
 ## Ficha
 
-- **Estado**: parcial, pendiente de una organización con permisos
-- **Limitación**: Requiere permisos de facturación de la organización; `github` devolvió 404 y la cuenta no tiene una organización con facturación accesible.
+- **Tools**: `GITHUB_BILLING_GET_ALL_BUDGETS_ORG`
+- **Familia**: Organizaciones
+- **Bloques compatibles**: `form`, `actions`, `button`, `value`
+- **Recomendado**: `form` con los argumentos obligatorios
+- **Permisos**: lectura, sin necesidad de activar las acciones de escritura
+- **Limitaciones**: Si no hay presupuestos devuelve una lista vacía; en la organización de ejemplo hay uno con alerta.
 
-## Pendiente
+Lista los presupuestos de gasto configurados en la organización.
 
-La tool existe y el formulario puede construirse con sus argumentos, pero no hay una respuesta reproducible con las credenciales actuales. Se deja sin bloque de ejemplo para no publicar una ficha que falle al abrirse.
+> [!note] Respuesta verificada
+> En `SiberIA-Solutions` devuelve `budgets` con proyecto, `budget_amount: 0` y `alert_recipients: ["jaminsmoke"]`.
+
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+
+```composio
+type: form
+tool: GITHUB_BILLING_GET_ALL_BUDGETS_ORG
+label: Listar los presupuestos de la organización
+description: Lista los presupuestos de gasto configurados en la organización.
+submit: Listar presupuestos
+result: notice
+fields:
+  - key: org
+    label: "Organización"
+    required: true
+    default: "SiberIA-Solutions"
+
+```

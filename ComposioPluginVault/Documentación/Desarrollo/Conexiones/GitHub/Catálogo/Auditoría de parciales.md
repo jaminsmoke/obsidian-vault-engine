@@ -31,6 +31,7 @@ Revisión de las fichas en estado `parcial`, hecha con llamadas reales contra la
 - **6** en la octava: comentario de gist (con un gist temporal y su comentario), secretos y variables de organización vistos desde un repositorio de la organización, anotaciones de una comprobación real, restricciones de acceso de una rama e invitación de empresa vacía.
 - **3** en la novena: variable de repositorio, errores de CODEOWNERS y entrega de webhook, con un quinto repositorio temporal que además llevó ruleset (403: hace falta Pro en repositorios privados) y un despliegue real.
 - **3** en la décima: reacciones de un comentario de commit y las dos variantes de «repositorio destacado», con un sexto repositorio temporal y un destacado real sobre `PersonalBar`. Se comprobó también que las migraciones de cuenta personal no se pueden crear: `POST /user/migrations` da 403.
+- **14** en la undécima, con un barrido de las 275 parciales de lectura ejecutadas con los argumentos de su esquema: cinco informes de facturación, secretos y variables de organización desde un repositorio de la organización, y siete tools de equipos (creado un equipo real para ello).
 
 ## Parciales por causa principal
 
@@ -48,7 +49,7 @@ Cada ficha puede citar varios códigos; aquí cuenta el primero que explica el b
 | Credenciales de GitHub App | 1 | JWT o installation token |
 | `read:packages` | 1 | Scope de paquetes |
 
-Las cifras suman 276.
+Las cifras suman 262.
 
 ## Prueba con repositorio temporal
 
@@ -75,21 +76,27 @@ Tercera ronda: repositorio privado con un entorno `produccion`, un secreto y una
 - La release con asset respondió con `digest` y `browser_download_url`, pero `GITHUB_GET_A_RELEASE_ASSET` ya estaba en completado.
 - El despliegue no se pudo crear: el `POST /deployments` devolvió error y `GITHUB_LIST_DEPLOYMENTS` ya estaba verificado con lista vacía, así que no cambia nada.
 
-## Los 403, uno a uno
+## Reparto de las 262
 
-De las 276 parciales, 83 fallan con 403. Clasificadas por lo que realmente necesitan:
+Para no ir a ciegas se ejecutaron **las 275 parciales de lectura con los argumentos obligatorios que pide su esquema**, y se clasificó la respuesta real de cada una:
 
-| Causa | Fichas | ¿Se arregla con scopes? |
-| --- | ---: | --- |
-| `admin:org` / permisos fine-grained de organización | 54 | Sí: con el token ampliado devuelven 200 |
-| `read:packages` | 11 | Sí: `/orgs/{org}/packages` responde 200 con el scope |
-| Política de métricas de Copilot sin activar | 6 | No: es un ajuste de la organización (`/copilot/usage` da 404) |
-| GitHub Advanced Security no habilitado | 5 | No: depende del plan |
-| Copilot no contratado | 3 | No: no hay suscripción que leer |
-| JWT de GitHub App (instalaciones) | 2 | No: exige autenticarse como la app |
-| Migraciones de organización | 2 | No: siguen en 403 incluso con `admin:org` |
+| Causa | Fichas |
+| --- | ---: |
+| Recurso inexistente o endpoint retirado (404) | 105 |
+| Scopes de organización (`admin:org`, fine-grained) | 74 |
+| Copilot: sin suscripción, sin Spaces o métricas desactivadas | 17 |
+| Paquetes (`read:packages`) | 13 |
+| JWT de GitHub App | 10 |
+| GitHub Advanced Security no habilitado | 10 |
+| Migraciones (no se pueden crear en cuenta personal) | 6 |
+| Classroom (cerrado en agosto de 2026) | 6 |
+| Otros (402 de pago, 409 de estado, 422 de función, 400 de argumento) | 21 |
 
-Comprobado con `gh`: `actions/permissions`, `runners`, `secrets`, `variables`, `cache/usage`, `permissions/workflow`, `runners/downloads`, `copilot/billing`, `code-security/configurations`, `interaction-limits`, `installations` y `packages` responden 200 con `admin:org` y `read:packages`. En cambio `copilot/usage` da 404, `actions/permissions/selected-actions` da 409 (todo permitido), las imágenes de runners alojados dan 404 y `migrations` sigue en 403.
+De las 275 ejecutadas, 14 respondieron con datos o lista vacía verificada y pasaron a completado. Las demás siguen parciales con el motivo ya concreto.
+
+## Los 403
+
+78 de las 262 fallan con 403. Con `gh` y los scopes ampliados, los mismos endpoints responden 200: `actions/permissions`, `runners`, `secrets`, `variables`, `cache/usage`, `permissions/workflow`, `runners/downloads`, `copilot/billing`, `code-security/configurations`, `interaction-limits`, `installations`, `packages`, y toda la familia de equipos y facturación. Los webhooks de organización piden además `admin:org_hook`, y el conector tampoco pide `read:org`.
 
 ## Por qué no se pueden añadir scopes
 

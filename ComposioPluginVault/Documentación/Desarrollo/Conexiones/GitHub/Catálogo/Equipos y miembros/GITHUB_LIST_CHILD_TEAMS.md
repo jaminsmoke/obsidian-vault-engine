@@ -3,28 +3,28 @@ tags:
   - composio
   - github-tool
 slug: "GITHUB_LIST_CHILD_TEAMS"
-nombre: "Subequipos de un equipo"
+nombre: "Listar los equipos hijos"
 familia: "Equipos y miembros"
 tipo: "lectura"
 bloque_recomendado:
-  - fields
-bloque_compatible:
-  - fields
-  - value
-  - button
-  - actions
   - form
+bloque_compatible:
+  - form
+  - actions
+  - button
+  - value
 bloque_incompatible:
+  - fields
   - list
   - table
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
-  - "Subequipos de un equipo"
+  - "Listar los equipos hijos"
 ---
 
-# Subequipos de un equipo
+# Listar los equipos hijos
 
 Tool `GITHUB_LIST_CHILD_TEAMS` · lectura · Equipos y miembros.
 
@@ -34,8 +34,33 @@ Parte de [[GitHub]].
 
 - **Tools**: `GITHUB_LIST_CHILD_TEAMS`
 - **Familia**: Equipos y miembros
-- **Bloques compatibles**: `value`, `fields`, `button`, `actions`, `form`
-- **Recomendado**: `fields` cuando existan datos; hoy la lectura no devuelve nada
-- **Limitaciones**: La organización `SiberIA-Solutions` no tiene ningún equipo (0), así que el slug `core` no existe y la API responde 404.
+- **Bloques compatibles**: `form`, `actions`, `button`, `value`
+- **Recomendado**: `form` con los argumentos obligatorios
+- **Permisos**: lectura, sin necesidad de activar las acciones de escritura
+- **Limitaciones**: Sin equipos hijos devuelve `{ "teams": [] }`.
 
-Sin ejemplo: el equipo no existe.
+Lista los equipos hijos del equipo indicado.
+
+> [!note] Respuesta verificada
+> Con el equipo `core` devuelve `{ "teams": [] }`.
+
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+
+```composio
+type: form
+tool: GITHUB_LIST_CHILD_TEAMS
+label: Listar los equipos hijos
+description: Lista los equipos hijos del equipo indicado.
+submit: Listar hijos
+result: notice
+fields:
+  - key: org
+    label: "Organización"
+    required: true
+    default: "SiberIA-Solutions"
+  - key: team_slug
+    label: "Equipo"
+    required: true
+    default: "core"
+
+```

@@ -3,28 +3,28 @@ tags:
   - composio
   - github-tool
 slug: "GITHUB_LIST_PENDING_TEAM_INVITATIONS"
-nombre: "Invitaciones pendientes de un equipo"
+nombre: "Listar las invitaciones pendientes del equipo"
 familia: "Colaboradores e invitaciones"
 tipo: "lectura"
 bloque_recomendado:
-  - fields
-bloque_compatible:
-  - fields
-  - value
-  - button
-  - actions
   - form
+bloque_compatible:
+  - form
+  - actions
+  - button
+  - value
 bloque_incompatible:
+  - fields
   - list
   - table
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
-  - "Invitaciones pendientes de un equipo"
+  - "Listar las invitaciones pendientes del equipo"
 ---
 
-# Invitaciones pendientes de un equipo
+# Listar las invitaciones pendientes del equipo
 
 Tool `GITHUB_LIST_PENDING_TEAM_INVITATIONS` · lectura · Colaboradores e invitaciones.
 
@@ -34,11 +34,33 @@ Parte de [[GitHub]].
 
 - **Tools**: `GITHUB_LIST_PENDING_TEAM_INVITATIONS`
 - **Familia**: Colaboradores e invitaciones
-- **Bloques compatibles**: `fields`, `value`, `button`, `actions`, `form`
-- **Recomendado**: `fields` con el primer invitado cuando el equipo tenga invitaciones
-- **Limitaciones**: Devuelve 404 en `/orgs/SiberIA-Solutions/teams/developers/invitations`. La organización no tiene equipos (`GITHUB_LIST_TEAMS` devuelve `teams: []`), así que cualquier `team_slug` acaba en 404.
+- **Bloques compatibles**: `form`, `actions`, `button`, `value`
+- **Recomendado**: `form` con los argumentos obligatorios
+- **Permisos**: lectura, sin necesidad de activar las acciones de escritura
+- **Limitaciones**: Sin invitaciones pendientes devuelve `{ "invitations": [], "total_count": 0 }`.
 
-Lista las invitaciones a un equipo concreto que todavía no se han aceptado.
+Lista las invitaciones pendientes de un equipo.
 
-Sin ejemplo: la organización no tiene equipos ni invitaciones de equipo.
+> [!note] Respuesta verificada
+> Con el equipo `core` devuelve `{ "invitations": [], "total_count": 0 }`.
 
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+
+```composio
+type: form
+tool: GITHUB_LIST_PENDING_TEAM_INVITATIONS
+label: Listar las invitaciones pendientes del equipo
+description: Lista las invitaciones pendientes de un equipo.
+submit: Listar invitaciones
+result: notice
+fields:
+  - key: org
+    label: "Organización"
+    required: true
+    default: "SiberIA-Solutions"
+  - key: team_slug
+    label: "Equipo"
+    required: true
+    default: "core"
+
+```
