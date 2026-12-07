@@ -29,6 +29,7 @@ Revisión de las fichas en estado `parcial`, hecha con llamadas reales contra la
 - **3** en la sexta, con un tercer repositorio temporal: secreto de entorno, variable de entorno y deploy key, más una release con asset para comprobar que esas rutas responden con datos.
 - **3** en la séptima: issue padre de un sub-issue (las dos variantes) y sugerencias de un issue, con un cuarto repositorio temporal de padre e hijo.
 - **6** en la octava: comentario de gist (con un gist temporal y su comentario), secretos y variables de organización vistos desde un repositorio de la organización, anotaciones de una comprobación real, restricciones de acceso de una rama e invitación de empresa vacía.
+- **3** en la novena: variable de repositorio, errores de CODEOWNERS y entrega de webhook, con un quinto repositorio temporal que además llevó ruleset (403: hace falta Pro en repositorios privados) y un despliegue real.
 
 ## Parciales por causa principal
 
@@ -46,7 +47,7 @@ Cada ficha puede citar varios códigos; aquí cuenta el primero que explica el b
 | Credenciales de GitHub App | 1 | JWT o installation token |
 | `read:packages` | 1 | Scope de paquetes |
 
-Las cifras suman 282.
+Las cifras suman 279.
 
 ## Prueba con repositorio temporal
 
@@ -72,6 +73,22 @@ Tercera ronda: repositorio privado con un entorno `produccion`, un secreto y una
 - Pasan a completado el secreto de entorno, la variable de entorno (que sí devuelve su valor) y la deploy key.
 - La release con asset respondió con `digest` y `browser_download_url`, pero `GITHUB_GET_A_RELEASE_ASSET` ya estaba en completado.
 - El despliegue no se pudo crear: el `POST /deployments` devolvió error y `GITHUB_LIST_DEPLOYMENTS` ya estaba verificado con lista vacía, así que no cambia nada.
+
+## Los 403, uno a uno
+
+De las 279 parciales, 83 fallan con 403. Clasificadas por lo que realmente necesitan:
+
+| Causa | Fichas | ¿Se arregla con scopes? |
+| --- | ---: | --- |
+| `admin:org` / permisos fine-grained de organización | 54 | Sí: con el token ampliado devuelven 200 |
+| `read:packages` | 11 | Sí: `/orgs/{org}/packages` responde 200 con el scope |
+| Política de métricas de Copilot sin activar | 6 | No: es un ajuste de la organización (`/copilot/usage` da 404) |
+| GitHub Advanced Security no habilitado | 5 | No: depende del plan |
+| Copilot no contratado | 3 | No: no hay suscripción que leer |
+| JWT de GitHub App (instalaciones) | 2 | No: exige autenticarse como la app |
+| Migraciones de organización | 2 | No: siguen en 403 incluso con `admin:org` |
+
+Comprobado con `gh`: `actions/permissions`, `runners`, `secrets`, `variables`, `cache/usage`, `permissions/workflow`, `runners/downloads`, `copilot/billing`, `code-security/configurations`, `interaction-limits`, `installations` y `packages` responden 200 con `admin:org` y `read:packages`. En cambio `copilot/usage` da 404, `actions/permissions/selected-actions` da 409 (todo permitido), las imágenes de runners alojados dan 404 y `migrations` sigue en 403.
 
 ## Por qué no se pueden añadir scopes
 

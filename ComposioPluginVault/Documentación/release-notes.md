@@ -2,6 +2,16 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.69
+
+- **3 lecturas más pasan a completado**: variable de repositorio, errores del CODEOWNERS (lista vacía con el archivo correcto) y entrega de webhook con su evento real.
+- Hallazgo útil: el `delivery_id` es un número de 19 dígitos y **tiene que ir como texto**; como número, JavaScript lo redondea y la API responde 404 con otro id.
+- Quinto repositorio temporal con variable `TEST`, CODEOWNERS, webhook con entrega real y un despliegue creado por API (id `8353248979`). Borrado y verificado.
+- El ruleset no se pudo crear: los repositorios privados sin Pro no admiten rulesets (403), lo que explica los 404 de rule suites.
+- **Las 83 parciales de 403 clasificadas**: 54 necesitan `admin:org`, 11 `read:packages`, 6 una política de métricas de Copilot sin activar, 5 GHAS, 3 Copilot no contratado, 2 un JWT de GitHub App y 2 migraciones de organización que siguen en 403 incluso con `admin:org`.
+- Catálogo: **1.053 completadas, 279 parciales y 0 sin integrar**; 1.281 bloques `composio` y 0 errores de YAML.
+- Revisión visual de las tres fichas nuevas y pestañas cerradas después.
+
 ## 0.4.68
 
 - **6 lecturas más pasan a completado**: comentario de un gist, secretos y variables de organización vistos desde un repositorio de la organización, anotaciones de una comprobación real, restricciones de acceso de una rama e invitación de empresa sin datos.
