@@ -2,6 +2,14 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.72
+
+- **Los 145 parciales con 404 separados por lo que les falta**: 18 son endpoints retirados (Projects clásicos, discusiones de equipo, archivos grandes, protección de tags), 44 dependen de un plan o producto que no hay (runners alojados, Codespaces, Copilot, Enterprise, GHAS), 12 son scopes de organización y 71 son recursos que la cuenta no tiene.
+- **Segunda pasada de 402/409/422**: los 402 exigen método de pago (no se arreglan con permisos); de los dos 409, el de acciones permitidas **pasa a completado** con un repositorio limitado a acciones seleccionadas y el de releases inmutables sigue en 409 porque necesita `admin:org`; los 422 son tareas de agente inexistentes.
+- Aclarado que los 409 de GitHub no siempre son fallos: «todas las acciones permitidas» y «ninguna release inmutable» son respuestas válidas.
+- Catálogo: **1.071 completadas, 261 parciales y 0 sin integrar**; 1.299 bloques `composio` y 0 errores de YAML.
+- Se conserva el repositorio `SiberIA-Solutions/composio-temp` con acciones seleccionadas, que es el que hace que la ficha nueva devuelva datos.
+
 ## 0.4.71
 
 - **Barrido completo de las 275 parciales de lectura**: se ejecutaron todas con los argumentos obligatorios que pide su esquema y se clasificó la respuesta real, en vez de ir ficha a ficha.

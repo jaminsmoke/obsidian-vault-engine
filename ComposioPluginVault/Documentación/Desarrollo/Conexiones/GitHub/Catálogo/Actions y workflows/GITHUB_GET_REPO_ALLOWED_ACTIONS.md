@@ -3,15 +3,28 @@ tags:
   - composio
   - github-tool
 slug: "GITHUB_GET_REPO_ALLOWED_ACTIONS"
-nombre: "Get allowed actions and workflows for a repository"
+nombre: "Ver las acciones permitidas en un repositorio"
 familia: "Actions y workflows"
 tipo: "lectura"
-estado: "parcial"
+bloque_recomendado:
+  - form
+bloque_compatible:
+  - form
+  - actions
+  - button
+  - value
+bloque_incompatible:
+  - fields
+  - list
+  - table
+  - chart
+  - timeline
+estado: "completado"
 aliases:
-  - "Acciones permitidas (repositorio)"
+  - "Ver las acciones permitidas en un repositorio"
 ---
 
-# Acciones permitidas en el repositorio
+# Ver las acciones permitidas en un repositorio
 
 Tool `GITHUB_GET_REPO_ALLOWED_ACTIONS` · lectura · Actions y workflows.
 
@@ -19,9 +32,34 @@ Parte de [[GitHub]].
 
 ## Ficha
 
-- **Estado**: parcial, pendiente de un recurso o permiso
-- **Limitación**: GitHub responde 409 `All actions and workflows are allowed on this repository` cuando el repositorio no restringe acciones: no hay objeto que mostrar. Haría falta un repositorio con `allowed_actions: selected`.
+- **Tools**: `GITHUB_GET_REPO_ALLOWED_ACTIONS`
+- **Familia**: Actions y workflows
+- **Bloques compatibles**: `form`, `actions`, `button`, `value`
+- **Recomendado**: `form` con los argumentos obligatorios
+- **Permisos**: lectura, sin necesidad de activar las acciones de escritura
+- **Limitaciones**: Si el repositorio permite todas las acciones, GitHub responde 409 «All actions and workflows are allowed» y la tool lo muestra como error. Con el repositorio limitado a acciones seleccionadas devuelve 200 con la configuración.
 
-## Pendiente
+Devuelve qué acciones de GitHub están permitidas en el repositorio.
 
-La tool existe y el formulario puede construirse con sus argumentos, pero no hay una respuesta reproducible con las credenciales actuales. Se deja sin bloque de ejemplo para no publicar una ficha que falle al abrirse.
+> [!note] Respuesta verificada
+> En un repositorio con `allowed_actions: selected` devuelve `{ "github_owned_allowed": true, "patterns_allowed": [], "verified_allowed": false }`. En uno que lo permite todo responde 409 con el mensaje de que todas están permitidas.
+
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+
+```composio
+type: form
+tool: GITHUB_GET_REPO_ALLOWED_ACTIONS
+label: Ver las acciones permitidas
+description: Devuelve qué acciones están permitidas en el repositorio.
+submit: Ver
+result: notice
+fields:
+  - key: owner
+    label: "Propietario"
+    required: true
+    default: "SiberIA-Solutions"
+  - key: repo
+    label: "Repositorio"
+    required: true
+    default: "composio-temp"
+```
