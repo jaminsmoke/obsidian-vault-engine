@@ -26,6 +26,7 @@ Revisión de las fichas en estado `parcial`, hecha con llamadas reales contra la
 - **13** en la tercera, todas listas vacías con respuesta 200: secretos y variables de agente, automatizaciones, tareas de agente (cuenta y repositorio), contextos de checks, equipos de organización y de repositorio, equipos propios, miembros públicos y bloqueados (organización y cuenta).
 - **3** en la cuarta, con un repositorio temporal: ruleset por id, su historial y una versión concreta.
 - **6** en la quinta, con un segundo repositorio temporal y recursos preparados con `gh`: protección de reviews, checks obligatorios, firma de commits, autolink y secretos de Actions y Dependabot.
+- **3** en la sexta, con un tercer repositorio temporal: secreto de entorno, variable de entorno y deploy key, más una release con asset para comprobar que esas rutas responden con datos.
 
 ## Parciales por causa principal
 
@@ -43,7 +44,7 @@ Cada ficha puede citar varios códigos; aquí cuenta el primero que explica el b
 | Credenciales de GitHub App | 1 | JWT o installation token |
 | `read:packages` | 1 | Scope de paquetes |
 
-Las cifras suman 294.
+Las cifras suman 291.
 
 ## Prueba con repositorio temporal
 
@@ -63,6 +64,12 @@ Segunda ronda, ya con `delete_repo` concedido a `gh`:
 - Repositorio público nuevo con **protección clásica de rama** (`ci/test` como check obligatorio, un revisor requerido, `enforce_admins`), un **autolink** `TICKET-` y un **secreto `TEST`** en Actions y en Dependabot.
 - Eso desbloquea seis lecturas que solo fallaban por no existir el recurso: reviews obligatorias, checks de estado, firma de commits, autolink y los dos secretos.
 - Los dos repositorios de prueba se borraron al terminar y se comprobó que la API ya no los resuelve.
+
+Tercera ronda: repositorio privado con un entorno `produccion`, un secreto y una variable de entorno, una deploy key, una release `v1.0.0` con asset y una prueba de despliegue.
+
+- Pasan a completado el secreto de entorno, la variable de entorno (que sí devuelve su valor) y la deploy key.
+- La release con asset respondió con `digest` y `browser_download_url`, pero `GITHUB_GET_A_RELEASE_ASSET` ya estaba en completado.
+- El despliegue no se pudo crear: el `POST /deployments` devolvió error y `GITHUB_LIST_DEPLOYMENTS` ya estaba verificado con lista vacía, así que no cambia nada.
 
 ## El techo de los 403 de organización
 

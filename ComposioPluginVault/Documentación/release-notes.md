@@ -2,6 +2,14 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.65
+
+- **3 lecturas más pasan a completado** en un tercer repositorio temporal: secreto de entorno, variable de entorno (que sí devuelve su `value`) y deploy key.
+- Repositorio de prueba con entorno `produccion`, release `v1.0.0` con asset, deploy key y secreto/variable de entorno; la release con asset respondió con `digest` y `browser_download_url`, pero esa tool ya estaba completa. Borrado y verificado al terminar.
+- **Revisión visual de las seis fichas de la 0.4.64**: las seis montan su bloque, con 3 campos y 2 botones cada una, y 0 errores de render.
+- Nota de método: `dev:dom` no devuelve resultados en esta instalación y el `eval` se corta con esperas de más de ~10 s; la comprobación fiable es abrir la nota, forzar vista de lectura y contar dentro del contenedor de la hoja activa.
+- Catálogo: **1.041 completadas, 291 parciales y 0 sin integrar**; 1.269 bloques `composio` y 0 errores de YAML.
+
 ## 0.4.64
 
 - **`delete_repo` concedido** al token de `gh` tras aprobar el sudo mode; el repositorio de pruebas de la ronda anterior se borró y se verificó que la API ya no lo resuelve.
