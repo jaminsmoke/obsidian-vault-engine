@@ -2,6 +2,15 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.41
+
+- 17 lecturas cerradas en dos familias: las 10 de **Colaboradores e invitaciones** y las 7 de **Apps y tokens**. 2 quedan completadas con datos reales y 15 en parcial con el motivo exacto.
+- Colaboradores: `LIST_REPOSITORY_COLLABORATORS` es la única con datos reales; la lista llega bajo `details` y devuelve a `jaminsmoke` (id 80690017) como `admin` en `PersonalBar` y en `obsidian-composio-tools`. El resto son listas vacías de `SiberIA-Solutions` (0 colaboradores, sin equipos ni invitaciones pendientes), 404 de invitaciones inexistentes o el error de scope `read:enterprise`.
+- Apps y tokens: `GET_AN_APP` resuelve apps públicas (`renovate`, id 2740, propietario `mend`, `client_id` `Iv1.9f820358a2aa6747`) aunque `probot` responde 404. Las lecturas que exigen token de app, JWT o token de instalación devuelven 401/403 con el mensaje literal de GitHub, y las de PAT fine-grained dan 404 porque la organización no tiene ninguno.
+- Render verificado de los dos ejemplos: 2 bloques, 0 errores y los valores reales `jaminsmoke`/`admin` y `Renovate`/`mend`.
+- Quedan **8 lecturas sin integrar**, todas de **Migraciones**.
+- Catálogo: 682 completadas, 325 parciales y 325 sin integrar; 912 bloques `composio` y 0 errores de YAML.
+
 ## 0.4.40
 
 - 9 escrituras documentadas con formulario, confirmación y aviso: 6 de **Discusiones** y 3 de **Campañas de seguridad**. 3 son destructivas (`> [!danger]`) y 6 llevan `> [!warning]`. No se ejecutó ninguna.
