@@ -2,6 +2,16 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.40
+
+- 9 escrituras documentadas con formulario, confirmación y aviso: 6 de **Discusiones** y 3 de **Campañas de seguridad**. 3 son destructivas (`> [!danger]`) y 6 llevan `> [!warning]`. No se ejecutó ninguna.
+- Discusiones: crear, comentar, editar y borrar discusiones y comentarios de equipo, con `private` en `args`. La limitación avisa de que el endpoint de discusiones de equipo está retirado, así que las tools no pueden funcionar aunque se activen las escrituras.
+- Campañas: crear (con `ends_at`, `managers` y `generate_issues` en `args`), editar (`state` solo `open` o `closed`) y borrar. Exigen ser propietario o responsable de seguridad de la organización, y `generate_issues: true` abre issues en los repositorios de la campaña.
+- Verificado el render del formulario de crear campaña: 4 campos, botón «Crear campaña» y 0 errores.
+- Las dos familias quedan sin lecturas pendientes: Discusiones con **6 completadas y 4 parciales**, Campañas de seguridad con **3 completadas y 2 parciales**.
+- Único resto de lecturas sin integrar en todo el catálogo: **Colaboradores e invitaciones** (10), **Migraciones** (8) y **Apps y tokens** (7), 25 en total.
+- Catálogo: 680 completadas, 310 parciales y 342 sin integrar; 910 bloques `composio` y 0 errores de YAML.
+
 ## 0.4.39
 
 - **Discusiones** cerrada: sus 4 lecturas quedan en parcial con el motivo exacto y reescritas en el formato actual.
