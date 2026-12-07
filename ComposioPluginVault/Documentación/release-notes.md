@@ -2,6 +2,13 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.92
+
+- **Google Meet conectado** con **25 tools en 6 familias** (Espacios 4, Miembros 6, Conferencias 6, Grabaciones 3, Transcripciones 4, Notas inteligentes 2): 18 de lectura y 7 de escritura.
+- **6 verificadas** con un espacio propio: crear, leer, actualizar, listar miembros, listar conferencias y cerrar la conferencia activa. `GET_MEET` necesita el id sin el prefijo `spaces/`; con el prefijo completo la URL sale duplicada y devuelve 404.
+- **19 parciales** por límites reales: la cuenta es personal y Meet no permite añadir miembros (5 tools, 403), y no hay ninguna conferencia grabada, así que Google no crea participantes, grabaciones, notas ni transcripciones (14 tools).
+- El espacio de prueba no se puede borrar por API; queda sin conferencia activa y sin miembros. El panel queda en **1.769 herramientas**, **1.458 completadas** y **311 no probadas**, con 10 conexiones.
+
 ## 0.4.91
 
 - **Google Slides conectado** con **8 tools en 3 familias** (Presentaciones 3, Diapositivas 3, Contenido 2): 4 de lectura y 4 de escritura.

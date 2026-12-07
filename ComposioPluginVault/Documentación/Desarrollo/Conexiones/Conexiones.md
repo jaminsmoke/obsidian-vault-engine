@@ -28,6 +28,8 @@ tags:
 - [[Catálogo.base|Catálogo de Google Tasks]] — las 18 tools, todas verificadas.
 - [[Google Slides]] — presentaciones, diapositivas y miniaturas.
 - [[Catálogo.base|Catálogo de Google Slides]] — las 8 tools, todas verificadas.
+- [[Google Meet]] — espacios, miembros y artefactos de reunión.
+- [[Catálogo.base|Catálogo de Google Meet]] — las 25 tools, 6 verificadas.
 
 ## Cómo se organiza
 
