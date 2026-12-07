@@ -3,54 +3,67 @@ tags:
   - composio
   - github-tool
 slug: "GITHUB_GET_COMMIT_SIGNATURE_PROTECTION"
-nombre: "Get commit signature protection"
+nombre: "Firma obligatoria de commits"
 familia: "Commits y git"
 tipo: "lectura"
-estado: "parcial"
+bloque_recomendado:
+  - form
+bloque_compatible:
+  - form
+  - actions
+  - button
+  - value
+bloque_incompatible:
+  - fields
+  - list
+  - table
+  - chart
+  - timeline
+estado: "completado"
+aliases:
+  - "Firma obligatoria de commits"
 ---
 
-# Get commit signature protection
+# Firma obligatoria de commits
 
 Tool `GITHUB_GET_COMMIT_SIGNATURE_PROTECTION` · lectura · Commits y git.
 
+Parte de [[GitHub]].
+
 ## Ficha
 
-- **Bloques compatibles**: `form`, `fields`, `value`
-- **Recomendado**: `form` con la rama protegida
-- **Limitaciones**: solo funciona con protección clásica de rama y permisos de administración. La rama `main` del repositorio de ejemplo no tiene esa protección, así que queda pendiente de probar con una rama configurada.
+- **Tools**: `GITHUB_GET_COMMIT_SIGNATURE_PROTECTION`
+- **Familia**: Commits y git
+- **Bloques compatibles**: `form`, `actions`, `button`, `value`
+- **Recomendado**: `form` con los argumentos obligatorios
+- **Permisos**: lectura; la rama debe tener protección de rama configurada
+- **Limitaciones**: Necesita protección clásica de rama; con `enabled: false` la rama existe y está protegida, pero no exige firma.
 
-## Consulta
+Indica si una rama protegida exige commits firmados.
+
+> [!note] Respuesta verificada
+> En una rama `main` protegida sin firma obligatoria devuelve `{ "enabled": false }`.
+
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form
 tool: GITHUB_GET_COMMIT_SIGNATURE_PROTECTION
-label: Protección de firmas
-submit: Consultar
-description: Comprueba si la rama exige firmas.
+label: Firma obligatoria de commits
+description: Indica si una rama protegida exige commits firmados.
+submit: Ver firma
+result: notice
 fields:
-- key: owner
-  label: Propietario
-  default: jaminsmoke
-  required: true
-- key: repo
-  label: Repositorio
-  default: obsidian-composio-tools
-  required: true
-- key: branch
-  label: Rama
-  default: main
-  required: true
-  type: select
-  options:
-  - main
-  optionsFrom:
-    tool: GITHUB_LIST_BRANCHES
-    pages: 10
-    args:
-      owner: '{{owner}}'
-      repo: '{{repo}}'
-      per_page: 100
-    path: branches
-    valuePath: name
-    labelPath: name
+  - key: owner
+    label: "Propietario"
+    required: true
+    default: "jaminsmoke"
+  - key: repo
+    label: "Repositorio"
+    required: true
+    default: "obsidian-composio-tools"
+  - key: branch
+    label: "Rama"
+    required: true
+    default: "main"
 ```

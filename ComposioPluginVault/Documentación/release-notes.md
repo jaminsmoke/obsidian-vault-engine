@@ -2,6 +2,14 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.64
+
+- **`delete_repo` concedido** al token de `gh` tras aprobar el sudo mode; el repositorio de pruebas de la ronda anterior se borró y se verificó que la API ya no lo resuelve.
+- **6 lecturas más pasan a completado** con un segundo repositorio temporal y recursos preparados con `gh`: protección de reviews (`required_approving_review_count: 1`), checks obligatorios (`ci/test`), firma de commits (`enabled: false`), autolink `TICKET-` (id `19863909`), secreto de Actions y secreto de Dependabot.
+- Segundo repositorio también eliminado y verificado.
+- **Hallazgo del techo de permisos**: la cuenta es administradora de `SiberIA-Solutions`, pero la conexión de Composio pide `codespace, gist, notifications, project, repo, user, workflow` y no incluye `admin:org` ni `read:packages`. Los 403 de organización y de paquetes no dependen de la cuenta ni de reautorizar: dependen de los scopes que la app de Composio solicita.
+- Catálogo: **1.038 completadas, 294 parciales y 0 sin integrar**; 1.266 bloques `composio` y 0 errores de YAML.
+
 ## 0.4.63
 
 - **Auditoría de credenciales**: solo hay una identidad de GitHub en esta máquina (`jaminsmoke`), con tres fuentes de token — el OAuth de Composio (`codespace, gist, notifications, project, repo, user, workflow`), el login de `gh` y la credencial guardada por Git — y las tres comparten scopes. Ninguna incluye `delete_repo`.

@@ -25,6 +25,7 @@ Revisión de las fichas en estado `parcial`, hecha con llamadas reales contra la
 - **3** en la segunda: pilas de pull requests, límite de PRs abiertos y excepciones al límite.
 - **13** en la tercera, todas listas vacías con respuesta 200: secretos y variables de agente, automatizaciones, tareas de agente (cuenta y repositorio), contextos de checks, equipos de organización y de repositorio, equipos propios, miembros públicos y bloqueados (organización y cuenta).
 - **3** en la cuarta, con un repositorio temporal: ruleset por id, su historial y una versión concreta.
+- **6** en la quinta, con un segundo repositorio temporal y recursos preparados con `gh`: protección de reviews, checks obligatorios, firma de commits, autolink y secretos de Actions y Dependabot.
 
 ## Parciales por causa principal
 
@@ -42,7 +43,7 @@ Cada ficha puede citar varios códigos; aquí cuenta el primero que explica el b
 | Credenciales de GitHub App | 1 | JWT o installation token |
 | `read:packages` | 1 | Scope de paquetes |
 
-Las cifras suman 300.
+Las cifras suman 294.
 
 ## Prueba con repositorio temporal
 
@@ -57,7 +58,15 @@ Lo que desbloqueó:
 - La protección clásica de rama no se pudo activar ni en un repositorio propio: 403 «You may not have admin access». `GITHUB_GET_PULL_REQUEST_REVIEW_PROTECTION` sigue en parcial por eso, no por falta de datos.
 - `/tags/protection` responde 404 incluso en un repositorio público nuevo con tag: el endpoint está retirado de verdad.
 
-Pendiente: el borrado del repositorio. El token del plugin no tiene `delete_repo` y `gh` tampoco, así que hay que borrarlo a mano o refrescar el scope. Se dejó de nuevo en privado mientras tanto.
+Segunda ronda, ya con `delete_repo` concedido a `gh`:
+
+- Repositorio público nuevo con **protección clásica de rama** (`ci/test` como check obligatorio, un revisor requerido, `enforce_admins`), un **autolink** `TICKET-` y un **secreto `TEST`** en Actions y en Dependabot.
+- Eso desbloquea seis lecturas que solo fallaban por no existir el recurso: reviews obligatorias, checks de estado, firma de commits, autolink y los dos secretos.
+- Los dos repositorios de prueba se borraron al terminar y se comprobó que la API ya no los resuelve.
+
+## El techo de los 403 de organización
+
+La cuenta **es administradora** de `SiberIA-Solutions` (`role: admin`, `state: active`), pero ni el token de Composio ni el de `gh` piden el scope `admin:org`: los endpoints de políticas de Actions, runners, secretos y webhooks de organización responden 403. La conexión de GitHub de Composio solicita `codespace, gist, notifications, project, repo, user, workflow`, sin `admin:org` ni `read:packages`, así que ese grupo de fichas no se puede desbloquear reautorizando la cuenta: haría falta cambiar los scopes que la propia app de Composio pide.
 
 ## Correcciones de motivo
 
