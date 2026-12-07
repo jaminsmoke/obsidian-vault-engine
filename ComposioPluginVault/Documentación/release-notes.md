@@ -2,6 +2,21 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.57
+
+- 17 escrituras de **restricciones de interacción y políticas de Actions**: 7 de límites de interacción (organización, repositorio, tus repos públicos y por usuario con GraphQL) y 10 de política (acciones permitidas, permisos del token, permisos de Actions, acceso a workflows externos y repositorios habilitados). Todas con `> [!warning]`. No se ejecutó ninguna.
+- Las de organización quedan documentadas con la advertencia de que el token no tiene `admin:org` y responderían 403; las de repositorio sí son ejecutables con el token actual.
+- Se explica qué cambia cada valor antes de aplicarlo: `none` en Actions deja toda la organización sin workflows, `read` recorta el `GITHUB_TOKEN`, y `selected` **reemplaza** la lista de repositorios.
+- La tool que quita el límite de todos los repos públicos no acepta argumentos y se documenta como `button`, no como formulario.
+- Catálogo: 947 completadas, 333 parciales y 52 sin integrar; 1.177 bloques `composio` y 0 errores de YAML.
+
+## 0.4.56
+
+- Las 5 escrituras de **Patrocinios**: patrocinar, cancelar, crear nivel, publicar nivel y retirarlo. 1 destructiva con cargo (`> [!danger]`) y 4 con `> [!warning]`. No se ejecutó ninguna.
+- Todas son mutaciones GraphQL: conviene saber que patrocinar y cancelar identifican a las partes por login **o** node ID, y que crear un nivel usa el node ID del perfil, no su login.
+- El alta de patrocinio lleva el aviso de cargo real y recurrente; el nivel nace en borrador y retirarlo es irreversible para altas nuevas.
+- Catálogo: 930 completadas, 333 parciales y 69 sin integrar; 1.160 bloques `composio`.
+
 ## 0.4.55
 
 - Las 18 escrituras de **Codespaces**: 4 destructivas (`> [!danger]`) y 14 con `> [!warning]`. No se ejecutó ninguna.
