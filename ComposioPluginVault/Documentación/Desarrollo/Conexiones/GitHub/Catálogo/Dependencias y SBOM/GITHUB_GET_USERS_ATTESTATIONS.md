@@ -3,28 +3,28 @@ tags:
   - composio
   - github-tool
 slug: "GITHUB_GET_USERS_ATTESTATIONS"
-nombre: "Atestaciones de una cuenta"
+nombre: "Listar atestaciones de un usuario"
 familia: "Dependencias y SBOM"
 tipo: "lectura"
 bloque_recomendado:
-  - value
-bloque_compatible:
-  - value
-  - fields
-  - button
-  - actions
   - form
+bloque_compatible:
+  - form
+  - actions
+  - button
+  - value
 bloque_incompatible:
+  - fields
   - list
   - table
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
-  - "Atestaciones de una cuenta"
+  - "Listar atestaciones de un usuario"
 ---
 
-# Atestaciones de una cuenta
+# Listar atestaciones de un usuario
 
 Tool `GITHUB_GET_USERS_ATTESTATIONS` · lectura · Dependencias y SBOM.
 
@@ -34,11 +34,36 @@ Parte de [[GitHub]].
 
 - **Tools**: `GITHUB_GET_USERS_ATTESTATIONS`
 - **Familia**: Dependencias y SBOM
-- **Bloques compatibles**: `value`, `fields`, `button`, `actions`, `form`
-- **Recomendado**: `fields` cuando la cuenta tenga atestaciones
-- **Limitaciones**: Devuelve `{"attestations": []}` para `jaminsmoke` con el digest del commit: la cuenta no ha atestado ese artefacto, así que no hay elementos con los que validar la plantilla.
+- **Bloques compatibles**: `form`, `actions`, `button`, `value`
+- **Recomendado**: `form` con los argumentos obligatorios
+- **Permisos**: lectura, sin necesidad de activar las acciones de escritura
+- **Limitaciones**: Exige el `subject_digest` exacto (`sha256:…`); solo devuelve atestaciones de repositorios del usuario.
 
-Lista las atestaciones publicadas por una cuenta de usuario para un digest.
+Lista las atestaciones de artefactos de una cuenta para un digest.
 
-Sin ejemplo: la cuenta no tiene atestaciones y la API devuelve una lista vacía.
+> [!note] Respuesta verificada
+> Para `jaminsmoke` con un digest de prueba devuelve `{ "attestations": [] }`: la cuenta no tiene atestaciones.
 
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+
+```composio
+type: form
+tool: GITHUB_GET_USERS_ATTESTATIONS
+label: Listar atestaciones de un usuario
+description: Lista las atestaciones de artefactos de una cuenta para un digest.
+submit: Listar atestaciones
+result: notice
+fields:
+  - key: username
+    label: "Usuario"
+    required: true
+    default: "jaminsmoke"
+  - key: subject_digest
+    label: "Digest del sujeto"
+    required: true
+    default: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  - key: per_page
+    label: "Resultados por página"
+    type: number
+    default: "30"
+```

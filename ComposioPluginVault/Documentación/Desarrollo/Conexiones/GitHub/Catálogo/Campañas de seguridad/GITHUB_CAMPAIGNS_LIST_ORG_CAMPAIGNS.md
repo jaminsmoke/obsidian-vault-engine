@@ -3,28 +3,28 @@ tags:
   - composio
   - github-tool
 slug: "GITHUB_CAMPAIGNS_LIST_ORG_CAMPAIGNS"
-nombre: "Campañas de seguridad de la organización"
+nombre: "Listar campañas de seguridad"
 familia: "Campañas de seguridad"
 tipo: "lectura"
 bloque_recomendado:
-  - value
-bloque_compatible:
-  - value
-  - fields
-  - button
-  - actions
   - form
+bloque_compatible:
+  - form
+  - actions
+  - button
+  - value
 bloque_incompatible:
+  - fields
   - list
   - table
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
-  - "Campañas de seguridad de la organización"
+  - "Listar campañas de seguridad"
 ---
 
-# Campañas de seguridad de la organización
+# Listar campañas de seguridad
 
 Tool `GITHUB_CAMPAIGNS_LIST_ORG_CAMPAIGNS` · lectura · Campañas de seguridad.
 
@@ -34,10 +34,34 @@ Parte de [[GitHub]].
 
 - **Tools**: `GITHUB_CAMPAIGNS_LIST_ORG_CAMPAIGNS`
 - **Familia**: Campañas de seguridad
-- **Bloques compatibles**: `value`, `fields`, `button`, `actions`, `form`
-- **Recomendado**: `value` cuando la API devuelva datos
-- **Limitaciones**: Devuelve `{"details": []}`: `SiberIA-Solutions` no tiene campañas de seguridad y la tool no incluye un total, así que no hay elementos con los que validar la plantilla. Requiere ser propietario o responsable de seguridad de la organización.
+- **Bloques compatibles**: `form`, `actions`, `button`, `value`
+- **Recomendado**: `form` con los argumentos obligatorios
+- **Permisos**: lectura, sin necesidad de activar las acciones de escritura
+- **Limitaciones**: Requiere administración de la organización; `sort`, `state` y `direction` ordenan y filtran la lista.
 
-Lista las campañas de seguridad de una organización con su estado y progreso.
+Lista las campañas de seguridad de una organización.
 
-Sin ejemplo: la organización no tiene campañas y la API devuelve `details` vacío.
+> [!note] Respuesta verificada
+> En `SiberIA-Solutions` devuelve `{ "details": [] }`: la organización no tiene campañas.
+
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+
+```composio
+type: form
+tool: GITHUB_CAMPAIGNS_LIST_ORG_CAMPAIGNS
+label: Listar campañas de seguridad
+description: Lista las campañas de seguridad de una organización.
+submit: Listar campañas
+result: notice
+fields:
+  - key: org
+    label: "Organización"
+    required: true
+    default: "SiberIA-Solutions"
+  - key: state
+    label: "Estado"
+    type: select
+    options:
+      - "open"
+      - "closed"
+```

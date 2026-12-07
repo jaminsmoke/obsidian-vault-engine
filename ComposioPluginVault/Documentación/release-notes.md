@@ -2,6 +2,15 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.60
+
+- **Auditoría de las 333 parciales** con llamadas reales, no solo releyendo el motivo anterior. Resultado en `Catálogo/Auditoría de parciales.md`, con el criterio de estado y la tabla por causa.
+- **14 pasan a completado** con respuesta vacía verificada: estrellas y watchers del repositorio propio, colaboradores externos, invitaciones de repositorio y de la cuenta, invitaciones pendientes y fallidas de la organización, Spaces del usuario, atestaciones del usuario, claves de despliegue, campañas, migraciones del usuario, entregas del webhook real y comprobación de bloqueo.
+- El criterio queda explícito: `completado` es una respuesta verificada, **aunque venga vacía**; las fichas promovidas lo dicen y traen un bloque que funciona.
+- **319 siguen en parcial**: 142 por 404 de recurso o función que la cuenta no tiene, 54 por 403 de repositorio, 26 por administración de organización, 16 por esquema vacío, 12 por `read:packages`, 11 por 402 de facturación, 11 por endpoint retirado, 13 por listas vacías sin datos reales y 22 por casos concretos.
+- Correcciones de motivo: las estrellas y watchers fallan con repositorios ajenos porque la tool construye `/repositories/{id}/stargazers` y `/subscribers`; dos fichas estaban sin motivo escrito y ahora lo llevan; y en la comprobación de bloqueo un cuerpo vacío es la respuesta correcta (204), no un fallo.
+- Catálogo: **1.013 completadas, 319 parciales y 0 sin integrar**; 1.243 bloques `composio` y 0 errores de YAML.
+
 ## 0.4.59
 
 - Las 36 escrituras que quedaban de **Actions y workflows**, y con ellas el **catálogo completo**: 1.332 fichas, **0 sin integrar**. 8 destructivas (`> [!danger]`) y 28 con `> [!warning]`. No se ejecutó ninguna.

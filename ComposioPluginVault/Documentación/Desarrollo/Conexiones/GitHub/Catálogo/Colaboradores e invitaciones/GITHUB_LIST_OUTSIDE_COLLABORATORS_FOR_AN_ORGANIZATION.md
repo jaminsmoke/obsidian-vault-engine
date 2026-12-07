@@ -3,28 +3,28 @@ tags:
   - composio
   - github-tool
 slug: "GITHUB_LIST_OUTSIDE_COLLABORATORS_FOR_AN_ORGANIZATION"
-nombre: "Colaboradores externos de una organización"
+nombre: "Listar colaboradores externos"
 familia: "Colaboradores e invitaciones"
 tipo: "lectura"
 bloque_recomendado:
-  - fields
-bloque_compatible:
-  - fields
-  - value
-  - button
-  - actions
   - form
+bloque_compatible:
+  - form
+  - actions
+  - button
+  - value
 bloque_incompatible:
+  - fields
   - list
   - table
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
-  - "Colaboradores externos de una organización"
+  - "Listar colaboradores externos"
 ---
 
-# Colaboradores externos de una organización
+# Listar colaboradores externos
 
 Tool `GITHUB_LIST_OUTSIDE_COLLABORATORS_FOR_AN_ORGANIZATION` · lectura · Colaboradores e invitaciones.
 
@@ -34,11 +34,36 @@ Parte de [[GitHub]].
 
 - **Tools**: `GITHUB_LIST_OUTSIDE_COLLABORATORS_FOR_AN_ORGANIZATION`
 - **Familia**: Colaboradores e invitaciones
-- **Bloques compatibles**: `fields`, `value`, `button`, `actions`, `form`
-- **Recomendado**: `fields` cuando la organización tenga colaboradores externos
-- **Limitaciones**: `SiberIA-Solutions` devuelve `collaborators: []` y `GET_AN_ORGANIZATION` confirma `collaborators: 0`: la organización no tiene colaboradores externos, así que no hay elementos que mostrar.
+- **Bloques compatibles**: `form`, `actions`, `button`, `value`
+- **Recomendado**: `form` con los argumentos obligatorios
+- **Permisos**: lectura, sin necesidad de activar las acciones de escritura
+- **Limitaciones**: Necesita permiso de administración de la organización para ver la lista completa; `filter` permite quedarse con las cuentas sin 2FA.
 
-Lista las personas que colaboran en repositorios de la organización sin pertenecer a ella, con filtro por estado de 2FA.
+Lista los colaboradores externos de una organización.
 
-Sin ejemplo: la organización no tiene colaboradores externos y la API devuelve la lista vacía.
+> [!note] Respuesta verificada
+> En `SiberIA-Solutions` devuelve `{ "collaborators": [] }`: no hay colaboradores externos.
 
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+
+```composio
+type: form
+tool: GITHUB_LIST_OUTSIDE_COLLABORATORS_FOR_AN_ORGANIZATION
+label: Listar colaboradores externos
+description: Lista los colaboradores externos de una organización.
+submit: Listar externos
+result: notice
+fields:
+  - key: org
+    label: "Organización"
+    required: true
+    default: "SiberIA-Solutions"
+  - key: filter
+    label: "Filtro"
+    type: select
+    options:
+      - "all"
+      - "2fa_disabled"
+      - "2fa_insecure"
+    default: "all"
+```

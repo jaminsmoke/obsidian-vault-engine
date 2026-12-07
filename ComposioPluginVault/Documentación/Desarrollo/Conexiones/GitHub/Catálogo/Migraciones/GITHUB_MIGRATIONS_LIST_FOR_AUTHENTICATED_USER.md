@@ -3,28 +3,28 @@ tags:
   - composio
   - github-tool
 slug: "GITHUB_MIGRATIONS_LIST_FOR_AUTHENTICATED_USER"
-nombre: "Migraciones del usuario autenticado"
+nombre: "Listar mis migraciones"
 familia: "Migraciones"
 tipo: "lectura"
 bloque_recomendado:
-  - fields
-bloque_compatible:
-  - fields
-  - value
-  - button
-  - actions
   - form
+bloque_compatible:
+  - form
+  - actions
+  - button
+  - value
 bloque_incompatible:
+  - fields
   - list
   - table
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
-  - "Migraciones del usuario autenticado"
+  - "Listar mis migraciones"
 ---
 
-# Migraciones del usuario autenticado
+# Listar mis migraciones
 
 Tool `GITHUB_MIGRATIONS_LIST_FOR_AUTHENTICATED_USER` · lectura · Migraciones.
 
@@ -34,11 +34,28 @@ Parte de [[GitHub]].
 
 - **Tools**: `GITHUB_MIGRATIONS_LIST_FOR_AUTHENTICATED_USER`
 - **Familia**: Migraciones
-- **Bloques compatibles**: `fields`, `value`, `button`, `actions`, `form`
-- **Recomendado**: `fields` con el estado de la primera migración
-- **Limitaciones**: Devuelve `details: []`: la cuenta `jaminsmoke` no ha lanzado ninguna migración de usuario.
+- **Bloques compatibles**: `form`, `actions`, `button`, `value`
+- **Recomendado**: `form` con los argumentos obligatorios
+- **Permisos**: lectura, sin necesidad de activar las acciones de escritura
+- **Limitaciones**: Solo migraciones de la cuenta autenticada; las de organización necesitan otra tool y `admin:org`.
 
-Lista las migraciones de datos iniciadas por la cuenta autenticada, con su estado y los repositorios incluidos.
+Lista las migraciones lanzadas por la cuenta autenticada.
 
-Sin ejemplo: la cuenta no tiene migraciones y la lista llega vacía.
+> [!note] Respuesta verificada
+> Devuelve `{ "details": [] }`: la cuenta no ha lanzado ninguna migración.
 
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+
+```composio
+type: form
+tool: GITHUB_MIGRATIONS_LIST_FOR_AUTHENTICATED_USER
+label: Listar mis migraciones
+description: Lista las migraciones lanzadas por la cuenta autenticada.
+submit: Listar migraciones
+result: notice
+fields:
+  - key: per_page
+    label: "Resultados por página"
+    type: number
+    default: "30"
+```

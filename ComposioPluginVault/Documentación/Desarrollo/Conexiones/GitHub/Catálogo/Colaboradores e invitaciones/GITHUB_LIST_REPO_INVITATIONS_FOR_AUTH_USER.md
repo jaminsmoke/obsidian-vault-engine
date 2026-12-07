@@ -3,28 +3,28 @@ tags:
   - composio
   - github-tool
 slug: "GITHUB_LIST_REPO_INVITATIONS_FOR_AUTH_USER"
-nombre: "Invitaciones de repositorio del usuario autenticado"
+nombre: "Listar mis invitaciones"
 familia: "Colaboradores e invitaciones"
 tipo: "lectura"
 bloque_recomendado:
-  - fields
-bloque_compatible:
-  - fields
-  - value
-  - button
-  - actions
   - form
+bloque_compatible:
+  - form
+  - actions
+  - button
+  - value
 bloque_incompatible:
+  - fields
   - list
   - table
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
-  - "Invitaciones de repositorio del usuario autenticado"
+  - "Listar mis invitaciones"
 ---
 
-# Invitaciones de repositorio del usuario autenticado
+# Listar mis invitaciones
 
 Tool `GITHUB_LIST_REPO_INVITATIONS_FOR_AUTH_USER` · lectura · Colaboradores e invitaciones.
 
@@ -34,11 +34,28 @@ Parte de [[GitHub]].
 
 - **Tools**: `GITHUB_LIST_REPO_INVITATIONS_FOR_AUTH_USER`
 - **Familia**: Colaboradores e invitaciones
-- **Bloques compatibles**: `fields`, `value`, `button`, `actions`, `form`
-- **Recomendado**: `fields` con la primera invitación recibida
-- **Limitaciones**: Devuelve `invitations: []`: la cuenta autenticada no tiene invitaciones a repositorios sin responder.
+- **Bloques compatibles**: `form`, `actions`, `button`, `value`
+- **Recomendado**: `form` con los argumentos obligatorios
+- **Permisos**: lectura, sin necesidad de activar las acciones de escritura
+- **Limitaciones**: Solo invitaciones de repositorio de la cuenta autenticada; las de organización se consultan con otra tool.
 
-Lista las invitaciones a repositorios que esperan respuesta de la cuenta autenticada.
+Lista las invitaciones a repositorios pendientes para la cuenta autenticada.
 
-Sin ejemplo: la cuenta no tiene invitaciones pendientes.
+> [!note] Respuesta verificada
+> Devuelve `{ "invitations": [] }`: la cuenta no tiene invitaciones pendientes.
 
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+
+```composio
+type: form
+tool: GITHUB_LIST_REPO_INVITATIONS_FOR_AUTH_USER
+label: Listar mis invitaciones
+description: Lista las invitaciones a repositorios pendientes para la cuenta autenticada.
+submit: Listar invitaciones
+result: notice
+fields:
+  - key: per_page
+    label: "Resultados por página"
+    type: number
+    default: "30"
+```

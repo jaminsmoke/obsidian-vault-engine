@@ -3,28 +3,28 @@ tags:
   - composio
   - github-tool
 slug: "GITHUB_LIST_REPOSITORY_INVITATIONS"
-nombre: "Invitaciones de un repositorio"
+nombre: "Listar invitaciones de un repositorio"
 familia: "Colaboradores e invitaciones"
 tipo: "lectura"
 bloque_recomendado:
-  - fields
-bloque_compatible:
-  - fields
-  - value
-  - button
-  - actions
   - form
+bloque_compatible:
+  - form
+  - actions
+  - button
+  - value
 bloque_incompatible:
+  - fields
   - list
   - table
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
-  - "Invitaciones de un repositorio"
+  - "Listar invitaciones de un repositorio"
 ---
 
-# Invitaciones de un repositorio
+# Listar invitaciones de un repositorio
 
 Tool `GITHUB_LIST_REPOSITORY_INVITATIONS` · lectura · Colaboradores e invitaciones.
 
@@ -34,11 +34,36 @@ Parte de [[GitHub]].
 
 - **Tools**: `GITHUB_LIST_REPOSITORY_INVITATIONS`
 - **Familia**: Colaboradores e invitaciones
-- **Bloques compatibles**: `fields`, `value`, `button`, `actions`, `form`
-- **Recomendado**: `fields` con la primera invitación cuando exista
-- **Limitaciones**: `PersonalBar` devuelve `details: []`: el repositorio no tiene invitaciones pendientes, y su único colaborador ya forma parte del repositorio.
+- **Bloques compatibles**: `form`, `actions`, `button`, `value`
+- **Recomendado**: `form` con los argumentos obligatorios
+- **Permisos**: lectura, sin necesidad de activar las acciones de escritura
+- **Limitaciones**: Solo devuelve invitaciones pendientes; las aceptadas o revocadas desaparecen de la lista.
 
-Lista las invitaciones pendientes de un repositorio, con el invitado, el rol propuesto y quién la envió.
+Lista las invitaciones pendientes a colaborar en un repositorio.
 
-Sin ejemplo: el repositorio no tiene invitaciones pendientes.
+> [!note] Respuesta verificada
+> En `jaminsmoke/PersonalBar` devuelve `{ "details": [] }`: no hay invitaciones pendientes.
 
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+
+```composio
+type: form
+tool: GITHUB_LIST_REPOSITORY_INVITATIONS
+label: Listar invitaciones de un repositorio
+description: Lista las invitaciones pendientes a colaborar en un repositorio.
+submit: Listar invitaciones
+result: notice
+fields:
+  - key: owner
+    label: "Propietario"
+    required: true
+    default: "jaminsmoke"
+  - key: repo
+    label: "Repositorio"
+    required: true
+    default: "PersonalBar"
+  - key: per_page
+    label: "Resultados por página"
+    type: number
+    default: "30"
+```
