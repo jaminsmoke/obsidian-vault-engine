@@ -2,6 +2,16 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.44
+
+- 24 escrituras documentadas con formulario, confirmación y aviso: las 13 de **Webhooks** y las 11 de **Colaboradores e invitaciones**. 6 son destructivas (`> [!danger]`) y 18 llevan `> [!warning]`. No se ejecutó ninguna.
+- Webhooks: crear, editar y borrar webhooks de repositorio y de organización; ping y prueba de entrega; reentrega de un `delivery_id`; y las dos variantes que solo cambian la configuración de entrega. `events` y `active` van en `args` porque el formulario envía texto, y el secreto (`config__secret`) nunca se pone en el formulario.
+- Detalles que quedan documentados: omitir `active` **reactiva** el webhook; probar un webhook solo entrega si escucha `push`; ping devuelve 204 al encolar, no al entregar; `delivery_id` es el GUID de la entrega y no el `hook_id`. El webhook real de `PersonalBar` es el 719668938 y se usa como referencia sin borrarlo.
+- Colaboradores: invitar, cancelar, aceptar, rechazar y borrar invitaciones; añadir y quitar colaboradores; convertir un miembro en externo; expulsar a un externo; y cambiar el permiso de una invitación. `REMOVE_USER_AS_A_COLLABORATOR` apunta al endpoint retirado de Projects classic, así que no puede funcionar aunque se active la escritura.
+- Render verificado de dos formularios: 2 bloques, 5 campos y 0 errores.
+- **Webhooks** y **Colaboradores e invitaciones** quedan sin fichas pendientes: 0 sin integrar en ambas.
+- Catálogo: 722 completadas, 333 parciales y 277 sin integrar; 952 bloques `composio` y 0 errores de YAML.
+
 ## 0.4.43
 
 - 16 escrituras documentadas con formulario, confirmación y aviso: las 3 que quedaban de **Migraciones** y las 13 de **Paquetes**. 9 son destructivas (`> [!danger]`) y 7 llevan `> [!warning]`. No se ejecutó ninguna.
