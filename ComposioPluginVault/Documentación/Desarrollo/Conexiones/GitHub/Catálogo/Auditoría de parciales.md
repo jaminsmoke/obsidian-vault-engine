@@ -27,6 +27,7 @@ Revisión de las fichas en estado `parcial`, hecha con llamadas reales contra la
 - **3** en la cuarta, con un repositorio temporal: ruleset por id, su historial y una versión concreta.
 - **6** en la quinta, con un segundo repositorio temporal y recursos preparados con `gh`: protección de reviews, checks obligatorios, firma de commits, autolink y secretos de Actions y Dependabot.
 - **3** en la sexta, con un tercer repositorio temporal: secreto de entorno, variable de entorno y deploy key, más una release con asset para comprobar que esas rutas responden con datos.
+- **3** en la séptima: issue padre de un sub-issue (las dos variantes) y sugerencias de un issue, con un cuarto repositorio temporal de padre e hijo.
 
 ## Parciales por causa principal
 
@@ -44,7 +45,7 @@ Cada ficha puede citar varios códigos; aquí cuenta el primero que explica el b
 | Credenciales de GitHub App | 1 | JWT o installation token |
 | `read:packages` | 1 | Scope de paquetes |
 
-Las cifras suman 291.
+Las cifras suman 288.
 
 ## Prueba con repositorio temporal
 
@@ -70,6 +71,10 @@ Tercera ronda: repositorio privado con un entorno `produccion`, un secreto y una
 - Pasan a completado el secreto de entorno, la variable de entorno (que sí devuelve su valor) y la deploy key.
 - La release con asset respondió con `digest` y `browser_download_url`, pero `GITHUB_GET_A_RELEASE_ASSET` ya estaba en completado.
 - El despliegue no se pudo crear: el `POST /deployments` devolvió error y `GITHUB_LIST_DEPLOYMENTS` ya estaba verificado con lista vacía, así que no cambia nada.
+
+## Por qué no se pueden añadir scopes
+
+La conexión de GitHub es una app OAuth **gestionada por Composio** (`is_composio_managed: true`, `managed_app_id: ma_-ZW-azT13zAd`) y sus scopes están fijados en el servidor de Composio: `repo, user, gist, notifications, project, workflow, codespace`. El toolkit solo ofrece `OAUTH2`, sin alternativa de token propio, así que ni `admin:org` ni `read:packages` ni `delete_repo` se pueden añadir desde aquí. Para cubrir esos grupos haría falta una app OAuth propia y una configuración de autenticación personalizada en Composio.
 
 ## El techo de los 403 de organización
 

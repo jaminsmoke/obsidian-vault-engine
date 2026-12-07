@@ -2,6 +2,15 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.66
+
+- **3 lecturas más pasan a completado**: issue padre de un sub-issue en sus dos variantes (`parent_issue` envuelto y el objeto directo) y sugerencias de un issue, que devuelven `details: []` cuando no las hay.
+- Cuarto repositorio temporal con un issue padre y uno hijo enlazado como sub-issue; borrado y verificado al terminar.
+- Corregido el motivo de `GITHUB_ISSUES_GET_ISSUE_ARTIFACT`: el argumento es `artifact_number` y sin él la API responde 400.
+- **Aclarado el origen de los 403 de organización**: la conexión es una app OAuth gestionada por Composio, con scopes fijados en `repo, user, gist, notifications, project, workflow, codespace` y solo esquema `OAUTH2`. No hay forma de añadir `admin:org`, `read:packages` ni `delete_repo` desde el plugin: haría falta una app OAuth propia con configuración personalizada en Composio.
+- Revisión visual de las seis fichas de la 0.4.64 con la hoja activa: 1 bloque, 3 campos y 0 errores en cada una. Espacio de Obsidian devuelto a su estado inicial (solo la pestaña del tablero).
+- Catálogo: **1.044 completadas, 288 parciales y 0 sin integrar**; 1.272 bloques `composio` y 0 errores de YAML.
+
 ## 0.4.65
 
 - **3 lecturas más pasan a completado** en un tercer repositorio temporal: secreto de entorno, variable de entorno (que sí devuelve su `value`) y deploy key.

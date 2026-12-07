@@ -3,14 +3,28 @@ tags:
   - composio
   - github-tool
 slug: "GITHUB_ISSUES_GET_PARENT"
-nombre: "Padre del issue (variante)"
+nombre: "Ver el padre de un sub-issue (variante)"
 familia: "Issues"
 tipo: "lectura"
-estado: "parcial"
+bloque_recomendado:
+  - form
+bloque_compatible:
+  - form
+  - actions
+  - button
+  - value
+bloque_incompatible:
+  - fields
+  - list
+  - table
+  - chart
+  - timeline
+estado: "completado"
 aliases:
-  - "Padre del issue (variante)"
+  - "Ver el padre de un sub-issue (variante)"
 ---
-# Padre del issue (variante)
+
+# Ver el padre de un sub-issue (variante)
 
 Tool `GITHUB_ISSUES_GET_PARENT` · lectura · Issues.
 
@@ -18,9 +32,39 @@ Parte de [[GitHub]].
 
 ## Ficha
 
-- **Estado**: parcial, pendiente de un recurso o permiso
-- **Limitación**: 404 `No parent issue found` en `/repos/ComposioHQ/composio/issues/5716/parent`, igual que `GITHUB_GET_PARENT_ISSUE`. La tool duplica el endpoint de sub-issues y devuelve el mismo error cuando el issue es de primer nivel.
+- **Tools**: `GITHUB_ISSUES_GET_PARENT`
+- **Familia**: Issues
+- **Bloques compatibles**: `form`, `actions`, `button`, `value`
+- **Recomendado**: `form` con los argumentos obligatorios
+- **Permisos**: lectura, sin necesidad de activar las acciones de escritura
+- **Limitaciones**: Misma condición que su pareja: el issue tiene que ser sub-issue. La diferencia es la forma de la respuesta, aquí sin envolver en `parent_issue`.
 
-## Pendiente
+Devuelve el issue padre de un sub-issue, con el objeto del issue en la raíz.
 
-Hace falta un issue que sea sub-issue de otro. Ninguno de los issues accesibles en `ComposioHQ/composio` ni en `jaminsmoke` tiene padre.
+> [!note] Respuesta verificada
+> En el mismo issue hijo devuelve el issue padre directamente: `number: 1`, `title: "Issue padre"`, `state: "open"`.
+
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+
+```composio
+type: form
+tool: GITHUB_ISSUES_GET_PARENT
+label: Ver el padre de un sub-issue (variante)
+description: Devuelve el issue padre de un sub-issue, con el objeto del issue en la raíz.
+submit: Ver padre
+result: notice
+fields:
+  - key: owner
+    label: "Propietario"
+    required: true
+    default: "jaminsmoke"
+  - key: repo
+    label: "Repositorio"
+    required: true
+    default: "obsidian-composio-tools"
+  - key: issue_number
+    label: "Número del issue"
+    type: number
+    required: true
+    default: 1
+```

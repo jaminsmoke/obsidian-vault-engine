@@ -19,7 +19,7 @@ Parte de [[GitHub]].
 ## Ficha
 
 - **Estado**: parcial, pendiente de un recurso o permiso
-- **Limitación**: 404 `Not Found` en `/repos/ComposioHQ/composio/issues/5716/artifacts/1`. El issue 5716 no tiene artefactos y la API de artefactos de issues solo devuelve los que genera el propio GitHub en flujos concretos.
+- - **Limitaciones**: Necesita `artifact_number`, no `artifact_id`; sin ese campo la API responde 400 con los campos que faltan. El issue tiene que tener artefactos: en un issue normal la ruta devuelve 404.
 
 ## Pendiente
 
