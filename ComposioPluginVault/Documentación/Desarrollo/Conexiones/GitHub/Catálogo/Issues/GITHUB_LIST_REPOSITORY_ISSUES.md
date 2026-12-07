@@ -34,7 +34,7 @@ Parte de [[GitHub]].
 ## Ficha
 
 - **Tools**: `GITHUB_LIST_ISSUES_ASSIGNED_TO_THE_AUTHENTICATED_USER` · `GITHUB_LIST_REPOSITORY_ISSUES`
-- **Familia**: Repositorios
+- **Familia**: Issues
 - **Bloques compatibles**: `list`, `table`, `button`, `actions`
 - **Recomendado**: `list` con enlace y subtítulo de estado
 - **Limitaciones**: Solo lectura. La lista va en `issues`; `list`/`table` exigen un array en `path`. Para un repo concreto, `GITHUB_LIST_REPOSITORY_ISSUES` necesita `owner`/`repo` en `args` (en inline, `args.owner=` y `args.repo=`).

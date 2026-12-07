@@ -34,7 +34,7 @@ Parte de [[GitHub]].
 ## Ficha
 
 - **Tools**: `GITHUB_CREATE_AN_ISSUE`
-- **Familia**: Repositorios
+- **Familia**: Issues
 - **Bloques compatibles**: `button`, `form`, `actions`
 - **Recomendado**: `button` con variables de nota, `form` cuando los campos se rellenan
 - **Limitaciones**: Escritura: permiso global más confirmación con los argumentos. `owner` y `repo` van en `args`; en el formulario pueden ir como `default`.

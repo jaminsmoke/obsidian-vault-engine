@@ -3,12 +3,61 @@ tags:
   - composio
   - github-tool
 slug: "GITHUB_ISSUES_UNPIN_COMMENT"
-nombre: "Unpin an issue comment"
+nombre: "Desfijar comentario"
 familia: "Issues"
 tipo: "escritura"
-estado: "sin integrar"
+bloque_recomendado:
+  - form
+bloque_compatible:
+  - form
+  - actions
+  - button
+  - value
+bloque_incompatible:
+  - fields
+  - list
+  - table
+  - chart
+  - timeline
+estado: "completado"
+aliases:
+  - "Desfijar comentario"
 ---
+# Desfijar comentario
 
-# Unpin an issue comment
+Tool `GITHUB_ISSUES_UNPIN_COMMENT` · escritura · Issues.
 
-Tool `GITHUB_ISSUES_UNPIN_COMMENT` · escritura · Issues. Sin ficha todavía.
+Parte de [[GitHub]].
+
+## Ficha
+
+- **Tools**: `GITHUB_ISSUES_UNPIN_COMMENT`
+- **Familia**: Issues
+- **Bloques compatibles**: `form`, `actions`, `button`, `value`
+- **Recomendado**: `form` con los argumentos obligatorios
+- **Confirmación**: el formulario pide confirmación con los argumentos antes de llamar a la tool, y requiere **Permitir acciones de escritura** en Ajustes
+- **Limitaciones**: No se ejecutó durante la documentación. Necesita el `comment_id` del comentario que está fijado.
+
+Quita el comentario fijado del issue.
+
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+
+```composio
+type: form
+tool: GITHUB_ISSUES_UNPIN_COMMENT
+label: "Desfijar comentario"
+description: "Quita el comentario fijado del issue."
+submit: Ejecutar
+result: notice
+fields:
+  - key: comment_id
+    label: "Id del comentario"
+    required: true
+    placeholder: "7435516777"
+args:
+  owner: "jaminsmoke"
+  repo: "hibernation-harness"
+```
+
+> [!warning] Escritura
+> Requiere **Permitir acciones de escritura** y pide confirmación con los argumentos antes de llamar a la tool. No se ejecutó durante la documentación.

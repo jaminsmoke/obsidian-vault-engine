@@ -28,6 +28,19 @@ aliases:
 
 Tool `GITHUB_DELETE_ISSUE_COMMENT` · escritura · Issues.
 
+Parte de [[GitHub]].
+
+## Ficha
+
+- **Tools**: `GITHUB_DELETE_ISSUE_COMMENT`
+- **Familia**: Issues
+- **Bloques compatibles**: `form`, `button`, `actions`, `value`
+- **Recomendado**: `form` con el `comment_id` y confirmación
+- **Confirmación**: el formulario pide confirmación con los argumentos antes de llamar a la tool, y requiere **Permitir acciones de escritura** en Ajustes
+- **Limitaciones**: No se ejecutó durante la documentación. El `comment_id` debe existir; el id del comentario creado se puede capturar con `idPath: id`.
+
+Borra un comentario de issue por su id. Es irreversible.
+
 ## Borrar el comentario creado
 
 La creación guarda el `id` del comentario con `idPath`, y el botón de borrado lo reutiliza. Es la forma controlada de probar escritura: se crea y se elimina en la misma sesión.
@@ -89,3 +102,6 @@ fields:
   default: 1
   required: true
 ```
+
+> [!danger] Escritura destructiva
+> Requiere **Permitir acciones de escritura** y pide confirmación con los argumentos antes de llamar a la tool. El comentario borrado no se puede recuperar. No se ejecutó durante la documentación.

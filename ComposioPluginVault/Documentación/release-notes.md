@@ -2,6 +2,18 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.25
+
+- 36 lecturas de **Issues** cerradas: 30 completadas con datos reales y 6 parciales con el motivo concreto.
+- Datos verificados: el issue `ComposioHQ/composio#5716` (abierto, 2 comentarios, etiqueta `bug`, 1 reacción), el comentario `7435516777`, el evento `38265015550`, 5 cuentas asignables, los tipos `Task`/`Bug`/`Feature` del repositorio y de la cuenta, la etiqueta `bug` (`d73a4a`) y 223 resultados de la búsqueda `repo:ComposioHQ/composio is:issue bug in:title`.
+- Milestones: las 5 etiquetas del milestone `v0.6.0` de `hibernation-harness` (`tipo/spec`, `area/contrato`, `area/operativa`, `decision`, `area/camaras`).
+- 50 escrituras documentadas con formulario, confirmación y advertencia (17 destructivas); no se ejecutó ninguna. Cubren sub-issues, dependencias de bloqueo, relaciones, artefactos, sugerencias, issue fields, tipos de issue, reacciones, fijado de comentarios y bloqueo de conversaciones.
+- Las listas (`labels`, `assignees`, `issue_field_values`) van en `args` porque el formulario envía texto; queda explicado en cada ficha.
+- 6 lecturas quedan parciales: ningún issue accesible tiene padre (2) ni artefactos (1), las sugerencias están en despliegue progresivo (1), los tipos de issue de organización exigen administración (1) y los issue fields siguen en vista previa (1).
+- La familia queda **82 completadas y 6 parciales, sin fichas pendientes**.
+- Verificado el render en vista lectura: `GITHUB_LIST_TIMELINE_EVENTS_FOR_AN_ISSUE` pinta 3 eventos con fecha relativa, `GITHUB_GET_AN_ISSUE` sus campos y etiquetas, y `GITHUB_LOCK_AN_ISSUE` su formulario con selector y botón Ejecutar; 0 errores y ninguna escritura ejecutada.
+- Catálogo: 425 completadas, 176 parciales y 731 sin integrar; 639 bloques `composio` y 0 errores de YAML.
+
 ## 0.4.24
 
 - 35 lecturas de **Usuarios y perfil** completadas con datos reales: perfil (`jaminsmoke`, id 80690017, 15 repos públicos, alta 2021-03-15), los 2 correos de la cuenta, 30 eventos propios y 25 públicos, 15 repositorios, 5 usuarios globales, permiso `admin` en `obsidian-composio-tools` y salud comunitaria del 42 % con licencia MIT.

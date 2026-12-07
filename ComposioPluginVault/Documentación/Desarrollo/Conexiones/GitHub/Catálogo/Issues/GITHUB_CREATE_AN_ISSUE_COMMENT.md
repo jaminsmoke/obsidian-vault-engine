@@ -34,7 +34,7 @@ Parte de [[GitHub]].
 ## Ficha
 
 - **Tools**: `GITHUB_CREATE_AN_ISSUE_COMMENT`
-- **Familia**: Revisión
+- **Familia**: Issues
 - **Bloques compatibles**: `form`, `button`, `actions`
 - **Recomendado**: `form` con `owner`, `repo` e `issue_number` fijos y el cuerpo editable
 - **Limitaciones**: Escritura: permiso global más confirmación con los argumentos. `issue_number` es un número entero y sirve tanto para issues como para pull requests.
