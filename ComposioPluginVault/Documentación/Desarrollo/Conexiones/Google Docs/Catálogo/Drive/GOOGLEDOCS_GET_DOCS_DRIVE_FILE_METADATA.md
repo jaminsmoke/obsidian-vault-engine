@@ -16,7 +16,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Get drive file metadata"
 ---
@@ -32,7 +32,10 @@ Parte de [[Google Docs]].
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: lectura, sin necesidad de activar las acciones de escritura
-- **Limitaciones**: Sin verificar contra el documento conectado: la ficha sale del esquema, falta ejecutarla. Devolución directa de la API; los argumentos estructurados van en el formulario solo si son simples.
+- **Limitaciones**: Verificada contra un documento de prueba el 7 de diciembre de 2026. Devolución directa de la API; los argumentos estructurados van en el formulario solo si son simples.
+
+> [!note] Respuesta verificada
+> "createdTime":"2026-12-07T18:30:58.427Z","id":"1YtLrJrvUzObc7W0A71VgiARiKyb6-yAUOtSwYb7uFJc","mimeType":"application/vnd.google-apps.document","modifi
 
 ## Formulario
 

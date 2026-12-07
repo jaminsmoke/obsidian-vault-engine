@@ -1,0 +1,51 @@
+---
+tags:
+  - composio
+  - google-sheets-tool
+slug: "GOOGLESHEETS_SEARCH_DEVELOPER_METADATA"
+toolkit: "googlesheets"
+nombre: "Search developer metadata"
+familia: "Hojas"
+tipo: "lectura"
+bloque_recomendado:
+  - form
+bloque_compatible:
+  - value
+  - actions
+  - button
+bloque_incompatible:
+  - chart
+  - timeline
+estado: "parcial"
+aliases:
+  - "Search developer metadata"
+---
+
+# Search developer metadata
+
+Tool `GOOGLESHEETS_SEARCH_DEVELOPER_METADATA` · lectura · Hojas.
+
+Parte de [[Google Sheets]].
+
+## Ficha
+
+- **Bloques compatibles**: `value`, `actions`, `button`
+- **Recomendado**: `form` con los argumentos del esquema
+- **Permisos**: lectura, sin necesidad de activar las acciones de escritura
+- **Limitaciones**: Sin verificar contra la hoja conectada: la ficha sale del esquema, falta ejecutarla. Los argumentos con arrays u objetos (`values`, `requests`, `dataFilters`) no caben en el formulario: la ficha indica los simples y el resto se pasa por `actions`.
+
+## Formulario
+
+```composio
+type: form
+tool: GOOGLESHEETS_SEARCH_DEVELOPER_METADATA
+label: "Search developer metadata"
+description: "Tool to search for developer metadata in a spreadsheet."
+submit: Ejecutar
+result: notice
+fields:
+  - key: spreadsheetId
+    label: "Spreadsheet Id"
+    type: text
+    required: true
+```

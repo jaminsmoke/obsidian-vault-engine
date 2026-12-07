@@ -2,6 +2,14 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.86
+
+- **Las 48 tools de Google Docs verificadas** contra un documento de prueba: las 9 de lectura y las 39 de escritura, incluidas tablas, imágenes dentro de celdas, encabezados y pies, pestañas, rangos con nombre, estilos y el cruce con Sheets. El panel las muestra en **Lectura 9 · Escritura 39**.
+- **Google Sheets conectado** con su catálogo de **58 tools en 7 familias** (Hojas 14, Valores 12, Formato 8, Datos 7, Dimensiones 7, Drive 5, Gráficos 5): 22 de lectura y 36 de escritura, todas en `parcial` hasta probarlas.
+- Detalles que costaron una pasada extra: la imagen en celda pide `table_cell_location` anidado, y la subida a Drive necesita el **md5** para obtener la URL firmada antes de enviar el `s3key`.
+- Todo se probó con un documento, una hoja, una copia y un archivo temporales; los **7 archivos** creados se enviaron a la papelera y no se tocó nada real.
+- El panel queda en **1.563 herramientas** y **5 conexiones**.
+
 ## 0.4.85
 
 - **Google Docs conectado**: cuarta cuenta activa, con OAuth gestionado y los scopes `documents`, `drive` y perfil, así que las escrituras tienen permiso completo.

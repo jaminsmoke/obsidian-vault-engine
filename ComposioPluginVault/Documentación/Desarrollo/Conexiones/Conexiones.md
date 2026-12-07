@@ -17,7 +17,9 @@ tags:
 - [[Notion]] — páginas, bloques, bases de datos, vistas, comentarios y archivos.
 - [[Catálogo.base|Catálogo de Notion]] — las 62 tools, 61 verificadas.
 - [[Google Docs]] — documentos, texto, tablas, imágenes, encabezados y archivos de Drive.
-- [[Catálogo.base|Catálogo de Google Docs]] — las 48 tools, fichas creadas y pendientes de probar.
+- [[Catálogo.base|Catálogo de Google Docs]] — las 48 tools, todas verificadas.
+- [[Google Sheets]] — libro, hojas, valores, dimensiones, formato, gráficos y datos.
+- [[Catálogo.base|Catálogo de Google Sheets]] — las 58 tools, fichas creadas y pendientes de probar.
 
 ## Cómo se organiza
 

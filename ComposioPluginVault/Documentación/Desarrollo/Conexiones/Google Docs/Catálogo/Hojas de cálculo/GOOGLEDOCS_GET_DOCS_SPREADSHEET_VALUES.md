@@ -18,7 +18,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Get spreadsheet values"
 ---
@@ -34,7 +34,10 @@ Parte de [[Google Docs]].
 - **Bloques compatibles**: `value`, `actions`, `button`, `list`, `table`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: lectura, sin necesidad de activar las acciones de escritura
-- **Limitaciones**: Sin verificar contra el documento conectado: la ficha sale del esquema, falta ejecutarla. Devolución directa de la API; los argumentos estructurados van en el formulario solo si son simples.
+- **Limitaciones**: Verificada contra un documento de prueba el 7 de diciembre de 2026. Funciona con el alcance `drive` de la conexión de Docs; acepta la hoja en `range` (`A1:B2`). Devolución directa de la API; los argumentos estructurados van en el formulario solo si son simples.
+
+> [!note] Respuesta verificada
+> "major_dimension":"ROWS","range":"'Hoja 1'!A1:B2","spreadsheet_id":"1WmpLMJHm13sIG0v_ORdECWn4n0FfuJyGrLtDbtoJgB4","values":[]
 
 ## Formulario
 
