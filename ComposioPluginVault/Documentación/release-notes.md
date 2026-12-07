@@ -2,6 +2,16 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.43
+
+- 16 escrituras documentadas con formulario, confirmación y aviso: las 3 que quedaban de **Migraciones** y las 13 de **Paquetes**. 9 son destructivas (`> [!danger]`) y 7 llevan `> [!warning]`. No se ejecutó ninguna.
+- Migraciones: abortar una migración (GraphQL, `migrationId` en node ID) y borrar el archivo de una migración de usuario u organización. Las tres son irreversibles y las de organización chocan con el mismo 403 de las lecturas.
+- Paquetes: 7 borrados (paquete completo o una versión, para la cuenta, otro usuario o la organización; una variante por node ID de GraphQL) y 6 restauraciones, que solo funcionan dentro de los 30 días siguientes al borrado. Los borrados de paquetes públicos con más de 5.000 descargas no están permitidos por API.
+- El `select` de tipo de paquete ofrece `npm`, `maven`, `rubygems`, `docker`, `nuget` y `container`; `package_version_id` va como número salvo en la variante GraphQL, que pide el node ID en texto. El argumento opcional `token` de las restauraciones queda fuera del formulario: la cuenta conectada ya se autentica sola.
+- Render verificado de dos formularios: 2 bloques, 7 campos, 14 opciones de `select` y 0 errores.
+- **Migraciones** y **Paquetes** quedan sin fichas pendientes: 0 sin integrar en ambas familias.
+- Catálogo: 698 completadas, 333 parciales y 301 sin integrar; 928 bloques `composio` y 0 errores de YAML.
+
 ## 0.4.42
 
 - **Migraciones** cerrada: sus 8 lecturas quedan en parcial con el motivo exacto. Ninguna puede completarse con la cuenta actual.
