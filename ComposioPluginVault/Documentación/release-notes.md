@@ -2,6 +2,17 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.46
+
+- Primera tanda de **Pull requests**: 16 escrituras documentadas con formulario, confirmación y aviso. 3 destructivas (`> [!danger]`) y 13 con `> [!warning]`. No se ejecutó ninguna.
+- Ciclo del PR: cerrar, reabrir y pasar a borrador (esta última por GraphQL con el node ID, no el número).
+- Revisiones: pedir revisores, quitarlos y cancelar la solicitud (`reviewers` y `team_reviewers` en `args` por ser listas); editar una revisión y un comentario; comentar una línea del diff, que exige `commit_id` y `path`; responder en el hilo.
+- Borrados y anulaciones: borrar un comentario de revisión, borrar una revisión pendiente (pierde sus comentarios) y descartar una revisión, que **retira la aprobación** y puede desbloquear una fusión.
+- Reacciones: añadir una de las ocho de GitHub y quitar una reacción propia por su `reaction_id`.
+- Render verificado: 2 formularios, 12 campos y 0 errores.
+- Quedan 15 escrituras de Pull requests para la segunda tanda.
+- Catálogo: 772 completadas, 333 parciales y 227 sin integrar; 1.002 bloques `composio` y 0 errores de YAML.
+
 ## 0.4.45
 
 - 34 escrituras documentadas con formulario, confirmación y aviso: el cierre rápido de **Calidad de código** (1), **API y utilidades** (2), **Actividad y feeds** (2), **IA e inferencia** (2) y **Contenido y archivos** (3), más las 13 de **Releases y tags** y las 11 de **Ramas**. 9 destructivas (`> [!danger]`) y 25 con `> [!warning]`. No se ejecutó ninguna.
