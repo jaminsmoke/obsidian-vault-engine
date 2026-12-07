@@ -2,6 +2,19 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.32
+
+- 23 escrituras de **Despliegues y Pages** con formulario, confirmación y aviso: 10 destructivas y 13 con `> [!warning]`.
+- Avisos propios de la familia: el secreto de entorno exige cifrarlo con la clave pública del entorno, el despliegue de Pages necesita un token OIDC de un workflow, y la creación de sitio usa `source__branch` con doble guion bajo mientras la actualización usa `source_branch`.
+- 23 lecturas de **Checks y estado** cerradas: 15 completadas y 8 parciales.
+- Datos reales del commit `aeed19e` de `PersonalBar`: comprobación `146378289226` (`Analyze (java-kotlin)`, `completed`/`success`) y suite `88890746213` (`queued`, `amazon-q-developer`); 50 comprobaciones en ese commit.
+- Identidad: la cuenta es colaboradora de `PersonalBar`, miembro de `SiberIA-Solutions`, no miembro público y no sigue a `octocat`; la organización no la bloquea. Límite de peticiones: 15 000/hora con 14 964 restantes. Estados de planificación: 7 (`Backlog`, `Todo`, `In progress`…).
+- Parciales: `main` sin protección de rama, suite en cola sin comprobaciones, sin anotaciones ni contextos de estado clásicos, migraciones inexistentes, `CHECK_TOKEN` sin credenciales reales de OAuth app y equipo `core` inexistente.
+- Corregida la ficha de bloqueo: el slug real es `..._AUTHENTICATED_USER`, no `..._AUTH_USER`, y devuelve 204 sin cuerpo.
+- Checks queda con **15 completadas, 8 parciales** y 11 escrituras pendientes.
+- Verificado el render de `GITHUB_LIST_CHECK_RUNS_FOR_A_REF` con las comprobaciones reales y 0 errores.
+- Catálogo: 606 completadas, 255 parciales y 471 sin integrar; 836 bloques `composio` y 0 errores de YAML.
+
 ## 0.4.31
 
 - 25 lecturas de **Despliegues y Pages** cerradas: 16 completadas con datos reales y 9 parciales con el motivo, trabajando sobre `PersonalBar`, el único repositorio con Pages y despliegues.
