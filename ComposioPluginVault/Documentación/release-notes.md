@@ -2,6 +2,16 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.47
+
+- Segunda tanda de **Pull requests** (15) y **Commits y git** (19): 34 escrituras con formulario, confirmación y aviso. 9 destructivas (`> [!danger]`) y 25 con `> [!warning]`. No se ejecutó ninguna.
+- Pull requests: fusión asíncrona con método y `bypass_rules` en `args`; aprobar un workflow de fork (ejecuta código no confiable); codespace desde un PR; protección de revisiones (crear, cambiar y quitar); listas de excepción y límites de PRs por usuario en repo y organización; revisión de Copilot; re-solicitud de revisores y pilas de PRs (crear, añadir, deshacer).
+- Commits: autofix de code scanning, commit múltiple con reintentos y `force`, blob, commit, árbol, referencias (crear, mover y borrar), comentarios y estados de commit, autolinks, firma obligatoria y preferencias de check suites.
+- Quedan documentados dos endpoints retirados: la preferencia de Git LFS y el mapeo de autor solo existe durante una importación. El commit creado por API no mueve la rama: hay que actualizar la referencia.
+- Render verificado: 2 formularios de Commits, 11 campos y 0 errores.
+- **Pull requests** y **Commits y git** quedan sin fichas pendientes.
+- Catálogo: 806 completadas, 333 parciales y 193 sin integrar; 1.036 bloques `composio` y 0 errores de YAML.
+
 ## 0.4.46
 
 - Primera tanda de **Pull requests**: 16 escrituras documentadas con formulario, confirmación y aviso. 3 destructivas (`> [!danger]`) y 13 con `> [!warning]`. No se ejecutó ninguna.
