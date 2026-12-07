@@ -2,6 +2,12 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.80
+
+- **El grupo «No soportadas» pasa a llamarse «No probadas»**: ahí caen las que tienen ficha en parcial y las deprecadas, no solo las que no existen. «No soportadas» daba a entender que no había nada que usar, y sí lo hay: están documentadas, solo que sin respuesta verificada.
+- **El aviso de una tool sin ficha** ahora dice «sin documentar» en lugar de «no soportada», que es lo que realmente le falta.
+- Lectura y Escritura siguen mostrando solo lo verificado, para que la etiqueta nueva no mezcle lo probado con lo pendiente.
+
 ## 0.4.79
 
 - **El User ID de Composio ya se ve y se cambia desde Ajustes**: la fila muestra el valor actual («jorgemd»), explica que no es un login y permite editarlo con Guardar o Enter; al cambiarlo se crea una sesión nueva. El botón de lupa consulta `/connected_accounts` y dice qué User ID y qué cuentas hay conectadas, para no escribirlo a ciegas.

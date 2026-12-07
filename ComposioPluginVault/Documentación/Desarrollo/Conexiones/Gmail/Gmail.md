@@ -44,7 +44,7 @@ Quedan **10 en parcial**, todas por permisos o por falta de datos, no por el blo
 | `GMAIL_UPDATE_SEND_AS`, `GMAIL_PATCH_SEND_AS` | 403: falta `gmail.settings.basic`. |
 | `GMAIL_UPDATE_CONTACT` | 400: exige una fuente `CONTACT` y la cuenta no tiene contactos guardados, solo «otros contactos». |
 
-El panel muestra las 53 verificadas en **Lectura** y **Escritura**, y deja las 10 en **No soportadas**, que es donde deben estar: documentadas pero sin verificar.
+El panel muestra las 53 verificadas en **Lectura** y **Escritura**, y deja las 10 en **No probadas**, que es donde deben estar: documentadas pero sin verificar.
 
 ### Permisos que faltan
 

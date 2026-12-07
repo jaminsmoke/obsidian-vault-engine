@@ -68,9 +68,9 @@ El comando **Conectar una app con Composio** sigue disponible y usa el mismo flu
 
 ## Herramientas por grupos
 
-Las tools se agrupan por app y, dentro de cada app, en tres secciones: **Lectura**, **Escritura** y **No soportadas**. Cada nivel es plegable y muestra su contador.
+Las tools se agrupan por app y, dentro de cada app, en tres secciones: **Lectura**, **Escritura** y **No probadas**. Cada nivel es plegable y muestra su contador.
 
-Las secciones de lectura y escritura solo listan tools con ficha **completada** en el catálogo: son las que están documentadas y probadas. Todo lo demás (parciales, deprecadas, sin ficha) cae en **No soportadas**, para que no se confunda con lo que sí funciona.
+Las secciones de lectura y escritura solo listan tools con ficha **completada** en el catálogo: son las que están documentadas y probadas. Todo lo demás (parciales, deprecadas, sin ficha) cae en **No probadas**, para que no se confunda con lo que sí funciona.
 
 ## Insertar un bloque desde el panel
 
@@ -87,5 +87,5 @@ El desplegable respeta la ficha de la tool: primero los bloques **recomendados**
 
 - Catálogo: 1.332 tools de GitHub, agrupadas por app y por lectura, escritura y no soportadas.
 - 1.075 tools con ficha completada: 447 de lectura y 628 de escritura.
-- 257 en **No soportadas** hasta que se resuelvan sus bloqueos.
+- 257 en **No probadas** hasta que se resuelvan sus bloqueos.
 - Panel con pestañas **Herramientas** y **Conexiones**, con caché en disco para abrir sin red.

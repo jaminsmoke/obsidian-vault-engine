@@ -369,7 +369,7 @@ export class ComposioView extends ItemView {
         supported.filter((tool) => isWriteTool(tool)),
         query,
       );
-      this.renderToolKind(details, app.slug, "unsupported", "No soportadas", unsupported, query);
+      this.renderToolKind(details, app.slug, "unsupported", "No probadas", unsupported, query);
       if (supported.length === 0) {
         details.createDiv({
           cls: "composio-hint",
@@ -557,7 +557,7 @@ export class ComposioView extends ItemView {
         cls: "composio-hint",
         text: entry
           ? "Ficha en parcial: todavía no se puede insertar."
-          : "Sin ficha: herramienta no soportada todavía.",
+          : "Sin ficha: herramienta sin documentar todavía.",
       });
     } else {
       insertRow.createEl("label", { text: "Insertar bloque", cls: "composio-insert-label" });
