@@ -48,12 +48,14 @@ El panel muestra las 53 verificadas en **Lectura** y **Escritura**, y deja las 1
 
 ### Permisos que faltan
 
-La conexión de Gmail tiene `https://mail.google.com/` y los scopes de perfil y contactos de solo lectura. Para completar las 9 bloqueadas haría falta añadir:
+La conexión de Gmail tiene `https://mail.google.com/` y los scopes de perfil y contactos de solo lectura. Para completar las 9 bloqueadas haría falta:
 
 - `https://www.googleapis.com/auth/gmail.settings.basic` — ajustes, filtros, reenvío y Send As.
 - `https://www.googleapis.com/auth/contacts` — actualizar un contacto guardado.
 
-Se pueden añadir en la misma app OAuth de Composio o reconectando la cuenta con esos permisos.
+**No se pueden añadir a la app gestionada.** El toolkit publica una lista cerrada de 11 scopes para `managed_app_id: ma_PMdmLgAYuw_v` y esos dos no están; una auth config gestionada con los scopes extra se crea, pero Google rechazaría el consentimiento. La única vía es una **app OAuth propia** con esos permisos: ver [[App OAuth propia]], con los pasos y lo que desbloquea cada scope.
+
+`GMAIL_UPDATE_CONTACT` seguirá dando 400 aunque haya permiso hasta que exista un contacto guardado (fuente `CONTACT`); la cuenta solo tiene «otros contactos».
 
 ## Criterio de bloques
 
