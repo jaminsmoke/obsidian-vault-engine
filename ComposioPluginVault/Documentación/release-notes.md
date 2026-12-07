@@ -2,6 +2,18 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.59
+
+- Las 36 escrituras que quedaban de **Actions y workflows**, y con ellas el **catálogo completo**: 1.332 fichas, **0 sin integrar**. 8 destructivas (`> [!danger]`) y 28 con `> [!warning]`. No se ejecutó ninguna.
+- **Runners alojados**: crear, editar y borrar, borrar imagen personalizada y una de sus versiones, y elegir el runner de revisión de Copilot y el de Dependabot.
+- **Registros de artefactos**: alta del registro de despliegue (con `runtime_risks` en `args`) y del registro de almacenamiento.
+- **Runners autohospedados**: política de acceso por organización, permitir o quitar un repositorio, reemplazar la lista de repositorios y quitar una etiqueta concreta.
+- **Políticas de Actions**: crear, editar y borrar en organización y en repositorio, con `rules` en `args` y `enforce: evaluate` para probarlas sin bloquear.
+- **Forks**: aprobación de workflows de colaboradores externos en organización y repositorio, y configuración de workflows desde forks en repos privados. Estas dos últimas van en `danger` porque pueden enviar secretos y tokens de escritura a código de fuera.
+- **Caché y retención**: días de caché y tamaño total de la organización, tamaño por repositorio y retención de artefactos y logs de la organización.
+- **Reacciones**: crear y quitar en comentarios de commit, releases y discusiones de equipo (con y sin comentario).
+- Catálogo: **999 completadas, 333 parciales y 0 sin integrar**; 1.229 bloques `composio` y 0 errores de YAML.
+
 ## 0.4.58
 
 - Las 16 escrituras de **Apps y tokens**, con la autenticación explicada ficha a ficha en un bloque `> [!info] Autenticación`. 4 destructivas (`> [!danger]`) y 12 con `> [!warning]`. No se ejecutó ninguna.
