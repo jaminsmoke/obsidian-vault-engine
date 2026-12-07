@@ -26,6 +26,8 @@ tags:
 - [[Catálogo.base|Catálogo de Google Drive]] — las 105 tools, 86 verificadas.
 - [[Google Tasks]] — listas y tareas.
 - [[Catálogo.base|Catálogo de Google Tasks]] — las 18 tools, todas verificadas.
+- [[Google Slides]] — presentaciones, diapositivas y miniaturas.
+- [[Catálogo.base|Catálogo de Google Slides]] — las 8 tools, todas verificadas.
 
 ## Cómo se organiza
 

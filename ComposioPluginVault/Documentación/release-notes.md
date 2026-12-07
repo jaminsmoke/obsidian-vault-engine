@@ -2,6 +2,13 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.91
+
+- **Google Slides conectado** con **8 tools en 3 familias** (Presentaciones 3, Diapositivas 3, Contenido 2): 4 de lectura y 4 de escritura.
+- **Las 8 verificadas** con presentaciones propias: crear, leer, crear desde Markdown, copiar desde plantilla, leer una página, las dos variantes de miniatura y el batch que añade una diapositiva. Cada ficha lleva la respuesta real y su ejemplo.
+- Limpieza: las tres presentaciones de prueba (creada, Markdown y copia) se borraron; **0 restos visibles**.
+- El panel queda en **1.744 herramientas**, **1.452 completadas** y **292 no probadas**, con 9 conexiones.
+
 ## 0.4.90
 
 - **Google Tasks conectado** con **18 tools en 3 familias** (Tareas 10, Listas 6, Utilidades 2): 5 de lectura y 13 de escritura.
