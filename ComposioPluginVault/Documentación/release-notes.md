@@ -2,6 +2,15 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.77
+
+- **Las colecciones dejan de exigir un array en la raíz**: si el bloque `list`, `table`, `chart` o `timeline` no lleva `path`, se usa el propio array o **el primer array de la respuesta**, que es como envuelven las colecciones Gmail, Slack, Notion y casi cualquier API (`{messages: [...]}`, `{files: [...]}`). El mensaje de error ya no manda a revisar `path` cuando el problema era la forma.
+- **Elementos legibles sin plantilla**: sin `item`, cada elemento se resume con sus tres primeros campos simples (`id: 18c · subject: Hola · unread: true`) en vez de volcar el JSON entero.
+- **Corregido un fallo real del generador de bloques**: la tabla se sintetizaba con la clave `rows`, que el bloque no lee; ahora emite `columns` y ningún `path` inventado. Los bloques de colección tampoco asumen ya `path: items` ni `item: "{{name}}"`, que eran suposiciones de GitHub.
+- **El panel agrupa por la familia de la ficha**, no solo por la heurística de slug: sirve para cualquier toolkit y es la clasificación que ya está escrita en el catálogo. La heurística queda de respaldo.
+- El índice del catálogo lee el frontmatter del archivo cuando Obsidian todavía no lo ha indexado, así que una tanda de notas recién creadas no aparece a medias.
+- Gmail se ve ya con sus 10 familias completas: Mensajes 13, Ajustes 11, Filtros y reenvío 10, Hilos 7, Etiquetas 7, Borradores 6, Contactos 4, Perfil 2, Historial 2 y Adjuntos 1.
+
 ## 0.4.76
 
 - **Catálogo de Gmail completo**: 63 tools, 29 de lectura y 34 de escritura, repartidas en 10 familias (Mensajes 13, Ajustes 11, Filtros y reenvío 10, Hilos 7, Etiquetas 7, Borradores 6, Contactos 4, Perfil 2, Historial 2, Adjuntos 1), con su `Catálogo.base` y la nota de la conexión.

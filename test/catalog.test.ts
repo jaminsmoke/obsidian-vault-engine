@@ -1,11 +1,18 @@
 import { describe, expect, test } from "bun:test";
-import { catalogKey, lookupEntry, toolkitFromPath, type CatalogEntry } from "../src/lib/catalog";
+import {
+  catalogKey,
+  lookupEntry,
+  parseFrontmatter,
+  toolkitFromPath,
+  type CatalogEntry,
+} from "../src/lib/catalog";
 import { isWriteTool } from "../src/blocks/helpers";
 
 const entry = (toolkit: string, slug: string): CatalogEntry => ({
   slug,
   toolkit,
   nombre: slug,
+  familia: "Mensajes",
   estado: "completado",
   tipo: "lectura",
   recomendado: ["form"],
@@ -22,6 +29,36 @@ describe("toolkitFromPath", () => {
 
   test("devuelve vacío fuera de Conexiones", () => {
     expect(toolkitFromPath("Notas/Catálogo/x.md")).toBe("");
+  });
+});
+
+describe("parseFrontmatter", () => {
+  test("lee escalares y listas de una ficha real", () => {
+    const text = [
+      "---",
+      'tags:',
+      "  - composio",
+      "slug: \"GMAIL_SEND_EMAIL\"",
+      "familia: \"Mensajes\"",
+      "estado: \"parcial\"",
+      "bloque_compatible:",
+      "  - form",
+      "  - value",
+      "---",
+      "# Tool",
+    ].join("\n");
+    const fm = parseFrontmatter(text);
+    expect(fm?.slug).toBe("GMAIL_SEND_EMAIL");
+    expect(fm?.familia).toBe("Mensajes");
+    expect(fm?.bloque_compatible).toEqual(["form", "value"]);
+  });
+
+  test("devuelve null sin frontmatter", () => {
+    expect(parseFrontmatter("# Nota\n")).toBeNull();
+  });
+
+  test("entiende saltos de línea de Windows", () => {
+    expect(parseFrontmatter("---\r\nslug: X\r\n---\r\n")?.slug).toBe("X");
   });
 });
 

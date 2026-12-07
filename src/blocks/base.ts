@@ -21,7 +21,9 @@ import {
   isWriteTool,
   parseBlockConfig,
   renderTemplate,
+  resolveCollection,
   safeHref,
+  summarizeItem,
   templateKeys,
 } from "./helpers";
 import {
@@ -429,10 +431,9 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
     }
 
     const data = result.data ?? result;
-    const raw =
-      rawOverride ?? (this.config.path ? getByPath(data, this.config.path) : data);
+    const raw = rawOverride ?? resolveCollection(data, this.config.path)?.items;
     if (!Array.isArray(raw)) {
-      this.renderError("La tool no devolvió una lista. Revisa `path`.");
+      this.renderError("La tool no devolvió una lista. Indica `path` o revisa la respuesta.");
       return;
     }
 
@@ -446,7 +447,7 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
         const li = list.createEl("li");
         let title = this.config.item
           ? renderTemplate(this.config.item, item)
-          : asText(item);
+          : summarizeItem(item);
         const href = this.config.link
           ? safeHref(renderTemplate(this.config.link, item))
           : null;
@@ -505,9 +506,9 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
     }
 
     const data = result.data ?? result;
-    const raw = this.config.path ? getByPath(data, this.config.path) : data;
+    const raw = resolveCollection(data, this.config.path)?.items;
     if (!Array.isArray(raw)) {
-      this.renderError("La tool no devolvió una lista. Revisa `path`.");
+      this.renderError("La tool no devolvió una lista. Indica `path` o revisa la respuesta.");
       return;
     }
 
@@ -524,7 +525,7 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
         const body = li.createDiv({ cls: "composio-timeline-body" });
         let title = this.config.item
           ? renderTemplate(this.config.item, item)
-          : asText(item);
+          : summarizeItem(item);
         if (this.config.format === "line") {
           title = title.split(String.fromCharCode(10))[0].trimEnd();
         } else if (this.config.format === "short") {
@@ -664,10 +665,9 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
     }
 
     const data = result.data ?? result;
-    const raw =
-      rawOverride ?? (this.config.path ? getByPath(data, this.config.path) : data);
+    const raw = rawOverride ?? resolveCollection(data, this.config.path)?.items;
     if (!Array.isArray(raw)) {
-      this.renderError("La tool no devolvió una lista. Revisa `path`.");
+      this.renderError("La tool no devolvió una lista. Indica `path` o revisa la respuesta.");
       return;
     }
 

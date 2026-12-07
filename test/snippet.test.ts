@@ -82,11 +82,18 @@ describe("synthesizeBlock", () => {
     expect(description).toContain("con dos puntos");
   });
 
-  test("los bloques de colección llevan args", () => {
+  test("los bloques de colección llevan args y no inventan rutas", () => {
     const text = synthesizeBlock(tool(), "list", entry());
-    expect(text).toContain("path: items");
     expect(text).toContain("args:");
     expect(text).toContain('  owner: "jaminsmoke"');
+    expect(text).not.toContain("path: items");
+    expect(text).not.toContain("{{name}}");
+  });
+
+  test("la tabla usa columnas, no la clave rows", () => {
+    const text = synthesizeBlock(tool(), "table", entry());
+    expect(text).toContain("columns: []");
+    expect(text).not.toContain("rows:");
   });
 });
 

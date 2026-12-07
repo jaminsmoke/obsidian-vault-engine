@@ -108,7 +108,7 @@ export class ComposioView extends ItemView {
 
   async onOpen(): Promise<void> {
     this.tools = this.plugin.tools;
-    this.catalog = buildCatalogIndex(this.app);
+    this.catalog = await buildCatalogIndex(this.app);
     if (this.plugin.toolkitsLoaded) {
       this.toolkits = this.plugin.toolkits;
       this.toolkitsLoaded = true;
@@ -409,7 +409,9 @@ export class ComposioView extends ItemView {
 
     const groups = new Map<string, ComposioTool[]>();
     for (const tool of tools) {
-      const groupLabel = functionalGroup(tool);
+      // La familia de la ficha manda: es la clasificación del catálogo y vale
+      // para cualquier toolkit. La heurística por slug queda de respaldo.
+      const groupLabel = lookupEntry(this.catalog, tool)?.familia || functionalGroup(tool);
       const list = groups.get(groupLabel) ?? [];
       list.push(tool);
       groups.set(groupLabel, list);

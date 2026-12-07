@@ -151,9 +151,9 @@ export function synthesizeBlock(tool: ComposioTool, type: string, entry?: Catalo
   if (type === "list" || type === "table") {
     return [
       ...head,
-      type === "list" ? "path: items" : "rows: items",
-      type === "list" ? 'item: "{{name}}"' : "",
-      "# Ajusta las rutas a los campos de la respuesta.",
+      "# Sin `path` se usa el primer array de la respuesta.",
+      type === "table" ? "columns: []" : "",
+      type === "table" ? "# Añade una columna por campo: { label, path }." : "",
       "limit: 10",
       "refresh: manual",
     ]
@@ -164,8 +164,7 @@ export function synthesizeBlock(tool: ComposioTool, type: string, entry?: Catalo
   if (type === "chart" || type === "timeline") {
     return [
       ...head,
-      "path: items",
-      "# Ajusta las rutas de etiqueta y valor (o de fecha) a la respuesta.",
+      "# Sin `path` se usa el primer array; ajusta labelPath/valuePath o datePath.",
       "limit: 10",
       "refresh: manual",
     ].join("\n") + argsYaml;

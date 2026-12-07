@@ -58,6 +58,49 @@ export function asText(value: unknown): string {
   }
 }
 
+export type CollectionPick = { items: unknown[]; path: string };
+
+/**
+ * Localiza la lista de una respuesta sin exigir ruta. Con `path` se respeta;
+ * sin él vale el propio array o el primer array del objeto, que es como
+ * envuelven las colecciones Gmail, Slack, Notion y casi cualquier API.
+ */
+export function resolveCollection(data: unknown, path?: string): CollectionPick | null {
+  if (path) {
+    const found = getByPath(data, path);
+    return Array.isArray(found) ? { items: found, path } : null;
+  }
+  if (Array.isArray(data)) return { items: data, path: "" };
+  if (!isRecord(data)) return null;
+  const queue: Array<{ value: Record<string, unknown>; path: string; depth: number }> = [
+    { value: data, path: "", depth: 0 },
+  ];
+  while (queue.length > 0) {
+    const node = queue.shift() as { value: Record<string, unknown>; path: string; depth: number };
+    if (node.depth >= 3) continue;
+    for (const [key, value] of Object.entries(node.value)) {
+      const next = node.path ? `${node.path}.${key}` : key;
+      if (Array.isArray(value)) return { items: value, path: next };
+      if (isRecord(value)) queue.push({ value, path: next, depth: node.depth + 1 });
+    }
+  }
+  return null;
+}
+
+/** Resumen neutro de un elemento cuando la lista no trae plantilla `item`. */
+export function summarizeItem(item: unknown): string {
+  if (!isRecord(item)) return asText(item);
+  const parts: string[] = [];
+  for (const [key, value] of Object.entries(item)) {
+    if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") {
+      const text = String(value).trim();
+      if (text) parts.push(`${key}: ${text}`);
+    }
+    if (parts.length === 3) break;
+  }
+  return parts.length > 0 ? parts.join(" · ") : asText(item);
+}
+
 export function safeHref(value: unknown): string | null {
   const text = asText(value).trim();
   return /^https?:\/\//i.test(text) ? text : null;

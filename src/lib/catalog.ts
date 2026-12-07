@@ -6,6 +6,8 @@ export type CatalogEntry = {
   /** Toolkit al que pertenece (`github`, `gmail`…), deducido de la ruta o del frontmatter. */
   toolkit: string;
   nombre: string;
+  /** Familia de la ficha; es la que agrupa las tools en el panel. */
+  familia: string;
   estado: string;
   tipo: string;
   recomendado: string[];
@@ -27,6 +29,51 @@ export function toolkitFromPath(path: string): string {
   return match[1].trim().toLowerCase();
 }
 
+/**
+ * Frontmatter plano (clave, lista de escalares) sin depender del índice de
+ * Obsidian, que puede no haber visto todavía notas creadas en bloque.
+ */
+export function parseFrontmatter(text: string): Record<string, unknown> | null {
+  const match = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text);
+  if (!match) return null;
+  const data: Record<string, unknown> = {};
+  let listKey = "";
+  for (const raw of match[1].split(/\r?\n/)) {
+    const item = /^\s+-\s+(.*)$/.exec(raw);
+    if (item && listKey) {
+      const list = data[listKey] as unknown[];
+      list.push(unquote(item[1]));
+      continue;
+    }
+    const pair = /^([A-Za-z0-9_-]+):\s*(.*)$/.exec(raw);
+    if (!pair) {
+      listKey = "";
+      continue;
+    }
+    const [, key, value] = pair;
+    if (!value.trim()) {
+      data[key] = [];
+      listKey = key;
+    } else {
+      data[key] = unquote(value);
+      listKey = "";
+    }
+  }
+  return data;
+}
+
+function unquote(value: string): string {
+  const text = value.trim();
+  if (text.startsWith('"') && text.endsWith('"') && text.length > 1) {
+    try {
+      return String(JSON.parse(text));
+    } catch {
+      return text.slice(1, -1);
+    }
+  }
+  return text;
+}
+
 export function catalogKey(toolkit: string, slug: string): string {
   return `${toolkit.toLowerCase()}:${slug}`;
 }
@@ -36,12 +83,20 @@ export function catalogKey(toolkit: string, slug: string): string {
  * clave `toolkit:slug`, y si un slug solo aparece en un toolkit también se
  * registra suelto para poder resolverlo sin conocer el toolkit.
  */
-export function buildCatalogIndex(app: App): Map<string, CatalogEntry> {
+export async function buildCatalogIndex(app: App): Promise<Map<string, CatalogEntry>> {
   const index = new Map<string, CatalogEntry>();
   const bySlug = new Map<string, string[]>();
   for (const file of app.vault.getMarkdownFiles()) {
     if (!/\/Catálogo\//.test(file.path)) continue;
-    const frontmatter: Record<string, unknown> | undefined = app.metadataCache.getFileCache(file)?.frontmatter;
+    let frontmatter: Record<string, unknown> | undefined =
+      app.metadataCache.getFileCache(file)?.frontmatter;
+    if (!frontmatter) {
+      try {
+        frontmatter = parseFrontmatter(await app.vault.cachedRead(file)) ?? undefined;
+      } catch {
+        frontmatter = undefined;
+      }
+    }
     if (!frontmatter) continue;
     const slug = typeof frontmatter.slug === "string" ? frontmatter.slug.trim() : "";
     if (!slug) continue;
@@ -53,6 +108,7 @@ export function buildCatalogIndex(app: App): Map<string, CatalogEntry> {
       slug,
       toolkit,
       nombre: typeof frontmatter.nombre === "string" ? frontmatter.nombre : slug,
+      familia: typeof frontmatter.familia === "string" ? frontmatter.familia : "",
       estado: typeof frontmatter.estado === "string" ? frontmatter.estado : "",
       tipo: typeof frontmatter.tipo === "string" ? frontmatter.tipo : "",
       recomendado: asList(frontmatter.bloque_recomendado),
