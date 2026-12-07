@@ -1,0 +1,70 @@
+---
+tags:
+  - composio
+  - google-docs-tool
+slug: "GOOGLEDOCS_INSERT_TEXT_IN_TABLE_CELL"
+toolkit: "googledocs"
+nombre: "Insert text in table cell"
+familia: "Tablas"
+tipo: "escritura"
+bloque_recomendado:
+  - form
+bloque_compatible:
+  - value
+  - actions
+  - button
+bloque_incompatible:
+  - chart
+  - timeline
+estado: "parcial"
+aliases:
+  - "Insert text in table cell"
+---
+
+# Insert text in table cell
+
+Tool `GOOGLEDOCS_INSERT_TEXT_IN_TABLE_CELL` · escritura · Tablas.
+
+Parte de [[Google Docs]].
+
+## Ficha
+
+- **Bloques compatibles**: `value`, `actions`, `button`
+- **Recomendado**: `form` con los argumentos del esquema
+- **Permisos**: escritura; requiere el permiso global de acciones de escritura
+- **Limitaciones**: Sin verificar contra el documento conectado: la ficha sale del esquema, falta ejecutarla. Los argumentos con arrays u objetos (`requests`, `requests[].insertText`, `fields`) no caben en el formulario: la ficha indica los simples y el resto se pasa por `actions`.
+
+## Formulario
+
+```composio
+type: form
+tool: GOOGLEDOCS_INSERT_TEXT_IN_TABLE_CELL
+label: "Insert text in table cell"
+description: "Insert text into a Google Docs table using the table's start index and zero-based row and column positions."
+submit: Ejecutar
+result: notice
+fields:
+  - key: text
+    label: "Text"
+    type: textarea
+    required: true
+  - key: row_index
+    label: "Row Index"
+    type: number
+    required: true
+  - key: document_id
+    label: "Document Id"
+    type: text
+    required: true
+  - key: column_index
+    label: "Column Index"
+    type: number
+    required: true
+  - key: table_start_index
+    label: "Table Start Index"
+    type: number
+    required: true
+  - key: tabId
+    label: "Tab Id"
+    type: text
+```

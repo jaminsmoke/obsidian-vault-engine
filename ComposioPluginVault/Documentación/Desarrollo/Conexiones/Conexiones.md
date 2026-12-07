@@ -15,7 +15,9 @@ tags:
 - [[Gmail]] — correo, hilos, borradores, etiquetas, filtros y ajustes.
 - [[Catálogo.base|Catálogo de Gmail]] — las 63 tools, 53 verificadas.
 - [[Notion]] — páginas, bloques, bases de datos, vistas, comentarios y archivos.
-- [[Catálogo.base|Catálogo de Notion]] — las 62 tools, fichas creadas y pendientes de probar.
+- [[Catálogo.base|Catálogo de Notion]] — las 62 tools, 61 verificadas.
+- [[Google Docs]] — documentos, texto, tablas, imágenes, encabezados y archivos de Drive.
+- [[Catálogo.base|Catálogo de Google Docs]] — las 48 tools, fichas creadas y pendientes de probar.
 
 ## Cómo se organiza
 

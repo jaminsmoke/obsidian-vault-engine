@@ -2,6 +2,13 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.85
+
+- **Google Docs conectado**: cuarta cuenta activa, con OAuth gestionado y los scopes `documents`, `drive` y perfil, así que las escrituras tienen permiso completo.
+- **Catálogo de 48 tools en 10 familias**: Documentos 9, Tablas 10, Texto 7, Encabezados y pies 5, Drive 4, Estilo 4, Pestañas 3, Rangos 2, Imágenes 2 y Hojas de cálculo 2. **9 de lectura y 39 de escritura**, cada ficha con su formulario sintetizado del esquema, índice y `Catálogo.base`.
+- El toolkit incluye también cuatro tools de Drive y dos de Sheets, que quedan fichadas en sus familias propias en vez de mezclarse con los documentos.
+- El panel pasa a **1.505 herramientas y 4 conexiones**, con Google Docs en **No probadas 48** hasta ejecutarlas contra un documento de prueba.
+
 ## 0.4.84
 
 - **61 de las 62 tools de Notion verificadas** contra el workspace real: las 29 de lectura y 32 de escritura, con la respuesta en cada ficha. Incluye el ciclo completo de bases de datos (crear, consultar, insertar, actualizar, upsert, cambiar esquema y propiedades) y de vistas (crear, editar, consultar y borrar), además de comentarios, bloques, markdown, duplicar, mover y archivos de una parte.

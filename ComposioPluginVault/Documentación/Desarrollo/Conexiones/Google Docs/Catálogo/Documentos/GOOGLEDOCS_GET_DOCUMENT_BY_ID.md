@@ -1,0 +1,55 @@
+---
+tags:
+  - composio
+  - google-docs-tool
+slug: "GOOGLEDOCS_GET_DOCUMENT_BY_ID"
+toolkit: "googledocs"
+nombre: "Get document by id"
+familia: "Documentos"
+tipo: "lectura"
+bloque_recomendado:
+  - form
+bloque_compatible:
+  - value
+  - actions
+  - button
+bloque_incompatible:
+  - chart
+  - timeline
+estado: "parcial"
+aliases:
+  - "Get document by id"
+---
+
+# Get document by id
+
+Tool `GOOGLEDOCS_GET_DOCUMENT_BY_ID` · lectura · Documentos.
+
+Parte de [[Google Docs]].
+
+## Ficha
+
+- **Bloques compatibles**: `value`, `actions`, `button`
+- **Recomendado**: `form` con los argumentos del esquema
+- **Permisos**: lectura, sin necesidad de activar las acciones de escritura
+- **Limitaciones**: Sin verificar contra el documento conectado: la ficha sale del esquema, falta ejecutarla. Devolución directa de la API; los argumentos estructurados van en el formulario solo si son simples.
+
+## Formulario
+
+```composio
+type: form
+tool: GOOGLEDOCS_GET_DOCUMENT_BY_ID
+label: "Get document by id"
+description: "Retrieves an existing Google Document by its ID; will error if the document is not found."
+submit: Ejecutar
+result: notice
+fields:
+  - key: id
+    label: "Id"
+    type: text
+    required: true
+  - key: includeTabsContent
+    label: "Include Tabs Content"
+    type: toggle
+    default: "false"
+```
