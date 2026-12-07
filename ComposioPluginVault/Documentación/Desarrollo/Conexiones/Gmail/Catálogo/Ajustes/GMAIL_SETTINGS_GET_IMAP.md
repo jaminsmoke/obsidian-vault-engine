@@ -16,7 +16,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Get IMAP Settings"
 ---
@@ -25,11 +25,17 @@ aliases:
 
 Tool `GMAIL_SETTINGS_GET_IMAP` · lectura · Ajustes.
 
+Parte de [[Gmail]].
+
 ## Ficha
 
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos obligatorios
-- **Limitaciones**: la cuenta de Gmail no está conectada en Composio, así que la respuesta no se ha podido verificar. El bloque está construido desde el esquema real de la tool y los nombres de los campos se confirmarán al conectar.
+- **Permisos**: lectura, sin necesidad de activar las acciones de escritura
+- **Limitaciones**: Solo ajustes; no prueba la conexión IMAP.
+
+> [!note] Respuesta verificada
+> Devuelve `{ "enabled": false, "autoExpunge": true, "expungeBehavior": "archive", "maxFolderSize": 0 }`.
 
 ## Formulario
 

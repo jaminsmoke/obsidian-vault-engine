@@ -18,7 +18,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Fetch emails"
 ---
@@ -27,11 +27,17 @@ aliases:
 
 Tool `GMAIL_FETCH_EMAILS` · lectura · Mensajes.
 
+Parte de [[Gmail]].
+
 ## Ficha
 
 - **Bloques compatibles**: `value`, `actions`, `button`, `list`, `table`
 - **Recomendado**: `form` con los argumentos obligatorios
-- **Limitaciones**: la cuenta de Gmail no está conectada en Composio, así que la respuesta no se ha podido verificar. El bloque está construido desde el esquema real de la tool y los nombres de los campos se confirmarán al conectar.
+- **Permisos**: lectura, sin necesidad de activar las acciones de escritura
+- **Limitaciones**: `query` usa la sintaxis de Gmail; `include_payload: true` multiplica la respuesta (3 mensajes con adjuntos ≈ 200 KB).
+
+> [!note] Respuesta verificada
+> Con `query: "has:attachment"` devuelve 3 mensajes; el primero trae `subject`, `sender`, `messageTimestamp`, `preview` y `attachmentList`.
 
 ## Formulario
 

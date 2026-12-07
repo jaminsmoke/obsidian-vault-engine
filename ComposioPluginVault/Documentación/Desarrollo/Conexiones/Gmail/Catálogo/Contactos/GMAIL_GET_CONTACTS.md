@@ -13,10 +13,12 @@ bloque_compatible:
   - value
   - actions
   - button
+  - list
+  - table
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Get contacts"
 ---
@@ -25,11 +27,17 @@ aliases:
 
 Tool `GMAIL_GET_CONTACTS` · lectura · Contactos.
 
+Parte de [[Gmail]].
+
 ## Ficha
 
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos obligatorios
-- **Limitaciones**: la cuenta de Gmail no está conectada en Composio, así que la respuesta no se ha podido verificar. El bloque está construido desde el esquema real de la tool y los nombres de los campos se confirmarán al conectar.
+- **Permisos**: lectura, sin necesidad de activar las acciones de escritura
+- **Limitaciones**: Mezcla contactos regulares y «otros contactos»; `contactSource` los distingue.
+
+> [!note] Respuesta verificada
+> Devuelve 8 contactos (`totalPeople: 8`), todos en `connections` con `contactSource: "OTHER_CONTACT"`.
 
 ## Formulario
 

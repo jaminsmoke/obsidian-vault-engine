@@ -16,7 +16,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Fetch message by message ID"
 ---
@@ -25,11 +25,17 @@ aliases:
 
 Tool `GMAIL_FETCH_MESSAGE_BY_MESSAGE_ID` · lectura · Mensajes.
 
+Parte de [[Gmail]].
+
 ## Ficha
 
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos obligatorios
-- **Limitaciones**: la cuenta de Gmail no está conectada en Composio, así que la respuesta no se ha podido verificar. El bloque está construido desde el esquema real de la tool y los nombres de los campos se confirmarán al conectar.
+- **Permisos**: lectura, sin necesidad de activar las acciones de escritura
+- **Limitaciones**: `messageText` es el HTML completo; `preview` trae texto plano.
+
+> [!note] Respuesta verificada
+> Con `message_id: 1a25180c47cc1cb8` devuelve `subject`, `sender`, `to`, `messageTimestamp`, `messageText` y `payload`.
 
 ## Formulario
 

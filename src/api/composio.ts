@@ -82,6 +82,12 @@ export interface ComposioAccount {
   toolkit?: { slug?: string; name?: string };
 }
 
+export interface ComposioConnectedAccount extends ComposioAccount {
+  alias?: string | null;
+  user_id?: string;
+  data?: { displayName?: string; email?: string } & Record<string, unknown>;
+}
+
 export class ComposioError extends Error {
   constructor(message: string, public status?: number) {
     super(message);
@@ -300,6 +306,33 @@ export class ComposioClient {
       `/connected_accounts/${encodeURIComponent(id)}`,
       { headers: this.projectHeaders() },
     );
+  }
+
+  /**
+   * Cuentas conectadas de uno o varios toolkits. Una app puede tener varias
+   * (por ejemplo, dos buzones de Gmail), así que el panel cuenta cuentas, no
+   * solo toolkits.
+   */
+  async listConnectedAccounts(
+    toolkitSlugs?: string[],
+  ): Promise<ComposioConnectedAccount[]> {
+    const items: ComposioConnectedAccount[] = [];
+    let cursor: string | undefined;
+    for (let page = 0; page < 10; page += 1) {
+      const params = new URLSearchParams({ limit: "100" });
+      if (toolkitSlugs?.length) params.set("toolkit_slugs", toolkitSlugs.join(","));
+      if (cursor) params.set("cursor", cursor);
+      const data = await this.request<{
+        items?: ComposioConnectedAccount[];
+        next_cursor?: string | null;
+      }>(`/connected_accounts?${params.toString()}`, {
+        headers: this.projectHeaders(),
+      });
+      items.push(...(data.items ?? []));
+      cursor = data.next_cursor ?? undefined;
+      if (!cursor) break;
+    }
+    return items;
   }
 
   async validateProjectKey(): Promise<number> {

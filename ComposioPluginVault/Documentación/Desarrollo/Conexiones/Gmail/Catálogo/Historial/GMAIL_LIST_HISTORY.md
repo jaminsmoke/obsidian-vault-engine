@@ -18,7 +18,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "List Gmail history"
 ---
@@ -27,11 +27,17 @@ aliases:
 
 Tool `GMAIL_LIST_HISTORY` · lectura · Historial.
 
+Parte de [[Gmail]].
+
 ## Ficha
 
 - **Bloques compatibles**: `value`, `actions`, `button`, `list`, `table`
 - **Recomendado**: `form` con los argumentos obligatorios
-- **Limitaciones**: la cuenta de Gmail no está conectada en Composio, así que la respuesta no se ha podido verificar. El bloque está construido desde el esquema real de la tool y los nombres de los campos se confirmarán al conectar.
+- **Permisos**: lectura, sin necesidad de activar las acciones de escritura
+- **Limitaciones**: `start_history_id` debe ser reciente; Gmail caduca el historial.
+
+> [!note] Respuesta verificada
+> Con `start_history_id: 1464500` devuelve 1 registro de `history` y `historyId: 1464565`.
 
 ## Formulario
 

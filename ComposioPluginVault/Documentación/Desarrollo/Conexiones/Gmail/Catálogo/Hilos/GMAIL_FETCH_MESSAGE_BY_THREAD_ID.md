@@ -16,7 +16,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Fetch Message by Thread ID"
 ---
@@ -25,11 +25,17 @@ aliases:
 
 Tool `GMAIL_FETCH_MESSAGE_BY_THREAD_ID` · lectura · Hilos.
 
+Parte de [[Gmail]].
+
 ## Ficha
 
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos obligatorios
-- **Limitaciones**: la cuenta de Gmail no está conectada en Composio, así que la respuesta no se ha podido verificar. El bloque está construido desde el esquema real de la tool y los nombres de los campos se confirmarán al conectar.
+- **Permisos**: lectura, sin necesidad de activar las acciones de escritura
+- **Limitaciones**: Un hilo largo devuelve todos sus mensajes: 30 mensajes ≈ 1,2 MB.
+
+> [!note] Respuesta verificada
+> Con `thread_id: 1a2380051b5f4b8f` devuelve 30 mensajes con su asunto y remitente.
 
 ## Formulario
 

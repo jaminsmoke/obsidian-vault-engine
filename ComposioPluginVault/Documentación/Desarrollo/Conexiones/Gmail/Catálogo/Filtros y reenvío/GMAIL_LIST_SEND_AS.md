@@ -18,7 +18,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "List send-as aliases"
 ---
@@ -27,11 +27,17 @@ aliases:
 
 Tool `GMAIL_LIST_SEND_AS` · lectura · Filtros y reenvío.
 
+Parte de [[Gmail]].
+
 ## Ficha
 
 - **Bloques compatibles**: `value`, `actions`, `button`, `list`, `table`
 - **Recomendado**: `form` con los argumentos obligatorios
-- **Limitaciones**: la cuenta de Gmail no está conectada en Composio, así que la respuesta no se ha podido verificar. El bloque está construido desde el esquema real de la tool y los nombres de los campos se confirmarán al conectar.
+- **Permisos**: lectura, sin necesidad de activar las acciones de escritura
+- **Limitaciones**: Puede haber varias identidades; `isPrimary` marca la del buzón.
+
+> [!note] Respuesta verificada
+> Devuelve 1 identidad: `{ "sendAsEmail": "jaminsmoke@gmail.com", "isPrimary": true, "isDefault": true }`.
 
 ## Formulario
 

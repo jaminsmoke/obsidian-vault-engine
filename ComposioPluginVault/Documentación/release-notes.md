@@ -2,6 +2,14 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.78
+
+- **Conectar deja de ser un punto final**: una app conectada muestra sus cuentas activas y mantiene el botón **Añadir cuenta**, porque Composio admite varias cuentas por app (dos buzones de Gmail, por ejemplo). Antes la insignia «Conectada» escondía el botón y no había forma de añadir otra.
+- **El panel cuenta cuentas, no solo apps**: pide `/connected_accounts` y pinta el correo de cada cuenta activa; la fila muestra «Conectada» o «2 cuentas» y el aviso de la ficha deja añadir otra sin salir del detalle.
+- **28 de las 29 lecturas de Gmail verificadas** contra la cuenta real (`jaminsmoke@gmail.com`): cada ficha pasa a completado con la respuesta en un recuadro `Respuesta verificada`. La única parcial es `GMAIL_GET_FILTER`: la cuenta no tiene filtros y Gmail devuelve 404 `notFound`.
+- Los bloques genéricos quedan probados con Gmail sin código por tool: `value` con el correo, `list` con 22 etiquetas, `table` con asunto, remitente y fecha, y `fields` con los contadores de INBOX. La colección se resuelve sin `path` con claves como `messages`, `labels`, `filter` o `connections`.
+- Catálogo Gmail: **28 completadas y 35 parciales** (34 de escritura sin ejecutar y el 404 de filtros).
+
 ## 0.4.77
 
 - **Las colecciones dejan de exigir un array en la raíz**: si el bloque `list`, `table`, `chart` o `timeline` no lleva `path`, se usa el propio array o **el primer array de la respuesta**, que es como envuelven las colecciones Gmail, Slack, Notion y casi cualquier API (`{messages: [...]}`, `{files: [...]}`). El mensaje de error ya no manda a revisar `path` cuando el problema era la forma.

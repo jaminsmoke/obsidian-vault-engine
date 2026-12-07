@@ -8,6 +8,7 @@ import {
   WorkspaceLeaf,
 } from "obsidian";
 import type {
+  ComposioConnectedAccount,
   ComposioExecutionResult,
   ComposioTool,
   ComposioToolkitStatus,
@@ -85,6 +86,9 @@ export class ComposioView extends ItemView {
   private connectedLoaded = false;
   private connectedLoading = false;
   private connectedError = "";
+  private accounts: ComposioConnectedAccount[] = [];
+  private accountsLoaded = false;
+  private accountsLoading = false;
   private unsubscribeToolkits: (() => void) | null = null;
   private unsubscribeTools: (() => void) | null = null;
   private catalog = new Map<string, CatalogEntry>();
@@ -514,11 +518,13 @@ export class ComposioView extends ItemView {
     this.connectionEl = detail.createDiv({ cls: "composio-connect-banner" });
     this.paintConnectionBanner(tool);
     if (tool.toolkit && !tool.no_auth) {
-      void this.ensureToolkits().then(() => {
-        if (this.detailOpen && this.selectedSlug === tool.slug) {
-          this.paintConnectionBanner(tool);
-        }
-      });
+      void this.ensureToolkits()
+        .then(() => this.ensureAccounts())
+        .then(() => {
+          if (this.detailOpen && this.selectedSlug === tool.slug) {
+            this.paintConnectionBanner(tool);
+          }
+        });
     }
 
     const schema = tool.input_parameters;
@@ -821,11 +827,28 @@ export class ComposioView extends ItemView {
     const toolkit = this.toolkits.find((item) => item.slug === slug);
     if (!toolkit || toolkit.is_no_auth) return;
     if (!this.toolkitsLoaded) return;
-    if (this.isConnected(toolkit)) return;
 
+    const accounts = this.accountsFor(slug);
+    const name = toolkit.name || slug;
     banner.addClass("is-visible");
+
+    // Conectada no significa cerrada: Composio admite varias cuentas por app
+    // (dos buzones de Gmail, por ejemplo) y el botón debe seguir ofreciéndolo.
+    if (this.isConnected(toolkit) || accounts.length > 0) {
+      banner.createSpan({
+        text: accounts.length
+          ? `${name}: ${accounts.map((account) => this.accountLabel(account)).join(", ")}`
+          : `${name} conectada.`,
+        cls: "composio-connect-text",
+      });
+      const add = banner.createEl("button", { text: "Añadir cuenta" });
+      add.setAttribute("title", "Conectar otra cuenta en la misma app");
+      add.onclick = () => void this.connectFromDetail(toolkit, banner, tool);
+      return;
+    }
+
     banner.createSpan({
-      text: `${toolkit.name || slug} no está conectada.`,
+      text: `${name} no está conectada.`,
       cls: "composio-connect-text",
     });
     const connect = banner.createEl("button", { text: "Conectar", cls: "mod-cta" });
@@ -848,6 +871,7 @@ export class ComposioView extends ItemView {
       const result = await this.plugin.waitForConnection(accountId);
       await this.ensureToolkits(true);
       await this.ensureConnectedToolkits(true);
+      await this.ensureAccounts(true);
       if (this.detailOpen && this.selectedSlug === tool.slug) {
         this.paintConnectionBanner(tool);
       }
@@ -1027,6 +1051,40 @@ export class ComposioView extends ItemView {
         if (this.mode === "connections") void this.render();
       });
     }
+    if (!this.accountsLoaded && !this.accountsLoading) {
+      void this.ensureAccounts().then(() => this.repaintConnections?.());
+    }
+  }
+
+  private accountsFor(slug: string): ComposioConnectedAccount[] {
+    return this.accounts.filter(
+      (account) =>
+        account.toolkit?.slug === slug && (account.status ?? "ACTIVE") === "ACTIVE",
+    );
+  }
+
+  private accountLabel(account: ComposioConnectedAccount): string {
+    return (
+      account.alias ||
+      account.data?.displayName ||
+      account.data?.email ||
+      account.user_id ||
+      account.id
+    );
+  }
+
+  private async ensureAccounts(force = false): Promise<void> {
+    if (this.accountsLoading) return;
+    if (this.accountsLoaded && !force) return;
+    this.accountsLoading = true;
+    try {
+      this.accounts = await this.plugin.listConnectedAccounts();
+      this.accountsLoaded = true;
+    } catch {
+      // Sin lista de cuentas se usa lo que ya trae el catálogo de toolkits.
+    } finally {
+      this.accountsLoading = false;
+    }
   }
 
   private connectedCount(): number {
@@ -1072,14 +1130,29 @@ export class ComposioView extends ItemView {
     const meta = [toolkit.slug];
     if (toolkit.is_no_auth) meta.push("sin conexión");
     info.createDiv({ text: meta.join(" · "), cls: "composio-tool-meta" });
+    const accounts = this.accountsFor(toolkit.slug);
+    if (accounts.length > 0) {
+      info.createDiv({
+        text: accounts.map((account) => this.accountLabel(account)).join(" · "),
+        cls: "composio-toolkit-accounts",
+      });
+    }
 
     const action = row.createDiv({ cls: "composio-toolkit-action" });
     if (toolkit.is_no_auth) {
       action.createSpan({ text: "Sin conexión", cls: "composio-badge is-gray" });
       return;
     }
-    if (this.isConnected(toolkit)) {
-      action.createSpan({ text: "Conectada", cls: "composio-badge is-green" });
+    if (this.isConnected(toolkit) || accounts.length > 0) {
+      action.createSpan({
+        text: accounts.length > 1 ? `${accounts.length} cuentas` : "Conectada",
+        cls: "composio-badge is-green",
+      });
+      const add = action.createEl("button", { text: "Añadir cuenta" });
+      add.setAttribute("title", "Conectar otra cuenta en la misma app");
+      add.onclick = () => {
+        void this.connectToolkit(toolkit, action, repaint);
+      };
       return;
     }
     const connect = action.createEl("button", { text: "Conectar" });
@@ -1104,6 +1177,7 @@ export class ComposioView extends ItemView {
         new Notice(`Composio: ${toolkit.name || toolkit.slug} conectada.`);
         await this.ensureToolkits(true);
         await this.ensureConnectedToolkits(true);
+        await this.ensureAccounts(true);
         await this.render();
         return;
       }
@@ -1199,7 +1273,10 @@ export class ComposioView extends ItemView {
     this.connectedLoaded = false;
     this.connectedToolkits = [];
     this.connectedError = "";
+    this.accountsLoaded = false;
+    this.accounts = [];
     await this.ensureToolkits(true);
+    await this.ensureAccounts(true);
     if (this.toolkitFilter === "connected") await this.ensureConnectedToolkits(true);
     await this.render();
   }

@@ -30,18 +30,15 @@ tags:
 
 ### Estado
 
-Todas las fichas están en **parcial**: la cuenta de Gmail no está conectada en Composio, así que ninguna respuesta se ha podido verificar. El bloque de cada ficha sale del esquema real de la tool, con los argumentos obligatorios y `user_id: me` cuando aplica.
+**28 de las 29 tools de lectura están verificadas** contra la cuenta conectada (`jaminsmoke@gmail.com`), con la respuesta real en cada ficha. La única en parcial es [[GMAIL_GET_FILTER]]: la cuenta no tiene filtros y Gmail devuelve 404 `notFound`.
 
-Para completarlas:
+Quedan las **34 de escritura en parcial**: no se han ejecutado para no tocar el buzón real. Se verificarán con las acciones de escritura activadas y un caso controlado.
 
-1. Abre el panel, pestaña **Conexiones**.
-2. Conecta **Gmail** con la cuenta de Google.
-3. Ejecuta las tools de lectura; las que respondan pasan a completado con su respuesta verificada.
-
-Mientras no haya cuenta conectada, el panel muestra las 63 en **No soportadas**, que es donde deben estar: documentadas pero sin verificar.
+El panel muestra las 28 verificadas en **Lectura** y deja en **No soportadas** las 34 de escritura y la de filtros, que es donde deben estar: documentadas pero sin verificar.
 
 ## Criterio de bloques
 
 - `form` es el bloque de todas las fichas: funciona igual para lectura y escritura y no supone nada sobre la forma de la respuesta.
 - `value`, `actions` y `button` son compatibles en todas; `list` y `table` solo en las que devuelven colecciones.
+- Los bloques genéricos se probaron contra respuestas reales sin código por tool: `value` con `path: emailAddress`, `list` sobre `labels`, `table` con tres `columns` sobre `messages` y `fields` con `props` sobre `INBOX`. La colección se resuelve sola aunque la clave no sea `items` (`messages`, `labels`, `filter`, `connections`).
 - `chart` y `timeline` quedan fuera: Gmail no devuelve series temporales que merezcan un gráfico.

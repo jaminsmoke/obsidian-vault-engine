@@ -25,11 +25,17 @@ aliases:
 
 Tool `GMAIL_GET_FILTER` · lectura · Filtros y reenvío.
 
+Parte de [[Gmail]].
+
 ## Ficha
 
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos obligatorios
-- **Limitaciones**: la cuenta de Gmail no está conectada en Composio, así que la respuesta no se ha podido verificar. El bloque está construido desde el esquema real de la tool y los nombres de los campos se confirmarán al conectar.
+- **Permisos**: lectura, sin necesidad de activar las acciones de escritura
+- **Limitaciones**: La cuenta no tiene filtros, así que no hay respuesta válida que verificar; hace falta crear uno para probarla.
+
+> [!note] Respuesta verificada
+> Con cualquier id devuelve 404 `notFound`: la cuenta no tiene filtros que consultar.
 
 ## Formulario
 

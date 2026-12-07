@@ -18,7 +18,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "List Drafts"
 ---
@@ -27,11 +27,17 @@ aliases:
 
 Tool `GMAIL_LIST_DRAFTS` · lectura · Borradores.
 
+Parte de [[Gmail]].
+
 ## Ficha
 
 - **Bloques compatibles**: `value`, `actions`, `button`, `list`, `table`
 - **Recomendado**: `form` con los argumentos obligatorios
-- **Limitaciones**: la cuenta de Gmail no está conectada en Composio, así que la respuesta no se ha podido verificar. El bloque está construido desde el esquema real de la tool y los nombres de los campos se confirmarán al conectar.
+- **Permisos**: lectura, sin necesidad de activar las acciones de escritura
+- **Limitaciones**: Cada borrador trae solo el id del mensaje; el contenido se pide con `GMAIL_GET_DRAFT`.
+
+> [!note] Respuesta verificada
+> Devuelve 5 borradores con `id` y `message` (`id` y `threadId`); el primero es `r392090350736165219`.
 
 ## Formulario
 

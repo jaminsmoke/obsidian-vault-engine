@@ -18,7 +18,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "List forwarding addresses"
 ---
@@ -27,11 +27,17 @@ aliases:
 
 Tool `GMAIL_LIST_FORWARDING_ADDRESSES` · lectura · Filtros y reenvío.
 
+Parte de [[Gmail]].
+
 ## Ficha
 
 - **Bloques compatibles**: `value`, `actions`, `button`, `list`, `table`
 - **Recomendado**: `form` con los argumentos obligatorios
-- **Limitaciones**: la cuenta de Gmail no está conectada en Composio, así que la respuesta no se ha podido verificar. El bloque está construido desde el esquema real de la tool y los nombres de los campos se confirmarán al conectar.
+- **Permisos**: lectura, sin necesidad de activar las acciones de escritura
+- **Limitaciones**: Solo direcciones ya verificadas; las pendientes no aparecen.
+
+> [!note] Respuesta verificada
+> Devuelve `{ "forwardingAddresses": [] }`.
 
 ## Formulario
 

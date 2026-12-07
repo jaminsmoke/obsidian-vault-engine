@@ -1,6 +1,7 @@
 import { Notice, Plugin, WorkspaceLeaf } from "obsidian";
 import { ComposioClient } from "./api/composio";
 import type {
+  ComposioConnectedAccount,
   ComposioExecutionResult,
   ComposioSettings,
   ComposioTool,
@@ -430,6 +431,11 @@ export default class ComposioToolsPlugin extends Plugin {
   /** Apps conectadas según el servidor, sin depender del catálogo cacheado. */
   async listConnectedToolkits(): Promise<ComposioToolkitStatus[]> {
     return this.client.listToolkits(undefined, true);
+  }
+
+  /** Cuentas conectadas: un toolkit puede tener varias cuentas a la vez. */
+  async listConnectedAccounts(): Promise<ComposioConnectedAccount[]> {
+    return this.client.listConnectedAccounts();
   }
 
   onToolkitsChanged(listener: () => void): () => void {

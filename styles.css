@@ -629,6 +629,15 @@
   display: flex;
   flex: 0 0 auto;
   align-items: center;
+  gap: 6px;
+}
+
+.composio-toolkit-accounts {
+  overflow: hidden;
+  color: var(--text-faint);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .composio-toolkit-action button {
