@@ -16,7 +16,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Upload file from url to drive"
 ---
@@ -32,7 +32,10 @@ Parte de [[Google Drive]].
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: escritura; requiere el permiso global de acciones de escritura
-- **Limitaciones**: Sin verificar contra el Drive conectado: la ficha sale del esquema, falta ejecutarla. Los argumentos con objetos o arrays (`file`, `parents`, `permissions`) no caben en el formulario.
+- **Limitaciones**: Verificada contra una carpeta y archivos de prueba el 7 de diciembre de 2026, borrados al terminar.
+
+> [!note] Respuesta verificada
+> {"createdTime":"2026-12-07T18:54:27.381Z","display_url":"https://docs.google.com/document/d/<file_id>/edit?usp=drivesdk&ouid=103291099623037596344&rtpof=true&sd=true","id":"1JD
 
 ## Formulario
 
@@ -66,4 +69,16 @@ fields:
     label: "Supports All Drives"
     type: toggle
     default: true
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDRIVE_UPLOAD_FROM_URL
+label: "Ejecutar"
+args:
+  source_url: "https://raw.githubusercontent.com/jaminsmoke/obsidian-composio-tools/main/README.md"
+  name: "prueba-url.md"
+  mime_type: "text/markdown"
 ```

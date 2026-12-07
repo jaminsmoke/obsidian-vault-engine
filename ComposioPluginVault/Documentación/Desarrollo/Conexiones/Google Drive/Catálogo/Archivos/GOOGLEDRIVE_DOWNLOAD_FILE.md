@@ -16,7 +16,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Download a file from google drive"
 ---
@@ -32,7 +32,10 @@ Parte de [[Google Drive]].
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: lectura, sin necesidad de activar las acciones de escritura
-- **Limitaciones**: Sin verificar contra el Drive conectado: la ficha sale del esquema, falta ejecutarla. Los argumentos con objetos o arrays (`file`, `parents`, `permissions`) no caben en el formulario.
+- **Limitaciones**: Verificada contra una carpeta y archivos de prueba el 7 de diciembre de 2026, borrados al terminar.
+
+> [!note] Respuesta verificada
+> {"composio_execution_message":null,"display_url":"https://drive.google.com/file/d/<file_id>/view?usp=drivesdk","downloaded_file_content":{"mimetype":"text/plain","name":"prueba
 
 ## Formulario
 
@@ -72,4 +75,14 @@ fields:
       - image/svg+xml
       - application/vnd.google-apps.script+json
       - application/vnd.google-apps.vid
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDRIVE_DOWNLOAD_FILE
+label: "Ejecutar"
+args:
+  fileId: "<file_id>"
 ```

@@ -16,7 +16,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Download file content (deprecated)"
 ---
@@ -32,7 +32,10 @@ Parte de [[Google Drive]].
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: lectura, sin necesidad de activar las acciones de escritura
-- **Limitaciones**: Sin verificar contra el Drive conectado: la ficha sale del esquema, falta ejecutarla. Los argumentos con objetos o arrays (`file`, `parents`, `permissions`) no caben en el formulario.
+- **Limitaciones**: Verificada contra una carpeta y archivos de prueba el 7 de diciembre de 2026, borrados al terminar.
+
+> [!note] Respuesta verificada
+> {"display_url":"https://drive.google.com/file/d/<file_id>/view","done":true,"link_label":"View File in Google Drive","metadata":{"@type":"type.googleapis.com/google.apps.drive.
 
 ## Formulario
 
@@ -48,4 +51,14 @@ fields:
     label: "File Id"
     type: text
     required: true
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDRIVE_DOWNLOAD_FILE2
+label: "Ejecutar"
+args:
+  file_id: "<file_id>"
 ```

@@ -34,7 +34,7 @@ Parte de [[Google Drive]].
 - **Bloques compatibles**: `value`, `actions`, `button`, `list`, `table`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: lectura, sin necesidad de activar las acciones de escritura
-- **Limitaciones**: Sin verificar contra el Drive conectado: la ficha sale del esquema, falta ejecutarla. Los argumentos con objetos o arrays (`file`, `parents`, `permissions`) no caben en el formulario.
+- **Limitaciones**: Sin verificar: La cuenta no tiene el scope `drive.labels.readonly`; Google devuelve permiso denegado.
 
 ## Formulario
 
@@ -71,4 +71,14 @@ fields:
   - key: published_only
     label: "Published Only"
     type: toggle
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDRIVE_LIST_LABEL_DEFINITIONS
+label: "Ejecutar"
+args:
+
 ```

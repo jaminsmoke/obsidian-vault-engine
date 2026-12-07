@@ -18,7 +18,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "List replies to comment"
 ---
@@ -34,7 +34,10 @@ Parte de [[Google Drive]].
 - **Bloques compatibles**: `value`, `actions`, `button`, `list`, `table`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: lectura, sin necesidad de activar las acciones de escritura
-- **Limitaciones**: Sin verificar contra el Drive conectado: la ficha sale del esquema, falta ejecutarla. Los argumentos con objetos o arrays (`file`, `parents`, `permissions`) no caben en el formulario.
+- **Limitaciones**: Verificada contra una carpeta y archivos de prueba el 7 de diciembre de 2026, borrados al terminar.
+
+> [!note] Respuesta verificada
+> {"display_url":"https://drive.google.com/file/d/<file_id>/view?disco=doco.SYQMm9FYEnGJBOCH_Rk_sg","kind":"drive#replyList","link_label":"View Comment Thread in Google Drive","r
 
 ## Formulario
 
@@ -68,4 +71,15 @@ fields:
     label: "Include Deleted"
     type: toggle
     default: false
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDRIVE_LIST_REPLIES
+label: "Ejecutar"
+args:
+  file_id: "<file_id>"
+  comment_id: "doco.SYQMm9FYEnGJBOCH_Rk_sg"
 ```

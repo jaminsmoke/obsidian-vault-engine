@@ -16,7 +16,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Download file revision"
 ---
@@ -32,7 +32,10 @@ Parte de [[Google Drive]].
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: lectura, sin necesidad de activar las acciones de escritura
-- **Limitaciones**: Sin verificar contra el Drive conectado: la ficha sale del esquema, falta ejecutarla. Los argumentos con objetos o arrays (`file`, `parents`, `permissions`) no caben en el formulario.
+- **Limitaciones**: Verificada contra una carpeta y archivos de prueba el 7 de diciembre de 2026, borrados al terminar.
+
+> [!note] Respuesta verificada
+> {"file":{"mimetype":"text/plain","name":"file-<file_id>-revision-0ByuwS1LzHumgMzdsYlQxQS9CL3hnQ0dScGc2WHppaUtXZmhrPQ","s3url":"https://temp.4d4f16c61d89ec64e760039c4ec50717.r2.
 
 ## Formulario
 
@@ -58,4 +61,15 @@ fields:
   - key: acknowledge_abuse
     label: "Acknowledge Abuse"
     type: toggle
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDRIVE_DOWNLOAD_FILE_REVISION
+label: "Ejecutar"
+args:
+  file_id: "<file_id>"
+  revision_id: "<file_id>"
 ```

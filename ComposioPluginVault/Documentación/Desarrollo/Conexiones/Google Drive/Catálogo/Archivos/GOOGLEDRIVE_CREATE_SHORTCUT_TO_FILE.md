@@ -16,7 +16,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Create shortcut to file/folder"
 ---
@@ -32,7 +32,10 @@ Parte de [[Google Drive]].
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: escritura; requiere el permiso global de acciones de escritura
-- **Limitaciones**: Sin verificar contra el Drive conectado: la ficha sale del esquema, falta ejecutarla. Los argumentos con objetos o arrays (`file`, `parents`, `permissions`) no caben en el formulario.
+- **Limitaciones**: Verificada contra una carpeta y archivos de prueba el 7 de diciembre de 2026, borrados al terminar.
+
+> [!note] Respuesta verificada
+> {"capabilities":{"canAcceptOwnership":false,"canAccessViaGenAi":true,"canAddChildren":false,"canAddMyDriveParent":false,"canChangeCopyRequiresWriterPermission":true,"canChangeItemDownloadRestriction":
 
 ## Formulario
 
@@ -64,4 +67,15 @@ fields:
   - key: ignoreDefaultVisibility
     label: "Ignore Default Visibility"
     type: toggle
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDRIVE_CREATE_SHORTCUT_TO_FILE
+label: "Ejecutar"
+args:
+  name: "prueba-acceso"
+  target_id: "<file_id>"
 ```

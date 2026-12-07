@@ -16,7 +16,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Update permission"
 ---
@@ -32,7 +32,10 @@ Parte de [[Google Drive]].
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: escritura; requiere el permiso global de acciones de escritura
-- **Limitaciones**: Sin verificar contra el Drive conectado: la ficha sale del esquema, falta ejecutarla. Los argumentos con objetos o arrays (`file`, `parents`, `permissions`) no caben en el formulario.
+- **Limitaciones**: Verificada contra una carpeta y archivos de prueba el 7 de diciembre de 2026, borrados al terminar.
+
+> [!note] Respuesta verificada
+> {"allowFileDiscovery":false,"display_url":"https://drive.google.com/file/d/<file_id>/view","id":"anyoneWithLink","kind":"drive#permission","link_label":"View File in Google Dri
 
 ## Formulario
 
@@ -68,4 +71,16 @@ fields:
     label: "Use Domain Admin Access"
     type: toggle
     default: false
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDRIVE_UPDATE_PERMISSION
+label: "Ejecutar"
+args:
+  fileId: "<file_id>"
+  permissionId: "anyoneWithLink"
+  permission: {"role":"reader"}
 ```

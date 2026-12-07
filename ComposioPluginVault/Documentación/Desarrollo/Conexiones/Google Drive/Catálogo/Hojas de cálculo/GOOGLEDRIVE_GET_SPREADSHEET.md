@@ -16,7 +16,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Get spreadsheet"
 ---
@@ -32,7 +32,10 @@ Parte de [[Google Drive]].
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: lectura, sin necesidad de activar las acciones de escritura
-- **Limitaciones**: Sin verificar contra el Drive conectado: la ficha sale del esquema, falta ejecutarla. Los argumentos con objetos o arrays (`file`, `parents`, `permissions`) no caben en el formulario.
+- **Limitaciones**: Verificada contra una carpeta y archivos de prueba el 7 de diciembre de 2026, borrados al terminar.
+
+> [!note] Respuesta verificada
+> {"properties":{"autoRecalc":"ON_CHANGE","defaultFormat":{"backgroundColor":{"blue":1,"green":1,"red":1},"backgroundColorStyle":{"rgbColor":{"blue":1,"green":1,"red":1}},"padding":{"bottom":2,"left":3,
 
 ## Formulario
 
@@ -59,4 +62,14 @@ fields:
     label: "Exclude Tables In Banded Ranges"
     type: toggle
     default: false
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDRIVE_GET_SPREADSHEET
+label: "Ejecutar"
+args:
+  spreadsheet_id: "<file_id>"
 ```

@@ -16,7 +16,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Create a folder"
 ---
@@ -32,7 +32,10 @@ Parte de [[Google Drive]].
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: escritura; requiere el permiso global de acciones de escritura
-- **Limitaciones**: Sin verificar contra el Drive conectado: la ficha sale del esquema, falta ejecutarla. Los argumentos con objetos o arrays (`file`, `parents`, `permissions`) no caben en el formulario.
+- **Limitaciones**: Verificada contra una carpeta y archivos de prueba el 7 de diciembre de 2026, borrados al terminar.
+
+> [!note] Respuesta verificada
+> {"display_url":"https://drive.google.com/drive/folders/<file_id>","id":"<file_id>","kind":"drive#file","link_label":"View Folder in Google Drive","mimeT
 
 ## Formulario
 
@@ -51,4 +54,15 @@ fields:
   - key: parent_id
     label: "Parent Id"
     type: text
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDRIVE_CREATE_FOLDER
+label: "Ejecutar"
+args:
+  name: "Prueba Composio — Subcarpeta"
+  parent_id: "<folder_id>"
 ```

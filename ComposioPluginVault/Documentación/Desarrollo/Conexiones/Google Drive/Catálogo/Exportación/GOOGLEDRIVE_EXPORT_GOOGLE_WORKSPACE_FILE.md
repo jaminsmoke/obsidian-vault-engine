@@ -16,7 +16,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Export google workspace file"
 ---
@@ -32,7 +32,10 @@ Parte de [[Google Drive]].
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: lectura, sin necesidad de activar las acciones de escritura
-- **Limitaciones**: Sin verificar contra el Drive conectado: la ficha sale del esquema, falta ejecutarla. Los argumentos con objetos o arrays (`file`, `parents`, `permissions`) no caben en el formulario.
+- **Limitaciones**: Verificada contra una carpeta y archivos de prueba el 7 de diciembre de 2026, borrados al terminar. Exporta Docs, Sheets y Slides a PDF, Office o texto.
+
+> [!note] Respuesta verificada
+> {"display_url":"https://drive.google.com/file/d/<file_id>/view","export_mime_type":"application/pdf","file":{"mimetype":"application/pdf","name":"prueba-doc.pdf","s3
 
 ## Formulario
 
@@ -71,4 +74,15 @@ fields:
       - image/svg+xml
       - application/vnd.google-apps.script+json
     required: true
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDRIVE_EXPORT_GOOGLE_WORKSPACE_FILE
+label: "Ejecutar"
+args:
+  fileId: "<file_id>"
+  mimeType: "application/pdf"
 ```

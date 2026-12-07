@@ -32,7 +32,7 @@ Parte de [[Google Drive]].
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: escritura; requiere el permiso global de acciones de escritura
-- **Limitaciones**: Sin verificar contra el Drive conectado: la ficha sale del esquema, falta ejecutarla. Los argumentos con objetos o arrays (`file`, `parents`, `permissions`) no caben en el formulario.
+- **Limitaciones**: Sin verificar: Igual que `UPLOAD_FILE`: sin `s3key` no hay fichero que subir.
 
 ## Formulario
 
@@ -54,4 +54,14 @@ fields:
   - key: folder_to_upload_to
     label: "Folder To Upload To"
     type: text
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDRIVE_RESUMABLE_UPLOAD
+label: "Ejecutar"
+args:
+  file_to_upload: {"name":"prueba.txt","mimetype":"text/plain","s3key":"<s3key>"}
 ```

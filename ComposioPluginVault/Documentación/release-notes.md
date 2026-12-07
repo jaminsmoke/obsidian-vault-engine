@@ -2,6 +2,13 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.89
+
+- **86 de las 105 tools de Google Drive verificadas** con una carpeta y archivos propios de texto, Doc, Hoja y Slides: archivos, carpetas, permisos, comentarios, propiedades, revisiones, exportación, cambios, etiquetas, canales y hojas. 41 de lectura y 45 de escritura, con la respuesta real y un ejemplo en cada ficha.
+- Las **19 parciales** son límites de la cuenta o de la API: sin Workspace no se crean unidades compartidas (8 tools de drives), Drive no permite crear Forms por subida (2), `UPLOAD_FILE`/`RESUMABLE_UPLOAD`/`UPLOAD_UPDATE_FILE` exigen un `s3key` que Drive no devuelve (3), `LIST_LABEL_DEFINITIONS` necesita el scope de etiquetas, `GET_CHANGE` no recibe `changeId`, `MODIFY_FILE_LABELS` no tiene etiquetas y `EMPTY_TRASH` vaciaría la papelera real.
+- Limpieza: carpeta, archivos, copias, permisos, comentarios y canales de prueba borrados; **0 restos visibles** y el panel sin cambios de conexión.
+- El panel queda en **1.718 herramientas**, **1.426 completadas** y **292 no probadas**.
+
 ## 0.4.88
 
 - **46 de las 50 tools de Google Calendar verificadas** con un calendario secundario y eventos propios: las 20 de lectura y 26 de escritura, incluidas recurrencia, instancias, mover entre calendarios, asistentes, batch, disponibilidad y canales de notificación. El panel lo deja en **Lectura 20 · Escritura 26 · No probadas 4**.

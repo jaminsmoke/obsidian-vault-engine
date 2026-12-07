@@ -16,7 +16,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Get google slides presentation"
 ---
@@ -32,7 +32,10 @@ Parte de [[Google Drive]].
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: lectura, sin necesidad de activar las acciones de escritura
-- **Limitaciones**: Sin verificar contra el Drive conectado: la ficha sale del esquema, falta ejecutarla. Los argumentos con objetos o arrays (`file`, `parents`, `permissions`) no caben en el formulario.
+- **Limitaciones**: Verificada contra una carpeta y archivos de prueba el 7 de diciembre de 2026, borrados al terminar.
+
+> [!note] Respuesta verificada
+> {"commentsViewMode":"COMMENTS_VIEW_MODE_OMITTED","layouts":[{"layoutProperties":{"displayName":"Diapositiva con título","masterObjectId":"simple-light-2","name":"TITLE"},"objectId":"p2","pageElements"
 
 ## Formulario
 
@@ -51,4 +54,14 @@ fields:
   - key: fields
     label: "Fields"
     type: text
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDRIVE_GET_PRESENTATION
+label: "Ejecutar"
+args:
+  presentation_id: "<file_id>"
 ```

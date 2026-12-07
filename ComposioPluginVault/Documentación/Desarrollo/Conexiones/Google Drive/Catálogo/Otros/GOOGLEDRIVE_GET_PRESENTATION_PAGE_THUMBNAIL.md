@@ -16,7 +16,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Get presentation page thumbnail"
 ---
@@ -32,7 +32,10 @@ Parte de [[Google Drive]].
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: lectura, sin necesidad de activar las acciones de escritura
-- **Limitaciones**: Sin verificar contra el Drive conectado: la ficha sale del esquema, falta ejecutarla. Los argumentos con objetos o arrays (`file`, `parents`, `permissions`) no caben en el formulario.
+- **Limitaciones**: Verificada contra una carpeta y archivos de prueba el 7 de diciembre de 2026, borrados al terminar.
+
+> [!note] Respuesta verificada
+> {"content_url":"https://lh7-us.googleusercontent.com/docsdf/AFQj2d7_5ibEZIeeQZ2kTdcf7i0JE6xX0nrjuq-vwskPlwHzkXzAwKoEYsElxhd-7HD8_vnpBXwBeZSDFm-<file_id>
 
 ## Formulario
 
@@ -64,4 +67,15 @@ fields:
       - MEDIUM
       - SMALL
     default: "LARGE"
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDRIVE_GET_PRESENTATION_PAGE_THUMBNAIL
+label: "Ejecutar"
+args:
+  presentation_id: "<file_id>"
+  page_object_id: "p"
 ```

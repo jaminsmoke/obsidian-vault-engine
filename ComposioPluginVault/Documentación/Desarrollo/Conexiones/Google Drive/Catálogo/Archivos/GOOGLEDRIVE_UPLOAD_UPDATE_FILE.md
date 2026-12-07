@@ -32,7 +32,7 @@ Parte de [[Google Drive]].
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: escritura; requiere el permiso global de acciones de escritura
-- **Limitaciones**: Sin verificar contra el Drive conectado: la ficha sale del esquema, falta ejecutarla. Los argumentos con objetos o arrays (`file`, `parents`, `permissions`) no caben en el formulario.
+- **Limitaciones**: Sin verificar: Igual que `UPLOAD_FILE`: necesita un `s3key` previo.
 
 ## Formulario
 
@@ -65,4 +65,15 @@ fields:
     label: "Supports All Drives"
     type: toggle
     default: true
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDRIVE_UPLOAD_UPDATE_FILE
+label: "Ejecutar"
+args:
+  fileId: "<file_id>"
+  file_to_upload: {"name":"prueba.txt","mimetype":"text/plain","s3key":"<s3key>"}
 ```

@@ -16,7 +16,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Stop watch channel"
 ---
@@ -32,7 +32,10 @@ Parte de [[Google Drive]].
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: escritura; requiere el permiso global de acciones de escritura
-- **Limitaciones**: Sin verificar contra el Drive conectado: la ficha sale del esquema, falta ejecutarla. Los argumentos con objetos o arrays (`file`, `parents`, `permissions`) no caben en el formulario.
+- **Limitaciones**: Verificada contra una carpeta y archivos de prueba el 7 de diciembre de 2026, borrados al terminar. Se para con el `id` y el `resourceId` que devuelve el watch.
+
+> [!note] Respuesta verificada
+> {"display_url":"https://drive.google.com","link_label":"Open Google Drive","message":"Successfully stopped watching the channel."}
 
 ## Formulario
 
@@ -65,4 +68,15 @@ fields:
   - key: payload
     label: "Payload"
     type: toggle
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDRIVE_STOP_WATCH_CHANNEL
+label: "Ejecutar"
+args:
+  id: "<folder_id>"
+  resourceId: "<file_id>"
 ```

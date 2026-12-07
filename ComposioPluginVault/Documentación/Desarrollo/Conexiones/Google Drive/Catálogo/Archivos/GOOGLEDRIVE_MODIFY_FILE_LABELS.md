@@ -32,7 +32,7 @@ Parte de [[Google Drive]].
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: escritura; requiere el permiso global de acciones de escritura
-- **Limitaciones**: Sin verificar contra el Drive conectado: la ficha sale del esquema, falta ejecutarla. Los argumentos con objetos o arrays (`file`, `parents`, `permissions`) no caben en el formulario.
+- **Limitaciones**: Sin verificar: La cuenta no tiene etiquetas de Drive definidas que asignar.
 
 ## Formulario
 
@@ -52,4 +52,15 @@ fields:
     label: "Kind"
     type: text
     default: "drive#modifyLabelsRequest"
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDRIVE_MODIFY_FILE_LABELS
+label: "Ejecutar"
+args:
+  file_id: "<file_id>"
+  label_modifications: [{"labelId":"<label_id>"}]
 ```

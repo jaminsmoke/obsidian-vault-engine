@@ -32,7 +32,7 @@ Parte de [[Google Drive]].
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: lectura, sin necesidad de activar las acciones de escritura
-- **Limitaciones**: Sin verificar contra el Drive conectado: la ficha sale del esquema, falta ejecutarla. Los argumentos con objetos o arrays (`file`, `parents`, `permissions`) no caben en el formulario.
+- **Limitaciones**: Sin verificar: `LIST_CHANGES` no devuelve `changeId`, solo el archivo y el tipo de cambio.
 
 ## Formulario
 
@@ -70,4 +70,14 @@ fields:
   - key: driveId
     label: "Drive Id"
     type: text
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDRIVE_GET_CHANGE
+label: "Ejecutar"
+args:
+  changeId: "<change_id>"
 ```

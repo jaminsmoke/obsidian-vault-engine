@@ -16,7 +16,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Create permissions batch"
 ---
@@ -32,7 +32,10 @@ Parte de [[Google Drive]].
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: escritura; requiere el permiso global de acciones de escritura
-- **Limitaciones**: Sin verificar contra el Drive conectado: la ficha sale del esquema, falta ejecutarla. Los argumentos con objetos o arrays (`file`, `parents`, `permissions`) no caben en el formulario.
+- **Limitaciones**: Verificada contra una carpeta y archivos de prueba el 7 de diciembre de 2026, borrados al terminar.
+
+> [!note] Respuesta verificada
+> {"results":[{"content_id":"response-request-1","error_message":null,"permission_id":null,"status_code":200,"success":true}],"total_failed":0,"total_requested":1,"total_successful":1}
 
 ## Formulario
 
@@ -44,4 +47,14 @@ description: "Creates multiple permissions for files or shared drives in a singl
 submit: Ejecutar
 result: notice
 fields:
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDRIVE_CREATE_PERMISSIONS_BATCH
+label: "Ejecutar"
+args:
+  permissions: [{"file_id":"<file_id>","type":"anyone","role":"reader"}]
 ```

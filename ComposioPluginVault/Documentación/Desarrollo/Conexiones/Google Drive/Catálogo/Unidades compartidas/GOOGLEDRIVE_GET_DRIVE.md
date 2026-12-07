@@ -34,7 +34,7 @@ Parte de [[Google Drive]].
 - **Bloques compatibles**: `value`, `actions`, `button`, `list`, `table`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: lectura, sin necesidad de activar las acciones de escritura
-- **Limitaciones**: Sin verificar contra el Drive conectado: la ficha sale del esquema, falta ejecutarla. Los argumentos con objetos o arrays (`file`, `parents`, `permissions`) no caben en el formulario.
+- **Limitaciones**: Sin verificar: Requiere una unidad compartida existente y la cuenta no tiene ninguna.
 
 ## Formulario
 
@@ -53,4 +53,14 @@ fields:
   - key: use_domain_admin_access
     label: "Use Domain Admin Access"
     type: toggle
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDRIVE_GET_DRIVE
+label: "Ejecutar"
+args:
+  drive_id: "0"
 ```

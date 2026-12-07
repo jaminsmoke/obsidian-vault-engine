@@ -32,7 +32,7 @@ Parte de [[Google Drive]].
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: escritura; requiere el permiso global de acciones de escritura
-- **Limitaciones**: Sin verificar contra el Drive conectado: la ficha sale del esquema, falta ejecutarla. Los argumentos con objetos o arrays (`file`, `parents`, `permissions`) no caben en el formulario.
+- **Limitaciones**: Sin verificar: Requiere una unidad compartida; no hay ninguna.
 
 ## Formulario
 
@@ -54,4 +54,14 @@ fields:
   - key: useDomainAdminAccess
     label: "Use Domain Admin Access"
     type: toggle
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDRIVE_DELETE_DRIVE
+label: "Ejecutar"
+args:
+  driveId: "<drive_id>"
 ```

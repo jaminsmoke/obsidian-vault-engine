@@ -32,7 +32,7 @@ Parte de [[Google Drive]].
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: lectura, sin necesidad de activar las acciones de escritura
-- **Limitaciones**: Sin verificar contra el Drive conectado: la ficha sale del esquema, falta ejecutarla. Los argumentos con objetos o arrays (`file`, `parents`, `permissions`) no caben en el formulario.
+- **Limitaciones**: Sin verificar: Drive no permite crear formularios por subida y la cuenta no tenía uno de prueba.
 
 ## Formulario
 
@@ -48,4 +48,14 @@ fields:
     label: "Form Id"
     type: text
     required: true
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDRIVE_GET_FORM
+label: "Ejecutar"
+args:
+  form_id: "<form_id>"
 ```

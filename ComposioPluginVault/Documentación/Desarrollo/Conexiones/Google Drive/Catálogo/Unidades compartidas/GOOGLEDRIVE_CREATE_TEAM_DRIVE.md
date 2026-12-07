@@ -32,7 +32,7 @@ Parte de [[Google Drive]].
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: escritura; requiere el permiso global de acciones de escritura
-- **Limitaciones**: Sin verificar contra el Drive conectado: la ficha sale del esquema, falta ejecutarla. Los argumentos con objetos o arrays (`file`, `parents`, `permissions`) no caben en el formulario.
+- **Limitaciones**: Sin verificar: Igual que `CREATE_DRIVE`: sin Workspace no se pueden crear unidades de equipo (403).
 
 ## Formulario
 
@@ -57,4 +57,14 @@ fields:
   - key: requestId
     label: "Request Id"
     type: text
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDRIVE_CREATE_TEAM_DRIVE
+label: "Ejecutar"
+args:
+  name: "Prueba Composio — Equipo"
 ```

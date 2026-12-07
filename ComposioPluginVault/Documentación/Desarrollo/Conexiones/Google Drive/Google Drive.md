@@ -32,150 +32,31 @@ tags:
 
 ### Estado
 
-Las 105 fichas están **creadas y en parcial**: salen del esquema y de la conexión activa, pero todavía no se han ejecutado. Se verificarán en una carpeta de prueba que se enviará a la papelera al terminar.
+**86 de las 105 están verificadas** con una carpeta y archivos propios de texto, Doc, Hoja y Slides el 7 de diciembre de 2026; todo se envió a la papelera al terminar y no queda ningún archivo de prueba visible.
 
-### Familias
+Quedan **19 en parcial** por límites de la cuenta o de la API:
 
-### Archivos
-
-- [[GOOGLEDRIVE_COPY_FILE]]
-- [[GOOGLEDRIVE_COPY_FILE_ADVANCED]]
-- [[GOOGLEDRIVE_CREATE_FILE]]
-- [[GOOGLEDRIVE_CREATE_FILE_FROM_TEXT]]
-- [[GOOGLEDRIVE_CREATE_SHORTCUT_TO_FILE]]
-- [[GOOGLEDRIVE_DELETE_FILE]]
-- [[GOOGLEDRIVE_DOWNLOAD_FILE]]
-- [[GOOGLEDRIVE_DOWNLOAD_FILE2]]
-- [[GOOGLEDRIVE_DOWNLOAD_FILE_OPERATION]]
-- [[GOOGLEDRIVE_EDIT_FILE]]
-- [[GOOGLEDRIVE_FIND_FILE]]
-- [[GOOGLEDRIVE_GET_FILE_METADATA]]
-- [[GOOGLEDRIVE_GET_FILE_V2]]
-- [[GOOGLEDRIVE_LIST_FILES]]
-- [[GOOGLEDRIVE_LIST_FILE_LABELS]]
-- [[GOOGLEDRIVE_MODIFY_FILE_LABELS]]
-- [[GOOGLEDRIVE_MOVE_FILE]]
-- [[GOOGLEDRIVE_PARSE_FILE]]
-- [[GOOGLEDRIVE_TRASH_FILE]]
-- [[GOOGLEDRIVE_UNTRASH_FILE]]
-- [[GOOGLEDRIVE_UPDATE_FILE_METADATA_PATCH]]
-- [[GOOGLEDRIVE_UPDATE_FILE_PUT]]
-- [[GOOGLEDRIVE_UPLOAD_FILE]]
-- [[GOOGLEDRIVE_UPLOAD_UPDATE_FILE]]
-- [[GOOGLEDRIVE_WATCH_FILE]]
-
-### Otros
-
-- [[GOOGLEDRIVE_EMPTY_TRASH]]
-- [[GOOGLEDRIVE_GENERATE_IDS]]
-- [[GOOGLEDRIVE_GET_ABOUT]]
-- [[GOOGLEDRIVE_GET_DOCUMENT]]
-- [[GOOGLEDRIVE_GET_FORM]]
-- [[GOOGLEDRIVE_GET_PRESENTATION]]
-- [[GOOGLEDRIVE_GET_PRESENTATION_PAGE_THUMBNAIL]]
-- [[GOOGLEDRIVE_LIST_FORM_RESPONSES]]
-- [[GOOGLEDRIVE_LIST_LABEL_DEFINITIONS]]
-- [[GOOGLEDRIVE_LIST_REPLIES]]
-- [[GOOGLEDRIVE_RESUMABLE_UPLOAD]]
-- [[GOOGLEDRIVE_STOP_WATCH_CHANNEL]]
-- [[GOOGLEDRIVE_UPLOAD_FROM_URL]]
-
-### Unidades compartidas
-
-- [[GOOGLEDRIVE_CREATE_DRIVE]]
-- [[GOOGLEDRIVE_CREATE_TEAM_DRIVE]]
-- [[GOOGLEDRIVE_DELETE_DRIVE]]
-- [[GOOGLEDRIVE_DELETE_TEAM_DRIVE]]
-- [[GOOGLEDRIVE_GET_DRIVE]]
-- [[GOOGLEDRIVE_GET_TEAM_DRIVE]]
-- [[GOOGLEDRIVE_HIDE_DRIVE]]
-- [[GOOGLEDRIVE_LIST_SHARED_DRIVES]]
-- [[GOOGLEDRIVE_LIST_TEAM_DRIVES]]
-- [[GOOGLEDRIVE_UNHIDE_DRIVE]]
-- [[GOOGLEDRIVE_UPDATE_DRIVE]]
-- [[GOOGLEDRIVE_UPDATE_TEAM_DRIVE]]
-
-### Carpetas
-
-- [[GOOGLEDRIVE_ADD_PARENT]]
-- [[GOOGLEDRIVE_CREATE_FOLDER]]
-- [[GOOGLEDRIVE_DELETE_CHILD]]
-- [[GOOGLEDRIVE_DELETE_PARENT]]
-- [[GOOGLEDRIVE_FIND_FOLDER]]
-- [[GOOGLEDRIVE_GET_CHILD]]
-- [[GOOGLEDRIVE_GET_PARENT]]
-- [[GOOGLEDRIVE_GOOGLE_DRIVE_DELETE_FOLDER_OR_FILE_ACTION]]
-- [[GOOGLEDRIVE_INSERT_CHILD]]
-- [[GOOGLEDRIVE_LIST_CHILDREN_V2]]
-
-### Permisos
-
-- [[GOOGLEDRIVE_ADD_FILE_SHARING_PREFERENCE]]
-- [[GOOGLEDRIVE_CREATE_PERMISSION]]
-- [[GOOGLEDRIVE_CREATE_PERMISSIONS_BATCH]]
-- [[GOOGLEDRIVE_DELETE_PERMISSION]]
-- [[GOOGLEDRIVE_GET_PERMISSION]]
-- [[GOOGLEDRIVE_GET_PERMISSION_ID_FOR_EMAIL]]
-- [[GOOGLEDRIVE_LIST_ACCESS_PROPOSALS]]
-- [[GOOGLEDRIVE_LIST_PERMISSIONS]]
-- [[GOOGLEDRIVE_PATCH_PERMISSION]]
-- [[GOOGLEDRIVE_UPDATE_PERMISSION]]
-
-### Comentarios
-
-- [[GOOGLEDRIVE_CREATE_COMMENT]]
-- [[GOOGLEDRIVE_CREATE_REPLY]]
-- [[GOOGLEDRIVE_DELETE_COMMENT]]
-- [[GOOGLEDRIVE_DELETE_REPLY]]
-- [[GOOGLEDRIVE_GET_COMMENT]]
-- [[GOOGLEDRIVE_GET_REPLY]]
-- [[GOOGLEDRIVE_LIST_COMMENTS]]
-- [[GOOGLEDRIVE_UPDATE_COMMENT]]
-- [[GOOGLEDRIVE_UPDATE_REPLY]]
-
-### Hojas de cálculo
-
-- [[GOOGLEDRIVE_BATCH_GET_SPREADSHEET_VALUES]]
-- [[GOOGLEDRIVE_BATCH_UPDATE_SPREADSHEET_VALUES]]
-- [[GOOGLEDRIVE_CLEAR_SPREADSHEET_VALUES]]
-- [[GOOGLEDRIVE_GET_SPREADSHEET]]
-- [[GOOGLEDRIVE_GET_SPREADSHEET_VALUES]]
-- [[GOOGLEDRIVE_READ_SPREADSHEET_VALUES]]
-- [[GOOGLEDRIVE_UPDATE_SPREADSHEET_VALUES]]
-- [[GOOGLEDRIVE_WRITE_SPREADSHEET_VALUES]]
-
-### Propiedades
-
-- [[GOOGLEDRIVE_ADD_PROPERTY]]
-- [[GOOGLEDRIVE_DELETE_PROPERTY]]
-- [[GOOGLEDRIVE_GET_FILE_PROPERTY]]
-- [[GOOGLEDRIVE_LIST_FILE_PROPERTIES]]
-- [[GOOGLEDRIVE_PATCH_PROPERTY]]
-- [[GOOGLEDRIVE_UPDATE_FILE_PROPERTY]]
-
-### Revisiones
-
-- [[GOOGLEDRIVE_DELETE_REVISION]]
-- [[GOOGLEDRIVE_DOWNLOAD_FILE_REVISION]]
-- [[GOOGLEDRIVE_GET_REVISION]]
-- [[GOOGLEDRIVE_LIST_REVISIONS]]
-- [[GOOGLEDRIVE_UPDATE_FILE_REVISION_METADATA]]
-
-### Cambios
-
-- [[GOOGLEDRIVE_GET_CHANGE]]
-- [[GOOGLEDRIVE_GET_CHANGES_START_PAGE_TOKEN]]
-- [[GOOGLEDRIVE_LIST_CHANGES]]
-- [[GOOGLEDRIVE_WATCH_CHANGES]]
-
-### Apps
-
-- [[GOOGLEDRIVE_GET_APP]]
-- [[GOOGLEDRIVE_LIST_APPROVALS]]
-
-### Exportación
-
-- [[GOOGLEDRIVE_EXPORT_GOOGLE_WORKSPACE_FILE]]
+| Tool | Motivo |
+| --- | --- |
+| `GOOGLEDRIVE_CREATE_DRIVE` | La cuenta es personal y Google no permite crear unidades compartidas (403). |
+| `GOOGLEDRIVE_CREATE_TEAM_DRIVE` | Igual que `CREATE_DRIVE`: sin Workspace no se pueden crear unidades de equipo (403). |
+| `GOOGLEDRIVE_DELETE_DRIVE` | Requiere una unidad compartida; no hay ninguna. |
+| `GOOGLEDRIVE_DELETE_TEAM_DRIVE` | Requiere una unidad de equipo; no hay ninguna. |
+| `GOOGLEDRIVE_EMPTY_TRASH` | Vaciaría la papelera real de la cuenta; no se ejecuta en una verificación. |
+| `GOOGLEDRIVE_GET_CHANGE` | `LIST_CHANGES` no devuelve `changeId`, solo el archivo y el tipo de cambio. |
+| `GOOGLEDRIVE_GET_DRIVE` | Requiere una unidad compartida existente y la cuenta no tiene ninguna. |
+| `GOOGLEDRIVE_GET_FORM` | Drive no permite crear formularios por subida y la cuenta no tenía uno de prueba. |
+| `GOOGLEDRIVE_GET_TEAM_DRIVE` | Sin unidades de equipo en la cuenta no hay id que consultar. |
+| `GOOGLEDRIVE_HIDE_DRIVE` | Requiere una unidad compartida; no hay ninguna. |
+| `GOOGLEDRIVE_LIST_FORM_RESPONSES` | Sin formulario de prueba no hay respuestas que listar. |
+| `GOOGLEDRIVE_LIST_LABEL_DEFINITIONS` | La cuenta no tiene el scope `drive.labels.readonly`; Google devuelve permiso denegado. |
+| `GOOGLEDRIVE_MODIFY_FILE_LABELS` | La cuenta no tiene etiquetas de Drive definidas que asignar. |
+| `GOOGLEDRIVE_RESUMABLE_UPLOAD` | Igual que `UPLOAD_FILE`: sin `s3key` no hay fichero que subir. |
+| `GOOGLEDRIVE_UNHIDE_DRIVE` | Requiere una unidad compartida; no hay ninguna. |
+| `GOOGLEDRIVE_UPDATE_DRIVE` | Requiere una unidad compartida propia; no hay ninguna. |
+| `GOOGLEDRIVE_UPDATE_TEAM_DRIVE` | Requiere una unidad de equipo; no hay ninguna. |
+| `GOOGLEDRIVE_UPLOAD_FILE` | `file_to_upload` exige un `s3key` de otra tool; Drive solo devuelve una URL firmada. |
+| `GOOGLEDRIVE_UPLOAD_UPDATE_FILE` | Igual que `UPLOAD_FILE`: necesita un `s3key` previo. |
 
 ## Criterio de bloques
 
