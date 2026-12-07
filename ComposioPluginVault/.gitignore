@@ -1,0 +1,7 @@
+# Temporales de documentación (scripts y volcados de trabajo)
+gen-*.mjs
+slugs-*.txt
+schemas-*.json
+jobs-*.json
+out-*.json
+notes-*.md
