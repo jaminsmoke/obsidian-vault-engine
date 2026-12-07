@@ -2,6 +2,11 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.82
+
+- **Conectar ya abre el navegador del sistema**: el Connect Link salía por `window.open`, que Obsidian trata como ventana emergente y bloquea, así que la autorización no llegaba a verse. Ahora se abre con el shell de Electron; en un entorno sin él se mantiene `window.open` como respaldo.
+- Afecta a **Conectar** y **Añadir cuenta** del panel y al comando **Conectar una app con Composio**, que comparten el mismo flujo.
+
 ## 0.4.81
 
 - **Insertar bloque también en fichas parciales**: una ficha documentada pero sin verificar ya ofrece su desplegable de bloques, con el aviso «Ficha sin verificar: el bloque puede fallar al ejecutarse». Antes solo se podía insertar desde fichas completadas.

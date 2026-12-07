@@ -19,6 +19,7 @@ import {
 import { ConnectModal } from "./ui/modals";
 import { errorMessage } from "./lib/errors";
 import { gzipText, gunzipText } from "./lib/gzip";
+import { openInBrowser } from "./lib/open-external";
 import { decryptSecret, encryptSecret } from "./lib/secure";
 import { TOOL_CACHE_SHAPE, compactTool } from "./lib/tool-cache";
 import { executionErrorMessage, isExecutionFailed } from "./blocks/types";
@@ -539,7 +540,7 @@ export default class ComposioToolsPlugin extends Plugin {
 
   async startToolkitConnection(toolkit: string): Promise<string> {
     const link = await this.client.connectToolkit(toolkit);
-    window.open(link.redirect_url, "_blank");
+    openInBrowser(link.redirect_url);
     return link.connected_account_id;
   }
 

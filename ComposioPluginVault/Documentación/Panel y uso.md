@@ -47,7 +47,7 @@ Pestaña **Conexiones** del panel:
 
 - Lista todas las apps del proyecto, con las conectadas primero.
 - Subpestañas **Todas** / **Conectadas**, búsqueda local y búsqueda en el catálogo completo.
-- **Conectar** abre el Connect Link y espera hasta que la cuenta queda `ACTIVE`.
+- **Conectar** abre el Connect Link en el navegador del sistema (no en una ventana de Obsidian, que lo bloquea como ventana emergente) y espera hasta que la cuenta queda `ACTIVE`.
 - Una app conectada muestra sus cuentas activas (con el correo cuando Composio lo da) y sigue ofreciendo **Añadir cuenta**: Composio admite varias cuentas por app, como dos buzones de Gmail.
 - **Refrescar** vuelve a consultar los estados y las cuentas.
 
