@@ -14,7 +14,7 @@ import type {
   JsonSchemaProperty,
 } from "../api/composio";
 import { isWriteTool } from "../blocks/helpers";
-import { buildCatalogIndex, isSupported, type CatalogEntry } from "../lib/catalog";
+import { buildCatalogIndex, isSupported, lookupEntry, type CatalogEntry } from "../lib/catalog";
 import { errorMessage } from "../lib/errors";
 import { blockOptions, buildBlockSnippet } from "../lib/snippet";
 import { prettyJson } from "../lib/json";
@@ -345,8 +345,8 @@ export class ComposioView extends ItemView {
       }
       summary.createSpan({ text: String(app.total), cls: "composio-app-count" });
 
-      const supported = app.tools.filter((tool) => isSupported(this.catalog.get(tool.slug)));
-      const unsupported = app.tools.filter((tool) => !isSupported(this.catalog.get(tool.slug)));
+      const supported = app.tools.filter((tool) => isSupported(lookupEntry(this.catalog, tool)));
+      const unsupported = app.tools.filter((tool) => !isSupported(lookupEntry(this.catalog, tool)));
       this.renderToolKind(
         details,
         app.slug,
@@ -364,6 +364,12 @@ export class ComposioView extends ItemView {
         query,
       );
       this.renderToolKind(details, app.slug, "unsupported", "No soportadas", unsupported, query);
+      if (supported.length === 0) {
+        details.createDiv({
+          cls: "composio-hint",
+          text: "Este toolkit aún no tiene fichas completadas: cuando las tenga aparecerán en Lectura y Escritura.",
+        });
+      }
     }
 
     if (!this.listStatusEl) return;
@@ -535,7 +541,7 @@ export class ComposioView extends ItemView {
     execute.onclick = () => void this.execute(tool);
 
     const insertRow = detail.createDiv({ cls: "composio-insert" });
-    const entry = this.catalog.get(tool.slug);
+    const entry = lookupEntry(this.catalog, tool);
     if (!entry || !isSupported(entry)) {
       insertRow.createSpan({
         cls: "composio-hint",
