@@ -21,7 +21,7 @@ Parte de [[GitHub]].
 
 - **Familia**: Revisión
 - **Estado**: parcial, pendiente de un ejemplo con datos propios
-- **Limitación**: Requiere una rama con protección clásica de reviews. `microsoft/vscode` y `WebLandingPage` devolvieron 404 en las pruebas, así que todavía no hay una respuesta real que sirva de ejemplo.
+- **Limitación**: Requiere una rama con protección clásica de reviews y administración del repositorio. `microsoft/vscode` y `WebLandingPage` devolvieron 404, y en un repositorio propio recién creado la protección no se pudo activar: la API respondió 403 «You may not have admin access». Sin administración no hay rama protegida que consultar.
 
 ## Pendiente
 

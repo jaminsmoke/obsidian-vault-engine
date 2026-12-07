@@ -3,28 +3,28 @@ tags:
   - composio
   - github-tool
 slug: "GITHUB_AGENT_TASKS_LIST_TASKS_FOR_REPO"
-nombre: "Tareas de agente de un repositorio"
+nombre: "Listar tareas del agente de un repositorio"
 familia: "Agentes y automatizaciones"
 tipo: "lectura"
 bloque_recomendado:
-  - value
-bloque_compatible:
-  - value
-  - fields
-  - button
-  - actions
   - form
+bloque_compatible:
+  - form
+  - actions
+  - button
+  - value
 bloque_incompatible:
+  - fields
   - list
   - table
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
-  - "Tareas de agente de un repositorio"
+  - "Listar tareas del agente de un repositorio"
 ---
 
-# Tareas de agente de un repositorio
+# Listar tareas del agente de un repositorio
 
 Tool `GITHUB_AGENT_TASKS_LIST_TASKS_FOR_REPO` · lectura · Agentes y automatizaciones.
 
@@ -34,8 +34,32 @@ Parte de [[GitHub]].
 
 - **Tools**: `GITHUB_AGENT_TASKS_LIST_TASKS_FOR_REPO`
 - **Familia**: Agentes y automatizaciones
-- **Bloques compatibles**: `value`, `fields`, `button`, `actions`, `form`
-- **Recomendado**: `fields` cuando la cuenta tenga acceso; hoy la lectura está bloqueada o vacía
-- **Limitaciones**: Responde `tasks: []`. La llamada responde con la lista vacía (0 tareas): la cuenta no tiene elementos y sin ellos no se puede validar la plantilla del bloque.
+- **Bloques compatibles**: `form`, `actions`, `button`, `value`
+- **Recomendado**: `form` con los argumentos obligatorios
+- **Permisos**: lectura, sin necesidad de activar las acciones de escritura
+- **Limitaciones**: Solo tareas de ese repositorio; `state` filtra por estado.
 
-Sin ejemplo: el repositorio no tiene tareas.
+Lista las tareas del agente de Copilot en un repositorio.
+
+> [!note] Respuesta verificada
+> En `jaminsmoke/obsidian-composio-tools` devuelve `{ "tasks": [] }`: no hay tareas.
+
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+
+```composio
+type: form
+tool: GITHUB_AGENT_TASKS_LIST_TASKS_FOR_REPO
+label: Listar tareas del agente de un repositorio
+description: Lista las tareas del agente de Copilot en un repositorio.
+submit: Listar tareas
+result: notice
+fields:
+  - key: owner
+    label: "Propietario"
+    required: true
+    default: "jaminsmoke"
+  - key: repo
+    label: "Repositorio"
+    required: true
+    default: "obsidian-composio-tools"
+```

@@ -36,7 +36,7 @@ Parte de [[GitHub]].
 - **Familia**: Repositorios
 - **Bloques compatibles**: `form`, `button`, `actions`
 - **Recomendado**: `form` con nombre, enforcement y reglas
-- **Limitaciones**: `rules` y `bypass_actors` se envían como texto JSON. `conditions__ref__name__include` y `conditions__ref__name__exclude` son listas y se omiten del formulario. `enforcement: evaluate` solo funciona en GitHub Enterprise. Requiere permisos de administración del repositorio. No se ejecutó durante la documentación.
+- **Limitaciones**: `rules` y `bypass_actors` se envían como texto JSON. `conditions__ref__name__include` y `conditions__ref__name__exclude` son listas y se omiten del formulario. En un repositorio privado sin plan de pago la creación responde 403 («Upgrade to GitHub Pro or make this repository public to enable this feature»); funciona en repositorios públicos. `enforcement: evaluate` solo funciona en GitHub Enterprise. Requiere permisos de administración del repositorio. No se ejecutó durante la documentación.
 
 ```composio
 type: form

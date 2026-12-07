@@ -2,6 +2,14 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.62
+
+- **16 lecturas más pasan a completado**: 13 listas vacías verificadas (secretos y variables de agente, automatizaciones, tareas de agente, contextos de checks, equipos de organización y repositorio, equipos propios, miembros públicos y bloqueados) y 3 de rulesets (ruleset por id, historial y versión).
+- Las tres de rulesets se desbloquearon con un **repositorio temporal**: tag `v1.0.0`, release y ruleset `proteccion-main`. El id correcto del ruleset sale de la lista, y la versión necesita el `version_id` del historial, no un `1` inventado.
+- Hallazgos documentados: los rulesets exigen repositorio público o GitHub Pro (403 en privado sin plan), la protección clásica de rama necesita administración (403 incluso en un repositorio propio) y `/tags/protection` está retirado (404 también con un tag recién creado).
+- El repositorio de pruebas queda en privado, pendiente de borrado: ni el token del plugin ni `gh` tienen `delete_repo`.
+- Catálogo: **1.032 completadas, 300 parciales y 0 sin integrar**; 1.262 bloques `composio` y 0 errores de YAML.
+
 ## 0.4.61
 
 - **Cero fichas sin integrar, comprobado contra el catálogo vivo**: `client.listTools()` devuelve 1.332 tools y el catálogo tiene 1.332 fichas con el mismo conjunto de slugs.

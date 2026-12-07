@@ -3,13 +3,28 @@ tags:
   - composio
   - github-tool
 slug: "GITHUB_GET_A_REPOSITORY_RULESET"
-nombre: "Get a repository ruleset"
+nombre: "Ver un ruleset del repositorio"
 familia: "Repositorios"
 tipo: "lectura"
-estado: "parcial"
+bloque_recomendado:
+  - form
+bloque_compatible:
+  - form
+  - actions
+  - button
+  - value
+bloque_incompatible:
+  - fields
+  - list
+  - table
+  - chart
+  - timeline
+estado: "completado"
+aliases:
+  - "Ver un ruleset del repositorio"
 ---
 
-# Get a repository ruleset
+# Ver un ruleset del repositorio
 
 Tool `GITHUB_GET_A_REPOSITORY_RULESET` · lectura · Repositorios.
 
@@ -17,9 +32,38 @@ Parte de [[GitHub]].
 
 ## Ficha
 
-- **Estado**: parcial, pendiente de un recurso o permiso
-- **Limitación**: No hay un ruleset con id `1` en el repositorio; la API devolvió 404.
+- **Tools**: `GITHUB_GET_A_REPOSITORY_RULESET`
+- **Familia**: Repositorios
+- **Bloques compatibles**: `form`, `actions`, `button`, `value`
+- **Recomendado**: `form` con los argumentos obligatorios
+- **Permisos**: lectura, sin necesidad de activar las acciones de escritura
+- **Limitaciones**: Los rulesets solo existen en repositorios públicos o con GitHub Pro; en uno privado sin plan la API responde 403 al crearlos. Los ids son por repositorio, así que no se reutilizan.
 
-## Pendiente
+Devuelve un ruleset por su id, con reglas, condiciones y actores que se lo saltan.
 
-La tool existe y el formulario puede construirse con sus argumentos, pero no hay una respuesta reproducible con las credenciales actuales. Se deja sin bloque de ejemplo para no publicar una ficha que falle al abrirse.
+> [!note] Respuesta verificada
+> En un repositorio público de prueba con el ruleset `proteccion-main` (id `28924689`) devuelve `enforcement: "active"`, `rules: [{"type":"deletion"},{"type":"non_fast_forward"}]` y `current_user_can_bypass: "never"`.
+
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+
+```composio
+type: form
+tool: GITHUB_GET_A_REPOSITORY_RULESET
+label: Ver un ruleset del repositorio
+description: Devuelve un ruleset por su id, con reglas, condiciones y actores que se lo saltan.
+submit: Ver ruleset
+result: notice
+fields:
+  - key: owner
+    label: "Propietario"
+    required: true
+    default: "jaminsmoke"
+  - key: repo
+    label: "Repositorio"
+    required: true
+    default: "obsidian-composio-tools"
+  - key: ruleset_id
+    label: "Id del ruleset"
+    required: true
+    placeholder: "28924689"
+```

@@ -3,28 +3,28 @@ tags:
   - composio
   - github-tool
 slug: "GITHUB_LIST_USERS_BLOCKED_BY_THE_AUTHENTICATED_USER"
-nombre: "Cuentas que has bloqueado"
+nombre: "Listar mis bloqueados"
 familia: "Equipos y miembros"
 tipo: "lectura"
 bloque_recomendado:
-  - fields
-bloque_compatible:
-  - fields
-  - value
-  - button
-  - actions
   - form
+bloque_compatible:
+  - form
+  - actions
+  - button
+  - value
 bloque_incompatible:
+  - fields
   - list
   - table
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
-  - "Cuentas que has bloqueado"
+  - "Listar mis bloqueados"
 ---
 
-# Cuentas que has bloqueado
+# Listar mis bloqueados
 
 Tool `GITHUB_LIST_USERS_BLOCKED_BY_THE_AUTHENTICATED_USER` · lectura · Equipos y miembros.
 
@@ -34,8 +34,28 @@ Parte de [[GitHub]].
 
 - **Tools**: `GITHUB_LIST_USERS_BLOCKED_BY_THE_AUTHENTICATED_USER`
 - **Familia**: Equipos y miembros
-- **Bloques compatibles**: `value`, `fields`, `button`, `actions`, `form`
-- **Recomendado**: `fields` cuando existan datos; hoy la lectura no devuelve nada
-- **Limitaciones**: Responde `details: []`. La llamada responde con la lista vacía (0 bloqueos); sin elementos no hay campos reales con los que validar la plantilla.
+- **Bloques compatibles**: `form`, `actions`, `button`, `value`
+- **Recomendado**: `form` con los argumentos obligatorios
+- **Permisos**: lectura, sin necesidad de activar las acciones de escritura
+- **Limitaciones**: Solo bloqueos de la cuenta autenticada, no de sus organizaciones.
 
-Sin ejemplo: la cuenta no ha bloqueado a nadie.
+Lista los usuarios que la cuenta ha bloqueado.
+
+> [!note] Respuesta verificada
+> Devuelve `{ "details": [] }`: la cuenta no ha bloqueado a nadie.
+
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+
+```composio
+type: form
+tool: GITHUB_LIST_USERS_BLOCKED_BY_THE_AUTHENTICATED_USER
+label: Listar mis bloqueados
+description: Lista los usuarios que la cuenta ha bloqueado.
+submit: Listar bloqueados
+result: notice
+fields:
+  - key: per_page
+    label: "Resultados por página"
+    type: number
+    default: 30
+```

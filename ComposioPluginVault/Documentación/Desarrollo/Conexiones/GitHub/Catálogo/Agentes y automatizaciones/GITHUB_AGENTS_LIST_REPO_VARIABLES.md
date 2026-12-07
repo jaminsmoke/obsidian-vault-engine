@@ -3,28 +3,28 @@ tags:
   - composio
   - github-tool
 slug: "GITHUB_AGENTS_LIST_REPO_VARIABLES"
-nombre: "Variables de agente del repositorio"
+nombre: "Listar variables de agente del repositorio"
 familia: "Agentes y automatizaciones"
 tipo: "lectura"
 bloque_recomendado:
-  - value
-bloque_compatible:
-  - value
-  - fields
-  - button
-  - actions
   - form
+bloque_compatible:
+  - form
+  - actions
+  - button
+  - value
 bloque_incompatible:
+  - fields
   - list
   - table
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
-  - "Variables de agente del repositorio"
+  - "Listar variables de agente del repositorio"
 ---
 
-# Variables de agente del repositorio
+# Listar variables de agente del repositorio
 
 Tool `GITHUB_AGENTS_LIST_REPO_VARIABLES` · lectura · Agentes y automatizaciones.
 
@@ -34,8 +34,32 @@ Parte de [[GitHub]].
 
 - **Tools**: `GITHUB_AGENTS_LIST_REPO_VARIABLES`
 - **Familia**: Agentes y automatizaciones
-- **Bloques compatibles**: `value`, `fields`, `button`, `actions`, `form`
-- **Recomendado**: `fields` cuando la cuenta tenga acceso; hoy la lectura está bloqueada o vacía
-- **Limitaciones**: Responde `total_count: 0` y `variables: []`. La llamada responde con la lista vacía (0 variables): la cuenta no tiene elementos y sin ellos no se puede validar la plantilla del bloque.
+- **Bloques compatibles**: `form`, `actions`, `button`, `value`
+- **Recomendado**: `form` con los argumentos obligatorios
+- **Permisos**: lectura, sin necesidad de activar las acciones de escritura
+- **Limitaciones**: Solo se listan las variables de agente, no las de Actions.
 
-Sin ejemplo: el repositorio no tiene variables de agente.
+Lista las variables de agente de un repositorio.
+
+> [!note] Respuesta verificada
+> En `jaminsmoke/obsidian-composio-tools` devuelve `{ "total_count": 0, "variables": [] }`: no hay variables de agente.
+
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+
+```composio
+type: form
+tool: GITHUB_AGENTS_LIST_REPO_VARIABLES
+label: Listar variables de agente del repositorio
+description: Lista las variables de agente de un repositorio.
+submit: Listar variables
+result: notice
+fields:
+  - key: owner
+    label: "Propietario"
+    required: true
+    default: "jaminsmoke"
+  - key: repo
+    label: "Repositorio"
+    required: true
+    default: "obsidian-composio-tools"
+```

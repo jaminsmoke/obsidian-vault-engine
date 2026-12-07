@@ -20,4 +20,4 @@ Tool `GITHUB_LIST_TAG_PROTECTION_STATES_FOR_A_REPOSITORY` · lectura · Releases
 
 - **Bloques compatibles**: ninguno mientras el endpoint siga retirado
 - **Recomendado**: usar las reglas de repositorio (`Ramas` / rulesets)
-- **Limitaciones**: la llamada ya no devuelve estados de protección de tags.
+- **Limitaciones**: la llamada ya no devuelve estados de protección de tags. Comprobado en un repositorio público recién creado con el tag `v1.0.0`: `/tags/protection` sigue respondiendo 404, así que la ruta está retirada y no depende de que falten datos.

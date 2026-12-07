@@ -3,28 +3,28 @@ tags:
   - composio
   - github-tool
 slug: "GITHUB_LIST_TEAMS"
-nombre: "Equipos de la organización (listado)"
+nombre: "Listar equipos"
 familia: "Equipos y miembros"
 tipo: "lectura"
 bloque_recomendado:
-  - fields
-bloque_compatible:
-  - fields
-  - value
-  - button
-  - actions
   - form
+bloque_compatible:
+  - form
+  - actions
+  - button
+  - value
 bloque_incompatible:
+  - fields
   - list
   - table
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
-  - "Equipos de la organización (listado)"
+  - "Listar equipos"
 ---
 
-# Equipos de la organización (listado)
+# Listar equipos
 
 Tool `GITHUB_LIST_TEAMS` · lectura · Equipos y miembros.
 
@@ -34,8 +34,32 @@ Parte de [[GitHub]].
 
 - **Tools**: `GITHUB_LIST_TEAMS`
 - **Familia**: Equipos y miembros
-- **Bloques compatibles**: `value`, `fields`, `button`, `actions`, `form`
-- **Recomendado**: `fields` cuando existan datos; hoy la lectura no devuelve nada
-- **Limitaciones**: Responde `teams: []`. La llamada responde con la lista vacía (0 equipos); sin elementos no hay campos reales con los que validar la plantilla.
+- **Bloques compatibles**: `form`, `actions`, `button`, `value`
+- **Recomendado**: `form` con los argumentos obligatorios
+- **Permisos**: lectura, sin necesidad de activar las acciones de escritura
+- **Limitaciones**: `team_type` filtra visibles y secretos; requiere `read:org`.
 
-Sin ejemplo: la organización no tiene equipos.
+Lista los equipos de una organización con paginación.
+
+> [!note] Respuesta verificada
+> En `SiberIA-Solutions` devuelve `{ "teams": [] }`: no hay equipos.
+
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+
+```composio
+type: form
+tool: GITHUB_LIST_TEAMS
+label: Listar equipos
+description: Lista los equipos de una organización con paginación.
+submit: Listar equipos
+result: notice
+fields:
+  - key: org
+    label: "Organización"
+    required: true
+    default: "SiberIA-Solutions"
+  - key: per_page
+    label: "Resultados por página"
+    type: number
+    default: 30
+```
