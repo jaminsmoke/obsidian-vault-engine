@@ -2,6 +2,16 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.30
+
+- 27 lecturas de **Agentes y automatizaciones** cerradas: 1 completada y 26 parciales con el motivo. Es la familia que más lecturas tenía pendientes.
+- Completada `GITHUB_AGENTS_GET_REPO_PUBLIC_KEY` con la clave real del repositorio: `key_id` 4527301884068816631 y la clave en base64 que cifra los secretos de agente antes de enviarlos.
+- La familia mezcla dos APIs nuevas: automatizaciones de agente por repositorio (automatizaciones, revisiones, tareas, herramientas, disparadores y agente de merge) y secretos y variables de agente.
+- Bloqueos: sin automatizaciones en la cuenta ni en `obsidian-composio-tools` (404 `not found` y `automation_not_found`); listas que responden vacías (`details`, `tasks`, `total_count` a cero) y por eso no permiten validar plantilla; en la organización 403 por falta de administración y 404 «Agent variables are not available for this organization»; en el repositorio 422 al pedir secretos o variables de organización porque no pertenece a ninguna; y 422 `validation_failed` al buscar una tarea inexistente.
+- La familia queda con **1 completada, 26 parciales** y 16 escrituras pendientes.
+- Verificado el render de la clave pública: dos valores reales y 0 errores.
+- Catálogo: 552 completadas, 238 parciales y 542 sin integrar; 782 bloques `composio` y 0 errores de YAML.
+
 ## 0.4.29
 
 - 32 escrituras de **Copilot** documentadas con formulario, confirmación y aviso: 14 destructivas (`> [!danger]`) y 18 con `> [!warning]`.
