@@ -2,6 +2,16 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.26
+
+- 40 escrituras de **Seguridad** documentadas con formulario, confirmación y advertencia; no se ejecutó ninguna. 12 son destructivas y llevan aviso `danger`.
+- Cubren code scanning (autofix, variant analysis, bases CodeQL, AI Scan, SARIF y configuración por defecto), code security (configuraciones de organización), secret scanning (patrones personalizados, bypass de push protection y alertas), Dependabot (alertas, secretos y acceso), reporte privado de vulnerabilidades y avisos de seguridad del repositorio.
+- Cada formulario tiene al menos un campo editable: las listas y objetos (`selected_repository_ids`, `patterns`, `repositories`, `vulnerabilities`, `custom_pattern_settings`) van en `args`, y los formularios que solo necesitaban `owner`/`repo` u `org` los exponen como campos.
+- Revisadas las 17 lecturas parciales: siguen bloqueadas. `PersonalBar` y `PersonalComander` ya no tienen alertas abiertas de code scanning (las 30 anteriores están cerradas), secret scanning está desactivado en todos los repositorios y GHAS o la administración de la organización devuelven 403.
+- La familia Seguridad queda **69 completadas y 17 parciales, sin fichas pendientes**.
+- Verificado el render de `GITHUB_UPLOAD_SARIF_ANALYSIS`: 5 campos (commit, referencia, SARIF, herramienta y validar), botón Ejecutar y 0 errores, sin llamadas a la API.
+- Catálogo: 465 completadas, 176 parciales y 691 sin integrar; 679 bloques `composio` y 0 errores de YAML.
+
 ## 0.4.25
 
 - 36 lecturas de **Issues** cerradas: 30 completadas con datos reales y 6 parciales con el motivo concreto.
