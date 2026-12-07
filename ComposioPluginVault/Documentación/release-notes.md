@@ -2,6 +2,17 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.33
+
+- 20 lecturas de **Equipos y miembros** cerradas: 7 completadas y 13 parciales con el motivo.
+- Pertenencia verificada: la cuenta es miembro directa de `SiberIA-Solutions` con rol `admin` y estado `active`, tanto por las tools de usuario como por las de organización (con y sin envoltura `membership`).
+- La organización tiene un único miembro, `jaminsmoke` (id 80690017, tipo `User`), y el listado de pertenencias propias devuelve esa organización como `admin · active`.
+- `GITHUB_LIST_TEAM_REPOSITORIES` no falla con un equipo inexistente: devuelve `has_access: false` con un mensaje, a diferencia del resto de tools de equipos, que dan 404.
+- Parciales: la organización no tiene equipos (404 en datos, miembros, pertenencia, subequipos y listados) ni rol 1, y siete listas responden vacías sin elementos con los que validar plantilla.
+- La familia queda con **7 completadas, 13 parciales** y 24 escrituras pendientes.
+- Verificado el render de las pertenencias propias con el dato real y 0 errores.
+- Catálogo: 624 completadas, 268 parciales y 440 sin integrar; 854 bloques `composio` y 0 errores de YAML.
+
 ## 0.4.32
 
 - 23 escrituras de **Despliegues y Pages** con formulario, confirmación y aviso: 10 destructivas y 13 con `> [!warning]`.

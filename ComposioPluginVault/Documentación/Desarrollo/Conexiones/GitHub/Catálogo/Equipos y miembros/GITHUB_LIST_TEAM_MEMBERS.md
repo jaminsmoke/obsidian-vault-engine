@@ -3,12 +3,39 @@ tags:
   - composio
   - github-tool
 slug: "GITHUB_LIST_TEAM_MEMBERS"
-nombre: "List team members"
+nombre: "Miembros de un equipo (listado)"
 familia: "Equipos y miembros"
 tipo: "lectura"
-estado: "sin integrar"
+bloque_recomendado:
+  - fields
+bloque_compatible:
+  - fields
+  - value
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - list
+  - table
+  - chart
+  - timeline
+estado: "parcial"
+aliases:
+  - "Miembros de un equipo (listado)"
 ---
 
-# List team members
+# Miembros de un equipo (listado)
 
-Tool `GITHUB_LIST_TEAM_MEMBERS` · lectura · Equipos y miembros. Sin ficha todavía.
+Tool `GITHUB_LIST_TEAM_MEMBERS` · lectura · Equipos y miembros.
+
+Parte de [[GitHub]].
+
+## Ficha
+
+- **Tools**: `GITHUB_LIST_TEAM_MEMBERS`
+- **Familia**: Equipos y miembros
+- **Bloques compatibles**: `value`, `fields`, `button`, `actions`, `form`
+- **Recomendado**: `fields` cuando existan datos; hoy la lectura no devuelve nada
+- **Limitaciones**: La organización `SiberIA-Solutions` no tiene ningún equipo (0), así que el slug `core` no existe y la API responde 404.
+
+Sin ejemplo: el equipo no existe.
