@@ -310,7 +310,9 @@ export class ComposioView extends ItemView {
     const apps = new Map<string, AppGroup>();
     for (const tool of filtered) {
       const slug = tool.toolkit?.slug ?? "otros";
-      const name = tool.toolkit?.name || tool.toolkit?.slug || "Otros";
+      const raw = tool.toolkit?.slug ?? "";
+      const pretty = raw ? raw.charAt(0).toUpperCase() + raw.slice(1) : "Otros";
+      const name = tool.toolkit?.name || pretty;
       const entry = apps.get(slug) ?? { slug, name, total: 0, tools: [] };
       entry.total += 1;
       entry.tools.push(tool);

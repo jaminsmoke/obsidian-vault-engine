@@ -2,6 +2,14 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.76
+
+- **Catálogo de Gmail completo**: 63 tools, 29 de lectura y 34 de escritura, repartidas en 10 familias (Mensajes 13, Ajustes 11, Filtros y reenvío 10, Hilos 7, Etiquetas 7, Borradores 6, Contactos 4, Perfil 2, Historial 2, Adjuntos 1), con su `Catálogo.base` y la nota de la conexión.
+- Cada ficha lleva su bloque `form` con los argumentos obligatorios del esquema real y `user_id: me` cuando aplica; `GMAIL_WHO_AM_I` usa `button` porque no pide argumentos.
+- **Todas en parcial**: la cuenta de Gmail no está conectada en Composio, así que ninguna respuesta se ha verificado. El panel las muestra en **No soportadas** hasta que se conecte y se prueben.
+- El panel carga ya **1.395 tools** de dos toolkits (GitHub 1.332 y Gmail 63) y sigue separando por app, lectura, escritura y no soportadas.
+- Los nombres de app sin metadatos se muestran capitalizados (`Gmail`) en vez del slug en crudo.
+
 ## 0.4.75
 
 - **El catálogo y el panel ya no son solo de GitHub**: el índice se construye para cualquier toolkit leyendo `Conexiones/<Toolkit>/Catálogo/`, la ficha puede declarar su `toolkit` en el frontmatter y la búsqueda resuelve por `toolkit:slug` con el slug suelto como respaldo.
