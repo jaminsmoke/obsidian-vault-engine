@@ -2,6 +2,15 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.39
+
+- **Discusiones** cerrada: sus 4 lecturas quedan en parcial con el motivo exacto y reescritas en el formato actual.
+- Las cuatro apuntan a `/orgs/{org}/teams/{team_slug}/discussions`, el endpoint de **discusiones de equipo que GitHub retiró**; la propia descripción de las tools lo avisa. La organización de prueba tampoco tiene el equipo `core`, así que la API responde 404 antes de devolver nada, y no hay forma de completarlas: GitHub Discussions es otro recurso.
+- **Campañas de seguridad** cerrada: 2 lecturas en parcial. `LIST_ORG_CAMPAIGNS` devuelve `{"details": []}` porque `SiberIA-Solutions` no tiene campañas, y `GET_CAMPAIGN_SUMMARY` responde 404 «Campaign not found» para la campaña 1. Ambas exigen ser propietario o responsable de seguridad de la organización.
+- Las seis fichas seguían con el formato antiguo de «Pendiente» sin URL ni motivo concreto; ahora llevan la petición real, el código de respuesta y el bloque recomendado.
+- Discusiones queda con **0 completadas, 4 parciales** y 6 escrituras pendientes; Campañas de seguridad con **0 completadas, 2 parciales** y 3 escrituras pendientes.
+- Catálogo: 671 completadas, 310 parciales y 351 sin integrar; 901 bloques `composio` y 0 errores de YAML.
+
 ## 0.4.38
 
 - 10 lecturas de **Dependencias y SBOM** cerradas: 4 completadas con datos reales y 6 parciales con el motivo.

@@ -3,9 +3,22 @@ tags:
   - composio
   - github-tool
 slug: "GITHUB_GET_DISCUSSION_COMMENT"
-nombre: "Get a discussion comment"
+nombre: "Detalle de un comentario de discusión"
 familia: "Discusiones"
 tipo: "lectura"
+bloque_recomendado:
+  - value
+bloque_compatible:
+  - value
+  - fields
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - list
+  - table
+  - chart
+  - timeline
 estado: "parcial"
 aliases:
   - "Detalle de un comentario de discusión"
@@ -19,9 +32,12 @@ Parte de [[GitHub]].
 
 ## Ficha
 
-- **Estado**: parcial, pendiente de un ejemplo con datos reales
-- **Limitación**: GitHub retiró el endpoint de comentarios de discusiones de equipo; hay que usar GitHub Discussions.
+- **Tools**: `GITHUB_GET_DISCUSSION_COMMENT`
+- **Familia**: Discusiones
+- **Bloques compatibles**: `value`, `fields`, `button`, `actions`, `form`
+- **Recomendado**: `value` cuando la API devuelva datos
+- **Limitaciones**: Llama a `/orgs/{org}/teams/{team_slug}/discussions`, el endpoint de discusiones de equipo que GitHub retiró; la propia descripción de la tool lo avisa: «The team discussions endpoint used by this action has been retired. Use GitHub Discussions instead». Con `SiberIA-Solutions` y `core` la API responde 404 antes de devolver nada, y la organización tampoco tiene ese equipo. No hay forma de completarla: las discusiones actuales de GitHub son otro recurso y no pasan por esta tool. La URL real fue `/orgs/SiberIA-Solutions/teams/core/discussions/1/comments/1`.
 
-## Pendiente
+Lee un comentario concreto de una discusión de equipo por su número.
 
-La tool existe y el formulario puede construirse con sus argumentos, pero no hay una respuesta útil y reproducible con las credenciales actuales. Se deja sin bloque de ejemplo para no publicar una ficha que falle al abrirse.
+Sin ejemplo: el endpoint está retirado y la API responde 404.

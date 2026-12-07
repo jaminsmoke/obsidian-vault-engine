@@ -3,15 +3,28 @@ tags:
   - composio
   - github-tool
 slug: "GITHUB_CAMPAIGNS_GET_CAMPAIGN_SUMMARY"
-nombre: "Get a campaign for an organization"
+nombre: "Resumen de una campaña de seguridad"
 familia: "Campañas de seguridad"
 tipo: "lectura"
+bloque_recomendado:
+  - value
+bloque_compatible:
+  - value
+  - fields
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - list
+  - table
+  - chart
+  - timeline
 estado: "parcial"
 aliases:
-  - "Resumen de campaña"
+  - "Resumen de una campaña de seguridad"
 ---
 
-# Resumen de campaña
+# Resumen de una campaña de seguridad
 
 Tool `GITHUB_CAMPAIGNS_GET_CAMPAIGN_SUMMARY` · lectura · Campañas de seguridad.
 
@@ -19,10 +32,12 @@ Parte de [[GitHub]].
 
 ## Ficha
 
-- **Estado**: parcial, pendiente de una campaña real con permisos
-- **Limitación**: La llamada a `github` con `campaign_number: 1` devolvió 404. El endpoint requiere ser propietario o security manager de la organización y un token con `security_events`; con la cuenta actual no hay una campaña accesible para probar.
-- **Alternativa**: Usar una organización propia con campañas y un token con `security_events`.
+- **Tools**: `GITHUB_CAMPAIGNS_GET_CAMPAIGN_SUMMARY`
+- **Familia**: Campañas de seguridad
+- **Bloques compatibles**: `value`, `fields`, `button`, `actions`, `form`
+- **Recomendado**: `value` cuando la API devuelva datos
+- **Limitaciones**: Responde 404 «Campaign not found» para `campaign_number` 1: no existe ninguna campaña en `SiberIA-Solutions`, así que no hay resumen que leer. Requiere ser propietario o responsable de seguridad de la organización.
 
-## Pendiente
+Lee el resumen de una campaña de seguridad: repositorios, alertas y estado.
 
-La tool existe y acepta `org` y `campaign_number`, pero no hay respuesta reproducible con las credenciales actuales. Se deja sin bloque de ejemplo.
+Sin ejemplo: no hay campañas en la organización y la API responde 404.

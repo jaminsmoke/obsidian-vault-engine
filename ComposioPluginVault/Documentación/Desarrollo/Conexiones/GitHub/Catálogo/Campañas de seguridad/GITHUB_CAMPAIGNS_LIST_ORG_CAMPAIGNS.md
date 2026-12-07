@@ -3,15 +3,28 @@ tags:
   - composio
   - github-tool
 slug: "GITHUB_CAMPAIGNS_LIST_ORG_CAMPAIGNS"
-nombre: "List campaigns for an organization"
+nombre: "Campañas de seguridad de la organización"
 familia: "Campañas de seguridad"
 tipo: "lectura"
+bloque_recomendado:
+  - value
+bloque_compatible:
+  - value
+  - fields
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - list
+  - table
+  - chart
+  - timeline
 estado: "parcial"
 aliases:
-  - "Campañas de una organización"
+  - "Campañas de seguridad de la organización"
 ---
 
-# Campañas de una organización
+# Campañas de seguridad de la organización
 
 Tool `GITHUB_CAMPAIGNS_LIST_ORG_CAMPAIGNS` · lectura · Campañas de seguridad.
 
@@ -19,10 +32,12 @@ Parte de [[GitHub]].
 
 ## Ficha
 
-- **Estado**: parcial, pendiente de una organización con permisos
-- **Limitación**: La llamada a `github` devolvió 404. El endpoint requiere que el usuario autenticado sea propietario o security manager de la organización y que el token tenga el scope `security_events`; con la cuenta actual no hay una organización válida para probar.
-- **Alternativa**: Usar una organización propia con campañas de seguridad y un token con `security_events`.
+- **Tools**: `GITHUB_CAMPAIGNS_LIST_ORG_CAMPAIGNS`
+- **Familia**: Campañas de seguridad
+- **Bloques compatibles**: `value`, `fields`, `button`, `actions`, `form`
+- **Recomendado**: `value` cuando la API devuelva datos
+- **Limitaciones**: Devuelve `{"details": []}`: `SiberIA-Solutions` no tiene campañas de seguridad y la tool no incluye un total, así que no hay elementos con los que validar la plantilla. Requiere ser propietario o responsable de seguridad de la organización.
 
-## Pendiente
+Lista las campañas de seguridad de una organización con su estado y progreso.
 
-La tool existe y acepta `org`, `state`, `sort`, `direction`, `page` y `per_page`, pero no hay una respuesta reproducible con las credenciales actuales. Se deja sin bloque de ejemplo.
+Sin ejemplo: la organización no tiene campañas y la API devuelve `details` vacío.
