@@ -2,6 +2,18 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.31
+
+- 25 lecturas de **Despliegues y Pages** cerradas: 16 completadas con datos reales y 9 parciales con el motivo, trabajando sobre `PersonalBar`, el único repositorio con Pages y despliegues.
+- Pages publicado en `https://jaminsmoke.github.io/PersonalBar/` con `build_type: legacy`, HTTPS obligatorio y 404 propio; un único build, `built`, de 25 s sobre el commit `76c4019`.
+- 13 despliegues desde `gh-pages` lanzados por `github-pages[bot]`; el último es `6077340196` con un estado `success` (`17287123457`).
+- Entorno `github-pages` con bypass de administradores y política de ramas personalizada, y su clave pública real (`key_id` 3380204578043523366).
+- La búsqueda de código devuelve resultados del propio vault (`ComposioPluginVault/Inicio.md`).
+- Parciales: sin claves de despliegue ni reglas personalizadas, entorno sin secretos ni variables, DNS sin dominio propio, y 404 reales en build por id (los legacy no publican `id`), secreto de Codespaces de la organización y registros por clúster (solo Enterprise Cloud).
+- La familia queda con **16 completadas, 9 parciales** y 23 escrituras pendientes.
+- Verificado el render de `GITHUB_LIST_DEPLOYMENTS` con los despliegues reales y 0 errores.
+- Catálogo: 568 completadas, 247 parciales y 517 sin integrar; 798 bloques `composio` y 0 errores de YAML.
+
 ## 0.4.30
 
 - 27 lecturas de **Agentes y automatizaciones** cerradas: 1 completada y 26 parciales con el motivo. Es la familia que más lecturas tenía pendientes.
