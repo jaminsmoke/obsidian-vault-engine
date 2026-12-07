@@ -2,6 +2,17 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.48
+
+- Las 32 escrituras de **Usuarios y perfil**, separadas por riesgo: 15 **sociales y de gists** y 17 de **correos, secretos y acceso**. 8 destructivas (`> [!danger]`) y 24 con `> [!warning]`. No se ejecutó ninguna.
+- Social y gists: crear, editar, borrar y bifurcar gists; comentarios de gist; seguir y dejar de seguir por login y por node ID; y listas de usuarios (crear, editar, borrar y asignar elementos).
+- Correos, secretos y acceso: perfil y correo público, visibilidad del correo, alta y baja de correos y de cuentas sociales; secretos de Codespaces (crear o reemplazar, borrar y alcance por repositorio); restricciones de empuje por usuario en una rama protegida; token de registro de runners; creación de repositorio y desbloqueo de repositorio migrado.
+- Cuatro tools (`ADD_EMAIL_ADDRESS`, `DELETE_EMAIL_ADDRESS`, `ADD_SOCIAL_ACCOUNTS`, `DELETE_SOCIAL_ACCOUNTS`) solo aceptan listas y el formulario no puede enviar arrays: se documentan con `button` y la lista en `args`, con los dos destructivos en `variant: danger`. El resto usa `form`.
+- Los secretos nunca se escriben en la nota: las fichas explican que el valor y la clave van cifrados desde el panel de Composio.
+- Render verificado: formulario de perfil con 8 campos y botón de correo, 0 errores.
+- **Usuarios y perfil** queda sin fichas pendientes.
+- Catálogo: 838 completadas, 333 parciales y 162 sin integrar; 1.068 bloques `composio` y 0 errores de YAML.
+
 ## 0.4.47
 
 - Segunda tanda de **Pull requests** (15) y **Commits y git** (19): 34 escrituras con formulario, confirmación y aviso. 9 destructivas (`> [!danger]`) y 25 con `> [!warning]`. No se ejecutó ninguna.
