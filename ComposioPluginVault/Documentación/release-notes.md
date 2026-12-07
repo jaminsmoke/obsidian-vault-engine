@@ -2,6 +2,15 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.34
+
+- 24 escrituras de **Equipos y miembros** con formulario, confirmación y aviso: 16 destructivas y 8 con `> [!warning]`.
+- 17 lecturas de **API y utilidades** cerradas: 10 completadas y 7 parciales. Datos reales de la raíz de la API (33 endpoints), huellas SSH de GitHub, límite de GraphQL de 10 000 puntos, perfil `viewer`, topic `obsidian` con 790 estrellas y resolución de nodos por id.
+- Hallazgo práctico: los ids globales antiguos están obsoletos y la API devuelve el `next_global_id`; y `GITHUB_LOOKUP_GITHUB_RESOURCE` solo acepta la URL web, no la de la API.
+- Parciales: las seis de API insights exigen Enterprise Cloud y un tipo de actor de token, y el catálogo de modelos devuelve un cuerpo vacío que no se puede parsear.
+- Auditoría ejecutada sobre la instalación real: 14 de 14 fichas completadas siguen devolviendo datos y las parciales muestreadas siguen fallando por el motivo documentado, sin desfases. Los workflows de Release y CI están en `success` en las últimas seis etiquetas.
+- Catálogo: 658 completadas, 275 parciales y 399 sin integrar; 888 bloques `composio` y 0 errores de YAML.
+
 ## 0.4.33
 
 - 20 lecturas de **Equipos y miembros** cerradas: 7 completadas y 13 parciales con el motivo.

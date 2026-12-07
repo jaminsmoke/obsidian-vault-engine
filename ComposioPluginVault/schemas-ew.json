@@ -1,0 +1,524 @@
+[
+ {
+  "slug": "GITHUB_ADD_OR_UPDATE_TEAM_MEMBERSHIP_FOR_USER",
+  "name": "Add or update team membership for a user",
+  "req": [
+   "org",
+   "team_slug",
+   "username"
+  ],
+  "args": {
+   "org": {
+    "type": "string"
+   },
+   "role": {
+    "type": "string",
+    "enum": [
+     "member",
+     "maintainer"
+    ]
+   },
+   "username": {
+    "type": "string"
+   },
+   "team_slug": {
+    "type": "string"
+   }
+  }
+ },
+ {
+  "slug": "GITHUB_ADD_OR_UPDATE_TEAM_REPOSITORY_PERMISSIONS",
+  "name": "Add or update team repository permissions",
+  "req": [
+   "org",
+   "team_slug",
+   "owner",
+   "repo"
+  ],
+  "args": {
+   "org": {
+    "type": "string"
+   },
+   "repo": {
+    "type": "string"
+   },
+   "owner": {
+    "type": "string"
+   },
+   "team_slug": {
+    "type": "string"
+   },
+   "permission": {}
+  }
+ },
+ {
+  "slug": "GITHUB_ADD_TEAM_ACCESS_RESTRICTIONS",
+  "name": "Add team access restrictions",
+  "req": [
+   "owner",
+   "repo",
+   "branch",
+   "teams"
+  ],
+  "args": {
+   "repo": {
+    "type": "string"
+   },
+   "owner": {
+    "type": "string"
+   },
+   "teams": {
+    "type": "array"
+   },
+   "branch": {
+    "type": "string"
+   }
+  }
+ },
+ {
+  "slug": "GITHUB_ASSIGN_ORGANIZATION_ROLE_TO_TEAM",
+  "name": "Assign an organization role to a team",
+  "req": [
+   "org",
+   "team_slug",
+   "role_id"
+  ],
+  "args": {
+   "org": {
+    "type": "string"
+   },
+   "role_id": {
+    "type": "integer"
+   },
+   "team_slug": {
+    "type": "string"
+   }
+  }
+ },
+ {
+  "slug": "GITHUB_BLOCK_USER",
+  "name": "Block a user",
+  "req": [
+   "username"
+  ],
+  "args": {
+   "username": {
+    "type": "string"
+   }
+  }
+ },
+ {
+  "slug": "GITHUB_BLOCK_USER_FROM_ORGANIZATION",
+  "name": "Block a user from an organization",
+  "req": [
+   "org",
+   "username"
+  ],
+  "args": {
+   "org": {
+    "type": "string"
+   },
+   "username": {
+    "type": "string"
+   }
+  }
+ },
+ {
+  "slug": "GITHUB_CREATE_A_TEAM",
+  "name": "Create a team",
+  "req": [
+   "org",
+   "name"
+  ],
+  "args": {
+   "org": {
+    "type": "string"
+   },
+   "name": {
+    "type": "string"
+   },
+   "privacy": {
+    "type": "string",
+    "enum": [
+     "secret",
+     "closed"
+    ]
+   },
+   "permission": {
+    "type": "string",
+    "enum": [
+     "pull",
+     "push"
+    ]
+   },
+   "repo_names": {
+    "type": "array"
+   },
+   "description": {
+    "type": "string"
+   },
+   "maintainers": {
+    "type": "array"
+   },
+   "parent_team_id": {
+    "type": "integer"
+   },
+   "parent_team_slug": {
+    "type": "string"
+   },
+   "notification_setting": {
+    "type": "string",
+    "enum": [
+     "notifications_enabled",
+     "notifications_disabled"
+    ]
+   }
+  }
+ },
+ {
+  "slug": "GITHUB_DELETE_A_TEAM",
+  "name": "Delete a team",
+  "req": [
+   "org",
+   "team_slug"
+  ],
+  "args": {
+   "org": {
+    "type": "string"
+   },
+   "team_slug": {
+    "type": "string"
+   }
+  }
+ },
+ {
+  "slug": "GITHUB_ORGS_REMOVE_MEMBERSHIP_FOR_USER",
+  "name": "Remove organization membership for a user",
+  "req": [
+   "org",
+   "username"
+  ],
+  "args": {
+   "org": {
+    "type": "string"
+   },
+   "username": {
+    "type": "string"
+   }
+  }
+ },
+ {
+  "slug": "GITHUB_ORGS_SET_MEMBERSHIP_FOR_USER",
+  "name": "Set organization membership for a user",
+  "req": [
+   "org",
+   "username"
+  ],
+  "args": {
+   "org": {
+    "type": "string"
+   },
+   "role": {
+    "type": "string",
+    "enum": [
+     "admin",
+     "member"
+    ]
+   },
+   "username": {
+    "type": "string"
+   }
+  }
+ },
+ {
+  "slug": "GITHUB_ORGS_SET_PUBLIC_MEMBERSHIP_FOR_AUTHENTICATED_USER",
+  "name": "Set public organization membership for the authenticated user",
+  "req": [
+   "org",
+   "username"
+  ],
+  "args": {
+   "org": {
+    "type": "string"
+   },
+   "username": {
+    "type": "string"
+   }
+  }
+ },
+ {
+  "slug": "GITHUB_ORGS_UPDATE_MEMBERSHIP_FOR_AUTHENTICATED_USER",
+  "name": "Update an organization membership for the authenticated user",
+  "req": [
+   "org",
+   "state"
+  ],
+  "args": {
+   "org": {
+    "type": "string"
+   },
+   "state": {
+    "type": "string"
+   }
+  }
+ },
+ {
+  "slug": "GITHUB_REMOVE_A_REPOSITORY_FROM_A_TEAM",
+  "name": "Remove a repository from a team",
+  "req": [
+   "org",
+   "team_slug",
+   "owner",
+   "repo"
+  ],
+  "args": {
+   "org": {
+    "type": "string"
+   },
+   "repo": {
+    "type": "string"
+   },
+   "owner": {
+    "type": "string"
+   },
+   "team_slug": {
+    "type": "string"
+   }
+  }
+ },
+ {
+  "slug": "GITHUB_REMOVE_ALL_ORGANIZATION_ROLES_FOR_A_TEAM",
+  "name": "Remove all organization roles for a team",
+  "req": [
+   "org",
+   "team_slug"
+  ],
+  "args": {
+   "org": {
+    "type": "string"
+   },
+   "team_slug": {
+    "type": "string"
+   }
+  }
+ },
+ {
+  "slug": "GITHUB_REMOVE_AN_ORGANIZATION_MEMBER",
+  "name": "Remove an organization member",
+  "req": [
+   "org",
+   "username"
+  ],
+  "args": {
+   "org": {
+    "type": "string"
+   },
+   "username": {
+    "type": "string"
+   }
+  }
+ },
+ {
+  "slug": "GITHUB_REMOVE_AN_ORGANIZATION_ROLE_FROM_A_TEAM",
+  "name": "Remove an organization role from a team",
+  "req": [
+   "org",
+   "team_slug",
+   "role_id"
+  ],
+  "args": {
+   "org": {
+    "type": "string"
+   },
+   "role_id": {
+    "type": "integer"
+   },
+   "team_slug": {
+    "type": "string"
+   }
+  }
+ },
+ {
+  "slug": "GITHUB_REMOVE_PUBLIC_ORG_MEMBERSHIP",
+  "name": "Remove public org membership",
+  "req": [
+   "org",
+   "username"
+  ],
+  "args": {
+   "org": {
+    "type": "string"
+   },
+   "username": {
+    "type": "string"
+   }
+  }
+ },
+ {
+  "slug": "GITHUB_REMOVE_TEAM_ACCESS_RESTRICTIONS",
+  "name": "Remove team access restrictions",
+  "req": [
+   "owner",
+   "repo",
+   "branch",
+   "teams"
+  ],
+  "args": {
+   "repo": {
+    "type": "string"
+   },
+   "owner": {
+    "type": "string"
+   },
+   "teams": {
+    "type": "array"
+   },
+   "branch": {
+    "type": "string"
+   }
+  }
+ },
+ {
+  "slug": "GITHUB_REMOVE_TEAM_MEMBERSHIP",
+  "name": "Remove team membership",
+  "req": [
+   "org",
+   "team_slug",
+   "username"
+  ],
+  "args": {
+   "org": {
+    "type": "string"
+   },
+   "username": {
+    "type": "string"
+   },
+   "team_slug": {
+    "type": "string"
+   }
+  }
+ },
+ {
+  "slug": "GITHUB_REMOVE_TEAM_MEMBERSHIP_FOR_A_USER",
+  "name": "Remove team membership for a user",
+  "req": [
+   "org",
+   "team_slug",
+   "username"
+  ],
+  "args": {
+   "org": {
+    "type": "string"
+   },
+   "username": {
+    "type": "string"
+   },
+   "team_slug": {
+    "type": "string"
+   }
+  }
+ },
+ {
+  "slug": "GITHUB_SET_TEAM_ACCESS_RESTRICTIONS",
+  "name": "Set team access restrictions",
+  "req": [
+   "owner",
+   "repo",
+   "branch",
+   "teams"
+  ],
+  "args": {
+   "repo": {
+    "type": "string"
+   },
+   "owner": {
+    "type": "string"
+   },
+   "teams": {
+    "type": "array"
+   },
+   "branch": {
+    "type": "string"
+   }
+  }
+ },
+ {
+  "slug": "GITHUB_UNBLOCK_A_USER",
+  "name": "Unblock a user",
+  "req": [
+   "username"
+  ],
+  "args": {
+   "username": {
+    "type": "string"
+   }
+  }
+ },
+ {
+  "slug": "GITHUB_UNBLOCK_USER_FROM_ORGANIZATION",
+  "name": "Unblock a user from an organization",
+  "req": [
+   "org",
+   "username"
+  ],
+  "args": {
+   "org": {
+    "type": "string"
+   },
+   "username": {
+    "type": "string"
+   }
+  }
+ },
+ {
+  "slug": "GITHUB_UPDATE_A_TEAM",
+  "name": "Update a team",
+  "req": [
+   "org",
+   "team_slug"
+  ],
+  "args": {
+   "org": {
+    "type": "string"
+   },
+   "name": {
+    "type": "string"
+   },
+   "privacy": {
+    "type": "string",
+    "enum": [
+     "secret",
+     "closed",
+     "public"
+    ]
+   },
+   "team_slug": {
+    "type": "string"
+   },
+   "permission": {
+    "type": "string",
+    "enum": [
+     "pull",
+     "push",
+     "admin"
+    ]
+   },
+   "description": {
+    "type": "string"
+   },
+   "parent_team_id": {
+    "type": "integer"
+   },
+   "parent_team_slug": {
+    "type": "string"
+   },
+   "notification_setting": {
+    "type": "string",
+    "enum": [
+     "notifications_enabled",
+     "notifications_disabled"
+    ]
+   }
+  }
+ }
+]
