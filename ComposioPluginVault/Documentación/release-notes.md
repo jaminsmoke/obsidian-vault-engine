@@ -2,6 +2,17 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.58
+
+- Las 16 escrituras de **Apps y tokens**, con la autenticación explicada ficha a ficha en un bloque `> [!info] Autenticación`. 4 destructivas (`> [!danger]`) y 12 con `> [!warning]`. No se ejecutó ninguna.
+- **Apps**: crear una App desde un manifiesto, acotar un token a repositorios y permisos, rotar un token OAuth, revocar un token o la concesión completa, revocar el token de instalación y añadir o quitar repositorios de una instalación.
+- **Ramas protegidas**: permitir Apps, reemplazar la lista, vaciarla y quitar todas las restricciones de empuje (usuarios, equipos y Apps a la vez).
+- **Tokens finos**: revisar una solicitud de PAT, revisar varias en lote y revocar el acceso de varios PAT a la organización.
+- Tres mecanismos de autenticación, dicho en cada ficha: **JWT firmado con la clave privada** (con `exp` a menos de 10 minutos) para las de App, **Basic con client ID y secret** para las de OAuth, e **installation token** `ghs_…` para la instalación. El token OAuth del plugin responde 401/403 en todas ellas.
+- La única sin credenciales previas es la que cierra el flujo de manifiesto, que recibe un `code` temporal.
+- Catálogo: 963 completadas, 333 parciales y 36 sin integrar; 1.193 bloques `composio` y 0 errores de YAML.
+- Queda una sola familia: **Actions** (36), con runners alojados, registros de artefactos y el resto de políticas.
+
 ## 0.4.57
 
 - 17 escrituras de **restricciones de interacción y políticas de Actions**: 7 de límites de interacción (organización, repositorio, tus repos públicos y por usuario con GraphQL) y 10 de política (acciones permitidas, permisos del token, permisos de Actions, acceso a workflows externos y repositorios habilitados). Todas con `> [!warning]`. No se ejecutó ninguna.
