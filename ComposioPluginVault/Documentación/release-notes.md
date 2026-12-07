@@ -2,6 +2,16 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.35
+
+- 14 lecturas de **Paquetes** cerradas: 0 completadas y 14 parciales con el motivo exacto.
+- El motivo es único y accionable: la conexión de GitHub de Composio tiene los scopes `gist`, `project`, `read:org`, `repo` y `workflow`, y **falta `read:packages`**, así que todos los listados responden 403 «You need at least read:packages scope to list packages» y las consultas de paquete concreto acaban en «Package not found».
+- `GITHUB_AUTH_USER_DOCKER_CONFLICT_PACKAGES_LIST` sigue documentada como parcial por partida doble: además del scope, el endpoint de conflicto de Docker está retirado desde el 24 de febrero de 2025.
+- `GITHUB_PRIVATE_REGISTRIES_GET_ORG_PRIVATE_REGISTRY` responde 403 porque exige administración de la organización o permiso explícito sobre registros privados.
+- Para completar la familia basta con añadir `read:packages` a la conexión; las fichas dicen qué bloque usar (`fields`) una vez que el scope esté presente.
+- Paquetes queda con **0 completadas, 14 parciales** y 13 escrituras pendientes.
+- Catálogo: 658 completadas, 289 parciales y 385 sin integrar; 888 bloques `composio` y 0 errores de YAML.
+
 ## 0.4.34
 
 - 24 escrituras de **Equipos y miembros** con formulario, confirmación y aviso: 16 destructivas y 8 con `> [!warning]`.
