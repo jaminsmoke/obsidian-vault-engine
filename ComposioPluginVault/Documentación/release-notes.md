@@ -2,6 +2,11 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.81
+
+- **Insertar bloque también en fichas parciales**: una ficha documentada pero sin verificar ya ofrece su desplegable de bloques, con el aviso «Ficha sin verificar: el bloque puede fallar al ejecutarse». Antes solo se podía insertar desde fichas completadas.
+- El panel solo deja de ofrecer el bloque cuando **no hay ficha**; ahí el aviso pasa a decir que falta documentarla.
+
 ## 0.4.80
 
 - **El grupo «No soportadas» pasa a llamarse «No probadas»**: ahí caen las que tienen ficha en parcial y las deprecadas, no solo las que no existen. «No soportadas» daba a entender que no había nada que usar, y sí lo hay: están documentadas, solo que sin respuesta verificada.

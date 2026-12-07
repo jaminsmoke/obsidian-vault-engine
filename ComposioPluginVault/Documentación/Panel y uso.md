@@ -74,7 +74,7 @@ Las secciones de lectura y escritura solo listan tools con ficha **completada** 
 
 ## Insertar un bloque desde el panel
 
-Al abrir una tool soportada, debajo de **Ejecutar** aparece **Insertar bloque**:
+Al abrir una tool con ficha, debajo de **Ejecutar** aparece **Insertar bloque**. En las fichas **sin verificar** (parciales) también está disponible, con un aviso de que el bloque puede fallar al ejecutarse:
 
 1. Elige el tipo de bloque en el desplegable.
 2. Pulsa **Insertar** con una nota abierta.

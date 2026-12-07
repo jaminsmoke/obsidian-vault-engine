@@ -552,12 +552,10 @@ export class ComposioView extends ItemView {
 
     const insertRow = detail.createDiv({ cls: "composio-insert" });
     const entry = lookupEntry(this.catalog, tool);
-    if (!entry || !isSupported(entry)) {
+    if (!entry) {
       insertRow.createSpan({
         cls: "composio-hint",
-        text: entry
-          ? "Ficha en parcial: todavía no se puede insertar."
-          : "Sin ficha: herramienta sin documentar todavía.",
+        text: "Sin ficha: herramienta sin documentar todavía.",
       });
     } else {
       insertRow.createEl("label", { text: "Insertar bloque", cls: "composio-insert-label" });
@@ -567,6 +565,12 @@ export class ComposioView extends ItemView {
       }
       const insert = insertRow.createEl("button", { text: "Insertar" });
       insert.onclick = () => void this.insertBlock(tool, entry, select.value);
+      if (!isSupported(entry)) {
+        insertRow.createSpan({
+          cls: "composio-hint",
+          text: "Ficha sin verificar: el bloque puede fallar al ejecutarse.",
+        });
+      }
     }
 
     const resultHead = detail.createDiv({ cls: "composio-result-head" });
