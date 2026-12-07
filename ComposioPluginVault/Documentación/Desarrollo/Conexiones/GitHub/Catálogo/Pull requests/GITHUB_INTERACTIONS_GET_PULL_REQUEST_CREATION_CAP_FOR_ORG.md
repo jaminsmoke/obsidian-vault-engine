@@ -2,7 +2,7 @@
 tags:
   - composio
   - github-tool
-slug: "Get pull request creation cap for an org"
+slug: "GITHUB_INTERACTIONS_GET_PULL_REQUEST_CREATION_CAP_FOR_ORG"
 nombre: "Get Pull Request Creation Cap For An Org"
 familia: "Pull requests"
 tipo: "lectura"
@@ -13,7 +13,7 @@ aliases:
 
 # Límite de creación de PRs de una organización
 
-Tool `Get pull request creation cap for an org` · lectura · Pull requests.
+Tool `GITHUB_INTERACTIONS_GET_PULL_REQUEST_CREATION_CAP_FOR_ORG` · lectura · Pull requests.
 
 Parte de [[GitHub]].
 

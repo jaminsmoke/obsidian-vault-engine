@@ -2,6 +2,15 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.61
+
+- **Cero fichas sin integrar, comprobado contra el catálogo vivo**: `client.listTools()` devuelve 1.332 tools y el catálogo tiene 1.332 fichas con el mismo conjunto de slugs.
+- Siete fichas de Pull requests llevaban un nombre legible en el campo `slug` en lugar del slug de la tool, así que no emparejaban con ninguna y aparecían como pendientes. Corregidos el slug y el `Tool` del cuerpo.
+- **3 lecturas más pasan a completado**: pilas de pull requests (lista vacía), límite de PRs abiertos (respuesta con datos, `enabled: false`) y excepciones al límite (lista vacía).
+- Las otras cuatro de ese grupo siguen en parcial con motivo comprobado: la pila 1 no existe, el límite de organización exige administración y la rama de prueba no tiene protección clásica.
+- Nota sobre el recuento: la cifra de 147 sin integrar que aparece en las notas de la 0.4.50 es el estado de aquel momento, no el actual.
+- Catálogo: **1.016 completadas, 316 parciales y 0 sin integrar**; 1.246 bloques `composio` y 0 errores de YAML.
+
 ## 0.4.60
 
 - **Auditoría de las 333 parciales** con llamadas reales, no solo releyendo el motivo anterior. Resultado en `Catálogo/Auditoría de parciales.md`, con el criterio de estado y la tabla por causa.

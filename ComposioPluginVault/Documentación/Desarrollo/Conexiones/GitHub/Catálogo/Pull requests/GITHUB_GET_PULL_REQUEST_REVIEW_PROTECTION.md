@@ -2,7 +2,7 @@
 tags:
   - composio
   - github-tool
-slug: "Get pull request review protection"
+slug: "GITHUB_GET_PULL_REQUEST_REVIEW_PROTECTION"
 nombre: "Get Pull Request Review Protection"
 familia: "Pull requests"
 tipo: "lectura"
@@ -13,7 +13,7 @@ aliases:
 
 # Protección de reviews de una rama
 
-Tool `Get pull request review protection` · lectura · Pull requests.
+Tool `GITHUB_GET_PULL_REQUEST_REVIEW_PROTECTION` · lectura · Pull requests.
 
 Parte de [[GitHub]].
 

@@ -2,7 +2,7 @@
 tags:
   - composio
   - github-tool
-slug: "Get merge async result"
+slug: "GITHUB_PULLS_GET_MERGE_ASYNC_RESULT"
 nombre: "Get Merge Async Result"
 familia: "Pull requests"
 tipo: "lectura"
@@ -13,7 +13,7 @@ aliases:
 
 # Resultado de una fusión asíncrona
 
-Tool `Get merge async result` · lectura · Pull requests.
+Tool `GITHUB_PULLS_GET_MERGE_ASYNC_RESULT` · lectura · Pull requests.
 
 Parte de [[GitHub]].
 

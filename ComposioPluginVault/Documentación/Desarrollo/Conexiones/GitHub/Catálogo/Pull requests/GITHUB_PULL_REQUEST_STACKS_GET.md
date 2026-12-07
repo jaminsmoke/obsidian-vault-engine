@@ -2,7 +2,7 @@
 tags:
   - composio
   - github-tool
-slug: "Get pull request stack"
+slug: "GITHUB_PULL_REQUEST_STACKS_GET"
 nombre: "Get Pull Request Stack"
 familia: "Pull requests"
 tipo: "lectura"
@@ -13,7 +13,7 @@ aliases:
 
 # Detalle de un stack de pull requests
 
-Tool `Get pull request stack` · lectura · Pull requests.
+Tool `GITHUB_PULL_REQUEST_STACKS_GET` · lectura · Pull requests.
 
 Parte de [[GitHub]].
 
