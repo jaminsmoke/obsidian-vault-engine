@@ -74,7 +74,9 @@ Tercera ronda: repositorio privado con un entorno `produccion`, un secreto y una
 
 ## Por qué no se pueden añadir scopes
 
-La conexión de GitHub es una app OAuth **gestionada por Composio** (`is_composio_managed: true`, `managed_app_id: ma_-ZW-azT13zAd`) y sus scopes están fijados en el servidor de Composio: `repo, user, gist, notifications, project, workflow, codespace`. El toolkit solo ofrece `OAUTH2`, sin alternativa de token propio, así que ni `admin:org` ni `read:packages` ni `delete_repo` se pueden añadir desde aquí. Para cubrir esos grupos haría falta una app OAuth propia y una configuración de autenticación personalizada en Composio.
+La conexión de GitHub es una app OAuth **gestionada por Composio** (`is_composio_managed: true`, `managed_app_id: ma_-ZW-azT13zAd`) y sus scopes están fijados en el servidor de Composio: `repo, user, gist, notifications, project, workflow, codespace`. El toolkit solo ofrece `OAUTH2`, sin alternativa de token propio, así que ni `admin:org` ni `read:packages` ni `delete_repo` se pueden añadir desde aquí. Para cubrir esos grupos haría falta una app OAuth propia y una configuración de autenticación personalizada en Composio: el toolkit admite `client_id`, `client_secret` y un campo `scopes` libre.
+
+**Comprobación del diagnóstico.** Ampliando el token de `gh` con `admin:org` y `read:packages`, los mismos endpoints que el conector devuelve en 403 responden 200: `orgs/SiberIA-Solutions/actions/permissions` → `enabled_repositories: all`, `allowed_actions: all`; runners `0`; secretos `0`; asientos de Copilot `0`; paquetes `1`. La cuenta puede, el conector no. Los webhooks de organización necesitan además `admin:org_hook`, un tercer scope.
 
 ## El techo de los 403 de organización
 

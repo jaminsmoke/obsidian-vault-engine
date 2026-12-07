@@ -2,6 +2,12 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.67
+
+- **Diagnóstico de permisos confirmado**: con `admin:org` y `read:packages` en el token de `gh`, los endpoints que el conector devuelve en 403 responden 200 (`actions/permissions`, runners, secretos, Copilot, paquetes). La cuenta tiene permisos; lo que falta son los scopes de la app OAuth gestionada por Composio.
+- Documentado que los webhooks de organización piden un tercer scope, `admin:org_hook`.
+- Aclarado en la auditoría que el toolkit admite una configuración OAuth propia con `scopes` libre: es la vía para cubrir los grupos bloqueados.
+
 ## 0.4.66
 
 - **3 lecturas más pasan a completado**: issue padre de un sub-issue en sus dos variantes (`parent_issue` envuelto y el objeto directo) y sugerencias de un issue, que devuelven `details: []` cuando no las hay.
