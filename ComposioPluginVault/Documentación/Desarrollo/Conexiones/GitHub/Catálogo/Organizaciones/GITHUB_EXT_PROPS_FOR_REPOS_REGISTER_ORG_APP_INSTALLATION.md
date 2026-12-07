@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Register an app installation for external custom properties"
 ---
 
 # Register an app installation for external custom properties

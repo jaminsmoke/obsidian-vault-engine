@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Get the weekly commit activity"
 ---
 
 # Get the weekly commit activity

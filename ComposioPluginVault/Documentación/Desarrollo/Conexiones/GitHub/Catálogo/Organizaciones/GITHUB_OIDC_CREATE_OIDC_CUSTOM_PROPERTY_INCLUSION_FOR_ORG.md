@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Create an OIDC custom property inclusion for an organization"
 ---
 
 # Create an OIDC custom property inclusion for an organization

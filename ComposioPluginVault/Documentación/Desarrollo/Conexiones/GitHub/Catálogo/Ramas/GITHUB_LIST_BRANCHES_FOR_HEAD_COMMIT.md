@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "List branches for head commit"
 ---
 
 # List branches for head commit

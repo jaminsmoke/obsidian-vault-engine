@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Delete an organization variable"
 ---
 
 # Delete an organization variable

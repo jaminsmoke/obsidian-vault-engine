@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Remove selected repo from org secret"
 ---
 
 # Remove selected repo from org secret

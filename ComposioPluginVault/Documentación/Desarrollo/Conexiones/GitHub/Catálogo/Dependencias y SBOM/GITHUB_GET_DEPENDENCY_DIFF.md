@@ -38,6 +38,9 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields` con el primer cambio y su manifiesto
 - **Limitaciones**: `basehead` va como `base...head`. De `72b4182` a `aeed19e` en `PersonalBar` devuelve 185 cambios, todos `added`: 180 de Maven en `settings.gradle.kts`, 4 de GitHub Actions en `.github/workflows/release.yml` y 1 de pip en `requirements-docs.txt`, sin vulnerabilidades asociadas. Comparar un commit consigo mismo devuelve `dependency_changes: []`.
 
+> [!note] Respuesta verificada
+> basehead va como base...head.
+
 Compara el grafo de dependencias entre dos referencias de un repositorio.
 
 Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.

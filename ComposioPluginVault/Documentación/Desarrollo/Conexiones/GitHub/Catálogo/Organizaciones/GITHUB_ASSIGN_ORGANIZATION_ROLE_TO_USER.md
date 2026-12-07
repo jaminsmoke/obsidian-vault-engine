@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Assign an organization role to a user"
 ---
 
 # Assign an organization role to a user

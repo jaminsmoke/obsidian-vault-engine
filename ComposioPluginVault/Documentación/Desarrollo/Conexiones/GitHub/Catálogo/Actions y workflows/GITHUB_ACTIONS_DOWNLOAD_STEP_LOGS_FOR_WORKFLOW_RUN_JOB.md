@@ -38,6 +38,9 @@ Parte de [[GitHub]].
 - **Recomendado**: `value` con el dato principal
 - **Limitaciones**: La respuesta no trae el texto del log sino `file.s3url`, una URL firmada de Cloudflare R2 que caduca en una hora. `job_id` y `run_id` viajan como texto: si se envían como número, Composio responde 400 `Input should be a valid string`.
 
+> [!note] Respuesta verificada
+> La respuesta no trae el texto del log sino file.s3url, una URL firmada de Cloudflare R2 que caduca en una hora.
+
 Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio

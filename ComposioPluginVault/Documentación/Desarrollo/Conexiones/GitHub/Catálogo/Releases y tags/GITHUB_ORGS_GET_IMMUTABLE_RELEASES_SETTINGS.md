@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Get immutable releases settings for an organization"
 ---
 
 # Get immutable releases settings for an organization

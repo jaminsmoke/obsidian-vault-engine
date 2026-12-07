@@ -38,6 +38,9 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields` con la cabecera y el primer paquete
 - **Limitaciones**: Devuelve el documento SPDX dentro de `sbom`: 196 paquetes y 908 relaciones en `SPDX-2.3`, con creadores `protobom`, `GitHub Dependency Graph Gradle Plugin` y `dependabot`. Las licencias Maven llegan casi siempre en `null`; la primera entrada, `mkdocs-material` 9.7.7, sí trae `MIT`.
 
+> [!note] Respuesta verificada
+> Devuelve el documento SPDX dentro de sbom: 196 paquetes y 908 relaciones en SPDX-2.3, con creadores protobom, GitHub Dependency Graph Gradle Plugin y dependabot.
+
 Exporta el SBOM del repositorio en formato SPDX sin pasar por un informe previo.
 
 Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.

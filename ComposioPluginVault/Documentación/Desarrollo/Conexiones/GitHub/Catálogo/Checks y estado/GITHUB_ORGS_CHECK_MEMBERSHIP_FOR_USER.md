@@ -38,6 +38,9 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields` con los datos de la respuesta
 - **Limitaciones**: Responde 204 sin cuerpo cuando la cuenta es miembro; la tool lo resume en un texto fijo.
 
+> [!note] Respuesta verificada
+> Responde 204 sin cuerpo cuando la cuenta es miembro; la tool lo resume en un texto fijo.
+
 Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio

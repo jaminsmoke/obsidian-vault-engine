@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Manage custom properties for org repos"
 ---
 
 # Manage custom properties for org repos

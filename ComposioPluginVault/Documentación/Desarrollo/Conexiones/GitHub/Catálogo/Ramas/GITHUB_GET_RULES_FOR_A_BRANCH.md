@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Get rules for a branch"
 ---
 
 # Get rules for a branch

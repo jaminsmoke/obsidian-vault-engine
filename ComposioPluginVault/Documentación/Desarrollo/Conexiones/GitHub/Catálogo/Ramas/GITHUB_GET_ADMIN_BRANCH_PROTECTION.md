@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Get admin branch protection"
 ---
 
 # Get admin branch protection
@@ -31,6 +33,9 @@ Tool `GITHUB_GET_ADMIN_BRANCH_PROTECTION` · lectura · Ramas.
 - **Bloques compatibles**: `form`, `value`, `fields`
 - **Recomendado**: `form` para indicar la rama protegida
 - **Limitaciones**: solo funciona con protección clásica de rama. Si la rama no está protegida o faltan permisos de administración, GitHub responde `404`.
+
+> [!note] Respuesta verificada
+> solo funciona con protección clásica de rama.
 
 ## Consulta
 

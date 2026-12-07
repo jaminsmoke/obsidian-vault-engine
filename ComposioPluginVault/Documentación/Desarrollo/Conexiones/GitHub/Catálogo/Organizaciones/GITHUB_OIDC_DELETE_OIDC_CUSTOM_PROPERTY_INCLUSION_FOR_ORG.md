@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Delete an OIDC custom property inclusion for an organization"
 ---
 
 # Delete an OIDC custom property inclusion for an organization

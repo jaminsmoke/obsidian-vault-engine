@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Create or update a custom property for an organization"
 ---
 
 # Create or update a custom property for an organization

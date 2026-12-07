@@ -38,6 +38,9 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields` con los datos principales
 - **Limitaciones**: El `sarif_id` procede de un análisis real (`52f192b8-…`); un id inventado devuelve 404.
 
+> [!note] Respuesta verificada
+> El sarif_id procede de un análisis real (52f192b8-…); un id inventado devuelve 404.
+
 Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
 
 Estado de la subida SARIF del último análisis de `jaminsmoke/PersonalBar`:

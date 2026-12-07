@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Configure OIDC subject claim template"
 ---
 
 # Configure OIDC subject claim template

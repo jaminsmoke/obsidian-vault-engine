@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Remove all external custom property values for a property across all organization repositories"
 ---
 
 # Remove all external custom property values for a property across all organization repositories

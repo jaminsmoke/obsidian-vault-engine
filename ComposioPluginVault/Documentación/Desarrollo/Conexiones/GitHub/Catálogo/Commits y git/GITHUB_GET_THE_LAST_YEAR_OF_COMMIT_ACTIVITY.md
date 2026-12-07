@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Get the last year of commit activity"
 ---
 
 # Get the last year of commit activity

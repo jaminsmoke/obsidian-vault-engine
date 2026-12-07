@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Add selected repository to an organization variable"
 ---
 
 # Add selected repository to an organization variable

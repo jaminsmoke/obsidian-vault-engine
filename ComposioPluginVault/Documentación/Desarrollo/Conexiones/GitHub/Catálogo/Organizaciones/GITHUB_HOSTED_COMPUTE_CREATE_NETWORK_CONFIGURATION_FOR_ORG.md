@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Create a hosted compute network configuration for an organization"
 ---
 
 # Create a hosted compute network configuration for an organization

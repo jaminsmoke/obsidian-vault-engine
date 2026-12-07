@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Create an organization repository ruleset"
 ---
 
 # Create an organization repository ruleset

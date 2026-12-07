@@ -38,6 +38,9 @@ Parte de [[GitHub]].
 - **Recomendado**: `table` con las columnas clave
 - **Limitaciones**: Necesita un `alert_number` real; la alerta 1 de `PersonalComander` devuelve una instancia con archivo y línea.
 
+> [!note] Respuesta verificada
+> Necesita un alert_number real; la alerta 1 de PersonalComander devuelve una instancia con archivo y línea.
+
 Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
 
 Ubicaciones de la alerta 1 de `jaminsmoke/PersonalComander`:

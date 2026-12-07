@@ -38,6 +38,9 @@ Parte de [[GitHub]].
 - **Recomendado**: `value` con el dato principal
 - **Limitaciones**: Solo aplica a repositorios internos o privados: en uno público GitHub responde 422 `Access policy only applies to internal and private repositories`. `access_level: none` bloquea cualquier acción externa.
 
+> [!note] Respuesta verificada
+> Solo aplica a repositorios internos o privados: en uno público GitHub responde 422 Access policy only applies to internal and private repositories.
+
 Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio

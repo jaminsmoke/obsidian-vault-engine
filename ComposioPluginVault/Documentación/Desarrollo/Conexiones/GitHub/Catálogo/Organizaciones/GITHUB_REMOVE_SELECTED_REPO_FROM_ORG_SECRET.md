@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Remove selected repository from an organization secret"
 ---
 
 # Remove selected repository from an organization secret

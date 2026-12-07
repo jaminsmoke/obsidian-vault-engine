@@ -38,6 +38,9 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields` con estado, motivo y fecha
 - **Limitaciones**: `thread_id` es obligatorio y se obtiene de `notifications[].id`. Devuelve 404 si el hilo no existe o no tienes acceso.
 
+> [!note] Respuesta verificada
+> thread_id es obligatorio y se obtiene de notifications[].id.
+
 Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
 
 ## Suscripción del hilo

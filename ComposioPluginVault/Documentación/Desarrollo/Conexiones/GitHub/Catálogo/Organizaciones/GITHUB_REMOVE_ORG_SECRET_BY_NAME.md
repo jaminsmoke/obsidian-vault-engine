@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Remove org secret by name"
 ---
 
 # Remove org secret by name

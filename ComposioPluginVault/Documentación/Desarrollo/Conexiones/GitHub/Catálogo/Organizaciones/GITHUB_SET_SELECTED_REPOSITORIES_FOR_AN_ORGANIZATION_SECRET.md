@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Set selected repositories for an organization secret"
 ---
 
 # Set selected repositories for an organization secret

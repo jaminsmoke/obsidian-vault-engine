@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Add repo to org secret with selected access"
 ---
 
 # Add repo to org secret with selected access

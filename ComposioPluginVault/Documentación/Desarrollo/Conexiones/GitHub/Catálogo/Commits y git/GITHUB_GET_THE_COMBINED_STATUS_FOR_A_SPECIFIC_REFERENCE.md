@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Get the combined status for a specific reference"
 ---
 
 # Get the combined status for a specific reference

@@ -38,6 +38,9 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields` con los datos principales
 - **Limitaciones**: El repositorio no tiene runners propios; GitHub devuelve un objeto genérico (`GitHub Actions 1`, `offline`, `version: null`) en vez de un 404, y la lista de runners confirma `total_count: 0`.
 
+> [!note] Respuesta verificada
+> El repositorio no tiene runners propios; GitHub devuelve un objeto genérico (GitHub Actions 1, offline, version: null) en vez de un 404, y la lista de runners confirma total_count: 0.
+
 Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio

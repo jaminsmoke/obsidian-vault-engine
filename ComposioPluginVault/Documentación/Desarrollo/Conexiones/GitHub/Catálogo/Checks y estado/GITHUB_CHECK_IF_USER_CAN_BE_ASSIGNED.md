@@ -38,6 +38,9 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields` con los datos de la respuesta
 - **Limitaciones**: El endpoint responde 204 sin cuerpo, así que la tool devuelve un texto fijo de éxito.
 
+> [!note] Respuesta verificada
+> El endpoint responde 204 sin cuerpo, así que la tool devuelve un texto fijo de éxito.
+
 Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio

@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Get apps with access to the protected branch"
 ---
 
 # Get apps with access to the protected branch

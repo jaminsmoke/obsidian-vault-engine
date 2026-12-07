@@ -38,6 +38,9 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields` con los datos de la respuesta
 - **Limitaciones**: Devuelve los 33 endpoints de la API REST con sus plantillas de URL; sirve para descubrir rutas sin documentación.
 
+> [!note] Respuesta verificada
+> Devuelve los 33 endpoints de la API REST con sus plantillas de URL; sirve para descubrir rutas sin documentación.
+
 Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio

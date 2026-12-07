@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "GitHub GraphQL Search"
 ---
 
 # GitHub GraphQL Search

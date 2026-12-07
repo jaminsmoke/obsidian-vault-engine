@@ -38,6 +38,9 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields` con la URL y el tipo de contenido
 - **Limitaciones**: Devuelve solo la configuración del webhook: URL, `content_type` (`form`), `insecure_ssl` (`0`) y el secreto enmascarado como `********`. La URL real apunta a un flujo de n8n con el repositorio en la query.
 
+> [!note] Respuesta verificada
+> Devuelve solo la configuración del webhook: URL, content_type (form), insecure_ssl (0) y el secreto enmascarado como ********.
+
 Lee solo la configuración de entrega de un webhook de repositorio.
 
 Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.

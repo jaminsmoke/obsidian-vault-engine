@@ -38,6 +38,9 @@ Parte de [[GitHub]].
 - **Recomendado**: `table` con las columnas clave
 - **Limitaciones**: Requiere secret scanning; `aula-kanban` lo tiene habilitado y devuelve 0 alertas, y los repositorios privados responden 404.
 
+> [!note] Respuesta verificada
+> Requiere secret scanning; aula-kanban lo tiene habilitado y devuelve 0 alertas, y los repositorios privados responden 404.
+
 Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
 
 Alertas de secret scanning en `jaminsmoke/aula-kanban`:

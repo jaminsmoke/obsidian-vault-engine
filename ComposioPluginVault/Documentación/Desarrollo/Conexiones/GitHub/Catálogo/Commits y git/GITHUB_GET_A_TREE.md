@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "List repository files and directories"
 ---
 
 # List repository files and directories

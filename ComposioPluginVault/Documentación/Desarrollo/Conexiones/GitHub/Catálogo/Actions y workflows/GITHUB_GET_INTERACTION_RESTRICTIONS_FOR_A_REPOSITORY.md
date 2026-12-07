@@ -38,6 +38,9 @@ Parte de [[GitHub]].
 - **Recomendado**: `value` con el dato principal
 - **Limitaciones**: Este endpoint solo funciona en repositorios públicos: en uno privado responde 405 `Interaction limits are not available for private repositories`. Sin restricciones activas devuelve cuerpo vacío, así que el bloque se ve en blanco.
 
+> [!note] Respuesta verificada
+> Este endpoint solo funciona en repositorios públicos: en uno privado responde 405 Interaction limits are not available for private repositories.
+
 Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio

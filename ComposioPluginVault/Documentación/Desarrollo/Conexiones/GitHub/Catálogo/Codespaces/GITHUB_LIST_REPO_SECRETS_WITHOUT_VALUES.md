@@ -38,6 +38,9 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields` con el total de secretos
 - **Limitaciones**: El repositorio no tiene secretos de Codespaces, así que `secrets` llega vacío con `total_count: 0`. La tool nunca devuelve los valores, solo nombres y fechas de creación y actualización.
 
+> [!note] Respuesta verificada
+> El repositorio no tiene secretos de Codespaces, así que secrets llega vacío con total_count: 0.
+
 Lista los nombres y fechas de los secretos de Codespaces del repositorio, sin sus valores.
 
 Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.

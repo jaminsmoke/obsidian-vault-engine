@@ -38,6 +38,9 @@ Parte de [[GitHub]].
 - **Recomendado**: `table` sobre `licenses`
 - **Limitaciones**: Solo devuelve el catálogo de licencias (13 en total), no el texto legal: para eso usa [[GITHUB_GET_LICENSE]]. `featured: true` reduce la lista a 3 (`apache-2.0`, `gpl-3.0`, `mit`). `per_page` admite 1–100.
 
+> [!note] Respuesta verificada
+> Solo devuelve el catálogo de licencias (13 en total), no el texto legal: para eso usa [[GITHUB_GET_LICENSE]].
+
 ```composio
 type: table
 tool: GITHUB_LIST_COMMONLY_USED_LICENSES

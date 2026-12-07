@@ -38,6 +38,9 @@ Parte de [[GitHub]].
 - **Recomendado**: `table` con las columnas del recurso
 - **Limitaciones**: Devuelve 7 binarios en la versión 2.338.2 con su `sha256_checksum`; el enlace apunta a las releases de `actions/runner`.
 
+> [!note] Respuesta verificada
+> Devuelve 7 binarios en la versión 2.338.2 con su sha256_checksum; el enlace apunta a las releases de actions/runner.
+
 Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio

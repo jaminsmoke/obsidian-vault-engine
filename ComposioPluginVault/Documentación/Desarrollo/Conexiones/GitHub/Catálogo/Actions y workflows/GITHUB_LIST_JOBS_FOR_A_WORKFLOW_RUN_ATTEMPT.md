@@ -38,6 +38,9 @@ Parte de [[GitHub]].
 - **Recomendado**: `table` con las columnas del recurso
 - **Limitaciones**: Misma forma que [[GITHUB_LIST_JOBS_FOR_A_WORKFLOW_RUN]], pero fijando el intento; el intento inexistente devuelve 404.
 
+> [!note] Respuesta verificada
+> Misma forma que [[GITHUB_LIST_JOBS_FOR_A_WORKFLOW_RUN]], pero fijando el intento; el intento inexistente devuelve 404.
+
 Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio

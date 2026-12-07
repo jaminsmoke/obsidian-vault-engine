@@ -2,6 +2,14 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.74
+
+- **El panel separa lo que funciona de lo que no**: cada app muestra ahora **Lectura** (447), **Escritura** (628) y una sección aparte de **No soportadas** (257). Solo entra en lectura y escritura lo que tiene ficha completada; lo parcial o sin ficha ya no se confunde con lo verificado.
+- **Botón Insertar bloque** en el detalle de cada tool: elige el tipo y lo pega en la nota abierta. El desplegable sale de la ficha (recomendados primero, compatibles después) y **nunca ofrece un bloque marcado como incompatible**.
+- Si la ficha trae un ejemplo de ese tipo se inserta tal cual, así que lo que documenta la ficha y lo que genera el panel no pueden divergir; si no lo trae, se sintetiza desde el esquema con los campos obligatorios y sus valores por defecto.
+- **Aliases completos**: las 96 fichas que no los tenían ya los tienen, y 52 fichas de lectura con evidencia concreta en su limitación llevan el recuadro de respuesta verificada.
+- Catálogo: **1.075 completadas, 257 parciales y 0 sin integrar**; 1.303 bloques `composio` y 0 errores de YAML.
+
 ## 0.4.73
 
 - **Dos notas nuevas de conjunto**: [[Límites del conector]] reúne las 257 parciales por causa con enlaces a cada ficha, y [[Revisión de los 404]] las reparte en depuradas (20), plan ausente (3) y recursos inexistentes (53), con veredicto uno a uno.

@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Revoke Token Organization Access"
 ---
 
 # Revoke Token Organization Access

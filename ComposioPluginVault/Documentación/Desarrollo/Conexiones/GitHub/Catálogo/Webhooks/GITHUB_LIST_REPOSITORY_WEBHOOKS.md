@@ -38,6 +38,9 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields` con los datos del webhook cuando hay uno
 - **Limitaciones**: `PersonalBar` tiene un webhook real (id 719668938, eventos `issues`, `push` y `repository`) y `obsidian-composio-tools` devuelve `webhooks` vacío, así que el ejemplo usa `PersonalBar`. El secreto nunca se devuelve: llega enmascarado como `********`.
 
+> [!note] Respuesta verificada
+> PersonalBar tiene un webhook real (id 719668938, eventos issues, push y repository) y obsidian-composio-tools devuelve webhooks vacío, así que el ejemplo usa PersonalBar.
+
 Lista los webhooks configurados en un repositorio con su URL, eventos y estado.
 
 Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.

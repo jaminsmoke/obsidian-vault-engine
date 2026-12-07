@@ -38,6 +38,9 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields` con nombre, tipo y enlace de descarga
 - **Limitaciones**: Solo lee. La tool devuelve una URL temporal de S3 dentro de `content.s3url`; caduca y no sirve como enlace permanente.
 
+> [!note] Respuesta verificada
+> Solo lee.
+
 ```composio
 type: fields
 tool: GITHUB_GET_RAW_REPOSITORY_CONTENT

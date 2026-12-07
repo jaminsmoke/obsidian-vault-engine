@@ -38,6 +38,9 @@ Parte de [[GitHub]].
 - **Recomendado**: `table` con las columnas clave
 - **Limitaciones**: Devuelve `total_count` y paginación GraphQL: el catálogo tiene 71.715 vulnerabilidades.
 
+> [!note] Respuesta verificada
+> Devuelve total_count y paginación GraphQL: el catálogo tiene 71.715 vulnerabilidades.
+
 Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
 
 Cinco vulnerabilidades del catálogo global:

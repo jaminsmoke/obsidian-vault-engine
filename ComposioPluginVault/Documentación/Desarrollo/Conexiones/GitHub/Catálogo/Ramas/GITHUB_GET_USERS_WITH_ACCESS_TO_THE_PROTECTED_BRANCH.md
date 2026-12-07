@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Get users with access to the protected branch"
 ---
 
 # Get users with access to the protected branch
@@ -31,6 +33,9 @@ Tool `GITHUB_GET_USERS_WITH_ACCESS_TO_THE_PROTECTED_BRANCH` · lectura · Ramas.
 - **Bloques compatibles**: `form`, `table`, `list`
 - **Recomendado**: `form` para elegir la rama
 - **Limitaciones**: lista usuarios con acceso explícito de push. Un `404` se devuelve como lista vacía y también puede indicar que la rama o la protección no existen.
+
+> [!note] Respuesta verificada
+> lista usuarios con acceso explícito de push.
 
 ## Consulta
 

@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Create or update an organization secret"
 ---
 
 # Create or update an organization secret

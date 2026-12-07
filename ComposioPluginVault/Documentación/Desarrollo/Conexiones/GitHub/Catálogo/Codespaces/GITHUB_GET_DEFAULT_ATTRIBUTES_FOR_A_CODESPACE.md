@@ -38,6 +38,9 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields` con la región y el dev container por defecto
 - **Limitaciones**: Devuelve `defaults` con la región y el dev container de la referencia pedida; `devcontainer_path` vuelve `null` cuando el repositorio no declara uno. `ref` es opcional y sin él se usa la rama por defecto. El propietario facturable es la cuenta (id 80690017).
 
+> [!note] Respuesta verificada
+> Devuelve defaults con la región y el dev container de la referencia pedida; devcontainer_path vuelve null cuando el repositorio no declara uno.
+
 Consulta la región, la máquina y el dev container que GitHub usaría al crear un codespace en una referencia.
 
 Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.

@@ -38,6 +38,9 @@ Parte de [[GitHub]].
 - **Recomendado**: `table` con las columnas clave
 - **Limitaciones**: Necesita Dependabot habilitado en el repositorio; `PersonalBar` devuelve 30 alertas y el repositorio de ejemplo, ninguna.
 
+> [!note] Respuesta verificada
+> Necesita Dependabot habilitado en el repositorio; PersonalBar devuelve 30 alertas y el repositorio de ejemplo, ninguna.
+
 Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
 
 Alertas de Dependabot en `jaminsmoke/PersonalBar`:

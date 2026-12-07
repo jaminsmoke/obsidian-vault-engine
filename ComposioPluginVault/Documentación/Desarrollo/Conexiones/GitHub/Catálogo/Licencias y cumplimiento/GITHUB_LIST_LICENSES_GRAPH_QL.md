@@ -38,6 +38,9 @@ Parte de [[GitHub]].
 - **Recomendado**: `table` sobre `licenses`
 - **Limitaciones**: Devuelve las mismas 13 licencias que la versión REST, pero la respuesta pesa unos 180 KB porque incluye el texto legal de todas. Usa [[GITHUB_GET_LICENSE_GRAPH_QL]] si solo necesitas una. Los campos van en camelCase (`spdxId`).
 
+> [!note] Respuesta verificada
+> Devuelve las mismas 13 licencias que la versión REST, pero la respuesta pesa unos 180 KB porque incluye el texto legal de todas.
+
 ```composio
 type: table
 tool: GITHUB_LIST_LICENSES_GRAPH_QL

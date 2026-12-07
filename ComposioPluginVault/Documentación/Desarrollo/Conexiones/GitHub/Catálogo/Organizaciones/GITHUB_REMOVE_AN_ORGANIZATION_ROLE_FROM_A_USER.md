@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Remove an organization role from a user"
 ---
 
 # Remove an organization role from a user

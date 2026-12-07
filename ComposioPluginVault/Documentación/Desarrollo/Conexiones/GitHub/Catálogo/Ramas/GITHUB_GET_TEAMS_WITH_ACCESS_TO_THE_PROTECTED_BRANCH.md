@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Get teams with access to the protected branch"
 ---
 
 # Get teams with access to the protected branch
@@ -31,6 +33,9 @@ Tool `GITHUB_GET_TEAMS_WITH_ACCESS_TO_THE_PROTECTED_BRANCH` · lectura · Ramas.
 - **Bloques compatibles**: `form`, `table`, `list`
 - **Recomendado**: `form` para elegir la rama
 - **Limitaciones**: lista equipos con acceso explícito de push. Un `404` se devuelve como lista vacía y también puede indicar que la rama o la protección no existen.
+
+> [!note] Respuesta verificada
+> lista equipos con acceso explícito de push.
 
 ## Consulta
 

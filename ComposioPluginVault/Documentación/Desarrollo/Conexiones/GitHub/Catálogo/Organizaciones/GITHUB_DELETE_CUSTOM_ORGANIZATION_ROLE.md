@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Delete a custom organization role"
 ---
 
 # Delete a custom organization role

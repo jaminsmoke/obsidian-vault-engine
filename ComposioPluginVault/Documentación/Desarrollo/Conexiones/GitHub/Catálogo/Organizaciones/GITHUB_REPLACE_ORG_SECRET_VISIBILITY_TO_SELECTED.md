@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Replace org secret visibility to selected"
 ---
 
 # Replace org secret visibility to selected

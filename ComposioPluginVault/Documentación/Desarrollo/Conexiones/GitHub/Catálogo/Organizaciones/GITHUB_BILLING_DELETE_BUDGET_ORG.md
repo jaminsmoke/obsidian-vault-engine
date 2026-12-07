@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Delete a budget for an organization"
 ---
 
 # Delete a budget for an organization

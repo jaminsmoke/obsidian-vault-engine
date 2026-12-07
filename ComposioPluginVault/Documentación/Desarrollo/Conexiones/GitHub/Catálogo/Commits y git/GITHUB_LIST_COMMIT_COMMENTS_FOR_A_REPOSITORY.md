@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "List commit comments for a repository"
 ---
 
 # List commit comments for a repository

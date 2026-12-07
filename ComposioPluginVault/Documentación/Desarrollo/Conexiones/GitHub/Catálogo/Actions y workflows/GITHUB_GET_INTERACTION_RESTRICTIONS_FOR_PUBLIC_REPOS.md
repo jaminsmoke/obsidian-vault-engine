@@ -38,6 +38,9 @@ Parte de [[GitHub]].
 - **Recomendado**: `value` con el dato principal
 - **Limitaciones**: No lleva argumentos. Sin restricciones activas GitHub responde 204 y la tool devuelve un objeto vacío, de modo que el bloque aparece sin texto.
 
+> [!note] Respuesta verificada
+> No lleva argumentos.
+
 Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio

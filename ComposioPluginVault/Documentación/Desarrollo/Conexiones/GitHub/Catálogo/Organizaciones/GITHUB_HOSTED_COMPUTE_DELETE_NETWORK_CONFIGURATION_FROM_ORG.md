@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Delete a hosted compute network configuration from an organization"
 ---
 
 # Delete a hosted compute network configuration from an organization

@@ -38,6 +38,9 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields` con estado, motivo y fecha
 - **Limitaciones**: `owner` y `repo` son obligatorios. Devuelve 404 si el usuario no está suscrito o no tiene acceso al repositorio; usa un repositorio que estés observando.
 
+> [!note] Respuesta verificada
+> owner y repo son obligatorios.
+
 Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
 
 ## Suscripción

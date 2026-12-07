@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "List deployment branch policies"
 ---
 
 # List deployment branch policies

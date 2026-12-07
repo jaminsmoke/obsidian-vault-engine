@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Delete an organization repository ruleset"
 ---
 
 # Delete an organization repository ruleset

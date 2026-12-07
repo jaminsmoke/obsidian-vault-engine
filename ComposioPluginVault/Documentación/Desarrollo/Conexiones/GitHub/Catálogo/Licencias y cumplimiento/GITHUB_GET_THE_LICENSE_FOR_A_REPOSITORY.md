@@ -38,6 +38,9 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields` con archivo, licencia detectada y enlace
 - **Limitaciones**: Devuelve el archivo de licencia detectado, no solo el identificador: `content` llega en base64 (1.448 caracteres para `LICENSE` de este repositorio) y `license` es el objeto del catálogo. Si el repositorio no tiene licencia, la tool falla con `404`. `ref` es opcional.
 
+> [!note] Respuesta verificada
+> Devuelve el archivo de licencia detectado, no solo el identificador: content llega en base64 (1.448 caracteres para LICENSE de este repositorio) y license es el objeto del catálogo.
+
 ```composio
 type: fields
 tool: GITHUB_GET_THE_LICENSE_FOR_A_REPOSITORY

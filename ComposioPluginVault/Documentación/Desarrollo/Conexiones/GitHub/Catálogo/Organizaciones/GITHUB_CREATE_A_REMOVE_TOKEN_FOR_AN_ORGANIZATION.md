@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Create a remove token for an organization"
 ---
 
 # Create a remove token for an organization

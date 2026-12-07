@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Get all contributor commit activity"
 ---
 
 # Get all contributor commit activity
@@ -31,6 +33,9 @@ Tool `GITHUB_GET_ALL_CONTRIBUTOR_COMMIT_ACTIVITY` · lectura · Commits y git.
 - **Bloques compatibles**: `form`, `table`, `list`
 - **Recomendado**: `form` para lanzar el cálculo y ver el JSON completo
 - **Limitaciones**: GitHub puede responder `202` mientras calcula las estadísticas; reintenta más tarde. El resultado puede tardar.
+
+> [!note] Respuesta verificada
+> GitHub puede responder 202 mientras calcula las estadísticas; reintenta más tarde.
 
 ## Consulta
 

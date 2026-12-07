@@ -38,6 +38,9 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields` con los datos de la respuesta
 - **Limitaciones**: Solo devuelve el código HTTP: 204 significa que sí la sigue y 404 que no.
 
+> [!note] Respuesta verificada
+> Solo devuelve el código HTTP: 204 significa que sí la sigue y 404 que no.
+
 Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio

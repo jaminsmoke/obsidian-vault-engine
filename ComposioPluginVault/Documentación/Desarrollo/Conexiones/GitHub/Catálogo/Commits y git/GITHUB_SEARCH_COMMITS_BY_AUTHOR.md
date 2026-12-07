@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Search commits by author across repos"
 ---
 
 # Search commits by author across repos

@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Remove a custom property for an organization"
 ---
 
 # Remove a custom property for an organization

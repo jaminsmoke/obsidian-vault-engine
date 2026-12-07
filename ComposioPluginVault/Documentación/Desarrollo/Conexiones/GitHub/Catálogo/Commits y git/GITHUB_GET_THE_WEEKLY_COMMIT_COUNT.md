@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Get the weekly commit count"
 ---
 
 # Get the weekly commit count
@@ -31,6 +33,9 @@ Tool `GITHUB_GET_THE_WEEKLY_COMMIT_COUNT` · lectura · Commits y git.
 - **Bloques compatibles**: `form`, `table`, `list`
 - **Recomendado**: `form` para ver la serie del propietario y del total
 - **Limitaciones**: devuelve las últimas 52 semanas. GitHub puede responder `202` o vacío mientras calcula.
+
+> [!note] Respuesta verificada
+> devuelve las últimas 52 semanas.
 
 ## Recuento semanal
 

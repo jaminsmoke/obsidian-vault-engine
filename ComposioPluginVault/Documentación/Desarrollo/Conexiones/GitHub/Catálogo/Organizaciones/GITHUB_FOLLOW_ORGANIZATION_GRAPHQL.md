@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Follow Organization (GraphQL)"
 ---
 
 # Follow Organization (GraphQL)

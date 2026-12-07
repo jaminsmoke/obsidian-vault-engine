@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Update a custom organization role"
 ---
 
 # Update a custom organization role

@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Check if immutable releases are enabled for a repository"
 ---
 
 # Check if immutable releases are enabled for a repository

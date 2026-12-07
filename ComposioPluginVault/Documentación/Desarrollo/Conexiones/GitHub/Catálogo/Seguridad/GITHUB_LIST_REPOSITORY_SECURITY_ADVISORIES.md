@@ -38,6 +38,9 @@ Parte de [[GitHub]].
 - **Recomendado**: `table` con las columnas clave
 - **Limitaciones**: Los 49 repositorios disponibles devuelven listas vacías: no hay avisos propios publicados.
 
+> [!note] Respuesta verificada
+> Los 49 repositorios disponibles devuelven listas vacías: no hay avisos propios publicados.
+
 Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
 
 Avisos publicados por `jaminsmoke/PersonalBar`:

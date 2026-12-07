@@ -38,6 +38,9 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields` con la URL del informe y su uuid
 - **Limitaciones**: No devuelve el documento en la respuesta: entrega un `sbom_url` con el uuid del informe (`…/dependency-graph/sbom/fetch-report/e4fdd08c-…`), que hay que pasar a `FETCH_SBOM_REPORT`. En `PersonalBar` funciona porque el grafo de dependencias de Gradle está activo; sin dependencias registradas el informe no existe.
 
+> [!note] Respuesta verificada
+> No devuelve el documento en la respuesta: entrega un sbom_url con el uuid del informe (…/dependency-graph/sbom/fetch-report/e4fdd08c-…), que hay que pasar a FETCH_SBOM_REPORT.
+
 Pide a GitHub que genere el informe SBOM del grafo de dependencias de un repositorio y devuelve la URL para recogerlo.
 
 Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.

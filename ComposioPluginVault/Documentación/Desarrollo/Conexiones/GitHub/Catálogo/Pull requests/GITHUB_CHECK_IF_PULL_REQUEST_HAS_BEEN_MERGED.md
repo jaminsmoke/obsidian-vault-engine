@@ -38,6 +38,9 @@ Parte de [[GitHub]].
 - **Recomendado**: `value` booleano
 - **Limitaciones**: Solo lee. Devuelve `merged` y `status_code`; el PR #2 de ejemplo está fusionado.
 
+> [!note] Respuesta verificada
+> Solo lee.
+
 Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio

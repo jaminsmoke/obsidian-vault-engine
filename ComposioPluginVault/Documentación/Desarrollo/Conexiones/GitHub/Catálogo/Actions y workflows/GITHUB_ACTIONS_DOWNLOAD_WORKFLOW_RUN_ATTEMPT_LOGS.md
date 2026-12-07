@@ -38,6 +38,9 @@ Parte de [[GitHub]].
 - **Recomendado**: `value` con el dato principal
 - **Limitaciones**: Devuelve `file.s3url` (ZIP, caduca en una hora), no los logs. El intento debe existir: en una ejecución con un solo intento, `attempt_number` solo admite `1`.
 
+> [!note] Respuesta verificada
+> Devuelve file.s3url (ZIP, caduca en una hora), no los logs.
+
 Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio

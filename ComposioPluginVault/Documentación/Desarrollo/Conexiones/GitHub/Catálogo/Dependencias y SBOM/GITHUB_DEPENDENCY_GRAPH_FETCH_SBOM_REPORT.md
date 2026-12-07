@@ -38,6 +38,9 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields` con la cabecera SPDX del informe
 - **Limitaciones**: Necesita el `sbom_uuid` que devuelve `GENERATE_SBOM_REPORT`; el de `PersonalBar` es `e4fdd08c-0ad8-4481-b297-4b7d251762ea`. Devuelve el documento SPDX **directo**, sin la envoltura `sbom` que usa `EXPORT_SBOM_FOR_REPO`, con 196 paquetes y 908 relaciones.
 
+> [!note] Respuesta verificada
+> Necesita el sbom_uuid que devuelve GENERATE_SBOM_REPORT; el de PersonalBar es e4fdd08c-0ad8-4481-b297-4b7d251762ea.
+
 Recoge el documento SPDX de un informe SBOM ya generado a partir de su uuid.
 
 Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.

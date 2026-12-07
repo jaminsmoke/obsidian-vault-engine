@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Update a budget for an organization"
 ---
 
 # Update a budget for an organization

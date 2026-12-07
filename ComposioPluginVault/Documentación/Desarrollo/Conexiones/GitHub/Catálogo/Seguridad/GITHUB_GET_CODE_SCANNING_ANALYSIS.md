@@ -38,6 +38,9 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields` con los datos principales
 - **Limitaciones**: El `analysis_id` sale del listado de análisis del repositorio; un id inventado devuelve 404.
 
+> [!note] Respuesta verificada
+> El analysis_id sale del listado de análisis del repositorio; un id inventado devuelve 404.
+
 Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
 
 Análisis `2277856845` de `jaminsmoke/PersonalBar`:

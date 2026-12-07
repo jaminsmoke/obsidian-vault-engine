@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Get the hourly commit count for each day"
 ---
 
 # Get the hourly commit count for each day
@@ -31,6 +33,9 @@ Tool `GITHUB_GET_THE_HOURLY_COMMIT_COUNT_FOR_EACH_DAY` · lectura · Commits y g
 - **Bloques compatibles**: `form`, `table`, `list`
 - **Recomendado**: `form` porque la respuesta es un array de `[día, hora, commits]`
 - **Limitaciones**: GitHub puede responder `202` mientras calcula las estadísticas.
+
+> [!note] Respuesta verificada
+> GitHub puede responder 202 mientras calcula las estadísticas.
 
 ## Punch card
 

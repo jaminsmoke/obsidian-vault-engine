@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Create or Update Organization Secret with LibSodium"
 ---
 
 # Create or Update Organization Secret with LibSodium

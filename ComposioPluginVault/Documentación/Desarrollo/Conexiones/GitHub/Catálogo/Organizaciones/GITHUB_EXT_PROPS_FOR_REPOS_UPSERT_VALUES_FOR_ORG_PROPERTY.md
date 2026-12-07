@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Create or update external custom property values for a property across organization repositories"
 ---
 
 # Create or update external custom property values for a property across organization repositories

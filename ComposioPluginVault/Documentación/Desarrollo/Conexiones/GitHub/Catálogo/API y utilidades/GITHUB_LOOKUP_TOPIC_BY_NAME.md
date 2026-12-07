@@ -38,6 +38,9 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields` con los datos de la respuesta
 - **Limitaciones**: Devuelve el id global del topic y sus estrellas; el topic `obsidian` tiene 790.
 
+> [!note] Respuesta verificada
+> Devuelve el id global del topic y sus estrellas; el topic obsidian tiene 790.
+
 Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio

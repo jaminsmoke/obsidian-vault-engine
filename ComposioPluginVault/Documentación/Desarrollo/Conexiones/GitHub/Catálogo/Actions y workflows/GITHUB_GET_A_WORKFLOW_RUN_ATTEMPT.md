@@ -38,6 +38,9 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields` con los datos principales
 - **Limitaciones**: Si el intento no existe GitHub responde 404; `exclude_pull_requests` recorta el bloque `pull_requests` de la respuesta.
 
+> [!note] Respuesta verificada
+> Si el intento no existe GitHub responde 404; exclude_pull_requests recorta el bloque pull_requests de la respuesta.
+
 Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio

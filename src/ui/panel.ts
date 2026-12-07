@@ -4,6 +4,7 @@ import {
   Notice,
   SearchComponent,
   setIcon,
+  TFile,
   WorkspaceLeaf,
 } from "obsidian";
 import type {
@@ -13,7 +14,9 @@ import type {
   JsonSchemaProperty,
 } from "../api/composio";
 import { isWriteTool } from "../blocks/helpers";
+import { buildCatalogIndex, isSupported, type CatalogEntry } from "../lib/catalog";
 import { errorMessage } from "../lib/errors";
+import { blockOptions, buildBlockSnippet } from "../lib/snippet";
 import { prettyJson } from "../lib/json";
 import { functionalGroup, functionalGroupRank } from "../lib/tool-groups";
 import { ConfirmActionModal } from "./modals";
@@ -84,6 +87,7 @@ export class ComposioView extends ItemView {
   private connectedError = "";
   private unsubscribeToolkits: (() => void) | null = null;
   private unsubscribeTools: (() => void) | null = null;
+  private catalog = new Map<string, CatalogEntry>();
 
   constructor(leaf: WorkspaceLeaf, plugin: ComposioToolsPlugin) {
     super(leaf);
@@ -104,6 +108,7 @@ export class ComposioView extends ItemView {
 
   async onOpen(): Promise<void> {
     this.tools = this.plugin.tools;
+    this.catalog = buildCatalogIndex(this.app);
     if (this.plugin.toolkitsLoaded) {
       this.toolkits = this.plugin.toolkits;
       this.toolkitsLoaded = true;
@@ -340,12 +345,14 @@ export class ComposioView extends ItemView {
       }
       summary.createSpan({ text: String(app.total), cls: "composio-app-count" });
 
+      const supported = app.tools.filter((tool) => isSupported(this.catalog.get(tool.slug)));
+      const unsupported = app.tools.filter((tool) => !isSupported(this.catalog.get(tool.slug)));
       this.renderToolKind(
         details,
         app.slug,
         "read",
         "Lectura",
-        app.tools.filter((tool) => !isWriteTool(tool)),
+        supported.filter((tool) => !isWriteTool(tool)),
         query,
       );
       this.renderToolKind(
@@ -353,9 +360,10 @@ export class ComposioView extends ItemView {
         app.slug,
         "write",
         "Escritura",
-        app.tools.filter((tool) => isWriteTool(tool)),
+        supported.filter((tool) => isWriteTool(tool)),
         query,
       );
+      this.renderToolKind(details, app.slug, "unsupported", "No soportadas", unsupported, query);
     }
 
     if (!this.listStatusEl) return;
@@ -372,7 +380,7 @@ export class ComposioView extends ItemView {
   private renderToolKind(
     parent: HTMLElement,
     appSlug: string,
-    kind: "read" | "write",
+    kind: "read" | "write" | "unsupported",
     label: string,
     tools: ComposioTool[],
     query: string,
@@ -410,7 +418,7 @@ export class ComposioView extends ItemView {
   private renderFunctionalGroup(
     parent: HTMLElement,
     appSlug: string,
-    kind: "read" | "write",
+    kind: "read" | "write" | "unsupported",
     label: string,
     tools: ComposioTool[],
     query: string,
@@ -525,6 +533,25 @@ export class ComposioView extends ItemView {
     useNote.onclick = () => void this.useActiveNote();
     const execute = actions.createEl("button", { text: "Ejecutar", cls: "mod-cta" });
     execute.onclick = () => void this.execute(tool);
+
+    const insertRow = detail.createDiv({ cls: "composio-insert" });
+    const entry = this.catalog.get(tool.slug);
+    if (!entry || !isSupported(entry)) {
+      insertRow.createSpan({
+        cls: "composio-hint",
+        text: entry
+          ? "Ficha en parcial: todavía no se puede insertar."
+          : "Sin ficha: herramienta no soportada todavía.",
+      });
+    } else {
+      insertRow.createEl("label", { text: "Insertar bloque", cls: "composio-insert-label" });
+      const select = insertRow.createEl("select", { cls: "composio-insert-type" });
+      for (const type of blockOptions(entry, tool)) {
+        select.createEl("option", { text: type, value: type });
+      }
+      const insert = insertRow.createEl("button", { text: "Insertar" });
+      insert.onclick = () => void this.insertBlock(tool, entry, select.value);
+    }
 
     const resultHead = detail.createDiv({ cls: "composio-result-head" });
     resultHead.createSpan({ cls: "composio-result-label", text: "Resultado" });
@@ -746,6 +773,31 @@ export class ComposioView extends ItemView {
     const text = "```json\n" + prettyJson(this.lastResult) + "\n```\n";
     view.editor.replaceSelection(text);
     new Notice("Composio: resultado insertado en la nota.");
+  }
+
+  private async insertBlock(
+    tool: ComposioTool,
+    entry: CatalogEntry,
+    type: string,
+  ): Promise<void> {
+    const view = this.app.workspace.getActiveViewOfType(MarkdownView);
+    if (!view) {
+      new Notice("Abre una nota para insertar el bloque.");
+      return;
+    }
+    let fichaText: string | undefined;
+    try {
+      const file = this.app.vault.getAbstractFileByPath(entry.path);
+      if (file instanceof TFile) fichaText = await this.app.vault.read(file);
+    } catch {
+      fichaText = undefined;
+    }
+    const snippet = buildBlockSnippet(tool, type, entry, fichaText);
+    const editor = view.editor;
+    editor.transaction({
+      changes: [{ from: editor.getCursor("from"), to: editor.getCursor("to"), text: snippet }],
+    });
+    new Notice(`Composio: bloque ${type} insertado.`);
   }
 
   private paintConnectionBanner(tool: ComposioTool): void {

@@ -38,6 +38,9 @@ Parte de [[GitHub]].
 - **Recomendado**: `table` con semana y total
 - **Limitaciones**: Devuelve hasta 30 registros semanales por página, del más reciente al más antiguo. `week` es un timestamp Unix en segundos; se muestra como texto para no interpretarlo como fecha.
 
+> [!note] Respuesta verificada
+> Devuelve hasta 30 registros semanales por página, del más reciente al más antiguo.
+
 Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
 
 ## Historial

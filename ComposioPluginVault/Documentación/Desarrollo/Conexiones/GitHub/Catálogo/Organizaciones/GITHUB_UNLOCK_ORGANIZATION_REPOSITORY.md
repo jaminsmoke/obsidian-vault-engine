@@ -20,6 +20,8 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+aliases:
+  - "Unlock an organization repository"
 ---
 
 # Unlock an organization repository
