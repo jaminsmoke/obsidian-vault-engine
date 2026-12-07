@@ -24,6 +24,8 @@ tags:
 - [[Catálogo.base|Catálogo de Google Calendar]] — las 50 tools, 46 verificadas.
 - [[Google Drive]] — archivos, carpetas, permisos, comentarios, revisiones, cambios y unidades.
 - [[Catálogo.base|Catálogo de Google Drive]] — las 105 tools, 86 verificadas.
+- [[Google Tasks]] — listas y tareas.
+- [[Catálogo.base|Catálogo de Google Tasks]] — las 18 tools, todas verificadas.
 
 ## Cómo se organiza
 

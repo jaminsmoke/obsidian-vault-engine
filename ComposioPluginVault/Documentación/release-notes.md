@@ -2,6 +2,13 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.90
+
+- **Google Tasks conectado** con **18 tools en 3 familias** (Tareas 10, Listas 6, Utilidades 2): 5 de lectura y 13 de escritura.
+- **Las 18 verificadas** con dos listas y varias tareas de prueba: insertar, leer, parchear, actualizar (completa y parcial), mover entre listas, borrado individual y en bloque, limpiar completadas, y batch. Cada ficha lleva la respuesta real y su ejemplo.
+- Limpieza: las dos listas de prueba y todas sus tareas se borraron; la cuenta conserva solo su lista «Mis tareas».
+- El panel queda en **1.736 herramientas**, **1.444 completadas** y **292 no probadas**, con 8 conexiones.
+
 ## 0.4.89
 
 - **86 de las 105 tools de Google Drive verificadas** con una carpeta y archivos propios de texto, Doc, Hoja y Slides: archivos, carpetas, permisos, comentarios, propiedades, revisiones, exportación, cambios, etiquetas, canales y hojas. 41 de lectura y 45 de escritura, con la respuesta real y un ejemplo en cada ficha.

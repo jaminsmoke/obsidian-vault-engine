@@ -85,7 +85,7 @@ El desplegable respeta la ficha de la tool: primero los bloques **recomendados**
 
 ## Estado actual
 
-- Catálogo: 1.718 tools (1.332 de GitHub, 63 de Gmail, 62 de Notion, 48 de Google Docs, 58 de Google Sheets, 50 de Google Calendar y 105 de Google Drive), agrupadas por app y por lectura, escritura y no probadas.
-- 1.426 tools con ficha completada: 447 de lectura y 628 de escritura de GitHub, 53 de Gmail, 61 de Notion, las 48 de Google Docs, 57 de Google Sheets, 46 de Google Calendar y 86 de Google Drive.
+- Catálogo: 1.736 tools (1.332 de GitHub, 63 de Gmail, 62 de Notion, 48 de Google Docs, 58 de Google Sheets, 50 de Google Calendar, 105 de Google Drive y 18 de Google Tasks), agrupadas por app y por lectura, escritura y no probadas.
+- 1.444 tools con ficha completada: 447 de lectura y 628 de escritura de GitHub, 53 de Gmail, 61 de Notion, las 48 de Google Docs, 57 de Google Sheets, 46 de Google Calendar, 86 de Google Drive y las 18 de Google Tasks.
 - 292 en **No probadas**: 257 de GitHub, 10 de Gmail, 1 de Notion, 1 de Sheets, 4 de Calendar y 19 de Drive bloqueadas por cuenta, formularios o `s3key`.
 - Panel con pestañas **Herramientas** y **Conexiones**, con caché en disco para abrir sin red.
