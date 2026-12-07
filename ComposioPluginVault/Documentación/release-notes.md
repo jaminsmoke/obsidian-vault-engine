@@ -2,6 +2,17 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.38
+
+- 10 lecturas de **Dependencias y SBOM** cerradas: 4 completadas con datos reales y 6 parciales con el motivo.
+- SBOM real de `PersonalBar`: 196 paquetes y 908 relaciones en `SPDX-2.3`, documento `com.github.jaminsmoke/PersonalBar` con `dataLicense: CC0-1.0`, creadores `protobom`, `GitHub Dependency Graph Gradle Plugin` y `dependabot`.
+- Diferencia práctica entre las dos vías: `EXPORT_SBOM_FOR_REPO` devuelve el documento dentro de `sbom`, mientras que `FETCH_SBOM_REPORT` lo devuelve directo y necesita el uuid que entrega `GENERATE_SBOM_REPORT` (`e4fdd08c-0ad8-4481-b297-4b7d251762ea`).
+- Diff real entre `72b4182` y `aeed19e`: 185 cambios, todos `added`, con 180 de Maven en `settings.gradle.kts`, 4 de GitHub Actions en `.github/workflows/release.yml` y 1 de pip en `requirements-docs.txt`, sin vulnerabilidades.
+- Parciales: `PersonalBar` no publica atestaciones (404) y `jaminsmoke` devuelve `attestations: []`; además, las dos lecturas por lote construyen la petición **sin los `subject_digests`** (`/…/attestations/bulk-list?per_page=30`), así que aunque hubiera atestaciones no las devolverían.
+- Verificado el render de los tres bloques de ejemplo: documento, versión SPDX, `CC0-1.0`, primer cambio `added`/`actions` y primer paquete `mkdocs-material`, con 0 errores.
+- Dependencias y SBOM queda con **4 completadas, 6 parciales** y 7 escrituras pendientes.
+- Catálogo: 671 completadas, 310 parciales y 351 sin integrar; 901 bloques `composio` y 0 errores de YAML.
+
 ## 0.4.37
 
 - 10 lecturas de **Webhooks** cerradas: 3 completadas y 7 parciales con el motivo.
