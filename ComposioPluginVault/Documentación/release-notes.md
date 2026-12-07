@@ -2,6 +2,16 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.29
+
+- 32 escrituras de **Copilot** documentadas con formulario, confirmación y aviso: 14 destructivas (`> [!danger]`) y 18 con `> [!warning]`.
+- Cubren asientos por equipo y por persona, personalizaciones de equipo, agente de código (activar y desactivar por repositorio, política `all`/`selected`/`none` y repositorios concretos), exclusiones de contenido, política y esfuerzo de revisión, y los Copilot Spaces con sus colaboradores y recursos.
+- Enums tomados de la API: `enabled_repositories`, `state`, roles `reader`/`writer`/`admin`/`no_access`, `actor_type`, `resource_type`, `severity_filter` y esfuerzo `adaptive`/`lite`/`balanced`/`max`. Las listas y objetos van en `args` porque el formulario envía texto.
+- Cada ficha avisa de que hace falta suscripción de Copilot y rol de administración en la organización, requisitos que la cuenta de prueba no cumple: no se ejecutó ninguna.
+- **Copilot queda cerrada**: 34 completadas, 25 parciales y 0 pendientes.
+- Verificado el render de `GITHUB_COPILOT_UPDATE_REPOSITORY_CODE_REVIEW_SETTINGS`: 7 campos, botón Ejecutar y 0 errores.
+- Catálogo: 551 completadas, 212 parciales y 569 sin integrar; 781 bloques `composio` y 0 errores de YAML.
+
 ## 0.4.28
 
 - 36 escrituras de **Proyectos y milestones** documentadas con formulario, confirmación y aviso: 12 destructivas (`> [!danger]`) y 24 con `> [!warning]`. Las tools de Projects clásicos quedan marcadas como retiradas (404).
