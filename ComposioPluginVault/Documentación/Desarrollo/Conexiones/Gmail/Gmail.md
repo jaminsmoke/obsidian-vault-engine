@@ -30,11 +30,30 @@ tags:
 
 ### Estado
 
-**28 de las 29 tools de lectura están verificadas** contra la cuenta conectada (`jaminsmoke@gmail.com`), con la respuesta real en cada ficha. La única en parcial es [[GMAIL_GET_FILTER]]: la cuenta no tiene filtros y Gmail devuelve 404 `notFound`.
+**53 de las 63 tools están verificadas** contra la cuenta conectada (`jaminsmoke@gmail.com`): 28 de las 29 de lectura y 25 de las 34 de escritura, con la respuesta real en cada ficha.
 
-Quedan las **34 de escritura en parcial**: no se han ejecutado para no tocar el buzón real. Se verificarán con las acciones de escritura activadas y un caso controlado.
+Las escrituras se probaron con un caso controlado y se limpió todo: una etiqueta, correos a la propia cuenta, un borrador y un filtro temporal. Los borrados permanentes (`DELETE_MESSAGE`, `DELETE_THREAD`, `BATCH_DELETE_MESSAGES`) solo se usaron con los mensajes creados para la prueba. Al terminar, 0 mensajes, 0 borradores y 0 etiquetas de prueba, y los ajustes seguían como estaban.
 
-El panel muestra las 28 verificadas en **Lectura** y deja en **No soportadas** las 34 de escritura y la de filtros, que es donde deben estar: documentadas pero sin verificar.
+Quedan **10 en parcial**, todas por permisos o por falta de datos, no por el bloque:
+
+| Tool | Motivo |
+| --- | --- |
+| `GMAIL_GET_FILTER` | La cuenta no tiene filtros: 404 `notFound`. |
+| `GMAIL_CREATE_FILTER`, `GMAIL_DELETE_FILTER` | 403: falta el scope `gmail.settings.basic`. |
+| `GMAIL_UPDATE_IMAP_SETTINGS`, `GMAIL_UPDATE_POP_SETTINGS`, `GMAIL_UPDATE_LANGUAGE_SETTINGS`, `GMAIL_UPDATE_VACATION_SETTINGS` | 403: falta `gmail.settings.basic`. Las lecturas equivalentes sí funcionan. |
+| `GMAIL_UPDATE_SEND_AS`, `GMAIL_PATCH_SEND_AS` | 403: falta `gmail.settings.basic`. |
+| `GMAIL_UPDATE_CONTACT` | 400: exige una fuente `CONTACT` y la cuenta no tiene contactos guardados, solo «otros contactos». |
+
+El panel muestra las 53 verificadas en **Lectura** y **Escritura**, y deja las 10 en **No soportadas**, que es donde deben estar: documentadas pero sin verificar.
+
+### Permisos que faltan
+
+La conexión de Gmail tiene `https://mail.google.com/` y los scopes de perfil y contactos de solo lectura. Para completar las 9 bloqueadas haría falta añadir:
+
+- `https://www.googleapis.com/auth/gmail.settings.basic` — ajustes, filtros, reenvío y Send As.
+- `https://www.googleapis.com/auth/contacts` — actualizar un contacto guardado.
+
+Se pueden añadir en la misma app OAuth de Composio o reconectando la cuenta con esos permisos.
 
 ## Criterio de bloques
 

@@ -16,7 +16,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Batch modify Gmail messages"
 ---
@@ -25,11 +25,17 @@ aliases:
 
 Tool `GMAIL_BATCH_MODIFY_MESSAGES` · escritura · Mensajes.
 
+Parte de [[Gmail]].
+
 ## Ficha
 
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos obligatorios
-- **Limitaciones**: la cuenta de Gmail no está conectada en Composio, así que la respuesta no se ha podido verificar. El bloque está construido desde el esquema real de la tool y los nombres de los campos se confirmarán al conectar.
+- **Permisos**: escritura; el panel pide confirmación antes de ejecutar
+- **Limitaciones**: Gmail no confirma el estado por mensaje; se comprueba con `FETCH_MESSAGE_BY_MESSAGE_ID`.
+
+> [!note] Respuesta verificada
+> Acepta 2 mensajes y responde `Batch modify request accepted`.
 
 ## Formulario
 

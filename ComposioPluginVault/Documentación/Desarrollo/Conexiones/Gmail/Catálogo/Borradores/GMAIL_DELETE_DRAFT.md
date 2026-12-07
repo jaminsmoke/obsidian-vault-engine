@@ -16,7 +16,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Delete Draft"
 ---
@@ -25,11 +25,17 @@ aliases:
 
 Tool `GMAIL_DELETE_DRAFT` · escritura · Borradores.
 
+Parte de [[Gmail]].
+
 ## Ficha
 
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos obligatorios
-- **Limitaciones**: la cuenta de Gmail no está conectada en Composio, así que la respuesta no se ha podido verificar. El bloque está construido desde el esquema real de la tool y los nombres de los campos se confirmarán al conectar.
+- **Permisos**: escritura; el panel pide confirmación antes de ejecutar
+- **Limitaciones**: Solo borra el borrador, no un mensaje ya enviado.
+
+> [!note] Respuesta verificada
+> Devuelve `{ "success": true }` y el borrador desaparece de `LIST_DRAFTS`.
 
 ## Formulario
 

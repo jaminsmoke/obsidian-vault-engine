@@ -16,7 +16,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Update Label"
 ---
@@ -25,11 +25,17 @@ aliases:
 
 Tool `GMAIL_UPDATE_LABEL` · escritura · Etiquetas.
 
+Parte de [[Gmail]].
+
 ## Ficha
 
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos obligatorios
-- **Limitaciones**: la cuenta de Gmail no está conectada en Composio, así que la respuesta no se ha podido verificar. El bloque está construido desde el esquema real de la tool y los nombres de los campos se confirmarán al conectar.
+- **Permisos**: escritura; el panel pide confirmación antes de ejecutar
+- **Limitaciones**: No cambia el id de la etiqueta.
+
+> [!note] Respuesta verificada
+> Renombra `Label_11` a `_Composio 0.4.79 c upd` y devuelve el id con el nombre nuevo.
 
 ## Formulario
 

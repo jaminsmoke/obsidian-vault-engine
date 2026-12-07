@@ -90,9 +90,9 @@ export class ComposioSettingTab extends PluginSettingTab {
             render: (setting) => this.renderKeyRow(setting, "project", hasProjectKey),
           },
           {
-            name: "User ID",
-            desc: "Identifica tus cuentas conectadas dentro del proyecto. No es un login y no cambia de proyecto.",
-            control: { type: "text", key: "userId", placeholder: "obsidian-user" },
+            name: "User ID de Composio",
+            desc: `El nombre con el que se guardan tus cuentas conectadas. Ahora mismo: «${settings.userId}». Al cambiarlo se crea una sesión nueva y se dejan de ver las cuentas del anterior.`,
+            render: (setting) => this.renderUserRow(setting),
           },
           {
             name: "Cifrado de las claves",
@@ -353,6 +353,72 @@ export class ComposioSettingTab extends PluginSettingTab {
         void save();
       };
     }
+  }
+
+  private renderUserRow(setting: Setting): void {
+    let captured: TextComponent | null = null;
+
+    setting.addText((text) => {
+      captured = text;
+      text.setPlaceholder("obsidian-user");
+      text.setValue(this.plugin.settings.userId);
+      text.inputEl.addEventListener("keydown", (event: KeyboardEvent) => {
+        if (event.key !== "Enter") return;
+        event.preventDefault();
+        void this.commitUserId(captured);
+      });
+      text.inputEl.addEventListener("blur", () => void this.commitUserId(captured));
+    });
+
+    setting.addButton((button) =>
+      button.setButtonText("Guardar").onClick(() => void this.commitUserId(captured)),
+    );
+
+    // No es un login: solo dice con qué user_id de Composio se buscan las
+    // cuentas. Esto muestra los que ya existen para no escribirlo a ciegas.
+    setting.addExtraButton((button) =>
+      button
+        .setIcon("search")
+        .setTooltip("Ver los User ID de tus cuentas conectadas")
+        .onClick(async () => {
+          button.setDisabled(true);
+          try {
+            const accounts = await this.plugin.listConnectedAccounts();
+            const ids = [...new Set(accounts.map((account) => account.user_id))].filter(
+              (id): id is string => Boolean(id),
+            );
+            if (ids.length === 0) {
+              new Notice("Composio: todavía no hay cuentas conectadas.");
+              return;
+            }
+            const labels = [
+              ...new Set(
+                accounts
+                  .map((account) => account.data?.displayName)
+                  .filter((name): name is string => Boolean(name)),
+              ),
+            ];
+            new Notice(`Composio: ${ids.join(", ")} · ${labels.join(", ")}`, 8000);
+          } catch (error) {
+            new Notice(`Composio: ${errorMessage(error)}`);
+          } finally {
+            button.setDisabled(false);
+          }
+        }),
+    );
+  }
+
+  private async commitUserId(input: TextComponent | null): Promise<void> {
+    if (!input) return;
+    const value = input.getValue().trim() || "obsidian-user";
+    if (value === this.plugin.settings.userId) {
+      input.setValue(value);
+      return;
+    }
+    await this.setControlValue("userId", value);
+    input.setValue(value);
+    new Notice(`Composio: User ID «${value}». Se creará una sesión nueva.`);
+    this.update();
   }
 
   private renderProjectRow(setting: Setting): void {

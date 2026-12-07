@@ -2,6 +2,14 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.79
+
+- **El User ID de Composio ya se ve y se cambia desde Ajustes**: la fila muestra el valor actual («jorgemd»), explica que no es un login y permite editarlo con Guardar o Enter; al cambiarlo se crea una sesión nueva. El botón de lupa consulta `/connected_accounts` y dice qué User ID y qué cuentas hay conectadas, para no escribirlo a ciegas.
+- **25 de las 34 escrituras de Gmail verificadas** con un caso controlado: etiqueta, correos a la propia cuenta, borrador y filtro temporal, más ajustes y send-as. Cada ficha lleva su respuesta real y su limitación.
+- **9 quedan en parcial por permisos, no por el bloque**: crear/borrar filtros, los cuatro ajustes (IMAP, POP, idioma, vacaciones) y las dos de Send As devuelven 403 por falta de `gmail.settings.basic`; `UPDATE_CONTACT` exige un contacto guardado y la cuenta solo tiene «otros contactos».
+- **Limpieza comprobada**: al terminar hay 0 mensajes, 0 borradores y 0 etiquetas de prueba; vacaciones, send-as, IMAP y POP siguen como estaban. Los borrados permanentes solo tocaron mensajes creados para la prueba.
+- Catálogo Gmail: **53 completadas y 10 parciales**. El panel muestra 28 en Lectura, 25 en Escritura y 10 en No soportadas.
+
 ## 0.4.78
 
 - **Conectar deja de ser un punto final**: una app conectada muestra sus cuentas activas y mantiene el botón **Añadir cuenta**, porque Composio admite varias cuentas por app (dos buzones de Gmail, por ejemplo). Antes la insignia «Conectada» escondía el botón y no había forma de añadir otra.
