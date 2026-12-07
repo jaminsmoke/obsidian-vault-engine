@@ -2,6 +2,16 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.45
+
+- 34 escrituras documentadas con formulario, confirmación y aviso: el cierre rápido de **Calidad de código** (1), **API y utilidades** (2), **Actividad y feeds** (2), **IA e inferencia** (2) y **Contenido y archivos** (3), más las 13 de **Releases y tags** y las 11 de **Ramas**. 9 destructivas (`> [!danger]`) y 25 con `> [!warning]`. No se ejecutó ninguna.
+- Cierre rápido: configuración de calidad de código; GraphQL y GraphQL Relay libres (advertencia de que aceptan mutaciones); marcar hilos como leídos o terminados; chat y embeddings de GitHub Models, que consumen cuota; render de Markdown (sin efectos) y reemplazo total de topics, que pisa los existentes.
+- Releases: crear el objeto de tag (no la release), notas generadas sin tocar el repositorio, subir y editar assets, y toda la política de releases inmutables de repositorio y de organización. La protección de tags por patrón está retirada y se documenta como tal.
+- Ramas: crear, renombrar, fusionar y sincronizar desde el upstream; protección de rama completa (con las claves anidadas en `args` con doble guion bajo) y políticas de ramas de despliegue por entorno.
+- Render verificado de tres formularios: 3 bloques, 8 campos, 2 checkboxes y 0 errores.
+- Seis familias quedan sin fichas pendientes: Calidad de código, API y utilidades, Actividad y feeds, IA e inferencia, Contenido y archivos, Releases y tags y Ramas.
+- Catálogo: 756 completadas, 333 parciales y 243 sin integrar; 986 bloques `composio` y 0 errores de YAML.
+
 ## 0.4.44
 
 - 24 escrituras documentadas con formulario, confirmación y aviso: las 13 de **Webhooks** y las 11 de **Colaboradores e invitaciones**. 6 son destructivas (`> [!danger]`) y 18 llevan `> [!warning]`. No se ejecutó ninguna.
