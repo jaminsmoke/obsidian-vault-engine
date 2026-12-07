@@ -2,6 +2,15 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.73
+
+- **Dos notas nuevas de conjunto**: [[Límites del conector]] reúne las 257 parciales por causa con enlaces a cada ficha, y [[Revisión de los 404]] las reparte en depuradas (20), plan ausente (3) y recursos inexistentes (53), con veredicto uno a uno.
+- **4 fichas más a completado cambiando el recurso**: presupuesto de organización por su UUID real, aviso de seguridad de repositorio recién creado, comentarios vacíos de ese aviso y evaluación de reglas generada por un push.
+- Confirmado que los 402 no se arreglan con permisos: también fallan en repositorios públicos y, en organización, piden administración.
+- Se conservan dos repositorios de apoyo (`SiberIA-Solutions/composio-temp` con acciones seleccionadas y `jaminsmoke/composio-public` con ruleset y aviso) y el equipo `core`, que son los que hacen que esas fichas devuelvan datos.
+- Catálogo: **1.075 completadas, 257 parciales y 0 sin integrar**; 1.303 bloques `composio` y 0 errores de YAML.
+- Notas revisadas en pantalla: 2 y 4 tablas, 105 y 154 enlaces internos, 0 errores.
+
 ## 0.4.72
 
 - **Los 145 parciales con 404 separados por lo que les falta**: 18 son endpoints retirados (Projects clásicos, discusiones de equipo, archivos grandes, protección de tags), 44 dependen de un plan o producto que no hay (runners alojados, Codespaces, Copilot, Enterprise, GHAS), 12 son scopes de organización y 71 son recursos que la cuenta no tiene.

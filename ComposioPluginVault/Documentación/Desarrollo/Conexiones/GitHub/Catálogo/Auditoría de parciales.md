@@ -9,6 +9,8 @@ tags:
 
 Revisión de las fichas en estado `parcial`, hecha con llamadas reales contra la conexión actual, no solo releyendo el motivo anterior. También comprueba que cada ficha corresponde a una tool viva.
 
+El reparto por causa vive en [[Límites del conector]] y el detalle de los 404 en [[Revisión de los 404]].
+
 ## Criterio de estado
 
 - `completado`: la tool responde y la respuesta está verificada, **aunque venga vacía**. La ficha lo dice expresamente y trae un bloque que funciona.
@@ -33,6 +35,7 @@ Revisión de las fichas en estado `parcial`, hecha con llamadas reales contra la
 - **3** en la décima: reacciones de un comentario de commit y las dos variantes de «repositorio destacado», con un sexto repositorio temporal y un destacado real sobre `PersonalBar`. Se comprobó también que las migraciones de cuenta personal no se pueden crear: `POST /user/migrations` da 403.
 - **14** en la undécima, con un barrido de las 275 parciales de lectura ejecutadas con los argumentos de su esquema: cinco informes de facturación, secretos y variables de organización desde un repositorio de la organización, y siete tools de equipos (creado un equipo real para ello).
 - **1** en la duodécima: acciones permitidas de un repositorio, tras limitar el repositorio de prueba a acciones seleccionadas.
+- **4** en la decimotercera, cambiando el recurso: presupuesto real por su UUID, aviso de seguridad de repositorio recién creado, lista vacía de comentarios del aviso y evaluación de reglas de un push en un repositorio público con ruleset.
 
 ## Parciales por causa principal
 
@@ -50,7 +53,7 @@ Cada ficha puede citar varios códigos; aquí cuenta el primero que explica el b
 | Credenciales de GitHub App | 1 | JWT o installation token |
 | `read:packages` | 1 | Scope de paquetes |
 
-Las cifras suman 261.
+Las cifras suman 257.
 
 ## Prueba con repositorio temporal
 
