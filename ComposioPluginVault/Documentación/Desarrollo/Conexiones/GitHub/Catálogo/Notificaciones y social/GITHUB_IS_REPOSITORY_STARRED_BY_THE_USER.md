@@ -3,15 +3,28 @@ tags:
   - composio
   - github-tool
 slug: "GITHUB_IS_REPOSITORY_STARRED_BY_THE_USER"
-nombre: "Check if a repository is starred by the user"
+nombre: "Comprobar si un repositorio está destacado"
 familia: "Notificaciones y social"
 tipo: "lectura"
-estado: "parcial"
+bloque_recomendado:
+  - form
+bloque_compatible:
+  - form
+  - actions
+  - button
+  - value
+bloque_incompatible:
+  - fields
+  - list
+  - table
+  - chart
+  - timeline
+estado: "completado"
 aliases:
-  - "Comprobar destacado por código"
+  - "Comprobar si un repositorio está destacado"
 ---
 
-# Comprobar destacado por código
+# Comprobar si un repositorio está destacado
 
 Tool `GITHUB_IS_REPOSITORY_STARRED_BY_THE_USER` · lectura · Notificaciones y social.
 
@@ -19,10 +32,35 @@ Parte de [[GitHub]].
 
 ## Ficha
 
-- **Estado**: parcial, pendiente de una respuesta con datos
-- **Limitación**: Solo devuelve 204 cuando el repositorio está destacado y 404 cuando no lo está; no incluye cuerpo booleano. El 404 se muestra como error, así que no sirve como bloque de consulta para ambos casos.
-- **Alternativa**: Usa [[GITHUB_CHECK_REPOSITORY_STARRED]], que normaliza la respuesta en `is_starred`.
+- **Tools**: `GITHUB_IS_REPOSITORY_STARRED_BY_THE_USER`
+- **Familia**: Notificaciones y social
+- **Bloques compatibles**: `form`, `actions`, `button`, `value`
+- **Recomendado**: `form` con los argumentos obligatorios
+- **Permisos**: lectura, sin necesidad de activar las acciones de escritura
+- **Limitaciones**: Solo responde con éxito si el repositorio está destacado; si no lo está, la API devuelve 404 y la tool lo propaga como error.
 
-## Pendiente
+Comprueba si la cuenta ha destacado el repositorio indicado.
 
-La tool existe y acepta `owner` y `repo`, pero no hay un valor estable que pintar. Se deja sin bloque de ejemplo.
+> [!note] Respuesta verificada
+> Con `jaminsmoke/PersonalBar` destacado devuelve `details: "Action executed successfully"`.
+
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+
+```composio
+type: form
+tool: GITHUB_IS_REPOSITORY_STARRED_BY_THE_USER
+label: Comprobar si un repositorio está destacado
+description: Comprueba si la cuenta ha destacado el repositorio indicado.
+submit: Comprobar
+result: notice
+fields:
+  - key: owner
+    label: "Propietario"
+    required: true
+    default: "jaminsmoke"
+  - key: repo
+    label: "Repositorio"
+    required: true
+    default: "PersonalBar"
+
+```

@@ -36,7 +36,7 @@ Parte de [[GitHub]].
 - **Familia**: Migraciones
 - **Bloques compatibles**: `fields`, `value`, `button`, `actions`, `form`
 - **Recomendado**: `fields` con el nombre del primer repositorio exportado
-- **Limitaciones**: `migration_id` viaja como texto: con `1` numérico la tool responde 400 «Input should be a valid string on parameter `migration_id`». Con `"1"` la API devuelve 404 en `/user/migrations/1/repositories` porque esa migración no existe.
+- **Limitaciones**: GitHub no permite crear migraciones en cuentas personales: `POST /user/migrations` responde 403 «Authorization failed» incluso con `repo` y `workflow`, así que no hay ningún `migration_id` que consultar.
 
 Lista los repositorios incluidos en una migración concreta de la cuenta autenticada.
 

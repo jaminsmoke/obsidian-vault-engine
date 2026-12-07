@@ -2,6 +2,15 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.70
+
+- **3 lecturas más pasan a completado**: reacciones de un comentario de commit y las dos variantes de «repositorio destacado».
+- Las dos tools de destacado solo responden con éxito cuando el repositorio está destacado; si no, propagan el 404 de GitHub. Queda documentado así.
+- Sexto repositorio temporal con un comentario de commit y una reacción real; el destacado se hizo sobre `PersonalBar` y se retiró al terminar.
+- **Las migraciones de cuenta personal no existen**: `POST /user/migrations` responde 403 «Authorization failed» incluso con `repo` y `workflow`. Corregido el motivo en las tres fichas afectadas, que antes decían que «no había migraciones».
+- Catálogo: **1.056 completadas, 276 parciales y 0 sin integrar**; 1.284 bloques `composio` y 0 errores de YAML.
+- Revisión visual de las tres fichas nuevas y pestañas cerradas después.
+
 ## 0.4.69
 
 - **3 lecturas más pasan a completado**: variable de repositorio, errores del CODEOWNERS (lista vacía con el archivo correcto) y entrega de webhook con su evento real.

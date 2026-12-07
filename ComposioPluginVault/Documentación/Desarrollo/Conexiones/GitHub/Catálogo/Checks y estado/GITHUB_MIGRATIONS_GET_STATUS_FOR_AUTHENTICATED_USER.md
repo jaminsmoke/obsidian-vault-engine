@@ -36,6 +36,6 @@ Parte de [[GitHub]].
 - **Familia**: Checks y estado
 - **Bloques compatibles**: `value`, `fields`, `button`, `actions`, `form`
 - **Recomendado**: `fields` cuando existan datos; hoy la lectura no devuelve nada
-- **Limitaciones**: Con `migration_id: "1"` devuelve 404: la cuenta no tiene ninguna migración con ese id.
+- **Limitaciones**: GitHub no permite crear migraciones en cuentas personales: `POST /user/migrations` responde 403 «Authorization failed» incluso con `repo` y `workflow`, así que no hay ningún `migration_id` que consultar.
 
 Sin ejemplo: no hay migraciones en la cuenta.

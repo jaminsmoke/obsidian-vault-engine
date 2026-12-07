@@ -3,15 +3,28 @@ tags:
   - composio
   - github-tool
 slug: "GITHUB_CHECK_IF_REPO_STARRED_BY_AUTH_USER"
-nombre: "Check if a repository is starred by the authenticated user (Deprecated)"
+nombre: "Comprobar si el usuario destaca un repositorio (variante)"
 familia: "Notificaciones y social"
 tipo: "lectura"
-estado: "parcial"
+bloque_recomendado:
+  - form
+bloque_compatible:
+  - form
+  - actions
+  - button
+  - value
+bloque_incompatible:
+  - fields
+  - list
+  - table
+  - chart
+  - timeline
+estado: "completado"
 aliases:
-  - "Comprobar destacado legacy"
+  - "Comprobar si el usuario destaca un repositorio (variante)"
 ---
 
-# Comprobar destacado legacy
+# Comprobar si el usuario destaca un repositorio (variante)
 
 Tool `GITHUB_CHECK_IF_REPO_STARRED_BY_AUTH_USER` · lectura · Notificaciones y social.
 
@@ -19,10 +32,35 @@ Parte de [[GitHub]].
 
 ## Ficha
 
-- **Estado**: parcial, pendiente de una respuesta útil y reproducible
-- **Limitación**: Es un endpoint legacy y deprecado. En un repositorio no destacado devuelve 404, que el plugin muestra como error; en uno destacado responde 200 con `Action executed successfully` pero sin un campo booleano que se pueda pintar.
-- **Alternativa**: Usa [[GITHUB_CHECK_REPOSITORY_STARRED]], que devuelve `is_starred` y funciona tanto para `true` como para `false`.
+- **Tools**: `GITHUB_CHECK_IF_REPO_STARRED_BY_AUTH_USER`
+- **Familia**: Notificaciones y social
+- **Bloques compatibles**: `form`, `actions`, `button`, `value`
+- **Recomendado**: `form` con los argumentos obligatorios
+- **Permisos**: lectura, sin necesidad de activar las acciones de escritura
+- **Limitaciones**: El endpoint es el mismo: 404 cuando no está destacado. La diferencia entre las dos tools está solo en el nombre y los argumentos.
 
-## Pendiente
+Comprueba si la cuenta autenticada ha destacado el repositorio, igual que su pareja.
 
-La tool existe y el formulario puede construirse con `owner` y `repo`, pero no hay una respuesta de datos fiable para un bloque de ejemplo. Se deja sin bloque para no publicar una ficha que falle al abrirse.
+> [!note] Respuesta verificada
+> Con `jaminsmoke/PersonalBar` destacado devuelve `details: "Action executed successfully"`.
+
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+
+```composio
+type: form
+tool: GITHUB_CHECK_IF_REPO_STARRED_BY_AUTH_USER
+label: Comprobar si el usuario destaca un repositorio (variante)
+description: Comprueba si la cuenta autenticada ha destacado el repositorio, igual que su pareja.
+submit: Comprobar
+result: notice
+fields:
+  - key: owner
+    label: "Propietario"
+    required: true
+    default: "jaminsmoke"
+  - key: repo
+    label: "Repositorio"
+    required: true
+    default: "PersonalBar"
+
+```

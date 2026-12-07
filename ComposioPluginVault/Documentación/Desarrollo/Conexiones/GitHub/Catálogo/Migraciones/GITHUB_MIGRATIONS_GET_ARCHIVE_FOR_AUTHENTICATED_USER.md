@@ -36,7 +36,7 @@ Parte de [[GitHub]].
 - **Familia**: Migraciones
 - **Bloques compatibles**: `fields`, `value`, `button`, `actions`, `form`
 - **Recomendado**: `value` o `button` con la URL de descarga cuando exista el archivo
-- **Limitaciones**: Con `migration_id: "1"` responde 404 «Not Found» en `/user/migrations/1/archive`: la migración no existe, así que no hay archivo que descargar.
+- **Limitaciones**: GitHub no permite crear migraciones en cuentas personales: `POST /user/migrations` responde 403 «Authorization failed» incluso con `repo` y `workflow`, así que no hay ningún `migration_id` que consultar.
 
 Obtiene la URL de descarga del archivo de una migración de usuario ya exportada.
 
