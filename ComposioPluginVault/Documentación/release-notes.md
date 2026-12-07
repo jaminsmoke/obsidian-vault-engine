@@ -2,6 +2,11 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.83
+
+- **Conectar una app la añade sola a la lista de Ajustes**: antes se conectaba pero sus tools no se cargaban si la lista de toolkits ya tenía otras apps. Notion se conectaba y no aparecía en el panel; ahora se añade el slug y se refresca la caché.
+- **Catálogo de Notion**: 62 tools en 9 familias (Bloques 15, Bases de datos 14, Páginas 9, Vistas 8, Archivos 5, Comentarios 4, Usuarios 4, Complementos 2, Búsqueda 1), con ficha, formulario y familias indexadas. 29 de lectura y 33 de escritura, todas en `parcial` hasta ejecutarlas contra el workspace.
+
 ## 0.4.82
 
 - **Conectar ya abre el navegador del sistema**: el Connect Link salía por `window.open`, que Obsidian trata como ventana emergente y bloquea, así que la autorización no llegaba a verse. Ahora se abre con el shell de Electron; en un entorno sin él se mantiene `window.open` como respaldo.

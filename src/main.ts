@@ -544,6 +544,20 @@ export default class ComposioToolsPlugin extends Plugin {
     return link.connected_account_id;
   }
 
+  /** Añade el toolkit conectado a la lista de Ajustes para que sus tools se carguen. */
+  async includeToolkit(toolkit: string): Promise<void> {
+    const slug = toolkit.trim().toLowerCase();
+    if (!slug) return;
+    const list = this.settings.toolkits
+      .split(",")
+      .map((value) => value.trim())
+      .filter(Boolean);
+    if (list.length === 0 || list.includes(slug)) return;
+    list.push(slug);
+    this.settings.toolkits = list.join(",");
+    await this.saveSettings();
+  }
+
   async waitForConnection(accountId: string, timeoutMs = 90000): Promise<string> {
     const deadline = Date.now() + timeoutMs;
     while (Date.now() < deadline) {

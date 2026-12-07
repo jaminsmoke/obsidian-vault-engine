@@ -1,0 +1,61 @@
+---
+tags:
+  - composio
+  - notion-tool
+slug: "NOTION_FETCH_COMMENTS"
+toolkit: "notion"
+nombre: "Fetch comments"
+familia: "Comentarios"
+tipo: "lectura"
+bloque_recomendado:
+  - form
+bloque_compatible:
+  - value
+  - actions
+  - button
+  - list
+  - table
+bloque_incompatible:
+  - chart
+  - timeline
+estado: "parcial"
+aliases:
+  - "Fetch comments"
+---
+
+# Fetch comments
+
+Tool `NOTION_FETCH_COMMENTS` · lectura · Comentarios.
+
+Parte de [[Notion]].
+
+## Ficha
+
+- **Bloques compatibles**: `value`, `actions`, `button`, `list`, `table`
+- **Recomendado**: `form` con los argumentos del esquema
+- **Permisos**: lectura, sin necesidad de activar las acciones de escritura
+- **Limitaciones**: Sin verificar contra el workspace: la ficha está creada desde el esquema, falta ejecutarla.
+
+## Formulario
+
+```composio
+type: form
+tool: NOTION_FETCH_COMMENTS
+label: "Fetch comments"
+description: "Fetches a page of unresolved comments for a specified Notion block or page ID. The block or page must be shared with the integration, which must have Read comments capability enabled."
+submit: Ejecutar
+result: notice
+fields:
+  - key: page_id
+    label: "Page Id"
+    placeholder: "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+  - key: block_id
+    label: "Block Id"
+    placeholder: "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+  - key: page_size
+    label: "Page Size"
+    type: number
+    default: 100
+  - key: start_cursor
+    label: "Start Cursor"
+```

@@ -1,0 +1,62 @@
+---
+tags:
+  - composio
+  - notion-tool
+slug: "NOTION_UPDATE_BLOCK"
+toolkit: "notion"
+nombre: "Update block"
+familia: "Bloques"
+tipo: "escritura"
+bloque_recomendado:
+  - form
+bloque_compatible:
+  - value
+  - actions
+  - button
+bloque_incompatible:
+  - chart
+  - timeline
+estado: "parcial"
+aliases:
+  - "Update block"
+---
+
+# Update block
+
+Tool `NOTION_UPDATE_BLOCK` · escritura · Bloques.
+
+Parte de [[Notion]].
+
+## Ficha
+
+- **Bloques compatibles**: `value`, `actions`, `button`
+- **Recomendado**: `form` con los argumentos del esquema
+- **Permisos**: escritura; el panel pide confirmación antes de ejecutar
+- **Limitaciones**: Sin verificar contra el workspace: la ficha está creada desde el esquema, falta ejecutarla.
+
+## Formulario
+
+```composio
+type: form
+tool: NOTION_UPDATE_BLOCK
+label: "Update block"
+description: "Updates existing Notion block's text content. ⚠️ CRITICAL: Content limited to 2000 chars. Cannot change block type or archive blocks. Content exceeding 2000 chars will fail with validation error. For longer content, s..."
+submit: Ejecutar
+result: notice
+fields:
+  - key: content
+    label: "Content"
+    type: textarea
+    required: true
+    placeholder: "This is the updated line of text."
+  - key: block_id
+    label: "Block Id"
+    required: true
+    placeholder: "a1b2c3d4-e5f6-7890-1234-567890abcdef"
+  - key: language
+    label: "Language"
+    placeholder: "python"
+  - key: block_type
+    label: "Block Type"
+    placeholder: "paragraph"
+```

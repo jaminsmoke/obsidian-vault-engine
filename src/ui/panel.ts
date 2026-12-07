@@ -1178,6 +1178,8 @@ export class ComposioView extends ItemView {
       action.createSpan({ text: "Esperando autorización…", cls: "composio-hint" });
       const result = await this.plugin.waitForConnection(accountId);
       if (result === "ACTIVE") {
+        await this.plugin.includeToolkit(toolkit.slug);
+        await this.plugin.refreshTools(true);
         new Notice(`Composio: ${toolkit.name || toolkit.slug} conectada.`);
         await this.ensureToolkits(true);
         await this.ensureConnectedToolkits(true);

@@ -1,0 +1,72 @@
+---
+tags:
+  - composio
+  - notion-tool
+slug: "NOTION_CREATE_VIEW"
+toolkit: "notion"
+nombre: "Create Notion view"
+familia: "Vistas"
+tipo: "escritura"
+bloque_recomendado:
+  - form
+bloque_compatible:
+  - value
+  - actions
+  - button
+bloque_incompatible:
+  - chart
+  - timeline
+estado: "parcial"
+aliases:
+  - "Create Notion view"
+---
+
+# Create Notion view
+
+Tool `NOTION_CREATE_VIEW` · escritura · Vistas.
+
+Parte de [[Notion]].
+
+## Ficha
+
+- **Bloques compatibles**: `value`, `actions`, `button`
+- **Recomendado**: `form` con los argumentos del esquema
+- **Permisos**: escritura; el panel pide confirmación antes de ejecutar
+- **Limitaciones**: Sin verificar contra el workspace: la ficha está creada desde el esquema, falta ejecutarla.
+
+## Formulario
+
+```composio
+type: form
+tool: NOTION_CREATE_VIEW
+label: "Create Notion view"
+description: "Create a Notion view."
+submit: Ejecutar
+result: notice
+fields:
+  - key: name
+    label: "Name"
+    required: true
+  - key: type
+    label: "Type"
+    type: select
+    required: true
+    options:
+      - "table"
+      - "board"
+      - "list"
+      - "calendar"
+      - "timeline"
+      - "gallery"
+      - "form"
+      - "chart"
+      - "map"
+      - "dashboard"
+  - key: data_source_id
+    label: "Data Source Id"
+    required: true
+  - key: view_id
+    label: "View Id"
+  - key: database_id
+    label: "Database Id"
+```

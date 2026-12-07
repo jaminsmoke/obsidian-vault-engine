@@ -51,6 +51,8 @@ export class ConnectModal extends Modal {
       this.statusEl.setText("Esperando autorización en el navegador…");
       const result = await this.plugin.waitForConnection(accountId);
       if (result === "ACTIVE") {
+        await this.plugin.includeToolkit(this.toolkit);
+        await this.plugin.refreshTools(true);
         this.statusEl.setText("Conexión completada.");
         new Notice(`Composio: ${this.toolkit} conectada.`);
         this.close();

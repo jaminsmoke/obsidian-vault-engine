@@ -12,6 +12,10 @@ tags:
 
 - [[GitHub]] — usuario, repositorios, revisión, acciones y actividad.
 - [[Catálogo.base|Catálogo de GitHub]] — cobertura de las 1.332 tools.
+- [[Gmail]] — correo, hilos, borradores, etiquetas, filtros y ajustes.
+- [[Catálogo.base|Catálogo de Gmail]] — las 63 tools, 53 verificadas.
+- [[Notion]] — páginas, bloques, bases de datos, vistas, comentarios y archivos.
+- [[Catálogo.base|Catálogo de Notion]] — las 62 tools, fichas creadas y pendientes de probar.
 
 ## Cómo se organiza
 
