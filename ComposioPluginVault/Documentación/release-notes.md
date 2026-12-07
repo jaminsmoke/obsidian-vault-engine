@@ -2,6 +2,15 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.42
+
+- **Migraciones** cerrada: sus 8 lecturas quedan en parcial con el motivo exacto. Ninguna puede completarse con la cuenta actual.
+- `MIGRATIONS_LIST_FOR_AUTHENTICATED_USER` devuelve `details: []`. Las cuatro consultas con `migration_id` exigen el id **como texto**: con `1` numérico la tool responde 400 «Input should be a valid string on parameter `migration_id`», y con `"1"` la API da 404 en `/user/migrations/1/…` porque esa migración no existe.
+- Las tres de organización (`LIST_FOR_ORG`, `LIST_REPOS_FOR_ORG`, `DOWNLOAD_ARCHIVE_FOR_ORG`) responden 403 «Authorization failed. Please visit …/exporting-migration-data-from-githubcom» en `SiberIA-Solutions`: falta `admin:org` y el plan no expone migraciones.
+- Los dos conflictos de Docker están retirados: 400 «Package migration for docker is no longer supported» en `/users/jaminsmoke/docker/conflicts` y en `/orgs/SiberIA-Solutions/docker/conflicts`.
+- Sin lecturas pendientes: **0 lecturas sin integrar** en todo el catálogo. Solo quedan fichas de escritura.
+- Catálogo: 682 completadas, 333 parciales y 317 sin integrar; 912 bloques `composio` y 0 errores de YAML.
+
 ## 0.4.41
 
 - 17 lecturas cerradas en dos familias: las 10 de **Colaboradores e invitaciones** y las 7 de **Apps y tokens**. 2 quedan completadas con datos reales y 15 en parcial con el motivo exacto.
