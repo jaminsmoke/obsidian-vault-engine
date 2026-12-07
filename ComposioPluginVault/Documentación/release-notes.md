@@ -2,6 +2,34 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.52
+
+- Arranca **Actions y workflows** por lo más usado: 12 escrituras de **artefactos, cachés y ejecuciones**. 4 destructivas (`> [!danger]`) y 8 con `> [!warning]`. No se ejecutó ninguna.
+- Artefactos y cachés: borrar artefacto por id, borrar caché por id y fijar los días de retención de caché y de artefactos y logs del repositorio.
+- Ejecuciones: borrar run, borrar solo sus logs, cancelación forzada, repetir un job, repetir los jobs fallidos, activar y desactivar workflows y aprobar o rechazar despliegues pendientes.
+- `workflow_id` acepta el id numérico o el nombre del archivo; aprobar un despliegue lo **publica**, y por eso la ficha lo explica antes de ejecutar.
+- Los registros de artefactos y la retención a nivel de organización quedan pendientes con el resto del bloque de organización, que necesita `admin:org`.
+- Catálogo: 880 completadas, 333 parciales y 119 sin integrar; 1.110 bloques `composio` y 0 errores de YAML.
+
+## 0.4.51
+
+- Las 16 escrituras de **Agentes y automatizaciones**: 9 de variables de Actions (repositorio y organización), 4 de automatizaciones del agente, 2 de Agent Merge y la creación de tareas de Copilot. 4 destructivas (`> [!danger]`) y 12 con `> [!warning]`. No se ejecutó ninguna.
+- Variables: crear, actualizar y borrar en repositorio y organización; asignar repositorios a una variable de organización, añadir uno y quitarlo. Se insiste en que una variable **no es un secreto** y en que el alcance `selected` reemplaza la lista anterior.
+- Automatizaciones: crear, editar, borrar y lanzar una ejecución manual. Las de vista previa solo permiten editar o borrar las personales del usuario.
+- Agent Merge: activar con la lista cerrada de acciones permitidas (va en `args`) y desactivar, que devuelve el PR al flujo manual.
+- Tareas de Copilot: `prompt`, rama base, modelo y si abre PR; consume cuota y crea trabajo real.
+- Catálogo: 868 completadas, 333 parciales y 131 sin integrar; 1.098 bloques `composio`.
+
+## 0.4.50
+
+- Las 14 escrituras de **Notificaciones y social**, todas `> [!warning]`: ninguna destruye datos, casi todas son reversibles. No se ejecutó ninguna.
+- Suscripciones: seguir o ignorar un repositorio, dejar de seguir, silenciar o reactivar un hilo, y cambiar el estado por node ID con GraphQL (`SUBSCRIBED`, `UNSUBSCRIBED`, `IGNORED`).
+- Bandeja: marcar todas las notificaciones o solo las de un repositorio como leídas o no leídas, con `last_read_at` para limitar el alcance.
+- Social: estrella y retirada de estrella en gists y repositorios, idempotentes.
+- Migraciones: iniciar la exportación del usuario y de una organización, con `repositories` en `args` porque es una lista; la del usuario se documenta como botón.
+- Arrancar un codespace, con el aviso de que consume cuota hasta que se pare.
+- Catálogo: 852 completadas, 333 parciales y 147 sin integrar; 1.082 bloques `composio`.
+
 ## 0.4.49
 
 - Corrige la ficha de quitar cuentas sociales: el slug real es `GITHUB_DELETE_SOCIAL_ACCOUNTS_FOR_THE_AUTHENTICATED_USER` y el que se usó en la 0.4.48 (`…_FOR_AUTHENTICATED_USER`) no existe en Composio. Se eliminó la ficha duplicada y se reescribió la que ya estaba en el catálogo.
