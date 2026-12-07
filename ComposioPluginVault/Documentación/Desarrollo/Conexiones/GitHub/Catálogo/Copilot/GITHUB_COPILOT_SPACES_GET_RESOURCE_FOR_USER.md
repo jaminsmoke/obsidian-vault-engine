@@ -3,12 +3,39 @@ tags:
   - composio
   - github-tool
 slug: "GITHUB_COPILOT_SPACES_GET_RESOURCE_FOR_USER"
-nombre: "Get a resource for a Copilot Space for a user"
+nombre: "Recurso de un Space de la cuenta"
 familia: "Copilot"
 tipo: "lectura"
-estado: "sin integrar"
+bloque_recomendado:
+  - fields
+bloque_compatible:
+  - fields
+  - value
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - list
+  - table
+  - chart
+  - timeline
+estado: "parcial"
+aliases:
+  - "Recurso de un Space de la cuenta"
 ---
 
-# Get a resource for a Copilot Space for a user
+# Recurso de un Space de la cuenta
 
-Tool `GITHUB_COPILOT_SPACES_GET_RESOURCE_FOR_USER` · lectura · Copilot. Sin ficha todavía.
+Tool `GITHUB_COPILOT_SPACES_GET_RESOURCE_FOR_USER` · lectura · Copilot.
+
+Parte de [[GitHub]].
+
+## Ficha
+
+- **Tools**: `GITHUB_COPILOT_SPACES_GET_RESOURCE_FOR_USER`
+- **Familia**: Copilot
+- **Bloques compatibles**: `value`, `fields`, `button`, `actions`, `form`
+- **Recomendado**: `fields` cuando la cuenta tenga acceso; hoy la lectura está bloqueada
+- **Limitaciones**: Devuelve 404: el Space 1 no existe en la cuenta.
+
+Sin ejemplo: la cuenta no tiene Copilot Spaces.

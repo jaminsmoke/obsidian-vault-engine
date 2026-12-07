@@ -3,12 +3,64 @@ tags:
   - composio
   - github-tool
 slug: "GITHUB_PROJECTS_CREATE_DRAFT_ITEM_FOR_ORG"
-nombre: "Create draft item for organization owned project"
+nombre: "Crear borrador en proyecto de organización"
 familia: "Proyectos y milestones"
 tipo: "escritura"
-estado: "sin integrar"
+bloque_recomendado:
+  - form
+bloque_compatible:
+  - form
+  - actions
+  - button
+  - value
+bloque_incompatible:
+  - fields
+  - list
+  - table
+  - chart
+  - timeline
+estado: "completado"
+aliases:
+  - "Crear borrador en proyecto de organización"
 ---
+# Crear borrador en proyecto de organización
 
-# Create draft item for organization owned project
+Tool `GITHUB_PROJECTS_CREATE_DRAFT_ITEM_FOR_ORG` · escritura · Proyectos y milestones.
 
-Tool `GITHUB_PROJECTS_CREATE_DRAFT_ITEM_FOR_ORG` · escritura · Proyectos y milestones. Sin ficha todavía.
+Parte de [[GitHub]].
+
+## Ficha
+
+- **Tools**: `GITHUB_PROJECTS_CREATE_DRAFT_ITEM_FOR_ORG`
+- **Familia**: Proyectos y milestones
+- **Bloques compatibles**: `form`, `actions`, `button`, `value`
+- **Recomendado**: `form` con los argumentos obligatorios
+- **Confirmación**: el formulario pide confirmación con los argumentos antes de llamar a la tool, y requiere **Permitir acciones de escritura** en Ajustes
+- **Limitaciones**: No se ejecutó durante la documentación. El borrador no vive en ningún repositorio hasta que se convierte en issue.
+
+Añade un draft issue a un proyecto v2 de organización.
+
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+
+```composio
+type: form
+tool: GITHUB_PROJECTS_CREATE_DRAFT_ITEM_FOR_ORG
+label: "Crear borrador en proyecto de organización"
+description: "Añade un draft issue a un proyecto v2 de organización."
+submit: Ejecutar
+result: notice
+fields:
+  - key: title
+    label: "Título"
+    required: true
+    default: Idea pendiente
+  - key: body
+    label: "Cuerpo"
+    type: textarea
+args:
+  org: "SiberIA-Solutions"
+  project_number: 1
+```
+
+> [!warning] Escritura
+> Requiere **Permitir acciones de escritura** y pide confirmación con los argumentos antes de llamar a la tool. No se ejecutó durante la documentación.

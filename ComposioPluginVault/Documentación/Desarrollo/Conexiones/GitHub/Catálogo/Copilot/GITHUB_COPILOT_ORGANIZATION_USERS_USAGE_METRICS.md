@@ -3,12 +3,39 @@ tags:
   - composio
   - github-tool
 slug: "GITHUB_COPILOT_ORGANIZATION_USERS_USAGE_METRICS"
-nombre: "Get Copilot organization users usage metrics"
+nombre: "Métricas de uso por persona"
 familia: "Copilot"
 tipo: "lectura"
-estado: "sin integrar"
+bloque_recomendado:
+  - fields
+bloque_compatible:
+  - fields
+  - value
+  - button
+  - actions
+  - form
+bloque_incompatible:
+  - list
+  - table
+  - chart
+  - timeline
+estado: "parcial"
+aliases:
+  - "Métricas de uso por persona"
 ---
 
-# Get Copilot organization users usage metrics
+# Métricas de uso por persona
 
-Tool `GITHUB_COPILOT_ORGANIZATION_USERS_USAGE_METRICS` · lectura · Copilot. Sin ficha todavía.
+Tool `GITHUB_COPILOT_ORGANIZATION_USERS_USAGE_METRICS` · lectura · Copilot.
+
+Parte de [[GitHub]].
+
+## Ficha
+
+- **Tools**: `GITHUB_COPILOT_ORGANIZATION_USERS_USAGE_METRICS`
+- **Familia**: Copilot
+- **Bloques compatibles**: `value`, `fields`, `button`, `actions`, `form`
+- **Recomendado**: `fields` cuando la cuenta tenga acceso; hoy la lectura está bloqueada
+- **Limitaciones**: Devuelve 403: hace falta activar la política de métricas de uso de Copilot.
+
+Sin ejemplo: la política de métricas de uso de Copilot está desactivada.

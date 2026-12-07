@@ -3,12 +3,60 @@ tags:
   - composio
   - github-tool
 slug: "GITHUB_DELETE_PROJECT_CARD"
-nombre: "Delete a project card (Classic - Deprecated)"
+nombre: "Borrar tarjeta de proyecto"
 familia: "Proyectos y milestones"
 tipo: "escritura"
-estado: "sin integrar"
+bloque_recomendado:
+  - form
+bloque_compatible:
+  - form
+  - actions
+  - button
+  - value
+bloque_incompatible:
+  - fields
+  - list
+  - table
+  - chart
+  - timeline
+estado: "completado"
+aliases:
+  - "Borrar tarjeta de proyecto"
 ---
+# Borrar tarjeta de proyecto
 
-# Delete a project card (Classic - Deprecated)
+Tool `GITHUB_DELETE_PROJECT_CARD` · escritura · Proyectos y milestones.
 
-Tool `GITHUB_DELETE_PROJECT_CARD` · escritura · Proyectos y milestones. Sin ficha todavía.
+Parte de [[GitHub]].
+
+## Ficha
+
+- **Tools**: `GITHUB_DELETE_PROJECT_CARD`
+- **Familia**: Proyectos y milestones
+- **Bloques compatibles**: `form`, `actions`, `button`, `value`
+- **Recomendado**: `form` con los argumentos obligatorios
+- **Confirmación**: el formulario pide confirmación con los argumentos antes de llamar a la tool, y requiere **Permitir acciones de escritura** en Ajustes
+- **Limitaciones**: No se ejecutó durante la documentación. Projects clásicos retirados.
+
+Elimina una tarjeta de un proyecto clásico.
+
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+
+```composio
+type: form
+tool: GITHUB_DELETE_PROJECT_CARD
+label: "Borrar tarjeta de proyecto"
+description: "Elimina una tarjeta de un proyecto clásico."
+submit: Ejecutar
+result: notice
+fields:
+  - key: card_id
+    label: "Id de la tarjeta"
+    type: number
+    required: true
+    default: 1
+```
+
+> [!danger] Escritura destructiva
+> Requiere **Permitir acciones de escritura** y pide confirmación con los argumentos antes de llamar a la tool. No se ejecutó durante la documentación.
+> Borra la tarjeta; el issue o PR al que apunta no se toca.

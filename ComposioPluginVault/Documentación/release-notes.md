@@ -2,6 +2,15 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.28
+
+- 36 escrituras de **Proyectos y milestones** documentadas con formulario, confirmación y aviso: 12 destructivas (`> [!danger]`) y 24 con `> [!warning]`. Las tools de Projects clásicos quedan marcadas como retiradas (404).
+- 27 lecturas de **Copilot** cerradas: 2 completadas y 25 parciales con el motivo. La cuenta tiene el agente en la nube con cortafuegos MCP, automatizaciones y las cuatro herramientas activas, y el repositorio hereda el esfuerzo de revisión `balanced` con contexto entre repositorios e instrucciones propias.
+- Bloqueos de Copilot: `SiberIA-Solutions` no tiene suscripción de Copilot (404 en asientos, datos y agente de código), la política de métricas de uso está desactivada (403 en las seis tools de métricas), faltan permisos de administración para las exclusiones y la política de revisión (403), y no hay Copilot Spaces ni en la organización ni en la cuenta.
+- Proyectos queda cerrada con **52 completadas, 11 parciales y 0 pendientes**; Copilot con 2 completadas y 25 parciales.
+- Verificado el render de `GITHUB_COPILOT_GET_COPILOT_CLOUD_AGENT_CONFIGURATION`: ocho valores reales y 0 errores.
+- Catálogo: 519 completadas, 212 parciales y 601 sin integrar; 749 bloques `composio` y 0 errores de YAML.
+
 ## 0.4.27
 
 - 27 lecturas de **Proyectos y milestones** cerradas: 16 completadas con datos reales y 11 parciales con el motivo concreto.
