@@ -19,7 +19,9 @@ tags:
 - [[Google Docs]] — documentos, texto, tablas, imágenes, encabezados y archivos de Drive.
 - [[Catálogo.base|Catálogo de Google Docs]] — las 48 tools, todas verificadas.
 - [[Google Sheets]] — libro, hojas, valores, dimensiones, formato, gráficos y datos.
-- [[Catálogo.base|Catálogo de Google Sheets]] — las 58 tools, fichas creadas y pendientes de probar.
+- [[Catálogo.base|Catálogo de Google Sheets]] — las 58 tools, 57 verificadas.
+- [[Google Calendar]] — eventos, calendarios, disponibilidad, ACL, ajustes y recursos.
+- [[Catálogo.base|Catálogo de Google Calendar]] — las 50 tools, fichas creadas y pendientes de probar.
 
 ## Cómo se organiza
 

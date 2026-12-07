@@ -52,3 +52,14 @@ fields:
     type: text
     required: true
 ```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDOCS_DELETE_CONTENT_RANGE
+label: "Ejecutar"
+args:
+  document_id: "<document_id>"
+  range: {"startIndex":1,"endIndex":3}
+```

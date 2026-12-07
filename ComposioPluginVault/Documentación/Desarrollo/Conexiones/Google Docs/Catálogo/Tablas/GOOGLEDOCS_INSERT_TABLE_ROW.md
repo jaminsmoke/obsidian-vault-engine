@@ -52,3 +52,14 @@ fields:
     type: text
     required: true
 ```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDOCS_INSERT_TABLE_ROW
+label: "Ejecutar"
+args:
+  document_id: "<document_id>"
+  requests: [{"insertTableRow":{"tableCellLocation":{"tableStartLocation":{"index":1},"rowIndex":0,"columnIndex":0},"insertBelow":true}}]
+```

@@ -16,7 +16,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Batch clear values by data filter"
 ---
@@ -32,7 +32,10 @@ Parte de [[Google Sheets]].
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: escritura; requiere el permiso global de acciones de escritura
-- **Limitaciones**: Sin verificar contra la hoja conectada: la ficha sale del esquema, falta ejecutarla. Los argumentos con arrays u objetos (`values`, `requests`, `dataFilters`) no caben en el formulario: la ficha indica los simples y el resto se pasa por `actions`.
+- **Limitaciones**: Verificada contra una hoja de prueba con datos el 7 de diciembre de 2026. Los argumentos con arrays u objetos (`values`, `requests`, `dataFilters`) no caben en el formulario: la ficha indica los simples y el resto se pasa por `actions`.
+
+> [!note] Respuesta verificada
+> {"clearedRanges":["'Hoja 1'!G1:G2"],"display_url":"https://docs.google.com/spreadsheets/d/1OHepQC2puKzeQ6u0UuFqv7496XM8va-nx-ahEGLeTkU/edit","spreadsh
 
 ## Formulario
 
@@ -48,4 +51,15 @@ fields:
     label: "Spreadsheet Id"
     type: text
     required: true
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLESHEETS_BATCH_CLEAR_VALUES_BY_DATA_FILTER
+label: "Ejecutar"
+args:
+  spreadsheetId: "<spreadsheet_id>"
+  dataFilters: [{"a1Range":"Hoja 1!G1:G2"}]
 ```

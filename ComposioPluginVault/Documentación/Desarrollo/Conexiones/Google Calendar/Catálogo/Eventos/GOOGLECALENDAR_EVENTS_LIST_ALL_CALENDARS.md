@@ -1,0 +1,75 @@
+---
+tags:
+  - composio
+  - google-calendar-tool
+slug: "GOOGLECALENDAR_EVENTS_LIST_ALL_CALENDARS"
+toolkit: "googlecalendar"
+nombre: "List events from all calendars"
+familia: "Eventos"
+tipo: "lectura"
+bloque_recomendado:
+  - form
+bloque_compatible:
+  - value
+  - actions
+  - button
+  - list
+  - table
+bloque_incompatible:
+  - chart
+  - timeline
+estado: "parcial"
+aliases:
+  - "List events from all calendars"
+---
+
+# List events from all calendars
+
+Tool `GOOGLECALENDAR_EVENTS_LIST_ALL_CALENDARS` · lectura · Eventos.
+
+Parte de [[Google Calendar]].
+
+## Ficha
+
+- **Bloques compatibles**: `value`, `actions`, `button`, `list`, `table`
+- **Recomendado**: `form` con los argumentos del esquema
+- **Permisos**: lectura, sin necesidad de activar las acciones de escritura
+- **Limitaciones**: Sin verificar contra el calendario conectado: la ficha sale del esquema, falta ejecutarla. Los eventos usan RFC 3339 para fechas y timeZone aparte.
+
+## Formulario
+
+```composio
+type: form
+tool: GOOGLECALENDAR_EVENTS_LIST_ALL_CALENDARS
+label: "List events from all calendars"
+description: "Lists and deduplicates events across selected calendars or the user's calendar list for a time range."
+submit: Ejecutar
+result: notice
+fields:
+  - key: time_max
+    label: "Time Max"
+    type: text
+    required: true
+  - key: time_min
+    label: "Time Min"
+    type: text
+    required: true
+  - key: q
+    label: "Q"
+    type: text
+  - key: show_deleted
+    label: "Show Deleted"
+    type: toggle
+    default: false
+  - key: single_events
+    label: "Single Events"
+    type: toggle
+    default: true
+  - key: response_detail
+    label: "Response Detail"
+    type: select
+    options:
+      - minimal
+      - full
+    default: "minimal"
+```

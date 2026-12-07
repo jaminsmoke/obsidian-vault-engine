@@ -68,3 +68,15 @@ fields:
     label: "Insertion Index"
     type: number
 ```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDOCS_INSERT_TEXT_ACTION
+label: "Ejecutar"
+args:
+  document_id: "<document_id>"
+  text_to_insert: "Texto nuevo"
+  append_to_end: true
+```

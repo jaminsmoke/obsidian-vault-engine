@@ -16,7 +16,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Batch update spreadsheet values"
 ---
@@ -32,7 +32,10 @@ Parte de [[Google Sheets]].
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: escritura; requiere el permiso global de acciones de escritura
-- **Limitaciones**: Sin verificar contra la hoja conectada: la ficha sale del esquema, falta ejecutarla. Los argumentos con arrays u objetos (`values`, `requests`, `dataFilters`) no caben en el formulario: la ficha indica los simples y el resto se pasa por `actions`.
+- **Limitaciones**: Verificada contra una hoja de prueba con datos el 7 de diciembre de 2026. Los argumentos con arrays u objetos (`values`, `requests`, `dataFilters`) no caben en el formulario: la ficha indica los simples y el resto se pasa por `actions`.
+
+> [!note] Respuesta verificada
+> {"display_url":"https://docs.google.com/spreadsheets/d/1OHepQC2puKzeQ6u0UuFqv7496XM8va-nx-ahEGLeTkU/edit","responses":[{"spreadsheetId":"1OHepQC2puKze
 
 ## Formulario
 
@@ -72,4 +75,16 @@ fields:
     options:
       - SERIAL_NUMBER
       - FORMATTED_STRING
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLESHEETS_UPDATE_VALUES_BATCH
+label: "Ejecutar"
+args:
+  spreadsheet_id: "<spreadsheet_id>"
+  valueInputOption: "USER_ENTERED"
+  data: [{"range":"Hoja 1!E1:E2","values":[["uno"],["dos"]]}]
 ```

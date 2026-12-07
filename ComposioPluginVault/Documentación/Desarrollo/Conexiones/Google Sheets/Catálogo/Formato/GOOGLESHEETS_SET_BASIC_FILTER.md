@@ -16,7 +16,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Set basic filter"
 ---
@@ -32,7 +32,10 @@ Parte de [[Google Sheets]].
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: escritura; requiere el permiso global de acciones de escritura
-- **Limitaciones**: Sin verificar contra la hoja conectada: la ficha sale del esquema, falta ejecutarla. Los argumentos con arrays u objetos (`values`, `requests`, `dataFilters`) no caben en el formulario: la ficha indica los simples y el resto se pasa por `actions`.
+- **Limitaciones**: Verificada contra una hoja de prueba con datos el 7 de diciembre de 2026. Los argumentos con arrays u objetos (`values`, `requests`, `dataFilters`) no caben en el formulario: la ficha indica los simples y el resto se pasa por `actions`.
+
+> [!note] Respuesta verificada
+> {"commentUpdateState":"NO_UPDATES_REQUESTED","display_url":"https://docs.google.com/spreadsheets/d/1OHepQC2puKzeQ6u0UuFqv7496XM8va-nx-ahEGLeTkU/edit",
 
 ## Formulario
 
@@ -54,4 +57,15 @@ fields:
   - key: includeSpreadsheetInResponse
     label: "Include Spreadsheet In Response"
     type: toggle
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLESHEETS_SET_BASIC_FILTER
+label: "Ejecutar"
+args:
+  spreadsheetId: "<spreadsheet_id>"
+  filter: {"range":{"sheetId":0,"startRowIndex":0,"endRowIndex":4,"startColumnIndex":0,"endColumnIndex":3}}
 ```

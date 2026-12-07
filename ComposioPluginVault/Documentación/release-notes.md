@@ -2,6 +2,14 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.87
+
+- **57 de las 58 tools de Google Sheets verificadas** contra una hoja con datos: las 22 de lectura y 35 de las 36 de escritura, incluidas valores y filtros por rango, dimensiones, formato condicional, validación, gráficos y el libro desde JSON. Solo queda `EXPORT_SHEET_AS_PDF`, porque Google redirige la exportación con el consentimiento gestionado.
+- **Ejemplos reales en todas las fichas de Docs y Sheets**: un bloque `button` con los argumentos que se ejecutaron en la verificación, listo para copiar cambiando el id.
+- **Google Calendar conectado** con **50 tools en 9 familias** (Eventos 16, Calendarios 8, ACL 7, Lista 7, Ajustes 4, Utilidades 3, Disponibilidad 2, Recursos 2, Canales 1): 22 de lectura y 28 de escritura, todas en `parcial` hasta probarlas.
+- Limpieza: la hoja, el libro JSON, la carpeta y la copia se enviaron a la papelera; 0 archivos de prueba visibles.
+- El panel queda en **1.613 herramientas** y **6 conexiones**.
+
 ## 0.4.86
 
 - **Las 48 tools de Google Docs verificadas** contra un documento de prueba: las 9 de lectura y las 39 de escritura, incluidas tablas, imágenes dentro de celdas, encabezados y pies, pestañas, rangos con nombre, estilos y el cruce con Sheets. El panel las muestra en **Lectura 9 · Escritura 39**.

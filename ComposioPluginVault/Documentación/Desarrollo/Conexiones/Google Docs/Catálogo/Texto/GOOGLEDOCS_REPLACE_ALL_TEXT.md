@@ -68,3 +68,15 @@ fields:
     type: toggle
     default: "false"
 ```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDOCS_REPLACE_ALL_TEXT
+label: "Ejecutar"
+args:
+  document_id: "<document_id>"
+  find_text: "Hola"
+  replace_text: "Adiós"
+```

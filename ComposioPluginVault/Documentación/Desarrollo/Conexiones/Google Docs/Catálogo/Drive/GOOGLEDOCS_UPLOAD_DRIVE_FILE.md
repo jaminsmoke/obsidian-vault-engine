@@ -68,3 +68,13 @@ fields:
     type: toggle
     default: "true"
 ```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDOCS_UPLOAD_DRIVE_FILE
+label: "Ejecutar"
+args:
+  file: {"name":"prueba-composio.txt","mimetype":"text/plain","s3key":"<s3key>"}
+```

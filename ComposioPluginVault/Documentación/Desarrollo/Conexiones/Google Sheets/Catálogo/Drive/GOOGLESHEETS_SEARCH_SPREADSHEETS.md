@@ -18,7 +18,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Search spreadsheets"
 ---
@@ -34,7 +34,10 @@ Parte de [[Google Sheets]].
 - **Bloques compatibles**: `value`, `actions`, `button`, `list`, `table`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: lectura, sin necesidad de activar las acciones de escritura
-- **Limitaciones**: Sin verificar contra la hoja conectada: la ficha sale del esquema, falta ejecutarla. Los argumentos con arrays u objetos (`values`, `requests`, `dataFilters`) no caben en el formulario: la ficha indica los simples y el resto se pasa por `actions`.
+- **Limitaciones**: Verificada contra una hoja de prueba con datos el 7 de diciembre de 2026. Los argumentos con arrays u objetos (`values`, `requests`, `dataFilters`) no caben en el formulario: la ficha indica los simples y el resto se pasa por `actions`.
+
+> [!note] Respuesta verificada
+> {"display_url":null,"next_page_token":null,"search_message":null,"spreadsheets":[{"createdTime":"2026-12-07T18:37:34.837Z","display_url":"https://docs
 
 ## Formulario
 
@@ -72,4 +75,15 @@ fields:
     label: "Starred Only"
     type: toggle
     default: false
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLESHEETS_SEARCH_SPREADSHEETS
+label: "Ejecutar"
+args:
+  query: "Prueba Composio"
+  max_results: 5
 ```

@@ -56,3 +56,14 @@ fields:
     type: text
     required: true
 ```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDOCS_DELETE_TAB
+label: "Ejecutar"
+args:
+  document_id: "<document_id>"
+  tab_id: "<tab_id>"
+```

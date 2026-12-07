@@ -71,3 +71,13 @@ fields:
     label: "Created After"
     type: text
 ```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDOCS_SEARCH_DOCUMENTS
+label: "Ejecutar"
+args:
+  query: "Prueba"
+```

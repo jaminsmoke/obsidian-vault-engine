@@ -54,3 +54,13 @@ fields:
     type: text
     required: true
 ```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDOCS_LIST_SPREADSHEET_CHARTS
+label: "Ejecutar"
+args:
+  spreadsheet_id: "<spreadsheet_id>"
+```

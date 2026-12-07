@@ -59,3 +59,14 @@ fields:
     type: toggle
     default: "true"
 ```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDOCS_COPY_DOCUMENT
+label: "Ejecutar"
+args:
+  document_id: "<document_id>"
+  title: "Copia de la prueba"
+```

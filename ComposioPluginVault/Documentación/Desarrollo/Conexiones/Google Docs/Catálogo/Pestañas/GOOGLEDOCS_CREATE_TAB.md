@@ -52,3 +52,14 @@ fields:
     type: text
     required: true
 ```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDOCS_CREATE_TAB
+label: "Ejecutar"
+args:
+  document_id: "<document_id>"
+  tab_properties: {"title":"Pestaña nueva"}
+```

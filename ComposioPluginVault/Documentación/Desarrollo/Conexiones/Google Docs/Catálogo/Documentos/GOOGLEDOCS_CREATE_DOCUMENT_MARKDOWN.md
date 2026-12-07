@@ -55,3 +55,14 @@ fields:
     label: "Markdown Text"
     type: textarea
 ```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDOCS_CREATE_DOCUMENT_MARKDOWN
+label: "Ejecutar"
+args:
+  title: "Documento nuevo"
+  markdown_text: "# Título\n\nTexto"
+```

@@ -18,7 +18,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Get sheet names"
 ---
@@ -34,7 +34,10 @@ Parte de [[Google Sheets]].
 - **Bloques compatibles**: `value`, `actions`, `button`, `list`, `table`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: lectura, sin necesidad de activar las acciones de escritura
-- **Limitaciones**: Sin verificar contra la hoja conectada: la ficha sale del esquema, falta ejecutarla. Los argumentos con arrays u objetos (`values`, `requests`, `dataFilters`) no caben en el formulario: la ficha indica los simples y el resto se pasa por `actions`.
+- **Limitaciones**: Verificada contra una hoja de prueba con datos el 7 de diciembre de 2026. Los argumentos con arrays u objetos (`values`, `requests`, `dataFilters`) no caben en el formulario: la ficha indica los simples y el resto se pasa por `actions`.
+
+> [!note] Respuesta verificada
+> {"display_url":"https://docs.google.com/spreadsheets/d/1OHepQC2puKzeQ6u0UuFqv7496XM8va-nx-ahEGLeTkU","sheet_names":["Hoja 1"],"sheets":["Hoja 1"]}
 
 ## Formulario
 
@@ -54,4 +57,14 @@ fields:
     label: "Exclude Hidden"
     type: toggle
     default: false
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLESHEETS_GET_SHEET_NAMES
+label: "Ejecutar"
+args:
+  spreadsheet_id: "<spreadsheet_id>"
 ```

@@ -59,3 +59,15 @@ fields:
     label: "Tab Id"
     type: text
 ```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDOCS_UPDATE_DOCUMENT_STYLE
+label: "Ejecutar"
+args:
+  document_id: "<document_id>"
+  document_style: {"marginTop":{"magnitude":72,"unit":"PT"}}
+  fields: "marginTop"
+```

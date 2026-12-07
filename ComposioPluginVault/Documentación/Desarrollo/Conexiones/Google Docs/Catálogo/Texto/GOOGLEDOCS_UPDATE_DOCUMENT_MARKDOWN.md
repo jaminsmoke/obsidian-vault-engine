@@ -59,3 +59,14 @@ fields:
     label: "Tab Id"
     type: text
 ```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDOCS_UPDATE_DOCUMENT_MARKDOWN
+label: "Ejecutar"
+args:
+  id: "<document_id>"
+  markdown: "# Título\n\nTexto"
+```

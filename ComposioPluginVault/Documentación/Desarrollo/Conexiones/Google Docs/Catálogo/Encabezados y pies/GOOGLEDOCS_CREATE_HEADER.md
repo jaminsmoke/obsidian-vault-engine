@@ -62,3 +62,14 @@ fields:
       - DEFAULT
     default: "DEFAULT"
 ```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDOCS_CREATE_HEADER
+label: "Ejecutar"
+args:
+  documentId: "<document_id>"
+  type: "DEFAULT"
+```

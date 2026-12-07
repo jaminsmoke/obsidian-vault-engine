@@ -69,3 +69,16 @@ fields:
     label: "Segment Id"
     type: text
 ```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDOCS_CREATE_AND_POPULATE_TABLE
+label: "Ejecutar"
+args:
+  documentId: "<document_id>"
+  rows: 2
+  columns: 2
+  cellData: [["A1","B1"],["A2","B2"]]
+```

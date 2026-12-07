@@ -59,3 +59,14 @@ fields:
     label: "Tab Id"
     type: text
 ```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDOCS_DELETE_HEADER
+label: "Ejecutar"
+args:
+  document_id: "<document_id>"
+  header_id: "<header_id>"
+```

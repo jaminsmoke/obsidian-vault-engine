@@ -16,7 +16,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Set data validation rule"
 ---
@@ -32,7 +32,10 @@ Parte de [[Google Sheets]].
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: escritura; requiere el permiso global de acciones de escritura
-- **Limitaciones**: Sin verificar contra la hoja conectada: la ficha sale del esquema, falta ejecutarla. Los argumentos con arrays u objetos (`values`, `requests`, `dataFilters`) no caben en el formulario: la ficha indica los simples y el resto se pasa por `actions`.
+- **Limitaciones**: Verificada contra una hoja de prueba con datos el 7 de diciembre de 2026. Los argumentos con arrays u objetos (`values`, `requests`, `dataFilters`) no caben en el formulario: la ficha indica los simples y el resto se pasa por `actions`.
+
+> [!note] Respuesta verificada
+> {"commentUpdateState":"NO_UPDATES_REQUESTED","display_url":"https://docs.google.com/spreadsheets/d/1OHepQC2puKzeQ6u0UuFqv7496XM8va-nx-ahEGLeTkU/edit",
 
 ## Formulario
 
@@ -71,4 +74,22 @@ fields:
     label: "End Column Index"
     type: number
     required: true
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLESHEETS_SET_DATA_VALIDATION_RULE
+label: "Ejecutar"
+args:
+  spreadsheet_id: "<spreadsheet_id>"
+  sheet_id: 0
+  mode: "SET"
+  start_row_index: 1
+  end_row_index: 4
+  start_column_index: 2
+  end_column_index: 3
+  validation_type: "ONE_OF_LIST"
+  values: ["Madrid","Sevilla"]
 ```

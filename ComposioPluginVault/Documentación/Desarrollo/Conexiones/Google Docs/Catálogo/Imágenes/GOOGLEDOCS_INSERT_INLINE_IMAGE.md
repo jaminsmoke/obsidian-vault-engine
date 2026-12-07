@@ -56,3 +56,15 @@ fields:
     type: text
     required: true
 ```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDOCS_INSERT_INLINE_IMAGE
+label: "Ejecutar"
+args:
+  documentId: "<document_id>"
+  uri: "https://placehold.co/120x60.png"
+  location: {"index":1}
+```

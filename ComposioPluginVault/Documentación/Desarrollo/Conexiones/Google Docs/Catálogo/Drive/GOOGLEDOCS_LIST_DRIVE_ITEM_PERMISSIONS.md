@@ -72,3 +72,13 @@ fields:
     type: toggle
     default: "false"
 ```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDOCS_LIST_DRIVE_ITEM_PERMISSIONS
+label: "Ejecutar"
+args:
+  fileId: "<document_id>"
+```

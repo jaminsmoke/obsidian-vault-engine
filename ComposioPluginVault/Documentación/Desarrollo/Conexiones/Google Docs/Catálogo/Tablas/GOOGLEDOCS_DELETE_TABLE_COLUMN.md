@@ -52,3 +52,14 @@ fields:
     type: text
     required: true
 ```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDOCS_DELETE_TABLE_COLUMN
+label: "Ejecutar"
+args:
+  document_id: "<document_id>"
+  requests: [{"deleteTableColumn":{"tableCellLocation":{"tableStartLocation":{"index":1},"rowIndex":0,"columnIndex":1}}}]
+```

@@ -69,3 +69,16 @@ fields:
     label: "Segment Id"
     type: text
 ```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDOCS_INSERT_TABLE_ACTION
+label: "Ejecutar"
+args:
+  documentId: "<document_id>"
+  rows: 2
+  columns: 2
+  index: 1
+```

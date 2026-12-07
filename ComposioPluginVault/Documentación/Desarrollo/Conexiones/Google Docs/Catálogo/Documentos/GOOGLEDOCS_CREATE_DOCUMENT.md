@@ -55,3 +55,14 @@ fields:
     label: "Text"
     type: textarea
 ```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDOCS_CREATE_DOCUMENT
+label: "Ejecutar"
+args:
+  title: "Documento nuevo"
+  text: "Hola"
+```

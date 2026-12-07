@@ -58,3 +58,14 @@ fields:
     type: text
     required: true
 ```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDOCS_CREATE_FOOTER
+label: "Ejecutar"
+args:
+  document_id: "<document_id>"
+  type: "DEFAULT"
+```

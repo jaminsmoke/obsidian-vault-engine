@@ -16,7 +16,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Mutate conditional format rules"
 ---
@@ -32,7 +32,10 @@ Parte de [[Google Sheets]].
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: escritura; requiere el permiso global de acciones de escritura
-- **Limitaciones**: Sin verificar contra la hoja conectada: la ficha sale del esquema, falta ejecutarla. Los argumentos con arrays u objetos (`values`, `requests`, `dataFilters`) no caben en el formulario: la ficha indica los simples y el resto se pasa por `actions`.
+- **Limitaciones**: Verificada contra una hoja de prueba con datos el 7 de diciembre de 2026. Los argumentos con arrays u objetos (`values`, `requests`, `dataFilters`) no caben en el formulario: la ficha indica los simples y el resto se pasa por `actions`.
+
+> [!note] Respuesta verificada
+> {"display_url":"https://docs.google.com/spreadsheets/d/1OHepQC2puKzeQ6u0UuFqv7496XM8va-nx-ahEGLeTkU/edit#gid=0","operation":"ADD","replies":[{}],"shee
 
 ## Formulario
 
@@ -67,4 +70,17 @@ fields:
   - key: new_index
     label: "New Index"
     type: number
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLESHEETS_MUTATE_CONDITIONAL_FORMAT_RULES
+label: "Ejecutar"
+args:
+  spreadsheet_id: "<spreadsheet_id>"
+  operation: "ADD"
+  sheet_id: 0
+  rule: {"ranges":[{"sheetId":0,"startRowIndex":0,"endRowIndex":3}],"booleanRule":{"condition":{"type":"NUMBER_GREATER","values":[{"userEnteredValue":"26"}]},"format":{"backgroundColor":{"red":0.9,"green":0.9,"blue":0.5}}}}
 ```

@@ -52,3 +52,14 @@ fields:
     type: text
     required: true
 ```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDOCS_UNMERGE_TABLE_CELLS
+label: "Ejecutar"
+args:
+  documentId: "<document_id>"
+  tableRange: {"tableCellLocation":{"tableStartLocation":{"index":1},"rowIndex":0,"columnIndex":0},"rowSpan":1,"columnSpan":1}
+```

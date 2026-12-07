@@ -72,3 +72,13 @@ fields:
     type: text
     default: "\n"
 ```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDOCS_GET_DOCUMENT_PLAINTEXT
+label: "Ejecutar"
+args:
+  document_id: "<document_id>"
+```

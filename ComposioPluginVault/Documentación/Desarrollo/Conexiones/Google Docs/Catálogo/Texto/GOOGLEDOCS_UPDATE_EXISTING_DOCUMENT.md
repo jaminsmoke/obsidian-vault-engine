@@ -52,3 +52,14 @@ fields:
     type: text
     required: true
 ```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDOCS_UPDATE_EXISTING_DOCUMENT
+label: "Ejecutar"
+args:
+  document_id: "<document_id>"
+  edit_docs: [{"insertText":{"location":{"index":1},"text":"Inicio"}}]
+```

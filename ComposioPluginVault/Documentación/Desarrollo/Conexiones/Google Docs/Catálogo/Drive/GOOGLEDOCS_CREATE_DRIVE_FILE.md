@@ -67,3 +67,14 @@ fields:
     label: "Parent Folder Id"
     type: text
 ```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDOCS_CREATE_DRIVE_FILE
+label: "Ejecutar"
+args:
+  name: "Archivo nuevo"
+  mime_type: "application/vnd.google-apps.document"
+```

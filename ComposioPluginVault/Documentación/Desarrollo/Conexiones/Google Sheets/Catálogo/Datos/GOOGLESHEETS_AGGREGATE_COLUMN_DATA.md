@@ -16,7 +16,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Aggregate column data"
 ---
@@ -32,7 +32,10 @@ Parte de [[Google Sheets]].
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: lectura, sin necesidad de activar las acciones de escritura
-- **Limitaciones**: Sin verificar contra la hoja conectada: la ficha sale del esquema, falta ejecutarla. Los argumentos con arrays u objetos (`values`, `requests`, `dataFilters`) no caben en el formulario: la ficha indica los simples y el resto se pasa por `actions`.
+- **Limitaciones**: Verificada contra una hoja de prueba con datos el 7 de diciembre de 2026. Los argumentos con arrays u objetos (`values`, `requests`, `dataFilters`) no caben en el formulario: la ficha indica los simples y el resto se pasa por `actions`.
+
+> [!note] Respuesta verificada
+> {"display_url":"https://docs.google.com/spreadsheets/d/1OHepQC2puKzeQ6u0UuFqv7496XM8va-nx-ahEGLeTkU/edit","matching_rows_count":3,"operation":"sum","p
 
 ## Formulario
 
@@ -73,4 +76,17 @@ fields:
   - key: search_column
     label: "Search Column"
     type: text
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLESHEETS_AGGREGATE_COLUMN_DATA
+label: "Ejecutar"
+args:
+  spreadsheet_id: "<spreadsheet_id>"
+  sheet_name: "<hoja>"
+  target_column: "Edad"
+  operation: "sum"
 ```

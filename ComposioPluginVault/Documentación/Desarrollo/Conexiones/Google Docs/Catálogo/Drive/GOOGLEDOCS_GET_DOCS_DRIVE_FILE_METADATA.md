@@ -66,3 +66,13 @@ fields:
     label: "Include Permissions For View"
     type: text
 ```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDOCS_GET_DOCS_DRIVE_FILE_METADATA
+label: "Ejecutar"
+args:
+  fileId: "<document_id>"
+```

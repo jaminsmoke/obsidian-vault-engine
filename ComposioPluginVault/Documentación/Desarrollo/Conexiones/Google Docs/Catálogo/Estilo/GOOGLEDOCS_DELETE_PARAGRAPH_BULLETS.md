@@ -55,3 +55,14 @@ fields:
     label: "Tab Id"
     type: text
 ```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDOCS_DELETE_PARAGRAPH_BULLETS
+label: "Ejecutar"
+args:
+  document_id: "<document_id>"
+  range: {"startIndex":1,"endIndex":3}
+```

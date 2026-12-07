@@ -16,7 +16,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Get drive file metadata"
 ---
@@ -32,7 +32,10 @@ Parte de [[Google Sheets]].
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: lectura, sin necesidad de activar las acciones de escritura
-- **Limitaciones**: Sin verificar contra la hoja conectada: la ficha sale del esquema, falta ejecutarla. Los argumentos con arrays u objetos (`values`, `requests`, `dataFilters`) no caben en el formulario: la ficha indica los simples y el resto se pasa por `actions`.
+- **Limitaciones**: Verificada contra una hoja de prueba con datos el 7 de diciembre de 2026. Los argumentos con arrays u objetos (`values`, `requests`, `dataFilters`) no caben en el formulario: la ficha indica los simples y el resto se pasa por `actions`.
+
+> [!note] Respuesta verificada
+> {"id":"1OHepQC2puKzeQ6u0UuFqv7496XM8va-nx-ahEGLeTkU","kind":"drive#file","mimeType":"application/vnd.google-apps.spreadsheet","name":"Prueba Composio 
 
 ## Formulario
 
@@ -61,4 +64,14 @@ fields:
   - key: includePermissionsForView
     label: "Include Permissions For View"
     type: text
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLESHEETS_GET_DRIVE_FILE_METADATA
+label: "Ejecutar"
+args:
+  fileId: "<spreadsheet_id>"
 ```

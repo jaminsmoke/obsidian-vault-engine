@@ -56,3 +56,14 @@ fields:
     type: text
     required: true
 ```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDOCS_INSERT_PAGE_BREAK
+label: "Ejecutar"
+args:
+  documentId: "<document_id>"
+  insertPageBreak: {"location":{"index":1}}
+```

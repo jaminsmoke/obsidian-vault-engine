@@ -70,3 +70,16 @@ fields:
     label: "Range Segment Id"
     type: text
 ```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDOCS_CREATE_NAMED_RANGE
+label: "Ejecutar"
+args:
+  documentId: "<document_id>"
+  name: "rango_prueba"
+  rangeStartIndex: 1
+  rangeEndIndex: 5
+```

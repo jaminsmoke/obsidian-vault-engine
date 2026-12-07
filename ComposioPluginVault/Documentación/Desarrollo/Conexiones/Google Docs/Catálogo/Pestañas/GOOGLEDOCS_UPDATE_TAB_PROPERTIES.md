@@ -60,3 +60,15 @@ fields:
     type: text
     default: "*"
 ```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDOCS_UPDATE_TAB_PROPERTIES
+label: "Ejecutar"
+args:
+  document_id: "<document_id>"
+  tab_id: "<tab_id>"
+  tab_properties: {"title":"Pestaña renombrada"}
+```

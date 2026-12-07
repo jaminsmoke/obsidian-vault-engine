@@ -80,3 +80,14 @@ fields:
       - FORMATTED_STRING
     default: "SERIAL_NUMBER"
 ```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDOCS_GET_DOCS_SPREADSHEET_VALUES
+label: "Ejecutar"
+args:
+  spreadsheet_id: "<spreadsheet_id>"
+  range: "A1:B2"
+```

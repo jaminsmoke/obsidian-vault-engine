@@ -52,3 +52,13 @@ fields:
     type: text
     required: true
 ```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDOCS_CREATE_DOCUMENT2
+label: "Ejecutar"
+args:
+  title: "Documento nuevo"
+```

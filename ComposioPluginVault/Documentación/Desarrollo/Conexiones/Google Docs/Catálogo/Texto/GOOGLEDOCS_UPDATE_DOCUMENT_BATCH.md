@@ -52,3 +52,14 @@ fields:
     type: text
     required: true
 ```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDOCS_UPDATE_DOCUMENT_BATCH
+label: "Ejecutar"
+args:
+  document_id: "<document_id>"
+  requests: [{"insertText":{"location":{"index":1},"text":"Inicio"}}]
+```

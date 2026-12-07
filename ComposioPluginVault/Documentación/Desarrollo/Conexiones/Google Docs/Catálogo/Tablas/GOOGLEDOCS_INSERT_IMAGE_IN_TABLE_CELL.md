@@ -59,3 +59,15 @@ fields:
     label: "Cell Content Index"
     type: number
 ```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDOCS_INSERT_IMAGE_IN_TABLE_CELL
+label: "Ejecutar"
+args:
+  document_id: "<document_id>"
+  uri: "https://placehold.co/120x60.png"
+  table_cell_location: {"table_start_index":1,"row_index":0,"column_index":0}
+```

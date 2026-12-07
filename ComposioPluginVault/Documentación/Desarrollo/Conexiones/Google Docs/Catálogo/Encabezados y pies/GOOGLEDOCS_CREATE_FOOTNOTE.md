@@ -52,3 +52,14 @@ fields:
     type: text
     required: true
 ```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDOCS_CREATE_FOOTNOTE
+label: "Ejecutar"
+args:
+  documentId: "<document_id>"
+  location: {"index":1}
+```

@@ -16,7 +16,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Move or resize chart in google sheets"
 ---
@@ -32,7 +32,10 @@ Parte de [[Google Sheets]].
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: escritura; requiere el permiso global de acciones de escritura
-- **Limitaciones**: Sin verificar contra la hoja conectada: la ficha sale del esquema, falta ejecutarla. Los argumentos con arrays u objetos (`values`, `requests`, `dataFilters`) no caben en el formulario: la ficha indica los simples y el resto se pasa por `actions`.
+- **Limitaciones**: Verificada contra una hoja de prueba con datos el 7 de diciembre de 2026. Los argumentos con arrays u objetos (`values`, `requests`, `dataFilters`) no caben en el formulario: la ficha indica los simples y el resto se pasa por `actions`.
+
+> [!note] Respuesta verificada
+> {"chart_id":1080213364,"display_url":"https://docs.google.com/spreadsheets/d/1OHepQC2puKzeQ6u0UuFqv7496XM8va-nx-ahEGLeTkU/edit","new_position":{"overl
 
 ## Formulario
 
@@ -64,4 +67,20 @@ fields:
   - key: anchor_sheet_id
     label: "Anchor Sheet Id"
     type: number
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLESHEETS_MOVE_CHART
+label: "Ejecutar"
+args:
+  spreadsheet_id: "<spreadsheet_id>"
+  chart_id: "<chart_id>"
+  anchor_sheet_id: 0
+  anchor_row_index: 6
+  anchor_column_index: 4
+  width_pixels: 500
+  height_pixels: 300
 ```

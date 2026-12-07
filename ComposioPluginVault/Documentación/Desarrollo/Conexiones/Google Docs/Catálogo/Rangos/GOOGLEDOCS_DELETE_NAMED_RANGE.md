@@ -52,3 +52,14 @@ fields:
     type: text
     required: true
 ```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDOCS_DELETE_NAMED_RANGE
+label: "Ejecutar"
+args:
+  document_id: "<document_id>"
+  deleteNamedRange: {"name":"rango_prueba"}
+```

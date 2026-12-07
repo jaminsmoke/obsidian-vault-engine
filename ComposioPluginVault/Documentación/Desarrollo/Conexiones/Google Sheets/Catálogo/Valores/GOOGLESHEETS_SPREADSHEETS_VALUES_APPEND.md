@@ -16,7 +16,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Append values to spreadsheet"
 ---
@@ -32,7 +32,10 @@ Parte de [[Google Sheets]].
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: escritura; requiere el permiso global de acciones de escritura
-- **Limitaciones**: Sin verificar contra la hoja conectada: la ficha sale del esquema, falta ejecutarla. Los argumentos con arrays u objetos (`values`, `requests`, `dataFilters`) no caben en el formulario: la ficha indica los simples y el resto se pasa por `actions`.
+- **Limitaciones**: Verificada contra una hoja de prueba con datos el 7 de diciembre de 2026. Los argumentos con arrays u objetos (`values`, `requests`, `dataFilters`) no caben en el formulario: la ficha indica los simples y el resto se pasa por `actions`.
+
+> [!note] Respuesta verificada
+> {"spreadsheetId":"1OHepQC2puKzeQ6u0UuFqv7496XM8va-nx-ahEGLeTkU","tableRange":"'Hoja 1'!A1:C3","updates":{"spreadsheetId":"1OHepQC2puKzeQ6u0UuFqv7496XM
 
 ## Formulario
 
@@ -74,4 +77,17 @@ fields:
   - key: includeValuesInResponse
     label: "Include Values In Response"
     type: toggle
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLESHEETS_SPREADSHEETS_VALUES_APPEND
+label: "Ejecutar"
+args:
+  spreadsheetId: "<spreadsheet_id>"
+  range: "<hoja>!A1"
+  valueInputOption: "USER_ENTERED"
+  values: [["Eva",41,"Bilbao"]]
 ```

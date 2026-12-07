@@ -27,7 +27,11 @@ tags:
 
 ### Estado
 
-Las 58 fichas están **creadas y en parcial**: salen del esquema y de la conexión activa, pero aún no se han ejecutado contra una hoja de prueba. Se verificarán empezando por las lecturas y después las escrituras, en una hoja propia que se enviará a la papelera al terminar.
+**57 de las 58 están verificadas** contra una hoja de prueba con datos el 7 de diciembre de 2026: las 22 de lectura y 35 de las 36 de escritura, con la respuesta real y un ejemplo ejecutable en cada ficha.
+
+Todo se probó en una hoja temporal con celdas, una segunda hoja, un gráfico, un libro desde JSON, una carpeta y una copia; al terminar se enviaron a la papelera y no se tocó nada real.
+
+Queda **1 en parcial**: `GOOGLESHEETS_EXPORT_SHEET_AS_PDF`. Google redirige la exportación en vez de devolver el archivo con el consentimiento gestionado, así que no se puede comprobar desde aquí.
 
 ### Familias
 

@@ -71,3 +71,17 @@ fields:
     label: "Tab Id"
     type: text
 ```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDOCS_INSERT_TEXT_IN_TABLE_CELL
+label: "Ejecutar"
+args:
+  document_id: "<document_id>"
+  text: "celda"
+  table_start_index: 1
+  row_index: 0
+  column_index: 0
+```

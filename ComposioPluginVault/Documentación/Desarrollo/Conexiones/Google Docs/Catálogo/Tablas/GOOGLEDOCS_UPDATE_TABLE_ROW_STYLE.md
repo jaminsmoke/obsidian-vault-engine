@@ -52,3 +52,14 @@ fields:
     type: text
     required: true
 ```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDOCS_UPDATE_TABLE_ROW_STYLE
+label: "Ejecutar"
+args:
+  documentId: "<document_id>"
+  updateTableRowStyle: {"tableStartLocation":{"index":1},"rowIndex":0,"tableRowStyle":{"minRowHeight":{"magnitude":20,"unit":"PT"}},"fields":"minRowHeight"}
+```

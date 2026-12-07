@@ -58,3 +58,13 @@ fields:
     label: "Segment Id"
     type: text
 ```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDOCS_GET_DOCUMENT_END_INDEX
+label: "Ejecutar"
+args:
+  document_id: "<document_id>"
+```

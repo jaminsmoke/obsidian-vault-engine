@@ -56,3 +56,13 @@ fields:
     type: toggle
     default: "false"
 ```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDOCS_GET_DOCUMENT_BY_ID
+label: "Ejecutar"
+args:
+  id: "<document_id>"
+```

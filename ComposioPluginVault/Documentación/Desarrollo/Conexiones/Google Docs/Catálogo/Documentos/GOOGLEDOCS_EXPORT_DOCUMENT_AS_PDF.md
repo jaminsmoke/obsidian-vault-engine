@@ -55,3 +55,13 @@ fields:
     label: "Filename"
     type: text
 ```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDOCS_EXPORT_DOCUMENT_AS_PDF
+label: "Ejecutar"
+args:
+  file_id: "<document_id>"
+```

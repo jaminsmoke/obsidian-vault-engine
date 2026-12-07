@@ -65,3 +65,16 @@ fields:
     label: "Start Index"
     type: number
 ```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDOCS_UPDATE_DOCUMENT_SECTION_MARKDOWN
+label: "Ejecutar"
+args:
+  document_id: "<document_id>"
+  start_index: 1
+  end_index: 10
+  markdown_text: "## Sección\n\nTexto"
+```

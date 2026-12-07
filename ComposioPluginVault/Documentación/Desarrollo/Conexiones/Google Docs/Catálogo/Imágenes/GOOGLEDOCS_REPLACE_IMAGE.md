@@ -52,3 +52,14 @@ fields:
     type: text
     required: true
 ```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLEDOCS_REPLACE_IMAGE
+label: "Ejecutar"
+args:
+  document_id: "<document_id>"
+  replace_image: {"imageObjectId":"<image_object_id>","uri":"https://placehold.co/200x100.png","imageReplaceMethod":"CENTER_CROP"}
+```

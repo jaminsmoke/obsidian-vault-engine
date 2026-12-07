@@ -16,7 +16,7 @@ bloque_compatible:
 bloque_incompatible:
   - chart
   - timeline
-estado: "parcial"
+estado: "completado"
 aliases:
   - "Execute sql on spreadsheet"
 ---
@@ -32,7 +32,10 @@ Parte de [[Google Sheets]].
 - **Bloques compatibles**: `value`, `actions`, `button`
 - **Recomendado**: `form` con los argumentos del esquema
 - **Permisos**: escritura; requiere el permiso global de acciones de escritura
-- **Limitaciones**: Sin verificar contra la hoja conectada: la ficha sale del esquema, falta ejecutarla. Los argumentos con arrays u objetos (`values`, `requests`, `dataFilters`) no caben en el formulario: la ficha indica los simples y el resto se pasa por `actions`.
+- **Limitaciones**: Verificada contra una hoja de prueba con datos el 7 de diciembre de 2026. Los argumentos con arrays u objetos (`values`, `requests`, `dataFilters`) no caben en el formulario: la ficha indica los simples y el resto se pasa por `actions`.
+
+> [!note] Respuesta verificada
+> {"affected_rows":1,"data":[{"_row":2,"ciudad":"Sevilla","edad":25,"nombre":"Luis"}],"display_url":"https://docs.google.com/spreadsheets/d/1OHepQC2puKz
 
 ## Formulario
 
@@ -63,4 +66,16 @@ fields:
       - clear
       - remove_rows
     default: "clear"
+```
+
+## Ejemplo
+
+```composio
+type: button
+tool: GOOGLESHEETS_EXECUTE_SQL
+label: "Ejecutar"
+args:
+  spreadsheet_id: "<spreadsheet_id>"
+  sql: "SELECT * FROM `Hoja 1` LIMIT 2"
+  dry_run: true
 ```
