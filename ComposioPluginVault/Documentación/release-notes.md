@@ -2,6 +2,12 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.63
+
+- **Auditoría de credenciales**: solo hay una identidad de GitHub en esta máquina (`jaminsmoke`), con tres fuentes de token — el OAuth de Composio (`codespace, gist, notifications, project, repo, user, workflow`), el login de `gh` y la credencial guardada por Git — y las tres comparten scopes. Ninguna incluye `delete_repo`.
+- La ficha de `GITHUB_DELETE_A_REPOSITORY` recoge el hallazgo comprobado: sin `delete_repo` la API responde 403 «Must have admin rights to Repository» incluso siendo el creador del repositorio. La solución es añadir el scope, no cambiar de token.
+- El repositorio de pruebas sigue en privado, pendiente de borrado. Se elimina en cuanto la credencial tenga `delete_repo`.
+
 ## 0.4.62
 
 - **16 lecturas más pasan a completado**: 13 listas vacías verificadas (secretos y variables de agente, automatizaciones, tareas de agente, contextos de checks, equipos de organización y repositorio, equipos propios, miembros públicos y bloqueados) y 3 de rulesets (ruleset por id, historial y versión).
