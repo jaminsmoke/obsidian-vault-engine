@@ -3,12 +3,24 @@ tags:
   - composio
   - github-tool
 slug: "GITHUB_PROJECTS_GET_FIELD_FOR_USER"
-nombre: "Get project field for user"
+nombre: "Un campo de proyecto de usuario"
 familia: "Proyectos y milestones"
 tipo: "lectura"
-estado: "sin integrar"
+estado: "parcial"
+aliases:
+  - "Un campo de proyecto de usuario"
 ---
+# Un campo de proyecto de usuario
 
-# Get project field for user
+Tool `GITHUB_PROJECTS_GET_FIELD_FOR_USER` · lectura · Proyectos y milestones.
 
-Tool `GITHUB_PROJECTS_GET_FIELD_FOR_USER` · lectura · Proyectos y milestones. Sin ficha todavía.
+Parte de [[GitHub]].
+
+## Ficha
+
+- **Estado**: parcial, pendiente de un recurso o permiso
+- **Limitación**: 404 `Not Found` en `/users/jaminsmoke/projects/fields` con el `field_id` del nodo y con `1`.
+
+## Pendiente
+
+Usa `GITHUB_LIST_PROJECT_FIELDS_FOR_USER`, que devuelve los 10 campos del proyecto 12.

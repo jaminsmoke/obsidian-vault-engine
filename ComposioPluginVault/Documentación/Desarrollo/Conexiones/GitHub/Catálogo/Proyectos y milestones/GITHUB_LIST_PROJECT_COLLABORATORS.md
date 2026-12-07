@@ -3,12 +3,24 @@ tags:
   - composio
   - github-tool
 slug: "GITHUB_LIST_PROJECT_COLLABORATORS"
-nombre: "List project collaborators (classic)"
+nombre: "Colaboradores de un proyecto"
 familia: "Proyectos y milestones"
 tipo: "lectura"
-estado: "sin integrar"
+estado: "parcial"
+aliases:
+  - "Colaboradores de un proyecto"
 ---
+# Colaboradores de un proyecto
 
-# List project collaborators (classic)
+Tool `GITHUB_LIST_PROJECT_COLLABORATORS` · lectura · Proyectos y milestones.
 
-Tool `GITHUB_LIST_PROJECT_COLLABORATORS` · lectura · Proyectos y milestones. Sin ficha todavía.
+Parte de [[GitHub]].
+
+## Ficha
+
+- **Estado**: parcial, pendiente de un recurso o permiso
+- **Limitación**: 404 con el mensaje explícito de que la API de Projects clásicos está retirada desde el 1 de abril; `project_id` debe ser entero.
+
+## Pendiente
+
+Sin Projects clásicos no hay colaboradores que listar; en v2 los permisos se gestionan en la organización.

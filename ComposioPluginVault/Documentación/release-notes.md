@@ -2,6 +2,17 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.27
+
+- 27 lecturas de **Proyectos y milestones** cerradas: 16 completadas con datos reales y 11 parciales con el motivo concreto.
+- Proyectos v2 verificados: el 12 `Hibernation Harness` (privado, 8 items, id 28889268) y los cinco de la cuenta (12 a 8); en `SiberIA-Solutions`, el 1 `dehesaPlatform` con 59 items y la vista 1 «Kamban».
+- Campos: 10 por proyecto, con sus ids (`Title`, `Assignees`, `Status`, `Labels`, `Linked pull requests`, `Milestone`…). Milestones: `v0.6.0` con 5 issues abiertos y `0.1.0 · implementación` con 2.
+- Items individuales: `325729630` (issue #1, esquema de `.hhproject`) y `252531376` (issue #570 de Fénix). El `item_id` que acepta la tool es el id numérico de la URL del item, no su `node_id`: con el node id la validación lo rechaza por no ser entero.
+- Las 11 parciales son de Projects clásicos, retirados de GitHub: tarjetas, columnas, colaboradores, permisos de equipo y de usuario, proyectos de repositorio y de equipo (404), más los dos endpoints REST `projects/fields` que tampoco existen.
+- La familia queda con **16 completadas y 11 parciales**; quedan 36 fichas de escritura.
+- Verificado el render de `GITHUB_LIST_PROJECT_ITEMS_FOR_USER`: lista y tabla con los items reales del proyecto y 0 errores.
+- Catálogo: 481 completadas, 187 parciales y 664 sin integrar; 711 bloques `composio` y 0 errores de YAML.
+
 ## 0.4.26
 
 - 40 escrituras de **Seguridad** documentadas con formulario, confirmación y advertencia; no se ejecutó ninguna. 12 son destructivas y llevan aviso `danger`.
