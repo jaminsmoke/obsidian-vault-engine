@@ -7,11 +7,11 @@ tags:
 # 📚 Documentación
 
 > [!summary] Una sola puerta de entrada
-> El **README** del repositorio es la ficha pública: instalación, configuración, privacidad y desarrollo. Esta carpeta guarda la documentación de uso, las fichas de marcos y el estado del proyecto.
+> El **README** y la carpeta [`docs/`](https://github.com/jaminsmoke/obsidian-composio-tools/tree/main/docs) son la ficha pública (uso, seguridad, comunidad, release notes). Esta carpeta del vault guarda índice interno, marcos, catálogo y estado del proyecto. Las notas [[Panel y uso]], [[Seguridad]], [[comunidad]] y [[release-notes]] son stubs que apuntan a `docs/`.
 
 ## Uso
 
-- [[Panel y uso]] — abrir el panel, conectar apps y ejecutar tools.
+- [[Panel y uso]] — stub → [`docs/usage.md`](https://github.com/jaminsmoke/obsidian-composio-tools/blob/main/docs/usage.md).
 - [[Marcos]] — tipos de marco de documento (fence `composio`), variables y caché. Alias: [[Bloques]].
 - [[Conexiones]] — apps conectadas y sus fichas de tools.
 - [[Documentación/Desarrollo/Conexiones/GitHub/Catálogo.base|Catálogo de tools de GitHub]] — cobertura por tool y familia.
@@ -19,7 +19,7 @@ tags:
 ## Proyecto
 
 - [[Desarrollo]] — estructura del código, API y bóvedas.
-- [[Seguridad]] — claves, `data.json`, MCP y rotación.
+- [[Seguridad]] — stub → [`docs/security.md`](https://github.com/jaminsmoke/obsidian-composio-tools/blob/main/docs/security.md).
 - [[Agents]] — CLI primero y MCP como alternativa.
 
 ## Paneles y workspaces
@@ -31,11 +31,12 @@ tags:
 
 ## Repositorio
 
-- [[comunidad|Ficha del catálogo]] — datos y textos para community.obsidian.md.
-- [[release-notes|Notas de release]] — changelog publicado en GitHub.
-- Capturas en `Desarrollo/images/`.
+- [[comunidad|Ficha del catálogo]] — stub → [`docs/community.md`](https://github.com/jaminsmoke/obsidian-composio-tools/blob/main/docs/community.md).
+- [[release-notes|Notas de release]] — stub → [`docs/release-notes.md`](https://github.com/jaminsmoke/obsidian-composio-tools/blob/main/docs/release-notes.md).
+- Capturas públicas en [`docs/images/`](https://github.com/jaminsmoke/obsidian-composio-tools/tree/main/docs/images); copia local en `Desarrollo/images/` para sandbox/fixtures.
 
 ## Fuera de la bóveda
 
+- [`docs/`](https://github.com/jaminsmoke/obsidian-composio-tools/tree/main/docs) — documentación pública.
 - [README.md](https://github.com/jaminsmoke/obsidian-composio-tools/blob/main/README.md) — ficha en inglés.
 - [README.es.md](https://github.com/jaminsmoke/obsidian-composio-tools/blob/main/README.es.md) — ficha en español.

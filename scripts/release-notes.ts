@@ -16,11 +16,11 @@ if (!version) {
   process.exit(1);
 }
 
-const markdown = readFileSync("ComposioPluginVault/Documentación/release-notes.md", "utf8");
+const markdown = readFileSync("docs/release-notes.md", "utf8");
 const notes = extractReleaseNotes(markdown, version);
 if (!notes) {
   console.error(
-    `No hay notas para ${version} en ComposioPluginVault/Documentación/release-notes.md. Añade una sección "## ${version}".`,
+    `No hay notas para ${version} en docs/release-notes.md. Añade una sección "## ${version}".`,
   );
   process.exit(1);
 }

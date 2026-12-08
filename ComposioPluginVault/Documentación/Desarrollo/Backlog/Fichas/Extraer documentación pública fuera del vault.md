@@ -1,11 +1,12 @@
 ---
-estado: Por hacer
+estado: Hecho
 prioridad: Media
 area: Documentación
 tipo: Mejora
 esfuerzo: M
 orden: 320
 creado: 2026-12-08
+cerrado: 2026-12-08
 depende_de:
   - "[[Inventario y frontera de docs públicas vs internas]]"
 propuesta: P34
@@ -15,6 +16,9 @@ cssclasses:
 ---
 
 # Extraer documentación pública fuera del vault
+
+> [!success] Hecho 2026-12-08
+> Canónicos públicos en `docs/`; README(es) y release script actualizados; stubs en el vault.
 
 ## Contexto / Problema
 
@@ -38,62 +42,61 @@ cssclasses:
 > - índice corto `docs/README.md` (opcional)
 >
 > Actualizar README(es) para enlazar `docs/` (y corregir las rutas rotas a `Documentación/images/`). En el vault, el índice apunta a `docs/` para lo público o deja stubs. **No** se deja de trackear el vault ni el catálogo Conexiones en este ítem.
->
-> **Fuera de alcance (cerrado en P33)**
-> - Sacar el vault entero de git / `git rm --cached` masivo.
-> - Sync automático vault → `docs/`.
-> - Reescribir o mover el catálogo `Desarrollo/Conexiones/` (~1796 fichas).
-> - Mover backlog, Marcos de revisión, Agents, Paneles, Workspaces.
-> - i18n completa de todas las guías (v1: EN en rutas `docs/` + textos ES ya existentes en README/comunidad).
 
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Existe la carpeta pública en el repo con el contenido acordado en P33.
-> - [ ] README.md y README.es.md enlazan a esa carpeta (no al vault) para uso/seguridad/comunidad.
-> - [ ] Capturas usadas por el README viven fuera del vault (o se referencian desde la nueva ruta).
-> - [ ] `comunidad` / textos community.obsidian.md tienen canónico público claro.
-> - [ ] Release notes siguen publicándose en GitHub Releases sin romper el workflow.
-> - [ ] El vault conserva o enlaza lo interno; no hay doble fuente contradictoria para lo público.
-> - [ ] `.gitignore` / archivos trackeados alineados con la decisión de P33 sobre lo interno.
+> - [x] Existe la carpeta pública en el repo con el contenido acordado en P33.
+> - [x] README.md y README.es.md enlazan a esa carpeta (no al vault) para uso/seguridad/comunidad.
+> - [x] Capturas usadas por el README viven fuera del vault (o se referencian desde la nueva ruta).
+> - [x] `comunidad` / textos community.obsidian.md tienen canónico público claro.
+> - [x] Release notes siguen publicándose en GitHub Releases sin romper el workflow.
+> - [x] El vault conserva o enlaza lo interno; no hay doble fuente contradictoria para lo público.
+> - [x] `.gitignore` / archivos trackeados alineados con la decisión de P33 sobre lo interno.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
 >
 > - [x] Esperar el inventario y decisiones de [[Inventario y frontera de docs públicas vs internas]].
-> - [ ] Crear `docs/` y migrar usage / security / community / release-notes / images.
-> - [ ] Actualizar README(es) (enlaces + capturas) e índice del vault.
-> - [ ] Actualizar `scripts/release-notes.ts` a `docs/release-notes.md`.
-> - [ ] No tocar tracking masivo del vault (decisión P33).
-> - [ ] Comprobar enlaces en el repo y que la bóveda de desarrollo sigue usable.
+> - [x] Crear `docs/` y migrar usage / security / community / release-notes / images.
+> - [x] Actualizar README(es) (enlaces + capturas) e índice del vault.
+> - [x] Actualizar `scripts/release-notes.ts` a `docs/release-notes.md`.
+> - [x] No tocar tracking masivo del vault (decisión P33).
+> - [x] Comprobar enlaces en el repo y que la bóveda de desarrollo sigue usable.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Tests pasan (si no hay cambio de código, N/A)
-> - [ ] Build OK (N/A si solo docs)
-> - [ ] Enlaces README y docs públicas resuelven en el repo
-> - [ ] Docs / changelog actualizados si el pase merita nota de release
-> - [ ] Revisión rápida: ninguna nota pública nueva con secretos o entorno local
+> - [x] Tests: `bun scripts/release-notes.ts 0.5.30` + `test/release-notes.test.ts`
+> - [x] Build N/A (docs + script path)
+> - [x] Enlaces README → `docs/images/` y `docs/README.md`
+> - [x] Docs: índice vault + ficha cerrada; nota de release en el próximo bump si hace falta
+> - [x] Sin secretos/entorno local en `docs/`
 
 ## Documentación / Enlaces
 
 > [!note] Enlaces
 > - **Depende de:** [[Inventario y frontera de docs públicas vs internas]] (P33)
 > - Relacionadas: [[Revisión masiva de documentación]], [[Quitar detalles del entorno local de Seguridad]]
-> - Obsidian community: textos en `comunidad.md` (hoy bajo el vault)
+> - Público: [`docs/`](https://github.com/jaminsmoke/obsidian-composio-tools/tree/main/docs)
 
 ## Implementación
 
-> [!example]- Rellenar al terminar
+> [!example]- Cierre 2026-12-08
 >
 > ### Resumen de lo implementado
+> Carpeta `docs/` con `usage.md`, `security.md`, `community.md`, `release-notes.md`, `images/` (5 PNG) y `README.md`. README(es) apuntan ahí. Stubs en el vault para wikilinks. `scripts/release-notes.ts` lee `docs/release-notes.md`.
 >
 > ### Archivos / commits / PR
+> Migración en este commit de P34.
 >
 > ### Decisiones y desviaciones
+> - **Imágenes:** canónico público en `docs/images/`; se **conserva** la copia en `Desarrollo/images/` para sandbox/fixtures (`workpage` banner). No es doble fuente de texto: solo assets compartidos.
+> - Sin `git rm --cached` del vault (P33).
 >
 > ### Pendiente / seguimiento
+> Ítem futuro opcional: dejar de trackear `Desarrollo/Conexiones/`. Mencionar `docs/` en release notes del próximo bump.
 >
 > ### Fecha de cierre y versión
+> 2026-12-08 · sin bump (docs)

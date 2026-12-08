@@ -4,7 +4,7 @@ Run the tools of your connected apps from [Composio](https://composio.dev) witho
 
 [Español](README.es.md) · English
 
-Detailed usage, block references and development notes live in [`ComposioPluginVault/Documentación`](ComposioPluginVault/Documentación/Documentación.md).
+Detailed usage and security notes live in [`docs/`](docs/README.md). The development vault (`ComposioPluginVault/`) keeps internal design notes and the tool catalogue.
 
 ## Requirements
 
@@ -25,23 +25,23 @@ Detailed usage, block references and development notes live in [`ComposioPluginV
 
 Side panel: tools grouped by app and by function (read/write), with list → detail navigation and a warning when an app is not connected.
 
-![Composio panel](ComposioPluginVault/Documentación/images/panel.png)
+![Composio panel](docs/images/panel.png)
 
 Tools inside a functional group under Read, with its count and every tool's detail.
 
-![Functional tool groups](ComposioPluginVault/Documentación/images/panel-grupos.png)
+![Functional tool groups](docs/images/panel-grupos.png)
 
 Connections: every app in the project, connected ones first, with search and a Connect Link for each.
 
-![Composio connections](ComposioPluginVault/Documentación/images/conexiones.png)
+![Composio connections](docs/images/conexiones.png)
 
 Settings: connection status, encrypted keys and behaviour controls.
 
-![Composio settings](ComposioPluginVault/Documentación/images/ajustes.png)
+![Composio settings](docs/images/ajustes.png)
 
 `fields` block in a note: several values from a single call.
 
-![Note block](ComposioPluginVault/Documentación/images/bloque.png)
+![Note block](docs/images/bloque.png)
 
 ## What it does
 
