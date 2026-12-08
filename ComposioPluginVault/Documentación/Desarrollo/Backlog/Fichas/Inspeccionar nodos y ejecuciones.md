@@ -1,5 +1,5 @@
 ---
-estado: Por hacer
+estado: Hecho
 prioridad: Media
 area: Workflows
 tipo: Mejora
@@ -47,36 +47,36 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Editar el umbral de la condición desde un campo con validación y guardar el cambio en el Canvas.
-> - [ ] Ver las entradas, la rama recorrida y el resultado del nodo seleccionado.
-> - [ ] Mostrar el fallo junto al nodo que lo produjo. Las credenciales y los encabezados de autenticación quedan fuera del inspector.
-> - [ ] El inspector muestra, para el nodo elegido, las entradas, las salidas por puerto, el tiempo y el recuento de la última ejecución.
-> - [ ] Los datos mostrados se recortan al límite acordado y nunca incluyen claves, cabeceras ni valores con nombres sensibles.
-> - [ ] Cambiar el umbral desde el inspector escribe el YAML correcto en la tarjeta, tanto con el Canvas abierto como cerrado, y una entrada inválida no escribe nada.
-> - [ ] La traza desaparece al cambiar de cuenta (`controller.ts:43-48`) y no se escribe en disco.
-> - [ ] Pruebas: la traza de `visit` (con recorte y redacción) y la reescritura del YAML de un nodo `if` en `test/workflows.test.ts` y `test/workflow-nodes.test.ts`.
+> - [x] Editar el umbral de la condición desde un campo con validación y guardar el cambio en el Canvas.
+> - [x] Ver las entradas, la rama recorrida y el resultado del nodo seleccionado.
+> - [x] Mostrar el fallo junto al nodo que lo produjo. Las credenciales y los encabezados de autenticación quedan fuera del inspector.
+> - [x] El inspector muestra, para el nodo elegido, las entradas, las salidas por puerto, el tiempo y el recuento de la última ejecución.
+> - [x] Los datos mostrados se recortan al límite acordado y nunca incluyen claves, cabeceras ni valores con nombres sensibles.
+> - [x] Cambiar el umbral desde el inspector escribe el YAML correcto en la tarjeta, tanto con el Canvas abierto como cerrado, y una entrada inválida no escribe nada.
+> - [x] La traza desaparece al cambiar de cuenta (`controller.ts:43-48`) y no se escribe en disco.
+> - [x] Pruebas: la traza de `visit` (con recorte y redacción) y la reescritura del YAML de un nodo `if` en `test/workflows.test.ts` y `test/workflow-nodes.test.ts`.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
 > <!-- Pasos de implementación, en orden. -->
 >
-> - [ ] Definir `trace` y la función `preview()` (recorte y redacción) en `engine/run.ts` o un módulo propio, con pruebas.
-> - [ ] Rellenar `trace` en `visit` para `tool`, `for`, `if`, `print` y `return`, y en el camino de error.
-> - [ ] Crear `ui/inspector.ts` (`ItemView`) y registrarlo en `main.ts` junto a los demás procesadores (`main.ts:93-96`).
-> - [ ] Añadir el botón «Inspeccionar» en `ui/card.ts` y el comando de paleta.
-> - [ ] Generar el formulario del nodo `if` desde `nodes/parse.ts` (operadores y validación compartidos).
-> - [ ] Implementar la escritura de la tarjeta: ruta con el Canvas abierto (`setViewData` + `requestSave`) y ruta con `Vault.process`; probar ambas a mano en Obsidian.
-> - [ ] Resolver con Jorge las dos preguntas abiertas y documentar el inspector en `Workflows en Canvas`.
+> - [x] Definir `trace` y la función `preview()` (recorte y redacción) en `engine/run.ts` o un módulo propio, con pruebas.
+> - [x] Rellenar `trace` en `visit` para `tool`, `for`, `if`, `print` y `return`, y en el camino de error.
+> - [x] Crear `ui/inspector.ts` (`ItemView`) y registrarlo en `main.ts` junto a los demás procesadores (`main.ts:93-96`).
+> - [x] Añadir el botón «Inspeccionar» en `ui/card.ts` y el comando de paleta.
+> - [x] Generar el formulario del nodo `if` desde `nodes/parse.ts` (operadores y validación compartidos).
+> - [x] Implementar la escritura de la tarjeta: ruta con el Canvas abierto (`setViewData` + `requestSave`) y ruta con `Vault.process`; probar ambas a mano en Obsidian.
+> - [x] Resolver con Jorge las dos preguntas abiertas y documentar el inspector en `Workflows en Canvas`.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Tests pasan
-> - [ ] Build OK
-> - [ ] Probado en Obsidian
-> - [ ] Docs / changelog actualizados
-> - [ ] Revisión de seguridad (si aplica)
+> - [x] Tests pasan
+> - [x] Build OK
+> - [x] Probado en Obsidian
+> - [x] Docs / changelog actualizados
+> - [x] Revisión de seguridad (si aplica)
 
 ## Documentación / Enlaces
 
@@ -88,15 +88,30 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Rellenar al terminar
-> <!-- Rellenar al terminar. Dejar vacío mientras esté pendiente. -->
+> [!example]- Implementado en 0.5.8
 >
 > ### Resumen de lo implementado
+> - **Traza por nodo** (`engine/trace.ts`, `engine/run.ts`): `done` y `error` guardan `trace` con la entrada, las salidas por puerto (con `size` cuando son listas), los milisegundos y marcas de recorte. `preview()` deja 20 elementos, profundidad 4 y 4 000 caracteres, y sustituye por `••••` las claves que acaban en `token`, `secret`, `password`, `authorization` o `apikey`.
+> - **Flujos llamados**: `WorkflowRuntime.call` devuelve `CallOutcome { results, trace }`; el nodo `call` acumula `trace.nested` (uno por elemento si viene de un `for`) y un subflujo fallido lanza `NestedCallError` con su traza parcial.
+> - **Inspector** (`ui/inspector.ts`, comando «Inspeccionar el workflow del Canvas activo» y botón en cada tarjeta): lista de nodos con su estado y bloques **Ajustes**, **Última ejecución** y **Error**; en un `call`, «Flujos llamados» con los parámetros y cada nodo, con tope de profundidad. Se refresca al ejecutar y cuando cambia el Canvas.
+> - **Formulario del `if`**: `path`, `op` (etiquetas en español) y `value`, con «Guardar en el Canvas». La conversión (`true`/`false`, números, texto y `{{input.nombre}}`) y la validación son `parseIfSettings`/`ifValueFromText` en `nodes/parse.ts`, compartidas con la lectura del Canvas.
+> - **Escritura** (`canvas/rewrite.ts`, `canvas/edit.ts`): sustituye solo el literal de texto de la tarjeta dentro del JSON sin reformatear el resto; con el Canvas abierto usa `setViewData` + `requestSave` y con el Canvas cerrado `Vault.process`.
 >
 > ### Archivos / commits / PR
+> - Código: `src/workflows/engine/trace.ts`, `engine/run.ts`, `engine/controller.ts`, `nodes/parse.ts`, `canvas/rewrite.ts`, `canvas/edit.ts`, `ui/inspector.ts`, `ui/card.ts`, `ui/styles.css`, `main.ts`.
+> - Pruebas: `test/workflow-trace.test.ts` (5 casos) y `test/workflow-edit.test.ts` (8 casos); ajustados los helpers de `test/workflows.test.ts`. 198 tests en total.
 >
 > ### Decisiones y desviaciones
+> - Las dos preguntas abiertas se resuelven como se propuso: panel lateral y solo el nodo `if` editable en esta versión.
+> - La traza guarda los datos que entran y salen de cada nodo, **no** los `args` resueltos de la herramienta: los argumentos se leen en «Ajustes», que muestra el YAML del nodo.
+> - Las pruebas viven en dos archivos propios en vez de repartirse entre `test/workflows.test.ts` y `test/workflow-nodes.test.ts`.
+> - `rewriteCardInJson` conserva el formato del Canvas; aun así, al guardar con el Canvas abierto Obsidian reescribe el archivo con su serializador (reordena claves de cada tarjeta y omite `"toEnd":"arrow"`, que es el valor por defecto).
 >
 > ### Pendiente / seguimiento
+> - Editar otros nodos (`tool`, `for`, `return`, `start`) desde el inspector; `tool` necesita un editor de argumentos.
+> - Probar en vivo el rechazo de un valor inválido en el panel: está cubierto por tests, pero no se vio en Obsidian.
+> - Valorar si la traza guarda también los `args` resueltos y si «Flujos llamados» necesita un tope de nodos además del de profundidad.
+> - Ver la traza del nodo seleccionado en el Canvas, cuando haya API pública para saber qué tarjeta está seleccionada.
 >
 > ### Fecha de cierre y versión
+> 2026-12-08 · 0.5.8

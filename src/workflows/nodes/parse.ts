@@ -4,7 +4,46 @@ import type { WorkflowNode } from "./types";
 import { inputName, parseInputs } from "./inputs";
 import { parseReturn, workflowId } from "./outputs";
 
-const operators = ["eq", "neq", "gt", "gte", "lt", "lte", "exists", "older-than-days"] as const;
+export const ifOperators = ["eq", "neq", "gt", "gte", "lt", "lte", "exists", "older-than-days"] as const;
+export type IfOperator = (typeof ifOperators)[number];
+
+export const ifOperatorLabels: Record<IfOperator, string> = {
+  eq: "es igual a",
+  neq: "es distinto de",
+  gt: "es mayor que",
+  gte: "es mayor o igual que",
+  lt: "es menor que",
+  lte: "es menor o igual que",
+  exists: "existe",
+  "older-than-days": "tiene al menos (días)",
+};
+
+export type IfSettings = { path?: string; op: IfOperator; value?: unknown };
+
+/** Ajustes de un nodo if, compartidos por el Canvas y el inspector. */
+export function parseIfSettings(data: unknown, where: string): IfSettings {
+  if (!isRecord(data)) throw new Error(`Se esperaba un objeto en ${where}.`);
+  const op = option(data.op, ifOperators);
+  if (!op) throw new Error(`Operador de if inválido en ${where}.`);
+  const template = inputName(data.value) !== undefined;
+  if (op === "older-than-days" && !template
+    && (typeof data.value !== "number" || !Number.isFinite(data.value) || data.value < 0)) {
+    throw new Error(`El umbral de días en ${where} debe ser un número mayor o igual a cero.`);
+  }
+  if (op !== "exists" && data.value === undefined) throw new Error(`Falta value en ${where}.`);
+  return { path: string(data.path), op, value: data.value };
+}
+
+/** Convierte lo escrito en el inspector al valor que entiende el motor. */
+export function ifValueFromText(op: IfOperator, text: string): unknown {
+  if (op === "exists") return undefined;
+  const trimmed = text.trim();
+  if (!trimmed) return undefined;
+  if (trimmed === "true") return true;
+  if (trimmed === "false") return false;
+  if (/^-?\d+(?:\.\d+)?$/.test(trimmed)) return Number(trimmed);
+  return trimmed;
+}
 const formats = ["auto", "text", "json", "list", "table"] as const;
 
 function string(value: unknown): string | undefined {
@@ -74,15 +113,7 @@ export function parseWorkflowNode(data: unknown): WorkflowNode {
     case "for":
       return { id, label, type: data.type, path: string(data.path) };
     case "if": {
-      const op = option(data.op, operators);
-      if (!op) throw new Error(`Operador de if inválido en ${id}.`);
-      const template = inputName(data.value) !== undefined;
-      if (op === "older-than-days" && !template
-        && (typeof data.value !== "number" || !Number.isFinite(data.value) || data.value < 0)) {
-        throw new Error(`El umbral de días en ${id} debe ser un número mayor o igual a cero.`);
-      }
-      if (op !== "exists" && data.value === undefined) throw new Error(`Falta value en ${id}.`);
-      return { id, label, type: data.type, path: string(data.path), op, value: data.value };
+      return { id, label, type: data.type, ...parseIfSettings(data, id) };
     }
     case "print": {
       const format = option(data.format ?? "auto", formats);

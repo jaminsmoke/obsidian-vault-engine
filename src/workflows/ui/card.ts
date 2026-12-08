@@ -112,6 +112,13 @@ export class WorkflowCard extends MarkdownRenderChild {
         if (path) void store.run(path, config.id, { view: this.nativeView() });
         else message.setText("Abre el Canvas que contiene este nodo.");
       };
+      if (!panel) {
+        const inspect = root.createEl("button", { text: "Inspeccionar" });
+        inspect.onclick = () => {
+          const path = this.path();
+          if (path) void this.plugin.inspectWorkflow(path, config.id);
+        };
+      }
       const error = this.panelError ?? snapshot?.message;
       const message = root.createDiv({
         cls: error ? "composio-block-error" : "composio-workflow-status",
@@ -137,6 +144,11 @@ export class WorkflowCard extends MarkdownRenderChild {
         text: describeNodeState(config, state),
         attr: { role: "status" },
       });
+    }
+    const nodePath = this.path();
+    if (nodePath) {
+      const inspect = root.createEl("button", { text: "Inspeccionar" });
+      inspect.onclick = () => void this.plugin.inspectWorkflow(nodePath, config.id);
     }
   }
 

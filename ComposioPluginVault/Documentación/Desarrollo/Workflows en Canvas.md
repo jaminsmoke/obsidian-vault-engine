@@ -26,6 +26,10 @@ En un nodo `call`, `workflow` es el identificador del flujo que se ejecuta y `wi
 
 En un `print` de tipo `table` puedes usar las mismas `columns` y `link` que en un bloque de tabla. Un `print` de tipo `list` acepta una plantilla `item`. Para ordenar, usa `sort.path`, `sort.direction` (`asc` o `desc`) y `sort.as` (`text`, `number` o `date`).
 
+Con **Inspeccionar** (botón de cada tarjeta, o el comando «Inspeccionar el workflow del Canvas activo») se abre un panel con los ajustes del nodo, su última ejecución —entrada, salidas por puerto y tiempo— y el error si lo hubo. En un nodo `call`, el panel añade lo que hizo cada flujo llamado, nodo a nodo. La traza vive en memoria: se descarta al cerrar Obsidian o al cambiar de cuenta, y los valores con nombres sensibles (`token`, `secret`, `password`, `authorization`, `api_key`) se muestran como `••••`.
+
+En un nodo `if`, el panel deja editar `path`, `op` y `value` y guardar el cambio en la tarjeta. El valor se convierte al tipo que toca (`true`, `false`, números o texto) y acepta referencias `{{input.nombre}}`; la validación es la misma que usa el motor al leer el Canvas, así que un umbral que no sea número se rechaza con el mensaje del nodo. Con el Canvas abierto se escribe sobre su vista y Obsidian lo guarda; si está cerrado, se edita el archivo de forma atómica.
+
 ## Paquetes y paneles
 
 Crea una carpeta por workflow dentro de `Workflows/`, con `Flujo.canvas` y, si publica datos tabulares, `Resultados.base`. Declara un identificador estable con `workflow` en el nodo de inicio. El plugin genera las filas técnicas en `_datos/` y las excluye de Git en esta bóveda. La Base muestra la última ejecución que se publicó completa y conserva sus vistas al reejecutar.

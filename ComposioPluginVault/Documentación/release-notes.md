@@ -2,6 +2,13 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.8
+
+- **Inspector de workflows**. El botón «Inspeccionar» de cada tarjeta (o el comando «Inspeccionar el workflow del Canvas activo») abre un panel con los ajustes del nodo, su última ejecución y el error si lo hubo.
+- **Traza por nodo**: qué recibió y qué devolvió cada `tool`, `for`, `if` y `return`, con las salidas por puerto y el tiempo. Se recorta (20 elementos, profundidad 4 y 4 000 caracteres) y oculta con `••••` las claves con nombre sensible (`token`, `secret`, `password`, `authorization`, `api_key`).
+- **Flujos llamados a la vista**: un nodo `call` enseña la traza de cada ejecución del subworkflow, nodo a nodo, y el error cuando falló.
+- **Editar la condición desde el panel**: `path`, `op` y `value` del nodo `if`, con la misma validación que el Canvas y guardado en la tarjeta (con el Canvas abierto o cerrado) sin reformatear el resto del archivo.
+
 ## 0.5.7
 
 - **Llamar a un workflow desde otro Canvas**. Nodo `call`: elige un flujo por su identificador (`workflow`), le pasa entradas con `with` y entrega la salida elegida con `output`. Después de un `for` llama una vez por elemento.

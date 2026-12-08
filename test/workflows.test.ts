@@ -135,9 +135,11 @@ describe("llamadas entre Canvas", () => {
       update: () => {},
       budget,
       execute,
-      call: (workflow, args) => run(
-        workflow, args, enterCall(stack, { key: workflow, name: workflow }), budget, `${prefix}${workflow}/`,
-      ),
+      call: async (workflow, args) => ({
+        results: await run(
+          workflow, args, enterCall(stack, { key: workflow, name: workflow }), budget, `${prefix}${workflow}/`,
+        ),
+      }),
     }, params);
     return run;
   }
@@ -281,7 +283,8 @@ describe("llamadas entre Canvas", () => {
       execute: (_node, args) => { calls.push(args); return Promise.resolve({ repositories: [archived, active] }); },
       call: (workflow, inputs) => {
         expect(workflow).toBe("github.repositorios-sin-actividad");
-        return run(called, "inicio", inputs, enterCall(stack, { key: workflow, name: workflow }), budget);
+        return run(called, "inicio", inputs, enterCall(stack, { key: workflow, name: workflow }), budget)
+          .then((results) => ({ results }));
       },
     }, params);
     await run(example, "inicio", undefined, [{ key: "ejemplo", name: "ejemplo" }], { used: 0, max: 50 });

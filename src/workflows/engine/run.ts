@@ -3,6 +3,9 @@ import { errorMessage } from "../../lib/errors";
 import type { WorkflowGraph, WorkflowPort } from "../canvas/graph";
 import type { CallNode, PrintNode, ReturnNode, ToolNode } from "../nodes/types";
 import { resolveInputs } from "./inputs";
+import {
+  NestedCallError, preview, type NestedTrace, type TraceOutput, type WorkflowTrace,
+} from "./trace";
 import { bindings, matches, printData } from "./values";
 
 type Value = { kind: "value"; data: unknown } | { kind: "items"; data: unknown[] };
@@ -12,6 +15,9 @@ export type WorkflowResult = { node: ReturnNode; data: unknown };
 /** Consultas de una ejecución completa, contando también las de los workflows llamados. */
 export const requestLimit = 50;
 export type RequestBudget = { used: number; max: number };
+
+/** Lo que devuelve un flujo llamado: sus salidas y la traza de lo que hizo. */
+export type CallOutcome = { results: Map<string, WorkflowResult>; trace?: NestedTrace };
 
 /** Error de un nodo concreto: guarda qué nodo falló para poder anidar el camino. */
 export class WorkflowNodeError extends Error {
@@ -23,13 +29,13 @@ export class WorkflowNodeError extends Error {
 
 export type WorkflowNodeState =
   | { status: "running" | "skipped" }
-  | { status: "error"; message: string }
-  | { status: "done"; count?: number; result?: { node: PrintNode; data: unknown } };
+  | { status: "error"; message: string; trace?: WorkflowTrace }
+  | { status: "done"; count?: number; result?: { node: PrintNode; data: unknown }; trace?: WorkflowTrace };
 
 export type WorkflowRuntime = {
   execute: (node: ToolNode, args: Record<string, unknown>) => Promise<unknown>;
   update: (id: string, state: WorkflowNodeState) => void;
-  call?: (workflow: string, params: Record<string, unknown>) => Promise<Map<string, WorkflowResult>>;
+  call?: (workflow: string, params: Record<string, unknown>) => Promise<CallOutcome>;
   budget?: RequestBudget;
   now?: () => number;
 };
@@ -52,7 +58,8 @@ export async function runWorkflow(
   const inputs = resolveInputs(start, params);
   const ran = new Set<string>();
   const results = new Map<string, WorkflowResult>();
-  const now = runtime.now?.() ?? Date.now();
+  const clock = runtime.now ?? Date.now;
+  const now = clock();
   const budget = runtime.budget ?? { used: 0, max: requestLimit };
 
   async function request(node: ToolNode, args: Record<string, unknown>): Promise<unknown> {
@@ -77,22 +84,24 @@ export async function runWorkflow(
     throw new Error(`Se alcanzó el máximo de páginas en ${node.label ?? node.id}.`);
   }
 
-  async function callValue(node: CallNode, item: unknown): Promise<unknown> {
+  async function callValue(node: CallNode, item: unknown, nested: NestedTrace[]): Promise<unknown> {
     if (!runtime.call) throw new Error("Este contexto no puede llamar a otros workflows.");
-    const params = bindings(node.with ?? {}, item, inputs) as Record<string, unknown>;
-    let called: Map<string, WorkflowResult>;
+    const args = bindings(node.with ?? {}, item, inputs) as Record<string, unknown>;
+    let called: CallOutcome;
     try {
-      called = await runtime.call(node.workflow, params);
+      called = await runtime.call(node.workflow, args);
     } catch (error) {
+      if (error instanceof NestedCallError) nested.push(error.trace);
       const inner = error instanceof WorkflowNodeError ? `${error.node}: ${error.message}` : errorMessage(error);
       throw new Error(`${node.label ?? node.id} › ${inner}`, { cause: error });
     }
+    if (called.trace) nested.push(called.trace);
     if (!node.output) {
-      return Object.fromEntries([...called].map(([name, result]) => [name, result.data]));
+      return Object.fromEntries([...called.results].map(([name, result]) => [name, result.data]));
     }
-    const chosen = called.get(node.output);
+    const chosen = called.results.get(node.output);
     if (!chosen) {
-      const names = [...called.keys()];
+      const names = [...called.results.keys()];
       throw new Error(names.length
         ? `${node.workflow} no devuelve «${node.output}». Salidas disponibles: ${names.join(", ")}.`
         : `${node.workflow} no devolvió ninguna salida con nombre.`);
@@ -105,9 +114,31 @@ export async function runWorkflow(
     if (!node) throw new Error(`No existe el nodo ${id}.`);
     ran.add(id);
     runtime.update(id, { status: "running" });
+    const started = clock();
+    const shownInput = preview(input.data);
+    const nested: NestedTrace[] = [];
     const outputs: Outputs = {};
     let count: number | undefined;
     let result: { node: PrintNode; data: unknown } | undefined;
+    const trace = (): WorkflowTrace => {
+      const list: TraceOutput[] = [];
+      let truncated = shownInput.truncated;
+      for (const port of Object.keys(outputs) as WorkflowPort[]) {
+        const output = outputs[port];
+        if (!output) continue;
+        const shown = preview(output.data);
+        truncated = truncated || shown.truncated;
+        list.push({
+          port,
+          size: Array.isArray(output.data) ? output.data.length : undefined,
+          preview: shown.value,
+        });
+      }
+      return {
+        input: shownInput.value, outputs: list, ms: clock() - started,
+        truncated, nested: nested.length ? nested : undefined,
+      };
+    };
     try {
       switch (node.type) {
         case "start":
@@ -127,10 +158,10 @@ export async function runWorkflow(
         case "call": {
           if (input.kind === "items") {
             const batch: unknown[] = [];
-            for (const entry of input.data) batch.push(await callValue(node, entry));
+            for (const entry of input.data) batch.push(await callValue(node, entry, nested));
             outputs.next = items(batch);
           } else {
-            outputs.next = value(await callValue(node, input.data));
+            outputs.next = value(await callValue(node, input.data, nested));
           }
           if (Array.isArray(outputs.next.data)) count = outputs.next.data.length;
           break;
@@ -173,10 +204,10 @@ export async function runWorkflow(
           break;
       }
     } catch (error) {
-      runtime.update(id, { status: "error", message: errorMessage(error) });
+      runtime.update(id, { status: "error", message: errorMessage(error), trace: trace() });
       throw new WorkflowNodeError(errorMessage(error), node.label ?? node.id);
     }
-    runtime.update(id, { status: "done", count, result });
+    runtime.update(id, { status: "done", count, result, trace: trace() });
     for (const edge of graph.outgoing.get(id) ?? []) {
       const output = outputs[edge.port];
       if (output) await visit(edge.to, output);

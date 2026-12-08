@@ -10,7 +10,10 @@ import { projectBaseRows } from "../storage/rows";
 import { publishBaseRows } from "../storage/vault";
 import { enterCall, type CallFrame } from "./calls";
 import { runKey, usesOnlyDefaults } from "./inputs";
-import { requestLimit, runWorkflow, type RequestBudget, type WorkflowNodeState, type WorkflowResult } from "./run";
+import {
+  requestLimit, runWorkflow, type CallOutcome, type RequestBudget, type WorkflowNodeState, type WorkflowResult,
+} from "./run";
+import { NestedCallError, preview, type NestedTrace } from "./trace";
 
 type RunOptions = {
   view?: TextFileView;
@@ -151,14 +154,36 @@ export class WorkflowController {
 
   private async callWorkflow(
     workflow: string, params: Record<string, unknown>, execution: Execution,
-  ): Promise<Map<string, WorkflowResult>> {
+  ): Promise<CallOutcome> {
     execution.assertScope();
     const target = await locateWorkflow(this.plugin.app.vault, workflow);
     const stack = enterCall(execution.stack, { key: `${target.path}#${target.start}`, name: workflow });
     const graph = await this.readGraph(target.path);
     execution.assertScope();
-    // Un flujo llamado no publica Base ni escribe el estado de sus nodos en la tarjeta raíz.
-    return this.runGraph(graph, target.start, params, { ...execution, stack, update: () => {} });
+    // Un flujo llamado no publica Base; su traza sí se guarda para el inspector.
+    const states = new Map<string, WorkflowNodeState>();
+    const describe = (error?: string): NestedTrace => ({
+      workflow,
+      params: preview(params).value,
+      error,
+      nodes: [...states].flatMap(([id, state]) => {
+        const node = graph.nodes.get(id);
+        if (!node) return [];
+        return [{
+          id, label: node.label, type: node.type,
+          error: state.status === "error" ? state.message : undefined,
+          trace: state.status === "done" || state.status === "error" ? state.trace : undefined,
+        }];
+      }),
+    });
+    try {
+      const results = await this.runGraph(graph, target.start, params, {
+        ...execution, stack, update: (id, state) => { states.set(id, state); },
+      });
+      return { results, trace: describe() };
+    } catch (error) {
+      throw new NestedCallError(errorMessage(error), describe(errorMessage(error)));
+    }
   }
 
   private notify(): void {

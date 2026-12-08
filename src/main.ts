@@ -26,6 +26,7 @@ import { executionErrorMessage, isExecutionFailed } from "./blocks/types";
 import { registerWorkflowCommands } from "./workflows/canvas/commands";
 import { WorkflowController } from "./workflows/engine/controller";
 import { WorkflowCard } from "./workflows/ui/card";
+import { INSPECTOR_VIEW_TYPE, WorkflowInspectorView } from "./workflows/ui/inspector";
 import { ComposioView, VIEW_TYPE } from "./ui/panel";
 import { ComposioSettingTab } from "./ui/settings";
 
@@ -86,6 +87,7 @@ export default class ComposioToolsPlugin extends Plugin {
     await this.loadToolsCache();
 
     this.registerView(VIEW_TYPE, (leaf) => new ComposioView(leaf, this));
+    this.registerView(INSPECTOR_VIEW_TYPE, (leaf) => new WorkflowInspectorView(leaf, this));
     this.addSettingTab(new ComposioSettingTab(this.app, this));
 
     this.registerMarkdownCodeBlockProcessor("composio", (source, el, ctx) => {
@@ -155,6 +157,17 @@ export default class ComposioToolsPlugin extends Plugin {
       id: "open-settings",
       name: "Abrir ajustes de Composio",
       callback: () => this.openSettings(),
+    });
+
+    this.addCommand({
+      id: "inspect-workflow",
+      name: "Inspeccionar el workflow del Canvas activo",
+      checkCallback: (checking) => {
+        const file = this.app.workspace.getActiveFile();
+        if (!file || file.extension !== "canvas") return false;
+        if (!checking) void this.inspectWorkflow(file.path);
+        return true;
+      },
     });
 
     this.app.workspace.onLayoutReady(() => {
@@ -244,6 +257,21 @@ export default class ComposioToolsPlugin extends Plugin {
       leaf = right;
       await leaf.setViewState({ type: VIEW_TYPE, active: true });
     }
+    await this.app.workspace.revealLeaf(leaf);
+  }
+
+  async inspectWorkflow(path?: string, nodeId?: string): Promise<void> {
+    const file = this.app.workspace.getActiveFile();
+    const target = path ?? (file?.extension === "canvas" ? file.path : undefined);
+    let leaf: WorkspaceLeaf | undefined = this.app.workspace.getLeavesOfType(INSPECTOR_VIEW_TYPE)[0];
+    if (!leaf) {
+      const right = this.app.workspace.getRightLeaf(false);
+      if (!right) return;
+      leaf = right;
+      await leaf.setViewState({ type: INSPECTOR_VIEW_TYPE, active: true });
+    }
+    const view = leaf.view;
+    if (view instanceof WorkflowInspectorView) await view.setTarget(target, nodeId);
     await this.app.workspace.revealLeaf(leaf);
   }
 
