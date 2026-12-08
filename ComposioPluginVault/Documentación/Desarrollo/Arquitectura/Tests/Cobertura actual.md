@@ -245,8 +245,8 @@ tags:
 > - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura del motor y los nodos|P40]] — `engine/`, `nodes/` y `storage/rows` · Hecho.
 > - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de Canvas y workspaces|P41]] — `canvas/graph`, `canvas/placement` y `workspace/package` · Hecho.
 > - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de UI y frames|P42]] — auditoría de `ui/`, `frames/`, `plugin/` y `workflows/ui/` · Hecho.
-> - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de carga y caché|P43]] — `frames/load/*`, `plugin/catalog-cache` y `plugin/inline-render` · **En curso** (tests hechos, pendiente de release).
-> - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de render y formularios|P44]] — `frames/render/*` y `frames/form/form` · **En curso** (tests y extracción hechos, pendiente de release).
+> - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de carga y caché|P43]] — `frames/load/*`, `plugin/catalog-cache` y `plugin/inline-render` · Hecho.
+> - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de render y formularios|P44]] — `frames/render/*` y `frames/form/form` · Hecho.
 
 ## Mantenimiento
 

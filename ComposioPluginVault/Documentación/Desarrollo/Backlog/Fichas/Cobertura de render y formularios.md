@@ -1,11 +1,12 @@
 ---
-estado: En curso
+estado: Hecho
 prioridad: Media
 area: Desarrollo
 tipo: Deuda técnica
 esfuerzo: L
 orden: 380
 creado: 2026-12-08
+cerrado: 2026-12-08
 depende_de:
   - "[[Cobertura de carga y caché]]"
 propuesta: P44
@@ -72,7 +73,7 @@ cssclasses:
 > - [x] La UI se ve igual en una revisión manual rápida.
 > - [x] Build y lint sin excepciones nuevas.
 > - [x] Cobertura actualizada.
-> - [ ] Release publicado.
+> - [x] Release 0.5.38 publicado.
 
 ## Documentación / Enlaces
 
@@ -84,7 +85,7 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Implementación 2026-12-08 (pendiente de release)
+> [!example]- Implementación 2026-12-08 (cierre 0.5.38)
 >
 > ### Resumen
 > 5 tests hermanos y 3 extracciones pequeñas para separar datos de DOM. La UI no cambia: los mismos cálculos, ahora en funciones probadas.

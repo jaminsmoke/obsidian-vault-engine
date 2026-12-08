@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.38
+
+- **Carga, caché y render cubiertos (P43–P44).** 9 tests hermanos nuevos para `frames/load`, `plugin/catalog-cache`, `plugin/inline-render`, paginación de tablas, ventanas de listas, coordenadas de gráficos, campos y validación de formularios. Total: 69 archivos, 571 casos. Pequeñas extracciones (`tableWindow`, `collectionWindow`, `lineCoordinates`, `barPercent`, `fieldDisplay`, `formFieldValue`) separan datos de DOM sin cambiar la interfaz.
+
 ## 0.5.37
 
 - **Cobertura por capas (P39–P42).** 26 tests hermanos nuevos: base pura (`payload/`, `lib/`, `workflows/shared/`), motor y nodos, Canvas y workspaces, y lógica pura de UI/frames/plugin. Total: 60 archivos, 500 casos. Cada módulo acoplado a Obsidian queda con decisión anotada (test, hueco o exención) en la cobertura del vault. Sin cambios de comportamiento; `workspace/package` gana una extracción interna para poder probarse sin Obsidian.

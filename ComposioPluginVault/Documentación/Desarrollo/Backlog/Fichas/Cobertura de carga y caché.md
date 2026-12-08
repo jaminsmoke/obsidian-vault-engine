@@ -1,11 +1,12 @@
 ---
-estado: En curso
+estado: Hecho
 prioridad: Media
 area: Desarrollo
 tipo: Deuda técnica
 esfuerzo: M
 orden: 375
 creado: 2026-12-08
+cerrado: 2026-12-08
 depende_de:
   - "[[Cobertura de UI y frames]]"
 propuesta: P43
@@ -75,7 +76,7 @@ cssclasses:
 > - [x] Build y lint sin excepciones nuevas.
 > - [x] Cobertura actualizada.
 > - [x] Sin cambios funcionales no intencionados.
-> - [ ] Release publicado.
+> - [x] Release 0.5.38 publicado.
 
 ## Documentación / Enlaces
 
@@ -87,7 +88,7 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Implementación 2026-12-08 (pendiente de release)
+> [!example]- Implementación 2026-12-08 (cierre 0.5.38)
 >
 > ### Resumen
 > 4 tests hermanos para carga, caché y parseo inline. Sin cambios de comportamiento.
