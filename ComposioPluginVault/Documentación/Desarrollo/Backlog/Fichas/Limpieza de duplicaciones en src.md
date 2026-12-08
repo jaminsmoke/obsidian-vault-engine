@@ -1,11 +1,12 @@
 ---
-estado: En curso
+estado: Hecho
 prioridad: Media
 area: Desarrollo
 tipo: Deuda técnica
 esfuerzo: M
 orden: 395
 creado: 2026-12-08
+cerrado: 2026-12-08
 depende_de:
   - "[[Módulos Documents y Workspaces]]"
 propuesta: P47
@@ -74,7 +75,7 @@ cssclasses:
 > - [x] Sin dependencias invertidas de `lib/` o `payload/` hacia módulos.
 > - [x] Tests nuevos junto a cada helper.
 > - [x] Cobertura actualizada si cambia el mapa.
-> - [ ] Release publicada.
+> - [x] Release 0.5.41 publicada.
 
 ## Documentación / Enlaces
 
@@ -86,7 +87,7 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Implementación 2026-12-08 (pendiente de release)
+> [!example]- Implementación 2026-12-08 (cierre 0.5.41)
 >
 > ### Resumen
 > Cinco limpiezas cerradas sin cambios de comportamiento: predicado compartido, caché de bloques, caché de catálogo, formato y topes.

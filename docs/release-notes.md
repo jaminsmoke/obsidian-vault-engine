@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.41
+
+- **Limpieza de duplicaciones (P47).** `isWriteTool` pasa a `lib/tool-kind`; la carga de bloques usa un único `loadCachedResult`; la caché de catálogo comparte mecánica para tools y toolkits; `formatScalar` gana `datetime` y `render/value` lo consume; los topes usan `clamp`. Sin cambios visibles; 582 tests, build y lint en verde.
+
 ## 0.5.40
 
 - **Módulos Documents y Workspaces (P46).** `src/frames`, la barra de documento, el selector/inserción de marcos y el render inline pasan a `src/modules/documents`; `src/workspaces` pasa a `src/modules/workspaces`. La base compartida (`api`, `payload`, `lib`, `i18n`) queda fuera de `modules/`. Sin cambios de comportamiento; 575 tests, build y lint en verde.
