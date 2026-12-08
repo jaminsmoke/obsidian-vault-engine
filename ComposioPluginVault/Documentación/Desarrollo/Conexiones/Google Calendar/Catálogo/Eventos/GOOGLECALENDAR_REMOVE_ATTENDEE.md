@@ -17,6 +17,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Remove attendee from event"
 ---
@@ -70,5 +71,5 @@ label: "Ejecutar"
 args:
   calendar_id: "<calendar_id>"
   event_id: "<event_id>"
-  attendee_email: "jaminsmoke@gmail.com"
+  attendee_email: "usuario-02@example.com"
 ```

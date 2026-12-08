@@ -17,6 +17,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Get document end index"
 ---
@@ -35,7 +36,7 @@ Parte de [[Google Docs]].
 - **Limitaciones**: Verificada contra un documento de prueba el 7 de diciembre de 2026. Devolución directa de la API; los argumentos estructurados van en el formulario solo si son simples.
 
 > [!note] Respuesta verificada
-> "display_url":"https://docs.google.com/document/d/1YtLrJrvUzObc7W0A71VgiARiKyb6-yAUOtSwYb7uFJc/edit","document_id":"1YtLrJrvUzObc7W0A71VgiARiKyb6-yAUO
+> "display_url":"https://docs.google.com/document/d/RECURSO_EJEMPLO_18/edit","document_id":"RECURSO_EJEMPLO_20
 
 ## Formulario
 

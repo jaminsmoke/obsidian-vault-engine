@@ -17,6 +17,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Patch event"
 ---
@@ -35,7 +36,7 @@ Parte de [[Google Calendar]].
 - **Limitaciones**: Verificada contra un calendario secundario y eventos de prueba el 7 de diciembre de 2026. Los eventos usan RFC 3339 para fechas y timeZone aparte.
 
 > [!note] Respuesta verificada
-> {"attendees":[{"email":"jaminsmoke@gmail.com","responseStatus":"needsAction"}],"conferenceData":{"conferenceId":"xye-mbka-wds","conferenceSolution":{"
+> {"attendees":[{"email":"usuario-02@example.com","responseStatus":"needsAction"}],"conferenceData":{"conferenceId":"xye-mbka-wds","conferenceSolution":{"
 
 ## Formulario
 

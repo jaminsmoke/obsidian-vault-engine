@@ -17,6 +17,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Replace page content (with backup)"
 ---

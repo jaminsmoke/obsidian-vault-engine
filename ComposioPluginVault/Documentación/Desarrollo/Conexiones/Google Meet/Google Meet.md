@@ -12,7 +12,7 @@ tags:
 
 ## Catálogo
 
-- [[Catálogo.base|Catálogo de tools]] — las 25 tools de Google Meet, con tipo, familia y estado.
+- [[Documentación/Desarrollo/Conexiones/Google Meet/Catálogo.base|Catálogo de tools]] — las 25 tools de Google Meet, con tipo, familia y estado.
 - **18 de lectura y 7 de escritura**, repartidas en 6 familias.
 
 | Familia | Tools |

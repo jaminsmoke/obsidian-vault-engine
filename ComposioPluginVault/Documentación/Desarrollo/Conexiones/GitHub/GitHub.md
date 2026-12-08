@@ -12,7 +12,7 @@ tags:
 
 ## Catálogo
 
-- [[Catálogo.base|Catálogo de tools]] — las 1.332 tools de GitHub, con tipo, familia y estado.
+- [[Documentación/Desarrollo/Conexiones/GitHub/Catálogo.base|Catálogo de tools]] — las 1.332 tools de GitHub, con tipo, familia y estado.
 - Vistas: `Catálogo`, `Progreso`, `Completadas`, `Pendientes`, `Parciales`, `Sin integrar`, `Escritura`, `Lectura`, `Lectura pendiente` y `Por familia`.
 - Los estados se cambian arrastrando tarjetas en `Progreso`; la nota actualiza su frontmatter.
 
@@ -106,4 +106,4 @@ Las fichas están en `Catálogo/`, una carpeta por familia y una nota por tool. 
 
 ## Conexión
 
-La cuenta está conectada como `jaminsmoke` con el user ID `jorgemd`.
+Para usar las fichas, conecta tu cuenta de GitHub con el User ID que tengas activo en los ajustes del plugin.

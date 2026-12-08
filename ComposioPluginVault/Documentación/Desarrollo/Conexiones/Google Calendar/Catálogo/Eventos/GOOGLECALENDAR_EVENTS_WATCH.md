@@ -17,6 +17,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Watch events"
 ---
@@ -35,7 +36,7 @@ Parte de [[Google Calendar]].
 - **Limitaciones**: Verificada contra un calendario secundario y eventos de prueba el 7 de diciembre de 2026. El canal exige una `address` HTTPS; el `id` y el `resourceId` de la respuesta sirven para `CHANNELS_STOP`. Los eventos usan RFC 3339 para fechas y timeZone aparte.
 
 > [!note] Respuesta verificada
-> {"expiration":"1797273944000","id":"prueba-1796669143815","kind":"api#channel","resourceId":"hY7ihn0oKOrqlcBHaPS-6xofO4M","resourceUri":"https://www.g
+> {"expiration":"1797273944000","id":"RECURSO_EJEMPLO_08","kind":"api#channel","resourceId":"RECURSO_EJEMPLO_09","resourceUri":"https://www.g
 
 ## Formulario
 

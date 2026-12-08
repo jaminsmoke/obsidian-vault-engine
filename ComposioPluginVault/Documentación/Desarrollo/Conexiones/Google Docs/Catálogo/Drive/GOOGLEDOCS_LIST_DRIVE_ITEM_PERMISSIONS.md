@@ -19,6 +19,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "List drive item permissions"
 ---
@@ -37,7 +38,7 @@ Parte de [[Google Docs]].
 - **Limitaciones**: Verificada contra un documento de prueba el 7 de diciembre de 2026. Devolución directa de la API; los argumentos estructurados van en el formulario solo si son simples.
 
 > [!note] Respuesta verificada
-> "kind":"drive#permissionList","permissions":[{"deleted":false,"displayName":"jamin smoke","emailAddress":"jaminsmoke@gmail.com","id":"0642573941869621
+> "kind":"drive#permissionList","permissions":[{"deleted":false,"displayName":"jamin smoke","emailAddress":"usuario-02@example.com","id":"0642573941869621
 
 ## Formulario
 

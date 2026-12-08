@@ -19,6 +19,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "List forwarding addresses"
 ---

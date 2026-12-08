@@ -17,6 +17,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Get page markdown"
 ---
@@ -35,7 +36,7 @@ Parte de [[Notion]].
 - **Limitaciones**: Verificada contra el workspace «Proyectos de Programacion» el 7 de diciembre de 2026.
 
 > [!note] Respuesta verificada
-> "id":"42f41ebe-623c-8168-aead-d1a0e2a4587b","markdown":"Página temporal creada para verificar tools.","object":"page_markdown","request_id":"cf96fe64-
+> "id":"RECURSO_EJEMPLO_48","markdown":"Página temporal creada para verificar tools.","object":"page_markdown","request_id":"cf96fe64-
 
 ## Formulario
 

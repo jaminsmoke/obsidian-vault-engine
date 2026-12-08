@@ -17,6 +17,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Get permission id for email"
 ---
@@ -35,7 +36,7 @@ Parte de [[Google Drive]].
 - **Limitaciones**: Verificada contra una carpeta y archivos de prueba el 7 de diciembre de 2026, borrados al terminar.
 
 > [!note] Respuesta verificada
-> {"display_url":"https://drive.google.com","id":"06425739418696219288","kind":"drive#permissionId","link_label":"Open Google Drive"}
+> {"display_url":"https://drive.google.com","id":"RECURSO_EJEMPLO_33","kind":"drive#permissionId","link_label":"Open Google Drive"}
 
 ## Formulario
 

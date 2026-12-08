@@ -12,7 +12,7 @@ tags:
 
 ## Catálogo
 
-- [[Catálogo.base|Catálogo de tools]] — las 48 tools de Google Docs, con tipo, familia y estado.
+- [[Documentación/Desarrollo/Conexiones/Google Docs/Catálogo.base|Catálogo de tools]] — las 48 tools de Google Docs, con tipo, familia y estado.
 - **9 de lectura y 39 de escritura**, repartidas en 10 familias.
 
 | Familia | Tools |

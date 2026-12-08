@@ -80,6 +80,7 @@ export class ConfirmActionModal extends Modal {
     title: string,
     args: Record<string, unknown>,
     onConfirm: () => void,
+    private account?: string,
   ) {
     super(app);
     this.title = title;
@@ -94,6 +95,7 @@ export class ConfirmActionModal extends Modal {
       text: "Revisa los argumentos antes de ejecutar la acción.",
       cls: "composio-hint",
     });
+    if (this.account) contentEl.createEl("p", { text: `Cuenta: ${this.account}` });
     contentEl.createEl("pre", {
       text: prettyJson(this.args),
       cls: "composio-block-result",

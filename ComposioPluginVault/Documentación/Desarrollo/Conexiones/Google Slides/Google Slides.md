@@ -12,7 +12,7 @@ tags:
 
 ## Catálogo
 
-- [[Catálogo.base|Catálogo de tools]] — las 8 tools de Google Slides, con tipo, familia y estado.
+- [[Documentación/Desarrollo/Conexiones/Google Slides/Catálogo.base|Catálogo de tools]] — las 8 tools de Google Slides, con tipo, familia y estado.
 - **4 de lectura y 4 de escritura**, repartidas en 3 familias.
 
 | Familia | Tools |

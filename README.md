@@ -92,6 +92,7 @@ Available types: `value`, `fields`, `list`, `table`, `form`, `button` and `actio
 - **Use current note** fills content fields from the open note.
 - **Insert result** pastes the JSON into the note.
 - In **Connections**, press **Connect**, authorize in the browser and the plugin waits for the account to become active.
+- If an app has multiple accounts, choose which one to use before running a tool. **Insert block** saves that account selection in the note and uses the catalogue example when available.
 
 ## Privacy and network
 

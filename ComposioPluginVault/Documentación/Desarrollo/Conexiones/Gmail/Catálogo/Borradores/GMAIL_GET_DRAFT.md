@@ -17,6 +17,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Get Draft"
 ---
@@ -35,7 +36,7 @@ Parte de [[Gmail]].
 - **Limitaciones**: El adjunto no se descarga aquí; se pide con `GMAIL_GET_ATTACHMENT`.
 
 > [!note] Respuesta verificada
-> Con `draft_id: r392090350736165219` devuelve el borrador con un PDF adjunto (`vida_laboral (3).pdf`) y su `attachmentId`.
+> Con `draft_id: RECURSO_EJEMPLO_01` devuelve el borrador con un PDF adjunto (`vida_laboral (3).pdf`) y su `attachmentId`.
 
 ## Formulario
 

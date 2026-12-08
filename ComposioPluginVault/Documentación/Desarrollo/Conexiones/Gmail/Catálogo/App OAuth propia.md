@@ -63,7 +63,7 @@ Dos caminos, el resultado es el mismo:
 - **Panel de Composio**: *Auth configs → Gmail → OAuth credentials propias*, pega el par y los seis scopes, y guarda.
 - **API**: con el par se crea la config (`auth_config` de tipo `use_custom_auth`, `credentials.client_id`, `credentials.client_secret` y `credentials.scopes`), se genera el enlace con `POST /connected_accounts/link` y se aprueba desde el navegador.
 
-Después hay que **reconectar** `jaminsmoke@gmail.com` contra esa config: el token actual no gana scopes con el tiempo, hay que volver a pasar por el consentimiento.
+Después hay que **reconectar** `usuario-02@example.com` contra esa config: el token actual no gana scopes con el tiempo, hay que volver a pasar por el consentimiento.
 
 > [!warning] Dos configs para el mismo toolkit
 > Mientras convivan la gestionada y la propia, la sesión del plugin puede seguir usando la gestionada. Cuando la nueva cuenta esté verificada, hay que borrar la config y la cuenta antiguas para que quede una sola conexión de Gmail, o indicar la auth config en la sesión.

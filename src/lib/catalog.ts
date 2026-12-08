@@ -9,6 +9,7 @@ export type CatalogEntry = {
   /** Familia de la ficha; es la que agrupa las tools en el panel. */
   familia: string;
   estado: string;
+  verificado?: boolean;
   tipo: string;
   recomendado: string[];
   compatible: string[];
@@ -110,6 +111,7 @@ export async function buildCatalogIndex(app: App): Promise<Map<string, CatalogEn
       nombre: typeof frontmatter.nombre === "string" ? frontmatter.nombre : slug,
       familia: typeof frontmatter.familia === "string" ? frontmatter.familia : "",
       estado: typeof frontmatter.estado === "string" ? frontmatter.estado : "",
+      verificado: frontmatter.verificado === true || frontmatter.verificado === "true",
       tipo: typeof frontmatter.tipo === "string" ? frontmatter.tipo : "",
       recomendado: asList(frontmatter.bloque_recomendado),
       compatible: asList(frontmatter.bloque_compatible),
@@ -141,4 +143,8 @@ export function lookupEntry(
 /** Una tool está soportada cuando su ficha existe y está completada. */
 export function isSupported(entry: CatalogEntry | undefined): boolean {
   return Boolean(entry && entry.estado === "completado");
+}
+
+export function isVerified(entry: CatalogEntry | undefined): boolean {
+  return isSupported(entry) && entry?.verificado === true;
 }

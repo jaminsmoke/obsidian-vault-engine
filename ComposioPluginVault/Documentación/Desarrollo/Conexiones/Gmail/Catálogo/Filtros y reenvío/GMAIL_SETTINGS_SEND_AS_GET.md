@@ -17,6 +17,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Get send-as alias"
 ---
@@ -35,7 +36,7 @@ Parte de [[Gmail]].
 - **Limitaciones**: Necesita `send_as_email`; el de la cuenta sale de `GMAIL_LIST_SEND_AS`.
 
 > [!note] Respuesta verificada
-> Con `send_as_email: jaminsmoke@gmail.com` devuelve la identidad con `isPrimary: true` y firma vacía.
+> Con `send_as_email: usuario-02@example.com` devuelve la identidad con `isPrimary: true` y firma vacía.
 
 ## Formulario
 

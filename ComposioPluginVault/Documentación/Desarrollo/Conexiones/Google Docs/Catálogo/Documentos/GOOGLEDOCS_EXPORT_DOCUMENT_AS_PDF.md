@@ -17,6 +17,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Export google doc as pdf"
 ---
@@ -35,7 +36,7 @@ Parte de [[Google Docs]].
 - **Limitaciones**: Verificada contra un documento de prueba el 7 de diciembre de 2026. Devolución directa de la API; los argumentos estructurados van en el formulario solo si son simples.
 
 > [!note] Respuesta verificada
-> "display_url":"https://docs.google.com/document/d/1YtLrJrvUzObc7W0A71VgiARiKyb6-yAUOtSwYb7uFJc/edit","download_url":{"mimetype":"application/pdf","nam
+> "display_url":"https://docs.google.com/document/d/RECURSO_EJEMPLO_18/edit","download_url":{"mimetype":"application/pdf","nam
 
 ## Formulario
 

@@ -17,6 +17,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Fetch Message by Thread ID"
 ---
@@ -35,7 +36,7 @@ Parte de [[Gmail]].
 - **Limitaciones**: Un hilo largo devuelve todos sus mensajes: 30 mensajes ≈ 1,2 MB.
 
 > [!note] Respuesta verificada
-> Con `thread_id: 1a2380051b5f4b8f` devuelve 30 mensajes con su asunto y remitente.
+> Con `thread_id: RECURSO_EJEMPLO_02` devuelve 30 mensajes con su asunto y remitente.
 
 ## Formulario
 

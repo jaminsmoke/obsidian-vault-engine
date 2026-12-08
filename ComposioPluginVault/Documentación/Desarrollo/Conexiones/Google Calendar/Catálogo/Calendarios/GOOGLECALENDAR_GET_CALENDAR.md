@@ -17,6 +17,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Get google calendar"
 ---
@@ -35,7 +36,7 @@ Parte de [[Google Calendar]].
 - **Limitaciones**: Verificada contra un calendario secundario y eventos de prueba el 7 de diciembre de 2026. Los eventos usan RFC 3339 para fechas y timeZone aparte.
 
 > [!note] Respuesta verificada
-> {"calendar_data":{"conferenceProperties":{"allowedConferenceSolutionTypes":["hangoutsMeet"]},"dataOwner":"jaminsmoke@gmail.com","etag":"\"O8KdJvletaKo
+> {"calendar_data":{"conferenceProperties":{"allowedConferenceSolutionTypes":["hangoutsMeet"]},"dataOwner":"usuario-02@example.com","etag":"\"O8KdJvletaKo
 
 ## Formulario
 

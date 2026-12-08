@@ -17,6 +17,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Get about user"
 ---
@@ -35,7 +36,7 @@ Parte de [[Notion]].
 - **Limitaciones**: Verificada contra el workspace «Proyectos de Programacion» el 7 de diciembre de 2026.
 
 > [!note] Respuesta verificada
-> "avatar_url":null,"id":"349d872b-594c-8195-86ce-000253e9d3e7","name":"JaminSmoke","object":"user","person":{"email":"jaminsmoke@gmail.com","email_veri
+> "avatar_url":null,"id":"RECURSO_EJEMPLO_50","name":"JaminSmoke","object":"user","person":{"email":"usuario-02@example.com","email_veri
 
 ## Formulario
 

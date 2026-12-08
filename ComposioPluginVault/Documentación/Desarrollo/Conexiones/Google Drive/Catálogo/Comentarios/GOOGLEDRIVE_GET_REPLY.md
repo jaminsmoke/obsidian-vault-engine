@@ -17,6 +17,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Get reply"
 ---
@@ -72,6 +73,6 @@ tool: GOOGLEDRIVE_GET_REPLY
 label: "Ejecutar"
 args:
   fileId: "<file_id>"
-  commentId: "doco.SYQMm9FYEnGJBOCH_Rk_sg"
+  commentId: "RECURSO_EJEMPLO_31"
   replyId: "doco.0wXdSni39PmgVArvWcLZqg"
 ```

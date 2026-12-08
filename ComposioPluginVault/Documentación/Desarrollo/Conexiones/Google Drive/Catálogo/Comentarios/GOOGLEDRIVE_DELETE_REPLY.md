@@ -17,6 +17,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Delete reply"
 ---
@@ -35,7 +36,7 @@ Parte de [[Google Drive]].
 - **Limitaciones**: Verificada contra una carpeta y archivos de prueba el 7 de diciembre de 2026, borrados al terminar.
 
 > [!note] Respuesta verificada
-> {"already_deleted":false,"display_url":"https://drive.google.com/file/d/<file_id>/view?disco=doco.SYQMm9FYEnGJBOCH_Rk_sg","link_label":"View Comment Thread in Google Drive","me
+> {"already_deleted":false,"display_url":"https://drive.google.com/file/d/<file_id>/view?disco=RECURSO_EJEMPLO_31","link_label":"View Comment Thread in Google Drive","me
 
 ## Formulario
 
@@ -69,6 +70,6 @@ tool: GOOGLEDRIVE_DELETE_REPLY
 label: "Ejecutar"
 args:
   file_id: "<file_id>"
-  comment_id: "doco.SYQMm9FYEnGJBOCH_Rk_sg"
+  comment_id: "RECURSO_EJEMPLO_31"
   reply_id: "doco.0wXdSni39PmgVArvWcLZqg"
 ```

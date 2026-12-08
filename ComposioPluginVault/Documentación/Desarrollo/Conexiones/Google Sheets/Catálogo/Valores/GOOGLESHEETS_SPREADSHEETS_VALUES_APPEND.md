@@ -17,6 +17,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Append values to spreadsheet"
 ---
@@ -35,7 +36,7 @@ Parte de [[Google Sheets]].
 - **Limitaciones**: Verificada contra una hoja de prueba con datos el 7 de diciembre de 2026. Los argumentos con arrays u objetos (`values`, `requests`, `dataFilters`) no caben en el formulario: la ficha indica los simples y el resto se pasa por `actions`.
 
 > [!note] Respuesta verificada
-> {"spreadsheetId":"1OHepQC2puKzeQ6u0UuFqv7496XM8va-nx-ahEGLeTkU","tableRange":"'Hoja 1'!A1:C3","updates":{"spreadsheetId":"1OHepQC2puKzeQ6u0UuFqv7496XM
+> {"spreadsheetId":"RECURSO_EJEMPLO_36","tableRange":"'Hoja 1'!A1:C3","updates":{"spreadsheetId":"RECURSO_EJEMPLO_42
 
 ## Formulario
 

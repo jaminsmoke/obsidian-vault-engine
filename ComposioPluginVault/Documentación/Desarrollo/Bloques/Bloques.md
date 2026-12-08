@@ -42,6 +42,7 @@ Las notas se agrupan por familia, en una carpeta cada una:
 
 - [[Variables]] — título, contenido, selección, fecha, frontmatter.
 - [[Refresco y caché]] — TTL, refresco al abrir y manual.
+- `account` selecciona una cuenta por su alias o ID, fuera de `args`. En inline se escribe `account=personal`. En `actions`, cada botón puede indicar su propia cuenta. Las opciones de un formulario (`optionsFrom`) heredan la cuenta para herramientas de la misma app o pueden indicar una cuenta propia.
 
 ## Ejemplos
 

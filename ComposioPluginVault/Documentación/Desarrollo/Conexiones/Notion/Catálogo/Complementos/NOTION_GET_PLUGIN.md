@@ -17,6 +17,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Get plugin"
 ---
@@ -35,7 +36,7 @@ Parte de [[Notion]].
 - **Limitaciones**: Verificada contra el workspace «Proyectos de Programacion» el 7 de diciembre de 2026.
 
 > [!note] Respuesta verificada
-> "id":"b7c4a31e-f5dc-41c6-98f6-8342750db947","url":"https://s3.us-west-2.amazonaws.com/temporary.notion-static.com/public-api/plugin-directories/b7c4a3
+> "id":"RECURSO_EJEMPLO_47","url":"https://s3.us-west-2.amazonaws.com/temporary.notion-static.com/public-api/plugin-directories/b7c4a3
 
 ## Formulario
 

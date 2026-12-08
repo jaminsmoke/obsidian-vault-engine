@@ -1,7 +1,7 @@
 import { requestUrl } from "obsidian";
 
 /** Sube cuando cambia la forma de crear la sesión y hay que renovarla. */
-export const SESSION_VERSION = 2;
+export const SESSION_VERSION = 3;
 
 export interface ComposioSettings {
   baseUrl: string;
@@ -85,6 +85,8 @@ export interface ComposioAccount {
 export interface ComposioConnectedAccount extends ComposioAccount {
   alias?: string | null;
   user_id?: string;
+  is_disabled?: boolean;
+  state?: { val?: { displayName?: string } };
   data?: { displayName?: string; email?: string } & Record<string, unknown>;
 }
 
@@ -102,6 +104,8 @@ type RequestOptions = {
 };
 
 export class ComposioClient {
+  private sessionRequest?: { scope: string; promise: Promise<string> };
+
   constructor(
     private getSettings: () => ComposioSettings,
     private save: () => Promise<void>,
@@ -109,6 +113,15 @@ export class ComposioClient {
 
   private settings(): ComposioSettings {
     return this.getSettings();
+  }
+
+  get userId(): string {
+    return this.settings().userId.trim() || "obsidian-user";
+  }
+
+  get accountScope(): string {
+    const { baseUrl, projectId, projectApiKeyEncrypted } = this.settings();
+    return JSON.stringify([baseUrl, projectId, projectApiKeyEncrypted, this.userId]);
   }
 
   private base(): string {
@@ -199,9 +212,22 @@ export class ComposioClient {
 
     // Sin allowlist en la sesión: así Conexiones puede listar todas las apps,
     // mientras que listTools sigue filtrando por los toolkits permitidos.
-    const body: Record<string, unknown> = {
-      user_id: settings.userId.trim() || "obsidian-user",
+    const scope = this.accountScope;
+    if (this.sessionRequest?.scope === scope) return this.sessionRequest.promise;
+    const promise = this.requestSession(settings, scope);
+    this.sessionRequest = { scope, promise };
+    try {
+      return await promise;
+    } finally {
+      if (this.sessionRequest?.promise === promise) this.sessionRequest = undefined;
+    }
+  }
+
+  private async requestSession(settings: ComposioSettings, scope: string): Promise<string> {
+    const body = {
+      user_id: this.userId,
       manage_connections: { enable: false },
+      multi_account: { enable: true, require_explicit_selection: true },
     };
 
     const data = await this.request<{ session_id?: string }>("/tool_router/session", {
@@ -210,6 +236,7 @@ export class ComposioClient {
       body,
     });
     if (!data.session_id) throw new ComposioError("Composio no devolvió un session_id.");
+    if (this.accountScope !== scope) throw new ComposioError("La conexión cambió. Vuelve a intentarlo.");
     settings.sessionId = data.session_id;
     await this.save();
     return data.session_id;
@@ -277,14 +304,17 @@ export class ComposioClient {
   async execute(
     toolSlug: string,
     args: Record<string, unknown>,
+    account?: string,
   ): Promise<ComposioExecutionResult> {
+    const scope = this.accountScope;
     const sessionId = await this.createSession();
+    if (this.accountScope !== scope) throw new ComposioError("La conexión cambió. Vuelve a intentarlo.");
     return this.request<ComposioExecutionResult>(
       `/tool_router/session/${encodeURIComponent(sessionId)}/execute`,
       {
         method: "POST",
         headers: this.projectHeaders(),
-        body: { tool_slug: toolSlug, arguments: args },
+        body: { tool_slug: toolSlug, arguments: args, ...(account ? { account } : {}) },
       },
     );
   }
@@ -313,14 +343,17 @@ export class ComposioClient {
    * (por ejemplo, dos buzones de Gmail), así que el panel cuenta cuentas, no
    * solo toolkits.
    */
-  async listConnectedAccounts(
-    toolkitSlugs?: string[],
-  ): Promise<ComposioConnectedAccount[]> {
+  async listConnectedAccounts({ projectWide = false }: { projectWide?: boolean } = {}): Promise<ComposioConnectedAccount[]> {
+    const scope = this.accountScope;
+    const userId = this.userId;
     const items: ComposioConnectedAccount[] = [];
     let cursor: string | undefined;
     for (let page = 0; page < 10; page += 1) {
       const params = new URLSearchParams({ limit: "100" });
-      if (toolkitSlugs?.length) params.set("toolkit_slugs", toolkitSlugs.join(","));
+      if (!projectWide) {
+        params.append("user_ids", userId);
+        params.append("statuses", "ACTIVE");
+      }
       if (cursor) params.set("cursor", cursor);
       const data = await this.request<{
         items?: ComposioConnectedAccount[];
@@ -328,7 +361,10 @@ export class ComposioClient {
       }>(`/connected_accounts?${params.toString()}`, {
         headers: this.projectHeaders(),
       });
-      items.push(...(data.items ?? []));
+      if (this.accountScope !== scope) throw new ComposioError("La conexión cambió. Vuelve a intentarlo.");
+      items.push(...(data.items ?? []).filter((account) => projectWide || (
+        account.user_id === userId && account.status === "ACTIVE" && !account.is_disabled
+      )));
       cursor = data.next_cursor ?? undefined;
       if (!cursor) break;
     }

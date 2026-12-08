@@ -19,6 +19,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Get spreadsheet values"
 ---
@@ -37,7 +38,7 @@ Parte de [[Google Docs]].
 - **Limitaciones**: Verificada contra un documento de prueba el 7 de diciembre de 2026. Funciona con el alcance `drive` de la conexión de Docs; acepta la hoja en `range` (`A1:B2`). Devolución directa de la API; los argumentos estructurados van en el formulario solo si son simples.
 
 > [!note] Respuesta verificada
-> "major_dimension":"ROWS","range":"'Hoja 1'!A1:B2","spreadsheet_id":"1WmpLMJHm13sIG0v_ORdECWn4n0FfuJyGrLtDbtoJgB4","values":[]
+> "major_dimension":"ROWS","range":"'Hoja 1'!A1:B2","spreadsheet_id":"RECURSO_EJEMPLO_24","values":[]
 
 ## Formulario
 

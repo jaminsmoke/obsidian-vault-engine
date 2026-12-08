@@ -12,7 +12,7 @@ tags:
 
 ## Catálogo
 
-- [[Catálogo.base|Catálogo de tools]] — las 105 tools de Google Drive, con tipo, familia y estado.
+- [[Documentación/Desarrollo/Conexiones/Google Drive/Catálogo.base|Catálogo de tools]] — las 105 tools de Google Drive, con tipo, familia y estado.
 - **47 de lectura y 58 de escritura**, repartidas en 12 familias.
 
 | Familia | Tools |

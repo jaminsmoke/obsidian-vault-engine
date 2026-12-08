@@ -19,6 +19,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Get charts from spreadsheet"
 ---
@@ -37,7 +38,7 @@ Parte de [[Google Docs]].
 - **Limitaciones**: Verificada contra un documento de prueba el 7 de diciembre de 2026. Devuelve `charts: []` si la hoja no tiene gráficos; no es un error. Devolución directa de la API; los argumentos estructurados van en el formulario solo si son simples.
 
 > [!note] Respuesta verificada
-> "display_url":"https://docs.google.com/spreadsheets/d/1WmpLMJHm13sIG0v_ORdECWn4n0FfuJyGrLtDbtoJgB4/edit","sheets":[{"properties":{"sheetId":0,"title":
+> "display_url":"https://docs.google.com/spreadsheets/d/RECURSO_EJEMPLO_24/edit","sheets":[{"properties":{"sheetId":0,"title":
 
 ## Formulario
 

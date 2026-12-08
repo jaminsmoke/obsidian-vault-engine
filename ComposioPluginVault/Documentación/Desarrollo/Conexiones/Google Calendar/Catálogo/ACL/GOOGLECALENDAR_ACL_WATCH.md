@@ -17,6 +17,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Watch acl changes"
 ---
@@ -35,7 +36,7 @@ Parte de [[Google Calendar]].
 - **Limitaciones**: Verificada contra un calendario secundario y eventos de prueba el 7 de diciembre de 2026. Los eventos usan RFC 3339 para fechas y timeZone aparte.
 
 > [!note] Respuesta verificada
-> {"display_url":null,"expiration":"1797273944000","id":"prueba-1796669143815-acl","kind":"api#channel","resourceId":"tjjvvw13LZ0-zXi2NwmpsN8r4gA","reso
+> {"display_url":null,"expiration":"1797273944000","id":"RECURSO_EJEMPLO_04","kind":"api#channel","resourceId":"RECURSO_EJEMPLO_05","reso
 
 ## Formulario
 

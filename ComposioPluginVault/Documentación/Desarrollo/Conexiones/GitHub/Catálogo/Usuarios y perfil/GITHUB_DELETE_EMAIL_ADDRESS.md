@@ -53,7 +53,7 @@ variant: danger
 result: notice
 args:
   emails:
-    - ejemplo@dominio.com
+    - usuario-01@example.com
 ```
 
 > [!danger] Escritura

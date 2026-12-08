@@ -17,6 +17,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Upload drive file"
 ---
@@ -35,7 +36,7 @@ Parte de [[Google Docs]].
 - **Limitaciones**: Verificada contra un documento de prueba el 7 de diciembre de 2026. `file` es un `FileUploadable`: se pide la URL a `/files/upload/request` con el **md5** del contenido, se sube y se pasa el `s3key`. Los argumentos con arrays u objetos (`requests`, `requests[].insertText`, `fields`) no caben en el formulario: la ficha indica los simples y el resto se pasa por `actions`.
 
 > [!note] Respuesta verificada
-> "createdTime":"2026-12-07T18:32:31.988Z","id":"1OLnP6W0pJ8frmWnMT3cKQTPESkshm1pv","mimeType":"text/plain","modifiedTime":"2026-12-07T18:32:31.988Z","n
+> "createdTime":"2026-12-07T18:32:31.988Z","id":"RECURSO_EJEMPLO_22","mimeType":"text/plain","modifiedTime":"2026-12-07T18:32:31.988Z","n
 
 ## Formulario
 

@@ -17,6 +17,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Insert Row From Natural Language"
 ---
@@ -35,7 +36,7 @@ Parte de [[Notion]].
 - **Limitaciones**: Verificada contra el workspace «Proyectos de Programacion» el 7 de diciembre de 2026.
 
 > [!note] Respuesta verificada
-> "created_time":"2026-12-07T18:14:00.000Z","id":"42f41ebe-623c-8192-9a0d-caf00cd1bc2d","llm_generated_fields":{"Estado":{"select":{"name":"Alta"}},"Nom
+> "created_time":"2026-12-07T18:14:00.000Z","id":"RECURSO_EJEMPLO_45","llm_generated_fields":{"Estado":{"select":{"name":"Alta"}},"Nom
 
 ## Formulario
 

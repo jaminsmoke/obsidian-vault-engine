@@ -19,6 +19,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "List Drafts"
 ---
@@ -37,7 +38,7 @@ Parte de [[Gmail]].
 - **Limitaciones**: Cada borrador trae solo el id del mensaje; el contenido se pide con `GMAIL_GET_DRAFT`.
 
 > [!note] Respuesta verificada
-> Devuelve 5 borradores con `id` y `message` (`id` y `threadId`); el primero es `r392090350736165219`.
+> Devuelve 5 borradores con `id` y `message` (`id` y `threadId`); el primero es `RECURSO_EJEMPLO_01`.
 
 ## Formulario
 

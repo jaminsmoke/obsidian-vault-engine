@@ -42,6 +42,7 @@ export function applyControlValue(
       return { persist: false, secret: "org" };
     case "baseUrl":
       settings.baseUrl = asText(value).trim().replace(/\/+$/, "");
+      settings.sessionId = "";
       return { persist: true };
     case "userId":
       settings.userId = asText(value).trim() || "obsidian-user";

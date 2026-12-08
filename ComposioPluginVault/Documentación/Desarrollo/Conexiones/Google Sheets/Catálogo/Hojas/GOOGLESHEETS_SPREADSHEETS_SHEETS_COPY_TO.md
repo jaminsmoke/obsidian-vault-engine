@@ -17,6 +17,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Copy sheet to another spreadsheet"
 ---
@@ -35,7 +36,7 @@ Parte de [[Google Sheets]].
 - **Limitaciones**: Verificada contra una hoja de prueba con datos el 7 de diciembre de 2026. Los argumentos con arrays u objetos (`values`, `requests`, `dataFilters`) no caben en el formulario: la ficha indica los simples y el resto se pasa por `actions`.
 
 > [!note] Respuesta verificada
-> {"display_url":"https://docs.google.com/spreadsheets/d/1_UP_Ss-GBuG69TT_JzVpUKhWRaT3fuFsVHOvXoaVAJI/edit#gid=23734967","gridProperties":{"columnCount"
+> {"display_url":"https://docs.google.com/spreadsheets/d/RECURSO_EJEMPLO_39/edit#gid=23734967","gridProperties":{"columnCount"
 
 ## Formulario
 

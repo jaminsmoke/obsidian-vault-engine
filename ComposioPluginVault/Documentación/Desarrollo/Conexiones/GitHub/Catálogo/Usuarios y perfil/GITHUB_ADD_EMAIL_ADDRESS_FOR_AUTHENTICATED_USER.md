@@ -53,7 +53,7 @@ variant: primary
 result: notice
 args:
   emails:
-    - ejemplo@dominio.com
+    - usuario-01@example.com
 ```
 
 > [!warning] Escritura

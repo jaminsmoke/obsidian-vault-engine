@@ -17,6 +17,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Get current google calendar user"
 ---
@@ -35,7 +36,7 @@ Parte de [[Google Calendar]].
 - **Limitaciones**: Verificada contra un calendario secundario y eventos de prueba el 7 de diciembre de 2026. Los eventos usan RFC 3339 para fechas y timeZone aparte.
 
 > [!note] Respuesta verificada
-> {"account_id":"jaminsmoke@gmail.com","display_name":"jaminsmoke@gmail.com","email":"jaminsmoke@gmail.com","primary_calendar_id":"jaminsmoke@gmail.com"
+> {"account_id":"usuario-02@example.com","display_name":"usuario-02@example.com","email":"usuario-02@example.com","primary_calendar_id":"usuario-02@example.com"
 
 ## Formulario
 

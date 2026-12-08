@@ -12,7 +12,7 @@ tags:
 
 ## Catálogo
 
-- [[Catálogo.base|Catálogo de tools]] — las 62 tools de Notion, con tipo, familia y estado.
+- [[Documentación/Desarrollo/Conexiones/Notion/Catálogo.base|Catálogo de tools]] — las 62 tools de Notion, con tipo, familia y estado.
 - **29 de lectura y 33 de escritura**, repartidas en 9 familias.
 
 | Familia | Tools |

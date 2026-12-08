@@ -17,6 +17,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Create header"
 ---
@@ -35,7 +36,7 @@ Parte de [[Google Docs]].
 - **Limitaciones**: Verificada contra un documento de prueba el 7 de diciembre de 2026. Los argumentos con arrays u objetos (`requests`, `requests[].insertText`, `fields`) no caben en el formulario: la ficha indica los simples y el resto se pasa por `actions`.
 
 > [!note] Respuesta verificada
-> "commentUpdateState":"NO_UPDATES_REQUESTED","composio_execution_message":null,"display_url":"https://docs.google.com/document/d/1YtLrJrvUzObc7W0A71Vgi
+> "commentUpdateState":"NO_UPDATES_REQUESTED","composio_execution_message":null,"display_url":"https://docs.google.com/document/d/RECURSO_EJEMPLO_23
 
 ## Formulario
 

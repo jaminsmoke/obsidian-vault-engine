@@ -15,7 +15,8 @@ import type {
   JsonSchemaProperty,
 } from "../api/composio";
 import { isWriteTool } from "../blocks/helpers";
-import { buildCatalogIndex, isSupported, lookupEntry, type CatalogEntry } from "../lib/catalog";
+import { executionErrorMessage, isExecutionFailed } from "../blocks/types";
+import { buildCatalogIndex, isSupported, isVerified, lookupEntry, type CatalogEntry } from "../lib/catalog";
 import { errorMessage } from "../lib/errors";
 import { blockOptions, buildBlockSnippet } from "../lib/snippet";
 import { prettyJson } from "../lib/json";
@@ -87,8 +88,10 @@ export class ComposioView extends ItemView {
   private connectedLoading = false;
   private connectedError = "";
   private accounts: ComposioConnectedAccount[] = [];
-  private accountsLoaded = false;
-  private accountsLoading = false;
+  private connectionScope = "";
+  private accountsScope = "";
+  private accountsRequest?: { scope: string; promise: Promise<void> };
+  private readonly accountSelections = new Map<string, string>();
   private unsubscribeToolkits: (() => void) | null = null;
   private unsubscribeTools: (() => void) | null = null;
   private catalog = new Map<string, CatalogEntry>();
@@ -113,11 +116,29 @@ export class ComposioView extends ItemView {
   async onOpen(): Promise<void> {
     this.tools = this.plugin.tools;
     this.catalog = await buildCatalogIndex(this.app);
+    this.connectionScope = this.plugin.client.accountScope;
     if (this.plugin.toolkitsLoaded) {
       this.toolkits = this.plugin.toolkits;
       this.toolkitsLoaded = true;
     }
     this.unsubscribeToolkits = this.plugin.onToolkitsChanged(() => {
+      if (this.connectionScope !== this.plugin.client.accountScope) {
+        this.connectionScope = this.plugin.client.accountScope;
+        this.accountsScope = "";
+        this.accountSelections.clear();
+        this.toolkits = [];
+        this.toolkitsLoaded = false;
+        this.connectedToolkits = [];
+        this.connectedLoaded = false;
+        this.connectedError = "";
+        this.toolkitError = "";
+        this.remoteToolkits = [];
+        this.remoteQuery = "";
+        this.remoteLoading = false;
+        this.searchRequestId++;
+        void this.render();
+        return;
+      }
       if (this.plugin.toolkitsLoaded) {
         this.toolkits = this.plugin.toolkits;
         this.toolkitsLoaded = true;
@@ -351,14 +372,18 @@ export class ComposioView extends ItemView {
       }
       summary.createSpan({ text: String(app.total), cls: "composio-app-count" });
 
-      const supported = app.tools.filter((tool) => isSupported(lookupEntry(this.catalog, tool)));
+      const verified = app.tools.filter((tool) => isVerified(lookupEntry(this.catalog, tool)));
+      const examples = app.tools.filter((tool) => {
+        const entry = lookupEntry(this.catalog, tool);
+        return isSupported(entry) && !isVerified(entry);
+      });
       const unsupported = app.tools.filter((tool) => !isSupported(lookupEntry(this.catalog, tool)));
       this.renderToolKind(
         details,
         app.slug,
         "read",
         "Lectura",
-        supported.filter((tool) => !isWriteTool(tool)),
+        verified.filter((tool) => !isWriteTool(tool)),
         query,
       );
       this.renderToolKind(
@@ -366,11 +391,12 @@ export class ComposioView extends ItemView {
         app.slug,
         "write",
         "Escritura",
-        supported.filter((tool) => isWriteTool(tool)),
+        verified.filter((tool) => isWriteTool(tool)),
         query,
       );
-      this.renderToolKind(details, app.slug, "unsupported", "No probadas", unsupported, query);
-      if (supported.length === 0) {
+      this.renderToolKind(details, app.slug, "examples", "Ejemplos documentados", examples, query);
+      this.renderToolKind(details, app.slug, "unsupported", "Sin verificar", unsupported, query);
+      if (verified.length === 0 && examples.length === 0) {
         details.createDiv({
           cls: "composio-hint",
           text: "Este toolkit aún no tiene fichas completadas: cuando las tenga aparecerán en Lectura y Escritura.",
@@ -392,7 +418,7 @@ export class ComposioView extends ItemView {
   private renderToolKind(
     parent: HTMLElement,
     appSlug: string,
-    kind: "read" | "write" | "unsupported",
+    kind: "read" | "write" | "examples" | "unsupported",
     label: string,
     tools: ComposioTool[],
     query: string,
@@ -432,7 +458,7 @@ export class ComposioView extends ItemView {
   private renderFunctionalGroup(
     parent: HTMLElement,
     appSlug: string,
-    kind: "read" | "write" | "unsupported",
+    kind: "read" | "write" | "examples" | "unsupported",
     label: string,
     tools: ComposioTool[],
     query: string,
@@ -552,23 +578,23 @@ export class ComposioView extends ItemView {
 
     const insertRow = detail.createDiv({ cls: "composio-insert" });
     const entry = lookupEntry(this.catalog, tool);
-    if (!entry) {
-      insertRow.createSpan({
-        cls: "composio-hint",
-        text: "Sin ficha: herramienta sin documentar todavía.",
-      });
-    } else {
+    const options = blockOptions(entry, tool);
+    if (options.length) {
       insertRow.createEl("label", { text: "Insertar bloque", cls: "composio-insert-label" });
-      const select = insertRow.createEl("select", { cls: "composio-insert-type" });
-      for (const type of blockOptions(entry, tool)) {
+      const select = insertRow.createEl("select", {
+        cls: "composio-insert-type", attr: { "aria-label": "Tipo de bloque" },
+      });
+      for (const type of options) {
         select.createEl("option", { text: type, value: type });
       }
       const insert = insertRow.createEl("button", { text: "Insertar" });
       insert.onclick = () => void this.insertBlock(tool, entry, select.value);
-      if (!isSupported(entry)) {
+      if (!isVerified(entry)) {
         insertRow.createSpan({
           cls: "composio-hint",
-          text: "Ficha sin verificar: el bloque puede fallar al ejecutarse.",
+          text: isSupported(entry)
+            ? "Ejemplo documentado. Revisa los argumentos antes de ejecutarlo."
+            : "Revisa los argumentos del bloque antes de ejecutarlo.",
         });
       }
     }
@@ -708,9 +734,13 @@ export class ComposioView extends ItemView {
   }
 
   private async execute(tool: ComposioTool): Promise<void> {
+    const scope = this.plugin.client.accountScope;
     let args: Record<string, unknown>;
+    let account: ComposioConnectedAccount | undefined;
     try {
       args = this.collectArgs(tool);
+      account = await this.selectedAccount(tool);
+      if (scope !== this.plugin.client.accountScope || this.selectedSlug !== tool.slug) return;
     } catch (error) {
       new Notice(errorMessage(error));
       return;
@@ -728,10 +758,14 @@ export class ComposioView extends ItemView {
     const run = async (): Promise<void> => {
       this.setResultText("Ejecutando…");
       try {
+        if (scope !== this.plugin.client.accountScope) throw new Error("La conexión cambió. Vuelve a intentarlo.");
+        if (write && !this.plugin.settings.allowWriteActions) throw new Error("Las acciones de escritura están desactivadas.");
         const result: ComposioExecutionResult = await this.plugin.client.execute(
           tool.slug,
           args,
+          account?.id,
         );
+        if (isExecutionFailed(result)) throw new Error(executionErrorMessage(result));
         this.lastResult = result;
         this.setResultText(prettyJson(result));
         this.enableResultActions(true);
@@ -745,7 +779,10 @@ export class ComposioView extends ItemView {
     };
 
     if (write) {
-      new ConfirmActionModal(this.app, tool.name || tool.slug, args, () => void run()).open();
+      new ConfirmActionModal(
+        this.app, tool.name || tool.slug, args, () => void run(),
+        account && this.accountLabel(account),
+      ).open();
     } else {
       await run();
     }
@@ -797,25 +834,44 @@ export class ComposioView extends ItemView {
 
   private async insertBlock(
     tool: ComposioTool,
-    entry: CatalogEntry,
+    entry: CatalogEntry | undefined,
     type: string,
   ): Promise<void> {
-    const view = this.app.workspace.getActiveViewOfType(MarkdownView);
-    if (!view) {
+    const workspace = this.app.workspace;
+    const view = workspace.getActiveViewOfType(MarkdownView) ?? workspace.getMostRecentLeaf()?.view;
+    if (!(view instanceof MarkdownView) || !view.file || view.getMode() !== "source") {
       new Notice("Abre una nota para insertar el bloque.");
       return;
     }
+    if (!blockOptions(entry, tool).includes(type)) return;
+    const scope = this.plugin.client.accountScope;
+    const target = view.file;
     let fichaText: string | undefined;
     try {
-      const file = this.app.vault.getAbstractFileByPath(entry.path);
+      const file = entry && this.app.vault.getAbstractFileByPath(entry.path);
       if (file instanceof TFile) fichaText = await this.app.vault.read(file);
     } catch {
       fichaText = undefined;
     }
-    const snippet = buildBlockSnippet(tool, type, entry, fichaText);
+    let account: ComposioConnectedAccount | undefined;
+    try {
+      account = await this.selectedAccount(tool, true);
+    } catch (error) {
+      new Notice(errorMessage(error));
+      return;
+    }
+    if (view.file !== target || scope !== this.plugin.client.accountScope) {
+      new Notice("La nota o la conexión cambió. Vuelve a insertar el bloque.");
+      return;
+    }
+    const snippet = buildBlockSnippet(tool, type, entry, fichaText, account?.id);
     const editor = view.editor;
+    const from = editor.getCursor("from");
+    const to = editor.getCursor("to");
+    const before = from.ch > 0 ? "\n" : "";
+    const after = to.ch < editor.getLine(to.line).length ? "\n" : "";
     editor.transaction({
-      changes: [{ from: editor.getCursor("from"), to: editor.getCursor("to"), text: snippet }],
+      changes: [{ from, to, text: before + snippet + after }],
     });
     new Notice(`Composio: bloque ${type} insertado.`);
   }
@@ -829,28 +885,47 @@ export class ComposioView extends ItemView {
     const slug = tool.toolkit?.slug;
     if (!slug || tool.no_auth) return;
     const toolkit = this.toolkits.find((item) => item.slug === slug);
-    if (!toolkit || toolkit.is_no_auth) return;
-    if (!this.toolkitsLoaded) return;
+    if (toolkit?.is_no_auth) return;
 
     const accounts = this.accountsFor(slug);
-    const name = toolkit.name || slug;
+    const name = toolkit?.name || tool.toolkit?.name || slug;
     banner.addClass("is-visible");
 
     // Conectada no significa cerrada: Composio admite varias cuentas por app
     // (dos buzones de Gmail, por ejemplo) y el botón debe seguir ofreciéndolo.
-    if (this.isConnected(toolkit) || accounts.length > 0) {
-      banner.createSpan({
-        text: accounts.length
-          ? `${name}: ${accounts.map((account) => this.accountLabel(account)).join(", ")}`
-          : `${name} conectada.`,
-        cls: "composio-connect-text",
-      });
+    if (accounts.length > 0 || (toolkit && this.isConnected(toolkit))) {
+      if (accounts.length > 1) {
+        const key = this.accountSelectionKey(slug);
+        const picker = banner.createEl("select", {
+          attr: { "aria-label": "Cuenta para ejecutar en " + name },
+        });
+        picker.createEl("option", { value: "", text: "Elige la cuenta" });
+        for (const account of accounts) {
+          const label = this.accountLabel(account);
+          const duplicate = accounts.some((item) => item.id !== account.id && this.accountLabel(item) === label);
+          picker.createEl("option", { value: account.id, text: duplicate ? `${label} · ${account.id}` : label });
+        }
+        picker.value = this.accountSelections.get(key) ?? "";
+        picker.onchange = () => this.accountSelections.set(key, picker.value);
+      } else {
+        const accountText = accounts.length
+          ? `Cuenta: ${this.accountLabel(accounts[0])}`
+          : this.accountsRequest?.scope === this.plugin.client.accountScope
+            ? `${name}: cargando cuenta…`
+            : `${name}: no se encontró una cuenta activa para este User ID.`;
+        banner.createSpan({
+          text: accountText,
+          cls: "composio-connect-text",
+        });
+      }
+      if (!toolkit) return;
       const add = banner.createEl("button", { text: "Añadir cuenta" });
       add.setAttribute("title", "Conectar otra cuenta en la misma app");
       add.onclick = () => void this.connectFromDetail(toolkit, banner, tool);
       return;
     }
 
+    if (!toolkit) return;
     banner.createSpan({
       text: `${name} no está conectada.`,
       cls: "composio-connect-text",
@@ -873,6 +948,10 @@ export class ComposioView extends ItemView {
       banner.empty();
       banner.createSpan({ text: "Esperando autorización…", cls: "composio-hint" });
       const result = await this.plugin.waitForConnection(accountId);
+      if (result === "ACTIVE") {
+        await this.plugin.includeToolkit(toolkit.slug);
+        await this.plugin.refreshTools(true);
+      }
       await this.ensureToolkits(true);
       await this.ensureConnectedToolkits(true);
       await this.ensureAccounts(true);
@@ -1055,40 +1134,65 @@ export class ComposioView extends ItemView {
         if (this.mode === "connections") void this.render();
       });
     }
-    if (!this.accountsLoaded && !this.accountsLoading) {
+    if (this.accountsScope !== this.plugin.client.accountScope && !this.accountsRequest) {
       void this.ensureAccounts().then(() => this.repaintConnections?.());
     }
   }
 
   private accountsFor(slug: string): ComposioConnectedAccount[] {
-    return this.accounts.filter(
-      (account) =>
-        account.toolkit?.slug === slug && (account.status ?? "ACTIVE") === "ACTIVE",
-    );
+    if (this.accountsScope !== this.plugin.client.accountScope) return [];
+    return this.accounts.filter((account) => account.toolkit?.slug === slug);
   }
 
   private accountLabel(account: ComposioConnectedAccount): string {
     return (
       account.alias ||
+      account.state?.val?.displayName ||
       account.data?.displayName ||
       account.data?.email ||
-      account.user_id ||
       account.id
     );
   }
 
-  private async ensureAccounts(force = false): Promise<void> {
-    if (this.accountsLoading) return;
-    if (this.accountsLoaded && !force) return;
-    this.accountsLoading = true;
-    try {
-      this.accounts = await this.plugin.listConnectedAccounts();
-      this.accountsLoaded = true;
-    } catch {
-      // Sin lista de cuentas se usa lo que ya trae el catálogo de toolkits.
-    } finally {
-      this.accountsLoading = false;
+  private accountSelectionKey(slug: string): string {
+    return JSON.stringify([this.plugin.client.accountScope, slug]);
+  }
+
+  private async selectedAccount(tool: ComposioTool, forInsertion = false): Promise<ComposioConnectedAccount | undefined> {
+    const slug = tool.toolkit?.slug ?? lookupEntry(this.catalog, tool)?.toolkit;
+    if (!slug || tool.no_auth || this.toolkits.some((item) => item.slug === slug && item.is_no_auth)) return;
+    await this.ensureAccounts();
+    const accounts = this.accountsFor(slug);
+    if (!accounts.length && forInsertion) return;
+    if (this.accountsScope !== this.plugin.client.accountScope) {
+      throw new Error("No se pudieron consultar las cuentas. Refresca Conexiones y vuelve a intentarlo.");
     }
+    if (!accounts.length) throw new Error("Conecta una cuenta para ejecutar esta herramienta.");
+    if (accounts.length === 1) return accounts[0];
+    const selection = this.accountSelections.get(this.accountSelectionKey(slug));
+    const account = accounts.find((item) => item.id === selection);
+    if (!account) {
+      this.paintConnectionBanner(tool);
+      throw new Error("Elige la cuenta que quieres usar.");
+    }
+    return account;
+  }
+
+  private async ensureAccounts(force = false): Promise<void> {
+    const scope = this.plugin.client.accountScope;
+    if (!force && this.accountsScope === scope) return;
+    if (!force && this.accountsRequest?.scope === scope) return this.accountsRequest.promise;
+    const promise = this.plugin.listConnectedAccounts().then((accounts) => {
+      if (this.plugin.client.accountScope !== scope || this.accountsRequest?.promise !== promise) return;
+      this.accounts = accounts;
+      this.accountsScope = scope;
+    }).catch(() => {
+      if (this.accountsRequest?.promise === promise) this.accountsScope = "";
+    }).finally(() => {
+      if (this.accountsRequest?.promise === promise) this.accountsRequest = undefined;
+    });
+    this.accountsRequest = { scope, promise };
+    await promise;
   }
 
   private connectedCount(): number {
@@ -1241,14 +1345,22 @@ export class ComposioView extends ItemView {
     if (this.connectedLoading) return;
     if (this.connectedLoaded && !force) return;
     this.connectedLoading = true;
+    const scope = this.connectionScope;
     if (force) this.connectedError = "";
     try {
-      this.connectedToolkits = await this.plugin.listConnectedToolkits();
-      this.connectedLoaded = true;
+      const toolkits = await this.plugin.listConnectedToolkits();
+      if (scope === this.connectionScope) {
+        this.connectedToolkits = toolkits;
+        this.connectedLoaded = true;
+      }
     } catch (error) {
-      this.connectedError = errorMessage(error);
+      if (scope === this.connectionScope) this.connectedError = errorMessage(error);
     } finally {
       this.connectedLoading = false;
+    }
+    if (scope !== this.connectionScope) {
+      if (this.mode === "connections" && this.toolkitFilter === "connected") await this.ensureConnectedToolkits();
+      return;
     }
     if (this.mode === "connections" && this.toolkitFilter === "connected") {
       this.repaintConnections?.();
@@ -1259,15 +1371,20 @@ export class ComposioView extends ItemView {
     if (this.toolkitsLoading) return;
     if (this.toolkitsLoaded && !force) return;
     this.toolkitsLoading = true;
+    const scope = this.connectionScope;
     if (force) this.toolkitError = "";
     try {
-      this.toolkits = await this.plugin.loadToolkits(force);
-      this.toolkitsLoaded = true;
+      const toolkits = await this.plugin.loadToolkits(force);
+      if (scope === this.connectionScope) {
+        this.toolkits = toolkits;
+        this.toolkitsLoaded = true;
+      }
     } catch (error) {
-      this.toolkitError = errorMessage(error);
+      if (scope === this.connectionScope) this.toolkitError = errorMessage(error);
     } finally {
       this.toolkitsLoading = false;
     }
+    if (scope !== this.connectionScope) await this.ensureToolkits();
   }
 
   private async refreshToolkits(): Promise<void> {
@@ -1279,8 +1396,7 @@ export class ComposioView extends ItemView {
     this.connectedLoaded = false;
     this.connectedToolkits = [];
     this.connectedError = "";
-    this.accountsLoaded = false;
-    this.accounts = [];
+    this.accountsScope = "";
     await this.ensureToolkits(true);
     await this.ensureAccounts(true);
     if (this.toolkitFilter === "connected") await this.ensureConnectedToolkits(true);

@@ -12,7 +12,7 @@ tags:
 
 ## Catálogo
 
-- [[Catálogo.base|Catálogo de tools]] — las 50 tools de Google Calendar, con tipo, familia y estado.
+- [[Documentación/Desarrollo/Conexiones/Google Calendar/Catálogo.base|Catálogo de tools]] — las 50 tools de Google Calendar, con tipo, familia y estado.
 - **22 de lectura y 28 de escritura**, repartidas en 9 familias.
 
 | Familia | Tools |

@@ -34,7 +34,7 @@ Parte de [[GitHub]].
 - **Familia**: Usuarios y perfil
 - **Bloques compatibles**: `list`, `table`, `timeline`, `value`, `fields`, `button`, `actions`
 - **Recomendado**: `fields`
-- **Datos verificados**: 2 correos: `jaminsmoke@gmail.com` (principal, verificado, privado) y `80690017+jaminsmoke@users.noreply.github.com` (verificado, sin visibilidad).
+- **Datos verificados**: 2 correos: `usuario-02@example.com` (principal, verificado, privado) y `80690017+jaminsmoke@users.noreply.github.com` (verificado, sin visibilidad).
 
 Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
 

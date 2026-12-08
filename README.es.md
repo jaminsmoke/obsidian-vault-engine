@@ -92,6 +92,7 @@ Tipos disponibles: `value`, `fields`, `list`, `table`, `form`, `button` y `actio
 - **Usar nota actual** rellena los campos de contenido con la nota abierta.
 - **Insertar resultado** pega el JSON en la nota.
 - En **Conexiones**, pulsa **Conectar** en una app, autoriza en el navegador y el plugin espera a que la cuenta quede activa.
+- Si tienes varias cuentas de una app, elige cuál usar antes de ejecutar. **Insertar bloque** guarda esa selección en la nota y usa el ejemplo de la ficha cuando está disponible.
 
 ## Privacidad y red
 

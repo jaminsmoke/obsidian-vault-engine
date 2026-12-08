@@ -12,7 +12,7 @@ tags:
 
 ## Catálogo
 
-- [[Catálogo.base|Catálogo de tools]] — las 58 tools de Google Sheets, con tipo, familia y estado.
+- [[Documentación/Desarrollo/Conexiones/Google Sheets/Catálogo.base|Catálogo de tools]] — las 58 tools de Google Sheets, con tipo, familia y estado.
 - **22 de lectura y 36 de escritura**, repartidas en 7 familias.
 
 | Familia | Tools |

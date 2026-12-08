@@ -17,6 +17,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Create event"
 ---
@@ -86,5 +87,5 @@ args:
   start_datetime: "2026-12-11T10:00:00Z"
   end_datetime: "2026-12-11T11:00:00Z"
   timezone: "UTC"
-  attendees: ["jaminsmoke@gmail.com"]
+  attendees: ["usuario-02@example.com"]
 ```

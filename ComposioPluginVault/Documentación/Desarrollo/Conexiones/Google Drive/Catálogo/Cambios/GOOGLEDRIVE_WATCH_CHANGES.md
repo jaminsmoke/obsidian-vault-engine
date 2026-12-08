@@ -19,6 +19,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Watch drive changes"
 ---
@@ -37,7 +38,7 @@ Parte de [[Google Drive]].
 - **Limitaciones**: Verificada contra una carpeta y archivos de prueba el 7 de diciembre de 2026, borrados al terminar. Necesita `pageToken` de `GET_CHANGES_START_PAGE_TOKEN`.
 
 > [!note] Respuesta verificada
-> {"display_url":"https://drive.google.com","expiration":"1796673265000","id":"prueba-changes-1796669665295","kind":"api#channel","link_label":"Open Google Drive","resourceId":"4WrdkPIfVQncSrVb7t2Lt341I
+> {"display_url":"https://drive.google.com","expiration":"1796673265000","id":"RECURSO_EJEMPLO_29","kind":"api#channel","link_label":"Open Google Drive","resourceId":"RECURSO_EJEMPLO_30
 
 ## Formulario
 

@@ -19,6 +19,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "List send-as aliases"
 ---
@@ -37,7 +38,7 @@ Parte de [[Gmail]].
 - **Limitaciones**: Puede haber varias identidades; `isPrimary` marca la del buzón.
 
 > [!note] Respuesta verificada
-> Devuelve 1 identidad: `{ "sendAsEmail": "jaminsmoke@gmail.com", "isPrimary": true, "isDefault": true }`.
+> Devuelve 1 identidad: `{ "sendAsEmail": "usuario-02@example.com", "isPrimary": true, "isDefault": true }`.
 
 ## Formulario
 

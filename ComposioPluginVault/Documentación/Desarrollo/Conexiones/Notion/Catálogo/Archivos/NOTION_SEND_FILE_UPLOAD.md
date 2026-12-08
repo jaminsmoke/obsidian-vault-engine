@@ -17,6 +17,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Send file upload"
 ---
@@ -35,7 +36,7 @@ Parte de [[Notion]].
 - **Limitaciones**: Verificada contra el workspace «Proyectos de Programacion» el 7 de diciembre de 2026. Argumentos que el formulario no cubre por ser estructurados: `file`.
 
 > [!note] Respuesta verificada
-> "archived":false,"content_length":6,"content_type":"text/plain","created_by":{"id":"42d41ebe-623c-8120-a8a6-00277e4af604","type":"bot"},"created_time"
+> "archived":false,"content_length":6,"content_type":"text/plain","created_by":{"id":"RECURSO_EJEMPLO_44","type":"bot"},"created_time"
 
 ## Formulario
 

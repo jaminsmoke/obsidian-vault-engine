@@ -17,6 +17,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Batch update spreadsheet values"
 ---
@@ -35,7 +36,7 @@ Parte de [[Google Drive]].
 - **Limitaciones**: Verificada contra una carpeta y archivos de prueba el 7 de diciembre de 2026, borrados al terminar.
 
 > [!note] Respuesta verificada
-> {"responses":[{"spreadsheetId":"<file_id>","updatedCells":2,"updatedColumns":2,"updatedRange":"'prueba-hoja'!A2:B2","updatedRows":1}],"spreadsheetId":"1sSjTjLL0jP57F
+> {"responses":[{"spreadsheetId":"<file_id>","updatedCells":2,"updatedColumns":2,"updatedRange":"'prueba-hoja'!A2:B2","updatedRows":1}],"spreadsheetId":"RECURSO_EJEMPLO_32
 
 ## Formulario
 

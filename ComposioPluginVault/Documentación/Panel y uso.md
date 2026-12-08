@@ -17,7 +17,7 @@ tags:
 
 ## Configuración
 
-La instalación y los ajustes comunes están en la sección [Configuration del README](https://github.com/jaminsmoke/obsidian-composio-tools#configuration). En esta bóveda: proyecto `obsidian_plugin_composio`, user ID `jorgemd` y `github` como toolkit permitido.
+La instalación y los ajustes comunes están en la sección [Configuration del README](https://github.com/jaminsmoke/obsidian-composio-tools#configuration). Usa la clave de tu proyecto y el User ID con el que vinculaste tus cuentas. Si es tu primera conexión, puedes empezar con `obsidian-user`.
 
 ![[ajustes.png|440]]
 
@@ -45,7 +45,7 @@ Obsidian tiene que estar abierto: si se cierra, el agente pierde la conexión.
 
 Pestaña **Conexiones** del panel:
 
-- Lista todas las apps del proyecto, con las conectadas primero.
+- Lista las apps disponibles. Las cuentas visibles corresponden al User ID activo.
 - Subpestañas **Todas** / **Conectadas**, búsqueda local y búsqueda en el catálogo completo.
 - **Conectar** abre el Connect Link en el navegador del sistema (no en una ventana de Obsidian, que lo bloquea como ventana emergente) y espera hasta que la cuenta queda `ACTIVE`.
 - Una app conectada muestra sus cuentas activas (con el correo cuando Composio lo da) y sigue ofreciendo **Añadir cuenta**: Composio admite varias cuentas por app, como dos buzones de Gmail.
@@ -60,32 +60,30 @@ El comando **Conectar una app con Composio** sigue disponible y usa el mismo flu
 1. Abre el panel.
 2. Busca por nombre, toolkit o slug.
 3. Selecciona la tool.
-4. Rellena el formulario.
-5. **Ejecutar**.
+4. Si hay varias cuentas para esa app, elige una. Con una sola se muestra cuál se usará.
+5. Rellena el formulario y pulsa **Ejecutar**. La confirmación de escritura incluye la cuenta elegida.
 
 **Usar nota actual** rellena los campos de contenido con la nota abierta.
 **Insertar resultado** pega el JSON en la nota.
 
 ## Herramientas por grupos
 
-Las tools se agrupan por app y, dentro de cada app, en tres secciones: **Lectura**, **Escritura** y **No probadas**. Cada nivel es plegable y muestra su contador.
-
-Las secciones de lectura y escritura solo listan tools con ficha **completada** en el catálogo: son las que están documentadas y probadas. Todo lo demás (parciales, deprecadas, sin ficha) cae en **No probadas**, para que no se confunda con lo que sí funciona.
+**Lectura** y **Escritura** agrupan las fichas completadas con una ejecución documentada (`verificado: true`). **Ejemplos documentados** reúne las fichas completadas que aún no tienen esa marca. **Sin verificar** recoge las restantes, incluidas las parciales y las herramientas sin ficha. Cada grupo es plegable y muestra su contador.
 
 ## Insertar un bloque desde el panel
 
-Al abrir una tool con ficha, debajo de **Ejecutar** aparece **Insertar bloque**. En las fichas **sin verificar** (parciales) también está disponible, con un aviso de que el bloque puede fallar al ejecutarse:
+En el detalle de la tool, debajo de **Ejecutar**, aparece **Insertar bloque** cuando hay un tipo disponible:
 
 1. Elige el tipo de bloque en el desplegable.
-2. Pulsa **Insertar** con una nota abierta.
+2. Con la nota abierta en modo edición, sitúa el cursor y pulsa **Insertar**.
 
-El desplegable respeta la ficha de la tool: primero los bloques **recomendados**, después los **compatibles**, y nunca los marcados como incompatibles. Si la ficha trae un ejemplo de ese tipo, se inserta tal cual; si no, se genera desde el esquema de la tool con los campos obligatorios y sus valores por defecto.
+El desplegable respeta la ficha de la tool: primero los bloques **recomendados**, después los **compatibles**, y excluye los incompatibles. Cuando hay un ejemplo para esa herramienta y ese tipo, el panel lo recupera de la ficha. En una bóveda sin catálogo puede generar un bloque básico desde el esquema.
+
+El bloque insertado incluye la cuenta elegida en `account`. Al preparar una nota para compartir, quita ese campo y usa datos de ejemplo. Cuando vayas a ejecutar un ejemplo, reemplaza los valores `RECURSO_EJEMPLO_…` y los correos de `example.com` por los de tu entorno de prueba. Si tienes varias cuentas y preparas el bloque a mano, indica la cuenta con su alias o ID.
 
 ![[panel-grupos.png|380]]
 
 ## Estado actual
 
-- Catálogo: 1.769 tools (1.332 de GitHub, 63 de Gmail, 62 de Notion, 48 de Google Docs, 58 de Google Sheets, 50 de Google Calendar, 105 de Google Drive, 18 de Google Tasks, 8 de Google Slides y 25 de Google Meet), agrupadas por app y por lectura, escritura y no probadas.
-- 1.458 tools con ficha completada: 447 de lectura y 628 de escritura de GitHub, 53 de Gmail, 61 de Notion, las 48 de Google Docs, 57 de Google Sheets, 46 de Google Calendar, 86 de Google Drive, las 18 de Google Tasks, las 8 de Google Slides y 6 de Google Meet.
-- 311 en **No probadas**: 257 de GitHub, 10 de Gmail, 1 de Notion, 1 de Sheets, 4 de Calendar, 19 de Drive y 19 de Meet bloqueadas por cuenta.
+- El [[Conexiones|catálogo de la bóveda]] tiene 1.769 fichas de herramientas. Los estados de partida son 383 verificadas, 1.075 con un ejemplo documentado y 311 sin verificar.
 - Panel con pestañas **Herramientas** y **Conexiones**, con caché en disco para abrir sin red.

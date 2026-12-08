@@ -17,6 +17,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Create a document"
 ---
@@ -35,7 +36,7 @@ Parte de [[Google Docs]].
 - **Limitaciones**: Verificada contra un documento de prueba el 7 de diciembre de 2026. Los argumentos con arrays u objetos (`requests`, `requests[].insertText`, `fields`) no caben en el formulario: la ficha indica los simples y el resto se pasa por `actions`.
 
 > [!note] Respuesta verificada
-> "display_url":"https://docs.google.com/document/d/1d9TJNo1NgolqHJ0T7MGBj-3OqufFGEFLtRRy0bCUfjo/edit","documentId":"1d9TJNo1NgolqHJ0T7MGBj-3OqufFGEFLtR
+> "display_url":"https://docs.google.com/document/d/RECURSO_EJEMPLO_14/edit","documentId":"RECURSO_EJEMPLO_15
 
 ## Formulario
 

@@ -12,7 +12,7 @@ tags:
 
 ## Catálogo
 
-- [[Catálogo.base|Catálogo de tools]] — las 18 tools de Google Tasks, con tipo, familia y estado.
+- [[Documentación/Desarrollo/Conexiones/Google Tasks/Catálogo.base|Catálogo de tools]] — las 18 tools de Google Tasks, con tipo, familia y estado.
 - **5 de lectura y 13 de escritura**, repartidas en 3 familias.
 
 | Familia | Tools |

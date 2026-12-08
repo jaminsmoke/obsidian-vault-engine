@@ -17,6 +17,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Import event"
 ---
@@ -35,7 +36,7 @@ Parte de [[Google Calendar]].
 - **Limitaciones**: Verificada contra un calendario secundario y eventos de prueba el 7 de diciembre de 2026. Los eventos usan RFC 3339 para fechas y timeZone aparte.
 
 > [!note] Respuesta verificada
-> {"response_data":{"created":"2026-12-07T18:45:25.000Z","creator":{"email":"jaminsmoke@gmail.com"},"display_url":"https://www.google.com/calendar/event
+> {"response_data":{"created":"2026-12-07T18:45:25.000Z","creator":{"email":"usuario-02@example.com"},"display_url":"https://www.google.com/calendar/event
 
 ## Formulario
 

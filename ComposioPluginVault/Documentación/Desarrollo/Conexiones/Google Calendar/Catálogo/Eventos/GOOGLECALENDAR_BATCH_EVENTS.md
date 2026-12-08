@@ -17,6 +17,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Batch events"
 ---
@@ -60,5 +61,5 @@ type: button
 tool: GOOGLECALENDAR_BATCH_EVENTS
 label: "Ejecutar"
 args:
-  operations: [{"op_id":"op-prueba-1","method":"POST","calendar_id":"b7434d32bcfd02ed5ff7db8d23d719dbce4aa731aceb49f35cfa062299a1bde1@group.calendar.google.com","body":{"summary":"Evento por lote","start":{"dateTime":"2026-12-12T09:00:00Z","timeZone":"UTC"},"end":{"dateTime":"2026-12-12T10:00:00Z","timeZone":"UTC"}}}]
+  operations: [{"op_id":"op-prueba-1","method":"POST","calendar_id":"usuario-03@example.com","body":{"summary":"Evento por lote","start":{"dateTime":"2026-12-12T09:00:00Z","timeZone":"UTC"},"end":{"dateTime":"2026-12-12T10:00:00Z","timeZone":"UTC"}}}]
 ```

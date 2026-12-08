@@ -19,6 +19,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Batch get spreadsheet values (deprecated)"
 ---
@@ -37,7 +38,7 @@ Parte de [[Google Sheets]].
 - **Limitaciones**: Verificada contra una hoja de prueba con datos el 7 de diciembre de 2026. Los argumentos con arrays u objetos (`values`, `requests`, `dataFilters`) no caben en el formulario: la ficha indica los simples y el resto se pasa por `actions`.
 
 > [!note] Respuesta verificada
-> {"spreadsheetId":"1OHepQC2puKzeQ6u0UuFqv7496XM8va-nx-ahEGLeTkU","valueRanges":[{"majorDimension":"ROWS","range":"'Hoja 1'!A1:C3","values":[["Nombre","
+> {"spreadsheetId":"RECURSO_EJEMPLO_36","valueRanges":[{"majorDimension":"ROWS","range":"'Hoja 1'!A1:C3","values":[["Nombre","
 
 ## Formulario
 

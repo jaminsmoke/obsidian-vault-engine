@@ -9,6 +9,7 @@ export type ComposioColumn = {
 
 export type ComposioFormOptionsSource = {
   tool: string;
+  account?: string;
   args?: Record<string, unknown>;
   path?: string;
   labelPath?: string;
@@ -46,6 +47,7 @@ export type ComposioButtonConfig = {
   id?: string;
   idPath?: string;
   tool?: string;
+  account?: string;
   label?: string;
   description?: string;
   args?: Record<string, unknown>;

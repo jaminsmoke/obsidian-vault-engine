@@ -17,6 +17,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Update reply"
 ---
@@ -76,7 +77,7 @@ tool: GOOGLEDRIVE_UPDATE_REPLY
 label: "Ejecutar"
 args:
   file_id: "<file_id>"
-  comment_id: "doco.SYQMm9FYEnGJBOCH_Rk_sg"
+  comment_id: "RECURSO_EJEMPLO_31"
   reply_id: "doco.0wXdSni39PmgVArvWcLZqg"
   content: "Respuesta actualizada."
 ```

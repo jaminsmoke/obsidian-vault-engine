@@ -17,6 +17,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Delete Notion view"
 ---
@@ -35,7 +36,7 @@ Parte de [[Notion]].
 - **Limitaciones**: Verificada contra el workspace «Proyectos de Programacion» el 7 de diciembre de 2026.
 
 > [!note] Respuesta verificada
-> "id":"42f41ebe-623c-81c7-8b85-000cf4fab0d2","object":"view","parent":{"database_id":"42f41ebe-623c-81e9-9f41-e8220f2ddd52","type":"database_id"},"type
+> "id":"RECURSO_EJEMPLO_52","object":"view","parent":{"database_id":"RECURSO_EJEMPLO_53","type":"database_id"},"type
 
 ## Formulario
 

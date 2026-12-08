@@ -2,6 +2,13 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.4.93
+
+- **Inserción de bloques** desde el panel con ejemplos de la ficha en Windows y plantillas básicas en bóvedas sin catálogo. El selector respeta los tipos incompatibles.
+- **Varias cuentas por app**: el panel muestra las del User ID activo, solicita una elección cuando hay varias y conserva la cuenta elegida en el bloque y en la ejecución.
+- **Catálogo de la bóveda**: enlaces explícitos a las diez Bases, estados separados para fichas verificadas y ejemplos documentados, y datos ficticios en las respuestas y ejemplos compartidos.
+- Esta versión incorpora el catálogo de Google Meet y sus seis herramientas verificadas que se documentaron en 0.4.92.
+
 ## 0.4.92
 
 - **Google Meet conectado** con **25 tools en 6 familias** (Espacios 4, Miembros 6, Conferencias 6, Grabaciones 3, Transcripciones 4, Notas inteligentes 2): 18 de lectura y 7 de escritura.
@@ -92,7 +99,7 @@ Cuerpo publicado en cada release de GitHub.
 
 ## 0.4.79
 
-- **El User ID de Composio ya se ve y se cambia desde Ajustes**: la fila muestra el valor actual («jorgemd»), explica que no es un login y permite editarlo con Guardar o Enter; al cambiarlo se crea una sesión nueva. El botón de lupa consulta `/connected_accounts` y dice qué User ID y qué cuentas hay conectadas, para no escribirlo a ciegas.
+- **El User ID de Composio ya se ve y se cambia desde Ajustes**: la fila muestra el valor actual («usuario-de-prueba»), explica que no es un login y permite editarlo con Guardar o Enter; al cambiarlo se crea una sesión nueva. El botón de lupa consulta `/connected_accounts` y dice qué User ID y qué cuentas hay conectadas, para no escribirlo a ciegas.
 - **25 de las 34 escrituras de Gmail verificadas** con un caso controlado: etiqueta, correos a la propia cuenta, borrador y filtro temporal, más ajustes y send-as. Cada ficha lleva su respuesta real y su limitación.
 - **9 quedan en parcial por permisos, no por el bloque**: crear/borrar filtros, los cuatro ajustes (IMAP, POP, idioma, vacaciones) y las dos de Send As devuelven 403 por falta de `gmail.settings.basic`; `UPDATE_CONTACT` exige un contacto guardado y la cuenta solo tiene «otros contactos».
 - **Limpieza comprobada**: al terminar hay 0 mensajes, 0 borradores y 0 etiquetas de prueba; vacaciones, send-as, IMAP y POP siguen como estaban. Los borrados permanentes solo tocaron mensajes creados para la prueba.
@@ -102,7 +109,7 @@ Cuerpo publicado en cada release de GitHub.
 
 - **Conectar deja de ser un punto final**: una app conectada muestra sus cuentas activas y mantiene el botón **Añadir cuenta**, porque Composio admite varias cuentas por app (dos buzones de Gmail, por ejemplo). Antes la insignia «Conectada» escondía el botón y no había forma de añadir otra.
 - **El panel cuenta cuentas, no solo apps**: pide `/connected_accounts` y pinta el correo de cada cuenta activa; la fila muestra «Conectada» o «2 cuentas» y el aviso de la ficha deja añadir otra sin salir del detalle.
-- **28 de las 29 lecturas de Gmail verificadas** contra la cuenta real (`jaminsmoke@gmail.com`): cada ficha pasa a completado con la respuesta en un recuadro `Respuesta verificada`. La única parcial es `GMAIL_GET_FILTER`: la cuenta no tiene filtros y Gmail devuelve 404 `notFound`.
+- **28 de las 29 lecturas de Gmail verificadas** contra la cuenta real (`usuario-02@example.com`): cada ficha pasa a completado con la respuesta en un recuadro `Respuesta verificada`. La única parcial es `GMAIL_GET_FILTER`: la cuenta no tiene filtros y Gmail devuelve 404 `notFound`.
 - Los bloques genéricos quedan probados con Gmail sin código por tool: `value` con el correo, `list` con 22 etiquetas, `table` con asunto, remitente y fecha, y `fields` con los contadores de INBOX. La colección se resuelve sin `path` con claves como `messages`, `labels`, `filter` o `connections`.
 - Catálogo Gmail: **28 completadas y 35 parciales** (34 de escritura sin ejecutar y el 404 de filtros).
 
@@ -128,7 +135,7 @@ Cuerpo publicado en cada release de GitHub.
 - **El catálogo y el panel ya no son solo de GitHub**: el índice se construye para cualquier toolkit leyendo `Conexiones/<Toolkit>/Catálogo/`, la ficha puede declarar su `toolkit` en el frontmatter y la búsqueda resuelve por `toolkit:slug` con el slug suelto como respaldo.
 - **Lectura y escritura se deducen también sin etiquetas**: si la tool no trae `readOnlyHint` ni etiquetas de escritura, decide el verbo del slug (`LIST`, `GET`, `SEARCH` frente a `SEND`, `CREATE`, `DELETE`…). GitHub sigue funcionando igual porque sus etiquetas mandan.
 - Un toolkit sin fichas completadas lo dice en su grupo en vez de aparecer vacío: todo su contenido va a **No soportadas** hasta que se documente.
-- **Nota nueva [[App OAuth propia]]**: pasos para crear la app, scopes exactos y las 89 fichas parciales que dependen de permisos, repartidas por scope y familia.
+- **Nota nueva [[Documentación/Desarrollo/Conexiones/GitHub/Catálogo/App OAuth propia|App OAuth propia]]**: pasos para crear la app, scopes exactos y las 89 fichas parciales que dependen de permisos, repartidas por scope y familia.
 - Catálogo de GitHub sin cambios de estado: **1.075 completadas y 257 parciales**; el panel sigue en 447 de lectura, 628 de escritura y 257 no soportadas.
 
 ## 0.4.74

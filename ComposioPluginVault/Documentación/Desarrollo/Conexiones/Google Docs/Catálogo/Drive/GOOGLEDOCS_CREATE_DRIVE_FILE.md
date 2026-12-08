@@ -17,6 +17,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Create drive file"
 ---
@@ -35,7 +36,7 @@ Parte de [[Google Docs]].
 - **Limitaciones**: Verificada contra un documento de prueba el 7 de diciembre de 2026. Solo metadatos: crea el archivo vacío en Drive, sin contenido. Los argumentos con arrays u objetos (`requests`, `requests[].insertText`, `fields`) no caben en el formulario: la ficha indica los simples y el resto se pasa por `actions`.
 
 > [!note] Respuesta verificada
-> "createdTime":"2026-12-07T18:31:35.080Z","id":"1iUDoChYwM3GTXYRWqNeqKvm4AshYAZPTO5TetBwZd7k","mimeType":"application/vnd.google-apps.document","modifi
+> "createdTime":"2026-12-07T18:31:35.080Z","id":"RECURSO_EJEMPLO_21","mimeType":"application/vnd.google-apps.document","modifi
 
 ## Formulario
 

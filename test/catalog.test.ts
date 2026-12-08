@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import {
   catalogKey,
+  isVerified,
   lookupEntry,
   parseFrontmatter,
   toolkitFromPath,
@@ -85,6 +86,13 @@ describe("lookupEntry", () => {
   test("no devuelve la ficha de otro toolkit", () => {
     expect(lookupEntry(index, { slug: "GITHUB_GET_A_BRANCH", toolkit: { slug: "gmail" } })).toBeUndefined();
   });
+});
+
+test("una ficha completada solo cuenta como probada si la verificación está registrada", () => {
+  const card = { ...entry("github", "EXAMPLE"), estado: "completado" };
+  expect(isVerified(card)).toBe(false);
+  expect(isVerified({ ...card, verificado: true })).toBe(true);
+  expect(isVerified({ ...card, estado: "parcial", verificado: true })).toBe(false);
 });
 
 describe("isWriteTool por verbo", () => {

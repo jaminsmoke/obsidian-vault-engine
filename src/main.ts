@@ -57,7 +57,7 @@ export default class ComposioToolsPlugin extends Plugin {
   toolkits: ComposioToolkitStatus[] = [];
   toolkitsLoaded = false;
   private toolkitsAt = 0;
-  private toolkitsPromise: Promise<ComposioToolkitStatus[]> | null = null;
+  private toolkitsRequest?: { scope: string; promise: Promise<ComposioToolkitStatus[]> };
   private toolkitListeners = new Set<() => void>();
   private static readonly TOOLKITS_TTL_MS = 10 * 60 * 1000;
   private static readonly TOOLKITS_DISK_TTL_MS = 7 * 24 * 60 * 60 * 1000;
@@ -182,9 +182,9 @@ export default class ComposioToolsPlugin extends Plugin {
         throw new Error("El código inline solo admite tools de lectura.");
       }
       const args = parseInlineArgs(config);
-      const cacheKey = `${tool.slug}:${JSON.stringify(args)}`;
+      const cacheKey = this.blockCacheKey(tool.slug, args, config.account);
       const cached = this.getCachedBlock(cacheKey);
-      const result = cached?.result ?? (await this.client.execute(tool.slug, args));
+      const result = cached?.result ?? (await this.client.execute(tool.slug, args, config.account));
       if (!cached) this.setCachedBlock(cacheKey, result);
       if (isExecutionFailed(result)) {
         throw new Error(executionErrorMessage(result));
@@ -445,10 +445,12 @@ export default class ComposioToolsPlugin extends Plugin {
   }
 
   private fetchToolkits(): Promise<ComposioToolkitStatus[]> {
-    if (this.toolkitsPromise) return this.toolkitsPromise;
-    this.toolkitsPromise = this.client
+    const scope = this.client.accountScope;
+    if (this.toolkitsRequest?.scope === scope) return this.toolkitsRequest.promise;
+    const promise = this.client
       .listToolkits()
       .then(async (items) => {
+        if (scope !== this.client.accountScope) throw new Error("La conexión cambió. Vuelve a intentarlo.");
         this.toolkits = items;
         this.toolkitsLoaded = true;
         this.toolkitsAt = Date.now();
@@ -456,9 +458,10 @@ export default class ComposioToolsPlugin extends Plugin {
         return items;
       })
       .finally(() => {
-        this.toolkitsPromise = null;
+        if (this.toolkitsRequest?.promise === promise) this.toolkitsRequest = undefined;
       });
-    return this.toolkitsPromise;
+    this.toolkitsRequest = { scope, promise };
+    return promise;
   }
 
   private notifyToolkitsChanged(): void {
@@ -466,7 +469,7 @@ export default class ComposioToolsPlugin extends Plugin {
   }
 
   private revalidateToolkits(): void {
-    if (this.toolkitsPromise) return;
+    if (this.toolkitsRequest?.scope === this.client.accountScope) return;
     void this.fetchToolkits()
       .then(() => {
         this.notifyToolkitsChanged();
@@ -536,10 +539,13 @@ export default class ComposioToolsPlugin extends Plugin {
     this.toolkitsAt = 0;
     const path = this.toolkitsCachePath();
     if (path) void this.app.vault.adapter.remove(path).catch(() => {});
+    this.notifyToolkitsChanged();
   }
 
   async startToolkitConnection(toolkit: string): Promise<string> {
+    const scope = this.client.accountScope;
     const link = await this.client.connectToolkit(toolkit);
+    if (scope !== this.client.accountScope) throw new Error("La conexión cambió. Vuelve a intentarlo.");
     openInBrowser(link.redirect_url);
     return link.connected_account_id;
   }
@@ -550,21 +556,27 @@ export default class ComposioToolsPlugin extends Plugin {
     if (!slug) return;
     const list = this.settings.toolkits
       .split(",")
-      .map((value) => value.trim())
+      .map((value) => value.trim().toLowerCase())
       .filter(Boolean);
-    if (list.length === 0 || list.includes(slug)) return;
+    if (list.includes(slug)) return;
     list.push(slug);
     this.settings.toolkits = list.join(",");
     await this.saveSettings();
   }
 
   async waitForConnection(accountId: string, timeoutMs = 90000): Promise<string> {
+    const scope = this.client.accountScope;
     const deadline = Date.now() + timeoutMs;
     while (Date.now() < deadline) {
       await sleep(2000);
+      if (this.client.accountScope !== scope) throw new Error("La conexión cambió. Vuelve a intentarlo.");
       try {
         const account = await this.client.getConnectedAccount(accountId);
-        if (account.status === "ACTIVE") return "ACTIVE";
+        if (this.client.accountScope !== scope) continue;
+        if (account.status === "ACTIVE") {
+          this.clearBlockCache();
+          return "ACTIVE";
+        }
         if (["FAILED", "EXPIRED", "INACTIVE", "REVOKED"].includes(account.status ?? "")) {
           return account.status ?? "UNKNOWN";
         }
@@ -646,6 +658,7 @@ export default class ComposioToolsPlugin extends Plugin {
       this.settings.projectApiKey = "";
       this.settings.projectApiKeyEncrypted = "";
       this.settings.sessionId = "";
+      this.clearBlockCache();
       this.invalidateToolkits();
       this.invalidateTools();
       await this.saveSettings();
@@ -661,6 +674,7 @@ export default class ComposioToolsPlugin extends Plugin {
     this.settings.projectApiKey = trimmed;
     this.settings.projectApiKeyEncrypted = encrypted;
     this.settings.sessionId = "";
+    this.clearBlockCache();
     this.invalidateToolkits();
     this.invalidateTools();
     await this.saveSettings();
@@ -686,6 +700,10 @@ export default class ComposioToolsPlugin extends Plugin {
     this.settings.orgApiKeyEncrypted = encrypted;
     await this.saveSettings();
     return true;
+  }
+
+  blockCacheKey(toolSlug: string, args: Record<string, unknown>, account?: string): string {
+    return JSON.stringify([this.client.accountScope, toolSlug, account ?? "", args]);
   }
 
   getCachedBlock(

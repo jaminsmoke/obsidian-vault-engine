@@ -17,6 +17,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Update document batch (deprecated)"
 ---
@@ -35,7 +36,7 @@ Parte de [[Google Docs]].
 - **Limitaciones**: Verificada contra un documento de prueba el 7 de diciembre de 2026. Los argumentos con arrays u objetos (`requests`, `requests[].insertText`, `fields`) no caben en el formulario: la ficha indica los simples y el resto se pasa por `actions`.
 
 > [!note] Respuesta verificada
-> "commentUpdateState":"NO_UPDATES_REQUESTED","documentId":"1YtLrJrvUzObc7W0A71VgiARiKyb6-yAUOtSwYb7uFJc","document_url":"https://docs.google.com/docume
+> "commentUpdateState":"NO_UPDATES_REQUESTED","documentId":"RECURSO_EJEMPLO_18","document_url":"https://docs.google.com/docume
 
 ## Formulario
 

@@ -23,7 +23,9 @@ const tool = (over: Partial<ComposioTool> = {}): ComposioTool =>
 
 const entry = (over: Partial<CatalogEntry> = {}): CatalogEntry => ({
   slug: "GITHUB_GET_A_REPOSITORY_VARIABLE",
+  toolkit: "github",
   nombre: "Ver una variable de repositorio",
+  familia: "Repositorios",
   estado: "completado",
   tipo: "lectura",
   recomendado: ["form"],
@@ -49,6 +51,12 @@ describe("blockOptions", () => {
   test("sin ficha cae en la heurística y ofrece form primero", () => {
     expect(blockOptions(undefined, tool())[0]).toBe("form");
   });
+
+  test("el respaldo conserva la lista de incompatibles y excluye lecturas para una escritura", () => {
+    const write = tool({ tags: ["destructiveHint"] });
+    const card = entry({ recomendado: ["list"], compatible: ["table"], incompatible: ["actions"] });
+    expect(blockOptions(card, write)).toEqual(["form", "button"]);
+  });
 });
 
 describe("extractBlock", () => {
@@ -60,6 +68,13 @@ describe("extractBlock", () => {
 
   test("devuelve null si no hay ese tipo", () => {
     expect(extractBlock("```composio\ntype: form\ntool: X\n```", "list")).toBeNull();
+  });
+
+  test("recupera un bloque CRLF para el slug exacto", () => {
+    const fence = "```";
+    const sample = (slug: string) => [fence + "composio", 'type: "form"', `tool: ${slug}`, fence].join("\r\n");
+    const text = sample("OTRA_TOOL") + "\r\n\r\n" + sample(tool().slug);
+    expect(extractBlock(text, "form", tool().slug)).toBe(`type: "form"\ntool: ${tool().slug}`);
   });
 });
 
@@ -92,8 +107,15 @@ describe("synthesizeBlock", () => {
 
   test("la tabla usa columnas, no la clave rows", () => {
     const text = synthesizeBlock(tool(), "table", entry());
-    expect(text).toContain("columns: []");
+    expect(Bun.YAML.parse(text)).toMatchObject({ columns: [{ label: "Resultado", path: "" }] });
     expect(text).not.toContain("rows:");
+  });
+
+  test("actions genera el botón y conserva sus argumentos", () => {
+    const text = synthesizeBlock(tool(), "actions", entry());
+    expect(Bun.YAML.parse(text)).toMatchObject({
+      buttons: [{ tool: tool().slug, args: { name: "TEST" } }],
+    });
   });
 });
 
@@ -110,5 +132,13 @@ describe("buildBlockSnippet", () => {
     const text = buildBlockSnippet(tool(), "form", entry(), "```composio\ntype: value\ntool: X\n```");
     expect(text).toContain("tool: GITHUB_GET_A_REPOSITORY_VARIABLE");
     expect(text).toContain("fields:");
+  });
+
+  test("la cuenta del panel reemplaza la del ejemplo y queda fuera de args", () => {
+    const ficha = ["```composio", "type: form", `tool: ${tool().slug}`, "account: anterior", "```"].join("\n");
+    const block = buildBlockSnippet(tool(), "form", entry(), ficha, "cuenta-elegida");
+    expect(Bun.YAML.parse(block.split("\n").slice(1, -2).join("\n"))).toEqual({
+      type: "form", tool: tool().slug, account: "cuenta-elegida",
+    });
   });
 });

@@ -57,6 +57,6 @@ tool: GOOGLEMEET_CREATE_MEMBER
 label: "Ejecutar"
 args:
   parent: "<space_name>"
-  email: "jaminsmoke@gmail.com"
+  email: "usuario-02@example.com"
   role: "COHOST"
 ```

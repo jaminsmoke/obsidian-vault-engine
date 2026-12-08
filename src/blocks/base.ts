@@ -146,7 +146,7 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
       string,
       unknown
     >;
-    const cacheKey = `${tool.slug}:${JSON.stringify(args)}`;
+    const cacheKey = this.plugin.blockCacheKey(tool.slug, args, this.config.account);
     const ttl = this.config.ttl ?? this.plugin.settings.blockCacheTtl;
     const cached = force ? null : this.plugin.getCachedBlock(cacheKey, ttl);
 
@@ -157,7 +157,7 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
 
     if (this.statusEl) this.statusEl.setText("Cargando…");
     try {
-      const result = await this.plugin.client.execute(tool.slug, args);
+      const result = await this.plugin.client.execute(tool.slug, args, this.config.account);
       this.plugin.setCachedBlock(cacheKey, result);
       this.renderValue(tool, result, Date.now());
     } catch (error) {
@@ -208,7 +208,7 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
       return;
     }
 
-    const cacheKey = `${tool.slug}:${JSON.stringify(args)}`;
+    const cacheKey = this.plugin.blockCacheKey(tool.slug, args, this.config.account);
     const cached = force ? null : this.plugin.getCachedBlock(cacheKey, ttl);
 
     if (cached) {
@@ -218,7 +218,7 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
 
     if (this.statusEl) this.statusEl.setText("Cargando…");
     try {
-      const result = await this.plugin.client.execute(tool.slug, args);
+      const result = await this.plugin.client.execute(tool.slug, args, this.config.account);
       this.plugin.setCachedBlock(cacheKey, result);
       this.renderCollection(tool, result, Date.now());
     } catch (error) {
@@ -248,11 +248,11 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
     for (let page = 1; page <= pages; page += 1) {
       const args = { ...baseArgs, [pageParam]: page };
       try {
-        const cacheKey = `${tool.slug}:${JSON.stringify(args)}`;
+        const cacheKey = this.plugin.blockCacheKey(tool.slug, args, this.config.account);
         const cached = force ? null : this.plugin.getCachedBlock(cacheKey, ttl);
         let result = cached?.result;
         if (!result) {
-          result = await this.plugin.client.execute(tool.slug, args);
+          result = await this.plugin.client.execute(tool.slug, args, this.config.account);
           this.plugin.setCachedBlock(cacheKey, result);
         }
         latestAt = cached?.at ?? Date.now();
@@ -310,7 +310,7 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
       string,
       unknown
     >;
-    const cacheKey = `${tool.slug}:${JSON.stringify(args)}`;
+    const cacheKey = this.plugin.blockCacheKey(tool.slug, args, this.config.account);
     const ttl = this.config.ttl ?? this.plugin.settings.blockCacheTtl;
     const cached = force ? null : this.plugin.getCachedBlock(cacheKey, ttl);
 
@@ -321,7 +321,7 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
 
     if (this.statusEl) this.statusEl.setText("Cargando…");
     try {
-      const result = await this.plugin.client.execute(tool.slug, args);
+      const result = await this.plugin.client.execute(tool.slug, args, this.config.account);
       this.plugin.setCachedBlock(cacheKey, result);
       this.renderFields(tool, result, Date.now());
     } catch (error) {
@@ -949,7 +949,7 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
     for (const config of configs) {
       if (!config.tool) continue;
       writeDisabled =
-        (await this.renderAction(actions, config, resultEl)) || writeDisabled;
+        (await this.renderAction(actions, { account: this.config.account, ...config }, resultEl)) || writeDisabled;
     }
     if (writeDisabled) {
       root.createDiv({
@@ -1018,10 +1018,10 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
           dynamicFields.push({ field, select, status });
         }
         input = select;
-      } else if (type === "textarea") {
+      } else if (type === "textarea" || type === "json") {
         const textarea = wrapper.createEl("textarea");
         textarea.rows = 3;
-        if (field.placeholder) textarea.placeholder = field.placeholder;
+        if (field.placeholder || type === "json") textarea.placeholder = field.placeholder || "JSON";
         if (field.default !== undefined) textarea.value = asText(field.default);
         input = textarea;
       } else if (type === "number") {
@@ -1082,7 +1082,15 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
         }
         continue;
       }
-      values[field.key] = field.type === "number" ? Number(raw) : raw;
+      if (field.type === "json") {
+        try {
+          values[field.key] = JSON.parse(raw);
+        } catch {
+          throw new Error(`JSON no válido en ${field.label || field.key}.`);
+        }
+      } else {
+        values[field.key] = field.type === "number" ? Number(raw) : raw;
+      }
     }
     return values;
   }
@@ -1139,6 +1147,10 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
       if (isWriteTool(tool)) {
         throw new Error("`optionsFrom` solo admite tools de lectura.");
       }
+      const formTool = await this.getTool();
+      const account = source.account ?? (tool.toolkit?.slug && tool.toolkit.slug === formTool.toolkit?.slug
+        ? this.config.account
+        : undefined);
       const context = await this.formContext(inputs);
       const baseArgs = (await this.resolveValueWithContext(
         source.args ?? {},
@@ -1159,10 +1171,10 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
         const args =
           pages > 1 ? { ...baseArgs, [pageParam]: page } : baseArgs;
         try {
-          const cacheKey = `${tool.slug}:${JSON.stringify(args)}`;
+          const cacheKey = this.plugin.blockCacheKey(tool.slug, args, account);
           let result = this.plugin.getCachedBlock(cacheKey, ttl)?.result;
           if (!result) {
-            result = await this.plugin.client.execute(tool.slug, args);
+            result = await this.plugin.client.execute(tool.slug, args, account);
             this.plugin.setCachedBlock(cacheKey, result);
           }
           if (item.select.dataset.optionsRequest !== String(request)) return;
@@ -1216,6 +1228,7 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
     button: HTMLButtonElement,
     resultEl: HTMLElement,
   ): Promise<void> {
+    const scope = this.plugin.client.accountScope;
     let args: Record<string, unknown>;
     try {
       const values = this.collectForm(fields, inputs);
@@ -1235,13 +1248,14 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
         this.config.label || tool.name || tool.slug,
         args,
         () => {
-          void this.executeAction(tool, args, this.config, button, resultEl);
+          void this.executeAction(tool, args, this.config, button, resultEl, scope);
         },
+        this.config.account,
       ).open();
       return;
     }
 
-    await this.executeAction(tool, args, this.config, button, resultEl);
+    await this.executeAction(tool, args, this.config, button, resultEl, scope);
   }
   protected insertPayload(payload: string, config: ComposioButtonConfig): void {
     const text =
@@ -1298,6 +1312,7 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
     button: HTMLButtonElement,
     resultEl: HTMLElement,
   ): Promise<void> {
+    const scope = this.plugin.client.accountScope;
     const args = (await this.resolveValue(config.args ?? {})) as Record<
       string,
       unknown
@@ -1309,12 +1324,13 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
         config.label || tool.name || tool.slug,
         args,
         () => {
-          void this.executeAction(tool, args, config, button, resultEl);
+          void this.executeAction(tool, args, config, button, resultEl, scope);
         },
+        config.account,
       ).open();
       return;
     }
-    await this.executeAction(tool, args, config, button, resultEl);
+    await this.executeAction(tool, args, config, button, resultEl, scope);
   }
   protected async executeAction(
     tool: ComposioTool,
@@ -1322,11 +1338,14 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
     config: ComposioButtonConfig,
     button: HTMLButtonElement,
     resultEl: HTMLElement,
+    scope: string,
   ): Promise<void> {
     button.disabled = true;
     resultEl.setText("Ejecutando…");
     try {
-      const result = await this.plugin.client.execute(tool.slug, args);
+      if (scope !== this.plugin.client.accountScope) throw new Error("La conexión cambió. Vuelve a intentarlo.");
+      if (isWriteTool(tool) && !this.plugin.settings.allowWriteActions) throw new Error("Las acciones de escritura están desactivadas.");
+      const result = await this.plugin.client.execute(tool.slug, args, config.account);
       if (isExecutionFailed(result)) {
         const message = executionErrorMessage(result);
         resultEl.setText(message);

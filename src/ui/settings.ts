@@ -33,6 +33,7 @@ export class ComposioSettingTab extends PluginSettingTab {
   }
 
   async setControlValue(key: string, value: unknown): Promise<void> {
+    const scope = this.plugin.client.accountScope;
     const update = applyControlValue(this.plugin.settings, key, value, this.projects);
 
     if (update.secret === "project") {
@@ -48,6 +49,10 @@ export class ComposioSettingTab extends PluginSettingTab {
         this.update();
       }
       return;
+    }
+    if (scope !== this.plugin.client.accountScope) {
+      this.plugin.clearBlockCache();
+      this.plugin.invalidateToolkits();
     }
     if (update.persist) await this.plugin.saveSettings();
   }
@@ -379,11 +384,11 @@ export class ComposioSettingTab extends PluginSettingTab {
     setting.addExtraButton((button) =>
       button
         .setIcon("search")
-        .setTooltip("Ver los User ID de tus cuentas conectadas")
+        .setTooltip("Ver los User ID del proyecto")
         .onClick(async () => {
           button.setDisabled(true);
           try {
-            const accounts = await this.plugin.listConnectedAccounts();
+            const accounts = await this.plugin.client.listConnectedAccounts({ projectWide: true });
             const ids = [...new Set(accounts.map((account) => account.user_id))].filter(
               (id): id is string => Boolean(id),
             );

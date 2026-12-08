@@ -17,6 +17,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Fetch message by message ID"
 ---
@@ -35,7 +36,7 @@ Parte de [[Gmail]].
 - **Limitaciones**: `messageText` es el HTML completo; `preview` trae texto plano.
 
 > [!note] Respuesta verificada
-> Con `message_id: 1a25180c47cc1cb8` devuelve `subject`, `sender`, `to`, `messageTimestamp`, `messageText` y `payload`.
+> Con `message_id: RECURSO_EJEMPLO_03` devuelve `subject`, `sender`, `to`, `messageTimestamp`, `messageText` y `payload`.
 
 ## Formulario
 

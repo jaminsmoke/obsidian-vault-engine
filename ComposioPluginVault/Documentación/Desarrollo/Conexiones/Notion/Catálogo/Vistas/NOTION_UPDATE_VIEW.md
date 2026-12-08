@@ -17,6 +17,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Update Notion view"
 ---
@@ -35,7 +36,7 @@ Parte de [[Notion]].
 - **Limitaciones**: Verificada contra el workspace «Proyectos de Programacion» el 7 de diciembre de 2026.
 
 > [!note] Respuesta verificada
-> "configuration":{"type":"table"},"created_by":null,"created_time":"2026-12-07T18:16:20.727+00:00","data_source_id":"42f41ebe-623c-81a8-8ae0-000b0f8ae3
+> "configuration":{"type":"table"},"created_by":null,"created_time":"2026-12-07T18:16:20.727+00:00","data_source_id":"RECURSO_EJEMPLO_55
 
 ## Formulario
 

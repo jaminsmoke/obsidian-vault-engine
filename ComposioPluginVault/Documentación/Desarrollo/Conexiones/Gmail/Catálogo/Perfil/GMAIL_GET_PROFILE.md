@@ -17,6 +17,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Get Profile"
 ---
@@ -35,7 +36,7 @@ Parte de [[Gmail]].
 - **Limitaciones**: `historyId` cambia con cada modificación y sirve como `start_history_id`.
 
 > [!note] Respuesta verificada
-> Devuelve `{ "emailAddress": "jaminsmoke@gmail.com", "messagesTotal": 5669, "threadsTotal": 3242, "historyId": "1464565" }`.
+> Devuelve `{ "emailAddress": "usuario-02@example.com", "messagesTotal": 5669, "threadsTotal": 3242, "historyId": "1464565" }`.
 
 ## Formulario
 

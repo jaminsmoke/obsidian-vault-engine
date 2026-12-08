@@ -17,6 +17,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Who Am I"
 ---
@@ -35,7 +36,7 @@ Parte de [[Notion]].
 - **Limitaciones**: Verificada contra el workspace «Proyectos de Programacion» el 7 de diciembre de 2026.
 
 > [!note] Respuesta verificada
-> "data":{"id":"42d41ebe-623c-8120-a8a6-00277e4af604","name":"Composio","owner_email":"jaminsmoke@gmail.com","type":"bot","workspace_name":"Proyectos de
+> "data":{"id":"RECURSO_EJEMPLO_44","name":"Composio","owner_email":"usuario-02@example.com","type":"bot","workspace_name":"Proyectos de
 
 ## Formulario
 

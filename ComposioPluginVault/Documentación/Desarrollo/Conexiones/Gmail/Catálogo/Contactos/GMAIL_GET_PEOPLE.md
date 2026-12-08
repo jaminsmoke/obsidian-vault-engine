@@ -17,6 +17,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Get People"
 ---
@@ -35,7 +36,7 @@ Parte de [[Gmail]].
 - **Limitaciones**: `sources` filtra el origen; sin él devuelve el perfil de la cuenta.
 
 > [!note] Respuesta verificada
-> Devuelve `people_data` con el perfil de la cuenta: `jamin smoke` y `jaminsmoke@gmail.com`.
+> Devuelve `people_data` con el perfil de la cuenta: `jamin smoke` y `usuario-02@example.com`.
 
 ## Formulario
 

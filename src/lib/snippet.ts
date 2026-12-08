@@ -3,9 +3,8 @@ import { isWriteTool } from "../blocks/helpers";
 import type { CatalogEntry } from "./catalog";
 
 /** Bloques que el panel puede insertar, en orden de preferencia genérico. */
-const FALLBACK_ORDER = ["form", "actions", "button", "value", "list", "table", "chart", "timeline"];
-
-const COLLECTION_ORDER = ["list", "table", "value", "form", "actions", "button"];
+const ACTION_TYPES = ["form", "actions", "button"];
+const READ_TYPES = ["value", "fields", "list", "table", "chart", "timeline"];
 
 const ETIQUETAS: Record<string, string> = {
   owner: "Propietario",
@@ -60,28 +59,35 @@ export function blockOptions(
   entry: CatalogEntry | undefined,
   tool: ComposioTool,
 ): string[] {
+  const allowed = isWriteTool(tool) ? ACTION_TYPES : [...ACTION_TYPES, ...READ_TYPES];
+  const banned = new Set(entry?.incompatible);
   if (entry) {
-    const banned = new Set(entry.incompatible);
-    const ordered: string[] = [];
-    for (const type of [...entry.recomendado, ...entry.compatible]) {
-      if (banned.has(type) || ordered.includes(type)) continue;
-      ordered.push(type);
-    }
+    const ordered = [...new Set([...entry.recomendado, ...entry.compatible])]
+      .filter((type) => allowed.includes(type) && !banned.has(type));
     if (ordered.length) return ordered;
   }
   const properties = tool.input_parameters?.properties ?? {};
   const hasArgs = Object.keys(properties).length > 0;
-  const order = hasArgs ? FALLBACK_ORDER : COLLECTION_ORDER;
-  return isWriteTool(tool) ? order : order;
+  const order = isWriteTool(tool)
+    ? ACTION_TYPES
+    : hasArgs
+      ? [...ACTION_TYPES, "value", "list"]
+      : ["value", "list", ...ACTION_TYPES];
+  return order.filter((type) => !banned.has(type) && (type !== "form" || hasArgs));
 }
 
 /** Primer bloque de la ficha con ese tipo, tal cual está escrito. */
-export function extractBlock(fichaText: string, type: string): string | null {
-  const blocks = fichaText.matchAll(/```composio\n([\s\S]*?)```/g);
+export function extractBlock(fichaText: string, type: string, slug?: string): string | null {
+  const blocks = fichaText.replace(/\r\n/g, "\n")
+    .matchAll(/^ {0,3}```composio[ \t]*\n([\s\S]*?)^ {0,3}```[ \t]*$/gm);
   for (const match of blocks) {
     const body = match[1].trim();
-    const found = /^\s*type:\s*([A-Za-z-]+)\s*$/m.exec(body);
-    if (found && found[1] === type) return body;
+    const found = /^type:[ \t]*["']?([a-z-]+)["']?[ \t]*(?:#.*)?$/mi.exec(body);
+    if (found?.[1] !== type) continue;
+    const toolLines = type === "actions"
+      ? /^[ \t]*(?:-[ \t]+)?tool:[ \t]*["']?([\w-]+)["']?[ \t]*(?:#.*)?$/gm
+      : /^tool:[ \t]*["']?([\w-]+)["']?[ \t]*(?:#.*)?$/gm;
+    if (!slug || [...body.matchAll(toolLines)].some((tool) => tool[1] === slug)) return body;
   }
   return null;
 }
@@ -111,6 +117,17 @@ export function synthesizeBlock(tool: ComposioTool, type: string, entry?: Catalo
     `description: ${quote(description)}`,
   ];
 
+  if (type === "actions") {
+    return [
+      ...head,
+      "buttons:",
+      `  - tool: ${tool.slug}`,
+      `    label: ${quote(nombre)}`,
+      "    result: notice",
+      ...(Object.keys(args).length ? ["    args:", yamlArgs(args, 6)] : []),
+    ].join("\n");
+  }
+
   if (type === "form") {
     const properties = tool.input_parameters?.properties ?? {};
     const required = requiredOf(tool);
@@ -120,11 +137,15 @@ export function synthesizeBlock(tool: ComposioTool, type: string, entry?: Catalo
         const property: JsonSchemaProperty | undefined = properties[key];
         const lines = [`  - key: ${key}`, `    label: ${quote(humanize(key))}`];
         if (property?.type === "number" || property?.type === "integer") lines.push("    type: number");
+        if (property?.type === "boolean") lines.push("    type: checkbox");
+        if (property?.type === "object" || property?.type === "array") lines.push("    type: json");
         const fallback = property?.default;
         if (typeof fallback === "number" || typeof fallback === "boolean") {
           lines.push(`    default: ${fallback}`);
         } else if (typeof fallback === "string" && fallback) {
           lines.push(`    default: ${quote(fallback)}`);
+        } else if (fallback !== null && typeof fallback === "object") {
+          lines.push(`    default: ${JSON.stringify(fallback)}`);
         }
         if (required.includes(key)) lines.push("    required: true");
         return lines.join("\n");
@@ -137,6 +158,10 @@ export function synthesizeBlock(tool: ComposioTool, type: string, entry?: Catalo
       "fields:",
       fields || "  []",
     ].join("\n");
+  }
+
+  if (type === "fields") {
+    return [...head, "props:", "  - label: Resultado", "    path: \"\"", "refresh: manual"].join("\n") + argsYaml;
   }
 
   if (type === "value") {
@@ -152,8 +177,7 @@ export function synthesizeBlock(tool: ComposioTool, type: string, entry?: Catalo
     return [
       ...head,
       "# Sin `path` se usa el primer array de la respuesta.",
-      type === "table" ? "columns: []" : "",
-      type === "table" ? "# Añade una columna por campo: { label, path }." : "",
+      type === "table" ? "columns:\n  - label: Resultado\n    path: \"\"" : "",
       "limit: 10",
       "refresh: manual",
     ]
@@ -179,8 +203,13 @@ export function buildBlockSnippet(
   type: string,
   entry?: CatalogEntry,
   fichaText?: string,
+  account?: string,
 ): string {
-  const fromFicha = fichaText ? extractBlock(fichaText, type) : null;
-  const body = fromFicha ?? synthesizeBlock(tool, type, entry);
+  const fromFicha = fichaText ? extractBlock(fichaText, type, tool.slug) : null;
+  let body = fromFicha ?? synthesizeBlock(tool, type, entry);
+  if (account) {
+    const accountLine = `account: ${quote(account)}`;
+    body = /^account:/m.test(body) ? body.replace(/^account:.*$/m, () => accountLine) : `${accountLine}\n${body}`;
+  }
   return "```composio\n" + body.trim() + "\n```\n";
 }

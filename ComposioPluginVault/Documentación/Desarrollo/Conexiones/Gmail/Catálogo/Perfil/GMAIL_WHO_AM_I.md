@@ -17,6 +17,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Who Am I"
 ---
@@ -35,7 +36,7 @@ Parte de [[Gmail]].
 - **Limitaciones**: Es el perfil OAuth, no el buzón: para el buzón usa `GMAIL_GET_PROFILE`.
 
 > [!note] Respuesta verificada
-> Devuelve `{ "display_name": "jaminsmoke@gmail.com", "data": { "email": "jaminsmoke@gmail.com", "name": "jamin smoke", "sub": "1032…6344" } }`.
+> Devuelve `{ "display_name": "usuario-02@example.com", "data": { "email": "usuario-02@example.com", "name": "jamin smoke", "sub": "1032…6344" } }`.
 
 ## Formulario
 

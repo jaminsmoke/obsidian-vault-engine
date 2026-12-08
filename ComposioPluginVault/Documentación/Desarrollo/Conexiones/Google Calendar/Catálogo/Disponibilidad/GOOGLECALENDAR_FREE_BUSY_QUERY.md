@@ -19,6 +19,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Query calendar availability"
 ---
@@ -37,7 +38,7 @@ Parte de [[Google Calendar]].
 - **Limitaciones**: Verificada contra un calendario secundario y eventos de prueba el 7 de diciembre de 2026. Los eventos usan RFC 3339 para fechas y timeZone aparte.
 
 > [!note] Respuesta verificada
-> {"calendars":{"b7434d32bcfd02ed5ff7db8d23d719dbce4aa731aceb49f35cfa062299a1bde1@group.calendar.google.com":{"busy":[{"end":"2026-12-09T11:00:00Z","sta
+> {"calendars":{"usuario-03@example.com":{"busy":[{"end":"2026-12-09T11:00:00Z","sta
 
 ## Formulario
 
@@ -77,5 +78,5 @@ label: "Ejecutar"
 args:
   timeMin: "2026-12-09T00:00:00Z"
   timeMax: "2026-12-09T23:59:59Z"
-  items: [{"id":"b7434d32bcfd02ed5ff7db8d23d719dbce4aa731aceb49f35cfa062299a1bde1@group.calendar.google.com"}]
+  items: [{"id":"usuario-03@example.com"}]
 ```

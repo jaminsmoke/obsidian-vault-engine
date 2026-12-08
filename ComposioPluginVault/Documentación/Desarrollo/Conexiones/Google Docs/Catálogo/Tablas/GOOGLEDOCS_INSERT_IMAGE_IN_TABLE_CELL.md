@@ -17,6 +17,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Insert image in table cell"
 ---
@@ -35,7 +36,7 @@ Parte de [[Google Docs]].
 - **Limitaciones**: Verificada contra un documento de prueba el 7 de diciembre de 2026. La ubicación va anidada: `table_cell_location: {table_start_index, row_index, column_index}`. Los argumentos con arrays u objetos (`requests`, `requests[].insertText`, `fields`) no caben en el formulario: la ficha indica los simples y el resto se pasa por `actions`.
 
 > [!note] Respuesta verificada
-> "display_url":"https://docs.google.com/document/d/1YtLrJrvUzObc7W0A71VgiARiKyb6-yAUOtSwYb7uFJc/edit","documentId":"1YtLrJrvUzObc7W0A71VgiARiKyb6-yAUOt
+> "display_url":"https://docs.google.com/document/d/RECURSO_EJEMPLO_18/edit","documentId":"RECURSO_EJEMPLO_26
 
 ## Formulario
 

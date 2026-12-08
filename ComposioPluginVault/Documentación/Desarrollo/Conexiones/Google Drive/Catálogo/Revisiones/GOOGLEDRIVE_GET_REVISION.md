@@ -17,6 +17,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Get revision"
 ---
@@ -35,7 +36,7 @@ Parte de [[Google Drive]].
 - **Limitaciones**: Verificada contra una carpeta y archivos de prueba el 7 de diciembre de 2026, borrados al terminar.
 
 > [!note] Respuesta verificada
-> {"display_url":"https://drive.google.com/file/d/<file_id>/view","id":"0ByuwS1LzHumgMzdsYlQxQS9CL3hnQ0dScGc2WHppaUtXZmhrPQ","kind":"drive#revision","link_label":"View File in Go
+> {"display_url":"https://drive.google.com/file/d/<file_id>/view","id":"RECURSO_EJEMPLO_34","kind":"drive#revision","link_label":"View File in Go
 
 ## Formulario
 

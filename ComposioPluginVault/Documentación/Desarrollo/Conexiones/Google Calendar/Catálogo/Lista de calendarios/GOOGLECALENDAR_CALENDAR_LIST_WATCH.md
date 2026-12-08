@@ -17,6 +17,7 @@ bloque_incompatible:
   - chart
   - timeline
 estado: "completado"
+verificado: true
 aliases:
   - "Watch calendar list"
 ---
@@ -35,7 +36,7 @@ Parte de [[Google Calendar]].
 - **Limitaciones**: Verificada contra un calendario secundario y eventos de prueba el 7 de diciembre de 2026. Los eventos usan RFC 3339 para fechas y timeZone aparte.
 
 > [!note] Respuesta verificada
-> {"display_url":null,"expiration":"1797273945000","id":"prueba-1796669143815-list","kind":"api#channel","resourceId":"hMsYF_6liIux8jP_0C53aq7T7Mw","res
+> {"display_url":null,"expiration":"1797273945000","id":"RECURSO_EJEMPLO_10","kind":"api#channel","resourceId":"RECURSO_EJEMPLO_11","res
 
 ## Formulario
 
