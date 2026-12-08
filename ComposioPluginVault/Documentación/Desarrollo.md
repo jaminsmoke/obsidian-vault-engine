@@ -68,6 +68,8 @@ Así se conserva la API pública (`plugin.loadSettings()`) y el cuerpo puede viv
 
 ## Build
 
+CI y Release fijan **bun 1.4.0** (`.github/workflows`). Para subirla: cambia `bun-version` en `ci.yml` y `release.yml` a la vez, prueba en local y haz commit. Dependabot actualiza `bun` y `github-actions` semanalmente; CI ejecuta `bun audit --audit-level=high`.
+
 Los comandos están en la sección [Development del README](https://github.com/jaminsmoke/obsidian-composio-tools#development). Copia `main.js`, `manifest.json` y `styles.css` a:
 
 ```text

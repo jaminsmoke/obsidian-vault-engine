@@ -7,6 +7,8 @@ import {
   SCOPED_KEY_DASHBOARD_URL,
   SCOPED_KEY_DOCS_URL,
 } from "../../lib/scoped-key";
+import { groupUserIds } from "../../lib/user-ids";
+import { UserIdPickerModal } from "../modals";
 import type { ComposioSettingTab } from "./tab";
 
 export function renderKeyRow(
@@ -191,26 +193,12 @@ export function renderUserRow(this: ComposioSettingTab, setting: Setting): void 
         button.setDisabled(true);
         try {
           const accounts = await this.plugin.client.listConnectedAccounts({ projectWide: true });
-          const ids = [...new Set(accounts.map((account) => account.user_id))].filter(
-            (id): id is string => Boolean(id),
-          );
-          if (ids.length === 0) {
-            new Notice(t("settings.noAccounts"));
-            return;
-          }
-          const labels = [
-            ...new Set(
-              accounts
-                .map((account) => account.data?.displayName)
-                .filter((name): name is string => Boolean(name)),
-            ),
-          ];
-          new Notice(
-            t("common.composioNotice", {
-              message: `${ids.join(", ")} · ${labels.join(", ")}`,
-            }),
-            8000,
-          );
+          const groups = groupUserIds(accounts);
+          new UserIdPickerModal(this.app, groups, (userId) => {
+            if (!captured) return;
+            captured.setValue(userId);
+            void this.commitUserId(captured);
+          }).open();
         } catch (error) {
           new Notice(t("common.composioNotice", { message: errorMessage(error) }));
         } finally {

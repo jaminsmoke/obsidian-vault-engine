@@ -16,10 +16,13 @@ jobs:
 
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: latest
+          bun-version: 1.4.0
 
       - name: Instalar dependencias
         run: bun install --frozen-lockfile
+
+      - name: Auditar dependencias
+        run: bun audit --audit-level=high
 
       - name: Compilar
         run: bun run build

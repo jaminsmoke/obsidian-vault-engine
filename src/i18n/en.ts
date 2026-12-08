@@ -37,6 +37,16 @@ export const en = {
   "modal.action.body": "Review the arguments before running the action.",
   "modal.action.account": "Account: {account}",
 
+  "modal.userIds.title": "Project User IDs",
+  "modal.userIds.body": "Pick a User ID to use in settings. Display names stay hidden until you show them.",
+  "modal.userIds.empty": "No connected accounts found for this project yet.",
+  "modal.userIds.showNames": "Show names",
+  "modal.userIds.hideNames": "Hide names",
+  "modal.userIds.accounts": "{count} account(s)",
+  "modal.userIds.use": "Use",
+  "modal.userIds.copied": "Composio: User ID copied.",
+  "modal.userIds.copyFail": "Composio: could not copy the User ID.",
+
   "block.safeGate":
     "Safe mode: this note is not in a trusted folder. Tap to query Composio.",
   "block.safeGateStatus": "Waiting for manual load",

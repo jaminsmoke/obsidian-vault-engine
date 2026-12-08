@@ -31,15 +31,7 @@ El **MCP local** (Local REST API) queda como alternativa estructurada para conte
 
 ### MCP local
 
-El plugin **Local REST API** expone un servidor MCP con acceso a la bóveda:
-
-- `https://127.0.0.1:27124/mcp` — TLS con la CA del plugin, instalada en el almacén de confianza del usuario.
-- `http://127.0.0.1:27123` — API HTTP local, activa en esta bóveda.
-- Cabecera `Authorization: Bearer <API key>`.
-- 20 tools: `vault_list`, `vault_read`, `vault_write`, `vault_patch`, `search_query`, `command_execute`, `open_file`, `events_get_listener_url`…
-- Registrado como `obsidian` en `~/.config/opencode/opencode.json`, con el puente `mcp-remote` y `NODE_EXTRA_CA_CERTS` apuntando a `~/.config/opencode/obsidian-ca.pem`.
-
-Obsidian tiene que estar abierto: si se cierra, el agente pierde la conexión.
+El plugin **Local REST API** puede exponer un servidor MCP con acceso a la bóveda (lectura/escritura, búsqueda, comandos). La URL, el certificado y la clave van en la configuración del propio plugin; no las pegues en notas ni las subas al repo. Obsidian tiene que estar abierto: si se cierra, el agente pierde la conexión. Detalles de esta máquina: nota privada `Privado/Entorno local` (fuera de git).
 
 
 

@@ -3,6 +3,7 @@ import type ComposioToolsPlugin from "../main";
 import { t } from "../i18n";
 import { errorMessage } from "../lib/errors";
 import { prettyJson } from "../lib/json";
+import { type UserIdGroup } from "../lib/user-ids";
 
 export class ConnectModal extends Modal {
   plugin: ComposioToolsPlugin;
@@ -155,6 +156,91 @@ export class ConfirmActionModal extends Modal {
       this.close();
       this.onConfirm();
     };
+  }
+
+  onClose(): void {
+    this.contentEl.empty();
+  }
+}
+
+/** Lista User IDs del proyecto; el displayName queda oculto hasta «Mostrar». */
+export class UserIdPickerModal extends Modal {
+  private showNames = false;
+
+  constructor(
+    app: App,
+    private groups: UserIdGroup[],
+    private onPick: (userId: string) => void,
+  ) {
+    super(app);
+  }
+
+  onOpen(): void {
+    this.render();
+  }
+
+  private render(): void {
+    const { contentEl } = this;
+    contentEl.empty();
+    contentEl.createEl("h3", { text: t("modal.userIds.title") });
+    contentEl.createEl("p", {
+      text: t("modal.userIds.body"),
+      cls: "composio-hint",
+    });
+
+    if (!this.groups.length) {
+      contentEl.createEl("p", { text: t("modal.userIds.empty") });
+      const close = contentEl.createEl("button", { text: t("common.cancel") });
+      close.onclick = () => this.close();
+      return;
+    }
+
+    const toggle = contentEl.createEl("button", {
+      text: this.showNames ? t("modal.userIds.hideNames") : t("modal.userIds.showNames"),
+      cls: "composio-ghost-button",
+    });
+    toggle.onclick = () => {
+      this.showNames = !this.showNames;
+      this.render();
+    };
+
+    const list = contentEl.createDiv({ cls: "composio-user-id-list" });
+    for (const group of this.groups) {
+      const row = list.createDiv({ cls: "composio-user-id-row" });
+      const main = row.createDiv();
+      main.createDiv({ text: group.userId, cls: "composio-user-id-value" });
+      main.createDiv({
+        text: t("modal.userIds.accounts", { count: group.accountCount }),
+        cls: "composio-hint",
+      });
+      if (this.showNames && group.displayNames.length) {
+        main.createDiv({
+          text: group.displayNames.join(" · "),
+          cls: "composio-hint",
+        });
+      }
+      const actions = row.createDiv({ cls: "composio-actions" });
+      const use = actions.createEl("button", {
+        text: t("modal.userIds.use"),
+        cls: "mod-cta",
+      });
+      use.onclick = () => {
+        this.close();
+        this.onPick(group.userId);
+      };
+      const copy = actions.createEl("button", { text: t("common.copy") });
+      copy.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(group.userId);
+          new Notice(t("modal.userIds.copied"));
+        } catch {
+          new Notice(t("modal.userIds.copyFail"));
+        }
+      };
+    }
+
+    const cancel = contentEl.createEl("button", { text: t("common.cancel") });
+    cancel.onclick = () => this.close();
   }
 
   onClose(): void {

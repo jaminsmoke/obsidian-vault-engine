@@ -39,6 +39,16 @@ export const es: Record<MessageKey, string> = {
   "modal.action.body": "Revisa los argumentos antes de ejecutar la acción.",
   "modal.action.account": "Cuenta: {account}",
 
+  "modal.userIds.title": "User ID del proyecto",
+  "modal.userIds.body": "Elige un User ID para usarlo en Ajustes. Los nombres quedan ocultos hasta que los muestres.",
+  "modal.userIds.empty": "Todavía no hay cuentas conectadas en este proyecto.",
+  "modal.userIds.showNames": "Mostrar nombres",
+  "modal.userIds.hideNames": "Ocultar nombres",
+  "modal.userIds.accounts": "{count} cuenta(s)",
+  "modal.userIds.use": "Usar",
+  "modal.userIds.copied": "Composio: User ID copiado.",
+  "modal.userIds.copyFail": "Composio: no se pudo copiar el User ID.",
+
   "block.safeGate":
     "Modo seguro: esta nota no está en una carpeta de confianza. Pulsa para consultar Composio.",
   "block.safeGateStatus": "Pendiente de carga manual",

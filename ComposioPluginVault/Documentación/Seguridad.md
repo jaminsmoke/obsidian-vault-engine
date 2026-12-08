@@ -57,13 +57,6 @@ Los permisos se eligen al crear la clave y no se pueden editar después. Si falt
 - Con el modo seguro, `format: image` no carga hosts externos hasta permitirlos en Ajustes o desde el marcador del bloque.
 - Los paneles `composio-workflow` siguen siendo solo manuales (botón Ejecutar).
 
-## MCP y certificado
-
-- Local REST API escucha en `27124` (HTTPS) y en `27123` (HTTP local); en esta bóveda ambos están activos.
-- Su CA (`Obsidian Local REST API CA`, restringida a `localhost` y `127.0.0.1`) está en el almacén de confianza del usuario de Windows.
-- El token del MCP viaja en `Authorization: Bearer`; no lo escribas en notas ni lo subas a un repo.
-- Si rotas la API key, actualízala también en `~/.config/opencode/opencode.json`.
-
 ## Rotación
 
 Si la key se filtra:

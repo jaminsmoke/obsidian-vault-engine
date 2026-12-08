@@ -20,6 +20,9 @@ ComposioPluginVault/.obsidian/plugins/*/tools-cache.json.gz
 ComposioPluginVault/Workflows/**/_datos/
 ComposioPluginVault/Workspaces/**/_datos/
 
+# Notas privadas del autor (entorno local, no documentación de usuario)
+ComposioPluginVault/Privado/
+
 # Configuración local de agentes
 .agents/
 skills-lock.json
