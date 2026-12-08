@@ -78,7 +78,7 @@ cssclasses:
 
 > [!note] Enlaces
 > - Obsidian: [variables CSS](https://docs.obsidian.md/Reference/CSS+variables/CSS+variables), [iconos](https://docs.obsidian.md/Plugins/User+interface/Icons), [`SettingGroup`](https://docs.obsidian.md/Reference/TypeScript+API/SettingGroup) y [guía de ajustes](https://docs.obsidian.md/Plugins/User+interface/Settings)
-> - Relacionadas: [[Asistente de primera vez y tarjeta de seguridad]] y [[Cuentas conectadas y Desconectar todo en Ajustes]] (añaden filas a Ajustes).
+> - Relacionadas: [[Partir settings.ts en carpeta ui-settings]] (hacer primero: parte el monolito), [[Asistente de primera vez y tarjeta de seguridad]] y [[Cuentas conectadas y Desconectar todo en Ajustes]] (añaden filas a Ajustes).
 
 ## Implementación
 
