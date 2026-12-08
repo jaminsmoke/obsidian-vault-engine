@@ -63,7 +63,7 @@ cssclasses:
 > [!success] Antes de cerrar
 > - [x] Tests pasan
 > - [x] Build OK
-> - [ ] Probado en Obsidian (tras release 0.5.31)
+> - [x] Probado en Obsidian (0.5.32 en vault; tarjeta de seguridad con 5 filas en `containerEl`; CLI no pinta el modal de Ajustes)
 > - [x] Docs / changelog actualizados
 > - [x] Revisión de seguridad: sin secretos en UI; migración no reabre el asistente si ya había clave
 
