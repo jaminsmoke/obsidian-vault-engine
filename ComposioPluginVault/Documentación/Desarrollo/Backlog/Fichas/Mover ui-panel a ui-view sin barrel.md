@@ -96,4 +96,4 @@ cssclasses:
 > Ninguno en alcance. Vault `Paneles/` y [[Panel y uso]] quedan como alias de producto.
 >
 > ### Versión
-> Build local (sin release obligatorio en esta ficha).
+> 0.5.28

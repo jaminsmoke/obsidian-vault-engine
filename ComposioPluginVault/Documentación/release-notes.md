@@ -2,6 +2,11 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.28
+
+- **Ajustes sin barrel (P30).** La pestaña de ajustes vive en `ui/settings/tab.ts` (módulos helpers/definitions/status/connection); literales de Ajustes y diagnóstico traducidos.
+- **Vista alineada con Obsidian (P31).** `ui/panel` pasa a `ui/view/` (entry `view/tab.ts`, sin barrel). i18n `view.*`, comando «Abrir vista de Composio», grupo «Vista y marcos». `VIEW_TYPE` y CSS `.composio-view` sin cambio. La carpeta vault `Paneles/` no se toca.
+
 ## 0.5.27
 
 - **Interfaz en español e inglés.** Los textos del plugin siguen el idioma de Obsidian (`es` / `en`).
