@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `form` con campos obligatorios y `default`
 - **Limitaciones**: Escritura: permiso global más confirmación con los argumentos. La rama `head` ya debe existir y `owner`/`repo` van fijos en `args`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 
 ```composio

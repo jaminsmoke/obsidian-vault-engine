@@ -36,7 +36,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields`
 - **Datos verificados**: `details: []` para el gist `67c8397a…` (sin forks).
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Bifurcaciones del gist, envueltas en `details`.
 

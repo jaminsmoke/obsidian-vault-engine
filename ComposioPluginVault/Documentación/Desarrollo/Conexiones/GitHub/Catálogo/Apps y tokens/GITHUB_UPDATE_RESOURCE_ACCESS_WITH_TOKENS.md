@@ -44,7 +44,7 @@ Revoca el acceso de varios tokens finos a los recursos de la organización.
 > [!info] Autenticación
 > Esta tool la usa un **GitHub App**, no el token OAuth del usuario: hay que firmar un JWT (RS256, `iss` = client ID, `exp` a menos de 10 minutos) y cambiarlo por un installation token. El plugin guarda un OAuth token, así que la llamada responde 401/403 hasta configurar credenciales de App.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

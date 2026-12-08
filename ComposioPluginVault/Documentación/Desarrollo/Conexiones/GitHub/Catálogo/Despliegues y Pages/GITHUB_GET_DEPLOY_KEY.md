@@ -44,7 +44,7 @@ Devuelve una deploy key del repositorio por su id.
 > [!note] Respuesta verificada
 > Con la deploy key `172372431` devuelve `{ "id": 172372431, "title": "clave-de-prueba", "read_only": true, "enabled": true, "key": "ssh-ed25519 AAAA…" }`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

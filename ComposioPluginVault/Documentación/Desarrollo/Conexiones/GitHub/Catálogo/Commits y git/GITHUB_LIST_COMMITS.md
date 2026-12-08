@@ -39,7 +39,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `table` para columnas; `timeline` para la actividad reciente
 - **Limitaciones**: Necesita `owner`/`repo` en `args`. La lista va en `commits`; sin array, `list`/`table` dan error.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 
 Últimos commits de `jaminsmoke/Freemings`:

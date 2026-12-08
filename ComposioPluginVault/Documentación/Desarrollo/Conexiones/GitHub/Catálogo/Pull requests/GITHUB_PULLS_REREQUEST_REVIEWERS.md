@@ -41,7 +41,7 @@ Parte de [[GitHub]].
 
 Vuelve a solicitar revisión a quienes ya la habían hecho en el pull request.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

@@ -40,7 +40,7 @@ Parte de [[GitHub]].
 
 Elimina en bloque patrones personalizados de la organización y decide qué hacer con sus alertas.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

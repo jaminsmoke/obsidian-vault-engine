@@ -37,7 +37,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `list`
 - **Datos verificados**: `details: [5]` en el proyecto 1; el primero es el issue #570 de Fénix, con `item_url` que termina en `items/252531376`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Lista los items de un proyecto v2 de organización, con contenido y campos.
 

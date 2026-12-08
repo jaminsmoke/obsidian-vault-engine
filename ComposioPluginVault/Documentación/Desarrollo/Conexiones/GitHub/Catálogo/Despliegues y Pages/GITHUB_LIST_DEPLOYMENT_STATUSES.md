@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `list` con los datos de la respuesta
 - **Limitaciones**: Cada despliegue de Pages tiene un único estado `success` en este repositorio.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: list

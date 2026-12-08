@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields` con los datos principales
 - **Limitaciones**: La organización hereda el ajuste en `disabled`; cambiarlo exigiría administración de la organización.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Ajuste de escaneo con IA en `SiberIA-Solutions`:
 

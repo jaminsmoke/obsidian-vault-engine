@@ -37,7 +37,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `table`
 - **Datos verificados**: `details: [3]` para la cuenta: `Task`, `Bug` y `Feature`, creados el 2026-08-21 y todos activos.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Lista los tipos de issue de la cuenta autenticada, los que se aplican a sus repositorios personales.
 

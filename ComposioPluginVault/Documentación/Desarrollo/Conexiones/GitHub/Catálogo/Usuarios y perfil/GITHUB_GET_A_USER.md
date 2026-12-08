@@ -36,7 +36,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields`
 - **Datos verificados**: `jaminsmoke` · id 80690017 · 15 repos públicos · 1 seguidor · 0 siguiendo · alta 2021-03-15 · Talarrubias, Badajoz · `bio` vacío.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Devuelve el perfil público completo. `bio` viene `null`, así que el campo muestra el guion de vacío.
 

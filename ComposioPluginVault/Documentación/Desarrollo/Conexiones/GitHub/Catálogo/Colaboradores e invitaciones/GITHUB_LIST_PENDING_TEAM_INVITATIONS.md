@@ -44,7 +44,7 @@ Lista las invitaciones pendientes de un equipo.
 > [!note] Respuesta verificada
 > Con el equipo `core` devuelve `{ "invitations": [], "total_count": 0 }`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

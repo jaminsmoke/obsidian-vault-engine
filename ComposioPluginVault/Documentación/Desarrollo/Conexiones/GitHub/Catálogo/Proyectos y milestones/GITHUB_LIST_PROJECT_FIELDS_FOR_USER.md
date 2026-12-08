@@ -37,7 +37,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `table`
 - **Datos verificados**: `fields: [10]` en el proyecto 12: `Title` (`title`), `Assignees` (`assignees`), `Status` (`single_select`), `Labels`, `Linked pull requests`, `Milestone` y cuatro más.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Lista los campos de un proyecto v2 de usuario con su tipo de dato.
 

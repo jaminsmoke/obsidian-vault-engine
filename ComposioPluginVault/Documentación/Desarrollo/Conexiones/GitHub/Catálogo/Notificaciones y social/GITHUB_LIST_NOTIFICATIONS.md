@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `table` con asunto, repositorio y motivo
 - **Limitaciones**: La lista va en `notifications`. `subject.url` es la URL de la API, no la web; no se enlaza. `per_page` admite hasta 50.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ## Bandeja
 

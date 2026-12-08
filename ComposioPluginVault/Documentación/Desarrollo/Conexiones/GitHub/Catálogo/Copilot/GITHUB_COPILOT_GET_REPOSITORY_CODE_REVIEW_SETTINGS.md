@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields` con los valores de la respuesta
 - **Limitaciones**: `review_effort.configured` viene a `null` cuando el repositorio no fija un esfuerzo y hereda el de la organización (`effective`).
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: fields

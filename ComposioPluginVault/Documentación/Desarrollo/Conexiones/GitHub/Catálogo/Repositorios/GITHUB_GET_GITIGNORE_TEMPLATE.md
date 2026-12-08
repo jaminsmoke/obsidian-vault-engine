@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `value`
 - **Limitaciones**: El nombre debe coincidir con una plantilla de GitHub, por ejemplo `Node`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: value

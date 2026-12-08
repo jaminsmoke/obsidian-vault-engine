@@ -41,7 +41,7 @@ Parte de [[GitHub]].
 
 Ejecuta una consulta o mutación GraphQL resolviendo campos raíz por el contexto relay.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `table` con las columnas clave
 - **Limitaciones**: La organización no tiene alertas agregadas; las alertas reales viven en repositorios concretos como `PersonalBar`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Alertas de Dependabot agregadas de `SiberIA-Solutions`:
 

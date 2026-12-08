@@ -44,7 +44,7 @@ Comprueba si la cuenta autenticada ha destacado el repositorio, igual que su par
 > [!note] Respuesta verificada
 > Con `jaminsmoke/PersonalBar` destacado devuelve `details: "Action executed successfully"`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

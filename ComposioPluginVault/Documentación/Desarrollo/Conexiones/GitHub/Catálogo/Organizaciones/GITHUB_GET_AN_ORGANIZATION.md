@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields` con nombre, descripción y métricas
 - **Limitaciones**: `org` es obligatorio. Los datos privados dependen de los permisos del token; la información pública funciona con `github`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ## Resumen
 

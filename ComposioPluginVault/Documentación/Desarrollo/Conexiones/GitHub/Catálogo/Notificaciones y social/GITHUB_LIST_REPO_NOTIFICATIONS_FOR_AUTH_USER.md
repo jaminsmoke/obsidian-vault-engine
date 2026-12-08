@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `table` con asunto, motivo y fecha
 - **Limitaciones**: `owner` y `repo` son obligatorios. La lista va en `notifications`; puede venir vacía.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ## Bandeja del repositorio
 

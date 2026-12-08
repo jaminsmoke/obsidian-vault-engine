@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields` con los datos de la respuesta
 - **Limitaciones**: El entorno `github-pages` solo tiene la regla de rama; las reglas personalizadas requieren una app con ese permiso, así que la lista llega vacía.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: fields

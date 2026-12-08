@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields` con los datos principales
 - **Limitaciones**: Necesita un `alert_number` real; en `PersonalBar` la alerta 50 está `fixed`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Detalle de la alerta 50 de `jaminsmoke/PersonalBar`:
 

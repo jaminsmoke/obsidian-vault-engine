@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `table` con número, título, estado y autor
 - **Limitaciones**: La respuesta agrupa los PRs en `pull_requests`. `state` acepta `open`, `closed` o `all`; `head` y `base` permiten filtrar por rama.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: table

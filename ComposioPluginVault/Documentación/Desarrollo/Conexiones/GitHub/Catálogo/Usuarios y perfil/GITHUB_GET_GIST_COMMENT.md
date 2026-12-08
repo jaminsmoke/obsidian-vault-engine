@@ -44,7 +44,7 @@ Devuelve el comentario indicado de un gist.
 > [!note] Respuesta verificada
 > Con el gist `acf116bc…` y el comentario `6515866` devuelve `body: "Comentario de prueba"`, `author_association: "OWNER"` y las URLs del comentario.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

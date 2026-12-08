@@ -44,7 +44,7 @@ Lista las automatizaciones del agente de la cuenta.
 > [!note] Respuesta verificada
 > Devuelve `{ "details": [] }`: la cuenta no tiene automatizaciones.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

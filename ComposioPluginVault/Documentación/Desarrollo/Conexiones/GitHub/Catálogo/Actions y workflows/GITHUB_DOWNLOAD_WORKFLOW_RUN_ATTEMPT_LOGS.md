@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `value` con el dato principal
 - **Limitaciones**: La URL de `logs_file.s3url` caduca en una hora; el ZIP se llama `workflow_run_<run>_attempt_<n>_logs.zip`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: value

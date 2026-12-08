@@ -37,7 +37,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `list`
 - **Datos verificados**: `items: [5]` en el proyecto 12; el primero es el issue #1 «Definir el esquema formal de `.hhproject`», con sus valores de campo en `fields`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Lista los items de un proyecto v2 de usuario, con el contenido y los valores de sus campos.
 

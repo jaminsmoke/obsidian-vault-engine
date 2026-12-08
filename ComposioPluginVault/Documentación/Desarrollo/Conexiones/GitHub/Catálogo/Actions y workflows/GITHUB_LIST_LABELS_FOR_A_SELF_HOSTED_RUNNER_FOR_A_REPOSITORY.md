@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `list` con un elemento por recurso
 - **Limitaciones**: El repositorio no tiene runners propios y la lista vuelve vacía con `total_count: 0`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: list

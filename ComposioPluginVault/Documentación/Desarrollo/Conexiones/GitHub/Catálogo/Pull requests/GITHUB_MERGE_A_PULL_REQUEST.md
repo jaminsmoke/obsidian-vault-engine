@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `form` con método de merge y confirmación
 - **Limitaciones**: Escritura destructiva: permiso global y confirmación. El PR debe ser fusionable y cumplir las protecciones de rama. `sha` fija el commit de cabeza para evitar fusionar cambios posteriores. El PR #2 de ejemplo ya está fusionado; cámbialo por uno abierto.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

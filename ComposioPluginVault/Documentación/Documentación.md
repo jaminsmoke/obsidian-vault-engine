@@ -7,12 +7,12 @@ tags:
 # 📚 Documentación
 
 > [!summary] Una sola puerta de entrada
-> El **README** del repositorio es la ficha pública: instalación, configuración, privacidad y desarrollo. Esta carpeta guarda la documentación de uso, las fichas de bloques y el estado del proyecto.
+> El **README** del repositorio es la ficha pública: instalación, configuración, privacidad y desarrollo. Esta carpeta guarda la documentación de uso, las fichas de marcos y el estado del proyecto.
 
 ## Uso
 
 - [[Panel y uso]] — abrir el panel, conectar apps y ejecutar tools.
-- [[Bloques]] — tipos de bloque, variables y caché.
+- [[Marcos]] — tipos de marco de documento (fence `composio`), variables y caché. Alias: [[Bloques]].
 - [[Conexiones]] — apps conectadas y sus fichas de tools.
 - [[Documentación/Desarrollo/Conexiones/GitHub/Catálogo.base|Catálogo de tools de GitHub]] — cobertura por tool y familia.
 

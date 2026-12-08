@@ -37,7 +37,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `list`
 - **Datos verificados**: `details: []` en el issue 5716, coherente con `sub_issues_summary.total: 0`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Lista los sub-issues de un issue. Devuelve el mismo contenido que `GITHUB_LIST_SUB_ISSUES`, bajo la clave `details`.
 

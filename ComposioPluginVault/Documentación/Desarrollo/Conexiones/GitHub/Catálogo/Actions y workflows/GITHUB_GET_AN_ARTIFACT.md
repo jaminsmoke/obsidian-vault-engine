@@ -41,7 +41,7 @@ Parte de [[GitHub]].
 > [!note] Respuesta verificada
 > El artefacto de ejemplo (capturas-diff, 79.173 bytes) sigue vigente hasta 2027-03-03; expired pasa a true cuando GitHub lo borra y entonces la tool devuelve 404.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: fields

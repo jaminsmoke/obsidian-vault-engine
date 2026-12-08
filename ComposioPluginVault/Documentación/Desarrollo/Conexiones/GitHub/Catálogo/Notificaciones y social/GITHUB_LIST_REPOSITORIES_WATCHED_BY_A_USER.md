@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `table` con nombre y estrellas
 - **Limitaciones**: `username` es obligatorio. La lista va en `repositories`; puede venir vacía si el usuario no tiene repositorios observados públicos.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ## Tabla
 

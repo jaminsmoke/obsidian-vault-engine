@@ -44,7 +44,7 @@ Devuelve el aviso de seguridad de repositorio indicado por su GHSA.
 > [!note] Respuesta verificada
 > Con `jaminsmoke/composio-public` y `GHSA-gvqc-mv2v-9hrv` devuelve autor, severidad y vulnerabilidades del aviso.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

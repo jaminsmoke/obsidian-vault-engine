@@ -44,7 +44,7 @@ Devuelve si el usuario pertenece al equipo y con qué rol.
 > [!note] Respuesta verificada
 > Con `jaminsmoke` en `core` devuelve `is_member: true` y `membership.role: "maintainer"`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

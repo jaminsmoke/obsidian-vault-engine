@@ -41,7 +41,7 @@ Parte de [[GitHub]].
 > [!note] Respuesta verificada
 > Devuelve los 33 endpoints de la API REST con sus plantillas de URL; sirve para descubrir rutas sin documentación.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: fields

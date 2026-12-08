@@ -36,7 +36,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields`
 - **Datos verificados**: `social_accounts: []` para `jaminsmoke`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Cuentas sociales enlazadas en el perfil público (Mastodon, LinkedIn, etc.).
 

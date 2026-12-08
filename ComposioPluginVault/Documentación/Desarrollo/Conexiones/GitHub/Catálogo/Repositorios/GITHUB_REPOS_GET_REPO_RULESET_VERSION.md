@@ -44,7 +44,7 @@ Devuelve el estado del ruleset en una versión concreta.
 > [!note] Respuesta verificada
 > Con `ruleset_id` `28924689` y `version_id` `61424275` devuelve el estado completo: `name: "proteccion-main"`, `enforcement: "active"`, `rules: [{"type":"deletion"},{"type":"non_fast_forward"}]` y `source: "jaminsmoke/composio-catalogo-pruebas"`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

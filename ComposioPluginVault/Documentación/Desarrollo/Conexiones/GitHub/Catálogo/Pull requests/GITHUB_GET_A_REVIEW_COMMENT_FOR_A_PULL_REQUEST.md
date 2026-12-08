@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields` con archivo, línea, autor, fecha y enlace
 - **Limitaciones**: Solo lee. El `comment_id` se obtiene con `GITHUB_LIST_REVIEW_COMMENTS_ON_A_PULL_REQUEST` o con `GITHUB_LIST_COMMENTS_FOR_A_PULL_REQUEST_REVIEW`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: fields

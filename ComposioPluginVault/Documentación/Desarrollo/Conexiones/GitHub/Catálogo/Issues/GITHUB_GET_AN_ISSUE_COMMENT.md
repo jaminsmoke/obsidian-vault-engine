@@ -37,7 +37,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields`
 - **Datos verificados**: Comentario `7435516777` del issue 5716, de `Shanmukh-l33t`, creado el 2026-12-05, con 1.716 caracteres de cuerpo.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Trae un comentario por su id, con autor, fecha, asociación y reacciones.
 

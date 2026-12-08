@@ -1,4 +1,5 @@
-/* ---------- Bloques ---------- */
+/* ---------- Marcos de documento (document frames) ---------- */
+/* Clases `composio-block-*`: selectores DOM estables; no renombrar sin migración CSS. */
 
 .composio-block-plain {
   margin: 0;

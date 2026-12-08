@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `list` con un elemento por recurso
 - **Limitaciones**: Solo aparecen grupos con ejecuciones en curso o en cola; con el repositorio en reposo la lista viene vacía, también en `Freemings`, que sí declara `concurrency` en sus workflows.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: list

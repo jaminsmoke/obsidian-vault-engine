@@ -2,10 +2,10 @@ import type { ComposioExecutionResult, ComposioTool } from "../../api/composio";
 import { t } from "../../i18n";
 import { asText, formatScalar, getByPath, renderTemplate, safeHref } from "../helpers";
 import { executionErrorMessage, isExecutionFailed } from "../types";
-import type { BaseComposioBlock } from "../base";
+import type { BaseComposioFrame } from "../base";
 
 export function renderFields(
-  this: BaseComposioBlock,
+  this: BaseComposioFrame,
   tool: ComposioTool,
   result: ComposioExecutionResult,
   at: number,

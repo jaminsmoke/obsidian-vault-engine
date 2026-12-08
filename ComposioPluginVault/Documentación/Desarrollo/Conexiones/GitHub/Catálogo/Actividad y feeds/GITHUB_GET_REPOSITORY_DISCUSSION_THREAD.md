@@ -39,7 +39,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields` para la cabecera y `table` para los comentarios
 - **Limitaciones**: `owner`, `repo` y `discussion_number` son obligatorios. El número es local al repositorio y solo funciona si las Discussions están habilitadas. Los comentarios están en `comments.nodes`; `comments_first` y `replies_first` limitan la respuesta.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ## Cabecera
 

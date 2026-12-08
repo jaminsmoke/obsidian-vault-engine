@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields` con los datos de la respuesta
 - **Limitaciones**: Los ids globales antiguos están obsoletos: la respuesta trae una advertencia con el `next_global_id` (para la cuenta, `U_kgDOBM87YQ`) que hay que usar en caché.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: fields

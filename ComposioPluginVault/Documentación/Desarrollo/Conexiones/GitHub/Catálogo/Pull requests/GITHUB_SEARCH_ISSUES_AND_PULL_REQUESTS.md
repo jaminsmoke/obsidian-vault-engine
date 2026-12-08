@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `table` con número, título, estado y autor
 - **Limitaciones**: Solo lee. `q` usa la sintaxis de búsqueda de GitHub; añade `is:issue` o `is:pr` para separar los resultados. La respuesta mínima agrupa los elementos en `items`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: table

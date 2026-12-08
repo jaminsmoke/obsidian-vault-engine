@@ -44,7 +44,7 @@ Devuelve el detalle de consumo facturable de la organización.
 > [!note] Respuesta verificada
 > En `SiberIA-Solutions`, diciembre de 2026, devuelve `usageItems` con `date: "2026-12-01T00:00:00Z"` y `grossAmount: 0.036`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

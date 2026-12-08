@@ -43,7 +43,7 @@ Parte de [[GitHub]].
 
 Lista las personas y equipos con acceso directo a un repositorio, con su nivel de permiso y la afinidad (`direct`, `outside` o `all`).
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: fields

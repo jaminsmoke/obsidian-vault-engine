@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `table` con archivo, línea, autor y comentario
 - **Limitaciones**: Solo lee. La respuesta agrupa los comentarios en `comments`. `original_line` puede ser más fiable que `line` cuando el diff ha cambiado.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: table

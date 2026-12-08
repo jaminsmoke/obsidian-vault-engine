@@ -44,7 +44,7 @@ Completa el flujo de manifiesto y cambia el código por la App con sus credencia
 > [!info] Autenticación
 > Última etapa del flujo de manifiesto: se llama con el `code` temporal, sin token de usuario ni JWT. Es el único paso que no exige credenciales previas.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

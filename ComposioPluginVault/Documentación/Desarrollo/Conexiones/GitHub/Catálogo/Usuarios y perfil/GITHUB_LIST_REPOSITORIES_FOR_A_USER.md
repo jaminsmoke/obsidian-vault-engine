@@ -36,7 +36,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields`
 - **Datos verificados**: 15 repositorios; el primero es `jaminsmoke/aula-kanban` (TypeScript, público, 0 estrellas).
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Repositorios del usuario bajo la clave `repositories`, con lenguaje, visibilidad y estrellas.
 

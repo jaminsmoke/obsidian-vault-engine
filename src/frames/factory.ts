@@ -3,26 +3,26 @@ import {
   MarkdownRenderChild,
   parseYaml,
 } from "obsidian";
-import { parseBlockConfig } from "./helpers";
-import type { ComposioBlockConfig } from "./types";
-import { ValuesBlock } from "./values";
-import { CollectionsBlock } from "./collections";
-import { ActionsBlock } from "./actions";
+import { parseFrameConfig } from "./helpers";
+import type { ComposioFrameConfig } from "./types";
+import { ValuesFrame } from "./values";
+import { CollectionsFrame } from "./collections";
+import { ActionsFrame } from "./actions";
 import type ComposioToolsPlugin from "../main";
 
-export function createComposioBlock(
+export function createComposioFrame(
   el: HTMLElement,
   plugin: ComposioToolsPlugin,
   ctx: MarkdownPostProcessorContext,
   source: string,
 ): MarkdownRenderChild {
-  const config = parseBlockConfig<ComposioBlockConfig>(source, parseYaml);
+  const config = parseFrameConfig<ComposioFrameConfig>(source, parseYaml);
   if (
     config.type === "button" ||
     config.type === "actions" ||
     config.type === "form"
   ) {
-    return new ActionsBlock(el, plugin, ctx, source);
+    return new ActionsFrame(el, plugin, ctx, source);
   }
   if (
     config.type === "list" ||
@@ -30,7 +30,7 @@ export function createComposioBlock(
     config.type === "chart" ||
     config.type === "timeline"
   ) {
-    return new CollectionsBlock(el, plugin, ctx, source);
+    return new CollectionsFrame(el, plugin, ctx, source);
   }
-  return new ValuesBlock(el, plugin, ctx, source);
+  return new ValuesFrame(el, plugin, ctx, source);
 }

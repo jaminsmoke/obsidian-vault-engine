@@ -41,7 +41,7 @@ Parte de [[GitHub]].
 
 Activa o desactiva el análisis de calidad de código de un repositorio y elige lenguajes, runner y hallazgos de IA.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

@@ -37,7 +37,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields`
 - **Datos verificados**: Milestone 1 `v0.6.0` de `jaminsmoke/hibernation-harness`: abierto, 5 issues abiertos, 0 cerrados, creado el 2026-12-02 y sin fecha límite (`due_on: null`).
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Trae un milestone por su número, con estado, recuento de issues y fecha límite.
 

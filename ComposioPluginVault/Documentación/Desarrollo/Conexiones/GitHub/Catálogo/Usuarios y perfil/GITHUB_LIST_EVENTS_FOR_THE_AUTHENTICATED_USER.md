@@ -36,7 +36,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields`
 - **Datos verificados**: 30 eventos; el primero es `ReleaseEvent` en `jaminsmoke/obsidian-composio-tools` (2026-12-06).
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Feed de actividad del usuario autenticado, con tipo de evento, repositorio y fecha.
 

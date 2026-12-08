@@ -8,7 +8,7 @@ import {
   isExecutionFailed,
   type ComposioFormField,
 } from "../types";
-import type { BaseComposioBlock } from "../base";
+import type { BaseComposioFrame } from "../base";
 
 export type DynamicFormField = {
   field: ComposioFormField;
@@ -16,7 +16,7 @@ export type DynamicFormField = {
   status: HTMLElement;
 };
 
-export async function renderForm(this: BaseComposioBlock, root: HTMLElement): Promise<void> {
+export async function renderForm(this: BaseComposioFrame, root: HTMLElement): Promise<void> {
   if (this.config.description) {
     root.createDiv({ text: this.config.description, cls: "composio-block-desc" });
   }
@@ -123,7 +123,7 @@ export async function renderForm(this: BaseComposioBlock, root: HTMLElement): Pr
 }
 
 export function collectForm(
-  this: BaseComposioBlock,
+  this: BaseComposioFrame,
   fields: ComposioFormField[],
   inputs: Record<string, HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
 ): Record<string, unknown> {
@@ -156,7 +156,7 @@ export function collectForm(
 }
 
 export function bindDynamicOptions(
-  this: BaseComposioBlock,
+  this: BaseComposioFrame,
   item: DynamicFormField,
   inputs: Record<string, HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
 ): void {
@@ -173,7 +173,7 @@ export function bindDynamicOptions(
 }
 
 export async function formContext(
-  this: BaseComposioBlock,
+  this: BaseComposioFrame,
   inputs: Record<string, HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
 ): Promise<Record<string, unknown>> {
   const fixed = (await this.resolveValue(this.config.args ?? {})) as Record<
@@ -195,7 +195,7 @@ export async function formContext(
 }
 
 export async function loadDynamicOptions(
-  this: BaseComposioBlock,
+  this: BaseComposioFrame,
   item: DynamicFormField,
   inputs: Record<string, HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
   preserve = true,
@@ -290,7 +290,7 @@ export async function loadDynamicOptions(
 }
 
 export async function runForm(
-  this: BaseComposioBlock,
+  this: BaseComposioFrame,
   tool: ComposioTool,
   write: boolean,
   fields: ComposioFormField[],

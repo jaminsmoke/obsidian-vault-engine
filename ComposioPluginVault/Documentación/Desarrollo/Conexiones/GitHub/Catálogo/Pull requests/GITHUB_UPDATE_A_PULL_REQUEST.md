@@ -37,7 +37,7 @@ Parte de [[GitHub]].
 - **Bloques compatibles**: `form`, `button`, `actions`
 - **Limitaciones**: Escritura: permiso global y confirmación. Los campos vacíos se omiten y no cambian el PR; para borrar el cuerpo habría que enviar una cadena vacía, que el formulario no distingue de «sin cambios». La rama `base` se carga con `optionsFrom`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

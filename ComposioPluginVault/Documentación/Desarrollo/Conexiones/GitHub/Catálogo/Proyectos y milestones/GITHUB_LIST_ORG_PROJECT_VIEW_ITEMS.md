@@ -37,7 +37,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `list`
 - **Datos verificados**: `items: [5]` en la vista 1 del proyecto 1 de `SiberIA-Solutions`; el primero es el issue #570 «✅ Fénix: evaluar tareas completas y comparar modelos en el modo único».
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Lista los items de una vista concreta de un proyecto v2 de organización, con cursor para paginar.
 

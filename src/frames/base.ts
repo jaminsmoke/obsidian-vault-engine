@@ -5,8 +5,8 @@ import {
 } from "obsidian";
 import type { ComposioTool } from "../api/composio";
 import { t } from "../i18n";
-import { parseBlockConfig } from "./helpers";
-import type { ComposioBlockConfig } from "./types";
+import { parseFrameConfig } from "./helpers";
+import type { ComposioFrameConfig } from "./types";
 import { isTrustedNotePath } from "../lib/safe-mode";
 import type ComposioToolsPlugin from "../main";
 import {
@@ -56,10 +56,10 @@ export type BlockInternals = {
 };
 
 /** Lógica compartida por todas las familias de bloques; cada familia implementa `render`. */
-export abstract class BaseComposioBlock extends MarkdownRenderChild {
+export abstract class BaseComposioFrame extends MarkdownRenderChild {
   protected plugin: ComposioToolsPlugin;
   protected ctx: MarkdownPostProcessorContext;
-  protected config: ComposioBlockConfig;
+  protected config: ComposioFrameConfig;
   protected valueEl: HTMLElement | null = null;
   protected statusEl: HTMLElement | null = null;
   protected dynamicOptionsRequest = 0;
@@ -74,7 +74,7 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
     super(containerEl);
     this.plugin = plugin;
     this.ctx = ctx;
-    this.config = parseBlockConfig<ComposioBlockConfig>(source, parseYaml);
+    this.config = parseFrameConfig<ComposioFrameConfig>(source, parseYaml);
   }
 
   onload(): void {

@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `table` con número, título, estado y fecha
 - **Limitaciones**: Solo lee. La respuesta agrupa los PRs en `pull_requests`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: table

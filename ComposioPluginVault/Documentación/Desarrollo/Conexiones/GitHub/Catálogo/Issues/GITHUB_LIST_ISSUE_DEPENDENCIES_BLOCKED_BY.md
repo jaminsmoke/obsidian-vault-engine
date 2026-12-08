@@ -37,7 +37,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `list`
 - **Datos verificados**: `items: []` en el issue 5716, coherente con `issue_dependencies_summary.total_blocked_by: 0`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Lista los issues que bloquean a uno dado: los que hay que cerrar antes.
 

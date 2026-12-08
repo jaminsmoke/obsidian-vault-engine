@@ -37,7 +37,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `list`
 - **Datos verificados**: `details: []` con `state: open` para la cuenta `jaminsmoke`: sus repositorios propios no tienen issues abiertos.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Lista los issues que afectan a la cuenta autenticada: propios, asignados, de organizaciones y de repos donde colabora.
 

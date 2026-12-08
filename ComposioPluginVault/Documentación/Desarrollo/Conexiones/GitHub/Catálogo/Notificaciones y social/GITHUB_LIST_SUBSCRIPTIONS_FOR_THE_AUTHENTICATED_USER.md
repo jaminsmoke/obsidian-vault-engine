@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `table` con plan, cuenta y ciclo
 - **Limitaciones**: Son suscripciones de GitHub Marketplace, no suscripciones a repositorios. La lista va en `purchases` y puede venir vacía.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ## Tabla
 

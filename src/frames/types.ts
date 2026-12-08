@@ -55,7 +55,7 @@ export type ComposioButtonConfig = {
   insertFormat?: string;
 };
 
-export type ComposioBlockConfig = ComposioButtonConfig & {
+export type ComposioFrameConfig = ComposioButtonConfig & {
   type?: string;
   plain?: boolean;
   imageWidth?: number;

@@ -37,7 +37,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields`
 - **Datos verificados**: Proyecto 12 `Hibernation Harness` de `jaminsmoke`: privado, abierto, 8 items, id 28889268 y actualizado el 2026-12-06.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Trae un proyecto v2 por su número, del usuario o de la organización, con estado y visibilidad.
 

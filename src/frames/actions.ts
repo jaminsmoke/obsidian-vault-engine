@@ -1,8 +1,8 @@
 import { t } from "../i18n";
-import { BaseComposioBlock } from "./base";
+import { BaseComposioFrame } from "./base";
 
 /** Bloques de interacción `button`, `actions` y `form`. */
-export class ActionsBlock extends BaseComposioBlock {
+export class ActionsFrame extends BaseComposioFrame {
   protected async render(): Promise<void> {
     const { root } = this.setupRoot();
 

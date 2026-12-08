@@ -41,7 +41,7 @@ Parte de [[GitHub]].
 > [!note] Respuesta verificada
 > La respuesta no trae el texto del log sino file.s3url, una URL firmada de Cloudflare R2 que caduca en una hora.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: value

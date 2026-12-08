@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `form` con el Node ID del PR
 - **Limitaciones**: Escritura: permiso global y confirmación. Necesita el **Node ID global** (`PR_...`), no el número del PR. El PR de ejemplo ya no está en borrador; usa un PR en borrador real.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

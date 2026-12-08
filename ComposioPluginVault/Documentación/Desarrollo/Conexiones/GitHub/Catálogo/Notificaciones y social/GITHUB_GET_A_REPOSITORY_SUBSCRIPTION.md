@@ -41,7 +41,7 @@ Parte de [[GitHub]].
 > [!note] Respuesta verificada
 > owner y repo son obligatorios.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ## Suscripción
 

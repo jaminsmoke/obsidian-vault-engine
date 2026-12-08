@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `table` con evento, actor y fecha
 - **Limitaciones**: Solo lee. Es un informe de auditoría por organización, no un listado de comentarios de un PR concreto; la respuesta agrupa los eventos en `comment_events`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: table

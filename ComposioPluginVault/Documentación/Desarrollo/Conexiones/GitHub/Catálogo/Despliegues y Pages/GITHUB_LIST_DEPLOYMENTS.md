@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `list` con los datos de la respuesta
 - **Limitaciones**: Los 13 despliegues son los publicados por Pages desde `gh-pages`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: list

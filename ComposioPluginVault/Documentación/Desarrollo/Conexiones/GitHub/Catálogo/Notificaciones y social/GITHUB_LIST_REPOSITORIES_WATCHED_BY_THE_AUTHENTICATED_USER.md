@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `table` con nombre y estrellas
 - **Limitaciones**: No necesita `args`; la lista va en `details`, no en `repositories`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ## Tabla
 

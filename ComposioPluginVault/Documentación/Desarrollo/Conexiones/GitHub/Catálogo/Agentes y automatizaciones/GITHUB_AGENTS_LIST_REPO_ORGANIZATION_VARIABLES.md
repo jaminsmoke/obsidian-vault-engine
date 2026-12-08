@@ -44,7 +44,7 @@ Lista las variables de organización visibles desde un repositorio del que forma
 > [!note] Respuesta verificada
 > En `SiberIA-Solutions/WebLandingPage` devuelve `{ "total_count": 0, "variables": [] }`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

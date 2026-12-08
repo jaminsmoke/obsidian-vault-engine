@@ -3,10 +3,10 @@ import { t } from "../../i18n";
 import { resolveCollection } from "../helpers";
 import { appendDataTable } from "../table";
 import { executionErrorMessage, isExecutionFailed } from "../types";
-import type { BaseComposioBlock } from "../base";
+import type { BaseComposioFrame } from "../base";
 
 export function renderTableData(
-  this: BaseComposioBlock,
+  this: BaseComposioFrame,
   tool: ComposioTool,
   result: ComposioExecutionResult,
   at: number,

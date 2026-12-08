@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `table` con tipo, actor y repositorio
 - **Limitaciones**: `owner` y `repo` son obligatorios. Incluye el repositorio y sus forks, hasta 90 días atrás. La lista va en `details`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ## Eventos de la red
 

@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `table` con las columnas clave
 - **Limitaciones**: `PersonalBar` acumula 30 análisis; cada fila trae su propio `sarif_id` para encadenar con la tool de subidas.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Análisis de `jaminsmoke/PersonalBar`:
 

@@ -36,7 +36,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `table`
 - **Datos verificados**: 5 comentarios en `ComposioHQ/composio` con el orden por defecto, cada uno con su `issue_url`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Lista los comentarios de todos los issues del repositorio, ordenables por fecha de creación o actualización.
 

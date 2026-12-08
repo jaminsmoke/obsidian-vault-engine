@@ -44,7 +44,7 @@ Devuelve los metadatos de un secreto de Actions del repositorio, nunca su valor.
 > [!note] Respuesta verificada
 > Con el secreto `TEST` creado devuelve `{ "name": "TEST", "created_at": "2026-12-07T10:22:18Z", "updated_at": "2026-12-07T10:22:18Z" }`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

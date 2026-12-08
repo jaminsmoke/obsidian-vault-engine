@@ -44,7 +44,7 @@ Devuelve los usuarios suscritos a las notificaciones de un repositorio.
 > [!note] Respuesta verificada
 > En `jaminsmoke/obsidian-composio-tools` devuelve `{ "details": [] }`: no hay suscriptores además de la cuenta.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

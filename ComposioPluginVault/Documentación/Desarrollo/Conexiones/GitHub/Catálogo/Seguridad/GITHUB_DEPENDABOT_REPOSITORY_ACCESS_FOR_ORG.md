@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields` con los datos principales
 - **Limitaciones**: `accessible_repositories` está vacío y `default_level: public`: la organización no restringe el acceso de Dependabot.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Nivel de acceso por defecto de Dependabot en `SiberIA-Solutions`:
 

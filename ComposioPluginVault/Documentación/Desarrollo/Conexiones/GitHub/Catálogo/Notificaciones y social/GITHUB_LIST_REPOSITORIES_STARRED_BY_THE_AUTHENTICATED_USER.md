@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `table` con nombre, estrellas e idioma
 - **Limitaciones**: No necesita `args`; la lista va en `repositories`. `per_page` admite hasta 100.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ## Tabla
 

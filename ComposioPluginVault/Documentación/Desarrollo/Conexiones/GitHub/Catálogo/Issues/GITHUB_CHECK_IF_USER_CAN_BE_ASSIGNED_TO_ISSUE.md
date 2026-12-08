@@ -37,7 +37,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `value`
 - **Datos verificados**: `status_code: 204` para `jaminsmoke` en `jaminsmoke/hibernation-harness#1` y `404` para `jaminsmoke` y `abhishekpatil4` en `ComposioHQ/composio#5716`; la tool no devuelve cuerpo, solo el código.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Comprueba si una cuenta tiene permiso para que se le asigne un issue concreto. 204 significa que sí; 404, que no.
 

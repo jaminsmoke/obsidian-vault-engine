@@ -1,5 +1,5 @@
 import { t } from "../i18n";
-import { isWriteTool, parseInlineArgs } from "../blocks/helpers";
+import { isWriteTool, parseInlineArgs } from "../frames/helpers";
 import {
   executionErrorMessage,
   formatScalar,

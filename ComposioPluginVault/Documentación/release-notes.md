@@ -56,7 +56,7 @@ Cuerpo publicado en cada release de GitHub.
 
 - **Extensión `.workflow`.** Los workflows del plugin usan un archivo propio con la misma estructura JSON de nodos y aristas que Canvas, más `composioWorkflowVersion`.
 - **Registro en el plugin**: `registerExtensions` + lectura en locator/paneles/inspector (también `.canvas` en `Workflows/`).
-- **Migración de ejemplos**: `Archivados/Flujo` y `Repositorios sin actividad/Flujo` pasan a `.workflow`. El Canvas nativo `Revisión de bloques.canvas` no se toca.
+- **Migración de ejemplos**: `Archivados/Flujo` y `Repositorios sin actividad/Flujo` pasan a `.workflow`. El Canvas nativo `Revisión de marcos.canvas` no se toca.
 - Documentado en `Workflows en Canvas` y paneles.
 
 ## 0.5.13

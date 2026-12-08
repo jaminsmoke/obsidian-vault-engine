@@ -7,9 +7,9 @@ import type {
   ComposioTool,
   ComposioToolkitStatus,
 } from "./api/composio";
-import { createComposioBlock } from "./blocks/factory";
+import { createComposioFrame } from "./frames/factory";
 import { setLanguageProvider, t } from "./i18n";
-import { createInlineEditorExtension } from "./blocks/inline-editor";
+import { createInlineEditorExtension } from "./frames/inline-editor";
 import { ConnectModal } from "./ui/modals";
 import { errorMessage } from "./lib/errors";
 import {
@@ -108,7 +108,7 @@ export default class ComposioToolsPlugin extends Plugin {
     this.addSettingTab(new ComposioSettingTab(this.app, this));
 
     this.registerMarkdownCodeBlockProcessor("composio", (source, el, ctx) => {
-      const child = createComposioBlock(el, this, ctx, source);
+      const child = createComposioFrame(el, this, ctx, source);
       ctx.addChild(child);
     });
     this.registerMarkdownCodeBlockProcessor("composio-workflow", (source, el, ctx) => {

@@ -41,7 +41,7 @@ Parte de [[GitHub]].
 > [!note] Respuesta verificada
 > Solo existe en repositorios privados: en uno público GitHub responde 422 Fork PR workflow settings is not allowed for public repositories.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: fields

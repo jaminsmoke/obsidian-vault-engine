@@ -1,12 +1,15 @@
 ---
 tags:
   - composio
+  - marcos
   - bloques
+aliases:
+  - Bloques
 ---
-# 🧱 Bloques
+# 🧱 Marcos
 
 > [!summary] Lo que se escribe dentro de una nota
-> Cada bloque es un tipo del procesador `composio`. Todos comparten caché por `tool + args`, TTL, refresco, variables y permiso de escritura.
+> Un **marco de documento** (*document frame*) es un tipo del procesador `composio`. Todos comparten caché por `tool + args`, TTL, refresco, variables y permiso de escritura. En el código viven en `src/frames/`.
 
 ## Estado
 
@@ -14,7 +17,7 @@ Implementados: `value`, `fields`, `list`, `table`, `chart`, `timeline`, `button`
 
 Limitación conocida:
 
-- En Live Preview solo se renderizan los bloques visibles al hacer scroll; los de fuera de pantalla se cargan al hacerse visibles.
+- En Live Preview solo se renderizan los marcos visibles al hacer scroll; los de fuera de pantalla se cargan al hacerse visibles.
 
 ## Tipos
 
@@ -51,16 +54,16 @@ No hay un recetario genérico: cada ejemplo vive en la ficha de su herramienta, 
 ## Presentación
 
 - `plain: true` quita la tarjeta, la cabecera y el estado; deja solo el contenido.
-- Para meter un dato dentro de una frase, usa [[Inline]]; `plain: true` deja solo el contenido en los bloques cercados.
+- Para meter un dato dentro de una frase, usa [[Inline]]; `plain: true` deja solo el contenido en los marcos cercados.
 
 ## Revisión
 
-- [[Revisión de bloques]] — estado completo, descartados y limitaciones. Tablero visual: `Revisión de bloques.canvas`.
+- [[Revisión de marcos]] — estado completo, descartados y limitaciones. Tablero visual: `Revisión de marcos.canvas`.
 
 ## Añadir un tipo
 
-El código se divide por familias en `src/blocks/`: `values.ts` para `value` y `fields`, `collections.ts` para `list`, `table`, `chart` y `timeline`, y `actions.ts` para `button`, `actions` y `form`. La lógica compartida está en `base.ts` y `factory.ts` elige la clase según `type`. La documentación sigue la misma organización en esta carpeta. Para una tool concreta, la ficha va en [[Conexiones]].
+El código se divide por familias en `src/frames/`: `values.ts` para `value` y `fields`, `collections.ts` para `list`, `table`, `chart` y `timeline`, y `actions.ts` para `button`, `actions` y `form`. La lógica compartida está en `base.ts` y `factory.ts` elige la clase según `type`. La documentación sigue la misma organización en esta carpeta. Para una tool concreta, la ficha va en [[Conexiones]].
 
-## Deuda / reorganización
+## Capas
 
-Los helpers de path, colecciones y errores de ejecución se están sacando a una capa **payload** compartida con workflows; el fence `composio` se mantiene. Seguimiento: [[Separar payload de tools y frames de documento]].
+El **payload** de `execute` (path, colecciones, errores del sobre) vive en `src/payload/` y lo comparten marcos, workflows y panel. El fence `` ```composio `` no cambia. Seguimiento cerrado: [[Separar payload de tools y frames de documento]].

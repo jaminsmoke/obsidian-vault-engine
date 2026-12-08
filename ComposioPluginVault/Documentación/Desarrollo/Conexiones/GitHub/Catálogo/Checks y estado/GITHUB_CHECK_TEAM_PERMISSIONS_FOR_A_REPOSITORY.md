@@ -44,7 +44,7 @@ Comprueba si el equipo tiene permisos sobre el repositorio indicado.
 > [!note] Respuesta verificada
 > Con el equipo `core` y acceso de lectura a `WebLandingPage` devuelve `{}` sin error.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

@@ -36,7 +36,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields`
 - **Datos verificados**: `display_name: jaminsmoke` · `data.login: jaminsmoke` · id 80690017 · nombre JaminSmoke · tipo User.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Atajo de identidad: repite login, nombre e ID de la cuenta autenticada y añade `display_name`.
 

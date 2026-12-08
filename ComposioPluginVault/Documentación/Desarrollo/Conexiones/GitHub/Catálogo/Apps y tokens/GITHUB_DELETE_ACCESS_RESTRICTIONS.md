@@ -44,7 +44,7 @@ Elimina todas las restricciones de acceso de una rama protegida.
 > [!info] Autenticación
 > Token de usuario con administración del repositorio, o installation token con ese permiso.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

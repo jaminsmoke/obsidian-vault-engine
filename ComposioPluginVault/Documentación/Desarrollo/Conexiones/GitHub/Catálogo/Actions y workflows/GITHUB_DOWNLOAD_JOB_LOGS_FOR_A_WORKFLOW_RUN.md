@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `form` con los argumentos obligatorios
 - **Limitaciones**: A diferencia de los demás downloads, aquí el texto del log llega completo en `details` (varios miles de caracteres), así que se documenta con `form` para no volcar el log entero al abrir la nota.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

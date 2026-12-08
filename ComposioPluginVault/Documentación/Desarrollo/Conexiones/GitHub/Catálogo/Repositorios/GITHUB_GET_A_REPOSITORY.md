@@ -40,7 +40,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields` para el resumen, `list` para issues y `button`/`form` para crear
 - **Limitaciones**: `owner` y `repo` van en `args`; en inline se escriben como `args.owner=` y `args.repo=`. `GITHUB_CREATE_AN_ISSUE` es escritura: permiso global y confirmación.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 
 > [!summary] Ficha de `jaminsmoke/Freemings`

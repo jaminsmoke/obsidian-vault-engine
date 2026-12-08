@@ -44,7 +44,7 @@ Devuelve qué acciones de GitHub están permitidas en el repositorio.
 > [!note] Respuesta verificada
 > En un repositorio con `allowed_actions: selected` devuelve `{ "github_owned_allowed": true, "patterns_allowed": [], "verified_allowed": false }`. En uno que lo permite todo responde 409 con el mensaje de que todas están permitidas.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

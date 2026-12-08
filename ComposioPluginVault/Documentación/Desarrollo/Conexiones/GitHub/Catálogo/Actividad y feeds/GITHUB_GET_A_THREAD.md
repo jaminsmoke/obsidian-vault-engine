@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields` con asunto, repositorio y motivo
 - **Limitaciones**: `thread_id` es obligatorio y se obtiene de `notifications[].id`. Si el hilo no existe o no tienes acceso, la tool devuelve error.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ## Resumen
 

@@ -1,8 +1,8 @@
-import { BaseComposioBlock } from "./base";
+import { BaseComposioFrame } from "./base";
 import { t } from "../i18n";
 
 /** Bloques de lectura `list` y `table`. */
-export class CollectionsBlock extends BaseComposioBlock {
+export class CollectionsFrame extends BaseComposioFrame {
   protected async render(): Promise<void> {
     const { root, header, plain } = this.setupRoot();
 

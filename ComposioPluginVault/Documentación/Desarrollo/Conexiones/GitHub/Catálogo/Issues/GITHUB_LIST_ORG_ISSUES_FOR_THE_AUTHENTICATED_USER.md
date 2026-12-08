@@ -37,7 +37,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `list`
 - **Datos verificados**: `issues: []` en `SiberIA-Solutions` con `state: open`: la organización no tiene issues abiertos asignados a la cuenta.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Lista los issues de una organización que afectan a la cuenta autenticada, filtrables por estado, etiquetas y tipo.
 

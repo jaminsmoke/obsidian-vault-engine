@@ -44,7 +44,7 @@ Devuelve los checks de estado que la protección de una rama exige antes de fusi
 > [!note] Respuesta verificada
 > En una rama `main` con el contexto `ci/test` devuelve `contexts: ["ci/test"]`, `checks: [{ "app_id": null, "context": "ci/test" }]` y `strict: true`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

@@ -36,7 +36,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields`
 - **Datos verificados**: `key_id: 3380189982652154440` · clave RSA en base64 (`GgGqOnFY…`).
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Devuelve la clave pública que GitHub usa para firmar commits de la cuenta. Es la única que expone la conexión: no incluye claves SSH.
 

@@ -44,7 +44,7 @@ Devuelve el consumo de créditos de IA de la organización en el periodo indicad
 > [!note] Respuesta verificada
 > En `SiberIA-Solutions`, diciembre de 2026, devuelve `organization: "SiberIA-Solutions"`, `timePeriod` y `usageItems: []`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

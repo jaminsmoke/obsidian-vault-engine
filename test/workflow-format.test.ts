@@ -24,7 +24,7 @@ const workflowPath = resolve(
 
 const nativeCanvasPath = resolve(
   import.meta.dir,
-  "../ComposioPluginVault/Documentación/Desarrollo/Bloques/Revisión de bloques.canvas",
+  "../ComposioPluginVault/Documentación/Desarrollo/Marcos/Revisión de marcos.canvas",
 );
 
 const workflowsRoot = resolve(import.meta.dir, "../ComposioPluginVault/Workspaces");

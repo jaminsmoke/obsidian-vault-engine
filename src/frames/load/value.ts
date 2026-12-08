@@ -1,9 +1,9 @@
 import { errorMessage } from "../../lib/errors";
 import { t } from "../../i18n";
 import { isWriteTool } from "../helpers";
-import type { BaseComposioBlock } from "../base";
+import type { BaseComposioFrame } from "../base";
 
-export async function loadValue(this: BaseComposioBlock, force: boolean): Promise<void> {
+export async function loadValue(this: BaseComposioFrame, force: boolean): Promise<void> {
   if (!this.valueEl) return;
   try {
     await this.loadValueInner(force);
@@ -12,7 +12,7 @@ export async function loadValue(this: BaseComposioBlock, force: boolean): Promis
   }
 }
 
-export async function loadValueInner(this: BaseComposioBlock, force: boolean): Promise<void> {
+export async function loadValueInner(this: BaseComposioFrame, force: boolean): Promise<void> {
   if (!this.valueEl) return;
   const tool = await this.getTool();
   if (isWriteTool(tool)) {

@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `value` con el dato principal
 - **Limitaciones**: La URL de `logs_archive.s3url` caduca en una hora. Este endpoint descarga todos los intentos; para uno concreto usa [[GITHUB_DOWNLOAD_WORKFLOW_RUN_ATTEMPT_LOGS]].
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: value

@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `table` con enlace en el título
 - **Limitaciones**: Necesita `owner`/`repo` en `args`. `state: all` trae abiertos y cerrados; la lista va en `pull_requests`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 
 Pull requests de `jaminsmoke/Freemings`:

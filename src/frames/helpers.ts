@@ -43,8 +43,8 @@ export function isWriteTool(tool: { tags?: string[]; slug?: string; name?: strin
   return tags.length === 0;
 }
 
-/** Convierte el YAML del bloque en configuración; cualquier error devuelve un bloque vacío. */
-export function parseBlockConfig<T extends object>(
+/** Convierte el YAML del marco en configuración; cualquier error devuelve un objeto vacío. */
+export function parseFrameConfig<T extends object>(
   source: string,
   parse: (text: string) => unknown,
 ): T {

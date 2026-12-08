@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `value` con un enlace del objeto `_links`
 - **Limitaciones**: No necesita `args`. Devuelve enlaces Atom; no devuelve los elementos del feed.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ## Feed público
 

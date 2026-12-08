@@ -44,7 +44,7 @@ Consulta el límite de pull requests abiertos de un repositorio.
 > [!note] Respuesta verificada
 > En `jaminsmoke/obsidian-composio-tools` devuelve `{ "enabled": false, "include_drafts": false, "max_open_pull_requests": 1 }`: el límite está desactivado.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

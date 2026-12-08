@@ -44,7 +44,7 @@ Devuelve el detalle de una entrega concreta de un webhook del repositorio.
 > [!note] Respuesta verificada
 > Con el webhook `721918313` y la entrega `"3858296478860574720"` devuelve `event: "push"`, `delivered_at`, `duration` y las cabeceras de la petición.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

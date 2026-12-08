@@ -37,7 +37,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `value` con el dato suelto
 - **Limitaciones**: El conector devuelve un mensaje de éxito (`details`) en lugar del objeto de configuración: el repositorio no tiene una configuración de seguridad de código asociada.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Respuesta del repositorio de ejemplo:
 

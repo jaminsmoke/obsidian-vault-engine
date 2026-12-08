@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { YAML } from "bun";
 import { withLocale } from "../src/i18n";
-import { isWriteTool, parseBlockConfig, parseInlineArgs } from "../src/blocks/helpers";
+import { isWriteTool, parseFrameConfig, parseInlineArgs } from "../src/frames/helpers";
 import {
   actionResultValue,
   asText,
@@ -19,9 +19,9 @@ import {
 
 const parse = (text: string): unknown => YAML.parse(text);
 
-describe("parseBlockConfig", () => {
+describe("parseFrameConfig", () => {
   test("lee un bloque con props, columnas y args", () => {
-    const config = parseBlockConfig<{
+    const config = parseFrameConfig<{
       type?: string;
       tool?: string;
       props?: { path: string; label?: string }[];
@@ -51,18 +51,18 @@ describe("parseBlockConfig", () => {
   });
 
   test("devuelve un bloque vacío si el YAML es inválido", () => {
-    expect(parseBlockConfig("type: [", parse)).toEqual({});
+    expect(parseFrameConfig("type: [", parse)).toEqual({});
   });
 
   test("devuelve un bloque vacío si el YAML no es un objeto", () => {
-    expect(parseBlockConfig("- uno\n- dos", parse)).toEqual({});
+    expect(parseFrameConfig("- uno\n- dos", parse)).toEqual({});
   });
 
   test("devuelve un bloque vacío si el parser lanza", () => {
     const boom = (): unknown => {
       throw new Error("boom");
     };
-    expect(parseBlockConfig("type: value", boom)).toEqual({});
+    expect(parseFrameConfig("type: value", boom)).toEqual({});
   });
 });
 

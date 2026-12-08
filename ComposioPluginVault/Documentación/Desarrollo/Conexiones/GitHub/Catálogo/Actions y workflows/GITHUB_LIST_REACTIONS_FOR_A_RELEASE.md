@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `list` con un elemento por recurso
 - **Limitaciones**: La release `0.4.21` no tiene reacciones todavía, así que la lista llega vacía; `content` filtra por `+1`, `heart`, `rocket`, etc.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: list

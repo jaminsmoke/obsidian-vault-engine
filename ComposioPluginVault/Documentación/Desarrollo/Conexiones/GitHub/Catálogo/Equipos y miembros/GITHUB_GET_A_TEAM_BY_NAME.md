@@ -44,7 +44,7 @@ Devuelve los datos del equipo indicado de la organización.
 > [!note] Respuesta verificada
 > Con `SiberIA-Solutions` y el equipo `core` devuelve `id: 21040817`, `slug: "core"`, `privacy: "closed"` y `members_count: 1`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

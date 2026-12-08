@@ -44,7 +44,7 @@ Devuelve el issue padre cuando el issue indicado es un sub-issue.
 > [!note] Respuesta verificada
 > En un issue hijo del repositorio de prueba devuelve `parent_issue` con `number: 1`, `title: "Issue padre"` y `author_association: "OWNER"`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

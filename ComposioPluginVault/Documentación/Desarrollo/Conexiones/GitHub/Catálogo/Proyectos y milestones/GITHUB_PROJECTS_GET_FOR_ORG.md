@@ -37,7 +37,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields`
 - **Datos verificados**: Proyecto 1 `dehesaPlatform` de `SiberIA-Solutions`: privado, abierto, id 25549125 y `node_id PVT_kwDOEb7Lec4BhdlF`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Trae un proyecto v2 de la organización por su número, con estado, visibilidad y descripción.
 

@@ -6,7 +6,7 @@ import type {
   ComposioToolkitStatus,
   JsonSchemaProperty,
 } from "../../api/composio";
-import { isWriteTool } from "../../blocks/helpers";
+import { isWriteTool } from "../../frames/helpers";
 import { executionErrorMessage, isExecutionFailed } from "../../payload";
 import { t } from "../../i18n";
 import { isSupported, isVerified, lookupEntry, type CatalogEntry } from "../../lib/catalog";

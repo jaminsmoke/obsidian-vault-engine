@@ -44,7 +44,7 @@ Lista las sugerencias de IA asociadas a un issue, si las hay.
 > [!note] Respuesta verificada
 > En el issue 1 del repositorio de prueba devuelve `{ "details": [] }`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

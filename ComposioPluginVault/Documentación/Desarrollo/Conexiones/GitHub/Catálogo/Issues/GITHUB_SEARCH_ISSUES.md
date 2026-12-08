@@ -37,7 +37,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `table`
 - **Datos verificados**: `total_count: 223` y `items: [5]` para `repo:ComposioHQ/composio is:issue bug in:title`; el primero es el #5589, «TAVILY_SEARCH is tagged createHint instead of readOnlyHint».
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Busca issues y pull requests con la sintaxis de búsqueda de GitHub: `repo:`, `is:issue`, `label:`, `author:` y más.
 

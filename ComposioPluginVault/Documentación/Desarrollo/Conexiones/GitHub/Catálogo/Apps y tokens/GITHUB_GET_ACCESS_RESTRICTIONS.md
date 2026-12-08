@@ -44,7 +44,7 @@ Devuelve las apps, equipos y usuarios con acceso a una rama protegida.
 > [!note] Respuesta verificada
 > En la rama `main` de `obsidian-composio-tools`, que no está protegida, devuelve `apps: null`, `apps_url: null` y el mensaje de que no hay restricciones.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

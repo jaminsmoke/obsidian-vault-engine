@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `value` con `is_starred` y `format: boolean`
 - **Limitaciones**: `owner` y `repo` son obligatorios. Devuelve `is_starred: false` si el repositorio no está destacado, sin lanzar error.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ## ¿Está destacado?
 

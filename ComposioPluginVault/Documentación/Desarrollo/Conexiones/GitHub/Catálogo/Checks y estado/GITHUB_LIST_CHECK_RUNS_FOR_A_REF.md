@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `list` con los datos de la respuesta
 - **Limitaciones**: La referencia puede ser un SHA, una rama o un tag; el commit `aeed19e` de `PersonalBar` tiene 50 comprobaciones.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: list

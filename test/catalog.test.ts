@@ -7,7 +7,7 @@ import {
   toolkitFromPath,
   type CatalogEntry,
 } from "../src/lib/catalog";
-import { isWriteTool } from "../src/blocks/helpers";
+import { isWriteTool } from "../src/frames/helpers";
 
 const entry = (toolkit: string, slug: string): CatalogEntry => ({
   slug,

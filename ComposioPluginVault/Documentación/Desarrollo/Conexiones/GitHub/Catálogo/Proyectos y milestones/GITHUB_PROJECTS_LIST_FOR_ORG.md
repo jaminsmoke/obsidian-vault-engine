@@ -37,7 +37,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `table`
 - **Datos verificados**: `details: [1]` en `SiberIA-Solutions`: `dehesaPlatform`, privado, abierto, actualizado el 2026-10-18.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Lista los proyectos v2 de la organización con descripción corta y propietario.
 

@@ -37,7 +37,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `table`
 - **Datos verificados**: `details: [5]` en el milestone 1 `v0.6.0` de `jaminsmoke/hibernation-harness`: `tipo/spec`, `area/contrato`, `area/operativa`, `decision` y `area/camaras`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Lista las etiquetas que usan los issues de un milestone, con su descripción y color.
 

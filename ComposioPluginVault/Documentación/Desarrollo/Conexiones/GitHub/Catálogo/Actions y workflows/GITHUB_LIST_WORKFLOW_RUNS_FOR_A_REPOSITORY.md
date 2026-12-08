@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `table` con estado, resultado y fecha
 - **Limitaciones**: Necesita `owner`/`repo`. Si el repo no tiene Actions, la lista está vacía y se muestra `empty`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 
 Ejecuciones de GitHub Actions:

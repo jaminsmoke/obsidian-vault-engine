@@ -36,7 +36,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `list`
 - **Datos verificados**: `comments: [2]` en el issue 5716; misma respuesta que `GITHUB_GET_ISSUE_COMMENTS`, con filtro opcional `since`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Lista los comentarios de un issue. Acepta `since` para traer solo los posteriores a una fecha.
 

@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `form` con evento, cuerpo y PR
 - **Limitaciones**: Escritura: permiso global y confirmación. Los comentarios inline (`comments`) no se exponen en el formulario; usa `body` para la review general. Si `event` es `REQUEST_CHANGES` o `COMMENT`, GitHub requiere un cuerpo.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

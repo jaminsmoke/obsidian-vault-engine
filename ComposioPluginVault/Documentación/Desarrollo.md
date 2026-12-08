@@ -18,7 +18,7 @@ src/
   styles.css              # reexporta estilos; el build empaqueta styles.css
   api/                    # cliente REST Composio
   payload/                # sobre execute + path/colección/formato (compartido)
-  blocks/                 # marcos de documento (fence composio); rename → frames pendiente
+  frames/                 # marcos de documento (fence composio)
     render/ form/ load/
   lib/                    # utilidades compartidas (cifrado, caché, grupos…)
   plugin/                 # ajustes, inline, imágenes, cachés
@@ -35,11 +35,11 @@ src/
 - Clases / tipos en **PascalCase**; funciones y variables en **camelCase**.
 - Tope duro: **800 líneas** por archivo (`eslint` `max-lines`, en *error*; ver [[Documentación/Desarrollo/Backlog/Fichas/Partir los monolitos base.ts y panel.ts e internacionalizar|partir monolitos]]). Cuentan sin líneas en blanco ni comentarios.
 - Exclusiones solo si son inevitables y quedan anotadas en ese ítem.
-- **Excepción de plural:** en `blocks/` los entrypoints públicos son `values.ts` / `collections.ts` (tipos de bloque), mientras `load/` y `render/` usan singular (`value.ts`, `collection.ts`) porque cargan o pintan **una** instancia. No unificar nombres sin un commit dedicado.
+- **Excepción de plural:** en `frames/` los entrypoints públicos son `values.ts` / `collections.ts` (tipos de marco), mientras `load/` y `render/` usan singular (`value.ts`, `collection.ts`) porque cargan o pintan **una** instancia. No unificar nombres sin un commit dedicado.
 
 ### Patrón `this: Host` (módulos extraídos)
 
-Cuando un método de clase se saca a un archivo (`plugin/`, `blocks/load/`, `ui/panel/`), se declara como función con primer parámetro tipado `this: Host` y en la clase se asigna el campo:
+Cuando un método de clase se saca a un archivo (`plugin/`, `frames/load/`, `ui/panel/`), se declara como función con primer parámetro tipado `this: Host` y en la clase se asigna el campo:
 
 ```ts
 // plugin/settings-io.ts
@@ -53,11 +53,11 @@ Así se conserva la API pública (`plugin.loadSettings()`) y el cuerpo puede viv
 
 ### Puntos de entrada actuales
 
-- `src/main.ts` — ciclo de vida, comandos, estado de herramientas/apps y caché de bloques. `ComposioToolsPlugin` sigue siendo la entrada pública.
+- `src/main.ts` — ciclo de vida, comandos, estado de herramientas/apps y caché de marcos. `ComposioToolsPlugin` sigue siendo la entrada pública.
 - `src/plugin/` — lógica sacada de `main.ts`: `settings-io` (cargar/guardar ajustes, clave), `inline-render` (`composio:` en línea), `external-images` (modo seguro de imágenes), `catalog-cache` (caché en disco de tools y apps). Son funciones con `this: ComposioToolsPlugin` que `main.ts` asigna como campos de clase (`loadSettings = loadSettings`), así los métodos públicos no cambian.
 - `src/api/composio.ts` — cliente REST v3.1.
 - `src/ui/` — panel (`ui/panel/` + `panel.ts`), ajustes y modales.
-- `src/blocks/` — marcos de documento (UI del fence `composio`): base + `load/`, `render/`, `form/`, `resolve.ts`. Helpers de datos compartidos en `payload/` ([[Separar payload de tools y frames de documento|P29]]; fase 2 renombrará a frames).
+- `src/frames/` — marcos de documento (UI del fence `composio`): base + `load/`, `render/`, `form/`, `resolve.ts`. Helpers de datos compartidos en `payload/` ([[Separar payload de tools y frames de documento|P29]]).
 - `src/payload/` — sobre de `execute` (`result_type`), path/colección/formato y tabla compartidos con workflows (sin tipar el JSON de cada tool).
 - `src/lib/` — cifrado, caché, grupos, `guards` (`isRecord`, `optionalText`), `posix`, `vault-path`, `default-settings`, `limits` (TTL, esperas y topes `MAX_*`), `timing` (`sleep`), `disk-cache` (JSON en la carpeta del plugin, con gzip opcional; sin importar `obsidian`).
 - `src/workflows/shared/` — extensiones (`.workflow` / `.workpage` / `.base`) y `isValidBaseRef`.
@@ -93,7 +93,7 @@ El plugin está instalado en las dos. La key cifrada se copió con la bóveda; f
 ## Documentación de desarrollo
 
 - [[Documentación/Desarrollo/Backlog/Backlog.base|Backlog]] — tablero único de trabajo. Cada ítem tiene una nota en `Backlog/Fichas/`; al mover la tarjeta se actualiza su estado.
-- `Documentación/Desarrollo/Bloques/` — tipos de bloque, variables y revisión.
-- `Documentación/Desarrollo/Conexiones/` — apps conectadas; cada una guarda su catálogo por familias.
+- `Documentación/Desarrollo/Marcos/` — tipos de marco (alias histórico: Bloques), variables y revisión.
+- `Documentación/Desarrollo/Conexiones/` — apps conectadas; cada una guarda su catálogo por familias. La carpeta Notion `Catálogo/Bloques/` es la familia de tools de Notion, no los marcos del plugin.
 - `Documentación/Desarrollo/images/` — capturas usadas en la documentación.
-- `Paneles/` — páginas funcionales que usan los bloques, fuera de la documentación.
+- `Paneles/` — páginas funcionales que usan los marcos, fuera de la documentación.

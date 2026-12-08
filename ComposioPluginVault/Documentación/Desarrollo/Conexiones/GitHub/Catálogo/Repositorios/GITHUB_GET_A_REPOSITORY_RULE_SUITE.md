@@ -44,7 +44,7 @@ Devuelve la evaluación de rulesets que GitHub hizo sobre un push.
 > [!note] Respuesta verificada
 > Con `jaminsmoke/composio-public` y `rule_suite_id: 5632630261` devuelve `actor_name`, `before_sha`, `after_sha`, `ref` y la hora del push.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

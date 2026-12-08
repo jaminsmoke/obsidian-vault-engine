@@ -44,7 +44,7 @@ Devuelve una variable de entorno con su valor.
 > [!note] Respuesta verificada
 > En el entorno `produccion` con la variable `ENVVAL` devuelve `{ "name": "ENVVAL", "value": "valor-de-prueba", "created_at": "2026-12-07T10:38:15Z" }`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `value` con `is_starred` y `format: boolean`
 - **Limitaciones**: `gist_id` es obligatorio. Devuelve `false` si el gist no está destacado; el valor está en `is_starred`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ## ¿Está destacado?
 

@@ -44,7 +44,7 @@ Devuelve el valor de una variable de Actions del repositorio.
 > [!note] Respuesta verificada
 > En el repositorio de prueba, con `name: TEST`, devuelve `value: "1"`, `name: "TEST"` y las fechas de creación y actualización.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

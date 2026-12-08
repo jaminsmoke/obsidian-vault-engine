@@ -37,7 +37,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `list`
 - **Datos verificados**: 5 cuentas con permiso de asignación en `ComposioHQ/composio`: `aaliya-png`, `abhishekpatil4`, `abir-taheer`, `acsrujan` y `akram-composio`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Lista las cuentas que pueden asignarse a issues en un repositorio.
 

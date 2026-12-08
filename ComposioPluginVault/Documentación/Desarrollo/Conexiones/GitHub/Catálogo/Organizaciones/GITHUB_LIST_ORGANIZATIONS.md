@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `table` con login y descripción
 - **Limitaciones**: La lista va en `details`. El objeto de organización trae `url` de la API; el enlace web se construye con `https://github.com/{{login}}`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ## Tabla
 

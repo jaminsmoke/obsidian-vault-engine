@@ -44,7 +44,7 @@ Lista las versiones por las que ha pasado un ruleset.
 > [!note] Respuesta verificada
 > En el ruleset `28924689` devuelve `{ "details": [{ "actor": { "id": 80690017, "type": "User" }, "updated_at": "2026-12-07T11:02:39.753+01:00", "version_id": 61424275 }] }`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

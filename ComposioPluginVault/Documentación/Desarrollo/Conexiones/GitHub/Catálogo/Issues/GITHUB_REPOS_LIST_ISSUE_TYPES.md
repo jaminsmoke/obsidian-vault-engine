@@ -37,7 +37,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `table`
 - **Datos verificados**: `details: [3]` en `ComposioHQ/composio`: `Task` (amarillo), `Bug` (rojo) y `Feature` (azul), los tres `is_enabled: true`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Lista los tipos de issue definidos en el repositorio, con color y si están activos.
 

@@ -37,7 +37,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `list`
 - **Datos verificados**: `projects: [5]` para `jaminsmoke`: los proyectos 12 (`Hibernation Harness`), 11 (`Personal Bar`), 10 (`PersonalHostel Identity`), 9 (`Personal Comander · Kanban`) y 8 (`Jarvis Skills · Kanban`).
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Lista los proyectos v2 de un usuario con su estado, número y visibilidad.
 

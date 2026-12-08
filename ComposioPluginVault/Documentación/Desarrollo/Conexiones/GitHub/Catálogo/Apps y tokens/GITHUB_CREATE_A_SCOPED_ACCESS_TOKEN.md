@@ -44,7 +44,7 @@ Crea un token de usuario de App limitado a ciertos repositorios y permisos.
 > [!info] Autenticación
 > Exige autenticación **Basic** con el client ID y el client secret de la App, no un token de usuario. Sin esas credenciales la llamada responde 401.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

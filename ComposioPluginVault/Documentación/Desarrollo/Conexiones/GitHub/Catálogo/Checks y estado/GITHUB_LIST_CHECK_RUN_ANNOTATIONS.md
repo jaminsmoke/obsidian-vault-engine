@@ -44,7 +44,7 @@ Lista las anotaciones que una comprobación dejó sobre el código.
 > [!note] Respuesta verificada
 > Con la comprobación `146770186372` de `obsidian-composio-tools` devuelve `details` con anotaciones reales, por ejemplo `annotation_level: "warning"` sobre el aviso de que Node.js 20 está obsoleto.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

@@ -44,7 +44,7 @@ Lista las entregas de un webhook de repositorio.
 > [!note] Respuesta verificada
 > Para el webhook 719668938 de `jaminsmoke/PersonalBar` devuelve `{ "details": [] }`: aún no ha recibido ninguna entrega.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

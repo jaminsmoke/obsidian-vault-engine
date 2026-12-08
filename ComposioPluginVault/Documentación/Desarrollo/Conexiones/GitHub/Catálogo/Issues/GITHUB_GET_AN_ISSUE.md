@@ -37,7 +37,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields`
 - **Datos verificados**: `ComposioHQ/composio#5716`, abierto, 2 comentarios, etiqueta `bug`, `sub_issues_summary.total: 0` y `issue_dependencies_summary.total_blocked_by: 0`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Trae el issue completo: estado, autor, cuerpo, etiquetas y resúmenes de sub-issues y dependencias.
 

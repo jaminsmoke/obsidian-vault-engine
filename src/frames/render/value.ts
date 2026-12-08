@@ -2,10 +2,10 @@ import type { ComposioExecutionResult, ComposioTool } from "../../api/composio";
 import { t } from "../../i18n";
 import { asText, formatScalar, getByPath, renderTemplate, safeHref } from "../helpers";
 import { executionErrorMessage, isExecutionFailed } from "../types";
-import type { BaseComposioBlock } from "../base";
+import type { BaseComposioFrame } from "../base";
 
 export function renderValue(
-  this: BaseComposioBlock,
+  this: BaseComposioFrame,
   tool: ComposioTool,
   result: ComposioExecutionResult,
   at: number,
@@ -107,7 +107,7 @@ export function renderValue(
   this.valueEl.title = `${tool.slug} · ${JSON.stringify(data).slice(0, 500)}`;
 }
 
-export function renderBadge(this: BaseComposioBlock, text: string, raw: string): void {
+export function renderBadge(this: BaseComposioFrame, text: string, raw: string): void {
   if (!this.valueEl) return;
   const badge = this.valueEl.createSpan({
     text,

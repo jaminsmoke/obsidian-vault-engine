@@ -44,7 +44,7 @@ Devuelve el issue padre de un sub-issue, con el objeto del issue en la raíz.
 > [!note] Respuesta verificada
 > En el mismo issue hijo devuelve el issue padre directamente: `number: 1`, `title: "Issue padre"`, `state: "open"`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

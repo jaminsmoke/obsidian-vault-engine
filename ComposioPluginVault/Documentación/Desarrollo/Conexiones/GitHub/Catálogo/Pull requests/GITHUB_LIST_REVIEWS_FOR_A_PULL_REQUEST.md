@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `table` con estado, autor y fecha
 - **Limitaciones**: Solo lee. La respuesta agrupa las reviews en `reviews`; el ejemplo usa un PR público de VS Code con reviews reales. El cuerpo puede contener HTML y markdown.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: table

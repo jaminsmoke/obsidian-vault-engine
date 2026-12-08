@@ -44,7 +44,7 @@ Devuelve la configuración de revisiones obligatorias de una rama protegida.
 > [!note] Respuesta verificada
 > En una rama `main` con un revisor obligatorio devuelve `required_approving_review_count: 1`, `dismiss_stale_reviews: true` y `require_last_push_approval: false`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

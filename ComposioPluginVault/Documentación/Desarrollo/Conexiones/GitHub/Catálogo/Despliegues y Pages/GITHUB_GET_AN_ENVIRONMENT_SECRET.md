@@ -44,7 +44,7 @@ Devuelve los metadatos de un secreto de entorno, nunca su valor.
 > [!note] Respuesta verificada
 > En el entorno `produccion` con el secreto `ENVTEST` devuelve `{ "name": "ENVTEST", "created_at": "2026-12-07T10:38:14Z", "updated_at": "2026-12-07T10:38:14Z" }`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

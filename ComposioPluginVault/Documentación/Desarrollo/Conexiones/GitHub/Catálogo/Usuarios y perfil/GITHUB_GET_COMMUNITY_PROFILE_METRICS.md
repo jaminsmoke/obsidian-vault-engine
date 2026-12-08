@@ -36,7 +36,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields`
 - **Datos verificados**: `obsidian-composio-tools`: salud 42 %, licencia MIT y README presentes; sin código de conducta, contribución ni plantillas de issues/PR.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Mide qué archivos de comunidad tiene el repositorio y su porcentaje de salud.
 

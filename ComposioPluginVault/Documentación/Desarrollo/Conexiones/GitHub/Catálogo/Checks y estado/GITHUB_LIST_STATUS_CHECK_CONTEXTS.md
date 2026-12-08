@@ -44,7 +44,7 @@ Lista los contextos de estado requeridos por la protección de una rama.
 > [!note] Respuesta verificada
 > En `jaminsmoke/PersonalBar` con `main` devuelve `{ "contexts": [] }`: la rama no exige estados.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

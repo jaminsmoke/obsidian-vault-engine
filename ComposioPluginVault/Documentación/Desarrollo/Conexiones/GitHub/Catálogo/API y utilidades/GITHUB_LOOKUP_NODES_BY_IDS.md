@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `list` con los datos de la respuesta
 - **Limitaciones**: Acepta ids globales de cualquier tipo y devuelve el `__typename` de cada uno; los ids inválidos aparecen en `errors`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: list

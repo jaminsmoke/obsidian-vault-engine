@@ -36,7 +36,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields`
 - **Datos verificados**: 4 SKU (Actions linux/windows/storage y Git LFS); importe bruto 1,46 + 1,28 + 3,13 + 0,04 y neto 0.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Resumen agregado por SKU del periodo, con `timePeriod`, `user` y `usageItems`.
 

@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `value` con `format: text` para ver el entero exacto
 - **Limitaciones**: `owner` y `repo` son obligatorios. El conteo no incluye a quienes retiraron su estrella; se muestra como texto para conservar el entero sin separador decimal.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ## Conteo
 

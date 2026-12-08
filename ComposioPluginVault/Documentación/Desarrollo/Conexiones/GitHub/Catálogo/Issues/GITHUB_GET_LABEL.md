@@ -37,7 +37,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields`
 - **Datos verificados**: Etiqueta `bug` de `ComposioHQ/composio`: color `d73a4a`, `default: true`, «Something isn't working», id `6602952271`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Trae una etiqueta del repositorio por su nombre, con color, descripción y si es de las de serie.
 

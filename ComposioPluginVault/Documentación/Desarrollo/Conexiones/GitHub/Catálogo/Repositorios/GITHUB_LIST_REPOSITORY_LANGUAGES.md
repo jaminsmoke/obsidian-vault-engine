@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `value`
 - **Limitaciones**: Es un objeto de lenguaje a número de bytes, no un array.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: value

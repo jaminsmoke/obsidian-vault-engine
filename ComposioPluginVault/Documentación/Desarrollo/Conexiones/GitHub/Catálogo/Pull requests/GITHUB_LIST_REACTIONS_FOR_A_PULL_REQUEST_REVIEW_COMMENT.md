@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `table` con usuario, reacción y fecha
 - **Limitaciones**: Solo lee. La respuesta agrupa las reacciones en `details`; el comentario de ejemplo no tiene ninguna, así que la tabla muestra el estado vacío.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: table

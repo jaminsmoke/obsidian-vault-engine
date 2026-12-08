@@ -44,7 +44,7 @@ Lista las variables de agente de un repositorio.
 > [!note] Respuesta verificada
 > En `jaminsmoke/obsidian-composio-tools` devuelve `{ "total_count": 0, "variables": [] }`: no hay variables de agente.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

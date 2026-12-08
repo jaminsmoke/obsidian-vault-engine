@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields` con estado, autor, fecha y enlace
 - **Limitaciones**: Solo lee. Necesita el `review_id`, que se obtiene con `GITHUB_LIST_REVIEWS_FOR_A_PULL_REQUEST`. El cuerpo completo puede ser muy largo; el ejemplo enlaza a la review.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: fields

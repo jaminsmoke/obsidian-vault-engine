@@ -44,7 +44,7 @@ Lista las claves de despliegue de un repositorio.
 > [!note] Respuesta verificada
 > En `jaminsmoke/PersonalBar` devuelve `{ "deploy_keys": [] }`: el repositorio no tiene claves de despliegue.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

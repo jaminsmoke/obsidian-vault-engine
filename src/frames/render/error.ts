@@ -1,7 +1,7 @@
 import { t } from "../../i18n";
-import type { BaseComposioBlock } from "../base";
+import type { BaseComposioFrame } from "../base";
 
-export function renderError(this: BaseComposioBlock, message: string): void {
+export function renderError(this: BaseComposioFrame, message: string): void {
   if (this.valueEl) {
     this.valueEl.empty();
     this.valueEl.addClass("composio-block-error");

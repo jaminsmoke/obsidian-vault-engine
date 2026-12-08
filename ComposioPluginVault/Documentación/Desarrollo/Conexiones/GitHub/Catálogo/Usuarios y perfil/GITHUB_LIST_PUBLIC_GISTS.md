@@ -36,7 +36,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields`
 - **Datos verificados**: 30 gists públicos de otras cuentas; el primero es de `gnodet`, con 1 archivo y 0 comentarios.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Escaparate global de gists públicos, no del usuario. Se usa para leer un gist ajeno con `GET_GIST`.
 

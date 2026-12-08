@@ -44,7 +44,7 @@ Revoca el token de instalación actual de la App.
 > [!info] Autenticación
 > Requiere un **installation access token** de la App (`ghs_…`), que se obtiene firmando un JWT con la clave privada. El token del plugin no sirve.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: button

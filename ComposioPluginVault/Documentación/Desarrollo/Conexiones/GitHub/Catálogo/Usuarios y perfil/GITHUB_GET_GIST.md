@@ -36,7 +36,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields`
 - **Datos verificados**: `67c8397a…`: «Audit des prompts & skills du PR Gateway forgebot-ui», 1 archivo, 0 comentarios, 1 revisión, `public: true`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Ficha completa de un gist ajeno o propio: descripción, archivos, comentarios e historial.
 

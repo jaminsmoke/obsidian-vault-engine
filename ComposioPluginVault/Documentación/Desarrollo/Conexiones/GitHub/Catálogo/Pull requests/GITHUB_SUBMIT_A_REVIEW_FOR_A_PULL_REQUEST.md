@@ -37,7 +37,7 @@ Parte de [[GitHub]].
 - **Bloques compatibles**: `form`, `button`, `actions`
 - **Limitaciones**: Escritura: permiso global y confirmación. Necesita el `review_id` de una review pendiente; no se puede inventar. `event` es obligatorio y un valor inválido deja la review en `PENDING`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

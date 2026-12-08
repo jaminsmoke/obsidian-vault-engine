@@ -44,7 +44,7 @@ Lista las reacciones que tiene un comentario de commit.
 > [!note] Respuesta verificada
 > Con el comentario `213828426` del repositorio de prueba devuelve `reactions` con `content: "heart"` y el usuario que reaccionó.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

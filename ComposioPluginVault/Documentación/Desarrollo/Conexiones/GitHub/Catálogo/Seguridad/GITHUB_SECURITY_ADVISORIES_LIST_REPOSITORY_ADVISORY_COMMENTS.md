@@ -44,7 +44,7 @@ Lista los comentarios de un aviso de seguridad de repositorio.
 > [!note] Respuesta verificada
 > Con `GHSA-gvqc-mv2v-9hrv` devuelve `{ "details": [] }`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

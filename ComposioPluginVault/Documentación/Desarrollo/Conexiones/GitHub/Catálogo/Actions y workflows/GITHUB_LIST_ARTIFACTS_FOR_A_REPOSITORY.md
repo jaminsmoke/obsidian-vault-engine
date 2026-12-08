@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `table` con las columnas del recurso
 - **Limitaciones**: `Freemings` acumula 7 artefactos `capturas-diff`. El enlace de cada fila apunta a la API y exige autenticación; para una URL firmada usa [[GITHUB_DOWNLOAD_AN_ARTIFACT]].
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: table

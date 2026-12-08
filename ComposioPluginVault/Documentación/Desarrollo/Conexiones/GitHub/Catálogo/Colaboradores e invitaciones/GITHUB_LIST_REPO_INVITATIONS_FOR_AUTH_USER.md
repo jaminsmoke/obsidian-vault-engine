@@ -44,7 +44,7 @@ Lista las invitaciones a repositorios pendientes para la cuenta autenticada.
 > [!note] Respuesta verificada
 > Devuelve `{ "invitations": [] }`: la cuenta no tiene invitaciones pendientes.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `table` con login y descripción
 - **Limitaciones**: No necesita `args`. La lista va en `organizations` e incluye las membresías visibles para el token.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ## Tabla
 

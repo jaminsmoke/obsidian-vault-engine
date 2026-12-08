@@ -37,7 +37,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `table`
 - **Datos verificados**: `root: [5]` para `jaminsmoke`, con los proyectos 12 a 8; el primero es `Hibernation Harness` (`PVT_kwHOBM87Yc4BuNC0`).
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Lista los proyectos del usuario por la API clásica, que sigue devolviendo los v2 en `root`.
 

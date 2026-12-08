@@ -44,7 +44,7 @@ Añade Apps a la lista que puede empujar a una rama protegida.
 > [!info] Autenticación
 > Puede llamarse con un token de usuario con permiso de administración del repositorio, o con un installation token de App con permiso de administración.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

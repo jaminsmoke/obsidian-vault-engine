@@ -44,7 +44,7 @@ Lista las atestaciones de artefactos de una cuenta para un digest.
 > [!note] Respuesta verificada
 > Para `jaminsmoke` con un digest de prueba devuelve `{ "attestations": [] }`: la cuenta no tiene atestaciones.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

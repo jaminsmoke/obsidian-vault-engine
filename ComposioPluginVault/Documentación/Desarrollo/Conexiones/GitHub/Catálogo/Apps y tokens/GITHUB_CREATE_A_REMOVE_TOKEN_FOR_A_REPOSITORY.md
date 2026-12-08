@@ -44,7 +44,7 @@ Genera el token temporal para eliminar un runner autohospedado.
 > [!info] Autenticación
 > Token de usuario con administración del repositorio; el token devuelto caduca en una hora y es de un solo uso previsto.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

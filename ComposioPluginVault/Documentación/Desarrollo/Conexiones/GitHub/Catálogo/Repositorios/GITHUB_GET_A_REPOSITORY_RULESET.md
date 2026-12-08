@@ -44,7 +44,7 @@ Devuelve un ruleset por su id, con reglas, condiciones y actores que se lo salta
 > [!note] Respuesta verificada
 > En un repositorio público de prueba con el ruleset `proteccion-main` (id `28924689`) devuelve `enforcement: "active"`, `rules: [{"type":"deletion"},{"type":"non_fast_forward"}]` y `current_user_can_bypass: "never"`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

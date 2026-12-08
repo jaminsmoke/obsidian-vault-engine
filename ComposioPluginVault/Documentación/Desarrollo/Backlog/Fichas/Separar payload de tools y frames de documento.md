@@ -1,5 +1,5 @@
 ---
-estado: En curso
+estado: Hecho
 prioridad: Alta
 area: Desarrollo
 tipo: Deuda técnica
@@ -16,8 +16,8 @@ cssclasses:
 
 # Separar payload de tools y frames de documento
 
-> [!note] En curso 2026-12-08
-> Principio **Composio-first**. Fases **0a**, **0b** y **1** hechas: módulo `src/payload/`, workflows ya no importan helpers de UI. Pendiente: fase 2 (rename frames) y 3 si hace falta.
+> [!success] Hecho 2026-12-08
+> Principio **Composio-first**. Fases **0a**, **0b**, **1** y **2** cerradas. Fase 3 (renombrar clases CSS `composio-block-*`) descartada: se mantienen como selectores DOM estables.
 
 ## Contexto / Problema
 
@@ -27,7 +27,7 @@ cssclasses:
 ## Por qué importa
 
 > [!warning] Impacto
-> Una capa de payload compartida por notas, workflows y panel; menos duplicación.
+> Una capa de payload compartida por notas, workflows y panel; menos duplicación. Vocabulario claro: payload vs document frames / marcos.
 
 ## Vocabulario
 
@@ -36,8 +36,9 @@ cssclasses:
 | Sobre HTTP/API | `ComposioExecutionResult` + `ComposioResultType` | Respuesta de `execute` |
 | Cuerpo útil | **payload** (`data`) | JSON de la tool; sin tipado de contenido por Composio |
 | Utilidades | `src/payload/` | path, colección, formato, tabla, errores de ejecución |
-| UI en notas | **document frames** (aún en `src/blocks/`) | fence `composio` |
+| UI en notas | **document frames** (`src/frames/`; docs [[Marcos]]) | fence `composio` |
 | Fence YAML | `` ```composio `` | sin cambiar |
+| CSS | `composio-block-*` | selectores estables a propósito |
 
 ## Criterios de aceptación
 
@@ -47,7 +48,8 @@ cssclasses:
 > - [x] Módulo `payload/`; workflows no dependen de UI de frames para path/colección/errores
 > - [x] Fence y comportamiento observables intactos
 > - [x] Tests, build y lint en verde
-> - [ ] Fase 2 — rename `blocks` → frames / docs Marcos
+> - [x] Fase 2 — rename `blocks` → `frames` / docs [[Marcos]] (alias `Bloques`)
+> - [x] CSS `composio-block-*` documentado como estable (sin pase de rename)
 
 ## Plan / Tareas
 
@@ -56,21 +58,22 @@ cssclasses:
 > - [x] Fase 0a — auditoría
 > - [x] Fase 0b — inventario
 > - [x] Fase 1 — extracción `payload/`
-> - [ ] Fase 2 — frames (seguimiento)
-> - [x] Actualizar [[Documentación/Desarrollo|Desarrollo]] y [[Bloques]]
+> - [x] Fase 2 — `src/frames/` + docs Marcos + símbolos `*Frame`
+> - [x] Actualizar [[Documentación/Desarrollo|Desarrollo]] y [[Marcos]]
+> - [x] Fase 3 — **no aplica**: clases CSS se quedan
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [x] Tests pasan (fase 1)
+> - [x] Tests pasan
 > - [x] Build OK
 > - [x] Lint OK
-> - [x] Docs / ficha al día (parcial; fase 2 pendiente)
+> - [x] Docs / ficha al día
 
 ## Documentación / Enlaces
 
 > [!note] Enlaces
-> [[Bloques]] · [[Documentación/Desarrollo/Workflows en Canvas|Workflows en Canvas]] · [[Higiene de src tras monolitos e i18n]] · [[Documentación/Desarrollo|Desarrollo]]
+> [[Marcos]] · [[Documentación/Desarrollo/Workflows en Canvas|Workflows en Canvas]] · [[Higiene de src tras monolitos e i18n]] · [[Documentación/Desarrollo|Desarrollo]]
 > API: [Execute en tool router](https://docs.composio.dev/reference/api-reference/tool-router/postToolRouterSessionBySessionIdExecute)
 
 ## Implementación
@@ -97,11 +100,11 @@ cssclasses:
 > ### Payload (movido a `src/payload/`)
 > path, colección, formato escalar, columnas, tabla DOM, `isExecutionFailed` / `executionErrorMessage` / `executionPayload`, `actionResultValue`.
 >
-> ### Frame (sigue en `src/blocks/`)
-> `base`, `factory`, `values`/`collections`/`actions`, `load/*`, `render/*`, `form/*`, `resolve`, `isWriteTool`, `parseBlockConfig`, `parseInlineArgs`, tipos de config YAML.
+> ### Frame (`src/frames/`)
+> `base`, `factory`, `values`/`collections`/`actions`, `load/*`, `render/*`, `form/*`, `resolve`, `isWriteTool`, `parseFrameConfig`, `parseInlineArgs`, tipos de config YAML.
 >
-> ### Reexports temporales
-> `blocks/helpers` y `blocks/types` / `blocks/table` reexportan payload para no romper imports locales de frames.
+> ### Reexports locales
+> `frames/helpers`, `frames/types` y `frames/table` reexportan payload para imports locales del módulo de marcos.
 
 > [!example]- Extracción payload (1)
 >
@@ -109,6 +112,16 @@ cssclasses:
 > `src/payload/{index,execution,path,collection,format,column,table,action-value}.ts`
 > Workflows, `lib/key-shape`, `lib/settings-mapping`, panel detail, settings → importan `payload/`.
 > `ComposioResultType` en `api/composio.ts`.
+
+> [!example]- Rename frames (2) · 2026-12-08
 >
-> ### Pendiente
-> Fase 2: rename carpeta + docs a marcos / document frames.
+> ### Código
+> `src/blocks/` → `src/frames/`; `test/blocks.test.ts` → `test/frames.test.ts`.
+> Símbolos: `BaseComposioFrame`, `ComposioFrameConfig`, `createComposioFrame`, `ValuesFrame` / `CollectionsFrame` / `ActionsFrame`, `parseFrameConfig`.
+>
+> ### Docs
+> `Documentación/Desarrollo/Bloques/` → `…/Marcos/` con aliases `Bloques` / `Revisión de bloques`.
+> Notion `Catálogo/Bloques/` intacto (familia de tools de Notion).
+>
+> ### CSS
+> Prefijo `composio-block-*` conservado a propósito (DOM / temas / notas). Comentario en `src/frames/styles.css`.

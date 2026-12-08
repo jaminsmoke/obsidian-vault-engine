@@ -37,7 +37,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields`
 - **Datos verificados**: Item `325729630` del proyecto 12: el issue #1 «Definir el esquema formal de `.hhproject`», con `content_type: Issue` y sus valores de campo.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Trae un item concreto de un proyecto v2 de usuario, con contenido, campos y fechas.
 

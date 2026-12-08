@@ -1,15 +1,18 @@
 ---
 tags:
   - composio
+  - marcos
   - bloques
+aliases:
+  - Revisión de bloques
 ---
 
-# 🔎 Revisión de bloques
+# 🔎 Revisión de marcos
 
-Parte de [[Bloques]].
+Parte de [[Marcos]].
 
 > [!success] Estado: sin tareas abiertas
-> Revisión contra `src/blocks/base.ts`, `values.ts`, `collections.ts`, `actions.ts` y `factory.ts` el 6 de diciembre de 2026. Los nueve tipos, el inline y las variables están implementados y documentados; los ejemplos viven en las fichas de [[Conexiones]].
+> Revisión contra `src/frames/base.ts`, `values.ts`, `collections.ts`, `actions.ts` y `factory.ts` el 6 de diciembre de 2026. Los nueve tipos, el inline y las variables están implementados y documentados; los ejemplos viven en las fichas de [[Conexiones]].
 
 ## Estado por tipo
 
@@ -18,7 +21,7 @@ Parte de [[Bloques]].
 | `value` | [[Valores]] | ✅ Formatos, imagen, badge, enlace, JSON, `plain`, `args` y refresco |
 | `fields` | [[Campos]] | ✅ Varios campos por llamada, `template`, `relative` e imagen |
 | `list` | [[Listas]] | ✅ Plantilla, subtítulo, enlace, límite, lista vacía y paginación |
-| `table` | [[Tablas]] | ✅ Columnas, formatos, enlaces, booleanos y paginación con controles |
+| `table` | [[Tablas]] | ✅ Columnas, formatos, enlaces, booleanos y paginación |
 | `chart` | [[Gráficos]] | ✅ Barras y línea, `labelPath`/`valuePath` |
 | `timeline` | [[Cronologías]] | ✅ Fecha relativa, subtítulo y enlace |
 | `button` | [[Botones]] | ✅ Lectura/escritura, confirmación, `insert`, `id`, `idPath` y copiar |
@@ -42,7 +45,7 @@ La variante [[Inline]] se pinta en Live Preview y lectura, con `args.*`.
 - [[Formularios]]: `optionsFrom` con `pages`/`pageParam`, páginas incompletas, deduplicación y caché por página.
 - [[Variables]]: `args`, frontmatter, fecha, selección, variable desconocida y `value:id`.
 - [[Refresco y caché]]: modo `open` por defecto, alcance de `refresh`, `interval` con `ttl: 0`, `manual` con `ttl` y caché en memoria.
-- [[Conexiones]]: cada ficha es un ejemplo completo con tools, bloques compatibles y limitaciones; GitHub queda cubierto de Usuario a Actividad, incluido [[GITHUB_CREATE_AN_ISSUE_COMMENT|Comentario]].
+- [[Conexiones]]: cada ficha es un ejemplo completo con tools, marcos compatibles y limitaciones; GitHub queda cubierto de Usuario a Actividad, incluido [[GITHUB_CREATE_AN_ISSUE_COMMENT|Comentario]].
 
 ## Verificación
 
@@ -52,20 +55,20 @@ Comprobado en Obsidian, no solo en compilación:
 - `chart`: barras con valores reales y cifras formateadas.
 - `timeline`: commits con enlace, fecha relativa y autor en una línea.
 - Copiar: aviso «Resultado copiado.» y JSON en el portapapeles.
-- Canvas: los nodos de archivo abren [[Revisión de bloques]] y [[Bloques]].
+- Canvas: los nodos de archivo abren [[Revisión de marcos]] y [[Marcos]].
 - Las menciones a `` `composio:` `` sin opciones ya no muestran error.
 - Escritura controlada: comentario creado y borrado en un repo privado, con `idPath`; el 404 posterior se pinta como error.
 
 ## Descartados
 
-- **Pestañas/acordeón** para agrupar bloques: añade complejidad de estado sin aportar frente a una nota bien organizada.
+- **Pestañas/acordeón** para agrupar marcos: añade complejidad de estado sin aportar frente a una nota bien organizada.
 - **Base (`.base`)** para esta revisión: exigiría propiedades en cada nota y es una tabla; el roadmap se lee mejor como lista en markdown más el canvas.
 
 ## Limitaciones asumidas
 
 No son tareas pendientes; son decisiones de diseño:
 
-- **Live Preview** solo renderiza los bloques visibles al hacer scroll; los de fuera de pantalla se cargan al hacerse visibles.
+- **Live Preview** solo renderiza los marcos visibles al hacer scroll; los de fuera de pantalla se cargan al hacerse visibles.
 - **Inline** no resuelve variables ni acepta `refresh`/`ttl`; los `args.*` son literales, planos y sin espacios.
 - **`id` en colecciones** guarda el número de elementos; en `value`/`fields`, el texto mostrado. En acciones guarda el JSON completo salvo que uses `idPath`.
 - **Timeline** no reordena: pinta en el orden que devuelve la tool.
@@ -73,5 +76,5 @@ No son tareas pendientes; son decisiones de diseño:
 ## Formato de esta revisión
 
 - Esta nota es la fuente de verdad: buscable, enlazable y versionable en git.
-- `Revisión de bloques.canvas` es el tablero visual del mismo estado: completado, descartados y limitaciones.
+- `Revisión de marcos.canvas` es el tablero visual del mismo estado: completado, descartados y limitaciones.
 - No se usa una Base (`.base`): para un roadmap, la lista en markdown más el canvas es más clara.

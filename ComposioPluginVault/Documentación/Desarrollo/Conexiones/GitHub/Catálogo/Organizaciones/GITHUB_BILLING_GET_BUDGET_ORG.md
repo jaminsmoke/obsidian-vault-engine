@@ -44,7 +44,7 @@ Devuelve el detalle del presupuesto indicado de la organización.
 > [!note] Respuesta verificada
 > En `SiberIA-Solutions`, con el presupuesto `43f949b3-de26-4b3f-8e4f-4f5f541fa2a1`, devuelve `budget_product_sku: "git_lfs"`, `budget_amount: 0`, `prevent_further_usage: true` y los destinatarios de alerta.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

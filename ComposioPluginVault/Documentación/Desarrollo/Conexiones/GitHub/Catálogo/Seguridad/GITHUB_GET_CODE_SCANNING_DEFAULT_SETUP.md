@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields` con los datos principales
 - **Limitaciones**: Devuelve `state: not-configured` cuando el repositorio no usa la configuración por defecto; `languages` es un array y se lee mejor con un bloque `value` de tipo lista.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Configuración por defecto de `jaminsmoke/PersonalBar`:
 

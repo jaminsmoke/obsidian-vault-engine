@@ -44,7 +44,7 @@ Devuelve la invitación pendiente de un usuario en una empresa.
 > [!note] Respuesta verificada
 > Con `enterprise_slug: "jaminsmoke"` y `user_login: "jaminsmoke"` devuelve `{}` sin error, que es la respuesta correcta cuando no hay invitación.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: form

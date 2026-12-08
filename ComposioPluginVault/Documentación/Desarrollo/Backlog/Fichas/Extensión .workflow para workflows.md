@@ -112,7 +112,7 @@ cssclasses:
 > ### Migración
 > - `Workflows/GitHub/Archivados/Flujo.canvas` → `Flujo.workflow`
 > - `Workflows/GitHub/Repositorios sin actividad/Flujo.canvas` → `Flujo.workflow`
-> - No tocado: `Documentación/Desarrollo/Bloques/Revisión de bloques.canvas`
+> - No tocado: `Documentación/Desarrollo/Marcos/Revisión de marcos.canvas`
 >
 > ### Archivos / commits / PR
 > - `src/workflows/canvas/format.ts`

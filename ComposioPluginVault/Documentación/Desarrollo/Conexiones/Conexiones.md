@@ -6,7 +6,7 @@ tags:
 # 🔌 Conexiones
 
 > [!summary] Apps conectadas y sus tools
-> Cada ficha es un ejemplo completo con una tool real y los [[Bloques]] que la usan. No hay un recetario genérico: el ejemplo vive en su ficha.
+> Cada ficha es un ejemplo completo con una tool real y los [[Marcos]] que la usan. No hay un recetario genérico: el ejemplo vive en su ficha.
 
 ## Conexiones
 
@@ -45,7 +45,7 @@ tags:
 
 1. **Ficha**: tool, familia, bloques compatibles, recomendado y limitaciones.
 2. **Ejemplo**: uno o varios bloques reales con esa tool.
-3. La implementación de cada bloque vive en [[Bloques]]; aquí solo cambia la tool y sus `args`.
+3. La implementación de cada marco vive en [[Marcos]]; aquí solo cambia la tool y sus `args`.
 
 ## Reglas de uso
 

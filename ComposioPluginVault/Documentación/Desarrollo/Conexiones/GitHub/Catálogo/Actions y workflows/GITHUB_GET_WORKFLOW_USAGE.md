@@ -38,7 +38,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `value` con el dato principal
 - **Limitaciones**: El workflow `CI` solo ejecuta jobs Ubuntu, pero su `billable` llega vacío porque el consumo de los repositorios públicos no se factura; con tráfico facturable aparecen las claves por sistema.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: value

@@ -37,7 +37,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `timeline`
 - **Datos verificados**: `details: [1]` en el issue 5716: un evento `labeled` con la etiqueta `bug`, el 2026-12-04, de `github-actions[bot]`.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Lista el historial de eventos de un issue. No incluye comentarios; para eso están las tools de comentarios.
 

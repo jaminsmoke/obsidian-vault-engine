@@ -43,7 +43,7 @@ Parte de [[GitHub]].
 
 Obtiene la ficha pública de una GitHub App por su slug: identidad, propietario, URLs, permisos y eventos suscritos.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 ```composio
 type: fields

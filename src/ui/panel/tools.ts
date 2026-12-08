@@ -1,6 +1,6 @@
 import { SearchComponent, setIcon } from "obsidian";
 import type { ComposioTool } from "../../api/composio";
-import { isWriteTool } from "../../blocks/helpers";
+import { isWriteTool } from "../../frames/helpers";
 import { t } from "../../i18n";
 import { isSupported, isVerified, lookupEntry } from "../../lib/catalog";
 import { functionalGroup, functionalGroupRank } from "../../lib/tool-groups";

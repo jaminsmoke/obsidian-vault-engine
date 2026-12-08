@@ -36,7 +36,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `fields`
 - **Datos verificados**: 1 clave ed25519 (id 125765722), creada 2025-06-29 y usada por última vez 2026-05-31.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Claves SSH públicas del usuario. Es la vía que sí funciona para leer claves de esta cuenta, frente a los endpoints `/user/keys`.
 

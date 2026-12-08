@@ -37,7 +37,7 @@ Parte de [[GitHub]].
 - **Recomendado**: `timeline`
 - **Datos verificados**: `events: [3]` en el issue 5716: `labeled` (2026-12-04) y dos `commented` (2026-12-05), cada uno con el id del comentario.
 
-Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Bloques/`; aquí solo cambia la tool y sus argumentos.
+Los ejemplos de abajo usan los [[Bloques]] documentados en `Documentación/Desarrollo/Marcos/`; aquí solo cambia la tool y sus argumentos.
 
 Lista la cronología completa del issue, incluidos los comentarios, con fechas y autores. Es la vista más fiel al historial.
 
