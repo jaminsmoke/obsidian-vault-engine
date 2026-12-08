@@ -1,6 +1,7 @@
 import { setIcon, type Plugin } from "obsidian";
 import type ComposioToolsPlugin from "../../main";
 import {
+  openCreateWorkflowModal,
   openCreateWorkspaceModal,
   openRootCreateChooser,
 } from "./commands";
@@ -52,11 +53,17 @@ function paintExplorer(plugin: ComposioToolsPlugin): void {
       const label = workspaceTreeLabel(role);
       if (tag.textContent !== label) tag.setText(label);
 
-      const wantsAdd = active && (role === "root" || role === "family");
+      const wantsAdd = active && (role === "root" || role === "family" || role === "workspace");
       if (!wantsAdd) {
         existingAddEl?.remove();
         continue;
       }
+
+      const addLabel = role === "root"
+        ? "Añadir family o workspace"
+        : role === "family"
+          ? "Añadir workspace"
+          : "Añadir workflow";
 
       let add = existingAddEl;
       if (!add) {
@@ -64,20 +71,29 @@ function paintExplorer(plugin: ComposioToolsPlugin): void {
           cls: ADD_CLASS,
           attr: {
             type: "button",
-            "aria-label": role === "root" ? "Añadir family o workspace" : "Añadir workspace",
-            title: role === "root" ? "Añadir family o workspace" : "Añadir workspace",
+            "aria-label": addLabel,
+            title: addLabel,
           },
         });
         setIcon(add, "plus");
         add.addEventListener("click", (event) => {
           event.preventDefault();
           event.stopPropagation();
-          if (role === "root") openRootCreateChooser(plugin);
-          else {
-            const name = path.includes("/") ? path.slice(path.lastIndexOf("/") + 1) : path;
+          const currentRole = node.getAttribute(ROLE_ATTR);
+          const currentPath = node.getAttribute("data-path") ?? "";
+          if (currentRole === "root") openRootCreateChooser(plugin);
+          else if (currentRole === "family") {
+            const name = currentPath.includes("/")
+              ? currentPath.slice(currentPath.lastIndexOf("/") + 1)
+              : currentPath;
             openCreateWorkspaceModal(plugin, name);
+          } else if (currentRole === "workspace") {
+            openCreateWorkflowModal(plugin, currentPath);
           }
         });
+      } else {
+        add.setAttribute("aria-label", addLabel);
+        add.setAttribute("title", addLabel);
       }
     }
   }

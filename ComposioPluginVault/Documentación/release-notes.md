@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.24
+
+- **«+» en el workspace.** Desde el explorador (y el comando *Crear workflow en el workspace activo…*) se añade un `.workflow` mínimo al paquete. No crea Base ni work page; el manifiesto solo cambia el primario si el archivo apuntado no existe. Los datos siguen en `.base` nativo cuando haga falta publicar.
+
 ## 0.5.23
 
 - **Activación de Workspaces.** Ajuste *Usar Workspaces* (requiere Project API key): al activar crea `Workspaces/`; al desactivar deja la carpeta y deja de usarla como raíz (sin locator, publicación ni creación). Botón «+» en la raíz (family o workspace) y en cada family; mínimo de paquete = `workspace.json` + `Flujo.workflow`.

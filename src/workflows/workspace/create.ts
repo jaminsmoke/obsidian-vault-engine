@@ -4,11 +4,22 @@ import {
   WORKSPACE_FORMAT_VERSION,
   WORKSPACE_MANIFEST_NAME,
   WORKSPACES_ROOT,
+  parseWorkspaceManifest,
   serializeWorkspaceManifest,
 } from "./format";
-import { canUseWorkspaces, slugifyWorkspaceName } from "./gates";
+import {
+  canUseWorkspaces,
+  slugifyWorkspaceName,
+  workflowFileFromTitle,
+  workflowIdForFile,
+} from "./gates";
 
-export { canUseWorkspaces, slugifyWorkspaceName };
+export {
+  canUseWorkspaces,
+  slugifyWorkspaceName,
+  workflowFileFromTitle,
+  workflowIdForFile,
+};
 
 export async function ensureWorkspacesRoot(app: App): Promise<string> {
   const path = normalizePath(WORKSPACES_ROOT);
@@ -108,4 +119,49 @@ export async function createWorkspacePackage(
 export async function openCreatedWorkflow(app: App, workflowPath: string): Promise<void> {
   const file = app.vault.getAbstractFileByPath(workflowPath);
   if (file instanceof TFile) await app.workspace.getLeaf(true).openFile(file);
+}
+
+/**
+ * Añade un `.workflow` mínimo dentro de un workspace existente.
+ * Solo reescribe `workspace.json` → `workflow` si el primario apuntado no existe.
+ */
+export async function createWorkspaceWorkflow(
+  app: App,
+  workspaceFolder: string,
+  title: string,
+): Promise<{ workflowPath: string; updatedManifest: boolean }> {
+  const folder = normalizePath(workspaceFolder.trim());
+  if (!folder.startsWith(`${WORKSPACES_ROOT}/`)) {
+    throw new Error("El workflow debe crearse dentro de Workspaces/.");
+  }
+  const manifestPath = normalizePath(`${folder}/${WORKSPACE_MANIFEST_NAME}`);
+  const manifestFile = app.vault.getAbstractFileByPath(manifestPath);
+  if (!(manifestFile instanceof TFile)) {
+    throw new Error(`No hay ${WORKSPACE_MANIFEST_NAME} en ${folder}.`);
+  }
+
+  const manifest = parseWorkspaceManifest(await app.vault.read(manifestFile));
+  const workflowFile = workflowFileFromTitle(title);
+  const workflowPath = normalizePath(`${folder}/${workflowFile}`);
+  if (app.vault.getAbstractFileByPath(workflowPath)) {
+    throw new Error(`Ya existe ${workflowPath}.`);
+  }
+
+  const primaryPath = normalizePath(`${folder}/${manifest.workflow}`);
+  const primaryExists = Boolean(app.vault.getAbstractFileByPath(primaryPath));
+  const isPrimary = !primaryExists;
+  const workflowId = workflowIdForFile(manifest.id, workflowFile, isPrimary);
+
+  await app.vault.create(workflowPath, minimalWorkflow(workflowId));
+
+  let updatedManifest = false;
+  if (isPrimary) {
+    await app.vault.modify(
+      manifestFile,
+      serializeWorkspaceManifest({ ...manifest, workflow: workflowFile }),
+    );
+    updatedManifest = true;
+  }
+
+  return { workflowPath, updatedManifest };
 }

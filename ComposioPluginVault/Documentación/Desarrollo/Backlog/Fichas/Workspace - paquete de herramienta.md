@@ -23,7 +23,7 @@ cssclasses:
 > [!note] Cierre 2026-12-08
 > Contrato entregado: raíz `Workspaces/`, *family* opcional, `workspace.json`, etiquetas en el tree (`workspaces` / `family` / `workspace`), comando **Crear workspace…**, Base `.base` nativa. Ejemplo limpio: `Workspaces/Ejemplo/` (mínimo: manifiesto + `Flujo.workflow`).
 >
-> Seguimiento: [[Workspace - activación y creación desde el árbol]] (Hecho 0.5.23) · [[Workspace - contenido progresivo desde el árbol]] (Por hacer).
+> Seguimiento: [[Workspace - activación y creación desde el árbol]] (Hecho 0.5.23) · [[Workspace - contenido progresivo desde el árbol]] (Hecho 0.5.24).
 
 ## Contexto / Problema
 
