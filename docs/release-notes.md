@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.39
+
+- **Reorganización en torno a Workspaces (P45).** `src/workflows` desaparece: familias, paquetes, workflows y work pages pasan a `src/workspaces/{families,packages,workflows,workpages}`. La lógica de familia sale del manifiesto a su propio módulo y los fixtures quedan en `src/workspaces/fixtures`. Sin cambios de comportamiento; 575 tests, build y lint en verde.
+
 ## 0.5.38
 
 - **Carga, caché y render cubiertos (P43–P44).** 9 tests hermanos nuevos para `frames/load`, `plugin/catalog-cache`, `plugin/inline-render`, paginación de tablas, ventanas de listas, coordenadas de gráficos, campos y validación de formularios. Total: 69 archivos, 571 casos. Pequeñas extracciones (`tableWindow`, `collectionWindow`, `lineCoordinates`, `barPercent`, `fieldDisplay`, `formFieldValue`) separan datos de DOM sin cambiar la interfaz.

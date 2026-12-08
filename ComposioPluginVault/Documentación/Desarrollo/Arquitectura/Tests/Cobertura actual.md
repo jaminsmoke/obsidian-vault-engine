@@ -249,6 +249,7 @@ tags:
 > - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de UI y frames|P42]] — auditoría de `ui/`, `frames/`, `plugin/` y `workflows/ui/` · Hecho.
 > - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de carga y caché|P43]] — `frames/load/*`, `plugin/catalog-cache` y `plugin/inline-render` · Hecho.
 > - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de render y formularios|P44]] — `frames/render/*` y `frames/form/form` · Hecho.
+> - [[Documentación/Desarrollo/Backlog/Fichas/Reorganizar src en torno a Workspaces|P45]] — reestructuración de `src/` en torno a Workspaces · Hecho.
 
 ## Mantenimiento
 

@@ -1,11 +1,12 @@
 ---
-estado: En curso
+estado: Hecho
 prioridad: Media
 area: Desarrollo
 tipo: Deuda técnica
 esfuerzo: L
 orden: 385
 creado: 2026-12-08
+cerrado: 2026-12-08
 depende_de: []
 propuesta: P45
 origen: src/workflows mezcla paquetes del vault (workspace/familia/work page) con el runtime del motor
@@ -120,7 +121,7 @@ cssclasses:
 > - [x] Build y lint en verde.
 > - [x] `git status` sin archivos huérfanos.
 > - [x] Sin imports rotos ni rutas de fixture antiguas.
-> - [ ] Release publicada.
+> - [x] Release 0.5.39 publicada.
 
 ## Decisiones abiertas
 
@@ -139,7 +140,7 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Implementación 2026-12-08 (pendiente de release)
+> [!example]- Implementación 2026-12-08 (cierre 0.5.39)
 >
 > ### Resumen
 > `src/workflows/` desaparece y el dominio pasa a `src/workspaces/`. Las familias ganan módulo propio y los paquetes, work pages y runtime quedan separados. Sin cambios de comportamiento.
