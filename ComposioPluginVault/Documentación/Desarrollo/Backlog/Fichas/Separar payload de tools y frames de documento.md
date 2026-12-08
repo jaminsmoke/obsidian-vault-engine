@@ -36,7 +36,7 @@ cssclasses:
 | Sobre HTTP/API | `ComposioExecutionResult` + `ComposioResultType` | Respuesta de `execute` |
 | Cuerpo útil | **payload** (`data`) | JSON de la tool; sin tipado de contenido por Composio |
 | Utilidades | `src/payload/` | path, colección, formato, tabla, errores de ejecución |
-| UI en notas | **document frames** (`src/frames/`; docs [[Marcos]]) | fence `composio` |
+| UI en notas | **document frames** (`src/modules/documents/frames/`; docs [[Marcos]]) | fence `composio` |
 | Fence YAML | `` ```composio `` | sin cambiar |
 | CSS | `composio-block-*` | selectores estables a propósito |
 
@@ -58,7 +58,7 @@ cssclasses:
 > - [x] Fase 0a — auditoría
 > - [x] Fase 0b — inventario
 > - [x] Fase 1 — extracción `payload/`
-> - [x] Fase 2 — `src/frames/` + docs Marcos + símbolos `*Frame`
+> - [x] Fase 2 — `src/modules/documents/frames/` + docs Marcos + símbolos `*Frame`
 > - [x] Actualizar [[Documentación/Desarrollo|Desarrollo]] y [[Marcos]]
 > - [x] Fase 3 — **no aplica**: clases CSS se quedan
 
@@ -100,7 +100,7 @@ cssclasses:
 > ### Payload (movido a `src/payload/`)
 > path, colección, formato escalar, columnas, tabla DOM, `isExecutionFailed` / `executionErrorMessage` / `executionPayload`, `actionResultValue`.
 >
-> ### Frame (`src/frames/`)
+> ### Frame (`src/modules/documents/frames/`)
 > `base`, `factory`, `values`/`collections`/`actions`, `load/*`, `render/*`, `form/*`, `resolve`, `isWriteTool`, `parseFrameConfig`, `parseInlineArgs`, tipos de config YAML.
 >
 > ### Reexports locales
@@ -116,7 +116,7 @@ cssclasses:
 > [!example]- Rename frames (2) · 2026-12-08
 >
 > ### Código
-> `src/blocks/` → `src/frames/`; `test/blocks.test.ts` → `test/frames.test.ts`.
+> `src/blocks/` → `src/modules/documents/frames/`; `test/blocks.test.ts` → `test/frames.test.ts`.
 > Símbolos: `BaseComposioFrame`, `ComposioFrameConfig`, `createComposioFrame`, `ValuesFrame` / `CollectionsFrame` / `ActionsFrame`, `parseFrameConfig`.
 >
 > ### Docs
@@ -124,4 +124,4 @@ cssclasses:
 > Notion `Catálogo/Bloques/` intacto (familia de tools de Notion).
 >
 > ### CSS
-> Prefijo `composio-block-*` conservado a propósito (DOM / temas / notas). Comentario en `src/frames/styles.css`.
+> Prefijo `composio-block-*` conservado a propósito (DOM / temas / notas). Comentario en `src/modules/documents/frames/styles.css`.

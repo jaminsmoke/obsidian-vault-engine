@@ -27,7 +27,7 @@ tags:
 
 - [[Issues de GitHub]] — panel de trabajo con issues de un repositorio.
 - [[Workspaces/GitHub/Repositories List/Repositories List.workpage|Repositories List]] — ejemplo canónico GitHub (workflow + work page).
-- [[Paneles/Repositorios sin actividad|Panel legado `view`]] — referencia del bloque `composio-workflow` (el demo con umbral vive en `src/workspaces/workflows/fixtures/workflows/`).
+- [[Paneles/Repositorios sin actividad|Panel legado `view`]] — referencia del bloque `composio-workflow` (el demo con umbral vive en `src/modules/workspaces/workflows/fixtures/workflows/`).
 - [[Documentación/Desarrollo/Workflows en Canvas|Workflows en Canvas]] — nodos, Workspaces y paneles.
 
 ## Repositorio

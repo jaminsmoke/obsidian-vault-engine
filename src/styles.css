@@ -1,5 +1,5 @@
 @import "./ui/styles/view.css";
-@import "./ui/styles/document-bar.css";
+@import "./modules/documents/styles/document-bar.css";
 @import "./ui/styles/settings.css";
-@import "./frames/styles.css";
-@import "./workspaces/workflows/ui/styles.css";
+@import "./modules/documents/frames/styles.css";
+@import "./modules/workspaces/workflows/ui/styles.css";

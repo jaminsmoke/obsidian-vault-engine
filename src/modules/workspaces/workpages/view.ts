@@ -1,0 +1,236 @@
+import {
+  MarkdownRenderChild,
+  MarkdownRenderer,
+  TextFileView,
+  type MarkdownPostProcessorContext,
+  type WorkspaceLeaf,
+} from "obsidian";
+import { t } from "../../../i18n";
+import { errorMessage } from "../../../lib/errors";
+import type ComposioToolsPlugin from "../../../main";
+import { WorkflowCard } from "../workflows/ui/card";
+import {
+  detectWorkpageKind,
+  parseWorkpageDocument,
+  stripMarkdownFrontmatter,
+  workpageFileExtensions,
+  workpageRefToPanelSource,
+  type WorkpageDocument,
+} from "./format";
+
+export { workpageFileExtensions };
+
+export const WORKPAGE_VIEW_TYPE = "composio-workpage";
+
+/**
+ * Vista de work page: `.workpage` puede ser JSON (protocolo) o Markdown
+ * (texto + bloques `composio` / `composio-workflow` vía el render de Obsidian).
+ */
+export class WorkpageView extends TextFileView {
+  private rootEl: HTMLElement | null = null;
+  private cards: MarkdownRenderChild[] = [];
+  private renderToken = 0;
+
+  constructor(
+    leaf: WorkspaceLeaf,
+    private readonly plugin: ComposioToolsPlugin,
+  ) {
+    super(leaf);
+  }
+
+  getViewType(): string {
+    return WORKPAGE_VIEW_TYPE;
+  }
+
+  getDisplayText(): string {
+    return this.file?.basename ?? "Work page";
+  }
+
+  getIcon(): string {
+    return "layout-dashboard";
+  }
+
+  async onOpen(): Promise<void> {
+    this.contentEl.empty();
+    this.contentEl.addClass("composio-workpage-view");
+    this.rootEl = this.contentEl.createDiv({ cls: "composio-workpage-root" });
+    void this.render();
+  }
+
+  async onClose(): Promise<void> {
+    this.clearCards();
+    this.rootEl = null;
+  }
+
+  setViewData(data: string, _clear: boolean): void {
+    this.data = data;
+    void this.render();
+  }
+
+  getViewData(): string {
+    return this.data;
+  }
+
+  clear(): void {
+    this.data = "";
+    this.clearCards();
+    this.rootEl?.empty();
+  }
+
+  private clearCards(): void {
+    for (const card of this.cards) this.removeChild(card);
+    this.cards = [];
+  }
+
+  private panelContext(): MarkdownPostProcessorContext {
+    const path = this.file?.path ?? "";
+    const ctx: Pick<MarkdownPostProcessorContext, "docId" | "sourcePath" | "frontmatter" | "addChild" | "getSectionInfo"> = {
+      docId: path,
+      sourcePath: path,
+      frontmatter: {},
+      addChild: (child) => {
+        this.addChild(child);
+      },
+      getSectionInfo: () => null,
+    };
+    return ctx;
+  }
+
+  private bannerUrl(path: string): string | undefined {
+    const file = this.app.vault.getFileByPath(path);
+    return file ? this.app.vault.getResourcePath(file) : undefined;
+  }
+
+  private async render(): Promise<void> {
+    if (!this.rootEl) return;
+    const token = ++this.renderToken;
+    this.clearCards();
+    this.rootEl.empty();
+
+    const kind = detectWorkpageKind(this.data || "");
+    this.rootEl.setAttr("data-workpage-kind", kind);
+
+    if (kind === "markdown") {
+      await this.renderMarkdown(token);
+      return;
+    }
+    this.renderJson();
+  }
+
+  private async renderMarkdown(token: number): Promise<void> {
+    if (!this.rootEl) return;
+    const badge = this.rootEl.createDiv({ cls: "composio-workpage-format-badge" });
+    badge.setText(t("wp.formatMarkdown"));
+    const host = this.rootEl.createDiv({ cls: "composio-workpage-markdown markdown-preview-view" });
+    const path = this.file?.path ?? "";
+    try {
+      await MarkdownRenderer.render(
+        this.app,
+        stripMarkdownFrontmatter(this.data || ""),
+        host,
+        path,
+        this,
+      );
+    } catch (error) {
+      if (token !== this.renderToken) return;
+      host.empty();
+      host.createDiv({
+        cls: "composio-block-error",
+        text: errorMessage(error),
+      });
+    }
+  }
+
+  private renderJson(): void {
+    if (!this.rootEl) return;
+
+    let document: WorkpageDocument;
+    try {
+      document = parseWorkpageDocument(this.data || "{}");
+    } catch (error) {
+      this.rootEl.createDiv({
+        cls: "composio-block-error",
+        text: errorMessage(error),
+      });
+      return;
+    }
+
+    this.rootEl.createDiv({
+      cls: "composio-workpage-format-badge",
+      text: t("wp.formatJson"),
+    });
+
+    const header = this.rootEl.createDiv({ cls: "composio-workpage-header" });
+    if (document.header?.banner) {
+      const url = this.bannerUrl(document.header.banner);
+      if (url) {
+        header.createEl("img", {
+          cls: "composio-workpage-banner",
+          attr: { src: url, alt: "" },
+        });
+      } else {
+        header.createDiv({
+          cls: "composio-workpage-banner-missing",
+          text: t("wp.bannerMissing", { path: document.header.banner }),
+        });
+      }
+    }
+    header.createEl("p", {
+      cls: "composio-workpage-kicker",
+      text: "Work page",
+    });
+    header.createEl("h1", { text: document.title });
+    const lead = document.header?.subtitle ?? document.description;
+    if (lead) {
+      header.createEl("p", {
+        cls: "composio-workpage-description",
+        text: lead,
+      });
+    }
+    if (document.description && document.header?.subtitle) {
+      header.createEl("p", {
+        cls: "composio-workpage-description",
+        text: document.description,
+      });
+    }
+
+    if (document.sections?.length) {
+      const sections = this.rootEl.createDiv({ cls: "composio-workpage-sections" });
+      for (const section of document.sections) {
+        const block = sections.createDiv({ cls: "composio-workpage-section" });
+        block.createEl("h2", { text: section.title });
+        if (section.body) {
+          block.createEl("p", { text: section.body });
+        }
+      }
+    }
+
+    if (!document.workflows.length) {
+      this.rootEl.createDiv({
+        cls: "composio-workpage-empty",
+        text: t("wp.noWorkflows"),
+      });
+      return;
+    }
+
+    const list = this.rootEl.createDiv({ cls: "composio-workpage-workflows" });
+    list.createEl("h2", { text: "Workflows" });
+    const ctx = this.panelContext();
+    for (const ref of document.workflows) {
+      const section = list.createDiv({ cls: "composio-workpage-workflow" });
+      section.createEl("p", {
+        cls: "composio-workpage-workflow-meta",
+        text: `Workflow · ${ref.workflow}`,
+      });
+      const host = section.createDiv();
+      const card = new WorkflowCard(
+        host,
+        this.plugin,
+        ctx,
+        workpageRefToPanelSource(ref),
+      );
+      this.addChild(card);
+      this.cards.push(card);
+    }
+  }
+}

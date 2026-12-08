@@ -19,19 +19,22 @@ src/
   **/*.test.ts            # test hermano del módulo que cubre (SourceSide)
   api/                    # cliente REST Composio
   payload/                # sobre execute + path/colección/formato (compartido)
-  frames/                 # marcos de documento (fence composio)
-    render/ form/ load/
   lib/                    # utilidades compartidas (cifrado, caché, grupos…)
-  plugin/                 # ajustes, inline, imágenes, cachés
+  i18n/                   # es.ts + en.ts + t(); idioma de Obsidian, respaldo en inglés
+  modules/                # capacidades de producto
+    documents/            # marcos, inserción y barra de documento
+      frames/             # render/ form/ load/ + styles
+      document-bar.ts insert-frame-picker.ts insert-frame.ts
+      document-bar-target.ts inline-render.ts styles/
+    workspaces/           # paquetes del vault y runtime
+      families/           # familias de workspaces
+      packages/           # workspace.json, creación, exploración y comandos
+      workflows/          # Canvas, motor, nodos, storage y UI
+        canvas/ engine/ nodes/ storage/ ui/ shared/
+      workpages/          # formato y vista de work pages
+  plugin/                 # ajustes, cachés e imágenes extraídos de main.ts
   ui/
     view/ settings/ styles/
-  workspaces/             # dominio de la bóveda: paquetes y runtime
-    families/             # familias de workspaces
-    packages/             # workspace.json, creación, exploración y comandos
-    workflows/            # Canvas, motor, nodos, storage y UI
-      canvas/ engine/ nodes/ storage/ ui/ shared/
-    workpages/            # formato y vista de work pages
-  i18n/                   # es.ts + en.ts + t(); idioma de Obsidian, respaldo en inglés
 ```
 
 ### Naming y tamaño
@@ -47,7 +50,7 @@ src/
 
 - **SourceSide:** el test vive al lado del archivo que representa, con el mismo nombre y `.test.ts`.
 - **SourceMirror:** el test representa la versión actual del archivo. Si el módulo cambia, su test se actualiza en el mismo commit; no se conserva una expectativa de una versión anterior.
-- Los fixtures van junto al test o en el ancestro común (`src/workspaces/workflows/fixtures/`), nunca en una carpeta raíz de tests.
+- Los fixtures van junto al test o en el ancestro común (`src/modules/workspaces/fixtures/`), nunca en una carpeta raíz de tests.
 - El mapa de cobertura y los huecos pendientes están en [[Documentación/Desarrollo/Arquitectura/Tests/Cobertura actual|Cobertura actual]].
 - Política completa: [[Documentación/Desarrollo/Arquitectura/Tests/Tests|Tests]].
 
@@ -68,17 +71,18 @@ Así se conserva la API pública (`plugin.loadSettings()`) y el cuerpo puede viv
 ### Puntos de entrada actuales
 
 - `src/main.ts` — ciclo de vida, comandos, estado de herramientas/apps y caché de marcos. `ComposioToolsPlugin` sigue siendo la entrada pública.
-- `src/plugin/` — lógica sacada de `main.ts`: `settings-io` (cargar/guardar ajustes, clave), `inline-render` (`composio:` en línea), `external-images` (modo seguro de imágenes), `catalog-cache` (caché en disco de tools y apps). Son funciones con `this: ComposioToolsPlugin` que `main.ts` asigna como campos de clase (`loadSettings = loadSettings`), así los métodos públicos no cambian.
+- `src/plugin/` — lógica sacada de `main.ts`: `settings-io` (cargar/guardar ajustes, clave), `external-images` (modo seguro de imágenes) y `catalog-cache` (caché en disco de tools y apps). Son funciones con `this: ComposioToolsPlugin` que `main.ts` asigna como campos de clase (`loadSettings = loadSettings`), así los métodos públicos no cambian.
 - `src/api/composio.ts` — cliente REST v3.1.
-- `src/ui/` — vista de **Conexiones** en `ui/view/` (entry `view/tab.ts`, `ComposioView` / `ItemView` en el right split; sin barrel), ajustes en `ui/settings/`, `document-bar.ts` (formato + insertar marco en notas `.md`) y modales. Ejecutar/insertar viven en la nota, no en el leaf. La carpeta vault `Paneles/` (bloques workflow) es otro concepto.
-- `src/frames/` — marcos de documento (UI del fence `composio`): base + `load/`, `render/`, `form/`, `resolve.ts`. Helpers de datos compartidos en `payload/` ([[Separar payload de tools y frames de documento|P29]]).
+- `src/ui/` — vista de **Conexiones** en `ui/view/` (entry `view/tab.ts`, `ComposioView` / `ItemView` en el right split; sin barrel), ajustes en `ui/settings/` y modales. Ejecutar/insertar viven en la nota, no en el leaf. La carpeta vault `Paneles/` (bloques workflow) es otro concepto.
+- `src/modules/documents/` — barra de documento, selector e inserción de marcos, detección de notas y `composio:` en línea. Los marcos del fence viven en `documents/frames/`.
+- `src/modules/documents/frames/` — marcos de documento (UI del fence `composio`): base + `load/`, `render/`, `form/`, `resolve.ts`. Helpers de datos compartidos en `payload/` ([[Separar payload de tools y frames de documento|P29]]).
 - `src/payload/` — sobre de `execute` (`result_type`), path/colección/formato y tabla compartidos con workflows (sin tipar el JSON de cada tool).
 - `src/lib/` — cifrado, caché, grupos, `guards` (`isRecord`, `optionalText`), `posix`, `vault-path`, `default-settings`, `limits` (TTL, esperas y topes `MAX_*`), `timing` (`sleep`), `disk-cache` (JSON en la carpeta del plugin, con gzip opcional; sin importar `obsidian`).
-- `src/workspaces/families/` — detección, etiquetas y clasificación de familias bajo `Workspaces/`.
-- `src/workspaces/packages/` — manifiesto `workspace.json`, creación, gates, escaneo, explorador y comandos.
-- `src/workspaces/workflows/shared/` — extensiones (`.workflow` / `.workpage` / `.base`) y `isValidBaseRef`.
-- `src/workspaces/workflows/` — Canvas, motor, nodos, storage y UI del workflow.
-- `src/workspaces/workpages/` — formato y vista de `.workpage`.
+- `src/modules/workspaces/families/` — detección, etiquetas y clasificación de familias bajo `Workspaces/`.
+- `src/modules/workspaces/packages/` — manifiesto `workspace.json`, creación, gates, escaneo, explorador y comandos.
+- `src/modules/workspaces/workflows/shared/` — extensiones (`.workflow` / `.workpage` / `.base`) y `isValidBaseRef`.
+- `src/modules/workspaces/workflows/` — Canvas, motor, nodos, storage y UI del workflow.
+- `src/modules/workspaces/workpages/` — formato y vista de `.workpage`.
 - `src/i18n/` — textos de la interfaz en `es` y `en` (`t("clave", { var })`). Las dos tablas deben tener las mismas claves; en tests se fija el idioma con `withLocale("es", () => …)`.
 - `main.js` — build que carga Obsidian.
 - `src/styles.css` — entradas de estilos de cada sección. El build agrupa los estilos en `styles.css`.

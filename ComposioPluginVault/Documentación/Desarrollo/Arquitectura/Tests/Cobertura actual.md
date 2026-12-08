@@ -23,21 +23,21 @@ tags:
 | Módulo | Test hermano |
 | --- | --- |
 | `src/api/composio.ts` | `src/api/composio.test.ts` |
-| `src/frames/helpers.ts` | `src/frames/helpers.test.ts` |
-| `src/frames/form/values.ts` | `src/frames/form/values.test.ts` |
-| `src/frames/load/collection.ts` | `src/frames/load/collection.test.ts` |
-| `src/frames/load/value.ts` | `src/frames/load/value.test.ts` |
-| `src/frames/render/chart.ts` | `src/frames/render/chart.test.ts` |
-| `src/frames/render/collection.ts` | `src/frames/render/collection.test.ts` |
-| `src/frames/render/error.ts` | `src/frames/render/error.test.ts` |
-| `src/frames/render/fields.ts` | `src/frames/render/fields.test.ts` |
-| `src/frames/render/table.ts` | `src/frames/render/table.test.ts` |
-| `src/frames/render/window.ts` | `src/frames/render/window.test.ts` |
+| `src/modules/documents/frames/helpers.ts` | `src/modules/documents/frames/helpers.test.ts` |
+| `src/modules/documents/frames/form/values.ts` | `src/modules/documents/frames/form/values.test.ts` |
+| `src/modules/documents/frames/load/collection.ts` | `src/modules/documents/frames/load/collection.test.ts` |
+| `src/modules/documents/frames/load/value.ts` | `src/modules/documents/frames/load/value.test.ts` |
+| `src/modules/documents/frames/render/chart.ts` | `src/modules/documents/frames/render/chart.test.ts` |
+| `src/modules/documents/frames/render/collection.ts` | `src/modules/documents/frames/render/collection.test.ts` |
+| `src/modules/documents/frames/render/error.ts` | `src/modules/documents/frames/render/error.test.ts` |
+| `src/modules/documents/frames/render/fields.ts` | `src/modules/documents/frames/render/fields.test.ts` |
+| `src/modules/documents/frames/render/table.ts` | `src/modules/documents/frames/render/table.test.ts` |
+| `src/modules/documents/frames/render/window.ts` | `src/modules/documents/frames/render/window.test.ts` |
 | `src/i18n/index.ts` | `src/i18n/index.test.ts` |
 | `src/lib/catalog.ts` | `src/lib/catalog.test.ts` |
 | `src/lib/default-settings.ts` | `src/lib/default-settings.test.ts` |
 | `src/lib/disk-cache.ts` | `src/lib/disk-cache.test.ts` |
-| `src/lib/document-bar-target.ts` | `src/lib/document-bar-target.test.ts` |
+| `src/modules/documents/document-bar-target.ts` | `src/modules/documents/document-bar-target.test.ts` |
 | `src/lib/errors.ts` | `src/lib/errors.test.ts` |
 | `src/lib/execution-log.ts` | `src/lib/execution-log.test.ts` |
 | `src/lib/execution-policy.ts` | `src/lib/execution-policy.test.ts` |
@@ -67,31 +67,31 @@ tags:
 | `src/plugin/catalog-cache.ts` | `src/plugin/catalog-cache.test.ts` |
 | `src/plugin/disconnect-all.ts` | `src/plugin/disconnect-all.test.ts` |
 | `src/plugin/external-images.ts` | `src/plugin/external-images.test.ts` |
-| `src/plugin/inline-render.ts` | `src/plugin/inline-render.test.ts` |
-| `src/workspaces/workflows/canvas/format.ts` | `src/workspaces/workflows/canvas/format.test.ts` |
-| `src/workspaces/workflows/canvas/graph.ts` | `src/workspaces/workflows/canvas/graph.test.ts` |
-| `src/workspaces/workflows/canvas/placement.ts` | `src/workspaces/workflows/canvas/placement.test.ts` |
-| `src/workspaces/workflows/canvas/rewrite.ts` | `src/workspaces/workflows/canvas/rewrite.test.ts` |
-| `src/workspaces/workflows/engine/inputs.ts` | `src/workspaces/workflows/engine/inputs.test.ts` |
-| `src/workspaces/workflows/engine/calls.ts` | `src/workspaces/workflows/engine/calls.test.ts` |
-| `src/workspaces/workflows/engine/run.ts` | `src/workspaces/workflows/engine/run.test.ts` |
-| `src/workspaces/workflows/engine/trace.ts` | `src/workspaces/workflows/engine/trace.test.ts` |
-| `src/workspaces/workflows/engine/values.ts` | `src/workspaces/workflows/engine/values.test.ts` |
-| `src/workspaces/workflows/nodes/inputs.ts` | `src/workspaces/workflows/nodes/inputs.test.ts` |
-| `src/workspaces/workflows/nodes/library.ts` | `src/workspaces/workflows/nodes/library.test.ts` |
-| `src/workspaces/workflows/nodes/outputs.ts` | `src/workspaces/workflows/nodes/outputs.test.ts` |
-| `src/workspaces/workflows/nodes/parse.ts` | `src/workspaces/workflows/nodes/parse.test.ts` |
-| `src/workspaces/workflows/nodes/read-tools.ts` | `src/workspaces/workflows/nodes/read-tools.test.ts` |
-| `src/workspaces/workflows/shared/base-ref.ts` | `src/workspaces/workflows/shared/base-ref.test.ts` |
-| `src/workspaces/workflows/shared/extensions.ts` | `src/workspaces/workflows/shared/extensions.test.ts` |
-| `src/workspaces/workflows/storage/rows.ts` | `src/workspaces/workflows/storage/rows.test.ts` |
-| `src/workspaces/workflows/storage/swap.ts` | `src/workspaces/workflows/storage/swap.test.ts` |
-| `src/workspaces/workflows/ui/output.ts` | `src/workspaces/workflows/ui/output.test.ts` |
-| `src/workspaces/families/format.ts` | `src/workspaces/families/format.test.ts` |
-| `src/workspaces/workpages/format.ts` | `src/workspaces/workpages/format.test.ts` |
-| `src/workspaces/packages/format.ts` | `src/workspaces/packages/format.test.ts` |
-| `src/workspaces/packages/gates.ts` | `src/workspaces/packages/gates.test.ts` |
-| `src/workspaces/packages/package.ts` | `src/workspaces/packages/package.test.ts` |
+| `src/modules/documents/inline-render.ts` | `src/modules/documents/inline-render.test.ts` |
+| `src/modules/workspaces/workflows/canvas/format.ts` | `src/modules/workspaces/workflows/canvas/format.test.ts` |
+| `src/modules/workspaces/workflows/canvas/graph.ts` | `src/modules/workspaces/workflows/canvas/graph.test.ts` |
+| `src/modules/workspaces/workflows/canvas/placement.ts` | `src/modules/workspaces/workflows/canvas/placement.test.ts` |
+| `src/modules/workspaces/workflows/canvas/rewrite.ts` | `src/modules/workspaces/workflows/canvas/rewrite.test.ts` |
+| `src/modules/workspaces/workflows/engine/inputs.ts` | `src/modules/workspaces/workflows/engine/inputs.test.ts` |
+| `src/modules/workspaces/workflows/engine/calls.ts` | `src/modules/workspaces/workflows/engine/calls.test.ts` |
+| `src/modules/workspaces/workflows/engine/run.ts` | `src/modules/workspaces/workflows/engine/run.test.ts` |
+| `src/modules/workspaces/workflows/engine/trace.ts` | `src/modules/workspaces/workflows/engine/trace.test.ts` |
+| `src/modules/workspaces/workflows/engine/values.ts` | `src/modules/workspaces/workflows/engine/values.test.ts` |
+| `src/modules/workspaces/workflows/nodes/inputs.ts` | `src/modules/workspaces/workflows/nodes/inputs.test.ts` |
+| `src/modules/workspaces/workflows/nodes/library.ts` | `src/modules/workspaces/workflows/nodes/library.test.ts` |
+| `src/modules/workspaces/workflows/nodes/outputs.ts` | `src/modules/workspaces/workflows/nodes/outputs.test.ts` |
+| `src/modules/workspaces/workflows/nodes/parse.ts` | `src/modules/workspaces/workflows/nodes/parse.test.ts` |
+| `src/modules/workspaces/workflows/nodes/read-tools.ts` | `src/modules/workspaces/workflows/nodes/read-tools.test.ts` |
+| `src/modules/workspaces/workflows/shared/base-ref.ts` | `src/modules/workspaces/workflows/shared/base-ref.test.ts` |
+| `src/modules/workspaces/workflows/shared/extensions.ts` | `src/modules/workspaces/workflows/shared/extensions.test.ts` |
+| `src/modules/workspaces/workflows/storage/rows.ts` | `src/modules/workspaces/workflows/storage/rows.test.ts` |
+| `src/modules/workspaces/workflows/storage/swap.ts` | `src/modules/workspaces/workflows/storage/swap.test.ts` |
+| `src/modules/workspaces/workflows/ui/output.ts` | `src/modules/workspaces/workflows/ui/output.test.ts` |
+| `src/modules/workspaces/families/format.ts` | `src/modules/workspaces/families/format.test.ts` |
+| `src/modules/workspaces/workpages/format.ts` | `src/modules/workspaces/workpages/format.test.ts` |
+| `src/modules/workspaces/packages/format.ts` | `src/modules/workspaces/packages/format.test.ts` |
+| `src/modules/workspaces/packages/gates.ts` | `src/modules/workspaces/packages/gates.test.ts` |
+| `src/modules/workspaces/packages/package.ts` | `src/modules/workspaces/packages/package.test.ts` |
 
 ## Cobertura indirecta conocida
 
@@ -100,7 +100,7 @@ tags:
 | `src/i18n/en.ts` | `src/i18n/index.test.ts` (paridad de claves) |
 | `src/i18n/es.ts` | `src/i18n/index.test.ts` (paridad de claves) |
 | `src/payload/path.ts` | `src/payload/collection.test.ts` y tests de `payload/` |
-| `src/workspaces/paths.ts` | tests de `families/format` y `packages/format` |
+| `src/modules/workspaces/paths.ts` | tests de `families/format` y `packages/format` |
 
 ## Sin test hermano
 
@@ -110,7 +110,7 @@ tags:
 **`src/`**
 - `main.ts`
 
-**`src/frames/`**
+**`src/modules/documents/frames/`**
 - `actions.ts`
 - `base.ts`
 - `collections.ts`
@@ -121,21 +121,25 @@ tags:
 - `types.ts`
 - `values.ts`
 
-**`src/frames/form/`**
+**`src/modules/documents/frames/form/`**
 - `actions.ts` — DOM.
 - `form.ts` — DOM; la validación pura vive en `values.ts` y está probada.
 
-**`src/frames/load/`**
+**`src/modules/documents/frames/load/`**
 - (sin pendientes: `collection.ts` y `value.ts` cubiertos en P43)
 
-**`src/frames/render/`**
+**`src/modules/documents/frames/render/`**
 - `list.ts` — DOM; el límite vive en `window.ts` y está probado.
 - `timeline.ts` — DOM; el límite vive en `window.ts` y está probado.
 - `value.ts` — DOM; el formato escalar ya está probado en `payload/format`.
 
+**`src/modules/documents/`**
+- `document-bar.ts` — DOM de Obsidian.
+- `insert-frame-picker.ts` — selector y DOM de Obsidian.
+- `insert-frame.ts` — inserción en la nota; usa `App` y `MarkdownView`.
+
 **`src/lib/`**
 - `gzip.ts`
-- `insert-frame.ts`
 - `timing.ts`
 - `vault-path.ts` — adaptador de Obsidian; revisar en [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de UI y frames|P42]].
 
@@ -147,9 +151,7 @@ tags:
 - `settings-io.ts`
 
 **`src/ui/`**
-- `document-bar.ts`
 - `execution-log-modal.ts`
-- `insert-frame-picker.ts`
 - `modals.ts`
 - `onboarding.ts`
 
@@ -166,23 +168,23 @@ tags:
 - `helpers.ts`
 - `tab.ts`
 
-**`src/workspaces/workflows/canvas/`**
+**`src/modules/workspaces/workflows/canvas/`**
 - `commands.ts`
 - `edit.ts`
 - `insert.ts`
 - `locator.ts`
 - `native.ts`
 
-**`src/workspaces/workflows/engine/`**
+**`src/modules/workspaces/workflows/engine/`**
 - `controller.ts` — depende de `obsidian` y del plugin; revisar en [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de UI y frames|P42]].
 
-**`src/workspaces/workflows/nodes/`**
+**`src/modules/workspaces/workflows/nodes/`**
 - `types.ts` — exento: solo tipos.
 
-**`src/workspaces/workflows/storage/`**
+**`src/modules/workspaces/workflows/storage/`**
 - `vault.ts`
 
-**`src/workspaces/workflows/ui/`**
+**`src/modules/workspaces/workflows/ui/`**
 - `appearance.ts`
 - `base-embed.ts`
 - `card.ts`
@@ -190,10 +192,10 @@ tags:
 - `inspector.ts`
 - `picker.ts`
 
-**`src/workspaces/workpages/`**
+**`src/modules/workspaces/workpages/`**
 - `view.ts`
 
-**`src/workspaces/packages/`**
+**`src/modules/workspaces/packages/`**
 - `commands.ts`
 - `create.ts`
 - `explorer.ts`

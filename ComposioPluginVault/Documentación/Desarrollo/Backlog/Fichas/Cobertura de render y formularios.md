@@ -22,8 +22,8 @@ cssclasses:
 > [!info] Situación actual
 > Quedan sin test hermano los módulos de pintado y el formulario:
 >
-> - `src/frames/render/chart.ts`, `fields.ts`, `list.ts`, `table.ts`, `timeline.ts`, `value.ts`.
-> - `src/frames/form/form.ts` (y `actions.ts`, acoplado a Obsidian).
+> - `src/modules/documents/frames/render/chart.ts`, `fields.ts`, `list.ts`, `table.ts`, `timeline.ts`, `value.ts`.
+> - `src/modules/documents/frames/form/form.ts` (y `actions.ts`, acoplado a Obsidian).
 >
 > Son módulos de DOM: no tiene sentido probar Obsidian, pero sí la parte de datos que deciden (normalizar filas, elegir series, validar formularios, formatear celdas). El mapa está en [[Documentación/Desarrollo/Arquitectura/Tests/Cobertura actual|Cobertura actual]].
 

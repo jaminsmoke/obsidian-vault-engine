@@ -22,10 +22,10 @@ cssclasses:
 > [!info] Situación actual
 > La auditoría de [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de UI y frames|P42]] dejó anotados estos huecos reales:
 >
-> - `src/frames/load/value.ts` — carga de un valor, caché y bloqueo de escritura.
-> - `src/frames/load/collection.ts` — listas, tablas, gráficos, paginación y caché.
+> - `src/modules/documents/frames/load/value.ts` — carga de un valor, caché y bloqueo de escritura.
+> - `src/modules/documents/frames/load/collection.ts` — listas, tablas, gráficos, paginación y caché.
 > - `src/plugin/catalog-cache.ts` — caché en disco de tools y toolkits.
-> - `src/plugin/inline-render.ts` — al menos `parseInlineConfig`; el resto es DOM.
+> - `src/modules/documents/inline-render.ts` — al menos `parseInlineConfig`; el resto es DOM.
 >
 > Todos tienen lógica de decisión que hoy solo se comprueba a mano en Obsidian. El mapa está en [[Documentación/Desarrollo/Arquitectura/Tests/Cobertura actual|Cobertura actual]].
 

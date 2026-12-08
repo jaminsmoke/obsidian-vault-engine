@@ -17,7 +17,7 @@ cssclasses:
 # Política de tests SourceSide y Source Mirror
 
 > [!success] Hecho 2026-12-08
-> Los 34 tests viven ya junto a su módulo (`src/**/*.test.ts`), los fixtures se movieron a `src/workspaces/workflows/fixtures/`, la política es canónica en [[Documentación/Desarrollo/Arquitectura/Tests/Tests|Tests]] y el mapa de huecos está en [[Documentación/Desarrollo/Arquitectura/Tests/Cobertura actual|Cobertura actual]]. `test/` ya no existe.
+> Los 34 tests viven ya junto a su módulo (`src/**/*.test.ts`), los fixtures se movieron a `src/modules/workspaces/workflows/fixtures/`, la política es canónica en [[Documentación/Desarrollo/Arquitectura/Tests/Tests|Tests]] y el mapa de huecos está en [[Documentación/Desarrollo/Arquitectura/Tests/Cobertura actual|Cobertura actual]]. `test/` ya no existe.
 
 ## Contexto / Problema
 
@@ -43,7 +43,7 @@ cssclasses:
 >
 > - **SourceSide:** test hermano, mismo nombre y carpeta que el módulo (`src/lib/errors.ts` → `src/lib/errors.test.ts`).
 > - **SourceMirror:** el test representa la versión actual del módulo; cualquier cambio de comportamiento actualiza su test en el mismo commit.
-> - **Fixtures:** junto al test que los usa o en el ancestro común (`src/workspaces/workflows/fixtures/`), nunca en una carpeta raíz de tests.
+> - **Fixtures:** junto al test que los usa o en el ancestro común (`src/modules/workspaces/workflows/fixtures/`), nunca en una carpeta raíz de tests.
 > - **Cobertura visible:** un inventario con cobertura directa, indirecta y huecos, para ver exactamente qué falta.
 > - **Sin `test/`:** se elimina la carpeta central y no se vuelve a crear.
 
@@ -53,7 +53,7 @@ cssclasses:
 > - [x] Existe una política canónica en `Documentación/Desarrollo/Arquitectura/Tests/`.
 > - [x] Los 34 tests están al lado de su módulo con nombre `*.test.ts`.
 > - [x] Los imports de test apuntan al módulo directo, no al árbol `test/`.
-> - [x] Los fixtures viven bajo `src/workspaces/workflows/fixtures/`.
+> - [x] Los fixtures viven bajo `src/modules/workspaces/workflows/fixtures/`.
 > - [x] No existe la carpeta raíz `test/`.
 > - [x] Hay un inventario con cobertura directa, indirecta y módulos sin test hermano.
 > - [x] `bun test`, `bun run build` y `bun run lint` pasan.
@@ -68,7 +68,7 @@ cssclasses:
 > - [x] Escribir la política SourceSide / SourceMirror y el mapa de cobertura.
 > - [x] Mover cada test a `src/` junto a su módulo primario.
 > - [x] Recalcular imports relativos (`../src/...` → `./...` / `../...`).
-> - [x] Mover fixtures a `src/workspaces/workflows/fixtures/` y corregir rutas de `import.meta.dir`.
+> - [x] Mover fixtures a `src/modules/workspaces/workflows/fixtures/` y corregir rutas de `import.meta.dir`.
 > - [x] Quitar `test/*.ts` de `eslint.config.mjs`; los tests ya entran por `tsconfig`.
 > - [x] Corregir los errores de TypeScript que afloraron al typechequear los tests.
 > - [x] Actualizar enlaces y referencias a `test/fixtures`.
@@ -140,14 +140,14 @@ cssclasses:
 > | `workspace-format.test.ts` | `workflows/workspace/format.test.ts` |
 >
 > ### Fixtures
-> - `test/fixtures/workflows/` → `src/workspaces/workflows/fixtures/workflows/`
-> - `test/fixtures/workpages/` → `src/workspaces/workflows/fixtures/workpages/`
-> - `test/fixtures/workspaces/` → `src/workspaces/workflows/fixtures/workspaces/`
+> - `test/fixtures/workflows/` → `src/modules/workspaces/workflows/fixtures/workflows/`
+> - `test/fixtures/workpages/` → `src/modules/workspaces/workflows/fixtures/workpages/`
+> - `test/fixtures/workspaces/` → `src/modules/workspaces/workflows/fixtures/workspaces/`
 >
 > ### Decisiones y desviaciones
 > - **Tests dentro de `src/`:** el bundle no los incluye porque esbuild entra por `src/main.ts`; el typecheck sí los cubre porque `tsconfig` incluye todo `src/**/*.ts`. Es intencional.
 > - **Test multi-módulo:** se queda junto al módulo que orquesta (`composio.test.ts` cubre cliente + catálogo + snippet; `run.test.ts` cubre motor + llamadas + grafo). Si un test crece sin relación, se parte.
-> - **Fixtures compartidos:** los de workflows viven en `src/workspaces/workflows/fixtures/` porque los usan tests de `canvas/` y `engine/`; no se duplican.
+> - **Fixtures compartidos:** los de workflows viven en `src/modules/workspaces/workflows/fixtures/` porque los usan tests de `canvas/` y `engine/`; no se duplican.
 > - **Sin tests nuevos:** este ítem cambia ubicación y política, no amplía cobertura. Los huecos puros quedan en [[Documentación/Desarrollo/Arquitectura/Tests/Cobertura actual|Cobertura actual]].
 > - **Typecheck destapado:** `composio.test.ts` no incluía los campos nuevos de `ComposioSettings`; `tool-cache.test.ts` accedía a un `payload` posiblemente indefinido. Ambos corregidos.
 >

@@ -23,10 +23,10 @@ cssclasses:
 > La política SourceSide deja exentos, por ahora, los módulos que dependen de Obsidian o del DOM. Pero la lista de “sin test hermano” mezcla huecos reales con exenciones que nunca se han revisado una por una:
 >
 > - `src/ui/**` (vista, ajustes, modales, document bar, onboarding).
-> - `src/frames/render/**`, `src/frames/load/**`, `src/frames/form/**` y la mayoría de `src/frames/*`.
+> - `src/modules/documents/frames/render/**`, `src/modules/documents/frames/load/**`, `src/modules/documents/frames/form/**` y la mayoría de `src/modules/documents/frames/*`.
 > - `src/plugin/**` (caché de catálogo, imágenes externas, ajustes, inline render).
 > - `src/lib/vault-path.ts` (adaptador de `normalizePath` y `Vault`).
-> - `src/workspaces/workflows/ui/**`, `workpage/view.ts` y `storage/vault.ts`.
+> - `src/modules/workspaces/workflows/ui/**`, `workpage/view.ts` y `storage/vault.ts`.
 > - `src/main.ts`.
 >
 > El inventario está en [[Documentación/Desarrollo/Arquitectura/Tests/Cobertura actual|Cobertura actual]], pero no distingue con precisión qué parte es lógica pura extraíble y qué parte es UI que solo se puede probar a mano.

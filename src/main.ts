@@ -7,14 +7,14 @@ import type {
   ComposioTool,
   ComposioToolkitStatus,
 } from "./api/composio";
-import { createComposioFrame } from "./frames/factory";
+import { createComposioFrame } from "./modules/documents/frames/factory";
 import { setLanguageProvider, t } from "./i18n";
-import { createInlineEditorExtension } from "./frames/inline-editor";
+import { createInlineEditorExtension } from "./modules/documents/frames/inline-editor";
 import { ConnectModal } from "./ui/modals";
 import { OnboardingModal } from "./ui/onboarding";
 import { ExecutionLogModal } from "./ui/execution-log-modal";
 import { ExecutionLog } from "./lib/execution-log";
-import { isDocumentBarTarget } from "./lib/document-bar-target";
+import { isDocumentBarTarget } from "./modules/documents/document-bar-target";
 import { errorMessage } from "./lib/errors";
 import {
   CONNECTION_POLL_INTERVAL_MS,
@@ -35,26 +35,26 @@ import {
   persistTools,
 } from "./plugin/catalog-cache";
 import { allowImageHost, mountExternalImage } from "./plugin/external-images";
-import { registerInlinePostProcessor, renderInline } from "./plugin/inline-render";
+import { registerInlinePostProcessor, renderInline } from "./modules/documents/inline-render";
 import { disconnectAllLocal } from "./plugin/disconnect-all";
 import { loadSettings, saveSettings, setProjectApiKey } from "./plugin/settings-io";
-import { registerWorkflowCommands } from "./workspaces/workflows/canvas/commands";
-import { WorkflowController } from "./workspaces/workflows/engine/controller";
-import { WorkflowCard } from "./workspaces/workflows/ui/card";
-import { INSPECTOR_VIEW_TYPE, WorkflowInspectorView } from "./workspaces/workflows/ui/inspector";
+import { registerWorkflowCommands } from "./modules/workspaces/workflows/canvas/commands";
+import { WorkflowController } from "./modules/workspaces/workflows/engine/controller";
+import { WorkflowCard } from "./modules/workspaces/workflows/ui/card";
+import { INSPECTOR_VIEW_TYPE, WorkflowInspectorView } from "./modules/workspaces/workflows/ui/inspector";
 import {
   isWorkflowSourceExtension,
   workflowFileExtensions,
-} from "./workspaces/workflows/canvas/format";
+} from "./modules/workspaces/workflows/canvas/format";
 import {
   WORKPAGE_VIEW_TYPE,
   WorkpageView,
   workpageFileExtensions,
-} from "./workspaces/workpages/view";
-import { registerWorkspaceCommands } from "./workspaces/packages/commands";
-import { registerWorkspaceExplorer } from "./workspaces/packages/explorer";
-import { registerDocumentBar } from "./ui/document-bar";
-import { promptInsertFrame } from "./ui/insert-frame-picker";
+} from "./modules/workspaces/workpages/view";
+import { registerWorkspaceCommands } from "./modules/workspaces/packages/commands";
+import { registerWorkspaceExplorer } from "./modules/workspaces/packages/explorer";
+import { registerDocumentBar } from "./modules/documents/document-bar";
+import { promptInsertFrame } from "./modules/documents/insert-frame-picker";
 import { ComposioView, VIEW_TYPE } from "./ui/view/tab";
 import { ComposioSettingTab } from "./ui/settings/tab";
 

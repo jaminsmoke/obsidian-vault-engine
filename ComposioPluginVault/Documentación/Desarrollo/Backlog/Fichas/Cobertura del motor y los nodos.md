@@ -24,14 +24,14 @@ cssclasses:
 >
 > Sin test hermano quedan:
 >
-> - `src/workspaces/workflows/engine/calls.ts`
-> - `src/workspaces/workflows/engine/controller.ts`
-> - `src/workspaces/workflows/engine/values.ts`
-> - `src/workspaces/workflows/nodes/inputs.ts`
-> - `src/workspaces/workflows/nodes/outputs.ts`
-> - `src/workspaces/workflows/nodes/parse.ts`
-> - `src/workspaces/workflows/nodes/read-tools.ts`
-> - `src/workspaces/workflows/storage/rows.ts`
+> - `src/modules/workspaces/workflows/engine/calls.ts`
+> - `src/modules/workspaces/workflows/engine/controller.ts`
+> - `src/modules/workspaces/workflows/engine/values.ts`
+> - `src/modules/workspaces/workflows/nodes/inputs.ts`
+> - `src/modules/workspaces/workflows/nodes/outputs.ts`
+> - `src/modules/workspaces/workflows/nodes/parse.ts`
+> - `src/modules/workspaces/workflows/nodes/read-tools.ts`
+> - `src/modules/workspaces/workflows/storage/rows.ts`
 >
 > El detalle está en [[Documentación/Desarrollo/Arquitectura/Tests/Cobertura actual|Cobertura actual]].
 
@@ -67,7 +67,7 @@ cssclasses:
 
 > [!abstract] Pasos
 > - [x] Revisar exports y dependencias de `engine/` y `nodes/`.
-> - [x] Escribir `src/workspaces/workflows/engine/values.test.ts` y `calls.test.ts`.
+> - [x] Escribir `src/modules/workspaces/workflows/engine/values.test.ts` y `calls.test.ts`.
 > - [x] Decidir la costura de `controller.ts`: depende de `obsidian` y del plugin; se revisa en P42.
 > - [x] Escribir `nodes/inputs.test.ts`, `outputs.test.ts`, `parse.test.ts` y `read-tools.test.ts`.
 > - [x] Escribir `storage/rows.test.ts`.

@@ -1,5 +1,5 @@
 import type { ComposioTool, JsonSchemaProperty } from "../api/composio";
-import { isWriteTool } from "../frames/helpers";
+import { isWriteTool } from "../modules/documents/frames/helpers";
 import type { CatalogEntry } from "./catalog";
 
 /** Bloques que el panel puede insertar, en orden de preferencia genérico. */

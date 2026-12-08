@@ -66,7 +66,7 @@ cssclasses:
 > [!note] Enlaces
 > - Depende de: [[Document bar mínima en notas md]] (P32)
 > - Siguiente: [[Vista lateral solo Conexiones]]
-> - Código: `src/ui/document-bar.ts`
+> - Código: `src/modules/documents/document-bar.ts`
 
 ## Implementación
 
@@ -95,7 +95,7 @@ cssclasses:
 > | `editor:indent-list` / `unindent-list` | OK |
 >
 > ### Archivos
-> `src/ui/document-bar.ts`, `src/i18n/{es,en}.ts`, `docs/usage.md`, `docs/release-notes.md`.
+> `src/modules/documents/document-bar.ts`, `src/i18n/{es,en}.ts`, `docs/usage.md`, `docs/release-notes.md`.
 >
 > ### Pendiente / seguimiento
 > P36 (vista solo Conexiones).

@@ -39,10 +39,10 @@ cssclasses:
 ## Propuesta
 
 > [!tip] Qué haremos
-> Mover el dominio a `src/workspaces/`, con la jerarquía del vault:
+> Mover el dominio a `src/modules/workspaces/`, con la jerarquía del vault:
 >
 > ```text
-> src/workspaces/
+> src/modules/workspaces/
 >   families/          # detección, etiquetas y clasificación de family
 >     format.ts
 >   packages/          # workspace.json y ciclo del paquete
@@ -58,7 +58,7 @@ cssclasses:
 > - **`workflows/`** es el bloque actual sin `workspace/` ni `workpage/`.
 > - **`workpages/`** sale de `workflows/workpage`.
 >
-> Alternativa B, si se prefiere menos profundidad: dejar `src/workflows/` como runtime y crear `src/workspaces/` solo para familias y paquetes, con `src/workpages/` aparte. Se documenta aquí antes de ejecutar.
+> Alternativa B, si se prefiere menos profundidad: dejar `src/workflows/` como runtime y crear `src/modules/workspaces/` solo para familias y paquetes, con `src/workpages/` aparte. Se documenta aquí antes de ejecutar.
 
 ## Inventario de movimientos
 
@@ -66,16 +66,16 @@ cssclasses:
 >
 > | Origen | Destino |
 > | --- | --- |
-> | `src/workflows/canvas/**` | `src/workspaces/workflows/canvas/**` |
-> | `src/workflows/engine/**` | `src/workspaces/workflows/engine/**` |
-> | `src/workflows/nodes/**` | `src/workspaces/workflows/nodes/**` |
-> | `src/workflows/storage/**` | `src/workspaces/workflows/storage/**` |
-> | `src/workflows/ui/**` | `src/workspaces/workflows/ui/**` |
-> | `src/workflows/shared/**` | `src/workspaces/workflows/shared/**` |
-> | `src/workflows/fixtures/**` | `src/workspaces/fixtures/**` |
-> | `src/workflows/workpage/**` | `src/workspaces/workpages/**` |
-> | `src/workflows/workspace/**` | `src/workspaces/packages/**` |
-> | `workspace/format.ts` (parte familia) | `src/workspaces/families/format.ts` |
+> | `src/workflows/canvas/**` | `src/modules/workspaces/workflows/canvas/**` |
+> | `src/workflows/engine/**` | `src/modules/workspaces/workflows/engine/**` |
+> | `src/workflows/nodes/**` | `src/modules/workspaces/workflows/nodes/**` |
+> | `src/workflows/storage/**` | `src/modules/workspaces/workflows/storage/**` |
+> | `src/workflows/ui/**` | `src/modules/workspaces/workflows/ui/**` |
+> | `src/workflows/shared/**` | `src/modules/workspaces/workflows/shared/**` |
+> | `src/workflows/fixtures/**` | `src/modules/workspaces/fixtures/**` |
+> | `src/workflows/workpage/**` | `src/modules/workspaces/workpages/**` |
+> | `src/workflows/workspace/**` | `src/modules/workspaces/packages/**` |
+> | `workspace/format.ts` (parte familia) | `src/modules/workspaces/families/format.ts` |
 >
 > Tests y fixtures se mueven con su módulo (SourceSide).
 
@@ -86,18 +86,18 @@ cssclasses:
 > - **Fronteras del paquete:** `packages/` importa `../workflows/canvas/format` y `../workpages/format`; `workflows/canvas/locator` importa `../../packages/format` y `../../packages/registry`.
 > - **`main.ts`:** 8 imports de `./workflows/...` pasan a `./workspaces/...`.
 > - **Tests:** las rutas de fixtures y los imports cambian con el módulo; no se reescriben casos.
-> - **Documentación:** `Arquitectura.md`, `Desarrollo.md`, `Tests/Cobertura actual.md` y las fichas que citan `src/workspaces/workflows/...`.
+> - **Documentación:** `Arquitectura.md`, `Desarrollo.md`, `Tests/Cobertura actual.md` y las fichas que citan `src/modules/workspaces/workflows/...`.
 > - **Git:** mover con `git mv` para conservar historial; el diff debe verse como renombrados.
 
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [x] Existe `src/workspaces/` con `families/`, `packages/`, `workflows/` y `workpages/`.
+> - [x] Existe `src/modules/workspaces/` con `families/`, `packages/`, `workflows/` y `workpages/`.
 > - [x] `src/workflows/` ya no existe como carpeta raíz.
 > - [x] `families/format.ts` contiene la lógica de familia separada del manifiesto.
 > - [x] Los 70 tests siguen viviendo junto a su módulo (SourceSide).
-> - [x] Los fixtures viven bajo `src/workspaces/fixtures/`.
-> - [x] `main.ts` importa desde `src/workspaces/`.
+> - [x] Los fixtures viven bajo `src/modules/workspaces/fixtures/`.
+> - [x] `main.ts` importa desde `src/modules/workspaces/`.
 > - [x] `bun test`, `bun run build` y `bun run lint` pasan.
 > - [x] Arquitectura, Desarrollo y Cobertura reflejan la nueva estructura.
 > - [x] Sin cambios de comportamiento del plugin.
@@ -106,7 +106,7 @@ cssclasses:
 
 > [!abstract] Pasos
 > - [x] Confirmar variante A (anidada).
-> - [x] Crear `src/workspaces/` y mover por bloques; Git detecta los renombrados.
+> - [x] Crear `src/modules/workspaces/` y mover por bloques; Git detecta los renombrados.
 > - [x] Extraer `families/format.ts` y ajustar `packages/format.ts`.
 > - [x] Recalcular imports internos, `main.ts`, `ui/` y `styles.css`.
 > - [x] Mover tests y fixtures con su módulo.
@@ -126,7 +126,7 @@ cssclasses:
 ## Decisiones abiertas
 
 > [!question] Resueltas
-> - **Variante A elegida:** todo el dominio bajo `src/workspaces/`, con `workflows/` dentro.
+> - **Variante A elegida:** todo el dominio bajo `src/modules/workspaces/`, con `workflows/` dentro.
 > - **Variante B descartada:** menos profundidad, pero no refleja la bóveda.
 > - **Sin renombres:** se conservan `packages/package.ts` y `workflows/`.
 
@@ -143,12 +143,12 @@ cssclasses:
 > [!example]- Implementación 2026-12-08 (cierre 0.5.39)
 >
 > ### Resumen
-> `src/workflows/` desaparece y el dominio pasa a `src/workspaces/`. Las familias ganan módulo propio y los paquetes, work pages y runtime quedan separados. Sin cambios de comportamiento.
+> `src/workflows/` desaparece y el dominio pasa a `src/modules/workspaces/`. Las familias ganan módulo propio y los paquetes, work pages y runtime quedan separados. Sin cambios de comportamiento.
 >
 > ### Estructura final
 >
 > ```text
-> src/workspaces/
+> src/modules/workspaces/
 >   paths.ts                 # raíz, padre y profundidad bajo Workspaces/
 >   families/format.ts       # detección, etiquetas y clasificación
 >   packages/                # workspace.json, creación, gates, escaneo, explorador y comandos

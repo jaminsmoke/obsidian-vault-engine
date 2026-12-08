@@ -18,7 +18,7 @@ aliases:
 ### SourceSide
 
 - El test de `src/lib/disk-cache.ts` es `src/lib/disk-cache.test.ts`.
-- El test de `src/workspaces/workflows/engine/run.ts` es `src/workspaces/workflows/engine/run.test.ts`.
+- El test de `src/modules/workspaces/workflows/engine/run.ts` es `src/modules/workspaces/workflows/engine/run.test.ts`.
 - Mismo nombre, misma carpeta, extensión `.test.ts`.
 - El test importa el módulo que representa de forma directa (`./disk-cache`, `./run`), no un barrel ni una ruta centralizada.
 - Si un test cubre un flujo de varios módulos, se nombra y se coloca junto al **módulo que orquesta** el flujo. Si empieza a cubrir dos módulos sin relación, se parte.
@@ -46,13 +46,13 @@ aliases:
 > [!warning] Exentos por ahora
 > - `src/main.ts`: ciclo de vida; se cubre con pruebas de humo en Obsidian y con los módulos extraídos.
 > - `types.ts`, barrels `index.ts`, CSS y assets: no tienen comportamiento propio.
-> - `src/ui/**`, `src/plugin/**`, `src/frames/render/**`, `src/frames/load/**`, `src/frames/form/**` y la mayor parte de `src/frames/*`: dependen de DOM u Obsidian. Se prueban a mano o se extrae la lógica pura a `lib/`/`payload/` y entonces se le añade test hermano.
+> - `src/ui/**`, `src/plugin/**`, `src/modules/documents/frames/render/**`, `src/modules/documents/frames/load/**`, `src/modules/documents/frames/form/**` y la mayor parte de `src/modules/documents/frames/*`: dependen de DOM u Obsidian. Se prueban a mano o se extrae la lógica pura a `lib/`/`payload/` y entonces se le añade test hermano.
 > - La lista exacta de módulos sin test hermano está en [[Documentación/Desarrollo/Arquitectura/Tests/Cobertura actual|Cobertura actual]]. Estar en esa lista no siempre es un fallo: puede ser un exento justificado.
 
 ## Fixtures
 
-- Los datos de prueba van en la carpeta `fixtures/` más cercana al test que los usa: `src/workspaces/workflows/fixtures/workflows/`, `src/workspaces/workflows/fixtures/workpages/`, `src/workspaces/workflows/fixtures/workspaces/`.
-- Un fixture compartido por varios tests vive en el ancestro común (`src/workspaces/workflows/fixtures/`), no en una carpeta raíz de tests.
+- Los datos de prueba van en la carpeta `fixtures/` más cercana al test que los usa: `src/modules/workspaces/workflows/fixtures/workflows/`, `src/modules/workspaces/workflows/fixtures/workpages/`, `src/modules/workspaces/workflows/fixtures/workspaces/`.
+- Un fixture compartido por varios tests vive en el ancestro común (`src/modules/workspaces/workflows/fixtures/`), no en una carpeta raíz de tests.
 - Los fixtures son datos, no código del plugin. No se importan desde `src/` de producción.
 - Al mover un test, se mueven sus fixtures y se actualizan las rutas con `import.meta.dir` o rutas relativas explícitas.
 

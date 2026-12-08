@@ -16,18 +16,21 @@ src/
   main.ts                 # ciclo de vida del plugin; entrada pública
   api/                    # cliente REST de Composio
   payload/                # sobre de execute, path, colecciones y formato
-  frames/                 # marcos de documento (fence composio)
-    load/ render/ form/
   lib/                    # utilidades compartidas
-  plugin/                 # módulos extraídos de main.ts
-  ui/                     # vista Conexiones, ajustes, modales y document bar
-  workspaces/             # dominio de la bóveda: paquetes y runtime
-    families/             # detección, etiquetas y clasificación de familias
-    packages/             # workspace.json, creación, exploración y comandos
-    workflows/            # Canvas, motor, nodos, storage y UI del workflow
-      canvas/ engine/ nodes/ storage/ ui/ shared/
-    workpages/            # formato y vista de .workpage
   i18n/                   # es.ts, en.ts y t()
+  modules/                # capacidades de producto
+    documents/            # marcos de documento (fence composio)
+      frames/             # load/ render/ form/
+      document-bar.ts insert-frame-picker.ts insert-frame.ts
+      document-bar-target.ts inline-render.ts styles/
+    workspaces/           # paquetes del vault y runtime
+      families/           # detección, etiquetas y clasificación de familias
+      packages/           # workspace.json, creación, exploración y comandos
+      workflows/          # Canvas, motor, nodos, storage y UI del workflow
+        canvas/ engine/ nodes/ storage/ ui/ shared/
+      workpages/          # formato y vista de .workpage
+  plugin/                 # ajustes, cachés e imágenes extraídos de main.ts
+  ui/                     # vista Conexiones, ajustes y modales
 ```
 
 La descripción de cada punto de entrada y el patrón `this: Host` viven en [[Documentación/Desarrollo|Desarrollo]].
@@ -35,8 +38,8 @@ La descripción de cada punto de entrada y el patrón `this: Host` viven en [[Do
 ## Dependencias
 
 - `lib/` y `payload/` son la base y no importan `obsidian`; así sus tests corren con `bun test` sin bóveda.
-- `frames/` consume `payload/` y `lib/`. No debe depender de `workspaces/`.
-- `workspaces/` consume `payload/`, `lib/` y sus propios módulos. Dentro, `families/` y `packages/` describen el paquete del vault; `workflows/` y `workpages/` son el runtime y los artefactos. No debe depender de `ui/` ni de `plugin/`.
+- `modules/documents/` consume `payload/`, `lib/` y `i18n/`. No debe depender de `modules/workspaces/`.
+- `modules/workspaces/` consume `payload/`, `lib/` y sus propios módulos. Dentro, `families/` y `packages/` describen el paquete del vault; `workflows/` y `workpages/` son el runtime y los artefactos. No debe depender de `ui/` ni de `plugin/`.
 - `ui/` y `plugin/` son la capa de Obsidian: pueden usar `obsidian`, `main.ts` y los servicios del plugin. La lógica pura que aparezca ahí se extrae a `lib/`, `payload/` o al módulo de dominio correspondiente.
 - `i18n/` no importa capas de producto; recibe el idioma de Obsidian desde `main.ts`.
 - `main.ts` compone todo. Si crece, se extrae a `plugin/` con el patrón `this: Host`.
@@ -47,14 +50,15 @@ La descripción de cada punto de entrada y el patrón `this: Host` viven en [[Do
 | --- | --- |
 | Llamada HTTP o normalización de la API | `api/` |
 | Sobre de `execute`, path, colecciones, tablas | `payload/` |
-| Tipo de marco de documento y su render | `frames/` |
+| Tipo de marco de documento y su render | `modules/documents/frames/` |
+| Barra, inserción y render inline de documentos | `modules/documents/` |
 | Utilidad sin dependencia de Obsidian | `lib/` |
 | Lógica extraída del ciclo de vida | `plugin/` |
-| Vista, ajustes, modales, document bar | `ui/` |
-| Familia de workspaces | `workspaces/families/` |
-| Paquete de workspace (`workspace.json`) | `workspaces/packages/` |
-| Motor, Canvas, nodos y UI del workflow | `workspaces/workflows/` |
-| Work page | `workspaces/workpages/` |
+| Vista, ajustes y modales | `ui/` |
+| Familia de workspaces | `modules/workspaces/families/` |
+| Paquete de workspace (`workspace.json`) | `modules/workspaces/packages/` |
+| Motor, Canvas, nodos y UI del workflow | `modules/workspaces/workflows/` |
+| Work page | `modules/workspaces/workpages/` |
 | Textos de interfaz | `i18n/` |
 | Test hermano de un módulo | Junto al módulo, `*.test.ts` |
 

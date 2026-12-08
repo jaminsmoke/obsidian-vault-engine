@@ -78,7 +78,7 @@ cssclasses:
 
 > [!abstract] Pasos
 >
-> - [x] Inventariar todos los usos de `.canvas` / `readWorkflowGraph` / `locateWorkflow` en `src/workspaces/workflows/`.
+> - [x] Inventariar todos los usos de `.canvas` / `readWorkflowGraph` / `locateWorkflow` en `src/modules/workspaces/workflows/`.
 > - [x] Definir el esquema `.workflow` (compat Canvas vs. simplificado) y versión de formato.
 > - [x] Adaptar parser/serializador y registro de la extensión en el plugin.
 > - [x] Actualizar comandos, inspector y tarjetas de panel.
@@ -100,7 +100,7 @@ cssclasses:
 > **Depende de / relacionadas:** [[Llamar a un workflow desde otro Canvas]], [[Parametrizar workflows desde las notas]], [[Inspeccionar nodos y ejecuciones]], [[La Base del panel se queda cargando]], [[Work page - página de herramienta con workflows]].
 >
 > - [[Workflows en Canvas]] · [[Panel y uso]]
-> - Código: `src/workspaces/workflows/canvas/`, `src/workspaces/workflows/engine/`, `src/workspaces/workflows/ui/card.ts`
+> - Código: `src/modules/workspaces/workflows/canvas/`, `src/modules/workspaces/workflows/engine/`, `src/modules/workspaces/workflows/ui/card.ts`
 
 ## Implementación
 
@@ -115,7 +115,7 @@ cssclasses:
 > - No tocado: `Documentación/Desarrollo/Marcos/Revisión de marcos.canvas`
 >
 > ### Archivos / commits / PR
-> - `src/workspaces/workflows/canvas/format.ts`
+> - `src/modules/workspaces/workflows/canvas/format.ts`
 > - `locator.ts`, `controller.ts`, `inspector.ts`, `card.ts`, `config.ts`, `main.ts`
 > - Tests `test/workflow-format.test.ts` (+ rutas en `workflows` / `workflow-inputs`)
 > - Release 0.5.14 (formato/migración) · 0.5.15 (render Canvas nativo)

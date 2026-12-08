@@ -9,7 +9,7 @@ aliases:
 # 🧱 Marcos
 
 > [!summary] Lo que se escribe dentro de una nota
-> Un **marco de documento** (*document frame*) es un tipo del procesador `composio`. Todos comparten caché por `tool + args`, TTL, refresco, variables y permiso de escritura. En el código viven en `src/frames/`.
+> Un **marco de documento** (*document frame*) es un tipo del procesador `composio`. Todos comparten caché por `tool + args`, TTL, refresco, variables y permiso de escritura. En el código viven en `src/modules/documents/frames/`.
 
 ## Estado
 
@@ -62,7 +62,7 @@ No hay un recetario genérico: cada ejemplo vive en la ficha de su herramienta, 
 
 ## Añadir un tipo
 
-El código se divide por familias en `src/frames/`: `values.ts` para `value` y `fields`, `collections.ts` para `list`, `table`, `chart` y `timeline`, y `actions.ts` para `button`, `actions` y `form`. La lógica compartida está en `base.ts` y `factory.ts` elige la clase según `type`. La documentación sigue la misma organización en esta carpeta. Para una tool concreta, la ficha va en [[Conexiones]].
+El código se divide por familias en `src/modules/documents/frames/`: `values.ts` para `value` y `fields`, `collections.ts` para `list`, `table`, `chart` y `timeline`, y `actions.ts` para `button`, `actions` y `form`. La lógica compartida está en `base.ts` y `factory.ts` elige la clase según `type`. La documentación sigue la misma organización en esta carpeta. Para una tool concreta, la ficha va en [[Conexiones]].
 
 ## Capas
 
