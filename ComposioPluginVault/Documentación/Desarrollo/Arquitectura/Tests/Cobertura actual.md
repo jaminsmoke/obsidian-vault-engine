@@ -209,6 +209,16 @@ tags:
 > - `src/workflows/workspace/package.ts`
 > - `src/lib/default-settings.ts`, `guards.ts`, `json.ts`, `limits.ts`, `posix.ts`, `vault-path.ts`
 
+## Plan de cobertura
+
+> [!todo] Fichas del plan
+> El trabajo se hace en cuatro frentes, uno tras otro. Se cierran cuando su release correspondiente esté publicado.
+>
+> - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de payload, lib y shared|P39]] — `payload/`, `lib/` y `workflows/shared/` · **En curso**.
+> - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura del motor y los nodos|P40]] — `engine/`, `nodes/` y `storage/rows` · Por hacer.
+> - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de Canvas y workspaces|P41]] — `canvas/graph`, `canvas/placement` y `workspace/package` · Por hacer.
+> - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de UI y frames|P42]] — auditoría de `ui/`, `frames/`, `plugin/` y `workflows/ui/` · Por hacer.
+
 ## Mantenimiento
 
 - Al añadir un módulo, actualiza la tabla de cobertura directa o anota el motivo de exención en esta nota.
