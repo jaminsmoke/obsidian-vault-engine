@@ -47,31 +47,31 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Cada módulo de `frames/render/` tiene test hermano de su parte pura o exención anotada.
-> - [ ] `frames/form/form.ts` tiene test de validación o la lógica extraída probada.
-> - [ ] Las extracciones no cambian el DOM ni el comportamiento visible.
-> - [ ] [[Documentación/Desarrollo/Arquitectura/Tests/Cobertura actual|Cobertura actual]] refleja la nueva cobertura y las exenciones.
-> - [ ] `bun test`, `bun run build` y `bun run lint` pasan.
-> - [ ] Sin cambios funcionales no intencionados.
+> - [x] Cada módulo de `frames/render/` tiene test hermano de su parte pura o exención anotada.
+> - [x] `frames/form/form.ts` tiene test de validación o la lógica extraída probada.
+> - [x] Las extracciones no cambian el DOM ni el comportamiento visible.
+> - [x] [[Documentación/Desarrollo/Arquitectura/Tests/Cobertura actual|Cobertura actual]] refleja la nueva cobertura y las exenciones.
+> - [x] `bun test`, `bun run build` y `bun run lint` pasan.
+> - [x] Sin cambios funcionales no intencionados.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [ ] Revisar `frames/render/*` y separar la lógica de datos del pintado.
-> - [ ] Escribir los tests hermanos de datos de render.
-> - [ ] Revisar `frames/form/form.ts` y extraer validación/composición.
-> - [ ] Escribir su test hermano.
-> - [ ] Anotar el DOM exento que quede.
-> - [ ] Actualizar cobertura y verificar.
+> - [x] Revisar `frames/render/*` y separar la lógica de datos del pintado.
+> - [x] Escribir los tests hermanos de datos de render.
+> - [x] Revisar `frames/form/form.ts` y extraer validación/composición.
+> - [x] Escribir su test hermano.
+> - [x] Anotar el DOM exento que quede.
+> - [x] Actualizar cobertura y verificar.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Tests nuevos en verde y aislados.
-> - [ ] Casos de datos vacíos, tipos inesperados y validación incluidos.
-> - [ ] La UI se ve igual en una revisión manual rápida.
-> - [ ] Build y lint sin excepciones nuevas.
-> - [ ] Cobertura actualizada.
+> - [x] Tests nuevos en verde y aislados.
+> - [x] Casos de datos vacíos, tipos inesperados y validación incluidos.
+> - [x] La UI se ve igual en una revisión manual rápida.
+> - [x] Build y lint sin excepciones nuevas.
+> - [x] Cobertura actualizada.
 > - [ ] Release publicado.
 
 ## Documentación / Enlaces
@@ -84,5 +84,33 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Implementación
-> <!-- Rellenar al terminar. Dejar vacío mientras esté pendiente. -->
+> [!example]- Implementación 2026-12-08 (pendiente de release)
+>
+> ### Resumen
+> 5 tests hermanos y 3 extracciones pequeñas para separar datos de DOM. La UI no cambia: los mismos cálculos, ahora en funciones probadas.
+>
+> ### Tests añadidos
+>
+> | Módulo | Test | Qué fija |
+> | --- | --- | --- |
+> | `frames/render/window` | `window.test.ts` | límite 1–200 de listas y timelines |
+> | `frames/render/table` | `table.test.ts` | pageSize, páginas, ajuste de página y filas |
+> | `frames/render/chart` | `chart.test.ts` | coordenadas de línea y porcentaje de barra |
+> | `frames/render/fields` | `fields.test.ts` | path, template, vacíos, prefijos y enlaces seguros |
+> | `frames/form/values` | `values.test.ts` | recorte, obligatorios, números y JSON |
+>
+> ### Extracciones
+> - `collectionWindow` en `render/window.ts`; lo usan `list` y `timeline`.
+> - `tableWindow` en `render/table.ts`; sustituye el cálculo inline de página.
+> - `lineCoordinates` y `barPercent` en `render/chart.ts`.
+> - `fieldDisplay` en `render/fields.ts`.
+> - `formFieldValue` en `form/values.ts`; `form.ts` lo consume en `collectForm`.
+>
+> ### Decisiones
+> - **DOM exento:** `list`, `timeline`, `value`, `form/form` y `form/actions` no se prueban en su parte de pintado; su lógica de datos ya vive en módulos probados o en `payload/format`.
+> - **Sin cambios visibles:** las extracciones conservan límites, redondeos y textos.
+>
+> ### Resultado
+> - 69 archivos de test, 571 casos, 2 013 expectativas.
+> - `bun test`, `bun run build` y `bun run lint` en verde.
+> - Cobertura directa: 69 módulos; indirecta: 3; sin test hermano: 52 con decisión anotada.

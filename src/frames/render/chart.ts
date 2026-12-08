@@ -4,6 +4,28 @@ import { chartSeries, formatScalar } from "../helpers";
 import { executionErrorMessage, isExecutionFailed } from "../types";
 import type { BaseComposioFrame } from "../base";
 
+export type ChartPointLike = { label: string; value: number };
+
+/** Puntos `x,y` de una polilínea normalizada (viewBox 100×30). */
+export function lineCoordinates(points: ChartPointLike[]): string {
+  const max = Math.max(...points.map((point) => point.value));
+  const min = Math.min(...points.map((point) => point.value));
+  const range = max - min || 1;
+  const step = points.length > 1 ? 100 / (points.length - 1) : 0;
+  return points
+    .map((point, index) => {
+      const x = index * step;
+      const y = 28 - ((point.value - min) / range) * 26;
+      return `${x.toFixed(2)},${y.toFixed(2)}`;
+    })
+    .join(" ");
+}
+
+/** Altura relativa de una barra, en porcentaje. */
+export function barPercent(value: number, max: number): number {
+  return max > 0 ? Math.max(0, (value / max) * 100) : 0;
+}
+
 export function renderChartData(
   this: BaseComposioFrame,
   tool: ComposioTool,
@@ -34,17 +56,7 @@ export function renderChartData(
   if (points.length === 0) {
     this.valueEl.setText(this.config.empty ?? t("block.empty"));
   } else if (this.config.chartType === "line") {
-    const max = Math.max(...points.map((point) => point.value));
-    const min = Math.min(...points.map((point) => point.value));
-    const range = max - min || 1;
-    const step = points.length > 1 ? 100 / (points.length - 1) : 0;
-    const coords = points
-      .map((point, index) => {
-        const x = index * step;
-        const y = 28 - ((point.value - min) / range) * 26;
-        return `${x.toFixed(2)},${y.toFixed(2)}`;
-      })
-      .join(" ");
+    const coords = lineCoordinates(points);
     const svg = createSvg("svg");
     svg.setAttribute("viewBox", "0 0 100 30");
     svg.setAttribute("preserveAspectRatio", "none");
@@ -63,7 +75,7 @@ export function renderChartData(
     const max = Math.max(...points.map((point) => point.value), 0);
     const chart = this.valueEl.createDiv({ cls: "composio-chart" });
     for (const point of points) {
-      const pct = max > 0 ? Math.max(0, (point.value / max) * 100) : 0;
+      const pct = barPercent(point.value, max);
       const row = chart.createDiv({ cls: "composio-chart-row" });
       row.createSpan({ text: point.label, cls: "composio-chart-name" });
       const track = row.createSpan({ cls: "composio-chart-track" });

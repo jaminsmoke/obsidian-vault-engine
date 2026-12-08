@@ -10,6 +10,7 @@ import {
 } from "../helpers";
 import { executionErrorMessage, isExecutionFailed } from "../types";
 import type { BaseComposioFrame } from "../base";
+import { collectionWindow } from "./window";
 
 export function renderTimelineData(
   this: BaseComposioFrame,
@@ -33,8 +34,7 @@ export function renderTimelineData(
     return;
   }
 
-  const limit = Math.min(Math.max(this.config.limit ?? 50, 1), 200);
-  const items = raw.slice(0, limit);
+  const items = collectionWindow(raw, this.config.limit);
   if (items.length === 0) {
     this.valueEl.setText(this.config.empty ?? t("block.empty"));
   } else {

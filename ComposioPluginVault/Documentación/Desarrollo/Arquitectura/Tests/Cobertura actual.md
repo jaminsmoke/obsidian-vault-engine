@@ -13,10 +13,10 @@ tags:
 ## Resumen
 
 - 124 módulos TypeScript en `src/` (sin contar tests).
-- 64 tests hermanos, 538 casos y 1 964 expectativas.
-- 64 módulos con cobertura directa.
+- 69 tests hermanos, 571 casos y 2 013 expectativas.
+- 69 módulos con cobertura directa.
 - 3 módulos con cobertura indirecta conocida.
-- 57 módulos sin test hermano; cada uno tiene una decisión anotada (exento o hueco pendiente).
+- 52 módulos sin test hermano; cada uno tiene una decisión anotada (exento o hueco pendiente).
 
 ## Cobertura directa
 
@@ -24,10 +24,15 @@ tags:
 | --- | --- |
 | `src/api/composio.ts` | `src/api/composio.test.ts` |
 | `src/frames/helpers.ts` | `src/frames/helpers.test.ts` |
+| `src/frames/form/values.ts` | `src/frames/form/values.test.ts` |
 | `src/frames/load/collection.ts` | `src/frames/load/collection.test.ts` |
 | `src/frames/load/value.ts` | `src/frames/load/value.test.ts` |
+| `src/frames/render/chart.ts` | `src/frames/render/chart.test.ts` |
 | `src/frames/render/collection.ts` | `src/frames/render/collection.test.ts` |
 | `src/frames/render/error.ts` | `src/frames/render/error.test.ts` |
+| `src/frames/render/fields.ts` | `src/frames/render/fields.test.ts` |
+| `src/frames/render/table.ts` | `src/frames/render/table.test.ts` |
+| `src/frames/render/window.ts` | `src/frames/render/window.test.ts` |
 | `src/i18n/index.ts` | `src/i18n/index.test.ts` |
 | `src/lib/catalog.ts` | `src/lib/catalog.test.ts` |
 | `src/lib/default-settings.ts` | `src/lib/default-settings.test.ts` |
@@ -115,19 +120,16 @@ tags:
 - `values.ts`
 
 **`src/frames/form/`**
-- `actions.ts`
-- `form.ts`
+- `actions.ts` — DOM.
+- `form.ts` — DOM; la validación pura vive en `values.ts` y está probada.
 
 **`src/frames/load/`**
 - (sin pendientes: `collection.ts` y `value.ts` cubiertos en P43)
 
 **`src/frames/render/`**
-- `chart.ts`
-- `fields.ts`
-- `list.ts`
-- `table.ts`
-- `timeline.ts`
-- `value.ts`
+- `list.ts` — DOM; el límite vive en `window.ts` y está probado.
+- `timeline.ts` — DOM; el límite vive en `window.ts` y está probado.
+- `value.ts` — DOM; el formato escalar ya está probado en `payload/format`.
 
 **`src/lib/`**
 - `gzip.ts`
@@ -205,12 +207,17 @@ tags:
 > - `plugin/disconnect-all.ts` — borrado local y corte temprano si no se puede quitar la clave.
 > - `plugin/catalog-cache.ts` y `plugin/inline-render.ts` — añadidos en P43.
 > - `frames/load/collection.ts` y `frames/load/value.ts` — añadidos en P43.
-> - `frames/render/collection.ts` — despacho a tabla, gráfico, línea de tiempo o lista.
-> - `frames/render/error.ts` — marcador de error y estado.
+> - `frames/render/collection.ts` y `error.ts` — despacho y marcador de error.
+> - `frames/render/window.ts`, `table.ts`, `chart.ts` y `fields.ts` — añadidos en P44.
+> - `frames/form/values.ts` — validación y conversión de campos, añadida en P44.
 >
-> **Huecos reales pendientes** (lógica probado con un frame simulado, sin Obsidian)
-> - `frames/render/chart.ts`, `fields.ts`, `list.ts`, `table.ts`, `timeline.ts`, `value.ts` — render DOM; probar la parte de datos si se extrae.
-> - `frames/form/form.ts` — formulario y validación en DOM.
+> **Exentos por DOM con la parte pura ya cubierta**
+> - `frames/render/list.ts` y `timeline.ts` — el límite vive en `window.ts`.
+> - `frames/render/value.ts` — el formato escalar vive en `payload/format`.
+> - `frames/form/form.ts` — la validación vive en `values.ts`.
+>
+> **Huecos reales pendientes**
+> - Ninguno de la capa de frames: el resto es DOM puro (pintado de listas, timeline, value) o integración con Obsidian.
 >
 > **Exentos con motivo**
 > - `ui/**` y `workflows/ui/**` — vistas, ajustes, modales y tarjetas sobre Obsidian/DOM.
@@ -224,12 +231,10 @@ tags:
 ## Huecos puros prioritarios
 
 > [!tip] Orden sugerido
-> P39–P43 cubrieron la base pura, el motor, Canvas/workspaces, la capa de UI y la carga/caché. Los huecos que quedan son de render y formularios:
+> P39–P44 cerraron la base pura, el motor, Canvas/workspaces, UI, carga/caché y render/formularios. Ya no quedan huecos de lógica pura en `frames/`:
 >
-> - `frames/render/*` (parte de datos extraíble)
-> - `frames/form/form.ts`
->
-> Los adaptadores de Obsidian (`ui/`, `workflows/ui/`, `main.ts`, `plugin/settings-io`, `lib/vault-path`, `engine/controller`) quedan exentos con motivo hasta que su lógica pura se separe.
+> - El pintado DOM restante (`list`, `timeline`, `value`) y la vista de Obsidian quedan exentos.
+> - Los adaptadores (`ui/`, `workflows/ui/`, `main.ts`, `plugin/settings-io`, `lib/vault-path`, `engine/controller`) siguen exentos hasta que su lógica pura se separe.
 
 ## Plan de cobertura
 
@@ -241,7 +246,7 @@ tags:
 > - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de Canvas y workspaces|P41]] — `canvas/graph`, `canvas/placement` y `workspace/package` · Hecho.
 > - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de UI y frames|P42]] — auditoría de `ui/`, `frames/`, `plugin/` y `workflows/ui/` · Hecho.
 > - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de carga y caché|P43]] — `frames/load/*`, `plugin/catalog-cache` y `plugin/inline-render` · **En curso** (tests hechos, pendiente de release).
-> - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de render y formularios|P44]] — `frames/render/*` y `frames/form/form` · **En curso**.
+> - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de render y formularios|P44]] — `frames/render/*` y `frames/form/form` · **En curso** (tests y extracción hechos, pendiente de release).
 
 ## Mantenimiento
 

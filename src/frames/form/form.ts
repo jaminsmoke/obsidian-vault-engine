@@ -9,6 +9,7 @@ import {
   type ComposioFormField,
 } from "../types";
 import type { BaseComposioFrame } from "../base";
+import { formFieldValue } from "./values";
 
 export type DynamicFormField = {
   field: ComposioFormField;
@@ -135,22 +136,9 @@ export function collectForm(
       values[field.key] = input.checked;
       continue;
     }
-    const raw = input.value.trim();
-    if (!raw) {
-      if (field.required) {
-        throw new Error(t("block.requiredField", { field: field.label || field.key }));
-      }
-      continue;
-    }
-    if (field.type === "json") {
-      try {
-        values[field.key] = JSON.parse(raw);
-      } catch {
-        throw new Error(t("block.invalidJson", { field: field.label || field.key }));
-      }
-    } else {
-      values[field.key] = field.type === "number" ? Number(raw) : raw;
-    }
+    const value = formFieldValue(input.value, field);
+    if (value === undefined) continue;
+    values[field.key] = value;
   }
   return values;
 }

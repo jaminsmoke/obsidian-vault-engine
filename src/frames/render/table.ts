@@ -4,6 +4,27 @@ import { resolveCollection } from "../helpers";
 import { appendDataTable } from "../table";
 import { executionErrorMessage, isExecutionFailed } from "../types";
 import type { BaseComposioFrame } from "../base";
+import { collectionWindow } from "./window";
+
+export type TableConfig = { pages?: number; pageSize?: number };
+
+/** Calcula la página visible y las filas de una tabla. */
+export function tableWindow<T>(
+  items: T[],
+  config: TableConfig,
+  tablePage: number,
+): { pageSize: number; pageCount: number; currentPage: number; rows: T[] } {
+  const defaultPageSize = Number(config.pages ?? 1) > 1 ? 10 : 0;
+  const pageSize = Math.min(
+    Math.max(Math.trunc(Number(config.pageSize ?? defaultPageSize)) || 0, 0),
+    200,
+  );
+  const pageCount = pageSize > 0 ? Math.max(1, Math.ceil(items.length / pageSize)) : 1;
+  const currentPage = pageSize > 0 ? Math.min(Math.max(tablePage, 1), pageCount) : 1;
+  const from = (currentPage - 1) * pageSize;
+  const rows = pageSize > 0 ? items.slice(from, from + pageSize) : items;
+  return { pageSize, pageCount, currentPage, rows };
+}
 
 export function renderTableData(
   this: BaseComposioFrame,
@@ -35,21 +56,13 @@ export function renderTableData(
     return;
   }
 
-  const limit = Math.min(Math.max(this.config.limit ?? 50, 1), 200);
-  const available = raw.slice(0, limit);
-  const defaultPageSize = Number(this.config.pages ?? 1) > 1 ? 10 : 0;
-  const pageSize = Math.min(
-    Math.max(Math.trunc(Number(this.config.pageSize ?? defaultPageSize)) || 0, 0),
-    200,
+  const available = collectionWindow(raw, this.config.limit);
+  const { pageSize, pageCount, currentPage, rows } = tableWindow(
+    available,
+    this.config,
+    this.tablePage,
   );
-  const pageCount = pageSize > 0 ? Math.max(1, Math.ceil(available.length / pageSize)) : 1;
-  const currentPage =
-    pageSize > 0 ? Math.min(Math.max(this.tablePage, 1), pageCount) : 1;
   this.tablePage = currentPage;
-  const rows =
-    pageSize > 0
-      ? available.slice((currentPage - 1) * pageSize, currentPage * pageSize)
-      : available;
 
   if (rows.length === 0) {
     this.valueEl.setText(this.config.empty ?? t("block.empty"));

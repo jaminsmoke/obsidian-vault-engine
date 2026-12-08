@@ -4,6 +4,34 @@ import { asText, formatScalar, getByPath, renderTemplate, safeHref } from "../he
 import { executionErrorMessage, isExecutionFailed } from "../types";
 import type { BaseComposioFrame } from "../base";
 
+export type FieldProp = {
+  path?: string;
+  template?: string;
+  prefix?: string;
+  suffix?: string;
+  hrefPath?: string;
+};
+
+export type FieldDisplay = {
+  text: string;
+  raw: unknown;
+  empty: boolean;
+  href: string | null;
+};
+
+/** Texto, valor crudo y enlace seguro de una fila `fields`. */
+export function fieldDisplay(prop: FieldProp, data: unknown): FieldDisplay {
+  const raw = prop.template ? renderTemplate(prop.template, data) : getByPath(data, prop.path);
+  const empty = raw === undefined || raw === null || raw === "";
+  const href = safeHref(prop.hrefPath ? getByPath(data, prop.hrefPath) : raw);
+  return {
+    text: `${prop.prefix ?? ""}${asText(raw)}${prop.suffix ?? ""}`,
+    raw,
+    empty,
+    href,
+  };
+}
+
 export function renderFields(
   this: BaseComposioFrame,
   tool: ComposioTool,
@@ -37,45 +65,42 @@ export function renderFields(
     });
     const valueEl = row.createSpan({ cls: "composio-field-value" });
 
-    const raw = prop.template
-      ? renderTemplate(prop.template, data)
-      : getByPath(data, prop.path);
-    if (raw === undefined || raw === null || raw === "") {
+    const display = fieldDisplay(prop, data);
+    if (display.empty) {
       valueEl.setText("—");
       valueEl.addClass("is-empty");
       continue;
     }
 
-    const prefix = prop.prefix ?? "";
-    const suffix = prop.suffix ?? "";
-    const text = asText(raw);
-    const display = `${prefix}${text}${suffix}`;
     const format = prop.format ?? "text";
 
     if (format === "image") {
-      const src = safeHref(prop.hrefPath ? getByPath(data, prop.hrefPath) : raw);
-      if (src) {
-        this.mountBlockImage(valueEl, src, prop.label || text);
+      if (display.href) {
+        this.mountBlockImage(valueEl, display.href, prop.label || asText(display.raw));
       } else {
-        valueEl.setText(display);
+        valueEl.setText(display.text);
       }
     } else if (format === "badge") {
-      const badge = valueEl.createSpan({ text: display, cls: "composio-badge" });
-      const color = prop.map?.[asText(raw)];
+      const badge = valueEl.createSpan({ text: display.text, cls: "composio-badge" });
+      const color = prop.map?.[asText(display.raw)];
       if (color) badge.addClass(`is-${color}`);
     } else if (format === "link") {
-      const href = safeHref(prop.hrefPath ? getByPath(data, prop.hrefPath) : raw);
-      if (href) {
-        const link = valueEl.createEl("a", { text: display, href });
+      if (display.href) {
+        const link = valueEl.createEl("a", { text: display.text, href: display.href });
         link.rel = "noopener";
       } else {
-        valueEl.setText(display);
+        valueEl.setText(display.text);
       }
     } else if (format === "json") {
-      valueEl.createEl("pre", { text: asText(raw) });
+      valueEl.createEl("pre", { text: asText(display.raw) });
     } else {
       valueEl.setText(
-        formatScalar(raw, { format, prefix, suffix, decimals: prop.decimals }),
+        formatScalar(display.raw, {
+          format,
+          prefix: prop.prefix,
+          suffix: prop.suffix,
+          decimals: prop.decimals,
+        }),
       );
     }
   }
