@@ -1,5 +1,5 @@
 ---
-estado: En curso
+estado: Hecho
 prioridad: Alta
 area: Workflows
 tipo: Mejora
@@ -126,13 +126,11 @@ cssclasses:
 > ### Verificación real (2026-12-08)
 > Build 0.5.7 instalado en la bóveda. Ejecutado el Canvas de ejemplo desde Obsidian: el nodo `call` devolvió **20 elementos**, el `for` los recorrió y la condición dejó **0 archivados**, así que la tabla mostró «Sin resultados». Sin errores en la consola. Captura revisada con `dev:screenshot`.
 >
+> ### Empty state (0.5.10)
+> Una lista vacía en el `print` ya no dice «Sin resultados». Usa el patrón `composio-empty`: título «Ningún resultado en «{label}» con estos criterios.» (o sin etiqueta) y pista «La consulta terminó bien; no hay filas que mostrar.». Si el nodo o el subflujo fallan, la tarjeta sigue mostrando el error (`composio-block-error` / `llamar › …`) y no el empty state. Helper `emptyPrintCopy` + `test/workflow-output.test.ts`.
+>
 > ### Pendiente / seguimiento
-> - **Reabierta (En curso).** Motivo: la tabla con filas reales no se vio en esa ejecución (ningún repositorio archivado); el camino con datos está cubierto por el test del Canvas de ejemplo. En la verificación real el `call` devolvió 20 elementos y la condición dejó 0 archivados, así que la tabla mostró «Sin resultados».
-> - **Mejora (empty state) — documentada, sin código.** «Sin resultados» no deja claro si la lista vacía es legítima o si hubo un fallo. Texto propuesto:
->   - **Lista vacía OK**: «Ningún repositorio archivado con estos criterios.» / subtítulo «La consulta terminó bien; no hay filas que mostrar.»
->   - **Fallo**: mensaje del nodo (`llamar › …` o el del `print`), nunca el empty state de lista vacía.
-> - **Bloquea el cierre:** solo anotar la mejora en la ficha no la resuelve; hace falta implementarla en el plugin (o aceptar explícitamente dejar «Sin resultados»). Sigue en curso.
 > - [[Inspeccionar nodos y ejecuciones]] puede mostrar la traza de un flujo llamado.
 >
 > ### Fecha de cierre y versión
-> — (reabierta; pendiente empty state lista vacía vs fallo)
+> 2026-12-08 · 0.5.7 (nodo `call`); empty state · 0.5.10

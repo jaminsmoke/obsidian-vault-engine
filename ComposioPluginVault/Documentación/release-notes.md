@@ -2,6 +2,11 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.10
+
+- **Empty state de workflows.** Si un `print` (tabla o lista) termina con cero filas, muestra que no hay resultados con esos criterios y que la consulta terminó bien; ya no usa el ambiguo «Sin resultados».
+- **Errores aparte**: si falla el nodo o un workflow llamado, la tarjeta muestra el mensaje de error (`llamar › …`) y no el empty state de lista vacía.
+
 ## 0.5.9
 
 - **Claves de proyecto acotadas.** Ajustes recomienda una scoped Project API key con los cuatro permisos mínimos del plugin (Session management R/W, Session tool execution Write, Connected accounts Read, Tools Read) y abre Composio con «Crear clave acotada».

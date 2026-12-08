@@ -6,6 +6,17 @@ import type { PrintNode } from "../nodes/types";
 
 const automatic: PrintNode = { type: "print", id: "salida", format: "auto", columns: [] };
 
+/** Texto del empty state cuando el print termina bien con lista vacía (no es un error). */
+export function emptyPrintCopy(node: PrintNode): { title: string; hint: string } {
+  const title = node.label
+    ? `Ningún resultado en «${node.label}» con estos criterios.`
+    : "Ningún resultado con estos criterios.";
+  return {
+    title,
+    hint: "La consulta terminó bien; no hay filas que mostrar.",
+  };
+}
+
 export class WorkflowOutput {
   private page = 0;
   private shown?: { node: PrintNode; data: unknown };
@@ -41,7 +52,13 @@ export class WorkflowOutput {
     }
     const rows: unknown[] = data;
     if (!rows.length) {
-      root.createDiv({ cls: "composio-workflow-status", text: "Sin resultados" });
+      const copy = emptyPrintCopy(node);
+      const empty = root.createDiv({
+        cls: "composio-empty",
+        attr: { role: "status" },
+      });
+      empty.createEl("p", { text: copy.title });
+      empty.createEl("p", { cls: "composio-hint", text: copy.hint });
       return;
     }
     const pageSize = 10;
