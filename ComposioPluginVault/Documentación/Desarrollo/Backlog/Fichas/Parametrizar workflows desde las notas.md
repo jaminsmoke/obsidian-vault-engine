@@ -114,6 +114,7 @@ cssclasses:
 > - `src/workflows/nodes/inputs.ts` y `src/workflows/engine/inputs.ts` (nuevos), `nodes/types.ts`, `nodes/parse.ts`, `engine/values.ts`, `engine/run.ts`, `engine/controller.ts`, `ui/config.ts`, `ui/card.ts`.
 > - Tests: `test/workflow-inputs.test.ts` (nuevo).
 > - `Workflows en Canvas.md`, `Paneles/Repositorios sin actividad.md`, `Flujo.canvas` y `release-notes.md`.
+> - Commit `1faae22` · tag `0.5.6` con release publicado en GitHub (2026-12-08). CI y Release en verde.
 >
 > ### Decisiones y desviaciones
 > - Solo publica la ejecución con los valores predeterminados; `publish: true` en el bloque `view` la fuerza.
