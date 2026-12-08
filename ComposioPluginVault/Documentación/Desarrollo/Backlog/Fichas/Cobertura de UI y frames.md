@@ -24,6 +24,7 @@ cssclasses:
 > - `src/ui/**` (vista, ajustes, modales, document bar, onboarding).
 > - `src/frames/render/**`, `src/frames/load/**`, `src/frames/form/**` y la mayoría de `src/frames/*`.
 > - `src/plugin/**` (caché de catálogo, imágenes externas, ajustes, inline render).
+> - `src/lib/vault-path.ts` (adaptador de `normalizePath` y `Vault`).
 > - `src/workflows/ui/**`, `workpage/view.ts` y `storage/vault.ts`.
 > - `src/main.ts`.
 >
@@ -51,7 +52,7 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Cada módulo de `ui/`, `frames/`, `plugin/`, `workflows/ui/`, `workpage/view.ts`, `storage/vault.ts` y `main.ts` tiene una decisión anotada: test hermano, extracción o exención.
+> - [ ] Cada módulo de `ui/`, `frames/`, `plugin/`, `lib/vault-path.ts`, `workflows/ui/`, `workpage/view.ts`, `storage/vault.ts` y `main.ts` tiene una decisión anotada: test hermano, extracción o exención.
 > - [ ] Las extracciones tienen su test hermano y no cambian el comportamiento.
 > - [ ] [[Documentación/Desarrollo/Arquitectura/Tests/Cobertura actual|Cobertura actual]] distingue huecos reales de exenciones revisadas.
 > - [ ] No se mockea Obsidian si la lógica se puede sacar a un módulo puro.
@@ -64,6 +65,7 @@ cssclasses:
 > - [ ] Inventariar los módulos de UI/frames/plugin y sus dependencias.
 > - [ ] Marcar candidatos claros de extracción pura.
 > - [ ] Extraer y probar los de mayor riesgo (seguridad, validación, estado).
+> - [ ] Revisar `lib/vault-path.ts`: probar con un mock aislado o extraer la lógica de carpetas a un módulo puro.
 > - [ ] Anotar las exenciones con motivo.
 > - [ ] Actualizar la cobertura y enlazar las extracciones.
 > - [ ] Verificar tests, build y lint.

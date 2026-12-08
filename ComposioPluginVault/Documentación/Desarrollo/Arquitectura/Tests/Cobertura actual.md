@@ -13,10 +13,10 @@ tags:
 ## Resumen
 
 - 124 módulos TypeScript en `src/` (sin contar tests).
-- 34 tests hermanos, 295 casos y 1 500 expectativas.
-- 34 módulos con cobertura directa.
-- 10 módulos con cobertura indirecta conocida.
-- 80 módulos sin test hermano; de ellos, una parte son exentos por DOM/Obsidian/tipos.
+- 45 tests hermanos, 361 casos y 1 625 expectativas.
+- 45 módulos con cobertura directa.
+- 9 módulos con cobertura indirecta conocida.
+- 70 módulos sin test hermano; de ellos, una parte son exentos por DOM/Obsidian/tipos.
 
 ## Cobertura directa
 
@@ -26,13 +26,18 @@ tags:
 | `src/frames/helpers.ts` | `src/frames/helpers.test.ts` |
 | `src/i18n/index.ts` | `src/i18n/index.test.ts` |
 | `src/lib/catalog.ts` | `src/lib/catalog.test.ts` |
+| `src/lib/default-settings.ts` | `src/lib/default-settings.test.ts` |
 | `src/lib/disk-cache.ts` | `src/lib/disk-cache.test.ts` |
 | `src/lib/document-bar-target.ts` | `src/lib/document-bar-target.test.ts` |
 | `src/lib/errors.ts` | `src/lib/errors.test.ts` |
 | `src/lib/execution-log.ts` | `src/lib/execution-log.test.ts` |
 | `src/lib/execution-policy.ts` | `src/lib/execution-policy.test.ts` |
+| `src/lib/guards.ts` | `src/lib/guards.test.ts` |
+| `src/lib/json.ts` | `src/lib/json.test.ts` |
 | `src/lib/key-shape.ts` | `src/lib/key-shape.test.ts` |
+| `src/lib/limits.ts` | `src/lib/limits.test.ts` |
 | `src/lib/open-external.ts` | `src/lib/open-external.test.ts` |
+| `src/lib/posix.ts` | `src/lib/posix.test.ts` |
 | `src/lib/release-notes.ts` | `src/lib/release-notes.test.ts` |
 | `src/lib/safe-mode.ts` | `src/lib/safe-mode.test.ts` |
 | `src/lib/scoped-key.ts` | `src/lib/scoped-key.test.ts` |
@@ -44,13 +49,19 @@ tags:
 | `src/lib/tool-cache.ts` | `src/lib/tool-cache.test.ts` |
 | `src/lib/tool-groups.ts` | `src/lib/tool-groups.test.ts` |
 | `src/lib/user-ids.ts` | `src/lib/user-ids.test.ts` |
+| `src/payload/action-value.ts` | `src/payload/action-value.test.ts` |
 | `src/payload/collection.ts` | `src/payload/collection.test.ts` |
+| `src/payload/execution.ts` | `src/payload/execution.test.ts` |
+| `src/payload/format.ts` | `src/payload/format.test.ts` |
+| `src/payload/table.ts` | `src/payload/table.test.ts` |
 | `src/workflows/canvas/format.ts` | `src/workflows/canvas/format.test.ts` |
 | `src/workflows/canvas/rewrite.ts` | `src/workflows/canvas/rewrite.test.ts` |
 | `src/workflows/engine/inputs.ts` | `src/workflows/engine/inputs.test.ts` |
 | `src/workflows/engine/run.ts` | `src/workflows/engine/run.test.ts` |
 | `src/workflows/engine/trace.ts` | `src/workflows/engine/trace.test.ts` |
 | `src/workflows/nodes/library.ts` | `src/workflows/nodes/library.test.ts` |
+| `src/workflows/shared/base-ref.ts` | `src/workflows/shared/base-ref.test.ts` |
+| `src/workflows/shared/extensions.ts` | `src/workflows/shared/extensions.test.ts` |
 | `src/workflows/storage/swap.ts` | `src/workflows/storage/swap.test.ts` |
 | `src/workflows/ui/output.ts` | `src/workflows/ui/output.test.ts` |
 | `src/workflows/workpage/format.ts` | `src/workflows/workpage/format.test.ts` |
@@ -63,8 +74,7 @@ tags:
 | --- | --- |
 | `src/i18n/en.ts` | `src/i18n/index.test.ts` (paridad de claves) |
 | `src/i18n/es.ts` | `src/i18n/index.test.ts` (paridad de claves) |
-| `src/lib/guards.ts` | `src/payload/collection.test.ts` y otros tests de payload |
-| `src/payload/path.ts` | `src/payload/collection.test.ts` |
+| `src/payload/path.ts` | `src/payload/collection.test.ts` y tests de `payload/` |
 | `src/workflows/canvas/graph.ts` | tests de `canvas/format`, `canvas/rewrite`, `engine/run`, `engine/inputs`, `engine/trace` y `nodes/library` |
 | `src/workflows/canvas/placement.ts` | `src/workflows/nodes/library.test.ts` |
 | `src/workflows/engine/calls.ts` | `src/workflows/engine/run.test.ts` |
@@ -110,22 +120,14 @@ tags:
 - `value.ts`
 
 **`src/lib/`**
-- `default-settings.ts`
 - `gzip.ts`
 - `insert-frame.ts`
-- `json.ts`
-- `limits.ts`
-- `posix.ts`
 - `timing.ts`
-- `vault-path.ts`
+- `vault-path.ts` — adaptador de Obsidian; revisar en [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de UI y frames|P42]].
 
 **`src/payload/`**
-- `action-value.ts`
-- `column.ts`
-- `execution.ts`
-- `format.ts`
-- `index.ts`
-- `table.ts`
+- `column.ts` — exento: solo define el tipo `ComposioColumn`.
+- `index.ts` — exento: barrel de reexportaciones.
 
 **`src/plugin/`**
 - `catalog-cache.ts`
@@ -171,10 +173,6 @@ tags:
 - `outputs.ts`
 - `types.ts`
 
-**`src/workflows/shared/`**
-- `base-ref.ts`
-- `extensions.ts`
-
 **`src/workflows/storage/`**
 - `vault.ts`
 
@@ -198,23 +196,21 @@ tags:
 ## Huecos puros prioritarios
 
 > [!tip] Orden sugerido
-> Empezar por lo que no necesita Obsidian y tiene más riesgo de regresión:
+> P39 ya cubrió la base pura (`payload/`, `lib/` y `shared/`). Quedan los módulos con más acoplamiento:
 >
-> - `src/payload/action-value.ts`, `execution.ts`, `format.ts`, `table.ts`
-> - `src/workflows/shared/base-ref.ts`, `extensions.ts`
 > - `src/workflows/engine/calls.ts`, `controller.ts`, `values.ts`
 > - `src/workflows/nodes/inputs.ts`, `outputs.ts`, `parse.ts`, `read-tools.ts`
 > - `src/workflows/canvas/graph.ts`, `placement.ts`
 > - `src/workflows/storage/rows.ts`
 > - `src/workflows/workspace/package.ts`
-> - `src/lib/default-settings.ts`, `guards.ts`, `json.ts`, `limits.ts`, `posix.ts`, `vault-path.ts`
+> - `src/lib/vault-path.ts` y los adaptadores de Obsidian de P42
 
 ## Plan de cobertura
 
 > [!todo] Fichas del plan
 > El trabajo se hace en cuatro frentes, uno tras otro. Se cierran cuando su release correspondiente esté publicado.
 >
-> - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de payload, lib y shared|P39]] — `payload/`, `lib/` y `workflows/shared/` · **En curso**.
+> - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de payload, lib y shared|P39]] — `payload/`, `lib/` y `workflows/shared/` · **En curso** (tests hechos, pendiente de release).
 > - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura del motor y los nodos|P40]] — `engine/`, `nodes/` y `storage/rows` · Por hacer.
 > - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de Canvas y workspaces|P41]] — `canvas/graph`, `canvas/placement` y `workspace/package` · Por hacer.
 > - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de UI y frames|P42]] — auditoría de `ui/`, `frames/`, `plugin/` y `workflows/ui/` · Por hacer.
