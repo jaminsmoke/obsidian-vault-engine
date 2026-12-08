@@ -18,7 +18,7 @@ aliases:
 ### SourceSide
 
 - El test de `src/lib/disk-cache.ts` es `src/lib/disk-cache.test.ts`.
-- El test de `src/workflows/engine/run.ts` es `src/workflows/engine/run.test.ts`.
+- El test de `src/workspaces/workflows/engine/run.ts` es `src/workspaces/workflows/engine/run.test.ts`.
 - Mismo nombre, misma carpeta, extensión `.test.ts`.
 - El test importa el módulo que representa de forma directa (`./disk-cache`, `./run`), no un barrel ni una ruta centralizada.
 - Si un test cubre un flujo de varios módulos, se nombra y se coloca junto al **módulo que orquesta** el flujo. Si empieza a cubrir dos módulos sin relación, se parte.
@@ -51,8 +51,8 @@ aliases:
 
 ## Fixtures
 
-- Los datos de prueba van en la carpeta `fixtures/` más cercana al test que los usa: `src/workflows/fixtures/workflows/`, `src/workflows/fixtures/workpages/`, `src/workflows/fixtures/workspaces/`.
-- Un fixture compartido por varios tests vive en el ancestro común (`src/workflows/fixtures/`), no en una carpeta raíz de tests.
+- Los datos de prueba van en la carpeta `fixtures/` más cercana al test que los usa: `src/workspaces/workflows/fixtures/workflows/`, `src/workspaces/workflows/fixtures/workpages/`, `src/workspaces/workflows/fixtures/workspaces/`.
+- Un fixture compartido por varios tests vive en el ancestro común (`src/workspaces/workflows/fixtures/`), no en una carpeta raíz de tests.
 - Los fixtures son datos, no código del plugin. No se importan desde `src/` de producción.
 - Al mover un test, se mueven sus fixtures y se actualizan las rutas con `import.meta.dir` o rutas relativas explícitas.
 

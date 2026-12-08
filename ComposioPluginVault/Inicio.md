@@ -116,7 +116,7 @@ args:
 
 - [[Issues de GitHub]] — ver y crear issues del repositorio.
 - [[Workspaces/GitHub/Repositories List/Repositories List.workpage|Repositories List]] — ejemplo canónico: listar repos (workflow + work page).
-- [[Paneles/Repositorios sin actividad|Panel legado `view`]] — solo referencia del bloque; el flujo con umbral está en `src/workflows/fixtures/workflows/`.
+- [[Paneles/Repositorios sin actividad|Panel legado `view`]] — solo referencia del bloque; el flujo con umbral está en `src/workspaces/workflows/fixtures/workflows/`.
 
 ## Documentación
 

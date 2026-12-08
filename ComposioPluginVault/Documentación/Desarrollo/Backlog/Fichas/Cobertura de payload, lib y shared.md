@@ -30,8 +30,8 @@ cssclasses:
 > - `src/lib/json.ts`
 > - `src/lib/limits.ts`
 > - `src/lib/posix.ts`
-> - `src/workflows/shared/base-ref.ts`
-> - `src/workflows/shared/extensions.ts`
+> - `src/workspaces/workflows/shared/base-ref.ts`
+> - `src/workspaces/workflows/shared/extensions.ts`
 >
 > El inventario completo está en [[Documentación/Desarrollo/Arquitectura/Tests/Cobertura actual|Cobertura actual]]. Son módulos pequeños, sin dependencia directa de Obsidian y usados por varias capas. `lib/vault-path.ts` queda fuera: es un adaptador de Obsidian y se revisa en [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de UI y frames|P42]].
 
@@ -72,7 +72,7 @@ cssclasses:
 > - [x] Revisar exports y contratos reales de `payload/`.
 > - [x] Escribir `src/payload/action-value.test.ts`, `execution.test.ts`, `format.test.ts` y `table.test.ts`.
 > - [x] Revisar y escribir los tests de `src/lib/`: `guards`, `json`, `limits`, `posix` y `default-settings`.
-> - [x] Escribir `src/workflows/shared/base-ref.test.ts` y `extensions.test.ts`.
+> - [x] Escribir `src/workspaces/workflows/shared/base-ref.test.ts` y `extensions.test.ts`.
 > - [x] Trasladar `lib/vault-path.ts` a P42 y anotarlo en la cobertura.
 > - [x] Decidir y anotar las exenciones de tipos/barrel.
 > - [x] Actualizar el inventario de cobertura.

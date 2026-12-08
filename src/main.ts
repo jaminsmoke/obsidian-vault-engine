@@ -38,21 +38,21 @@ import { allowImageHost, mountExternalImage } from "./plugin/external-images";
 import { registerInlinePostProcessor, renderInline } from "./plugin/inline-render";
 import { disconnectAllLocal } from "./plugin/disconnect-all";
 import { loadSettings, saveSettings, setProjectApiKey } from "./plugin/settings-io";
-import { registerWorkflowCommands } from "./workflows/canvas/commands";
-import { WorkflowController } from "./workflows/engine/controller";
-import { WorkflowCard } from "./workflows/ui/card";
-import { INSPECTOR_VIEW_TYPE, WorkflowInspectorView } from "./workflows/ui/inspector";
+import { registerWorkflowCommands } from "./workspaces/workflows/canvas/commands";
+import { WorkflowController } from "./workspaces/workflows/engine/controller";
+import { WorkflowCard } from "./workspaces/workflows/ui/card";
+import { INSPECTOR_VIEW_TYPE, WorkflowInspectorView } from "./workspaces/workflows/ui/inspector";
 import {
   isWorkflowSourceExtension,
   workflowFileExtensions,
-} from "./workflows/canvas/format";
+} from "./workspaces/workflows/canvas/format";
 import {
   WORKPAGE_VIEW_TYPE,
   WorkpageView,
   workpageFileExtensions,
-} from "./workflows/workpage/view";
-import { registerWorkspaceCommands } from "./workflows/workspace/commands";
-import { registerWorkspaceExplorer } from "./workflows/workspace/explorer";
+} from "./workspaces/workpages/view";
+import { registerWorkspaceCommands } from "./workspaces/packages/commands";
+import { registerWorkspaceExplorer } from "./workspaces/packages/explorer";
 import { registerDocumentBar } from "./ui/document-bar";
 import { promptInsertFrame } from "./ui/insert-frame-picker";
 import { ComposioView, VIEW_TYPE } from "./ui/view/tab";

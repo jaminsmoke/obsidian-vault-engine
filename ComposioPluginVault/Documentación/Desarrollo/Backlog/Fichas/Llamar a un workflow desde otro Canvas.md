@@ -17,7 +17,7 @@ cssclasses:
 # Llamar a un workflow desde otro Canvas
 
 > [!note] Estado en vault (2026-12-08)
-> El Canvas de ejemplo «Archivados» (llamada con `dias: 60`) ya no está en el vault; vive en `src/workflows/fixtures/workflows/repositorios-archivados.workflow`. El paquete llamado también es fixture. Ejemplo canónico del vault: [[Workspaces/GitHub/Repositories List/Repositories List.workpage|Repositories List]].
+> El Canvas de ejemplo «Archivados» (llamada con `dias: 60`) ya no está en el vault; vive en `src/workspaces/workflows/fixtures/workflows/repositorios-archivados.workflow`. El paquete llamado también es fixture. Ejemplo canónico del vault: [[Workspaces/GitHub/Repositories List/Repositories List.workpage|Repositories List]].
 
 ## Contexto / Problema
 
@@ -25,7 +25,7 @@ cssclasses:
 > Añadir un nodo **Llamar workflow**. El nodo selecciona el flujo por su identificador, le pasa entradas con nombre y entrega la salida elegida a las tarjetas que siguen.
 >
 > **Hoy en el código** (líneas de entonces; la feature ya está entregada)
-> - No existe un nodo de llamada: los tipos son `start`, `tool`, `for`, `if`, `print` y `return` (`src/workflows/nodes/types.ts:29`, `nodes/library.ts:22-47`, `nodes/parse.ts:32-94`).
+> - No existe un nodo de llamada: los tipos son `start`, `tool`, `for`, `if`, `print` y `return` (`src/workspaces/workflows/nodes/types.ts:29`, `nodes/library.ts:22-47`, `nodes/parse.ts:32-94`).
 > - `readWorkflowGraph` lee un solo Canvas, rechaza más de 64 nodos y comprueba ciclos dentro de ese Canvas (`canvas/graph.ts:44-92`). Los ciclos entre Canvas no se contemplan.
 > - `locateWorkflow(vault, id, start)` ya encuentra un Canvas por el `workflow` de su nodo `start`, entonces acotado a `Workflows/` (`canvas/locator.ts:7-40`), pero hoy solo lo usan los paneles (`ui/card.ts:65`).
 > - El límite de 50 consultas es una variable local de cada `runWorkflow` (`engine/run.ts:38-43`), así que un workflow llamado tendría su propio límite.
@@ -65,7 +65,7 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [x] Probar un Canvas que llame a repositorios sin actividad y cuente los archivados (hoy en `src/workflows/fixtures/workflows/repositorios-archivados.workflow`).
+> - [x] Probar un Canvas que llame a repositorios sin actividad y cuente los archivados (hoy en `src/workspaces/workflows/fixtures/workflows/repositorios-archivados.workflow`).
 > - [x] Señalar las llamadas circulares, por ejemplo A → B → A, antes de repetir la ejecución.
 > - [x] Compartir el límite de consultas entre el flujo principal y los llamados. Si falla un subworkflow, mostrar en qué nodo ocurrió el fallo.
 > - [x] El nodo `call` aparece en la paleta «Añadir nodo de workflow», se crea con un id único y el motor lo reconoce (`test/workflow-nodes.test.ts`, caso de la paleta).
@@ -115,7 +115,7 @@ cssclasses:
 > El nodo `call` ejecuta otro workflow por su identificador, con `with` para pasar entradas (literales o `{{item.campo}}`) y `output` para elegir la salida que sigue por el puerto `next`; después de un `for` se repite una vez por elemento. El presupuesto de 50 consultas es un objeto compartido que se pasa al subflujo, así que el total entre flujo principal y llamados no cambia. Antes de la primera consulta se valida la cadena: una llamada circular o de más de 3 workflows se rechaza con el camino completo. El flujo llamado usa sus propias cuentas, exige la etiqueta de lectura en cada herramienta, no publica Base y sus estados no se mezclan con los del flujo raíz. Un fallo del subflujo llega como `llamar › consulta: …`.
 >
 > ### Archivos / commits / PR
-> - `src/workflows/engine/calls.ts` (nuevo), `engine/run.ts`, `engine/controller.ts`, `nodes/types.ts`, `nodes/parse.ts`, `nodes/library.ts`, `canvas/locator.ts`, `canvas/insert.ts`, `canvas/commands.ts`, `ui/appearance.ts`.
+> - `src/workspaces/workflows/engine/calls.ts` (nuevo), `engine/run.ts`, `engine/controller.ts`, `nodes/types.ts`, `nodes/parse.ts`, `nodes/library.ts`, `canvas/locator.ts`, `canvas/insert.ts`, `canvas/commands.ts`, `ui/appearance.ts`.
 > - Tests: `test/workflows.test.ts` (seis casos nuevos, incluido el Canvas de ejemplo) y `test/workflow-nodes.test.ts` (paleta).
 > - `Workflows en Canvas.md`, `release-notes.md` y el Canvas Archivados (migrado a fixture `repositorios-archivados.workflow`).
 >

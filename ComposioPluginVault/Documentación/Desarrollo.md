@@ -25,8 +25,12 @@ src/
   plugin/                 # ajustes, inline, imágenes, cachés
   ui/
     view/ settings/ styles/
-  workflows/
-    canvas/ engine/ nodes/ storage/ ui/ workpage/ workspace/
+  workspaces/             # dominio de la bóveda: paquetes y runtime
+    families/             # familias de workspaces
+    packages/             # workspace.json, creación, exploración y comandos
+    workflows/            # Canvas, motor, nodos, storage y UI
+      canvas/ engine/ nodes/ storage/ ui/ shared/
+    workpages/            # formato y vista de work pages
   i18n/                   # es.ts + en.ts + t(); idioma de Obsidian, respaldo en inglés
 ```
 
@@ -43,7 +47,7 @@ src/
 
 - **SourceSide:** el test vive al lado del archivo que representa, con el mismo nombre y `.test.ts`.
 - **SourceMirror:** el test representa la versión actual del archivo. Si el módulo cambia, su test se actualiza en el mismo commit; no se conserva una expectativa de una versión anterior.
-- Los fixtures van junto al test o en el ancestro común (`src/workflows/fixtures/`), nunca en una carpeta raíz de tests.
+- Los fixtures van junto al test o en el ancestro común (`src/workspaces/workflows/fixtures/`), nunca en una carpeta raíz de tests.
 - El mapa de cobertura y los huecos pendientes están en [[Documentación/Desarrollo/Arquitectura/Tests/Cobertura actual|Cobertura actual]].
 - Política completa: [[Documentación/Desarrollo/Arquitectura/Tests/Tests|Tests]].
 
@@ -70,10 +74,13 @@ Así se conserva la API pública (`plugin.loadSettings()`) y el cuerpo puede viv
 - `src/frames/` — marcos de documento (UI del fence `composio`): base + `load/`, `render/`, `form/`, `resolve.ts`. Helpers de datos compartidos en `payload/` ([[Separar payload de tools y frames de documento|P29]]).
 - `src/payload/` — sobre de `execute` (`result_type`), path/colección/formato y tabla compartidos con workflows (sin tipar el JSON de cada tool).
 - `src/lib/` — cifrado, caché, grupos, `guards` (`isRecord`, `optionalText`), `posix`, `vault-path`, `default-settings`, `limits` (TTL, esperas y topes `MAX_*`), `timing` (`sleep`), `disk-cache` (JSON en la carpeta del plugin, con gzip opcional; sin importar `obsidian`).
-- `src/workflows/shared/` — extensiones (`.workflow` / `.workpage` / `.base`) y `isValidBaseRef`.
+- `src/workspaces/families/` — detección, etiquetas y clasificación de familias bajo `Workspaces/`.
+- `src/workspaces/packages/` — manifiesto `workspace.json`, creación, gates, escaneo, explorador y comandos.
+- `src/workspaces/workflows/shared/` — extensiones (`.workflow` / `.workpage` / `.base`) y `isValidBaseRef`.
+- `src/workspaces/workflows/` — Canvas, motor, nodos, storage y UI del workflow.
+- `src/workspaces/workpages/` — formato y vista de `.workpage`.
 - `src/i18n/` — textos de la interfaz en `es` y `en` (`t("clave", { var })`). Las dos tablas deben tener las mismas claves; en tests se fija el idioma con `withLocale("es", () => …)`.
 - `main.js` — build que carga Obsidian.
-- `src/workflows/` — motor, nodos, Canvas, work pages y workspaces.
 - `src/styles.css` — entradas de estilos de cada sección. El build agrupa los estilos en `styles.css`.
 
 ## Build

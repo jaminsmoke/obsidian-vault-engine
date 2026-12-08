@@ -26,7 +26,7 @@ cssclasses:
 > - `src/frames/render/**`, `src/frames/load/**`, `src/frames/form/**` y la mayoría de `src/frames/*`.
 > - `src/plugin/**` (caché de catálogo, imágenes externas, ajustes, inline render).
 > - `src/lib/vault-path.ts` (adaptador de `normalizePath` y `Vault`).
-> - `src/workflows/ui/**`, `workpage/view.ts` y `storage/vault.ts`.
+> - `src/workspaces/workflows/ui/**`, `workpage/view.ts` y `storage/vault.ts`.
 > - `src/main.ts`.
 >
 > El inventario está en [[Documentación/Desarrollo/Arquitectura/Tests/Cobertura actual|Cobertura actual]], pero no distingue con precisión qué parte es lógica pura extraíble y qué parte es UI que solo se puede probar a mano.

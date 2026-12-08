@@ -6,7 +6,7 @@ import { errorMessage } from "../lib/errors";
 import { insertFrameIntoNote } from "../lib/insert-frame";
 import { blockOptions } from "../lib/snippet";
 import type ComposioToolsPlugin from "../main";
-import { WorkflowPicker, type WorkflowChoice } from "../workflows/ui/picker";
+import { WorkflowPicker, type WorkflowChoice } from "../workspaces/workflows/ui/picker";
 
 /** Abre suggesters tool → tipo de marco e inserta en la nota activa. */
 export async function promptInsertFrame(plugin: ComposioToolsPlugin): Promise<void> {

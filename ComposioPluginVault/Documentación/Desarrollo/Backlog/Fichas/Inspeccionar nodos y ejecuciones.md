@@ -97,7 +97,7 @@ cssclasses:
 > - **Escritura** (`canvas/rewrite.ts`, `canvas/edit.ts`): sustituye solo el literal de texto de la tarjeta dentro del JSON sin reformatear el resto; con el Canvas abierto usa `setViewData` + `requestSave` y con el Canvas cerrado `Vault.process`.
 >
 > ### Archivos / commits / PR
-> - Código: `src/workflows/engine/trace.ts`, `engine/run.ts`, `engine/controller.ts`, `nodes/parse.ts`, `canvas/rewrite.ts`, `canvas/edit.ts`, `ui/inspector.ts`, `ui/card.ts`, `ui/styles.css`, `main.ts`.
+> - Código: `src/workspaces/workflows/engine/trace.ts`, `engine/run.ts`, `engine/controller.ts`, `nodes/parse.ts`, `canvas/rewrite.ts`, `canvas/edit.ts`, `ui/inspector.ts`, `ui/card.ts`, `ui/styles.css`, `main.ts`.
 > - Pruebas: `test/workflow-trace.test.ts` (5 casos) y `test/workflow-edit.test.ts` (8 casos); ajustados los helpers de `test/workflows.test.ts`. 198 tests en total.
 >
 > ### Decisiones y desviaciones

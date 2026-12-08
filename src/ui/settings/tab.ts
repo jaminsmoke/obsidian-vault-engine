@@ -10,8 +10,8 @@ import {
   applyControlValue,
   readControlValue,
 } from "../../lib/settings-mapping";
-import { applyWorkspacesEnabled } from "../../workflows/workspace/commands";
-import { refreshWorkspaceExplorer } from "../../workflows/workspace/explorer";
+import { applyWorkspacesEnabled } from "../../workspaces/packages/commands";
+import { refreshWorkspaceExplorer } from "../../workspaces/packages/explorer";
 import { ConfirmHostModal } from "../modals";
 import type ComposioToolsPlugin from "../../main";
 import {

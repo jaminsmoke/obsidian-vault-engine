@@ -24,14 +24,14 @@ cssclasses:
 >
 > Sin test hermano quedan:
 >
-> - `src/workflows/engine/calls.ts`
-> - `src/workflows/engine/controller.ts`
-> - `src/workflows/engine/values.ts`
-> - `src/workflows/nodes/inputs.ts`
-> - `src/workflows/nodes/outputs.ts`
-> - `src/workflows/nodes/parse.ts`
-> - `src/workflows/nodes/read-tools.ts`
-> - `src/workflows/storage/rows.ts`
+> - `src/workspaces/workflows/engine/calls.ts`
+> - `src/workspaces/workflows/engine/controller.ts`
+> - `src/workspaces/workflows/engine/values.ts`
+> - `src/workspaces/workflows/nodes/inputs.ts`
+> - `src/workspaces/workflows/nodes/outputs.ts`
+> - `src/workspaces/workflows/nodes/parse.ts`
+> - `src/workspaces/workflows/nodes/read-tools.ts`
+> - `src/workspaces/workflows/storage/rows.ts`
 >
 > El detalle está en [[Documentación/Desarrollo/Arquitectura/Tests/Cobertura actual|Cobertura actual]].
 
@@ -67,7 +67,7 @@ cssclasses:
 
 > [!abstract] Pasos
 > - [x] Revisar exports y dependencias de `engine/` y `nodes/`.
-> - [x] Escribir `src/workflows/engine/values.test.ts` y `calls.test.ts`.
+> - [x] Escribir `src/workspaces/workflows/engine/values.test.ts` y `calls.test.ts`.
 > - [x] Decidir la costura de `controller.ts`: depende de `obsidian` y del plugin; se revisa en P42.
 > - [x] Escribir `nodes/inputs.test.ts`, `outputs.test.ts`, `parse.test.ts` y `read-tools.test.ts`.
 > - [x] Escribir `storage/rows.test.ts`.

@@ -21,7 +21,7 @@ cssclasses:
 > Al publicar desde el panel, la Base incrustada terminaba con un `div.bases-table-container.is-loading` vacío que no se resolvía nunca. Se reproducía en [[Paneles/Repositorios sin actividad|el panel legado]] (entonces ligado al demo con Base; hoy el panel solo ilustra `type: view`).
 >
 > **Hoy en el código**
-> - Obsidian mantiene vivas dos copias del mismo bloque: la del editor (aunque la nota esté en lectura) y la de la vista de lectura. Cada una crea su `WorkflowCard` y su `WorkflowBaseEmbed` (`src/workflows/ui/base-embed.ts`).
+> - Obsidian mantiene vivas dos copias del mismo bloque: la del editor (aunque la nota esté en lectura) y la de la vista de lectura. Cada una crea su `WorkflowCard` y su `WorkflowBaseEmbed` (`src/workspaces/workflows/ui/base-embed.ts`).
 > - `WorkflowBaseEmbed.show()` rehace el render con `MarkdownRenderer.render` cada vez que cambia `publishedAt`. La copia oculta también lo intenta, pero una Base no carga mientras su contenedor no se ve: queda en `is-loading` para siempre y vacía (0 hijos).
 > - Reproducido el 2026-12-08: abrir el panel, alternar edición y lectura, ejecutar el workflow de 30 días y contar `.bases-table-container.is-loading` → 1. La copia visible sí cargaba («32 resultados»).
 >
@@ -74,7 +74,7 @@ cssclasses:
 > `WorkflowBaseEmbed.show()` sale antes de tocar el estado si el host no está conectado o no se ve (`offsetParent === null`). Así solo pinta la Base la copia visible del panel y desaparece el contenedor en carga de la copia oculta.
 >
 > ### Archivos / commits / PR
-> - `src/workflows/ui/base-embed.ts`.
+> - `src/workspaces/workflows/ui/base-embed.ts`.
 > - Prueba manual con el build instalado en la bóveda.
 >
 > ### Decisiones y desviaciones

@@ -2,4 +2,4 @@
 @import "./ui/styles/document-bar.css";
 @import "./ui/styles/settings.css";
 @import "./frames/styles.css";
-@import "./workflows/ui/styles.css";
+@import "./workspaces/workflows/ui/styles.css";

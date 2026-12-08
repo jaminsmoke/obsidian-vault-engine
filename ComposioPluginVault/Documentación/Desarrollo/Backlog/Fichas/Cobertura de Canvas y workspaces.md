@@ -22,9 +22,9 @@ cssclasses:
 > [!info] Situación actual
 > El formato de Canvas y de workspace ya tiene buenos tests (`canvas/format`, `canvas/rewrite`, `workspace/format`, `workspace/gates`), pero quedan módulos de la misma área sin test hermano:
 >
-> - `src/workflows/canvas/graph.ts`
-> - `src/workflows/canvas/placement.ts`
-> - `src/workflows/workspace/package.ts`
+> - `src/workspaces/workflows/canvas/graph.ts`
+> - `src/workspaces/workflows/canvas/placement.ts`
+> - `src/workspaces/packages/package.ts`
 >
 > `graph` y `placement` se ejercen de forma indirecta desde los tests de formato, workflow y nodos, pero no tienen un test propio que fije su contrato. `workspace/package` no tiene cobertura directa. El detalle está en [[Documentación/Desarrollo/Arquitectura/Tests/Cobertura actual|Cobertura actual]].
 
@@ -39,7 +39,7 @@ cssclasses:
 ## Propuesta
 
 > [!tip] Qué haremos
-> Crear tests hermanos para `graph`, `placement` y `package`, reutilizando los fixtures de `src/workflows/fixtures/` cuando aporten un caso real.
+> Crear tests hermanos para `graph`, `placement` y `package`, reutilizando los fixtures de `src/workspaces/workflows/fixtures/` cuando aporten un caso real.
 >
 > - **`graph`**: nodos, aristas, referencias inválidas, Canvas sin versión y grafos vacíos.
 > - **`placement`**: posición de inserción, colisiones y límites del Canvas.
@@ -49,9 +49,9 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [x] `src/workflows/canvas/graph.test.ts`, `placement.test.ts` y `src/workflows/workspace/package.test.ts` existen.
+> - [x] `src/workspaces/workflows/canvas/graph.test.ts`, `placement.test.ts` y `src/workspaces/packages/package.test.ts` existen.
 > - [x] Los casos cubren datos inválidos y grafos/carpetas incompletos.
-> - [x] Los fixtures usados viven en `src/workflows/fixtures/`, no en una carpeta raíz. → No hicieron falta fixtures nuevos.
+> - [x] Los fixtures usados viven en `src/workspaces/workflows/fixtures/`, no en una carpeta raíz. → No hicieron falta fixtures nuevos.
 > - [x] [[Documentación/Desarrollo/Arquitectura/Tests/Cobertura actual|Cobertura actual]] refleja la nueva cobertura directa.
 > - [x] `bun test`, `bun run build` y `bun run lint` pasan.
 > - [x] Sin cambios de comportamiento del plugin.

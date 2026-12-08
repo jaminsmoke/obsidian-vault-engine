@@ -16,7 +16,7 @@ cssclasses:
 # Parametrizar workflows desde las notas
 
 > [!note] Estado en vault (2026-12-08)
-> El demo con umbral `dias` ya no está bajo `Workspaces/`; vive en `src/workflows/fixtures/workflows/repositorios-sin-actividad.workflow`. El ejemplo canónico del vault es [[Workspaces/GitHub/Repositories List/Repositories List.workpage|Repositories List]]. El [[Paneles/Repositorios sin actividad|panel legado]] solo ilustra `type: view`.
+> El demo con umbral `dias` ya no está bajo `Workspaces/`; vive en `src/workspaces/workflows/fixtures/workflows/repositorios-sin-actividad.workflow`. El ejemplo canónico del vault es [[Workspaces/GitHub/Repositories List/Repositories List.workpage|Repositories List]]. El [[Paneles/Repositorios sin actividad|panel legado]] solo ilustra `type: view`.
 
 ## Contexto / Problema
 
@@ -28,7 +28,7 @@ cssclasses:
 > El workflow de repositorios sin actividad (`github.repositorios-sin-actividad`, hoy en fixtures) usaba un umbral de 30 días. Un panel podía pedir 60 o 90 días sin cambiar el Canvas y recibía la salida nombrada `repositorios`.
 >
 > **Hoy en el código** (líneas de entonces; la feature ya está entregada)
-> - El nodo `start` solo tiene `value` y `workflow` (`src/workflows/nodes/types.ts:5`, `nodes/parse.ts:33-34`). El motor arranca con `value(undefined)` y `start` emite `node.value` (`engine/run.ts:70-72`, `:132`). `WorkflowController.run(path, startId, view)` no tiene ningún canal para pasar parámetros (`engine/controller.ts:50`).
+> - El nodo `start` solo tiene `value` y `workflow` (`src/workspaces/workflows/nodes/types.ts:5`, `nodes/parse.ts:33-34`). El motor arranca con `value(undefined)` y `start` emite `node.value` (`engine/run.ts:70-72`, `:132`). `WorkflowController.run(path, startId, view)` no tiene ningún canal para pasar parámetros (`engine/controller.ts:50`).
 > - El bloque `type: view` de una nota solo admite `canvas`, `workflow`, `start`, `output`, `base` y `label` (`ui/config.ts:7-15`, `:21-36`). La tarjeta lo resuelve con `locateWorkflow` y ejecuta (`ui/card.ts:59-75`).
 > - La única plantilla de datos es `{{item.campo}}` como valor completo de un argumento (`engine/values.ts:4-18`). El umbral de 30 días estaba en la tarjeta `filtro` del flujo de repositorios (nodo `filtro`: `op: older-than-days`, `value: 30`), y `parseWorkflowNode` exige que sea un número (`nodes/parse.ts:62-64`).
 > - La Base se publica por workflow y salida: `<paquete>/_datos/<salida>/actual` (`storage/vault.ts:44-50`), y `Resultados.base` filtra por `composio_workflow` y `composio_salida`. Dos ejecuciones con parámetros distintos reemplazarían la misma carpeta `actual`.
@@ -81,7 +81,7 @@ cssclasses:
 > <!-- Pasos de implementación, en orden. -->
 >
 > - [x] Definir el esquema de `inputs` y `with` en `nodes/types.ts` y `nodes/parse.ts`, con pruebas de parseo en `test/workflow-nodes.test.ts`.
-> - [x] Crear `src/workflows/engine/inputs.ts` (valores predeterminados, tipos, rangos, `options`) con sus pruebas.
+> - [x] Crear `src/workspaces/workflows/engine/inputs.ts` (valores predeterminados, tipos, rangos, `options`) con sus pruebas.
 > - [x] Pasar `inputs` a `runWorkflow` (`engine/run.ts:31`) y a `bindings()` y `matches()` (`engine/values.ts`); permitir `{{input.x}}` en `if.value` sin romper la validación de `older-than-days` (`parse.ts:62-64`).
 > - [x] Aceptar `with` en `ui/config.ts` y propagarlo desde `WorkflowCard` hasta `WorkflowController.run`.
 > - [x] Cambiar la clave de las instantáneas y de `activePaths` a ruta + parámetros (`controller.ts:23`, `:51`).
@@ -102,7 +102,7 @@ cssclasses:
 
 > [!note] Enlaces
 > - [[Workflows en Canvas]]
-> - [[Paneles/Repositorios sin actividad|Panel legado `view`]] · fixture `src/workflows/fixtures/workflows/repositorios-sin-actividad.workflow`
+> - [[Paneles/Repositorios sin actividad|Panel legado `view`]] · fixture `src/workspaces/workflows/fixtures/workflows/repositorios-sin-actividad.workflow`
 > - [[Workspaces/GitHub/Repositories List/Repositories List.workpage|Repositories List]] (ejemplo canónico del vault)
 > - [[Variables]] (variables de bloque)
 > - Relacionada: [[Llamar a un workflow desde otro Canvas]] e [[Inspeccionar nodos y ejecuciones]]
@@ -114,7 +114,7 @@ cssclasses:
 > El nodo `start` declara `inputs` (`text`, `number` y `boolean`, con `min`/`max` u `options`). `resolveInputs()` aplica los valores predeterminados, rechaza nombres desconocidos y comprueba tipo, rango y opciones antes de la primera consulta; `{{input.x}}` se sustituye en `args` y en el `value` de un `if`. El bloque `view` acepta `with` y `publish`. La instantánea se guarda por ruta + parámetros y solo publica la Base la ejecución con los valores predeterminados.
 >
 > ### Archivos / commits / PR
-> - `src/workflows/nodes/inputs.ts` y `src/workflows/engine/inputs.ts` (nuevos), `nodes/types.ts`, `nodes/parse.ts`, `engine/values.ts`, `engine/run.ts`, `engine/controller.ts`, `ui/config.ts`, `ui/card.ts`.
+> - `src/workspaces/workflows/nodes/inputs.ts` y `src/workspaces/workflows/engine/inputs.ts` (nuevos), `nodes/types.ts`, `nodes/parse.ts`, `engine/values.ts`, `engine/run.ts`, `engine/controller.ts`, `ui/config.ts`, `ui/card.ts`.
 > - Tests: `test/workflow-inputs.test.ts` (nuevo).
 > - `Workflows en Canvas.md`, `Paneles/Repositorios sin actividad.md`, `Flujo.workflow` y `release-notes.md`.
 > - Commit `1faae22` · tag `0.5.6` con release publicado en GitHub (2026-12-08). CI y Release en verde.
