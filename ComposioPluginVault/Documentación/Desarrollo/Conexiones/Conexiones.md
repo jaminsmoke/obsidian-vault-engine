@@ -6,10 +6,11 @@ tags:
 # 🔌 Conexiones
 
 > [!summary] Apps conectadas y sus tools
-> Cada ficha es un ejemplo completo con una tool real y los [[Marcos]] que la usan. No hay un recetario genérico: el ejemplo vive en su ficha.
+> Las fichas son **opcionales** (Dev): ejemplos curados, rarezas y demos. El plugin lista, inserta y ejecuta por la API sin ficha. Política: [[Política del catálogo de tools en el vault]].
 
 ## Investigación
 
+- [[Política del catálogo de tools en el vault]] — P37: fichas opcionales; runtime sin verificación masiva.
 - [[OAuth Composio Connect]] — P11: redirect URIs y por qué OAuth Connect no sustituye la Project API key (REST).
 
 ## Conexiones

@@ -2,6 +2,12 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.35
+
+- **Vista solo Conexiones (P36).** El leaf lateral ya no ejecuta ni inserta: muestra apps, cuentas y un listado informativo de tools. Ejecutar/insertar viven en la nota y en la document bar.
+- **Document bar ampliada (P35).** Formato (tachado, resaltado, código…), listas, cita, bloque de código e indentación, además de Insertar marco Composio.
+- **Política del catálogo (P37).** Las fichas del vault son opcionales (Dev). Lectura/Escritura por la API; badge «Documentada» si hay ficha.
+
 ## 0.5.34
 
 - **OAuth Composio Connect (P11, investigación).** Verificación: registro dinámico admite `obsidian://…` y localhost; el token de Connect no sustituye la Project API key en REST v3.1 (MCP sí). Decisión: no-go de un modo OAuth sobre el cliente actual. Nota en el vault y sonda `scripts/oauth-connect-probe.mjs`.

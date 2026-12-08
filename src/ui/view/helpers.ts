@@ -1,8 +1,6 @@
 import { setIcon } from "obsidian";
 import { t } from "../../i18n";
 
-export type FieldInput = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
-
 export function iconButton(
   parent: HTMLElement,
   icon: string,

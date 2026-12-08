@@ -140,11 +140,15 @@ export function lookupEntry(
   return index.get(tool.slug);
 }
 
-/** Una tool está soportada cuando su ficha existe y está completada. */
+/**
+ * Ficha completada en el vault. Enrichment (badge / snippets), no puerta de
+ * producto: listar, insertar y ejecutar van por la API aunque no haya ficha.
+ */
 export function isSupported(entry: CatalogEntry | undefined): boolean {
   return Boolean(entry && entry.estado === "completado");
 }
 
+/** Ficha completada con una ejecución documentada en Dev. */
 export function isVerified(entry: CatalogEntry | undefined): boolean {
   return isSupported(entry) && entry?.verificado === true;
 }

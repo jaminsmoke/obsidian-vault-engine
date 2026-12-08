@@ -1,9 +1,4 @@
-import {
-  ItemView,
-  Notice,
-  setIcon,
-  WorkspaceLeaf,
-} from "obsidian";
+import { ItemView, setIcon, WorkspaceLeaf } from "obsidian";
 import type {
   ComposioConnectedAccount,
   ComposioTool,
@@ -11,7 +6,6 @@ import type {
 } from "../../api/composio";
 import { t } from "../../i18n";
 import { buildCatalogIndex, type CatalogEntry } from "../../lib/catalog";
-import { errorMessage } from "../../lib/errors";
 import type ComposioToolsPlugin from "../../main";
 import {
   accountLabel,
@@ -27,52 +21,14 @@ import {
   renderConnections,
   renderToolkit,
   scheduleRemoteSearch,
-  selectedAccount,
 } from "./connections";
-import {
-  collectArgs,
-  connectFromDetail,
-  copyResult,
-  enableResultActions,
-  execute,
-  insertBlock,
-  insertResult,
-  paintConnectionBanner,
-  renderDetail,
-  renderField,
-  setResultError,
-  setResultText,
-  useActiveNote,
-} from "./detail";
-import { iconButton, type FieldInput } from "./helpers";
-import {
-  appRank,
-  paintTools,
-  renderFunctionalGroup,
-  renderToolKind,
-  renderToolRow,
-  renderTools,
-} from "./tools";
+import { iconButton } from "./helpers";
 
 export const VIEW_TYPE = "composio-tools-view";
 
 export class ComposioView extends ItemView {
   plugin: ComposioToolsPlugin;
   protected tools: ComposioTool[] = [];
-  protected selectedSlug: string | null = null;
-  protected detailOpen = false;
-  protected search = "";
-  protected listEl: HTMLElement | null = null;
-  protected listStatusEl: HTMLElement | null = null;
-  protected collapsedApps = new Set<string>();
-  protected expandedKinds = new Set<string>();
-  protected expandedFunctional = new Set<string>();
-  protected formValues: Record<string, FieldInput> = {};
-  protected resultEl: HTMLElement | null = null;
-  protected resultActionsEl: HTMLElement | null = null;
-  protected connectionEl: HTMLElement | null = null;
-  protected lastResult: unknown = null;
-  protected mode: "tools" | "connections" = "tools";
   protected toolkits: ComposioToolkitStatus[] = [];
   protected toolkitsLoaded = false;
   protected toolkitsLoading = false;
@@ -96,6 +52,7 @@ export class ComposioView extends ItemView {
   protected accountsScope = "";
   protected accountsRequest?: { scope: string; promise: Promise<void> };
   protected readonly accountSelections = new Map<string, string>();
+  protected readonly expandedToolkits = new Set<string>();
   protected unsubscribeToolkits: (() => void) | null = null;
   protected unsubscribeTools: (() => void) | null = null;
   protected catalog = new Map<string, CatalogEntry>();
@@ -151,12 +108,12 @@ export class ComposioView extends ItemView {
     });
     this.unsubscribeTools = this.plugin.onToolsChanged(() => {
       if (this.plugin.toolsLoaded) this.tools = this.plugin.tools;
-      if (this.mode === "tools" && !this.detailOpen && !this.search.trim()) void this.render();
+      this.repaintConnections?.();
     });
     await this.render();
     const hasKey = Boolean(this.plugin.settings.projectApiKey.trim());
-    if (!this.tools.length && !this.plugin.toolsLoaded && hasKey) {
-      await this.refresh();
+    if (hasKey && !this.plugin.toolsLoaded) {
+      void this.plugin.refreshToolsSilently();
     } else if (hasKey && this.plugin.toolsStale) {
       void this.plugin.refreshToolsSilently();
     }
@@ -173,10 +130,6 @@ export class ComposioView extends ItemView {
     const root = this.contentEl;
     root.empty();
     root.addClass("composio-view");
-    this.listEl = null;
-    this.resultEl = null;
-    this.resultActionsEl = null;
-    this.connectionEl = null;
     this.connectionStatusEl = null;
     this.repaintConnections = null;
 
@@ -187,17 +140,7 @@ export class ComposioView extends ItemView {
       return;
     }
 
-    this.renderTabs(root);
-
-    if (this.mode === "connections") {
-      this.renderConnections(root);
-      return;
-    }
-    if (this.detailOpen && this.selectedSlug) {
-      this.renderDetail(root);
-      return;
-    }
-    this.renderTools(root);
+    this.renderConnections(root);
   }
 
   protected renderHeader(root: HTMLElement): void {
@@ -209,8 +152,7 @@ export class ComposioView extends ItemView {
 
     const actions = header.createDiv({ cls: "composio-header-actions" });
     iconButton(actions, "refresh-cw", t("common.refresh"), () => {
-      if (this.mode === "connections") void this.refreshToolkits();
-      else void this.refresh();
+      void this.refreshToolkits();
     });
     iconButton(actions, "settings", t("view.openPluginSettings"), () => {
       this.plugin.openSettings();
@@ -226,11 +168,14 @@ export class ComposioView extends ItemView {
       this.plugin.settings.projectId ||
       t("view.currentProject");
     const parts = [project, this.plugin.settings.userId];
-    parts.push(
-      this.plugin.toolsLoaded
-        ? t("view.toolsCount", { count: this.tools.length })
-        : t("view.toolsNotLoaded"),
-    );
+    if (this.toolkitsLoaded) {
+      parts.push(
+        t("conn.summary", {
+          connected: this.connectedCount(),
+          total: this.toolkits.length,
+        }),
+      );
+    }
     subtitle.setText(parts.join(" · "));
   }
 
@@ -245,82 +190,11 @@ export class ComposioView extends ItemView {
     button.onclick = () => this.plugin.openSettings();
   }
 
-  protected renderTabs(root: HTMLElement): void {
-    const tabs = root.createDiv({ cls: "composio-tabs" });
-
-    const toolsTab = tabs.createEl("button", {
-      cls: "composio-tab" + (this.mode === "tools" ? " is-active" : ""),
-    });
-    toolsTab.createSpan({ text: t("view.tabTools") });
-    if (this.tools.length > 0) {
-      toolsTab.createSpan({ cls: "composio-tab-count", text: String(this.tools.length) });
-    }
-    toolsTab.onclick = () => {
-      if (this.mode === "tools") return;
-      this.mode = "tools";
-      this.detailOpen = false;
-      void this.render();
-    };
-
-    const connectionsTab = tabs.createEl("button", {
-      cls: "composio-tab" + (this.mode === "connections" ? " is-active" : ""),
-    });
-    connectionsTab.createSpan({ text: t("view.tabConnections") });
-    if (this.toolkitsLoaded) {
-      connectionsTab.createSpan({
-        cls: "composio-tab-count",
-        text: `${this.connectedCount()}/${this.toolkits.length}`,
-      });
-    }
-    connectionsTab.onclick = () => {
-      if (this.mode === "connections") return;
-      this.mode = "connections";
-      this.detailOpen = false;
-      void this.render();
-    };
-  }
-
-  protected async refresh(): Promise<void> {
-    try {
-      this.tools = await this.plugin.refreshTools(true);
-      if (!this.tools.some((tool) => tool.slug === this.selectedSlug)) {
-        this.selectedSlug = this.tools[0]?.slug ?? null;
-        this.detailOpen = false;
-      }
-      this.toolkitsLoaded = false;
-      this.remoteToolkits = [];
-      this.remoteQuery = "";
-      await this.render();
-    } catch (error) {
-      new Notice(t("common.composioNotice", { message: errorMessage(error) }));
-    }
-  }
-
-  // Métodos delegados a módulos (cuerpos idénticos; `this` se preserva por asignación de campo).
-  protected renderTools = renderTools;
-  protected paintTools = paintTools;
-  protected appRank = appRank;
-  protected renderToolKind = renderToolKind;
-  protected renderFunctionalGroup = renderFunctionalGroup;
-  protected renderToolRow = renderToolRow;
-  protected renderDetail = renderDetail;
-  protected renderField = renderField;
-  protected collectArgs = collectArgs;
-  protected useActiveNote = useActiveNote;
-  protected execute = execute;
-  protected setResultText = setResultText;
-  protected setResultError = setResultError;
-  protected enableResultActions = enableResultActions;
-  protected copyResult = copyResult;
-  protected insertResult = insertResult;
-  protected insertBlock = insertBlock;
-  protected paintConnectionBanner = paintConnectionBanner;
-  protected connectFromDetail = connectFromDetail;
+  // Métodos delegados a connections.ts
   protected renderConnections = renderConnections;
   protected accountsFor = accountsFor;
   protected accountLabel = accountLabel;
   protected accountSelectionKey = accountSelectionKey;
-  protected selectedAccount = selectedAccount;
   protected ensureAccounts = ensureAccounts;
   protected connectedCount = connectedCount;
   protected isConnected = isConnected;

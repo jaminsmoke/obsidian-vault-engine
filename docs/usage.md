@@ -7,6 +7,10 @@ tags:
 
 # 🖥️ Panel y uso
 
+## Barra de documento
+
+En notas `.md` en modo edición aparece una barra sticky con formato (negrita, cursiva, tachado, resaltado, código, enlace, encabezado), listas (viñeta, numerada, tareas), cita, bloque de código, indentar/desindentar, e **Insertar marco Composio**. No sustituye a otras toolbars de la comunidad; solo cubre lo habitual para escribir e insertar marcos sin salir de la nota.
+
 ## Abrir el panel
 
 - Icono de puzzle en la barra lateral.
@@ -37,49 +41,26 @@ El plugin **Local REST API** puede exponer un servidor MCP con acceso a la bóve
 
 
 
-## Conexiones
+## Conexiones (vista lateral)
 
-Pestaña **Conexiones** del panel:
+La vista derecha es solo **Conexiones**:
 
-- Lista las apps disponibles. Las cuentas visibles corresponden al User ID activo.
+- Lista las apps del proyecto. Las cuentas visibles corresponden al User ID activo.
 - Subpestañas **Todas** / **Conectadas**, búsqueda local y búsqueda en el catálogo completo.
-- **Conectar** abre el Connect Link en el navegador del sistema (no en una ventana de Obsidian, que lo bloquea como ventana emergente) y espera hasta que la cuenta queda `ACTIVE`.
-- Una app conectada muestra sus cuentas activas (con el correo cuando Composio lo da) y sigue ofreciendo **Añadir cuenta**: Composio admite varias cuentas por app, como dos buzones de Gmail.
-- **Refrescar** vuelve a consultar los estados y las cuentas.
-
-![[conexiones.png|380]]
+- **Conectar** abre el Connect Link en el navegador del sistema y espera hasta que la cuenta queda `ACTIVE`.
+- Una app conectada muestra sus cuentas y **Añadir cuenta** (varias cuentas por app).
+- Al expandir una app verás sus tools (Lectura / Escritura) de forma informativa, con badge **Documentada** si hay ficha en la bóveda. La vista **no** ejecuta ni inserta bloques.
 
 El comando **Conectar una app con Composio** sigue disponible y usa el mismo flujo.
 
-## Ejecutar una tool
+![[conexiones.png|380]]
 
-1. Abre el panel.
-2. Busca por nombre, toolkit o slug.
-3. Selecciona la tool.
-4. Si hay varias cuentas para esa app, elige una. Con una sola se muestra cuál se usará.
-5. Rellena el formulario y pulsa **Ejecutar**. La confirmación de escritura incluye la cuenta elegida.
+## Ejecutar e insertar
 
-**Usar nota actual** rellena los campos de contenido con la nota abierta.
-**Insertar resultado** pega el JSON en la nota.
+- **Insertar marco:** barra de documento o comando *Insertar marco Composio*.
+- **Ejecutar:** bloques `composio` en la nota, workflows, o el formulario de un marco ya insertado.
 
-## Herramientas por grupos
-
-**Lectura** y **Escritura** agrupan las fichas completadas con una ejecución documentada (`verificado: true`). **Ejemplos documentados** reúne las fichas completadas que aún no tienen esa marca. **Sin verificar** recoge las restantes, incluidas las parciales y las herramientas sin ficha. Cada grupo es plegable y muestra su contador.
-
-## Insertar un bloque desde el panel
-
-En el detalle de la tool, debajo de **Ejecutar**, aparece **Insertar bloque** cuando hay un tipo disponible:
-
-1. Elige el tipo de bloque en el desplegable.
-2. Con la nota abierta en modo edición, sitúa el cursor y pulsa **Insertar**.
-
-El desplegable respeta la ficha de la tool: primero los bloques **recomendados**, después los **compatibles**, y excluye los incompatibles. Cuando hay un ejemplo para esa herramienta y ese tipo, el panel lo recupera de la ficha. En una bóveda sin catálogo puede generar un bloque básico desde el esquema.
-
-El bloque insertado incluye la cuenta elegida en `account`. Al preparar una nota para compartir, quita ese campo y usa datos de ejemplo. Cuando vayas a ejecutar un ejemplo, reemplaza los valores `RECURSO_EJEMPLO_…` y los correos de `example.com` por los de tu entorno de prueba. Si tienes varias cuentas y preparas el bloque a mano, indica la cuenta con su alias o ID.
-
-Con el **modo seguro** activo (Ajustes), fuera de las carpetas de confianza los bloques de lectura y el código inline muestran «Cargar» en lugar de consultar Composio al abrir la nota. Detalle en [[Seguridad]].
-
-![[panel-grupos.png|380]]
+El bloque insertado puede incluir la cuenta en `account`. Al compartir, quita ese campo y usa datos de ejemplo. Sustituye `RECURSO_EJEMPLO_…` y correos de `example.com` por los de tu entorno. Con **modo seguro** activo, fuera de carpetas de confianza los bloques de lectura muestran «Cargar». Detalle en [[Seguridad]].
 
 ## Workspaces
 
