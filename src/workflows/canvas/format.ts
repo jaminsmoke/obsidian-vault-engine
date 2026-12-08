@@ -1,4 +1,24 @@
 import { isRecord } from "../../blocks/helpers";
+import { t } from "../../i18n";
+
+/** Código estable (independiente del idioma) de un archivo sin grafo válido. */
+export const INVALID_WORKFLOW_GRAPH_CODE = "invalid-workflow-graph";
+
+/** El archivo parsea como JSON pero no contiene un grafo (`nodes`). */
+export class InvalidWorkflowGraphError extends Error {
+  readonly code = INVALID_WORKFLOW_GRAPH_CODE;
+
+  constructor() {
+    super(t("wfe.invalidGraph"));
+    this.name = "InvalidWorkflowGraphError";
+  }
+}
+
+/** Reconoce el error de grafo inválido sin depender del texto traducido. */
+export function isInvalidWorkflowGraphError(error: unknown): boolean {
+  return error instanceof InvalidWorkflowGraphError
+    || (error instanceof Error && (error as { code?: unknown }).code === INVALID_WORKFLOW_GRAPH_CODE);
+}
 
 /** Extensión de archivo de los workflows del plugin (sin el punto). */
 export const WORKFLOW_FILE_EXTENSION = "workflow";
@@ -58,7 +78,7 @@ export function parseWorkflowDocument(raw: string): WorkflowDocument {
   // `JSON.parse` propaga `SyntaxError` (igual que al leer un `.canvas`).
   const data = JSON.parse(raw) as unknown;
   if (!isRecord(data) || !Array.isArray(data.nodes)) {
-    throw new Error("El archivo de workflow no contiene un grafo válido (nodes).");
+    throw new InvalidWorkflowGraphError();
   }
   return data as WorkflowDocument;
 }
@@ -69,7 +89,7 @@ export function parseWorkflowDocument(raw: string): WorkflowDocument {
  */
 export function serializeWorkflowDocument(data: WorkflowDocument): string {
   if (!Array.isArray(data.nodes)) {
-    throw new Error("No se puede serializar un workflow sin nodes.");
+    throw new Error(t("wfe.serializeNoNodes"));
   }
   const document: WorkflowDocument = {
     ...data,

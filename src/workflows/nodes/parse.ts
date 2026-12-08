@@ -23,15 +23,15 @@ export type IfSettings = { path?: string; op: IfOperator; value?: unknown };
 
 /** Ajustes de un nodo if, compartidos por el Canvas y el inspector. */
 export function parseIfSettings(data: unknown, where: string): IfSettings {
-  if (!isRecord(data)) throw new Error(`Se esperaba un objeto en ${where}.`);
+  if (!isRecord(data)) throw new Error(t("wfe.expectedObject", { where }));
   const op = option(data.op, ifOperators);
-  if (!op) throw new Error(`Operador de if inválido en ${where}.`);
+  if (!op) throw new Error(t("wfe.ifBadOp", { where }));
   const template = inputName(data.value) !== undefined;
   if (op === "older-than-days" && !template
     && (typeof data.value !== "number" || !Number.isFinite(data.value) || data.value < 0)) {
-    throw new Error(`El umbral de días en ${where} debe ser un número mayor o igual a cero.`);
+    throw new Error(t("wfe.ifDaysThreshold", { where }));
   }
-  if (op !== "exists" && data.value === undefined) throw new Error(`Falta value en ${where}.`);
+  if (op !== "exists" && data.value === undefined) throw new Error(t("wfe.missingValue", { where }));
   return { path: string(data.path), op, value: data.value };
 }
 
@@ -58,16 +58,16 @@ function option<const T extends readonly string[]>(value: unknown, values: T): T
 function positiveInt(value: unknown, fallback: number, max: number, field: string): number {
   if (value === undefined) return fallback;
   if (typeof value !== "number" || !Number.isInteger(value) || value < 1 || value > max) {
-    throw new Error(`${field} debe ser un entero entre 1 y ${max}.`);
+    throw new Error(t("wfe.intRange", { field, max }));
   }
   return value;
 }
 
 export function parseWorkflowNode(data: unknown): WorkflowNode {
-  if (!isRecord(data)) throw new Error("Se esperaba un nodo en YAML.");
+  if (!isRecord(data)) throw new Error(t("wfe.expectedNode"));
   const id = string(data.id);
   if (!id || !/^[a-zA-Z0-9][a-zA-Z0-9_-]*$/.test(id)) {
-    throw new Error("Cada nodo necesita un id de letras, números, guiones o guiones bajos.");
+    throw new Error(t("wfe.nodeIdInvalid"));
   }
   const label = string(data.label);
   switch (data.type) {
@@ -80,11 +80,11 @@ export function parseWorkflowNode(data: unknown): WorkflowNode {
       return parseReturn(data, id, label);
     case "call": {
       const workflow = workflowId(data.workflow);
-      if (!workflow) throw new Error(`Falta el identificador del workflow en ${id}.`);
-      if (data.with !== undefined && !isRecord(data.with)) throw new Error(`with debe ser un objeto en ${id}.`);
+      if (!workflow) throw new Error(t("wfe.callNoWorkflow", { id }));
+      if (data.with !== undefined && !isRecord(data.with)) throw new Error(t("wfe.withObject", { id }));
       const output = string(data.output);
       if (output !== undefined && !/^[a-z][a-z0-9_-]*$/.test(output)) {
-        throw new Error(`La salida elegida en ${id} no es un nombre válido.`);
+        throw new Error(t("wfe.callOutputInvalid", { id }));
       }
       return {
         id, label, type: data.type, workflow,
@@ -93,14 +93,14 @@ export function parseWorkflowNode(data: unknown): WorkflowNode {
     }
     case "tool": {
       const tool = string(data.tool);
-      if (!tool || !/^[A-Z][A-Z0-9_]*$/.test(tool)) throw new Error(`Falta una herramienta válida en ${id}.`);
-      if (data.args !== undefined && !isRecord(data.args)) throw new Error(`args debe ser un objeto en ${id}.`);
+      if (!tool || !/^[A-Z][A-Z0-9_]*$/.test(tool)) throw new Error(t("wfe.toolInvalid", { id }));
+      if (data.args !== undefined && !isRecord(data.args)) throw new Error(t("wfe.argsObject", { id }));
       if (data.paginate !== undefined && !isRecord(data.paginate)) {
-        throw new Error(`paginate debe ser un objeto en ${id}.`);
+        throw new Error(t("wfe.paginateObject", { id }));
       }
       const pagination = isRecord(data.paginate) ? data.paginate : undefined;
       const path = string(pagination?.path);
-      if (pagination && !path) throw new Error(`Falta paginate.path en ${id}.`);
+      if (pagination && !path) throw new Error(t("wfe.paginatePath", { id }));
       return {
         id, label, type: data.type, tool, account: string(data.account),
         args: isRecord(data.args) ? data.args : {},
@@ -118,29 +118,29 @@ export function parseWorkflowNode(data: unknown): WorkflowNode {
     }
     case "print": {
       const format = option(data.format ?? "auto", formats);
-      if (!format) throw new Error(`Formato de resultado inválido en ${id}.`);
+      if (!format) throw new Error(t("wfe.printFormat", { id }));
       const columns: ComposioColumn[] = [];
       if (data.columns !== undefined && !Array.isArray(data.columns)) {
-        throw new Error(`columns debe ser una lista en ${id}.`);
+        throw new Error(t("wfe.columnsList", { id }));
       }
       for (const column of Array.isArray(data.columns) ? data.columns as unknown[] : []) {
         if (!isRecord(column) || typeof column.path !== "string") {
-          throw new Error(`Cada columna de ${id} necesita un path.`);
+          throw new Error(t("wfe.columnPath", { id }));
         }
         columns.push({ path: column.path, label: string(column.label), format: string(column.format), link: column.link === true });
       }
       const sort = isRecord(data.sort) ? data.sort : undefined;
       const path = string(sort?.path);
-      if (data.sort !== undefined && !path) throw new Error(`Falta sort.path en ${id}.`);
+      if (data.sort !== undefined && !path) throw new Error(t("wfe.sortPath", { id }));
       const direction = option(sort?.direction ?? "asc", ["asc", "desc"]);
       const as = option(sort?.as ?? "text", ["text", "number", "date"]);
-      if (!direction || !as) throw new Error(`Orden inválido en ${id}.`);
+      if (!direction || !as) throw new Error(t("wfe.sortInvalid", { id }));
       return {
         id, label, type: data.type, format, columns, item: string(data.item), link: string(data.link),
         sort: path ? { path, direction, as } : undefined,
       };
     }
     default:
-      throw new Error(`Tipo de nodo desconocido en ${id}.`);
+      throw new Error(t("wfe.unknownNodeType", { id }));
   }
 }

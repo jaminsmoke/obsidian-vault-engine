@@ -13,7 +13,7 @@ export type WorkflowGraph = {
 
 export function workflowSource(text: string): string | undefined {
   const found = [...text.matchAll(/^ {0,3}```composio-workflow[ \t]*\r?\n([\s\S]*?)^ {0,3}```[ \t]*\r?$/gm)];
-  if (found.length > 1) throw new Error("Cada tarjeta de Canvas admite un solo nodo de workflow.");
+  if (found.length > 1) throw new Error(t("wfe.oneNodePerCard"));
   return found[0]?.[1];
 }
 
@@ -39,7 +39,7 @@ function edgePort(node: WorkflowNode, edge: Record<string, unknown>): WorkflowPo
   const label = typeof edge.label === "string" ? edge.label.trim().toLowerCase() : undefined;
   if (label === "true" || label === "sí" || label === "si") return "true";
   if (label === "false" || label === "no") return "false";
-  throw new Error(`Pon «sí» o «no» en cada flecha que sale de ${node.label ?? node.id}.`);
+  throw new Error(t("wfe.ifArrowLabel", { node: node.label ?? node.id }));
 }
 
 export function readWorkflowGraph(canvas: unknown, parseYaml: (source: string) => unknown): WorkflowGraph {
@@ -52,15 +52,15 @@ export function readWorkflowGraph(canvas: unknown, parseYaml: (source: string) =
     const source = workflowSource(card.text);
     if (source === undefined) continue;
     const node = parseWorkflowNode(parseYaml(source));
-    if (nodes.has(node.id) || byCard.has(card.id)) throw new Error(`Nodo duplicado: ${node.id}.`);
+    if (nodes.has(node.id) || byCard.has(card.id)) throw new Error(t("wfe.duplicateNode", { id: node.id }));
     if (node.type === "return") {
-      if (outputNames.has(node.name)) throw new Error(`La salida ${node.name} está definida más de una vez.`);
+      if (outputNames.has(node.name)) throw new Error(t("wfe.outputDuplicated", { name: node.name }));
       outputNames.add(node.name);
     }
     nodes.set(node.id, node);
     byCard.set(card.id, node);
   }
-  if (nodes.size > 64) throw new Error("Este workflow admite hasta 64 nodos.");
+  if (nodes.size > 64) throw new Error(t("wfe.maxNodes"));
 
   const outgoing = new Map<string, WorkflowEdge[]>();
   const incoming = new Set<string>();
@@ -69,9 +69,11 @@ export function readWorkflowGraph(canvas: unknown, parseYaml: (source: string) =
     const from = byCard.get(edge.fromNode);
     const to = byCard.get(edge.toNode);
     if (!from && !to) continue;
-    if (!from || !to) throw new Error("Una flecha del workflow apunta a una tarjeta sin nodo.");
-    if (from.type === "print" || to.type === "start") throw new Error(`Conexión inválida de ${from.id} a ${to.id}.`);
-    if (incoming.has(to.id)) throw new Error(`El nodo ${to.id} ya tiene una entrada.`);
+    if (!from || !to) throw new Error(t("wfe.edgeNoNode"));
+    if (from.type === "print" || to.type === "start") {
+      throw new Error(t("wfe.invalidConnection", { from: from.id, to: to.id }));
+    }
+    if (incoming.has(to.id)) throw new Error(t("wfe.nodeHasInput", { id: to.id }));
     incoming.add(to.id);
     const outputs = outgoing.get(from.id) ?? [];
     outputs.push({ from: from.id, to: to.id, port: edgePort(from, edge) });
@@ -81,7 +83,7 @@ export function readWorkflowGraph(canvas: unknown, parseYaml: (source: string) =
   const visiting = new Set<string>();
   const visited = new Set<string>();
   function visit(id: string): void {
-    if (visiting.has(id)) throw new Error(`Hay un ciclo que pasa por ${id}. Usa un nodo for para recorrer una lista.`);
+    if (visiting.has(id)) throw new Error(t("wfe.cycle", { id }));
     if (visited.has(id)) return;
     visiting.add(id);
     for (const edge of outgoing.get(id) ?? []) visit(edge.to);

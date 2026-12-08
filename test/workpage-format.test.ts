@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { withLocale } from "../src/i18n";
 import {
   WORKPAGE_FILE_EXTENSION,
   WORKPAGE_FORMAT_VERSION,
@@ -54,15 +55,17 @@ describe("work page formato", () => {
   });
 
   test("rechaza banner fuera del vault", () => {
-    expect(() =>
-      parseWorkpageDocument(
-        JSON.stringify({
-          title: "x",
-          header: { banner: "https://evil.example/a.png" },
-          workflows: [{ workflow: "a.b" }],
-        }),
-      ),
-    ).toThrow(/ruta relativa/);
+    const raw = JSON.stringify({
+      title: "x",
+      header: { banner: "https://evil.example/a.png" },
+      workflows: [{ workflow: "a.b" }],
+    });
+    withLocale("es", () => {
+      expect(() => parseWorkpageDocument(raw)).toThrow(/ruta relativa/);
+    });
+    withLocale("en", () => {
+      expect(() => parseWorkpageDocument(raw)).toThrow(/relative vault path/);
+    });
   });
 
   test("round-trip serialize → parse", () => {

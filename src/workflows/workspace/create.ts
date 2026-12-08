@@ -55,7 +55,7 @@ function minimalWorkflow(id: string): string {
         height: 120,
         text: "```composio-workflow\ntype: start\nid: inicio\nworkflow: "
           + id
-          + "\nlabel: Inicio\n```",
+          + `\nlabel: ${t("wf.node.start.title")}\n` + "```",
       },
     ],
     edges: [],
@@ -76,7 +76,7 @@ export async function createWorkspaceFamily(app: App, name: string): Promise<str
   if (!folderName) throw new Error(t("wsn.familyNameRequired"));
   if (!slugifyWorkspaceName(folderName)) throw new Error(t("wsn.familyInvalid"));
   const path = normalizePath(`${WORKSPACES_ROOT}/${folderName}`);
-  if (app.vault.getAbstractFileByPath(path)) throw new Error(`Ya existe ${path}.`);
+  if (app.vault.getAbstractFileByPath(path)) throw new Error(t("wsn.alreadyExists", { path }));
   await ensureWorkspacesRoot(app);
   await ensureFolder(app, path);
   return path;
@@ -107,7 +107,7 @@ export async function createWorkspacePackage(
     familyFolder ? `${familyFolder}/${folderName}` : `${WORKSPACES_ROOT}/${folderName}`,
   );
   if (app.vault.getAbstractFileByPath(workspaceFolder)) {
-    throw new Error(`Ya existe ${workspaceFolder}.`);
+    throw new Error(t("wsn.alreadyExists", { path: workspaceFolder }));
   }
 
   await ensureWorkspacesRoot(app);
@@ -156,14 +156,14 @@ export async function createWorkspaceWorkflow(
   const manifestPath = normalizePath(`${folder}/${WORKSPACE_MANIFEST_NAME}`);
   const manifestFile = app.vault.getAbstractFileByPath(manifestPath);
   if (!(manifestFile instanceof TFile)) {
-    throw new Error(`No hay ${WORKSPACE_MANIFEST_NAME} en ${folder}.`);
+    throw new Error(t("wsn.noManifest", { manifest: WORKSPACE_MANIFEST_NAME, folder }));
   }
 
   const manifest = parseWorkspaceManifest(await app.vault.read(manifestFile));
   const workflowFile = workflowFileFromTitle(title);
   const workflowPath = normalizePath(`${folder}/${workflowFile}`);
   if (app.vault.getAbstractFileByPath(workflowPath)) {
-    throw new Error(`Ya existe ${workflowPath}.`);
+    throw new Error(t("wsn.alreadyExists", { path: workflowPath }));
   }
 
   const primaryPath = normalizePath(`${folder}/${manifest.workflow}`);
@@ -201,7 +201,7 @@ export async function createWorkspaceWorkpage(
   const manifestPath = normalizePath(`${folder}/${WORKSPACE_MANIFEST_NAME}`);
   const manifestFile = app.vault.getAbstractFileByPath(manifestPath);
   if (!(manifestFile instanceof TFile)) {
-    throw new Error(`No hay ${WORKSPACE_MANIFEST_NAME} en ${folder}.`);
+    throw new Error(t("wsn.noManifest", { manifest: WORKSPACE_MANIFEST_NAME, folder }));
   }
 
   const pageTitle = title.trim();
@@ -211,7 +211,7 @@ export async function createWorkspaceWorkpage(
   const workpageFile = workpageFileFromTitle(pageTitle);
   const workpagePath = normalizePath(`${folder}/${workpageFile}`);
   if (app.vault.getAbstractFileByPath(workpagePath)) {
-    throw new Error(`Ya existe ${workpagePath}.`);
+    throw new Error(t("wsn.alreadyExists", { path: workpagePath }));
   }
 
   const primary = manifest.workpage?.trim();

@@ -41,11 +41,17 @@ describe("ajustes del nodo if", () => {
   });
 
   test("comparte la validación con el Canvas", () => {
-    expect(() => parseIfSettings({ op: "like", value: "x" }, "contar")).toThrow("Operador de if inválido en contar.");
-    expect(() => parseIfSettings({ op: "eq" }, "contar")).toThrow("Falta value en contar.");
-    expect(() => parseIfSettings({ op: "older-than-days", value: -1 }, "contar")).toThrow(
-      "El umbral de días en contar debe ser un número mayor o igual a cero.",
-    );
+    withLocale("es", () => {
+      expect(() => parseIfSettings({ op: "like", value: "x" }, "contar")).toThrow("Operador de if inválido en contar.");
+      expect(() => parseIfSettings({ op: "eq" }, "contar")).toThrow("Falta value en contar.");
+      expect(() => parseIfSettings({ op: "older-than-days", value: -1 }, "contar")).toThrow(
+        "El umbral de días en contar debe ser un número mayor o igual a cero.",
+      );
+    });
+    withLocale("en", () => {
+      expect(() => parseIfSettings({ op: "like", value: "x" }, "contar")).toThrow("Invalid if operator in contar.");
+      expect(() => parseIfSettings({ op: "eq" }, "contar")).toThrow("Missing value in contar.");
+    });
     expect(parseIfSettings({ op: "older-than-days", value: "{{input.dias}}" }, "contar")).toMatchObject({
       op: "older-than-days", value: "{{input.dias}}",
     });

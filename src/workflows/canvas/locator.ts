@@ -1,7 +1,7 @@
 import { parseYaml, type Vault } from "obsidian";
 import { isRecord } from "../../blocks/helpers";
 import { t } from "../../i18n";
-import { isWorkflowSourceExtension, parseWorkflowDocument } from "./format";
+import { isInvalidWorkflowGraphError, isWorkflowSourceExtension, parseWorkflowDocument } from "./format";
 import { workflowSource } from "./graph";
 import { WORKSPACES_ROOT, workspaceFolderForFile } from "../workspace/format";
 import { workspaceCheck } from "../workspace/package";
@@ -25,12 +25,7 @@ async function scan(vault: Vault, enabled: boolean): Promise<WorkflowEntry[]> {
     } catch (error) {
       // Durante una edición puede haber otros archivos todavía sin una definición válida.
       if (error instanceof SyntaxError) continue;
-      if (
-        error instanceof Error &&
-        error.message.includes("grafo válido")
-      ) {
-        continue;
-      }
+      if (isInvalidWorkflowGraphError(error)) continue;
       throw error;
     }
     if (!isRecord(data) || !Array.isArray(data.nodes)) continue;

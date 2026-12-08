@@ -1,4 +1,5 @@
 import { isRecord } from "../../blocks/helpers";
+import { t } from "../../i18n";
 
 /** Extensión de archivo de las work pages (sin el punto). */
 export const WORKPAGE_FILE_EXTENSION = "workpage";
@@ -83,14 +84,14 @@ function vaultImagePath(value: unknown, label: string): string | undefined {
   const path = optionalText(value);
   if (!path) return undefined;
   if (path.includes("..") || path.includes("://") || path.startsWith("/")) {
-    throw new Error(`${label} debe ser una ruta relativa del vault.`);
+    throw new Error(t("wpe.relativePath", { label }));
   }
   return path;
 }
 
 function parseHeader(raw: unknown): WorkpageHeader | undefined {
   if (raw === undefined) return undefined;
-  if (!isRecord(raw)) throw new Error("header debe ser un objeto.");
+  if (!isRecord(raw)) throw new Error(t("wpe.headerObject"));
   const banner = vaultImagePath(raw.banner, "header.banner");
   const subtitle = optionalText(raw.subtitle);
   if (!banner && !subtitle) return undefined;
@@ -99,32 +100,32 @@ function parseHeader(raw: unknown): WorkpageHeader | undefined {
 
 function parseSections(raw: unknown): WorkpageSection[] | undefined {
   if (raw === undefined) return undefined;
-  if (!Array.isArray(raw)) throw new Error("sections debe ser un array.");
+  if (!Array.isArray(raw)) throw new Error(t("wpe.sectionsArray"));
   return raw.map((item, index) => {
-    if (!isRecord(item)) throw new Error(`sections[${index}] debe ser un objeto.`);
+    if (!isRecord(item)) throw new Error(t("wpe.sectionObject", { index }));
     const title = optionalText(item.title);
-    if (!title) throw new Error(`sections[${index}] necesita un title.`);
+    if (!title) throw new Error(t("wpe.sectionTitle", { index }));
     return { title, body: optionalText(item.body) };
   });
 }
 
 function parseWorkflowRef(raw: unknown, index: number): WorkpageWorkflowRef {
   if (!isRecord(raw)) {
-    throw new Error(`workflows[${index}] debe ser un objeto.`);
+    throw new Error(t("wpe.refObject", { index }));
   }
   const workflow = optionalText(raw.workflow);
   if (!workflow) {
-    throw new Error(`workflows[${index}] necesita un identificador workflow.`);
+    throw new Error(t("wpe.refWorkflow", { index }));
   }
   if (raw.with !== undefined && !isRecord(raw.with)) {
-    throw new Error(`workflows[${index}].with debe ser un objeto.`);
+    throw new Error(t("wpe.refWith", { index }));
   }
   if (raw.publish !== undefined && typeof raw.publish !== "boolean") {
-    throw new Error(`workflows[${index}].publish debe ser true o false.`);
+    throw new Error(t("wpe.refPublish", { index }));
   }
   const base = optionalText(raw.base);
   if (base && (!/^[^[\]\r\n#|]+\.base(?:#[^[\]\r\n|#]+)?$/.test(base) || base.split("/").includes(".."))) {
-    throw new Error(`workflows[${index}].base no es una referencia .base válida.`);
+    throw new Error(t("wpe.refBase", { index }));
   }
   return {
     workflow,
@@ -140,14 +141,14 @@ function parseWorkflowRef(raw: unknown, index: number): WorkpageWorkflowRef {
 export function parseWorkpageDocument(raw: string): WorkpageDocument {
   const data = JSON.parse(raw) as unknown;
   if (!isRecord(data)) {
-    throw new Error("La work page no contiene un documento válido.");
+    throw new Error(t("wpe.invalidDocument"));
   }
   const title = optionalText(data.title);
   if (!title) {
-    throw new Error("La work page necesita un title.");
+    throw new Error(t("wpe.needTitle"));
   }
   if (!Array.isArray(data.workflows)) {
-    throw new Error("La work page necesita un array workflows.");
+    throw new Error(t("wpe.needWorkflows"));
   }
   return {
     composioWorkpageVersion:
@@ -164,10 +165,10 @@ export function parseWorkpageDocument(raw: string): WorkpageDocument {
 
 export function serializeWorkpageDocument(data: WorkpageDocument): string {
   if (!data.title?.trim()) {
-    throw new Error("No se puede serializar una work page sin title.");
+    throw new Error(t("wpe.serializeNoTitle"));
   }
   if (!Array.isArray(data.workflows)) {
-    throw new Error("No se puede serializar una work page sin workflows.");
+    throw new Error(t("wpe.serializeNoWorkflows"));
   }
   const document: WorkpageDocument = {
     composioWorkpageVersion:

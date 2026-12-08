@@ -1,4 +1,5 @@
 import { getByPath, resolveCollection } from "../../blocks/helpers";
+import { t } from "../../i18n";
 import { errorMessage } from "../../lib/errors";
 import type { WorkflowGraph, WorkflowPort } from "../canvas/graph";
 import type { CallNode, PrintNode, ReturnNode, ToolNode } from "../nodes/types";
@@ -45,7 +46,7 @@ function value(data: unknown): Value {
 }
 
 function items(data: unknown[]): Value {
-  if (data.length > 2000) throw new Error("Un nodo admite hasta 2.000 elementos por ejecución.");
+  if (data.length > 2000) throw new Error(t("wfe.maxItems"));
   return { kind: "items", data };
 }
 
@@ -54,7 +55,7 @@ export async function runWorkflow(
   params?: Record<string, unknown>,
 ): Promise<Map<string, WorkflowResult>> {
   const start = graph.nodes.get(startId);
-  if (start?.type !== "start") throw new Error(`No existe el nodo de inicio ${startId}.`);
+  if (start?.type !== "start") throw new Error(t("wfe.noStartNode", { id: startId }));
   const inputs = resolveInputs(start, params);
   const ran = new Set<string>();
   const results = new Map<string, WorkflowResult>();
@@ -64,7 +65,7 @@ export async function runWorkflow(
 
   async function request(node: ToolNode, args: Record<string, unknown>): Promise<unknown> {
     if (++budget.used > budget.max) {
-      throw new Error(`La ejecución alcanzó el máximo de ${budget.max} consultas.`);
+      throw new Error(t("wfe.maxRequests", { max: budget.max }));
     }
     return runtime.execute(node, args);
   }
@@ -77,15 +78,15 @@ export async function runWorkflow(
     for (let page = 1; page <= maxPages; page++) {
       const result = await request(node, { ...args, page, per_page: pageSize });
       const rows = getByPath(result, path);
-      if (!Array.isArray(rows)) throw new Error(`La respuesta de ${node.tool} no trae una lista en ${path}.`);
+      if (!Array.isArray(rows)) throw new Error(t("wfe.notList", { tool: node.tool, path }));
       combined.push(...rows as unknown[]);
       if (rows.length < pageSize) return combined;
     }
-    throw new Error(`Se alcanzó el máximo de páginas en ${node.label ?? node.id}.`);
+    throw new Error(t("wfe.maxPages", { node: node.label ?? node.id }));
   }
 
   async function callValue(node: CallNode, item: unknown, nested: NestedTrace[]): Promise<unknown> {
-    if (!runtime.call) throw new Error("Este contexto no puede llamar a otros workflows.");
+    if (!runtime.call) throw new Error(t("wfe.noCalls"));
     const args = bindings(node.with ?? {}, item, inputs) as Record<string, unknown>;
     let called: CallOutcome;
     try {
@@ -103,15 +104,15 @@ export async function runWorkflow(
     if (!chosen) {
       const names = [...called.results.keys()];
       throw new Error(names.length
-        ? `${node.workflow} no devuelve «${node.output}». Salidas disponibles: ${names.join(", ")}.`
-        : `${node.workflow} no devolvió ninguna salida con nombre.`);
+        ? t("wfe.outputMissing", { workflow: node.workflow, output: node.output, names: names.join(", ") })
+        : t("wfe.outputNone", { workflow: node.workflow }));
     }
     return chosen.data;
   }
 
   async function visit(id: string, input: Value): Promise<void> {
     const node = graph.nodes.get(id);
-    if (!node) throw new Error(`No existe el nodo ${id}.`);
+    if (!node) throw new Error(t("wfe.nodeMissing", { id }));
     ran.add(id);
     runtime.update(id, { status: "running" });
     const started = clock();
@@ -171,7 +172,7 @@ export async function runWorkflow(
           const batch: unknown[] = [];
           for (const source of sources) {
             const list = resolveCollection(source, node.path);
-            if (!list) throw new Error(`Falta una lista para recorrer en ${node.label ?? id}.`);
+            if (!list) throw new Error(t("wfe.forNoList", { node: node.label ?? id }));
             batch.push(...list.items);
           }
           outputs.next = items(batch);

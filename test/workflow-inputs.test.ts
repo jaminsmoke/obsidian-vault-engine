@@ -1,6 +1,7 @@
-import { describe, expect, test } from "bun:test";
+import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { setLocaleOverride, withLocale } from "../src/i18n";
 import { readWorkflowGraph } from "../src/workflows/canvas/graph";
 import { resolveInputs, runKey, usesOnlyDefaults } from "../src/workflows/engine/inputs";
 import { runWorkflow, type WorkflowNodeState } from "../src/workflows/engine/run";
@@ -66,6 +67,9 @@ function failure(promise: Promise<unknown>): Promise<unknown> {
 }
 
 describe("parámetros de workflow", () => {
+  beforeEach(() => { setLocaleOverride("es"); });
+  afterEach(() => { setLocaleOverride(null); });
+
   test("sin parámetros se usa el valor predeterminado en la condición", async () => {
     const { states } = await run(filtered());
     expect(printed(states, "viejos")).toEqual([repositories[0], repositories[1]]);
@@ -126,6 +130,22 @@ describe("parámetros de workflow", () => {
       .toThrow("una de sus opciones");
     expect(parse(["inputs:", "  dias:", "    type: number", "    min: 5", "    max: 2"])).toThrow("está invertido");
     expect(parse(["inputs:", "  dias:", "    type: number", "    rango: 2"])).toThrow("no admite rango");
+  });
+
+  test("los errores de parámetros siguen el idioma activo", () => {
+    const parse = (inputs: string[]) => () => parseWorkflowNode(
+      Bun.YAML.parse(["type: start", "id: inicio", ...inputs].join("\n")),
+    );
+    withLocale("en", () => {
+      expect(parse(["inputs: 3"])).toThrow("inputs must be an object in inicio.");
+      expect(parse(["inputs:", "  dias:", "    type: number", "    min: 5", "    max: 2"])).toThrow("is inverted");
+      const start = parseWorkflowNode(Bun.YAML.parse(
+        ["type: start", "id: inicio", "inputs:", "  dias:", "    type: number", "    min: 0"].join("\n"),
+      ));
+      if (start.type !== "start") throw new Error("Expected a start node.");
+      expect(() => resolveInputs(start, { dias: "60" })).toThrow("Parameter `dias` must be a number.");
+      expect(() => resolveInputs(start, { dias: -1 })).toThrow("greater than or equal to 0");
+    });
   });
 
   test("las claves de ejecución separan paneles y los valores predeterminados publican", () => {

@@ -1,4 +1,5 @@
 import { isRecord } from "../../blocks/helpers";
+import { t } from "../../i18n";
 
 /** Carpeta raíz de workspaces en el vault. */
 export const WORKSPACES_ROOT = "Workspaces";
@@ -31,7 +32,7 @@ function optionalText(value: unknown): string | undefined {
 
 function requiredText(value: unknown, field: string): string {
   const text = optionalText(value);
-  if (!text) throw new Error(`workspace.json: falta ${field}.`);
+  if (!text) throw new Error(t("wsm.missingField", { field }));
   return text;
 }
 
@@ -160,31 +161,31 @@ export function parseWorkspaceManifest(raw: string): WorkspaceManifest {
   try {
     data = JSON.parse(raw) as unknown;
   } catch {
-    throw new Error("workspace.json no es JSON válido.");
+    throw new Error(t("wsm.invalidJson"));
   }
-  if (!isRecord(data)) throw new Error("workspace.json debe ser un objeto.");
+  if (!isRecord(data)) throw new Error(t("wsm.notObject"));
 
   const version = data.composioWorkspaceVersion;
   if (version !== WORKSPACE_FORMAT_VERSION) {
-    throw new Error(`workspace.json: composioWorkspaceVersion debe ser ${WORKSPACE_FORMAT_VERSION}.`);
+    throw new Error(t("wsm.version", { version: WORKSPACE_FORMAT_VERSION }));
   }
 
   const workflow = requiredText(data.workflow, "workflow");
   if (workflow.includes("/") || workflow.includes("\\") || workflow.includes("..")) {
-    throw new Error("workspace.json: workflow debe ser un nombre de archivo en la carpeta.");
+    throw new Error(t("wsm.workflowName"));
   }
   if (!workflow.endsWith(".workflow")) {
-    throw new Error("workspace.json: workflow debe terminar en .workflow.");
+    throw new Error(t("wsm.workflowExt"));
   }
 
   const workpage = optionalText(data.workpage);
   if (workpage && (workpage.includes("/") || workpage.includes("..") || !workpage.endsWith(".workpage"))) {
-    throw new Error("workspace.json: workpage debe ser un .workpage en la carpeta.");
+    throw new Error(t("wsm.workpageName"));
   }
 
   const base = optionalText(data.base);
   if (base && (base.includes("/") || base.includes("..") || !base.endsWith(".base"))) {
-    throw new Error("workspace.json: base debe ser un .base en la carpeta.");
+    throw new Error(t("wsm.baseName"));
   }
 
   return {

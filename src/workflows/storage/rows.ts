@@ -1,4 +1,5 @@
 import { getByPath, isRecord } from "../../blocks/helpers";
+import { t } from "../../i18n";
 import type { WorkflowResult } from "../engine/run";
 
 type Property = string | number | boolean | null;
@@ -21,14 +22,14 @@ function scalar(value: unknown, field: string): Property {
   if (value === undefined || value === null) return null;
   if (typeof value === "boolean" || typeof value === "string" ||
     (typeof value === "number" && Number.isFinite(value))) return value;
-  throw new Error(`La columna ${field} necesita un valor simple.`);
+  throw new Error(t("wfe.columnScalar", { field }));
 }
 
 export function projectBaseRows(workflow: string, result: WorkflowResult, timestamp: string): BaseProjection {
   const { base, name } = result.node;
-  if (!base || !Array.isArray(result.data)) throw new Error(`La salida ${name} necesita una lista para generar su Base.`);
+  if (!base || !Array.isArray(result.data)) throw new Error(t("wfe.baseNeedsList", { name }));
   const data = result.data as unknown[];
-  if (data.length > 2000) throw new Error("Se pueden publicar hasta 2.000 filas en una Base.");
+  if (data.length > 2000) throw new Error(t("wfe.baseMaxRows"));
   const fields = Object.entries(base);
   const common = {
     composio_generado: true,

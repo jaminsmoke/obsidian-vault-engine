@@ -1,36 +1,37 @@
+import { t } from "../../i18n";
 import type { StartNode, WorkflowInput } from "../nodes/types";
 
 export type WorkflowInputs = Record<string, string | number | boolean>;
 
 function expected(spec: WorkflowInput): string {
-  if (spec.type === "text") return "un texto";
-  return spec.type === "number" ? "un número" : "true o false";
+  if (spec.type === "text") return t("wfe.typeText");
+  return spec.type === "number" ? t("wfe.typeNumber") : t("wfe.typeBoolean");
 }
 
 function check(name: string, spec: WorkflowInput, value: unknown): string | number | boolean {
   if (spec.type === "text") {
-    if (typeof value !== "string") throw new Error(`El parámetro \`${name}\` debe ser ${expected(spec)}.`);
+    if (typeof value !== "string") throw new Error(t("wfe.paramType", { name, expected: expected(spec) }));
     if (spec.options && !spec.options.includes(value)) {
-      throw new Error(`El parámetro \`${name}\` debe ser uno de: ${spec.options.join(", ")}.`);
+      throw new Error(t("wfe.paramOneOf", { name, options: spec.options.join(", ") }));
     }
     return value;
   }
   if (spec.type === "number") {
     if (typeof value !== "number" || !Number.isFinite(value)) {
-      throw new Error(`El parámetro \`${name}\` debe ser ${expected(spec)}.`);
+      throw new Error(t("wfe.paramType", { name, expected: expected(spec) }));
     }
     if (spec.min !== undefined && spec.max !== undefined && (value < spec.min || value > spec.max)) {
-      throw new Error(`El parámetro \`${name}\` debe estar entre ${spec.min} y ${spec.max}.`);
+      throw new Error(t("wfe.paramBetween", { name, min: spec.min, max: spec.max }));
     }
     if (spec.min !== undefined && value < spec.min) {
-      throw new Error(`El parámetro \`${name}\` debe ser mayor o igual a ${spec.min}.`);
+      throw new Error(t("wfe.paramMin", { name, min: spec.min }));
     }
     if (spec.max !== undefined && value > spec.max) {
-      throw new Error(`El parámetro \`${name}\` debe ser menor o igual a ${spec.max}.`);
+      throw new Error(t("wfe.paramMax", { name, max: spec.max }));
     }
     return value;
   }
-  if (typeof value !== "boolean") throw new Error(`El parámetro \`${name}\` debe ser ${expected(spec)}.`);
+  if (typeof value !== "boolean") throw new Error(t("wfe.paramType", { name, expected: expected(spec) }));
   return value;
 }
 
@@ -38,12 +39,12 @@ export function resolveInputs(start: StartNode, params: Record<string, unknown> 
   const declared = start.inputs ?? {};
   for (const name of Object.keys(params)) {
     if (params[name] === undefined) continue;
-    if (!declared[name]) throw new Error(`El workflow no declara el parámetro \`${name}\`.`);
+    if (!declared[name]) throw new Error(t("wfe.paramUndeclared", { name }));
   }
   const inputs: WorkflowInputs = {};
   for (const [name, spec] of Object.entries(declared)) {
     const value = params[name] ?? spec.default;
-    if (value === undefined) throw new Error(`Falta el parámetro \`${name}\`.`);
+    if (value === undefined) throw new Error(t("wfe.paramMissing", { name }));
     inputs[name] = check(name, spec, value);
   }
   return inputs;

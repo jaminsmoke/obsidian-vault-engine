@@ -1,6 +1,7 @@
-import { describe, expect, test } from "bun:test";
+import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { setLocaleOverride, withLocale } from "../src/i18n";
 import { readWorkflowGraph } from "../src/workflows/canvas/graph";
 import { enterCall, type CallFrame } from "../src/workflows/engine/calls";
 import {
@@ -35,6 +36,9 @@ function recorded() {
 }
 
 describe("workflows del Canvas nativo", () => {
+  beforeEach(() => { setLocaleOverride("es"); });
+  afterEach(() => { setLocaleOverride(null); });
+
   test("el Canvas de la bóveda ejecuta el listado paginado y devuelve las dos ramas ordenadas", async () => {
     const path = resolve(import.meta.dir, "fixtures/workflows/repositorios-sin-actividad.workflow");
     const graph = readWorkflowGraph(JSON.parse(readFileSync(path, "utf8")) as unknown, Bun.YAML.parse);
@@ -117,10 +121,22 @@ describe("workflows del Canvas nativo", () => {
     expect(() => read([
       card("uno", ["type: for"]), card("dos", ["type: for"]),
     ], [edge("uno", "dos"), edge("dos", "uno")])).toThrow("Hay un ciclo");
+    withLocale("en", () => {
+      expect(() => read([
+        card("condicion", ["type: if", "op: exists"]),
+        card("salida", ["type: print"]),
+      ], [edge("condicion", "salida")])).toThrow("“yes” or “no”");
+      expect(() => read([
+        card("uno", ["type: for"]), card("dos", ["type: for"]),
+      ], [edge("uno", "dos"), edge("dos", "uno")])).toThrow("There is a cycle through");
+    });
   });
 });
 
 describe("llamadas entre Canvas", () => {
+  beforeEach(() => { setLocaleOverride("es"); });
+  afterEach(() => { setLocaleOverride(null); });
+
   type Child = { graph: ReturnType<typeof read>; start: string };
   type Scenario = {
     workflows: Record<string, Child>;
@@ -238,6 +254,10 @@ describe("llamadas entre Canvas", () => {
     const stack = [{ key: "a", name: "a" }, { key: "b", name: "b" }, { key: "c", name: "c" }];
     expect(() => enterCall(stack, { key: "d", name: "d" }))
       .toThrow("hasta 3 workflows encadenados: a → b → c → d");
+    withLocale("en", () => {
+      expect(() => enterCall(stack, { key: "d", name: "d" }))
+        .toThrow("up to 3 chained workflows: a → b → c → d");
+    });
   });
 
   test("el fallo de un subworkflow nombra el nodo donde ocurrió", async () => {

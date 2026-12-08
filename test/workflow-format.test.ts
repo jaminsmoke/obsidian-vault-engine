@@ -5,6 +5,7 @@ import {
   WORKFLOW_FILE_EXTENSION,
   WORKFLOW_FORMAT_VERSION,
   isCanvasPath,
+  isInvalidWorkflowGraphError,
   isWorkflowPath,
   isWorkflowSourceExtension,
   isWorkflowSourcePath,
@@ -13,6 +14,7 @@ import {
   workflowFileExtensions,
   type WorkflowDocument,
 } from "../src/workflows/canvas/format";
+import { withLocale } from "../src/i18n";
 import { readWorkflowGraph, type WorkflowGraph } from "../src/workflows/canvas/graph";
 
 const workflowPath = resolve(
@@ -109,7 +111,20 @@ describe("parse/serialize .workflow", () => {
   });
 
   test("rechaza JSON sin nodes", () => {
-    expect(() => parseWorkflowDocument("{}")).toThrow(/grafo válido/);
+    withLocale("es", () => {
+      expect(() => parseWorkflowDocument("{}")).toThrow(/grafo válido/);
+    });
+    withLocale("en", () => {
+      expect(() => parseWorkflowDocument("{}")).toThrow(/valid graph/);
+    });
+    for (const locale of ["es", "en"]) {
+      withLocale(locale, () => {
+        let caught: unknown;
+        try { parseWorkflowDocument("{}"); } catch (error) { caught = error; }
+        expect(isInvalidWorkflowGraphError(caught)).toBe(true);
+        expect(isInvalidWorkflowGraphError(new Error("grafo válido"))).toBe(false);
+      });
+    }
     expect(() => parseWorkflowDocument("{")).toThrow();
   });
 

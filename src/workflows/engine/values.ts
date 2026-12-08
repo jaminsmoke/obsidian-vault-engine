@@ -1,4 +1,5 @@
 import { getByPath, isRecord } from "../../blocks/helpers";
+import { t } from "../../i18n";
 import { inputName } from "../nodes/inputs";
 import type { IfNode, PrintNode } from "../nodes/types";
 import type { WorkflowInputs } from "./inputs";
@@ -6,18 +7,18 @@ import type { WorkflowInputs } from "./inputs";
 function substitute(value: unknown, inputs: WorkflowInputs): unknown {
   const name = inputName(value);
   if (!name) return value;
-  if (!(name in inputs)) throw new Error(`El parámetro ${name} no está declarado en el nodo de inicio.`);
+  if (!(name in inputs)) throw new Error(t("wfe.paramNotInStart", { name }));
   return inputs[name];
 }
 
 export function bindings(template: unknown, item: unknown, inputs: WorkflowInputs = {}, depth = 0): unknown {
-  if (depth > 20) throw new Error("Los argumentos del nodo tienen demasiados niveles.");
+  if (depth > 20) throw new Error(t("wfe.argsTooDeep"));
   if (typeof template === "string") {
     if (inputName(template)) return substitute(template, inputs);
     const ref = /^\{\{\s*item(?:\.([^}]+?))?\s*\}\}$/.exec(template);
     if (!ref) return template;
     const bound = getByPath(item, ref[1]?.trim());
-    if (bound === undefined) throw new Error(`El elemento no contiene ${ref[1] ?? "datos"}.`);
+    if (bound === undefined) throw new Error(t("wfe.itemMissing", { path: ref[1] ?? t("wfe.itemData") }));
     return bound;
   }
   if (Array.isArray(template)) return template.map((entry: unknown) => bindings(entry, item, inputs, depth + 1));
