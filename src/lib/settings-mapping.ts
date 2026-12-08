@@ -10,7 +10,6 @@ export type SettingsLike = {
   allowWriteActions: boolean;
   blockCacheTtl: number;
   projectApiKey: string;
-  orgApiKey: string;
 };
 
 export type ProjectLike = { id: string; name: string };
@@ -19,7 +18,7 @@ export type ControlUpdate = {
   /** Hay cambios que deben persistirse con saveSettings(). */
   persist: boolean;
   /** La clave debe pasar por el guardado cifrado del plugin. */
-  secret?: "project" | "org";
+  secret?: "project";
   /** Motivo por el que el valor no se ha aplicado. */
   error?: string;
   /** Host ajeno a Composio que necesita confirmación antes de guardarse. */
@@ -94,7 +93,7 @@ export function applyBaseUrl(settings: SettingsLike, texto: string): void {
 
 /** Valor inicial de un control; las claves nunca se devuelven. */
 export function readControlValue(settings: SettingsLike, key: string): unknown {
-  if (key === "projectApiKey" || key === "orgApiKey") return "";
+  if (key === "projectApiKey") return "";
   return (settings as unknown as Record<string, unknown>)[key];
 }
 
@@ -108,8 +107,6 @@ export function applyControlValue(
   switch (key) {
     case "projectApiKey":
       return { persist: false, secret: "project" };
-    case "orgApiKey":
-      return { persist: false, secret: "org" };
     case "baseUrl": {
       const check = validateBaseUrl(asText(value));
       if (!check.ok && !check.pideConfirmar) return { persist: false, error: check.motivo };

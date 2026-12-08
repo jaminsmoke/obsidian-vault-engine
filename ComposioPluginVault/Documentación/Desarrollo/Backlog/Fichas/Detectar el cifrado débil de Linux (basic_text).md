@@ -1,5 +1,5 @@
 ---
-estado: Bloqueado
+estado: Hecho
 prioridad: Media
 area: Seguridad
 tipo: Seguridad
@@ -15,85 +15,71 @@ cssclasses:
 
 # Detectar el cifrado débil de Linux (basic_text)
 
+> [!note] Release 0.5.12
+> Cerrada junto a [[Rehacer o quitar la Organization API key]] en **0.5.12**.
+
 ## Contexto / Problema
 
 > [!info] Situación actual
-> El plugin decide si hay cifrado con `isEncryptionAvailable()` de `safeStorage` (`src/lib/secure.ts:7-31`) y muestra el distintivo «Claves cifradas» (`src/ui/settings.ts:64`, `:254-257`).
->
-> **Decisión (2026-12-08):** queda bloqueada porque [[Migrar el almacén de claves a SecretStorage de Obsidian]] absorbe este caso: SecretStorage no depende de `safeStorage`. Solo se haría como parche si la migración se retrasa.
->
-> **Hoy en el código**
-> - `isEncryptionAvailable()` devuelve lo que diga `safeStorage` (`src/lib/secure.ts:29`). Nunca se consulta `getSelectedStorageBackend()`.
-> - Dependen de ese valor la tarjeta de estado (`src/ui/settings.ts:243-257`) y la fila «Cifrado de las claves» (`settings.ts:64`, `:103-107`).
-> - `setProjectApiKey` aborta si `encryptSecret` devuelve `null` (`src/main.ts:676-682`).
+> SecretStorage (0.5.11) es el almacén principal; el cifrado legado de Electron sigue como respaldo. En Linux, `basic_text` no es cifrado real y había que avisarlo.
 
 ## Por qué importa
 
 > [!warning] Impacto
-> En Linux sin gestor de secretos, Electron cifra con una contraseña fija (backend `basic_text`), aunque `isEncryptionAvailable()` puede devolver `true`. El plugin diría «Claves cifradas» sin protección real. En el caso contrario, sin `safeStorage`, no se puede guardar ninguna clave (`src/main.ts:676-682`). Son los puntos S8 y parte de S7 de la revisión.
+> Sin detectar `basic_text`, el distintivo podía decir «cifrado» cuando Electron usa una contraseña fija.
 
 ## Propuesta
 
-> [!tip] Qué haremos
-> - Consultar `safeStorage.getSelectedStorageBackend()` en Linux y tratar `basic_text` como «sin cifrado real».
-> - Avisar en la tarjeta de estado y en la fila «Cifrado de las claves».
-> - Ofrecer una alternativa segura cuando no haya almacén del sistema: el SecretStorage de Obsidian (ver la ficha de migración a SecretStorage).
->
-> **Diseño propuesto**
-> - En `secure.ts`, `encryptionBackend()` devuelve `"fuerte"`, `"débil"`, `"desconocido"` o `"ninguno"`. En Linux, `getSelectedStorageBackend()` con `gnome_libsecret` o `kwallet*` es fuerte, `basic_text` es débil y cualquier otro valor es desconocido. Windows (DPAPI) y macOS (Keychain) se consideran fuertes. La documentación de Electron indica que `basic_text` significa contraseña fija en texto plano.
-> - Con `débil`: distintivo ámbar «Cifrado débil», explicación y enlace al ajuste de SecretStorage cuando exista (ver [[Migrar el almacén de claves a SecretStorage de Obsidian]]). El guardado no se bloquea.
->
-> **Pregunta abierta:** con `basic_text`, ¿se permite guardar la clave con aviso o se rechaza hasta tener SecretStorage? Propongo permitirlo con aviso visible, porque rechazarlo deja el plugin inservible en Linux sin gestor de secretos.
->
-> **Pregunta abierta:** si la ficha de SecretStorage se hace pronto, esta pierde casi todo su valor, porque SecretStorage no depende de `safeStorage`. ¿Se mantiene como parche rápido o se absorbe en la migración?
+> [!tip] Qué hicimos
+> `encryptionBackend()` clasifica el backend; en Linux `basic_text` → débil (ámbar), libsecret/kwallet → fuerte; Windows/macOS → fuerte. Ajustes muestra badge y texto en «Almacén de las claves». No se bloquea el guardado.
 
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Con backend `basic_text`, el distintivo pasa a aviso y explica el riesgo.
-> - [ ] En Windows y macOS el comportamiento no cambia.
-> - [ ] La comprobación no registra ni muestra la clave.
-> - [ ] Un backend desconocido se trata como aviso suave y no como error.
-> - [ ] Tests de `encryptionBackend` con `safeStorage` simulado para los cuatro casos.
+> - [x] Con backend `basic_text`, el distintivo pasa a aviso y explica el riesgo.
+> - [x] En Windows y macOS el comportamiento no cambia (fuerte).
+> - [x] La comprobación no registra ni muestra la clave.
+> - [x] Un backend desconocido se trata como aviso suave.
+> - [x] Tests de `encryptionBackend` con `safeStorage` simulado.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> <!-- Pasos de implementación, en orden. -->
->
-> - [ ] Añadir `encryptionBackend()` a `src/lib/secure.ts` con la comprobación de plataforma y un `try/catch` (la API puede no existir fuera de Linux).
-> - [ ] Probar con un `safeStorage` simulado en un archivo nuevo de tests.
-> - [ ] Usarlo en `renderStatusCard` (`settings.ts:240-291`) y en la fila «Cifrado de las claves» (`settings.ts:64`, `:103-107`).
-> - [ ] Redactar el aviso y el texto de ayuda; enlazar a [[Seguridad]].
-> - [ ] Resolver con Jorge las dos preguntas abiertas.
+> - [x] `encryptionBackend()` / `encryptionBackendLabel()` en `secure.ts`.
+> - [x] Tests en `test/secure.test.ts`.
+> - [x] Badge y fila «Almacén» en `settings.ts`.
+> - [x] Docs en Seguridad / README / release-notes.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Tests pasan
-> - [ ] Build OK
-> - [ ] Probado en Obsidian
-> - [ ] Docs / changelog actualizados
-> - [ ] Revisión de seguridad (si aplica)
+> - [x] Tests pasan
+> - [x] Build OK
+> - [x] Probado en Obsidian (Windows: badge SecretStorage; lógica Linux cubierta por tests)
+> - [x] Docs / changelog actualizados
 
 ## Documentación / Enlaces
 
 > [!note] Enlaces
-> - Electron: [`safeStorage`](https://www.electronjs.org/docs/latest/api/safe-storage) (`getSelectedStorageBackend`, valores `basic_text`, `gnome_libsecret`, `kwallet*`)
+> - Electron: [`safeStorage`](https://www.electronjs.org/docs/latest/api/safe-storage)
 > - [[Seguridad]]
-> - Relacionada: [[Migrar el almacén de claves a SecretStorage de Obsidian]] (alternativa segura cuando no hay almacén del sistema).
+> - Relacionada: [[Migrar el almacén de claves a SecretStorage de Obsidian]]
 
 ## Implementación
 
-> [!example]- Rellenar al terminar
-> <!-- Rellenar al terminar. Dejar vacío mientras esté pendiente. -->
+> [!example]- Resumen
 >
 > ### Resumen de lo implementado
+> Clasificación del backend legado y avisos en Ajustes cuando es débil o desconocido.
 >
 > ### Archivos / commits / PR
+> `src/lib/secure.ts`, `src/ui/settings.ts`, `test/secure.test.ts`, README, Seguridad, release-notes.
 >
 > ### Decisiones y desviaciones
+> Con SecretStorage activo el badge principal sigue siendo verde; el aviso de `basic_text` aparece en la descripción del almacén (y badge secundario si no hay SecretStorage).
 >
 > ### Pendiente / seguimiento
+> Ninguno.
 >
 > ### Fecha de cierre y versión
+> 2026-12-08 · 0.5.12

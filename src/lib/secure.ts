@@ -1,14 +1,18 @@
-type RemoteSafeStorage = {
+export type SafeStorageLike = {
   isEncryptionAvailable: () => boolean;
   encryptString: (value: string) => Uint8Array;
   decryptString: (value: Uint8Array) => string;
+  getSelectedStorageBackend?: () => string;
 };
 
-function getSafeStorage(): RemoteSafeStorage | null {
+/** Fuerza del cifrado legado de Electron (`safeStorage`). */
+export type EncryptionStrength = "fuerte" | "débil" | "desconocido" | "ninguno";
+
+function getSafeStorage(): SafeStorageLike | null {
   try {
     const nodeRequire = (window as unknown as { require?: (id: string) => unknown }).require;
     const remote = nodeRequire?.("@electron/remote") as
-      | { safeStorage?: Partial<RemoteSafeStorage> }
+      | { safeStorage?: Partial<SafeStorageLike> }
       | undefined;
     const storage = remote?.safeStorage;
     if (
@@ -18,7 +22,7 @@ function getSafeStorage(): RemoteSafeStorage | null {
       typeof storage.encryptString === "function" &&
       typeof storage.decryptString === "function"
     ) {
-      return storage as RemoteSafeStorage;
+      return storage as SafeStorageLike;
     }
   } catch {
     // safeStorage is not available on this platform.
@@ -28,6 +32,50 @@ function getSafeStorage(): RemoteSafeStorage | null {
 
 export function isEncryptionAvailable(): boolean {
   return getSafeStorage() !== null;
+}
+
+/**
+ * Clasifica el backend de `safeStorage` (legado). SecretStorage de Obsidian
+ * no usa esto; solo importa cuando se cae al cifrado de Electron.
+ */
+export function encryptionBackend(
+  platform: NodeJS.Platform = process.platform,
+  storage: SafeStorageLike | null = getSafeStorage(),
+): EncryptionStrength {
+  if (!storage) return "ninguno";
+  if (platform === "win32" || platform === "darwin") return "fuerte";
+  if (platform !== "linux") return "desconocido";
+
+  let backend = "";
+  try {
+    if (typeof storage.getSelectedStorageBackend === "function") {
+      backend = String(storage.getSelectedStorageBackend() ?? "").toLowerCase();
+    }
+  } catch {
+    return "desconocido";
+  }
+  if (!backend) return "desconocido";
+  if (backend === "basic_text") return "débil";
+  if (backend === "gnome_libsecret" || backend.startsWith("kwallet")) return "fuerte";
+  return "desconocido";
+}
+
+/** Texto corto para badges y la fila de almacén. */
+export function encryptionBackendLabel(strength: EncryptionStrength): string {
+  switch (strength) {
+    case "fuerte":
+      return "Cifrado legado";
+    case "débil":
+      return "Cifrado débil";
+    case "desconocido":
+      return "Cifrado desconocido";
+    case "ninguno":
+      return "Sin cifrado legado";
+    default: {
+      const _exhaustive: never = strength;
+      return _exhaustive;
+    }
+  }
 }
 
 function toBase64(bytes: Uint8Array): string {

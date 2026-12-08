@@ -47,12 +47,6 @@ export interface ComposioExecutionResult {
   logId?: string;
 }
 
-export interface ComposioProject {
-  id: string;
-  name: string;
-  org_id?: string;
-}
-
 export interface JsonSchemaProperty {
   type?: string;
   description?: string;
@@ -211,20 +205,6 @@ export class ComposioClient {
     const key = this.settings().projectApiKey.trim();
     if (!key) throw new ComposioError("Falta la Project API key en los ajustes del plugin.");
     return { "x-api-key": key };
-  }
-
-  private orgHeaders(): Record<string, string> {
-    const key = this.settings().orgApiKey.trim();
-    if (!key) throw new ComposioError("Falta la Organization API key.");
-    return { "x-org-api-key": key };
-  }
-
-  async listProjects(): Promise<ComposioProject[]> {
-    const data = await this.request<{ data?: ComposioProject[] }>(
-      "/org/owner/project/list?limit=50",
-      { headers: this.orgHeaders() },
-    );
-    return data.data ?? [];
   }
 
   async createSession(force = false, kind: SessionKind = "connections"): Promise<string> {

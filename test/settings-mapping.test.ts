@@ -17,14 +17,12 @@ const baseSettings = (): SettingsLike => ({
   allowWriteActions: false,
   blockCacheTtl: 60,
   projectApiKey: "ak_secreta",
-  orgApiKey: "x_org_secreta",
 });
 
 describe("readControlValue", () => {
   test("nunca devuelve las claves", () => {
     const settings = baseSettings();
     expect(readControlValue(settings, "projectApiKey")).toBe("");
-    expect(readControlValue(settings, "orgApiKey")).toBe("");
   });
 
   test("devuelve el resto de valores", () => {
@@ -39,10 +37,6 @@ describe("applyControlValue", () => {
     expect(applyControlValue(baseSettings(), "projectApiKey", "ak_nueva")).toEqual({
       persist: false,
       secret: "project",
-    });
-    expect(applyControlValue(baseSettings(), "orgApiKey", "x_nueva")).toEqual({
-      persist: false,
-      secret: "org",
     });
   });
 

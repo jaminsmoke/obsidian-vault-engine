@@ -81,9 +81,8 @@ Tipos disponibles: `value`, `fields`, `list`, `table`, `form`, `button` y `actio
 2. Pega la **Project API key** del proyecto de Composio.
    - Está en Composio → Settings → Project Settings → API Keys.
 3. Elige un **User ID**. Es un identificador tuyo dentro del proyecto (por ejemplo `jorgemd`), no un login.
-4. Opcional: pega la **Organization API key** y pulsa **Descubrir** para elegir el proyecto de una lista. La org key no puede leer la project key completa; hay que pegarla aparte.
-5. Opcional: limita los toolkits con una lista separada por comas (`gmail, github, slack`).
-6. Pulsa **Probar conexión**.
+4. Opcional: limita los toolkits con una lista separada por comas (`gmail, github, slack`).
+5. Pulsa **Probar conexión**.
 
 ## Uso
 
@@ -97,8 +96,8 @@ Tipos disponibles: `value`, `fields`, `list`, `table`, `form`, `button` y `actio
 ## Privacidad y red
 
 - El plugin habla únicamente con la API de Composio (`https://backend.composio.dev/api/v3.1`). No hay telemetría, analítica ni peticiones a otros servicios.
-- La API key se guarda **cifrada** en `data.json` con `safeStorage` de Electron (DPAPI en Windows). El valor cifrado no se puede descifrar desde otro usuario de Windows ni desde otra máquina; si mueves la bóveda, vuelve a pegar la key.
-- En Ajustes, escribe la key y pulsa **Guardar**. El campo muestra «Guardada y cifrada» cuando ya hay una.
+- La Project API key se guarda en el **SecretStorage** de Obsidian; `data.json` solo guarda el id del secreto. Si no hay SecretStorage, se usa el cifrado legado de Electron (`safeStorage`). En Linux, el backend `basic_text` se trata como cifrado débil y se avisa en Ajustes. La Organization API key ya no se usa ni se guarda.
+- En Ajustes, vincula o pega la Project API key; el distintivo de almacén indica SecretStorage o el estado del cifrado legado.
 - No usa el SDK de Composio: habla con la API REST v3.1 directamente.
 
 ## Licencia

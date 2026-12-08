@@ -23,6 +23,7 @@ import { isComposioLink, openInBrowser } from "./lib/open-external";
 import { decryptSecret, encryptSecret } from "./lib/secure";
 import {
   getAppSecretStore,
+  hasLegacyOrgKey,
   resolveSecretOnLoad,
   writeSecret,
   type SecretStore,
@@ -688,21 +689,17 @@ export default class ComposioToolsPlugin extends Plugin {
     if (project.dirty) dirty = true;
     if (project.warning) new Notice(`Composio: ${project.warning}`);
 
-    const org = resolveSecretOnLoad(
-      "org",
-      {
-        encrypted: data?.orgApiKeyEncrypted?.trim() ?? "",
-        secretId: data?.orgApiKeySecretId?.trim() ?? "",
-        plaintext: data?.orgApiKey?.trim() ?? "",
-      },
-      store,
-      decryptSecret,
-    );
-    this.settings.orgApiKey = org.value;
-    this.settings.orgApiKeySecretId = org.secretId;
-    if (org.clearEncrypted) this.settings.orgApiKeyEncrypted = "";
-    if (org.dirty) dirty = true;
-    if (org.warning) new Notice(`Composio: ${org.warning}`);
+    // 0.5.12: la Organization API key se elimina; limpiar data.json y SecretStorage.
+    if (
+      hasLegacyOrgKey(data) ||
+      hasLegacyOrgKey(this.settings)
+    ) {
+      writeSecret("org", "", store);
+      this.settings.orgApiKey = "";
+      this.settings.orgApiKeyEncrypted = "";
+      this.settings.orgApiKeySecretId = "";
+      dirty = true;
+    }
 
     if (dirty) await this.saveSettings();
   }
@@ -757,39 +754,6 @@ export default class ComposioToolsPlugin extends Plugin {
     this.clearBlockCache();
     this.invalidateToolkits();
     this.invalidateTools();
-    await this.saveSettings();
-    return true;
-  }
-
-  async setOrgApiKey(value: string): Promise<boolean> {
-    const trimmed = value.trim();
-    const store = this.secretStore();
-    const previous = this.settings.orgApiKey;
-    if (!trimmed) {
-      writeSecret("org", "", store);
-      this.settings.orgApiKey = "";
-      this.settings.orgApiKeySecretId = "";
-      this.settings.orgApiKeyEncrypted = "";
-      if (previous) this.settings.keyRevision += 1;
-      await this.saveSettings();
-      return true;
-    }
-    const wrote = writeSecret("org", trimmed, store);
-    if (wrote.ok) {
-      this.settings.orgApiKey = trimmed;
-      this.settings.orgApiKeySecretId = wrote.secretId;
-      this.settings.orgApiKeyEncrypted = "";
-    } else {
-      const encrypted = encryptSecret(trimmed);
-      if (!encrypted) {
-        new Notice(`Composio: ${wrote.warning}`);
-        return false;
-      }
-      this.settings.orgApiKey = trimmed;
-      this.settings.orgApiKeySecretId = "";
-      this.settings.orgApiKeyEncrypted = encrypted;
-    }
-    if (previous !== trimmed) this.settings.keyRevision += 1;
     await this.saveSettings();
     return true;
   }

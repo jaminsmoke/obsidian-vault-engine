@@ -24,18 +24,6 @@ describe("checkKeyShape", () => {
     expect(check.aviso).toMatch(/ak_/);
   });
 
-  test("avisa si una clave de proyecto se usa como organización", () => {
-    for (const clave of ["ak_1234567890abcdef", "uak_1234567890abcdef"]) {
-      const check = checkKeyShape(clave, "org");
-      expect(check.ok).toBe(true);
-      expect(check.aviso).toMatch(/organización/);
-    }
-  });
-
-  test("acepta una clave de organización con otro formato", () => {
-    expect(checkKeyShape("org_1234567890abcdef", "org")).toEqual({ ok: true });
-  });
-
   test("recorta espacios alrededor antes de validar", () => {
     expect(checkKeyShape("  ak_1234567890abcdef  ", "project")).toEqual({ ok: true });
   });

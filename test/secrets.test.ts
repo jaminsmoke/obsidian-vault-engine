@@ -1,7 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import {
+  ORG_API_KEY_SECRET_ID,
   PROJECT_API_KEY_SECRET_ID,
   createMemorySecretStore,
+  hasLegacyOrgKey,
   resolveSecretOnLoad,
   writeSecret,
 } from "../src/lib/secrets";
@@ -106,5 +108,22 @@ describe("writeSecret", () => {
       secretId: "",
       warning: "",
     });
+  });
+
+  test("borra el secreto legado de organización", () => {
+    const store = createMemorySecretStore({ [ORG_API_KEY_SECRET_ID]: "org_secreta" });
+    expect(writeSecret("org", "", store).secretId).toBe("");
+    expect(store.getSecret(ORG_API_KEY_SECRET_ID)).toBe("");
+  });
+});
+
+describe("hasLegacyOrgKey", () => {
+  test("detecta restos en cualquiera de los tres campos", () => {
+    expect(hasLegacyOrgKey(null)).toBe(false);
+    expect(hasLegacyOrgKey({})).toBe(false);
+    expect(hasLegacyOrgKey({ orgApiKey: "  " })).toBe(false);
+    expect(hasLegacyOrgKey({ orgApiKeyEncrypted: "blob" })).toBe(true);
+    expect(hasLegacyOrgKey({ orgApiKeySecretId: ORG_API_KEY_SECRET_ID })).toBe(true);
+    expect(hasLegacyOrgKey({ orgApiKey: "x" })).toBe(true);
   });
 });

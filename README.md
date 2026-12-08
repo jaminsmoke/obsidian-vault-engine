@@ -81,9 +81,8 @@ Available types: `value`, `fields`, `list`, `table`, `form`, `button` and `actio
 2. Paste the **Project API key** of your Composio project.
    - Composio → Settings → Project Settings → API Keys.
 3. Choose a **User ID**. It is your identifier inside the project (for example `jorgemd`), not a login.
-4. Optional: paste the **Organization API key** and press **Discover** to pick a project from a list. The org key cannot read the full project key, so it must be pasted separately.
-5. Optional: limit toolkits with a comma-separated list (`gmail, github, slack`).
-6. Press **Test connection**.
+4. Optional: limit toolkits with a comma-separated list (`gmail, github, slack`).
+5. Press **Test connection**.
 
 ## Usage
 
@@ -97,7 +96,7 @@ Available types: `value`, `fields`, `list`, `table`, `form`, `button` and `actio
 ## Privacy and network
 
 - The plugin only talks to the Composio API (`https://backend.composio.dev/api/v3.1`). There is no telemetry, analytics or requests to other services.
-- The API key is stored **encrypted** in `data.json` with Electron's `safeStorage` (DPAPI on Windows). The encrypted value cannot be decrypted from another Windows user or another machine; if you move the vault, paste the key again.
+- The Project API key is stored in Obsidian **SecretStorage**; `data.json` only keeps the secret id. If SecretStorage is missing, the plugin falls back to Electron `safeStorage`. On Linux, a `basic_text` backend is treated as weak encryption and shown as a warning. The Organization API key is no longer used or stored.
 - It does not use the Composio SDK: it talks to the REST v3.1 API directly.
 
 ## License

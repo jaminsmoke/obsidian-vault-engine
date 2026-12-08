@@ -8,7 +8,13 @@ tags:
 
 ## API key
 
-El cifrado y qué ocurre al mover la bóveda están en la sección [Privacy and network del README](https://github.com/jaminsmoke/obsidian-composio-tools#privacy-and-network). Las API keys viven en el **SecretStorage** de Obsidian; `data.json` solo guarda el nombre del secreto (`projectApiKeySecretId` / `orgApiKeySecretId`), nunca la clave en claro. Si venía de una versión anterior con `projectApiKeyEncrypted`, el plugin la migra al arrancar y borra el campo cifrado.
+El cifrado y qué ocurre al mover la bóveda están en la sección [Privacy and network del README](https://github.com/jaminsmoke/obsidian-composio-tools#privacy-and-network). La **Project API key** vive en el **SecretStorage** de Obsidian; `data.json` solo guarda el nombre del secreto (`projectApiKeySecretId`), nunca la clave en claro. Si venía de una versión anterior con `projectApiKeyEncrypted`, el plugin la migra al arrancar y borra el campo cifrado.
+
+La **Organization API key** se eliminó en 0.5.12: no aportaba más que una etiqueta de proyecto y su alcance es mayor que el de la clave de proyecto. Al actualizar se borran `orgApiKeyEncrypted` / `orgApiKeySecretId` de `data.json` y el secreto asociado.
+
+### Cifrado legado en Linux
+
+Si SecretStorage no está disponible y Electron usa `safeStorage` con backend `basic_text`, el cifrado es débil (contraseña fija). Ajustes muestra el distintivo «Cifrado débil» y explica el riesgo; no bloquea el guardado. Con SecretStorage activo, ese backend solo afecta al camino de respaldo.
 
 ### Clave acotada (recomendada)
 

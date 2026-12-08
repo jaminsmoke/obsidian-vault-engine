@@ -175,6 +175,23 @@ export function resolveSecretOnLoad(
   };
 }
 
+/**
+ * True si quedan restos de la Organization API key (retirada en 0.5.12).
+ * No lee ni expone el valor: solo indica si hay que limpiar.
+ */
+export function hasLegacyOrgKey(data: {
+  orgApiKey?: string;
+  orgApiKeyEncrypted?: string;
+  orgApiKeySecretId?: string;
+} | null | undefined): boolean {
+  if (!data) return false;
+  return Boolean(
+    data.orgApiKey?.trim() ||
+      data.orgApiKeyEncrypted?.trim() ||
+      data.orgApiKeySecretId?.trim(),
+  );
+}
+
 /** Escribe o desvincula una clave en SecretStorage. */
 export function writeSecret(
   kind: SecretKind,

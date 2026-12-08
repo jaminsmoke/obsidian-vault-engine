@@ -2,6 +2,11 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.12
+
+- **Cifrado débil en Linux (`basic_text`).** Se consulta `safeStorage.getSelectedStorageBackend()`; en Linux, `basic_text` muestra el distintivo ámbar «Cifrado débil» (y el aviso en «Almacén de las claves»). Windows/macOS siguen como cifrado legado fuerte. Un backend desconocido es aviso suave, no error.
+- **Sin Organization API key.** Se quitan el campo, el descubrimiento de proyectos y `listProjects`/`x-org-api-key`. Al cargar se limpian restos en `data.json` y SecretStorage. El README ya no afirma nada no verificado sobre esa clave.
+
 ## 0.5.11
 
 - **SecretStorage.** Las API keys se guardan en el almacén de secretos de Obsidian; `data.json` solo guarda el nombre del secreto.
