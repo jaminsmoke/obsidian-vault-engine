@@ -1,0 +1,117 @@
+import { Notice } from "obsidian";
+import type { ComposioSettings } from "../api/composio";
+import { t } from "../i18n";
+import { DEFAULT_SETTINGS } from "../lib/default-settings";
+import { decryptSecret, encryptSecret } from "../lib/secure";
+import { hasLegacyOrgKey, resolveSecretOnLoad, writeSecret } from "../lib/secrets";
+import type ComposioToolsPlugin from "../main";
+
+export async function loadSettings(this: ComposioToolsPlugin): Promise<void> {
+  const data = (await this.loadData()) as Partial<ComposioSettings> | null;
+  this.settings = Object.assign({}, DEFAULT_SETTINGS, data ?? {});
+  // Las sesiones anteriores se crearon con un allowlist de toolkits; se
+  // renuevan una vez para que Conexiones muestre todas las apps.
+  this.settings.sessionVersion =
+    typeof data?.sessionVersion === "number" ? data.sessionVersion : 1;
+  this.settings.keyRevision =
+    typeof data?.keyRevision === "number" ? data.keyRevision : 0;
+  // Modo seguro: activo en vaults nuevos; al migrar se deja desactivado.
+  if (data == null) this.settings.modoSeguro = true;
+  else if (typeof data.modoSeguro !== "boolean") this.settings.modoSeguro = false;
+  if (!Array.isArray(this.settings.carpetasConfiables)) {
+    this.settings.carpetasConfiables = [];
+  }
+  if (!Array.isArray(this.settings.dominiosImagenPermitidos)) {
+    this.settings.dominiosImagenPermitidos = [];
+  }
+  if (typeof this.settings.permitirConfirmFalse !== "boolean") {
+    this.settings.permitirConfirmFalse = false;
+  }
+  if (typeof this.settings.workspacesEnabled !== "boolean") {
+    this.settings.workspacesEnabled = true;
+  }
+  this.settings.projectApiKey = "";
+  this.settings.orgApiKey = "";
+
+  const store = this.secretStore();
+  let dirty = false;
+
+  const project = resolveSecretOnLoad(
+    "project",
+    {
+      encrypted: data?.projectApiKeyEncrypted?.trim() ?? "",
+      secretId: data?.projectApiKeySecretId?.trim() ?? "",
+      plaintext: data?.projectApiKey?.trim() ?? "",
+    },
+    store,
+    decryptSecret,
+  );
+  this.settings.projectApiKey = project.value;
+  this.settings.projectApiKeySecretId = project.secretId;
+  if (project.clearEncrypted) this.settings.projectApiKeyEncrypted = "";
+  if (project.dirty) dirty = true;
+  if (project.warning) new Notice(t("common.composioNotice", { message: project.warning }));
+
+  // 0.5.12: la Organization API key se elimina; limpiar data.json y SecretStorage.
+  if (hasLegacyOrgKey(data) || hasLegacyOrgKey(this.settings)) {
+    writeSecret("org", "", store);
+    this.settings.orgApiKey = "";
+    this.settings.orgApiKeyEncrypted = "";
+    this.settings.orgApiKeySecretId = "";
+    dirty = true;
+  }
+
+  if (dirty) await this.saveSettings();
+}
+
+export async function saveSettings(this: ComposioToolsPlugin): Promise<void> {
+  const persisted = {
+    ...this.settings,
+    projectApiKey: "",
+    orgApiKey: "",
+  };
+  await this.saveData(persisted);
+}
+
+export async function setProjectApiKey(this: ComposioToolsPlugin, value: string): Promise<boolean> {
+  const trimmed = value.trim();
+  const store = this.secretStore();
+  const previous = this.settings.projectApiKey;
+  if (!trimmed) {
+    writeSecret("project", "", store);
+    this.settings.projectApiKey = "";
+    this.settings.projectApiKeySecretId = "";
+    this.settings.projectApiKeyEncrypted = "";
+    if (previous) this.settings.keyRevision += 1;
+    this.settings.sessionId = "";
+    this.clearBlockCache();
+    this.invalidateToolkits();
+    this.invalidateTools();
+    await this.saveSettings();
+    return true;
+  }
+  const wrote = writeSecret("project", trimmed, store);
+  if (wrote.ok) {
+    this.settings.projectApiKey = trimmed;
+    this.settings.projectApiKeySecretId = wrote.secretId;
+    this.settings.projectApiKeyEncrypted = "";
+  } else {
+    // Respaldo legado mientras SecretStorage no está: no perder la clave.
+    const encrypted = encryptSecret(trimmed);
+    if (!encrypted) {
+      new Notice(t("common.composioNotice", { message: wrote.warning }));
+      return false;
+    }
+    this.settings.projectApiKey = trimmed;
+    this.settings.projectApiKeySecretId = "";
+    this.settings.projectApiKeyEncrypted = encrypted;
+    new Notice(t("main.legacySaved"));
+  }
+  if (previous !== trimmed) this.settings.keyRevision += 1;
+  this.settings.sessionId = "";
+  this.clearBlockCache();
+  this.invalidateToolkits();
+  this.invalidateTools();
+  await this.saveSettings();
+  return true;
+}

@@ -21,6 +21,7 @@ src/
     render/               # (fase 1) renders de colección / UI de bloque
     form/                 # (fase 1) formularios y acciones
   lib/                    # utilidades compartidas (cifrado, caché, grupos…)
+  plugin/                 # piezas de la clase del plugin (ajustes, inline, imágenes, cachés)
   ui/
     panel/                # (fase 1) vista principal partida
     styles/
@@ -38,11 +39,12 @@ src/
 
 ### Puntos de entrada actuales
 
-- `src/main.ts` — ciclo de vida, comandos y cachés.
+- `src/main.ts` — ciclo de vida, comandos, estado de herramientas/apps y caché de bloques. `ComposioToolsPlugin` sigue siendo la entrada pública.
+- `src/plugin/` — lógica sacada de `main.ts`: `settings-io` (cargar/guardar ajustes, clave), `inline-render` (`composio:` en línea), `external-images` (modo seguro de imágenes), `catalog-cache` (caché en disco de tools y apps). Son funciones con `this: ComposioToolsPlugin` que `main.ts` asigna como campos de clase (`loadSettings = loadSettings`), así los métodos públicos no cambian.
 - `src/api/composio.ts` — cliente REST v3.1.
 - `src/ui/` — panel (`ui/panel/` + `panel.ts`), ajustes y modales.
 - `src/blocks/` — base delgada + `load/`, `render/`, `form/`, `resolve.ts`, helpers.
-- `src/lib/` — cifrado, caché, grupos, `guards` (`isRecord`, `optionalText`), `posix`, `vault-path`, `default-settings`.
+- `src/lib/` — cifrado, caché, grupos, `guards` (`isRecord`, `optionalText`), `posix`, `vault-path`, `default-settings`, `limits` (TTL, esperas y topes `MAX_*`), `timing` (`sleep`), `disk-cache` (JSON en la carpeta del plugin, con gzip opcional; sin importar `obsidian`).
 - `src/workflows/shared/` — extensiones (`.workflow` / `.workpage` / `.base`) y `isValidBaseRef`.
 - `src/i18n/` — textos de la interfaz en `es` y `en` (`t("clave", { var })`). Las dos tablas deben tener las mismas claves; en tests se fija el idioma con `withLocale("es", () => …)`.
 - `main.js` — build que carga Obsidian.

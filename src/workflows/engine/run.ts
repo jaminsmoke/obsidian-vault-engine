@@ -1,6 +1,7 @@
 import { getByPath, resolveCollection } from "../../blocks/helpers";
 import { t } from "../../i18n";
 import { errorMessage } from "../../lib/errors";
+import { MAX_WORKFLOW_ITEMS } from "../../lib/limits";
 import type { WorkflowGraph, WorkflowPort } from "../canvas/graph";
 import type { CallNode, PrintNode, ReturnNode, ToolNode } from "../nodes/types";
 import { resolveInputs } from "./inputs";
@@ -46,7 +47,7 @@ function value(data: unknown): Value {
 }
 
 function items(data: unknown[]): Value {
-  if (data.length > 2000) throw new Error(t("wfe.maxItems"));
+  if (data.length > MAX_WORKFLOW_ITEMS) throw new Error(t("wfe.maxItems", { max: MAX_WORKFLOW_ITEMS }));
   return { kind: "items", data };
 }
 

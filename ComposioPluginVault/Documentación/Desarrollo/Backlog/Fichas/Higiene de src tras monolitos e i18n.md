@@ -1,4 +1,4 @@
----
+﻿---
 estado: En curso
 prioridad: Media
 area: Desarrollo
@@ -17,7 +17,7 @@ cssclasses:
 # Higiene de src tras monolitos e i18n
 
 > [!note] En curso 2026-12-08
-> **Bloque A hecho** (guards, paths, extensiones compartidas). Siguiente: bloque B (`main.ts` + cachés + límites).
+> **Bloques A y B hechos.** Siguiente: bloque C (restos legado, i18n huérfana, literales, docs de patrones).
 
 ## Contexto / Problema
 
@@ -72,8 +72,8 @@ cssclasses:
 > - [x] `optionalText`, `posix`, `ensureFolder*`, `isRecord` y la regex `.base` existen **una sola vez**
 > - [x] `workflows/*` no importa `isRecord` desde `blocks/helpers`
 > - [x] Extensiones `.workflow` / `.workpage` / `.base` salen de constantes únicas
-> - [ ] `main.ts` claramente bajo el tope; cachés tools/toolkits comparten helper
-> - [ ] Módulo de límites/TTL; el `2000` no está hardcodeado en tres sitios desincronizados
+> - [x] `main.ts` claramente bajo el tope; cachés tools/toolkits comparten helper
+> - [x] Módulo de límites/TTL; el `2000` no está hardcodeado en tres sitios desincronizados
 > - [ ] Decisión documentada sobre `Workflows/`, caché JSON legada y migración Org key
 > - [ ] Sin exportaciones muertas relevantes; i18n huérfana y `Composio:` manual corregidos
 > - [ ] `bun test`, build y lint en verde; sin regresiones de comportamiento
@@ -83,8 +83,8 @@ cssclasses:
 > [!abstract] Pasos
 >
 > - [x] Extraer guards / vault-path / shared de formatos
-> - [ ] Unificar cachés y aligerar `main.ts`
-> - [ ] Constantes de límites y tiempos + i18n `{max}`
+> - [x] Unificar cachés y aligerar `main.ts`
+> - [x] Constantes de límites y tiempos + i18n `{max}`
 > - [ ] Restos legado + i18n huérfana + literales
 > - [ ] Actualizar [[Documentación/Desarrollo|Desarrollo]] (patrones y excepciones)
 > - [ ] Tests / humo breve en Obsidian si se toca caché o embed
@@ -123,3 +123,25 @@ cssclasses:
 >
 > ### Pendiente
 > Bloque B: `main.ts` + cachés + límites.
+
+> [!example]- Bloque B (2026-12-08)
+>
+> ### Resumen
+> - main.ts: ~781 → ~370 líneas reales (884 → 428 totales); ya no depende del skip de blancos.
+> - lib/limits.ts — MEMORY_CACHE_TTL_MS, DISK_CACHE_TTL_MS, CONNECTION_WAIT_TIMEOUT_MS / CONNECTION_POLL_INTERVAL_MS, INLINE_RERENDER_DELAY_MS, MAX_WORKFLOW_ITEMS, MAX_BASE_ROWS
+> - lib/timing.ts — sleep
+> - lib/disk-cache.ts — DiskCache (leer/escribir/borrar/tamaño, gzip + JSON antiguo) y loadCacheItems (TTL + cabecera + no vacío); tests en 	est/disk-cache.test.ts
+> - plugin/catalog-cache.ts, inline-render.ts, external-images.ts, settings-io.ts — funciones 	his: ComposioToolsPlugin asignadas como campos de clase
+> - engine/run.ts y storage/rows.ts usan MAX_*; wfe.maxItems / wfe.baseMaxRows usan {max}
+>
+> ### Desviaciones
+> - El texto es ahora «2000» (antes «2.000» en es / «2,000» en en): 	() no formatea números.
+> - 	oolsAt, 	oolkitsAt, 
+otifyToolsChanged y 
+otifyToolkitsChanged pasan de private a públicos para los módulos de plugin/.
+> - Sin cambio de formato en disco: 	ools-cache.json.gz (+ 	ools-cache.json antiguo) y 	oolkits-cache.json.
+>
+> ### Pendiente (bloque C)
+> - Decidir cuándo borrar el 	ools-cache.json legado (ahora vive en DiskCache con gzip), Workflows/ en ase-embed.ts y la migración Org key (settings-io.ts).
+> - Límites aún sueltos: equestLimit (50) en engine/run.ts, pageSize y duraciones de Notice.
+> - Documentar el patrón 	his: Host y la excepción de naming locks vs load|render.

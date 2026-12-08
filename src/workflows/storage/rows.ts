@@ -1,4 +1,5 @@
 import { isRecord } from "../../lib/guards";
+import { MAX_BASE_ROWS } from "../../lib/limits";
 import { getByPath } from "../../blocks/helpers";
 import { t } from "../../i18n";
 import type { WorkflowResult } from "../engine/run";
@@ -30,7 +31,7 @@ export function projectBaseRows(workflow: string, result: WorkflowResult, timest
   const { base, name } = result.node;
   if (!base || !Array.isArray(result.data)) throw new Error(t("wfe.baseNeedsList", { name }));
   const data = result.data as unknown[];
-  if (data.length > 2000) throw new Error(t("wfe.baseMaxRows"));
+  if (data.length > MAX_BASE_ROWS) throw new Error(t("wfe.baseMaxRows", { max: MAX_BASE_ROWS }));
   const fields = Object.entries(base);
   const common = {
     composio_generado: true,
