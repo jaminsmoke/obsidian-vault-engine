@@ -7,6 +7,8 @@ export default defineConfig([
       "node_modules/**",
       "main.js",
       "ComposioPluginVault/**",
+      // Sondas Node/bun (p. ej. OAuth); no son código del plugin.
+      "scripts/**",
     ],
   },
   ...obsidianmd.configs.recommended,
