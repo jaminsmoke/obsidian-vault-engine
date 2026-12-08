@@ -1,7 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import {
+  applyBaseUrl,
   applyControlValue,
   readControlValue,
+  validateBaseUrl,
   type SettingsLike,
 } from "../src/lib/settings-mapping";
 
@@ -44,12 +46,36 @@ describe("applyControlValue", () => {
     });
   });
 
-  test("normaliza la URL base", () => {
+  test("normaliza la URL base de Composio", () => {
     const settings = baseSettings();
-    expect(applyControlValue(settings, "baseUrl", "  https://example.com///  ")).toEqual({
-      persist: true,
+    expect(
+      applyControlValue(settings, "baseUrl", "  https://backend.composio.dev/api/v3.1///  "),
+    ).toEqual({ persist: true });
+    expect(settings.baseUrl).toBe("https://backend.composio.dev/api/v3.1");
+  });
+
+  test("no guarda una URL base imposible", () => {
+    const settings = baseSettings();
+    const before = settings.baseUrl;
+    const update = applyControlValue(settings, "baseUrl", "http://backend.composio.dev");
+    expect(update.persist).toBe(false);
+    expect(update.error).toMatch(/https/);
+    expect(settings.baseUrl).toBe(before);
+  });
+
+  test("un host ajeno pide confirmación y no cambia nada", () => {
+    const settings = baseSettings();
+    const update = applyControlValue(settings, "baseUrl", "https://proxy.example.com/api///");
+    expect(update).toMatchObject({
+      persist: false,
+      confirmHost: "proxy.example.com",
+      pendingBaseUrl: "https://proxy.example.com/api",
     });
-    expect(settings.baseUrl).toBe("https://example.com");
+    expect(settings.baseUrl).toBe("https://backend.composio.dev/api/v3.1");
+
+    applyBaseUrl(settings, update.pendingBaseUrl ?? "");
+    expect(settings.baseUrl).toBe("https://proxy.example.com/api");
+    expect(settings.sessionId).toBe("");
   });
 
   test("User ID vacío vuelve al valor por defecto y reinicia la sesión", () => {
@@ -124,5 +150,43 @@ describe("applyControlValue", () => {
   test("ignora claves desconocidas", () => {
     const settings = baseSettings();
     expect(applyControlValue(settings, "inventado", "x")).toEqual({ persist: false });
+  });
+});
+
+describe("validateBaseUrl", () => {
+  test("acepta composio.dev y sus subdominios", () => {
+    expect(validateBaseUrl("https://backend.composio.dev/api/v3.1")).toMatchObject({
+      ok: true,
+      host: "backend.composio.dev",
+      pideConfirmar: false,
+    });
+    expect(validateBaseUrl("https://composio.dev").ok).toBe(true);
+  });
+
+  test("exige https y rechaza credenciales, consulta y fragmento", () => {
+    expect(validateBaseUrl("http://composio.dev").motivo).toMatch(/https/);
+    expect(validateBaseUrl("https://usuario:clave@composio.dev").motivo).toMatch(/usuario/);
+    expect(validateBaseUrl("https://composio.dev?x=1").motivo).toMatch(/consulta/);
+    expect(validateBaseUrl("https://composio.dev#x").motivo).toMatch(/fragmento/);
+  });
+
+  test("pide confirmación con un host ajeno", () => {
+    const check = validateBaseUrl("https://proxy.example.com/api");
+    expect(check).toMatchObject({
+      ok: false,
+      host: "proxy.example.com",
+      pideConfirmar: true,
+    });
+    expect(check.motivo).toContain("proxy.example.com");
+  });
+
+  test("rechaza vacío, texto mal formado y dominios parecidos", () => {
+    expect(validateBaseUrl("   ").ok).toBe(false);
+    expect(validateBaseUrl("no es una url").ok).toBe(false);
+    for (const host of ["https://composio.dev.evil.test", "https://fakecomposio.dev"]) {
+      const check = validateBaseUrl(host);
+      expect(check.ok).toBe(false);
+      expect(check.pideConfirmar).toBe(true);
+    }
   });
 });

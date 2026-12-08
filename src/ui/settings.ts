@@ -10,7 +10,13 @@ import type { ComposioProject } from "../api/composio";
 import { asText } from "../blocks/helpers";
 import { errorMessage } from "../lib/errors";
 import { isEncryptionAvailable } from "../lib/secure";
-import { applyControlValue, readControlValue } from "../lib/settings-mapping";
+import {
+  applyBaseUrl,
+  applyControlValue,
+  readControlValue,
+  validateBaseUrl,
+} from "../lib/settings-mapping";
+import { ConfirmHostModal } from "./modals";
 import type ComposioToolsPlugin from "../main";
 
 function formatBytes(bytes: number): string {
@@ -36,6 +42,16 @@ export class ComposioSettingTab extends PluginSettingTab {
     const scope = this.plugin.client.accountScope;
     const update = applyControlValue(this.plugin.settings, key, value, this.projects);
 
+    if (update.error) {
+      new Notice(`Composio: ${update.error}`);
+      this.update();
+      return;
+    }
+    if (update.confirmHost && update.pendingBaseUrl) {
+      this.confirmBaseUrl(update.pendingBaseUrl, update.confirmHost);
+      return;
+    }
+
     if (update.secret === "project") {
       if (await this.plugin.setProjectApiKey(asText(value))) {
         new Notice("Composio: Project API key guardada y cifrada.");
@@ -57,6 +73,25 @@ export class ComposioSettingTab extends PluginSettingTab {
     if (update.persist) await this.plugin.saveSettings();
   }
 
+  private confirmBaseUrl(baseUrl: string, host: string): void {
+    new ConfirmHostModal(
+      this.app,
+      host,
+      baseUrl,
+      () => {
+        void (async () => {
+          applyBaseUrl(this.plugin.settings, baseUrl);
+          this.plugin.clearBlockCache();
+          this.plugin.invalidateToolkits();
+          await this.plugin.saveSettings();
+          new Notice(`Composio: URL base «${baseUrl}».`);
+          this.update();
+        })();
+      },
+      () => this.update(),
+    ).open();
+  }
+
   getSettingDefinitions(): SettingDefinitionItem[] {
     const settings = this.plugin.settings;
     const hasProjectKey = Boolean(settings.projectApiKey.trim());
@@ -70,6 +105,12 @@ export class ComposioSettingTab extends PluginSettingTab {
     const toolsText = this.plugin.toolsLoaded
       ? `${this.plugin.tools.length} herramientas cargadas en memoria.`
       : "Todavía no has cargado el catálogo de herramientas.";
+    const urlCheck = validateBaseUrl(settings.baseUrl);
+    const baseUrlDesc = urlCheck.ok
+      ? "Cámbiala solo si usas un proxy o una versión distinta de la API v3.1."
+      : urlCheck.pideConfirmar
+        ? `Ahora apunta a «${urlCheck.host}», fuera de Composio. Al guardarla se pedirá confirmación.`
+        : `${urlCheck.motivo} Mientras siga así, el plugin no enviará ninguna petición.`;
 
     return [
       {
@@ -190,11 +231,15 @@ export class ComposioSettingTab extends PluginSettingTab {
         items: [
           {
             name: "URL base de la API",
-            desc: "Cámbiala solo si usas un proxy o una versión distinta de la API v3.1.",
+            desc: baseUrlDesc,
             control: {
               type: "text",
               key: "baseUrl",
               placeholder: "https://backend.composio.dev/api/v3.1",
+              validate: (value) => {
+                const check = validateBaseUrl(asText(value));
+                return check.ok || check.pideConfirmar ? undefined : check.motivo;
+              },
             },
           },
           {
@@ -239,7 +284,9 @@ export class ComposioSettingTab extends PluginSettingTab {
 
   private renderStatusCard(setting: Setting): void {
     const settings = this.plugin.settings;
-    const configured = Boolean(settings.projectApiKey.trim());
+    const urlCheck = validateBaseUrl(settings.baseUrl);
+    const urlInvalid = !urlCheck.ok && !urlCheck.pideConfirmar;
+    const configured = Boolean(settings.projectApiKey.trim()) && !urlInvalid;
     const encrypted = isEncryptionAvailable();
 
     setting.settingEl.empty();
@@ -249,7 +296,11 @@ export class ComposioSettingTab extends PluginSettingTab {
     const head = card.createDiv({ cls: "composio-status-head" });
     head.createSpan({ cls: `composio-dot ${configured ? "is-ok" : "is-warn"}` });
     head.createEl("strong", {
-      text: configured ? "Plugin configurado" : "Falta la Project API key",
+      text: urlInvalid
+        ? "URL base no válida"
+        : configured
+          ? "Plugin configurado"
+          : "Falta la Project API key",
     });
     head.createSpan({
       cls: `composio-badge ${encrypted ? "is-green" : "is-red"}`,
@@ -273,9 +324,11 @@ export class ComposioSettingTab extends PluginSettingTab {
     }
     card.createDiv({
       cls: "composio-hint",
-      text: configured
-        ? summary.join(" · ")
-        : "Añade tu Project API key para cargar el catálogo y ejecutar acciones.",
+      text: urlInvalid
+        ? `${urlCheck.motivo} Corrígela en Avanzado; mientras tanto el plugin no enviará ninguna petición.`
+        : configured
+          ? summary.join(" · ")
+          : "Añade tu Project API key para cargar el catálogo y ejecutar acciones.",
     });
 
     const actions = card.createDiv({ cls: "composio-actions" });

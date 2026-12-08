@@ -2,6 +2,19 @@ interface ElectronShell {
   openExternal?: (url: string) => Promise<unknown>;
 }
 
+/** Solo se abren enlaces de autorización que sean https y de Composio. */
+export function isComposioLink(value: string): boolean {
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "https:") return false;
+    if (url.username || url.password) return false;
+    const host = url.hostname.toLowerCase();
+    return host === "composio.dev" || host.endsWith(".composio.dev");
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Abre un enlace en el navegador del sistema.
  *

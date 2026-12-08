@@ -19,7 +19,7 @@ import {
 import { ConnectModal } from "./ui/modals";
 import { errorMessage } from "./lib/errors";
 import { gzipText, gunzipText } from "./lib/gzip";
-import { openInBrowser } from "./lib/open-external";
+import { isComposioLink, openInBrowser } from "./lib/open-external";
 import { decryptSecret, encryptSecret } from "./lib/secure";
 import { TOOL_CACHE_SHAPE, compactTool } from "./lib/tool-cache";
 import { executionErrorMessage, isExecutionFailed } from "./blocks/types";
@@ -555,6 +555,11 @@ export default class ComposioToolsPlugin extends Plugin {
     const scope = this.client.accountScope;
     const link = await this.client.connectToolkit(toolkit);
     if (scope !== this.client.accountScope) throw new Error("La conexión cambió. Vuelve a intentarlo.");
+    if (!isComposioLink(link.redirect_url)) {
+      throw new Error(
+        "El enlace de conexión no es una dirección https de Composio; no se ha abierto por seguridad.",
+      );
+    }
     openInBrowser(link.redirect_url);
     return link.connected_account_id;
   }

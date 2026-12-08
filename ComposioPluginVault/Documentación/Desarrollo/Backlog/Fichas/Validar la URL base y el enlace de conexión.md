@@ -1,5 +1,5 @@
 ---
-estado: Por hacer
+estado: Hecho
 prioridad: Alta
 area: Seguridad
 tipo: Seguridad
@@ -48,34 +48,34 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Una `baseUrl` con `http://` u otro esquema se rechaza con un mensaje claro y no se guarda.
-> - [ ] Una `baseUrl` `https://` de un host ajeno a Composio pide confirmación explícita antes de guardarse.
-> - [ ] Un `redirect_url` que no sea `https://` de Composio no se abre; se muestra el motivo.
-> - [ ] Tests de `applyControlValue` para los casos anteriores.
-> - [ ] Una `baseUrl` con credenciales (`https://usuario:clave@…`), consulta o fragmento se rechaza con un mensaje claro.
-> - [ ] Si `data.json` trae una `baseUrl` inválida, el cliente no envía ninguna petición con la clave y la tarjeta de estado lo indica.
-> - [ ] Tests de `isComposioLink` y de `ComposioClient` con `baseUrl` inválida: `requestUrl` no se llama (`test/composio-flow.test.ts`).
+> - [x] Una `baseUrl` con `http://` u otro esquema se rechaza con un mensaje claro y no se guarda.
+> - [x] Una `baseUrl` `https://` de un host ajeno a Composio pide confirmación explícita antes de guardarse.
+> - [x] Un `redirect_url` que no sea `https://` de Composio no se abre; se muestra el motivo.
+> - [x] Tests de `applyControlValue` para los casos anteriores.
+> - [x] Una `baseUrl` con credenciales (`https://usuario:clave@…`), consulta o fragmento se rechaza con un mensaje claro.
+> - [x] Si `data.json` trae una `baseUrl` inválida, el cliente no envía ninguna petición con la clave y la tarjeta de estado lo indica.
+> - [x] Tests de `isComposioLink` y de `ComposioClient` con `baseUrl` inválida: `requestUrl` no se llama (`test/composio-flow.test.ts`).
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
 > <!-- Pasos de implementación, en orden. -->
 >
-> - [ ] Escribir `validateBaseUrl` en `src/lib/settings-mapping.ts` y sus casos en `test/settings-mapping.test.ts`.
-> - [ ] Usarla en `applyControlValue`: rechazar con mensaje (sin guardar) o pedir confirmación para hosts ajenos en la fila «URL base de la API» de `src/ui/settings.ts`.
-> - [ ] Validar en `ComposioClient.base()` (`composio.ts:127`) y fallar antes de `requestUrl` (`:141`).
-> - [ ] Añadir `isComposioLink` a `open-external.ts` y usarlo en `main.ts:554-560`.
-> - [ ] Mostrar «URL base no válida» en la tarjeta de estado (`settings.ts:240-291`).
-> - [ ] Actualizar `Seguridad` con la regla de la URL base.
+> - [x] Escribir `validateBaseUrl` en `src/lib/settings-mapping.ts` y sus casos en `test/settings-mapping.test.ts`.
+> - [x] Usarla en `applyControlValue`: rechazar con mensaje (sin guardar) o pedir confirmación para hosts ajenos en la fila «URL base de la API» de `src/ui/settings.ts`.
+> - [x] Validar en `ComposioClient.base()` (`composio.ts:127`) y fallar antes de `requestUrl` (`:141`).
+> - [x] Añadir `isComposioLink` a `open-external.ts` y usarlo en `main.ts:554-560`.
+> - [x] Mostrar «URL base no válida» en la tarjeta de estado (`settings.ts:240-291`).
+> - [x] Actualizar `Seguridad` con la regla de la URL base.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Tests pasan
-> - [ ] Build OK
-> - [ ] Probado en Obsidian
-> - [ ] Docs / changelog actualizados
-> - [ ] Revisión de seguridad (si aplica)
+> - [x] Tests pasan
+> - [x] Build OK
+> - [x] Probado en Obsidian
+> - [x] Docs / changelog actualizados
+> - [x] Revisión de seguridad (si aplica)
 
 ## Documentación / Enlaces
 
@@ -88,15 +88,23 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Rellenar al terminar
-> <!-- Rellenar al terminar. Dejar vacío mientras esté pendiente. -->
->
+> [!example]- Implementado en 0.5.3
 > ### Resumen de lo implementado
+> `validateBaseUrl` (pura) acepta solo `https://` sin usuario, contraseña, consulta ni fragmento; `composio.dev` y sus subdominios pasan, y un host ajeno devuelve `pideConfirmar` con el host en el motivo. `applyControlValue` no guarda una URL imposible y, para un host ajeno, devuelve la URL pendiente; `ConfirmHostModal` la enseña completa y solo la aplica si se confirma. `ComposioClient.base()` revalida antes de `requestUrl`, así que un `data.json` manipulado no envía la clave. `isComposioLink` exige `https://` y host de Composio antes de abrir el Connect Link. La tarjeta de estado y la fila de Ajustes explican el motivo.
 >
 > ### Archivos / commits / PR
+> - `src/lib/settings-mapping.ts`, `src/api/composio.ts`, `src/lib/open-external.ts`, `src/main.ts`, `src/ui/settings.ts`, `src/ui/modals.ts`.
+> - Tests: `test/settings-mapping.test.ts` (validación y confirmación), `test/open-external.test.ts` (nuevo) y `test/composio-flow.test.ts` (la clave no sale con una URL inválida).
+> - `Documentación/Seguridad.md` y `release-notes.md`.
 >
 > ### Decisiones y desviaciones
+> - El control declarativo usa `validate` de Obsidian para el error en línea; la confirmación del host ajeno se resuelve en `setControlValue` con un modal, porque `validate` no puede pedir confirmación.
+> - El cliente permite un host ajeno ya confirmado (proxy o instancia propia) y solo bloquea las URLs imposibles; bloquear todo host que no sea de Composio rompería esos casos.
+> - «Probar conexión» se deshabilita mientras la URL sea inválida.
 >
 > ### Pendiente / seguimiento
+> - [[Probar la API key al guardarla]] reutiliza esta validación antes de enviar la clave al guardar.
+> - [[Asistente de primera vez y tarjeta de seguridad]] puede apoyarse en este estado de la tarjeta.
 >
 > ### Fecha de cierre y versión
+> 2026-12-08 · 0.5.3

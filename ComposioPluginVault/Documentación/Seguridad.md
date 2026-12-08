@@ -16,6 +16,13 @@ El cifrado y qué ocurre al mover la bóveda están en la sección [Privacy and 
 - `data.json` y las cachés están ignorados por el `.gitignore` del repo.
 - Si publicas la bóveda, no subas `data.json`.
 
+## URL base de la API
+
+- Solo se aceptan direcciones `https://`, sin usuario, contraseña, consulta ni fragmento.
+- Si el host no es `composio.dev` ni un subdominio suyo, Ajustes pide confirmación con el host a la vista antes de guardarla. Úsalo solo con un proxy o una instancia propia de confianza.
+- Si `data.json` trae una URL base no válida, el plugin no envía ninguna petición con la clave y la tarjeta de estado lo indica.
+- Los enlaces de conexión solo se abren si son `https://` de `composio.dev`; si no, se muestra el motivo y no se abre nada.
+
 ## Acciones de escritura
 
 - Los bloques `value` solo usarán tools de lectura.

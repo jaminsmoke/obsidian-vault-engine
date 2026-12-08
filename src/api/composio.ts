@@ -1,4 +1,5 @@
 import { requestUrl } from "obsidian";
+import { validateBaseUrl } from "../lib/settings-mapping";
 
 /** Sube cuando cambia la forma de crear la sesión y hay que renovarla. */
 export const SESSION_VERSION = 3;
@@ -125,7 +126,13 @@ export class ComposioClient {
   }
 
   private base(): string {
-    return this.settings().baseUrl.replace(/\/+$/, "");
+    const raw = this.settings().baseUrl;
+    const check = validateBaseUrl(raw);
+    // Un host ajeno ya se confirmó en Ajustes; una URL imposible no llega a la red.
+    if (!check.ok && !check.pideConfirmar) {
+      throw new ComposioError(`La URL base de la API no es válida. ${check.motivo}`);
+    }
+    return raw.replace(/\/+$/, "");
   }
 
   private async request<T>(path: string, options: RequestOptions = {}): Promise<T> {

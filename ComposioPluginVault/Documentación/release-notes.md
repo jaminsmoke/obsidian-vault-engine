@@ -2,6 +2,12 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.3
+
+- **URL base validada**. Solo se guardan direcciones `https://` sin usuario, contraseña, consulta ni fragmento. Si el host no es de Composio, Ajustes enseña el host completo y pide confirmación antes de guardarla.
+- **El cliente no envía la clave** si `data.json` trae una URL base no válida, y la tarjeta de estado explica el motivo en lugar de decir «Plugin configurado».
+- **Enlaces de conexión comprobados**: el Connect Link solo se abre si es `https://` de `composio.dev`; si no, se muestra el motivo y no se abre nada.
+
 ## 0.5.2
 
 - **Workflows en carpetas propias**. El ejemplo de GitHub reúne `Flujo.canvas` y `Resultados.base` dentro de `Workflows/`, con su panel en `Paneles/`.

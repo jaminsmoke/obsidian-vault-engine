@@ -70,6 +70,46 @@ export class ConnectModal extends Modal {
   }
 }
 
+export class ConfirmHostModal extends Modal {
+  private confirmed = false;
+
+  constructor(
+    app: App,
+    private host: string,
+    private baseUrl: string,
+    private onConfirm: () => void,
+    private onCancel: () => void = () => {},
+  ) {
+    super(app);
+  }
+
+  onOpen(): void {
+    const { contentEl } = this;
+    contentEl.createEl("h3", { text: "URL base fuera de Composio" });
+    contentEl.createEl("p", {
+      text: `La API key se enviará a «${this.host}». Úsala solo con un proxy o una instancia propia de confianza.`,
+    });
+    contentEl.createEl("pre", { text: this.baseUrl, cls: "composio-block-result" });
+    const actions = contentEl.createDiv({ cls: "composio-actions" });
+    const cancel = actions.createEl("button", { text: "Cancelar" });
+    cancel.onclick = () => this.close();
+    const confirm = actions.createEl("button", {
+      text: "Usar esta URL",
+      cls: "mod-warning",
+    });
+    confirm.onclick = () => {
+      this.confirmed = true;
+      this.close();
+      this.onConfirm();
+    };
+  }
+
+  onClose(): void {
+    this.contentEl.empty();
+    if (!this.confirmed) this.onCancel();
+  }
+}
+
 export class ConfirmActionModal extends Modal {
   private title: string;
   private args: Record<string, unknown>;

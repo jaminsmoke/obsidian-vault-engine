@@ -20,7 +20,77 @@ export type ControlUpdate = {
   persist: boolean;
   /** La clave debe pasar por el guardado cifrado del plugin. */
   secret?: "project" | "org";
+  /** Motivo por el que el valor no se ha aplicado. */
+  error?: string;
+  /** Host ajeno a Composio que necesita confirmación antes de guardarse. */
+  confirmHost?: string;
+  /** URL ya normalizada que se aplicará si se confirma el host. */
+  pendingBaseUrl?: string;
 };
+
+export type BaseUrlCheck = {
+  ok: boolean;
+  /** Motivo del rechazo; vacío cuando la URL es correcta. */
+  motivo: string;
+  host: string;
+  /** Es una URL https válida pero de un host ajeno: pide confirmación. */
+  pideConfirmar: boolean;
+};
+
+const COMPOSIO_DOMAIN = "composio.dev";
+
+/**
+ * Comprueba el destino al que viajará la API key.
+ *
+ * Solo acepta https sin credenciales, consulta ni fragmento. Un host que no sea
+ * de Composio se puede usar (proxy o instancia propia), pero pide confirmación.
+ */
+export function validateBaseUrl(texto: string): BaseUrlCheck {
+  const raw = asText(texto).trim();
+  const reject = (motivo: string): BaseUrlCheck => ({
+    ok: false,
+    motivo,
+    host: "",
+    pideConfirmar: false,
+  });
+
+  if (!raw) return reject("La URL base no puede estar vacía.");
+
+  let url: URL;
+  try {
+    url = new URL(raw);
+  } catch {
+    return reject("La URL base no es una dirección válida.");
+  }
+  if (url.protocol !== "https:") return reject("La URL base debe empezar por https://.");
+  if (url.username || url.password) {
+    return reject("La URL base no puede incluir usuario ni contraseña.");
+  }
+  if (url.search) return reject("La URL base no puede incluir una consulta (?…).");
+  if (url.hash) return reject("La URL base no puede incluir un fragmento (#…).");
+
+  const host = url.hostname.toLowerCase();
+  if (host === COMPOSIO_DOMAIN || host.endsWith(`.${COMPOSIO_DOMAIN}`)) {
+    return { ok: true, motivo: "", host, pideConfirmar: false };
+  }
+  return {
+    ok: false,
+    motivo: `La URL base apunta a «${host}», que no es de Composio. La API key se enviará a ese servidor.`,
+    host,
+    pideConfirmar: true,
+  };
+}
+
+/** Quita espacios y barras finales de una URL base. */
+export function normalizeBaseUrl(texto: string): string {
+  return asText(texto).trim().replace(/\/+$/, "");
+}
+
+/** Aplica una URL base ya validada (y confirmada si el host es ajeno). */
+export function applyBaseUrl(settings: SettingsLike, texto: string): void {
+  settings.baseUrl = normalizeBaseUrl(texto);
+  settings.sessionId = "";
+}
 
 /** Valor inicial de un control; las claves nunca se devuelven. */
 export function readControlValue(settings: SettingsLike, key: string): unknown {
@@ -40,10 +110,16 @@ export function applyControlValue(
       return { persist: false, secret: "project" };
     case "orgApiKey":
       return { persist: false, secret: "org" };
-    case "baseUrl":
-      settings.baseUrl = asText(value).trim().replace(/\/+$/, "");
-      settings.sessionId = "";
+    case "baseUrl": {
+      const check = validateBaseUrl(asText(value));
+      if (!check.ok && !check.pideConfirmar) return { persist: false, error: check.motivo };
+      const pendingBaseUrl = normalizeBaseUrl(asText(value));
+      if (check.pideConfirmar) {
+        return { persist: false, confirmHost: check.host, pendingBaseUrl };
+      }
+      applyBaseUrl(settings, pendingBaseUrl);
       return { persist: true };
+    }
     case "userId":
       settings.userId = asText(value).trim() || "obsidian-user";
       settings.sessionId = "";

@@ -102,3 +102,27 @@ test("una bóveda nueva conecta, resuelve el catálogo, inserta y ejecuta con la
   expect(await client.execute(block.tool, block.args ?? {}, block.account)).toEqual({ data: { account: "trabajo" } });
   expect(requests.at(-1)?.args).toEqual({ tool_slug: "GMAIL_GET_PROFILE", arguments: {}, account: "trabajo" });
 });
+
+test("una URL base inválida no envía la clave a la red", async () => {
+  const settings: ComposioSettings = {
+    baseUrl: "http://composio.example.test/api/v3.1",
+    projectApiKey: "test-key",
+    projectApiKeyEncrypted: "test-key-encrypted",
+    orgApiKey: "",
+    orgApiKeyEncrypted: "",
+    projectId: "",
+    projectName: "",
+    userId: "usuario-pruebas",
+    toolkits: "",
+    sessionId: "",
+    sessionVersion: 2,
+    allowWriteActions: false,
+    blockCacheTtl: 60,
+  };
+  const client = new ComposioClient(() => settings, async () => {});
+
+  const error = await client.execute("GMAIL_GET_PROFILE", {}).catch((value: unknown) => value);
+  expect(error).toBeInstanceOf(Error);
+  expect((error as Error).message).toMatch(/https/);
+  expect(requestUrl).not.toHaveBeenCalled();
+});
