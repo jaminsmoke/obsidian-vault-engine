@@ -13,10 +13,10 @@ tags:
 ## Resumen
 
 - 124 módulos TypeScript en `src/` (sin contar tests).
-- 60 tests hermanos, 500 casos y 1 891 expectativas.
-- 60 módulos con cobertura directa.
+- 64 tests hermanos, 538 casos y 1 964 expectativas.
+- 64 módulos con cobertura directa.
 - 3 módulos con cobertura indirecta conocida.
-- 61 módulos sin test hermano; cada uno tiene una decisión anotada (exento o hueco pendiente).
+- 57 módulos sin test hermano; cada uno tiene una decisión anotada (exento o hueco pendiente).
 
 ## Cobertura directa
 
@@ -24,6 +24,8 @@ tags:
 | --- | --- |
 | `src/api/composio.ts` | `src/api/composio.test.ts` |
 | `src/frames/helpers.ts` | `src/frames/helpers.test.ts` |
+| `src/frames/load/collection.ts` | `src/frames/load/collection.test.ts` |
+| `src/frames/load/value.ts` | `src/frames/load/value.test.ts` |
 | `src/frames/render/collection.ts` | `src/frames/render/collection.test.ts` |
 | `src/frames/render/error.ts` | `src/frames/render/error.test.ts` |
 | `src/i18n/index.ts` | `src/i18n/index.test.ts` |
@@ -57,8 +59,10 @@ tags:
 | `src/payload/execution.ts` | `src/payload/execution.test.ts` |
 | `src/payload/format.ts` | `src/payload/format.test.ts` |
 | `src/payload/table.ts` | `src/payload/table.test.ts` |
+| `src/plugin/catalog-cache.ts` | `src/plugin/catalog-cache.test.ts` |
 | `src/plugin/disconnect-all.ts` | `src/plugin/disconnect-all.test.ts` |
 | `src/plugin/external-images.ts` | `src/plugin/external-images.test.ts` |
+| `src/plugin/inline-render.ts` | `src/plugin/inline-render.test.ts` |
 | `src/workflows/canvas/format.ts` | `src/workflows/canvas/format.test.ts` |
 | `src/workflows/canvas/graph.ts` | `src/workflows/canvas/graph.test.ts` |
 | `src/workflows/canvas/placement.ts` | `src/workflows/canvas/placement.test.ts` |
@@ -115,8 +119,7 @@ tags:
 - `form.ts`
 
 **`src/frames/load/`**
-- `collection.ts`
-- `value.ts`
+- (sin pendientes: `collection.ts` y `value.ts` cubiertos en P43)
 
 **`src/frames/render/`**
 - `chart.ts`
@@ -137,8 +140,6 @@ tags:
 - `index.ts` — exento: barrel de reexportaciones.
 
 **`src/plugin/`**
-- `catalog-cache.ts`
-- `inline-render.ts`
 - `settings-io.ts`
 
 **`src/ui/`**
@@ -198,19 +199,18 @@ tags:
 > [!info] Auditoría cerrada
 > Cada módulo de la capa acoplada tiene una decisión: **test hermano**, **hueco pendiente** o **exento con motivo**.
 >
-> **Con test hermano nuevo**
+> **Con test hermano**
 > - `ui/settings/helpers.ts` — badges de almacén, pistas y tamaños.
 > - `plugin/external-images.ts` — alta de hosts permitidos (`mountExternalImage` es DOM y queda exento).
 > - `plugin/disconnect-all.ts` — borrado local y corte temprano si no se puede quitar la clave.
+> - `plugin/catalog-cache.ts` y `plugin/inline-render.ts` — añadidos en P43.
+> - `frames/load/collection.ts` y `frames/load/value.ts` — añadidos en P43.
 > - `frames/render/collection.ts` — despacho a tabla, gráfico, línea de tiempo o lista.
 > - `frames/render/error.ts` — marcador de error y estado.
 >
 > **Huecos reales pendientes** (lógica probado con un frame simulado, sin Obsidian)
-> - `frames/load/collection.ts`, `frames/load/value.ts` — flujo de carga, caché y escritura bloqueada.
 > - `frames/render/chart.ts`, `fields.ts`, `list.ts`, `table.ts`, `timeline.ts`, `value.ts` — render DOM; probar la parte de datos si se extrae.
 > - `frames/form/form.ts` — formulario y validación en DOM.
-> - `plugin/catalog-cache.ts` — caché en disco; se puede probar con un adaptador simulado.
-> - `plugin/inline-render.ts` — segunda pasada sobre DOM.
 >
 > **Exentos con motivo**
 > - `ui/**` y `workflows/ui/**` — vistas, ajustes, modales y tarjetas sobre Obsidian/DOM.
@@ -224,12 +224,10 @@ tags:
 ## Huecos puros prioritarios
 
 > [!tip] Orden sugerido
-> P39 cubrió la base pura, P40 el motor y los nodos, P41 el Canvas y los workspaces y P42 la capa de UI. Los huecos que quedan son de integración con DOM/Obsidian o de carga/caché:
+> P39–P43 cubrieron la base pura, el motor, Canvas/workspaces, la capa de UI y la carga/caché. Los huecos que quedan son de render y formularios:
 >
-> - `frames/load/collection.ts`, `frames/load/value.ts`
 > - `frames/render/*` (parte de datos extraíble)
 > - `frames/form/form.ts`
-> - `plugin/catalog-cache.ts`, `plugin/inline-render.ts`
 >
 > Los adaptadores de Obsidian (`ui/`, `workflows/ui/`, `main.ts`, `plugin/settings-io`, `lib/vault-path`, `engine/controller`) quedan exentos con motivo hasta que su lógica pura se separe.
 
@@ -242,6 +240,8 @@ tags:
 > - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura del motor y los nodos|P40]] — `engine/`, `nodes/` y `storage/rows` · Hecho.
 > - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de Canvas y workspaces|P41]] — `canvas/graph`, `canvas/placement` y `workspace/package` · Hecho.
 > - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de UI y frames|P42]] — auditoría de `ui/`, `frames/`, `plugin/` y `workflows/ui/` · Hecho.
+> - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de carga y caché|P43]] — `frames/load/*`, `plugin/catalog-cache` y `plugin/inline-render` · **En curso** (tests hechos, pendiente de release).
+> - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de render y formularios|P44]] — `frames/render/*` y `frames/form/form` · **En curso**.
 
 ## Mantenimiento
 
