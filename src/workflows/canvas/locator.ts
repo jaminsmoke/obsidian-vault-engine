@@ -2,14 +2,19 @@ import { parseYaml, type Vault } from "obsidian";
 import { isRecord } from "../../blocks/helpers";
 import { isWorkflowSourceExtension, parseWorkflowDocument } from "./format";
 import { workflowSource } from "./graph";
+import { WORKSPACES_ROOT, workspaceFolderForFile } from "../workspace/format";
+import { workspaceCheck } from "../workspace/package";
 
 export type WorkflowTarget = { path: string; start: string };
 export type WorkflowEntry = WorkflowTarget & { workflow: string };
 
 async function scan(vault: Vault): Promise<WorkflowEntry[]> {
-  const files = vault.getFiles().filter(
-    (file) => isWorkflowSourceExtension(file.extension) && file.path.startsWith("Workflows/"),
-  );
+  const check = workspaceCheck(vault);
+  const files = vault.getFiles().filter((file) => {
+    if (!isWorkflowSourceExtension(file.extension)) return false;
+    if (!file.path.startsWith(`${WORKSPACES_ROOT}/`)) return false;
+    return Boolean(workspaceFolderForFile(file.path, check));
+  });
   const entries: WorkflowEntry[] = [];
   for (const file of files) {
     let data: unknown;

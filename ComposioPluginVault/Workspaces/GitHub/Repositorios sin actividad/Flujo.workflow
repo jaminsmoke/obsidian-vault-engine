@@ -1,6 +1,6 @@
 {
 	"nodes":[
-		{"id":"cabecera","type":"text","x":0,"y":0,"width":1430,"height":145,"text":"# Repositorios sin actividad\n\nEjecuta el workflow desde **Inicio**. La rama **Sí** devuelve **repositorios** y publica sus filas. Consulta la [[Workflows/GitHub/Repositorios sin actividad/Resultados.base|Base de resultados]] o el [[Paneles/Repositorios sin actividad.md|panel]]."},
+		{"id":"cabecera","type":"text","x":0,"y":0,"width":1430,"height":145,"text":"# Repositorios sin actividad\n\nEjecuta el workflow desde **Inicio**. La rama **Sí** devuelve **repositorios** y publica sus filas. Consulta la [[Workspaces/GitHub/Repositorios sin actividad/Resultados.base|Base de resultados]] o el [[Paneles/Repositorios sin actividad.md|panel]]."},
 		{"id":"inicio","type":"text","x":0,"y":235,"width":240,"height":195,"color":"6","text":"```composio-workflow\ntype: start\nid: inicio\nworkflow: github.repositorios-sin-actividad\nlabel: Inicio\ninputs:\n  dias:\n    type: number\n    default: 30\n    min: 0\n```"},
 		{"id":"consulta","type":"text","x":300,"y":235,"width":380,"height":195,"color":"5","text":"```composio-workflow\ntype: tool\nid: consulta\nlabel: Consultar GitHub\ntool: GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER\npaginate:\n  path: repositories\n  pageSize: 100\n  maxPages: 20\n```"},
 		{"id":"recorrer","type":"text","x":740,"y":235,"width":250,"height":195,"color":"5","text":"```composio-workflow\ntype: for\nid: recorrer\nlabel: Por cada repositorio\n```"},

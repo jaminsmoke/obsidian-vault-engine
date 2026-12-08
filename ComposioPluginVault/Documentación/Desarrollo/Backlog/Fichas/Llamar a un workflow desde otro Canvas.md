@@ -62,7 +62,7 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [x] Probar un Canvas que llame a [[Workflows/GitHub/Repositorios sin actividad/Flujo.workflow|Repositorios sin actividad]] y cuente los repositorios archivados de la lista recibida.
+> - [x] Probar un Canvas que llame a [[Workspaces/GitHub/Repositorios sin actividad/Flujo.workflow|Repositorios sin actividad]] y cuente los repositorios archivados de la lista recibida.
 > - [x] Señalar las llamadas circulares, por ejemplo A → B → A, antes de repetir la ejecución.
 > - [x] Compartir el límite de consultas entre el flujo principal y los llamados. Si falla un subworkflow, mostrar en qué nodo ocurrió el fallo.
 > - [x] El nodo `call` aparece en la paleta «Añadir nodo de workflow», se crea con un id único y el motor lo reconoce (`test/workflow-nodes.test.ts`, caso de la paleta).
@@ -114,7 +114,7 @@ cssclasses:
 > ### Archivos / commits / PR
 > - `src/workflows/engine/calls.ts` (nuevo), `engine/run.ts`, `engine/controller.ts`, `nodes/types.ts`, `nodes/parse.ts`, `nodes/library.ts`, `canvas/locator.ts`, `canvas/insert.ts`, `canvas/commands.ts`, `ui/appearance.ts`.
 > - Tests: `test/workflows.test.ts` (seis casos nuevos, incluido el Canvas de ejemplo) y `test/workflow-nodes.test.ts` (paleta).
-> - `Workflows en Canvas.md`, `release-notes.md` y `Workflows/GitHub/Archivados/Flujo.workflow` (ejemplo).
+> - `Workflows en Canvas.md`, `release-notes.md` y `Workspaces/GitHub/Archivados/Flujo.workflow` (ejemplo).
 >
 > ### Decisiones y desviaciones
 > - El flujo llamado no cambia de cuenta: cada `tool` usa la suya (pregunta abierta de la ficha).

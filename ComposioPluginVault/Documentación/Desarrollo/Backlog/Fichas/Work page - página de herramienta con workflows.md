@@ -21,7 +21,7 @@ cssclasses:
 # Work page: página de herramienta con workflows
 
 > [!note] Cierre 2026-12-08
-> Contenedor mínimo entregado (`.workpage` + vista + ejemplo). Formato JSON vs Markdown **sin decisión final**; sigue abierto en fichas posteriores. Presentación V1 (header/section) cerrada en [[Work page V1 - bloques de presentación]].
+> Contenedor mínimo entregado (`.workpage` + vista + ejemplo). Formato JSON vs Markdown: **dual** ([[Work page - elementos de página insertables]], 0.5.18). Presentación V1 en [[Work page V1 - bloques de presentación]]. Siguiente: [[Workspace - paquete de herramienta]].
 
 ## Contexto / Problema
 
@@ -81,7 +81,7 @@ cssclasses:
 > `.workpage`, parse/serialize, vista con tarjetas de panel, ejemplo y gemelos V1.
 >
 > ### Pendiente / seguimiento
-> Decisión Markdown vs JSON; elementos insertables → [[Work page - elementos de página insertables]]. Mejoras de `.workflow` en ítem aparte.
+> Dual Markdown/JSON cerrado en [[Work page - elementos de página insertables]]. Contenedor carpeta → [[Workspace - paquete de herramienta]]. Mejoras de `.workflow` en ítem aparte.
 >
 > ### Fecha de cierre y versión
 > 2026-12-08 · 0.5.17

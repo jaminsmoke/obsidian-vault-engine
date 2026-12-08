@@ -18,6 +18,7 @@ ComposioPluginVault/.obsidian/plugins/*/toolkits-cache.json
 ComposioPluginVault/.obsidian/plugins/*/tools-cache.json
 ComposioPluginVault/.obsidian/plugins/*/tools-cache.json.gz
 ComposioPluginVault/Workflows/**/_datos/
+ComposioPluginVault/Workspaces/**/_datos/
 
 # Configuración local de agentes
 .agents/

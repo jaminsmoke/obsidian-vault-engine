@@ -140,7 +140,7 @@ describe("parámetros de workflow", () => {
   });
 
   test("el Canvas de repositorios acepta un umbral distinto al predeterminado", async () => {
-    const path = resolve(import.meta.dir, "../ComposioPluginVault/Workflows/GitHub/Repositorios sin actividad/Flujo.workflow");
+    const path = resolve(import.meta.dir, "../ComposioPluginVault/Workspaces/GitHub/Repositorios sin actividad/Flujo.workflow");
     const graph = readWorkflowGraph(JSON.parse(readFileSync(path, "utf8")) as unknown, Bun.YAML.parse);
     const outputs = await runWorkflow(graph, "inicio", {
       now: () => Date.parse("2026-11-30T12:00:00Z"),

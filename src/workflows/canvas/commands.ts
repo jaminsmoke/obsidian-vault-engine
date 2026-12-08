@@ -87,7 +87,7 @@ async function chooseWorkflow(
 ): Promise<void> {
   const workflows = await listWorkflows(plugin.app.vault);
   if (!workflows.length) {
-    new Notice("No hay workflows con identificador. Escribe `workflow` en el nodo de inicio de otro Canvas dentro de Workflows/.");
+    new Notice("No hay workflows con identificador. Añade un workspace en Workspaces/ (con workspace.json) y escribe `workflow` en el nodo de inicio.");
     return;
   }
   new WorkflowPicker(plugin.app, "Busca el workflow que quieres llamar…", workflows.map((entry) => ({

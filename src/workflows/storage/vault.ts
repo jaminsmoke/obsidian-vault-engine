@@ -1,4 +1,6 @@
 import { TFile, TFolder, normalizePath, parseYaml, type App, type Vault } from "obsidian";
+import { WORKSPACES_ROOT } from "../workspace/format";
+import { isWorkspacePackageFolder } from "../workspace/package";
 import { manifestName, isProjectionManifest, rowFilePattern, type BaseProjection } from "./rows";
 import { publishPrepared } from "./swap";
 
@@ -38,8 +40,9 @@ export async function publishBaseRows(
 ): Promise<void> {
   const { vault, fileManager } = app;
   const parent = canvas.parent?.path;
-  if (!parent?.startsWith("Workflows/") || !/^[a-z][a-z0-9_-]*$/.test(source.output)) {
-    throw new Error("La Base se publica dentro de un paquete en Workflows/.");
+  if (!parent?.startsWith(`${WORKSPACES_ROOT}/`) || !isWorkspacePackageFolder(app.vault, parent)
+    || !/^[a-z][a-z0-9_-]*$/.test(source.output)) {
+    throw new Error(`La Base se publica dentro de un workspace en ${WORKSPACES_ROOT}/ (con workspace.json).`);
   }
   const root = normalizePath(`${parent}/_datos`);
   const output = normalizePath(`${root}/${source.output}`);

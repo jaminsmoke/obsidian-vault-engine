@@ -239,7 +239,7 @@ export class ComposioSettingTab extends PluginSettingTab {
             control: {
               type: "text",
               key: "carpetasConfiables",
-              placeholder: "Paneles, Workflows",
+              placeholder: "Paneles, Workspaces",
             },
           },
           {

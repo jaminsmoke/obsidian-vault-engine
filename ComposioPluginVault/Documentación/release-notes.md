@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.19
+
+- **Workspaces.** Los paquetes viven bajo `Workspaces/` (family opcional + carpeta con `workspace.json`). Locator y publicación de Base solo reconocen workspaces con manifiesto; los ejemplos migran desde `Workflows/`.
+
 ## 0.5.18
 
 - **Work page dual.** Un `.workpage` puede ser JSON o Markdown (detección por contenido). El gemelo Markdown pasa a `Herramienta.v1-md.workpage` y muestra también bloques `composio` de tools para comparar con el protocolo JSON.

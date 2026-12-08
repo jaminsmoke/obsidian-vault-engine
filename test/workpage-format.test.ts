@@ -16,7 +16,7 @@ import {
 
 const examplePath = resolve(
   import.meta.dir,
-  "../ComposioPluginVault/Workflows/GitHub/Repositorios sin actividad/Herramienta.workpage",
+  "../ComposioPluginVault/Workspaces/GitHub/Repositorios sin actividad/Herramienta.workpage",
 );
 
 describe("work page formato", () => {
@@ -25,7 +25,7 @@ describe("work page formato", () => {
     expect(workpageFileExtensions()).toEqual(["workpage"]);
     expect(isWorkpageExtension("workpage")).toBe(true);
     expect(isWorkpageExtension("workflow")).toBe(false);
-    expect(isWorkpagePath("Workflows/GitHub/Herramienta.workpage")).toBe(true);
+    expect(isWorkpagePath("Workspaces/GitHub/Herramienta.workpage")).toBe(true);
   });
 
   test("parsea el ejemplo de la bóveda", () => {
@@ -41,11 +41,11 @@ describe("work page formato", () => {
   test("detecta JSON vs Markdown en .workpage", () => {
     const jsonPath = resolve(
       import.meta.dir,
-      "../ComposioPluginVault/Workflows/GitHub/Repositorios sin actividad/Herramienta.v1-json.workpage",
+      "../ComposioPluginVault/Workspaces/GitHub/Repositorios sin actividad/Herramienta.v1-json.workpage",
     );
     const mdPath = resolve(
       import.meta.dir,
-      "../ComposioPluginVault/Workflows/GitHub/Repositorios sin actividad/Herramienta.v1-md.workpage",
+      "../ComposioPluginVault/Workspaces/GitHub/Repositorios sin actividad/Herramienta.v1-md.workpage",
     );
     expect(detectWorkpageKind(readFileSync(jsonPath, "utf8"))).toBe("json");
     expect(detectWorkpageKind(readFileSync(mdPath, "utf8"))).toBe("markdown");
@@ -55,7 +55,7 @@ describe("work page formato", () => {
   test("parsea el gemelo V1 con header y sections", () => {
     const path = resolve(
       import.meta.dir,
-      "../ComposioPluginVault/Workflows/GitHub/Repositorios sin actividad/Herramienta.v1-json.workpage",
+      "../ComposioPluginVault/Workspaces/GitHub/Repositorios sin actividad/Herramienta.v1-json.workpage",
     );
     const doc = parseWorkpageDocument(readFileSync(path, "utf8"));
     expect(doc.header?.banner).toBe("Documentación/Desarrollo/images/panel.png");

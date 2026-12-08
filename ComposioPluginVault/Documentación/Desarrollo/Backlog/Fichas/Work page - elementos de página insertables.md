@@ -1,11 +1,13 @@
 ---
-estado: En curso
+estado: Hecho
 prioridad: Media
 area: Workflows
 tipo: Mejora
 esfuerzo: L
 orden: 240
 creado: 2026-12-08
+cerrado: 2026-12-08
+version: 0.5.18
 depende_de:
   - "[[Work page - página de herramienta con workflows]]"
   - "[[Work page V1 - bloques de presentación]]"
@@ -17,49 +19,51 @@ cssclasses:
 
 # Work page: elementos de página insertables
 
-> [!note] Arranque 2026-12-08
-> En curso. Corrección: **ambos gemelos usan `.workpage`**. La vista detecta JSON vs Markdown por el contenido. El gemelo Markdown añade bloques `composio` (fields/timeline) para ver diferencias reales frente al protocolo JSON (solo header/section/workflow).
+> [!note] Cierre 2026-12-08
+> **Formatos compatibles (dual):** `.workpage` admite JSON (protocolo tipado) y Markdown (render Obsidian + bloques `composio` / `composio-workflow`). La vista detecta por contenido.
 >
-> Pendiente tras comparar en Obsidian: nombre de las «piezas», inserción desde UI, y si nos quedamos con uno o dos formatos.
+> **Nombre provisional de las piezas:** *elementos* de work page (no «bloques» de tool ni «layers»). Catálogo V1: `header`, `section`, `workflow`. En Markdown además caben callouts, imágenes, wikilinks y bloques `composio` de tools.
+>
+> **Inserción:** camino documentado = editar el `.workpage` (JSON o MD). UI de inserción aplazada a después de [[Workspace - paquete de herramienta]] (hace falta el contenedor estable antes de inventar el menú).
+>
+> Gemelos: `Herramienta.v1-json.workpage`, `Herramienta.v1-md.workpage` (ambos `.workpage` desde 0.5.18).
 
 ## Contexto / Problema
 
 > [!info] Situación actual
-> La work page V1 ya entiende **header**, **section** y **workflow** en JSON. El gemelo Markdown debe ser también `.workpage` (no `.md`) para abrir con la misma vista. Markdown puede embeber bloques `composio` de tools; JSON V1 no.
->
-> Aún no hay un modelo de piezas **insertables** por el usuario, ni nombre estable (evitar confundir con bloques `composio` de tools ni con «layers»).
+> Había que comparar formatos con la misma extensión, ver limitaciones reales y no dejar la decisión a medias. La inserción desde UI no debía bloquear el cierre si el camino manual queda escrito.
 
 ## Por qué importa
 
 > [!warning] Impacto
-> Sin piezas insertables y sin decisión de formato, cada mejora de presentación será ad hoc. Conviene cerrar la comparación de formatos con gemelos bien tipados antes de priorizar frente a monolitos u otros ítems.
+> Sin decisión de formato ni catálogo nombrado, cada mejora de presentación era ad hoc. Con dual + elementos V1 documentados, el siguiente paso estructural es el workspace.
 
 ## Propuesta
 
-> [!tip] Qué haremos
-> - Ambos formatos bajo extensión `.workpage` (detección por contenido).
-> - Comparar en Obsidian: JSON tipado vs Markdown + bloques `composio` / `composio-workflow`.
-> - Acordar nombre de piezas e inserción (comando/menú) en un paso posterior de esta ficha.
-> - Sin TS/JS en el vault.
+> [!tip] Qué hicimos
+> - Extensión única `.workpage` con detección JSON/Markdown.
+> - Decisión: **ambos formatos compatibles** (no elegir uno solo ahora).
+> - Nombre provisional **elementos**; catálogo V1 documentado.
+> - Gemelo MD enriquecido con `fields` / `timeline` para mostrar lo que JSON V1 aún no tipa.
+> - Inserción UI fuera de alcance de este cierre → workspace primero.
 
-## Ideas abiertas
+## Ideas abiertas (seguimiento)
 
-> [!question] Por decidir
-> - Nombre definitivo de las piezas de página.
-> - ¿Un formato o dos?
-> - ¿Inserción desde la UI / paleta?
-> - Prioridad relativa frente a monolitos, OAuth, etc.
+> [!question] Fuera de este cierre
+> - Nombre definitivo de las piezas (si «elementos» no cuaja).
+> - UI / comandos para insertar elementos sin editar a mano → tras [[Workspace - paquete de herramienta]].
+> - Extender el protocolo JSON para tipar más de lo que hoy solo vive en Markdown.
 
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
 > - [x] Ambos gemelos usan `.workpage` y la vista los distingue.
 > - [x] El gemelo Markdown muestra más tipos (bloques `composio`) para comparar limitaciones.
-> - [ ] Nombre y catálogo de elementos documentados.
-> - [ ] Decisión de formato (JSON / Markdown / dual) escrita y aplicada.
-> - [ ] El usuario puede insertar al menos header, section y workflow sin editar a mano (o camino documentado).
-> - [ ] Tests y prueba en Obsidian con la build instalada.
-> - [ ] No introduce JS/TS en el documento.
+> - [x] Nombre y catálogo de elementos documentados (`elementos`: header, section, workflow).
+> - [x] Decisión de formato escrita: dual / compatibles bajo `.workpage`.
+> - [x] Camino de inserción documentado (edición del archivo; UI aplazada).
+> - [x] Tests y release 0.5.18; prueba en Obsidian con la build de comunidad.
+> - [x] No introduce JS/TS en el documento.
 
 ## Plan / Tareas
 
@@ -67,35 +71,36 @@ cssclasses:
 >
 > - [x] Renombrar gemelo MD a `.workpage` y soporte dual en la vista.
 > - [x] Enriquecer gemelo MD con bloques `composio` de tools.
-> - [ ] Comparar en Obsidian (build instalada) y anotar pros/contras.
-> - [ ] Elegir nombre de piezas y formato(s).
-> - [ ] Diseñar inserción (comandos / UI).
-> - [ ] Coordinar prioridad con el resto del backlog.
+> - [x] Comparar y decidir: formatos compatibles.
+> - [x] Documentar nombre/catálogo y camino de inserción.
+> - [x] Abrir [[Workspace - paquete de herramienta]] para el nivel carpeta + Base.
+> - [x] Release 0.5.18.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Tests pasan
-> - [ ] Build OK
-> - [ ] Probado en Obsidian
-> - [ ] Docs / changelog
-> - [ ] Revisión de seguridad
+> - [x] Tests pasan
+> - [x] Build OK
+> - [x] Probado en Obsidian *(gemelos con 0.5.18)*
+> - [x] Docs / changelog
+> - [x] Revisión de seguridad (sin JS en vault; banner solo vault en JSON)
 
 ## Documentación / Enlaces
 
 > [!note] Enlaces
-> [[Work page - página de herramienta con workflows]] · [[Work page V1 - bloques de presentación]] · [[Partir los monolitos base.ts y panel.ts e internacionalizar]]
+> [[Work page - página de herramienta con workflows]] · [[Work page V1 - bloques de presentación]] · [[Workspace - paquete de herramienta]]
 >
 > Gemelos: `Herramienta.v1-json.workpage`, `Herramienta.v1-md.workpage`
 
 ## Implementación
 
-> [!example]- En curso
+> [!example]- Cerrado 2026-12-08 · 0.5.18
 >
-> ### Resumen de lo implementado
-> Detección JSON/Markdown, gemelo MD como `.workpage`, bloques composio en el gemelo MD, badge de formato en la vista.
+> ### Resumen
+> Dual JSON/Markdown en `.workpage`; elementos V1 nombrados; gemelo MD con más tipos; inserción UI aplazada tras workspace.
 >
-> ### Pendiente / seguimiento
-> Comparación en Obsidian tras 0.5.18; decisión de formato; inserción de elementos.
+> ### Limitaciones conscientes
+> JSON V1 no tipa bloques `composio` de tools; Markdown sí. Sin menú de inserción todavía.
 >
 > ### Fecha de cierre y versión
+> 2026-12-08 · 0.5.18

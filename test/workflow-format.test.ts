@@ -17,7 +17,7 @@ import { readWorkflowGraph, type WorkflowGraph } from "../src/workflows/canvas/g
 
 const workflowPath = resolve(
   import.meta.dir,
-  "../ComposioPluginVault/Workflows/GitHub/Repositorios sin actividad/Flujo.workflow",
+  "../ComposioPluginVault/Workspaces/GitHub/Repositorios sin actividad/Flujo.workflow",
 );
 
 const nativeCanvasPath = resolve(
@@ -25,7 +25,7 @@ const nativeCanvasPath = resolve(
   "../ComposioPluginVault/Documentación/Desarrollo/Bloques/Revisión de bloques.canvas",
 );
 
-const workflowsRoot = resolve(import.meta.dir, "../ComposioPluginVault/Workflows");
+const workflowsRoot = resolve(import.meta.dir, "../ComposioPluginVault/Workspaces");
 
 function edgeKeys(graph: WorkflowGraph): string[] {
   const keys: string[] = [];
@@ -61,8 +61,8 @@ describe("extensiones de archivo de workflow", () => {
     expect(isWorkflowSourceExtension("workflow")).toBe(true);
     expect(isWorkflowSourceExtension("canvas")).toBe(true);
     expect(isWorkflowSourceExtension("md")).toBe(false);
-    expect(isWorkflowPath("Workflows/GitHub/Flujo.workflow")).toBe(true);
-    expect(isCanvasPath("Workflows/GitHub/Flujo.canvas")).toBe(true);
+    expect(isWorkflowPath("Workspaces/GitHub/Flujo.workflow")).toBe(true);
+    expect(isCanvasPath("Workspaces/GitHub/Flujo.canvas")).toBe(true);
     expect(isWorkflowSourcePath("a.WORKFLOW")).toBe(true);
     expect(isWorkflowSourcePath("a.md")).toBe(false);
   });

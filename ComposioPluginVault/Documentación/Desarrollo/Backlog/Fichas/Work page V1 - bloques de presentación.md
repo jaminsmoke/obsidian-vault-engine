@@ -19,9 +19,9 @@ cssclasses:
 # Work page V1: bloques de presentación
 
 > [!note] Cierre 2026-12-08
-> Catálogo V1 entregado: **header**, **section**, **workflow**. Gemelos JSON y Markdown creados para comparar. **No se elige formato final** aquí: Markdown permite más tipos nativos de Obsidian; JSON tipa el protocolo del plugin. Seguimiento: [[Work page - elementos de página insertables]].
+> Catálogo V1 entregado: **header**, **section**, **workflow**. Gemelos JSON y Markdown creados para comparar. Decisión de formato y nombre de piezas: [[Work page - elementos de página insertables]] (dual bajo `.workpage`; nombre provisional *elementos*). Siguiente nivel de carpeta: [[Workspace - paquete de herramienta]].
 >
-> Nota de lenguaje: «bloques» de work page ≠ bloques `composio` de herramientas. El nombre de las piezas de página queda por acordar (evitar «layers»).
+> Nota de lenguaje: «elementos» de work page ≠ bloques `composio` de herramientas (evitar «layers»).
 
 ## Contexto / Problema
 
@@ -37,8 +37,8 @@ cssclasses:
 
 > [!tip] Qué hicimos
 > - V1: header (banner vault), section (texto), workflow (ref).
-> - Gemelos: `Herramienta.v1-json.workpage` y `Herramienta.v1-md.md`.
-> - Formato único vs dual: **aplazado**.
+> - Gemelos: `Herramienta.v1-json.workpage` y `Herramienta.v1-md.workpage` (extensión unificada en 0.5.18).
+> - Formato único vs dual: resuelto después como **dual** en la ficha de elementos.
 
 ## Criterios de aceptación
 
@@ -74,7 +74,7 @@ cssclasses:
 > [!note] Enlaces
 > [[Work page - página de herramienta con workflows]] · [[Work page - elementos de página insertables]]
 >
-> - `Herramienta.v1-json.workpage` · `Herramienta.v1-md.md`
+> - `Herramienta.v1-json.workpage` · `Herramienta.v1-md.workpage`
 
 ## Implementación
 
