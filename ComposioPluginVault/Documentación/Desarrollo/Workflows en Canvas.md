@@ -1,6 +1,6 @@
 # Workflows en Canvas
 
-Los workflows del plugin viven en archivos **`.workflow`** (JSON con la misma estructura de nodos y aristas que un Canvas). Cada nodo es una tarjeta de texto con un bloque `composio-workflow`. Edita la tarjeta para cambiar su YAML. Une las tarjetas con flechas en la dirección en que deben viajar los datos. Cada nodo tiene un `id` único y puede tener un `label` para mostrar en la tarjeta. Los Canvas nativos de Obsidian (`.canvas`) que no son workflows del plugin no se tocan.
+Los workflows del plugin viven en archivos **`.workflow`** (JSON con la misma estructura de nodos y aristas que un Canvas). Obsidian los abre con la **vista Canvas nativa**, así que editas tarjetas y flechas igual que en un `.canvas`. Cada nodo es una tarjeta de texto con un bloque `composio-workflow`. Edita la tarjeta para cambiar su YAML. Une las tarjetas con flechas en la dirección en que deben viajar los datos. Cada nodo tiene un `id` único y puede tener un `label` para mostrar en la tarjeta. Los Canvas nativos de Obsidian (`.canvas`) que no son workflows del plugin no se tocan.
 
 Haz **clic derecho en una zona vacía del Canvas → Añadir nodo de workflow** y elige un nodo por nombre o categoría. El nodo aparece en el punto del clic, con un ID único. Desde la paleta de comandos, **Añadir nodo de workflow** busca un hueco cerca del centro. Al elegir una herramienta se abre un selector con las herramientas de lectura del catálogo, y al elegir **Llamar workflow** otro con los workflows que declaran un identificador en `Workflows/`.
 

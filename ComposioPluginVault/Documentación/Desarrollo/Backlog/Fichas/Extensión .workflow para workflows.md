@@ -7,7 +7,7 @@ esfuerzo: L
 orden: 210
 creado: 2026-12-08
 cerrado: 2026-12-08
-version: 0.5.14
+version: 0.5.15
 depende_de:
   - "[[Llamar a un workflow desde otro Canvas]]"
   - "[[Parametrizar workflows desde las notas]]"
@@ -26,6 +26,8 @@ cssclasses:
 > **Avance 2026-12-08 (paso inicial):** extensión registrada (`WorkflowFileView` + `registerExtensions`), `format.ts` con parse/serialize, locator/controller/inspector/card leen `.workflow` y `.canvas`, tests en `test/workflow-format.test.ts`.
 >
 > **Cierre 2026-12-08:** migración de los 2 flujos en `Workflows/` a `.workflow`; el Canvas nativo `Revisión de bloques.canvas` no se tocó.
+>
+> **Corrección 0.5.15:** `.workflow` se registra con la vista nativa `canvas` (deja de abrirse como textarea). Comprobar siempre con la build instalada desde complementos comunitarios.
 
 ## Contexto / Problema
 
@@ -60,7 +62,7 @@ cssclasses:
 ## Ideas abiertas
 
 > [!question] Por decidir
-> - ¿El editor de la primera versión reutiliza la vista Canvas nativa sobre un archivo temporal / puente, o hay vista propia desde el día uno? → **Vista propia mínima** (`WorkflowFileView` textarea JSON); editor visual Canvas nativo queda para una fase posterior.
+> - ¿El editor de la primera versión reutiliza la vista Canvas nativa sobre un archivo temporal / puente, o hay vista propia desde el día uno? → **Vista Canvas nativa** (`registerExtensions(["workflow"], "canvas")` en 0.5.15). El textarea provisional de 0.5.14 no servía.
 > - ¿El JSON de `.workflow` es idéntico al de Canvas o se simplifica (sin grupos, sin color de Obsidian, etc.)? → **Idéntico** + `composioWorkflowVersion`.
 > - ¿`locateWorkflow` busca solo `.workflow`, o un periodo de compatibilidad lee también `.canvas` en `Workflows/`? → **Compatibilidad**: ambas extensiones en `Workflows/`.
 > - ¿La migración es automática al cargar el plugin o un comando «Migrar workflows»? → **Migración en repo** de los ejemplos; sin comando de runtime.
@@ -92,7 +94,7 @@ cssclasses:
 > [!success] Antes de cerrar
 > - [x] Tests pasan
 > - [x] Build OK
-> - [ ] Probado en Obsidian *(verificación automática de parse/ejecución; UI visual pendiente de uso diario)*
+> - [x] Probado en Obsidian *(con 0.5.14 instalada desde complementos comunitarios: los `.workflow` se ven y abren bien; con la build anterior el árbol no reflejaba el registro de la extensión)*
 > - [x] Docs / changelog actualizados
 > - [x] Revisión de seguridad (si aplica) *(sin cambios de secretos ni superficie de red)*
 
@@ -109,7 +111,7 @@ cssclasses:
 > [!example]- Cerrado 2026-12-08 · 0.5.14
 >
 > ### Resumen de lo implementado
-> Extensión `.workflow` registrada, parser/serializador compartido con Canvas, lectura en locator/controller/inspector/card, vista mínima, migración de 2 flujos de ejemplo y docs.
+> Extensión `.workflow` registrada, parser/serializador compartido con Canvas, lectura en locator/controller/inspector/card, apertura con vista Canvas nativa (0.5.15), migración de 2 flujos de ejemplo y docs.
 >
 > ### Migración
 > - `Workflows/GitHub/Archivados/Flujo.canvas` → `Flujo.workflow`
@@ -117,16 +119,16 @@ cssclasses:
 > - No tocado: `Documentación/Desarrollo/Bloques/Revisión de bloques.canvas`
 >
 > ### Archivos / commits / PR
-> - `src/workflows/canvas/format.ts`, `src/workflows/ui/file-view.ts`
-> - `locator.ts`, `controller.ts`, `inspector.ts`, `card.ts`, `config.ts`, `main.ts`, `styles.css`
+> - `src/workflows/canvas/format.ts`
+> - `locator.ts`, `controller.ts`, `inspector.ts`, `card.ts`, `config.ts`, `main.ts`
 > - Tests `test/workflow-format.test.ts` (+ rutas en `workflows` / `workflow-inputs`)
-> - Release 0.5.14
+> - Release 0.5.14 (formato/migración) · 0.5.15 (render Canvas nativo)
 >
 > ### Decisiones y desviaciones
-> JSON idéntico al Canvas + `composioWorkflowVersion`. Locator acepta `.workflow` y `.canvas` en `Workflows/`. Editor propio aún es textarea JSON.
+> JSON idéntico al Canvas + `composioWorkflowVersion`. Locator acepta `.workflow` y `.canvas` en `Workflows/`. Editor: vista nativa `canvas` (el textarea de 0.5.14 se retiró).
 >
 > ### Pendiente / seguimiento
 > Work page; editor visual (Canvas embebido o propio); creación guiada de workflows nuevos.
 >
 > ### Fecha de cierre y versión
-> 2026-12-08 · 0.5.14
+> 2026-12-08 · 0.5.15 (render Canvas; migración en 0.5.14)

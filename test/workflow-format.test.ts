@@ -10,6 +10,7 @@ import {
   isWorkflowSourcePath,
   parseWorkflowDocument,
   serializeWorkflowDocument,
+  workflowFileExtensions,
   type WorkflowDocument,
 } from "../src/workflows/canvas/format";
 import { readWorkflowGraph, type WorkflowGraph } from "../src/workflows/canvas/graph";
@@ -56,6 +57,7 @@ function walk(dir: string, out: string[] = []): string[] {
 describe("extensiones de archivo de workflow", () => {
   test("reconoce .workflow y .canvas", () => {
     expect(WORKFLOW_FILE_EXTENSION).toBe("workflow");
+    expect(workflowFileExtensions()).toEqual(["workflow"]);
     expect(isWorkflowSourceExtension("workflow")).toBe(true);
     expect(isWorkflowSourceExtension("canvas")).toBe(true);
     expect(isWorkflowSourceExtension("md")).toBe(false);

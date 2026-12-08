@@ -80,7 +80,7 @@ export class WorkflowInspectorView extends ItemView {
 
   private activePath(): string | undefined {
     const file = this.app.workspace.getActiveFile();
-    return file?.extension === "canvas" ? file.path : undefined;
+    return file && isWorkflowSourceExtension(file.extension) ? file.path : undefined;
   }
 
   private async loadGraph(path: string): Promise<void> {

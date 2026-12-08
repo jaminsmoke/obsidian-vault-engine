@@ -41,10 +41,9 @@ import { WorkflowController } from "./workflows/engine/controller";
 import { WorkflowCard } from "./workflows/ui/card";
 import { INSPECTOR_VIEW_TYPE, WorkflowInspectorView } from "./workflows/ui/inspector";
 import {
-  WORKFLOW_VIEW_TYPE,
-  WorkflowFileView,
+  isWorkflowSourceExtension,
   workflowFileExtensions,
-} from "./workflows/ui/file-view";
+} from "./workflows/canvas/format";
 import { ComposioView, VIEW_TYPE } from "./ui/panel";
 import { ComposioSettingTab } from "./ui/settings";
 
@@ -113,8 +112,9 @@ export default class ComposioToolsPlugin extends Plugin {
 
     this.registerView(VIEW_TYPE, (leaf) => new ComposioView(leaf, this));
     this.registerView(INSPECTOR_VIEW_TYPE, (leaf) => new WorkflowInspectorView(leaf, this));
-    this.registerView(WORKFLOW_VIEW_TYPE, (leaf) => new WorkflowFileView(leaf));
-    this.registerExtensions(workflowFileExtensions(), WORKFLOW_VIEW_TYPE);
+    // Misma estructura JSON que Canvas: la vista nativa pinta nodos/aristas.
+    // Una vista propia (sin textarea) puede sustituir esto más adelante.
+    this.registerExtensions(workflowFileExtensions(), "canvas");
     this.addSettingTab(new ComposioSettingTab(this.app, this));
 
     this.registerMarkdownCodeBlockProcessor("composio", (source, el, ctx) => {
@@ -191,7 +191,7 @@ export default class ComposioToolsPlugin extends Plugin {
       name: "Inspeccionar el workflow del Canvas activo",
       checkCallback: (checking) => {
         const file = this.app.workspace.getActiveFile();
-        if (!file || file.extension !== "canvas") return false;
+        if (!file || !isWorkflowSourceExtension(file.extension)) return false;
         if (!checking) void this.inspectWorkflow(file.path);
         return true;
       },
@@ -363,7 +363,7 @@ export default class ComposioToolsPlugin extends Plugin {
 
   async inspectWorkflow(path?: string, nodeId?: string): Promise<void> {
     const file = this.app.workspace.getActiveFile();
-    const target = path ?? (file?.extension === "canvas" ? file.path : undefined);
+    const target = path ?? (file && isWorkflowSourceExtension(file.extension) ? file.path : undefined);
     let leaf: WorkspaceLeaf | undefined = this.app.workspace.getLeavesOfType(INSPECTOR_VIEW_TYPE)[0];
     if (!leaf) {
       const right = this.app.workspace.getRightLeaf(false);

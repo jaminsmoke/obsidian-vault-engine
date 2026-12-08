@@ -33,6 +33,11 @@ export function isWorkflowSourceExtension(extension: string): boolean {
   return isWorkflowExtension(extension) || isCanvasExtension(extension);
 }
 
+/** Extensiones registradas en el plugin (sin el punto), abiertas con la vista Canvas. */
+export function workflowFileExtensions(): string[] {
+  return [WORKFLOW_FILE_EXTENSION];
+}
+
 export function isWorkflowPath(path: string): boolean {
   return path.toLowerCase().endsWith(`.${WORKFLOW_FILE_EXTENSION}`);
 }

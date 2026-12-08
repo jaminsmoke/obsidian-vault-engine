@@ -2,10 +2,14 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.15
+
+- **`.workflow` se abre como Canvas.** La extensión se registra con la vista nativa `canvas` (mismo JSON de nodos y aristas), así que el grafo se ve y edita como antes. Se elimina el editor textarea provisional.
+
 ## 0.5.14
 
 - **Extensión `.workflow`.** Los workflows del plugin usan un archivo propio con la misma estructura JSON de nodos y aristas que Canvas, más `composioWorkflowVersion`.
-- **Registro en el plugin**: vista `WorkflowFileView` y `registerExtensions`; `locateWorkflow`, paneles e inspector leen `.workflow` (y siguen aceptando `.canvas` en `Workflows/`).
+- **Registro en el plugin**: `registerExtensions` + lectura en locator/paneles/inspector (también `.canvas` en `Workflows/`).
 - **Migración de ejemplos**: `Archivados/Flujo` y `Repositorios sin actividad/Flujo` pasan a `.workflow`. El Canvas nativo `Revisión de bloques.canvas` no se toca.
 - Documentado en `Workflows en Canvas` y paneles.
 
