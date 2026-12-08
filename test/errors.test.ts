@@ -38,6 +38,23 @@ describe("explainComposioError", () => {
     expect(explainComposioError(new Error("fetch failed"))).toMatch(/conectar/);
   });
 
+  test("400 de toolkit bloqueado nombra el toolkit", () => {
+    const error = Object.assign(
+      new Error("[Session Restriction] Toolkit 'gmail' is not allowed for this session."),
+      { status: 400 },
+    );
+    expect(explainComposioError(error)).toContain("gmail");
+    expect(explainComposioError(error)).toMatch(/Toolkits permitidos/);
+  });
+
+  test("400 de tag bloqueado remite a la escritura", () => {
+    const error = Object.assign(
+      new Error("[Session Restriction] Tool 'X' is blocked for this session (disabled tags: destructiveHint)."),
+      { status: 400 },
+    );
+    expect(explainComposioError(error)).toMatch(/escritura/);
+  });
+
   test("otros códigos conservan el detalle", () => {
     expect(explainComposioError(withStatus(418))).toContain("418");
     expect(explainComposioError(withStatus(418))).toContain("detalle del servidor");

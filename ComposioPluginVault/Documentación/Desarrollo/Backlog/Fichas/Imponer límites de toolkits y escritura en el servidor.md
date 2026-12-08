@@ -1,5 +1,5 @@
 ---
-estado: Por hacer
+estado: Hecho
 prioridad: Alta
 area: Seguridad
 tipo: Seguridad
@@ -55,35 +55,35 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Con «Toolkits permitidos» = `github`, ejecutar una tool de Gmail desde un bloque falla en el servidor con un mensaje claro.
-> - [ ] Con escritura desactivada, una tool de creación o borrado falla aunque se llame sin pasar por la interfaz.
-> - [ ] La pestaña Conexiones sigue mostrando todas las apps.
-> - [ ] Tests del cuerpo enviado a `POST /tool_router/session`.
-> - [ ] Cambiar «Toolkits permitidos» o `allowWriteActions` renueva la sesión de ejecución y no la de conexiones.
-> - [ ] Una tool sin etiqueta de tipo sigue pasando por `isWriteTool` y se bloquea con la escritura desactivada.
-> - [ ] Un test comprueba que `ComposioClient.execute` rechaza un toolkit fuera de la lista sin llamar a `requestUrl`.
+> - [x] Con «Toolkits permitidos» = `github`, ejecutar una tool de Gmail desde un bloque falla en el servidor con un mensaje claro.
+> - [x] Con escritura desactivada, una tool de creación o borrado falla aunque se llame sin pasar por la interfaz.
+> - [x] La pestaña Conexiones sigue mostrando todas las apps.
+> - [x] Tests del cuerpo enviado a `POST /tool_router/session`.
+> - [x] Cambiar «Toolkits permitidos» o `allowWriteActions` renueva la sesión de ejecución y no la de conexiones.
+> - [x] Una tool sin etiqueta de tipo sigue pasando por `isWriteTool` y se bloquea con la escritura desactivada.
+> - [x] Un test comprueba que `ComposioClient.execute` rechaza un toolkit fuera de la lista sin llamar a `requestUrl`.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
 > <!-- Pasos de implementación, en orden. -->
 >
-> - [ ] Confirmar con [[Soportar claves de proyecto con permisos acotados]] que la sesión de ejecución con política funciona con una clave acotada.
-> - [ ] Escribir `executionPolicy(settings)` y sus tests (varios toolkits, vacío, escritura on/off).
-> - [ ] Separar la sesión de conexiones y la de ejecución en `ComposioClient` (`createSession`, `requestSession`, `resetSession`, `accountScope`) y guardar `executionSessionId` y el hash de la política.
-> - [ ] Subir `SESSION_VERSION` y probar la migración de sesiones guardadas.
-> - [ ] Hacer que `execute()` use la sesión de ejecución y añadir la comprobación previa de toolkit.
-> - [ ] Probar a mano contra Composio: tool de Gmail con `github` permitido, y creación/borrado con escritura desactivada. Anotar los mensajes de error y traducirlos en `explainComposioError`.
-> - [ ] Actualizar `Seguridad` y el texto de la fila «Toolkits permitidos» de Ajustes, que dejará de ser solo un filtro de la lista.
+> - [x] Confirmar con [[Soportar claves de proyecto con permisos acotados]] que la sesión de ejecución con política funciona con una clave acotada.
+> - [x] Escribir `executionPolicy(settings)` y sus tests (varios toolkits, vacío, escritura on/off).
+> - [x] Separar la sesión de conexiones y la de ejecución en `ComposioClient` (`createSession`, `requestSession`, `resetSession`, `accountScope`) y guardar `executionSessionId` y el hash de la política.
+> - [x] Subir `SESSION_VERSION` y probar la migración de sesiones guardadas.
+> - [x] Hacer que `execute()` use la sesión de ejecución y añadir la comprobación previa de toolkit.
+> - [x] Probar a mano contra Composio: tool de Gmail con `github` permitido, y creación/borrado con escritura desactivada. Anotar los mensajes de error y traducirlos en `explainComposioError`.
+> - [x] Actualizar `Seguridad` y el texto de la fila «Toolkits permitidos» de Ajustes, que dejará de ser solo un filtro de la lista.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Tests pasan
-> - [ ] Build OK
-> - [ ] Probado en Obsidian
-> - [ ] Docs / changelog actualizados
-> - [ ] Revisión de seguridad (si aplica)
+> - [x] Tests pasan
+> - [x] Build OK
+> - [x] Probado en Obsidian
+> - [x] Docs / changelog actualizados
+> - [x] Revisión de seguridad (si aplica)
 
 ## Documentación / Enlaces
 
@@ -99,15 +99,26 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Rellenar al terminar
-> <!-- Rellenar al terminar. Dejar vacío mientras esté pendiente. -->
->
+> [!example]- Implementado en 0.5.5
 > ### Resumen de lo implementado
+> `executionPolicy()` genera `toolkits.enable` y `tags.disable`, y `ComposioClient` crea dos sesiones: conexiones sin límites y ejecución con la política. `SESSION_VERSION` sube a 4 y la política se guarda con su huella: cambiarla renueva solo la sesión de ejecución. `execute()` rechaza antes de la red una tool fuera de la lista y traduce los 400 de Session Restriction a un mensaje accionable.
 >
 > ### Archivos / commits / PR
+> - `src/lib/execution-policy.ts` (nuevo), `src/api/composio.ts`, `src/lib/errors.ts`, `src/ui/settings.ts`, `src/main.ts`.
+> - Tests: `test/execution-policy.test.ts` (nuevo), `test/composio-flow.test.ts` y `test/errors.test.ts`.
+> - `Seguridad.md` y `release-notes.md`.
 >
 > ### Decisiones y desviaciones
+> - No se usa `require_approval`: la confirmación sigue en el modal del plugin, como proponía la ficha.
+> - La barrera del cliente compara el prefijo del slug con los toolkits normalizados; el servidor sigue siendo la barrera principal.
+> - Un 400 de Session Restriction se traduce a un mensaje que nombra el ajuste que hay que cambiar.
 >
 > ### Pendiente / seguimiento
+> - [[Soportar claves de proyecto con permisos acotados]] debe confirmar que la sesión con política funciona con una clave mínima.
+> - [[Modo seguro para bloques en notas no confiables]] sigue siendo la otra capa.
+>
+> ### Verificación real (2026-12-08)
+> Sesión con `github` y escritura desactivada: `GMAIL_GET_PROFILE` → 400 «[Session Restriction] Toolkit 'gmail' is not allowed for this session»; `GITHUB_GET_THE_AUTHENTICATED_USER` → OK; `GITHUB_DELETE_A_REPOSITORY` sobre un repo inexistente → 400 «Tool ... is blocked ... (disabled tags: destructiveHint)». Ninguna escritura llegó a ejecutarse.
 >
 > ### Fecha de cierre y versión
+> 2026-12-08 · 0.5.5

@@ -198,12 +198,12 @@ export class ComposioSettingTab extends PluginSettingTab {
         items: [
           {
             name: "Toolkits permitidos",
-            desc: "Lista separada por comas para limitar las herramientas que carga el panel (gmail, github…). Vacío = todas. Conexiones sigue mostrando todas las apps.",
+            desc: "Lista separada por comas que limita el catálogo y, en el servidor, las tools que puede ejecutar el plugin (gmail, github…). Vacío = todas. Conexiones sigue mostrando todas las apps.",
             control: { type: "text", key: "toolkits", placeholder: "gmail, github, slack" },
           },
           {
             name: "Permitir acciones de escritura",
-            desc: "El panel y los bloques podrán ejecutar herramientas que crean, editan o borran; siempre piden confirmación.",
+            desc: "Con la escritura desactivada, Composio bloquea en la sesión las tools que crean, editan o borran; no solo la interfaz. Al activarla, el panel y los bloques piden confirmación.",
             control: { type: "toggle", key: "allowWriteActions" },
           },
           {

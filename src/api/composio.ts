@@ -1,8 +1,18 @@
 import { requestUrl } from "obsidian";
+import { explainComposioError, httpStatus } from "../lib/errors";
+import {
+  executionPolicy,
+  isToolkitAllowed,
+  policyFingerprint,
+  type ExecutionPolicy,
+} from "../lib/execution-policy";
 import { validateBaseUrl } from "../lib/settings-mapping";
 
 /** Sube cuando cambia la forma de crear la sesión y hay que renovarla. */
-export const SESSION_VERSION = 3;
+export const SESSION_VERSION = 4;
+
+/** Conexiones usa una sesión sin límites; ejecución, la sesión con política. */
+export type SessionKind = "connections" | "execution";
 
 export interface ComposioSettings {
   baseUrl: string;
@@ -15,6 +25,8 @@ export interface ComposioSettings {
   userId: string;
   toolkits: string;
   sessionId: string;
+  executionSessionId: string;
+  executionPolicyHash: string;
   sessionVersion: number;
   allowWriteActions: boolean;
   blockCacheTtl: number;
@@ -105,7 +117,10 @@ type RequestOptions = {
 };
 
 export class ComposioClient {
-  private sessionRequest?: { scope: string; promise: Promise<string> };
+  private sessionRequests = new Map<
+    SessionKind,
+    { scope: string; policy: string; promise: Promise<string> }
+  >();
 
   constructor(
     private getSettings: () => ComposioSettings,
@@ -206,35 +221,58 @@ export class ComposioClient {
     return data.data ?? [];
   }
 
-  async createSession(force = false): Promise<string> {
+  async createSession(force = false, kind: SessionKind = "connections"): Promise<string> {
     const settings = this.settings();
     if (settings.sessionVersion < SESSION_VERSION) {
       settings.sessionId = "";
+      settings.executionSessionId = "";
+      settings.executionPolicyHash = "";
       settings.sessionVersion = SESSION_VERSION;
     }
-    if (!force && settings.sessionId) return settings.sessionId;
+
+    const policy = kind === "execution" ? executionPolicy(settings) : null;
+    const fingerprint = policy ? policyFingerprint(policy) : "";
+    if (kind === "execution" && settings.executionPolicyHash !== fingerprint) {
+      settings.executionSessionId = "";
+      settings.executionPolicyHash = fingerprint;
+      force = true;
+    }
+
+    const stored = kind === "execution" ? settings.executionSessionId : settings.sessionId;
+    if (!force && stored) return stored;
     if (!settings.projectApiKey.trim()) {
       throw new ComposioError("Configura la Project API key en los ajustes del plugin.");
     }
 
-    // Sin allowlist en la sesión: así Conexiones puede listar todas las apps,
-    // mientras que listTools sigue filtrando por los toolkits permitidos.
+    // Conexiones se crea sin allowlist para listar todas las apps; la de
+    // ejecución lleva la política de toolkits y de escritura.
     const scope = this.accountScope;
-    if (this.sessionRequest?.scope === scope) return this.sessionRequest.promise;
-    const promise = this.requestSession(settings, scope);
-    this.sessionRequest = { scope, promise };
+    const cached = this.sessionRequests.get(kind);
+    if (cached && cached.scope === scope && cached.policy === fingerprint) {
+      return cached.promise;
+    }
+    const promise = this.requestSession(settings, scope, kind, policy);
+    this.sessionRequests.set(kind, { scope, policy: fingerprint, promise });
     try {
       return await promise;
     } finally {
-      if (this.sessionRequest?.promise === promise) this.sessionRequest = undefined;
+      if (this.sessionRequests.get(kind)?.promise === promise) {
+        this.sessionRequests.delete(kind);
+      }
     }
   }
 
-  private async requestSession(settings: ComposioSettings, scope: string): Promise<string> {
+  private async requestSession(
+    settings: ComposioSettings,
+    scope: string,
+    kind: SessionKind,
+    policy: ExecutionPolicy | null,
+  ): Promise<string> {
     const body = {
       user_id: this.userId,
       manage_connections: { enable: false },
       multi_account: { enable: true, require_explicit_selection: true },
+      ...(policy ?? {}),
     };
 
     const data = await this.request<{ session_id?: string }>("/tool_router/session", {
@@ -244,7 +282,8 @@ export class ComposioClient {
     });
     if (!data.session_id) throw new ComposioError("Composio no devolvió un session_id.");
     if (this.accountScope !== scope) throw new ComposioError("La conexión cambió. Vuelve a intentarlo.");
-    settings.sessionId = data.session_id;
+    if (kind === "execution") settings.executionSessionId = data.session_id;
+    else settings.sessionId = data.session_id;
     await this.save();
     return data.session_id;
   }
@@ -313,17 +352,30 @@ export class ComposioClient {
     args: Record<string, unknown>,
     account?: string,
   ): Promise<ComposioExecutionResult> {
+    const policy = executionPolicy(this.settings());
+    // Defensa en profundidad: el servidor también rechaza la tool, pero así no
+    // sale ninguna petición con un toolkit que Ajustes no permite.
+    if (policy.toolkits && !isToolkitAllowed(toolSlug, policy.toolkits.enable)) {
+      throw new ComposioError(
+        `La tool ${toolSlug} no pertenece a los toolkits permitidos (${policy.toolkits.enable.join(", ")}).`,
+      );
+    }
     const scope = this.accountScope;
-    const sessionId = await this.createSession();
+    const sessionId = await this.createSession(false, "execution");
     if (this.accountScope !== scope) throw new ComposioError("La conexión cambió. Vuelve a intentarlo.");
-    return this.request<ComposioExecutionResult>(
-      `/tool_router/session/${encodeURIComponent(sessionId)}/execute`,
-      {
-        method: "POST",
-        headers: this.projectHeaders(),
-        body: { tool_slug: toolSlug, arguments: args, ...(account ? { account } : {}) },
-      },
-    );
+    try {
+      return await this.request<ComposioExecutionResult>(
+        `/tool_router/session/${encodeURIComponent(sessionId)}/execute`,
+        {
+          method: "POST",
+          headers: this.projectHeaders(),
+          body: { tool_slug: toolSlug, arguments: args, ...(account ? { account } : {}) },
+        },
+      );
+    } catch (error) {
+      // Traduce los rechazos de la política de la sesión a un mensaje accionable.
+      throw new ComposioError(explainComposioError(error), httpStatus(error));
+    }
   }
 
   async connectToolkit(toolkit: string): Promise<ComposioLinkResponse> {
@@ -387,6 +439,9 @@ export class ComposioClient {
   }
 
   resetSession(): void {
-    this.settings().sessionId = "";
+    const settings = this.settings();
+    settings.sessionId = "";
+    settings.executionSessionId = "";
+    settings.executionPolicyHash = "";
   }
 }

@@ -25,6 +25,19 @@ export function explainComposioError(error: unknown): string {
   if (status && status >= 500) {
     return "Composio respondió con un error temporal; vuelve a probar en unos minutos.";
   }
+  if (status === 400) {
+    const detail = errorMessage(error);
+    const toolkit = /Toolkit '([^']+)' is not allowed/.exec(detail);
+    if (toolkit) {
+      return `El toolkit «${toolkit[1]}» no está permitido en «Toolkits permitidos»; añádelo en Ajustes para usar esta tool.`;
+    }
+    if (/is blocked for this session/.test(detail)) {
+      return "La tool está bloqueada por la política de la sesión; activa «Permitir acciones de escritura» para crear, editar o borrar.";
+    }
+    if (detail.includes("[Session Restriction]")) {
+      return "Composio bloqueó la tool por la política de la sesión; revisa «Toolkits permitidos» y la escritura en Ajustes.";
+    }
+  }
   if (status) {
     return `Composio respondió con un error HTTP ${status}: ${errorMessage(error)}`;
   }

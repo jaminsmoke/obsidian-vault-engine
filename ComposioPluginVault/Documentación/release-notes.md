@@ -2,6 +2,13 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.5
+
+- **Límites en el servidor**. «Toolkits permitidos» ya no es solo un filtro de la interfaz: la sesión de ejecución se crea en Composio con `toolkits.enable`, así que una tool de otra app se rechaza aunque se llame desde un bloque o desde otro plugin.
+- **Escritura bloqueada de verdad**. Con «Permitir acciones de escritura» desactivado, la sesión bloquea las tools con `createHint`, `updateHint` o `destructiveHint`; con el permiso activo siguen pidiendo confirmación en el plugin.
+- **Dos sesiones**: Conexiones mantiene una sesión sin límites para listar todas las apps, y la de ejecución se renueva sola al cambiar la lista de toolkits o el permiso de escritura.
+- **Errores de política traducidos**: un rechazo por toolkit o por escritura explica qué ajuste hay que cambiar.
+
 ## 0.5.4
 
 - **La clave se prueba al guardarla**. Tras guardar la Project API key, Ajustes consulta Composio y muestra el resultado en la misma fila: válida, sin permiso, límite de peticiones o error de red.

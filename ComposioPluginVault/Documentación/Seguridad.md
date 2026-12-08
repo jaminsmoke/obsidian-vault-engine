@@ -28,6 +28,8 @@ El cifrado y qué ocurre al mover la bóveda están en la sección [Privacy and 
 - Los bloques `value` solo usarán tools de lectura.
 - Los botones de escritura pedirán confirmación.
 - El permiso global de escritura estará desactivado por defecto.
+- Con el permiso desactivado, la sesión de ejecución de Composio bloquea las tools con `createHint`, `updateHint` o `destructiveHint`: la barrera no depende solo de la interfaz.
+- «Toolkits permitidos» limita la sesión de ejecución en el servidor; la pestaña Conexiones sigue usando una sesión sin límites para listar todas las apps.
 
 ## MCP y certificado
 

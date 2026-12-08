@@ -50,6 +50,7 @@ test("una bóveda nueva conecta, resuelve el catálogo, inserta y ejecuta con la
     baseUrl: "https://composio.example.test/api/v3.1", projectApiKey: "test-key",
     projectApiKeyEncrypted: "test-key-encrypted", orgApiKey: "", orgApiKeyEncrypted: "",
     projectId: "", projectName: "", userId: "usuario-pruebas", toolkits: "", sessionId: "",
+    executionSessionId: "", executionPolicyHash: "",
     sessionVersion: 2, allowWriteActions: false, blockCacheTtl: 60,
   };
   const client = new ComposioClient(() => settings, async () => {});
@@ -115,6 +116,8 @@ test("una URL base inválida no envía la clave a la red", async () => {
     userId: "usuario-pruebas",
     toolkits: "",
     sessionId: "",
+    executionSessionId: "",
+    executionPolicyHash: "",
     sessionVersion: 2,
     allowWriteActions: false,
     blockCacheTtl: 60,
@@ -125,4 +128,86 @@ test("una URL base inválida no envía la clave a la red", async () => {
   expect(error).toBeInstanceOf(Error);
   expect((error as Error).message).toMatch(/https/);
   expect(requestUrl).not.toHaveBeenCalled();
+});
+
+test("la sesión de ejecución lleva la política y rechaza tools fuera de ella", async () => {
+  const settings: ComposioSettings = {
+    baseUrl: "https://composio.example.test/api/v3.1",
+    projectApiKey: "test-key",
+    projectApiKeyEncrypted: "test-key-encrypted",
+    orgApiKey: "",
+    orgApiKeyEncrypted: "",
+    projectId: "",
+    projectName: "",
+    userId: "usuario-pruebas",
+    toolkits: "GitHub, gmail",
+    sessionId: "",
+    executionSessionId: "",
+    executionPolicyHash: "",
+    sessionVersion: 2,
+    allowWriteActions: false,
+    blockCacheTtl: 60,
+  };
+  const bodies: Record<string, unknown>[] = [];
+  requestUrl.mockImplementation(async ({ url, body }) => {
+    bodies.push(typeof body === "string" ? (JSON.parse(body) as Record<string, unknown>) : {});
+    if (url.endsWith("/execute")) return { status: 200, json: { data: { ok: true } } };
+    return { status: 200, json: { session_id: `sesion-${bodies.length}` } };
+  });
+  const client = new ComposioClient(() => settings, async () => {});
+
+  // Una tool de Gmail está permitida: la barrera del cliente no la bloquea.
+  const result = await client.execute("GMAIL_GET_PROFILE", {});
+  expect(result).toEqual({ data: { ok: true } });
+  expect(bodies[0]).toMatchObject({
+    user_id: "usuario-pruebas",
+    toolkits: { enable: ["github", "gmail"] },
+    tags: { disable: ["createHint", "updateHint", "destructiveHint"] },
+  });
+  expect(settings.executionSessionId).toBe("sesion-1");
+
+  const called = requestUrl.mock.calls.length;
+  const error = await client.execute("SLACK_SEND_MESSAGE", {}).catch((value: unknown) => value);
+  expect(error).toBeInstanceOf(Error);
+  expect((error as Error).message).toMatch(/toolkits permitidos/i);
+  expect(requestUrl.mock.calls.length).toBe(called);
+});
+
+test("cambiar la política renueva la sesión de ejecución y conserva la de conexiones", async () => {
+  const settings: ComposioSettings = {
+    baseUrl: "https://composio.example.test/api/v3.1",
+    projectApiKey: "test-key",
+    projectApiKeyEncrypted: "test-key-encrypted",
+    orgApiKey: "",
+    orgApiKeyEncrypted: "",
+    projectId: "",
+    projectName: "",
+    userId: "usuario-pruebas",
+    toolkits: "github",
+    sessionId: "",
+    executionSessionId: "",
+    executionPolicyHash: "",
+    sessionVersion: 2,
+    allowWriteActions: false,
+    blockCacheTtl: 60,
+  };
+  const sessionBodies: Record<string, unknown>[] = [];
+  requestUrl.mockImplementation(async ({ body }) => {
+    sessionBodies.push(typeof body === "string" ? (JSON.parse(body) as Record<string, unknown>) : {});
+    return { status: 200, json: { session_id: `s${sessionBodies.length}` } };
+  });
+  const client = new ComposioClient(() => settings, async () => {});
+
+  expect(await client.createSession()).toBe("s1");
+  expect(await client.createSession(false, "execution")).toBe("s2");
+  expect(await client.createSession(false, "execution")).toBe("s2");
+
+  settings.toolkits = "gmail";
+  settings.allowWriteActions = true;
+  expect(await client.createSession(false, "execution")).toBe("s3");
+  expect(await client.createSession()).toBe("s1");
+
+  expect(sessionBodies).toHaveLength(3);
+  expect(sessionBodies[2]).toMatchObject({ toolkits: { enable: ["gmail"] } });
+  expect(sessionBodies[2].tags).toBeUndefined();
 });

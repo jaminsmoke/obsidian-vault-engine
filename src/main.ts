@@ -40,6 +40,8 @@ const DEFAULT_SETTINGS: ComposioSettings = {
   userId: "obsidian-user",
   toolkits: "",
   sessionId: "",
+  executionSessionId: "",
+  executionPolicyHash: "",
   sessionVersion: 1,
   allowWriteActions: false,
   blockCacheTtl: 60,
