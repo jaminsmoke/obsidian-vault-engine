@@ -28,6 +28,15 @@ export default defineConfig([
     rules: {
       // La interfaz del plugin está en español; la regla asume texto en inglés.
       "obsidianmd/ui/sentence-case": "off",
+      // Tope de tamaño de módulo (fase 0 monolitos). Aviso ahora; error en CI al cerrar el ítem.
+      "max-lines": [
+        "warn",
+        {
+          max: 800,
+          skipBlankLines: true,
+          skipComments: true,
+        },
+      ],
     },
   },
 ]);

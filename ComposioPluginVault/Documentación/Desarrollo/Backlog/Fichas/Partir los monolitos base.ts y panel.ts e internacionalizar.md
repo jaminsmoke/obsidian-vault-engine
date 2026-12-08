@@ -17,17 +17,14 @@ cssclasses:
 # Partir los monolitos base.ts y panel.ts e internacionalizar
 
 > [!note] En curso 2026-12-08
-> Desbloqueado ([[Modo seguro para bloques en notas no confiables|modo seguro]] ya Hecho). Prioridad alta **antes** de seguir metiendo features: organizar `src/` en subcarpetas con naming coherente, partir monolitos y dejar candado de tamaño. La i18n sigue siendo fase 2 del mismo ítem.
+> **Fase 0 cerrada** (convención + `max-lines` en aviso). Siguiente: fase 1 — extraer de `base.ts` / `panel.ts` sin cambiar comportamiento. i18n = fase 2.
 
 ## Contexto / Problema
 
 > [!info] Situación actual
-> `src/blocks/base.ts` (~52 KB) y `src/ui/panel.ts` (~53 KB) concentran gran parte de la lógica. También pesan `main.ts` y `settings.ts`. La interfaz está solo en español. El árbol de `src/` ha crecido (workflows/workspace, workpage, …) sin una convención de carpetas/nombres revisada de punta a punta.
+> `src/blocks/base.ts` (~1.4k líneas) y `src/ui/panel.ts` (~1.3k) concentran gran parte de la lógica. También pesan `main.ts` (~840) y `settings.ts` (~680). La interfaz está solo en español. El árbol de `src/` ha crecido (workflows/workspace, workpage, …) y ya tiene convención documentada en [[Documentación/Desarrollo|Desarrollo]].
 >
-> **Estado del código** (aprox.)
-> - `src/blocks/base.ts`: ~1.450 líneas — `BaseComposioBlock` mezcla carga, renders de colección, valores, formularios/acciones y variables.
-> - `src/ui/panel.ts`: ~1.400 líneas — `ComposioView` con `renderField` / `renderConnections` enormes.
-> - `src/main.ts` y `src/ui/settings.ts` también grandes.
+> **Excedentes del tope (800, sin blancos/comentarios):** `blocks/base.ts`, `ui/panel.ts`, `main.ts`. El resto de `src/` está por debajo.
 
 ## Por qué importa
 
@@ -38,26 +35,27 @@ cssclasses:
 
 > [!tip] Qué haremos
 >
-> ### Fase 0 — Convención (rápida, documentada en el ítem)
-> - Árbol objetivo bajo `src/` (p. ej. `blocks/`, `ui/panel/`, `workflows/…`, `lib/`, `api/`, `i18n/`).
-> - Naming: archivos `kebab` o `camel` según lo ya usado en el repo; **una** convención y adherencia al partir.
-> - Límite de líneas acordado (propuesta: **800**) y ESLint `max-lines` (aviso → error).
+> ### Fase 0 — Convención ✅
+> Documentada en [[Documentación/Desarrollo|Desarrollo]] (§ Código). Decisiones cerradas:
+> - **Tope:** 800 líneas (`max-lines`, `skipBlankLines` + `skipComments`). Hoy **warn**; **error** al cerrar el ítem.
+> - **Naming:** kebab-case en archivos/carpetas; PascalCase clases; camelCase funciones/vars.
+> - **Árbol objetivo:** `api/`, `blocks/{render,form}/`, `lib/`, `ui/panel/`, `workflows/…`, `i18n/` (fase 2).
+> - **Idioma (fase 2):** default = locale de Obsidian (`getLanguage()`), respaldo `en`.
 >
 > ### Fase 1 — Reparto sin cambiar comportamiento
-> - Extraer de `base.ts`: `blocks/render/*`, `blocks/form/*`, `blocks/values.ts` (o nombres alineados a la convención).
-> - Extraer de `panel.ts`: `ui/panel/tools.ts`, `detail.ts`, `connections.ts` (o equivalente).
-> - Si cabe en el mismo esfuerzo: recortar `main.ts` / `settings.ts` en módulos claros (sin feature creep).
+> - Extraer de `base.ts`: `blocks/render/*`, `blocks/form/*`, `blocks/values.ts`.
+> - Extraer de `panel.ts`: `ui/panel/tools.ts`, `detail.ts`, `connections.ts` (o equivalente kebab).
+> - Si siguen por encima del tope: recortar `main.ts` / `settings.ts` en módulos claros (sin feature creep).
 > - Tests en verde en cada extracción; commits pequeños.
 >
 > ### Fase 2 — i18n
-> - `src/i18n/es.ts` + `en.ts`, `t(clave)`, idioma vía `getLanguage()` de Obsidian (respaldo en).
->
-> **Pregunta abierta (cerrar al arrancar fase 0):** ¿800 líneas como tope duro? ¿Default de idioma = locale de Obsidian?
+> - `src/i18n/es.ts` + `en.ts`, `t(clave)`, idioma vía `getLanguage()` de Obsidian (respaldo `en`).
 
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Convención de carpetas/naming documentada y aplicada en lo tocado
+> - [x] Convención de carpetas/naming documentada (fase 0)
+> - [ ] Convención aplicada en lo tocado (fase 1+)
 > - [ ] Ningún archivo de `src` supera el límite acordado (salvo exclusiones explícitas y mínimas)
 > - [ ] Tests del repo en verde
 > - [ ] Interfaz puede mostrarse en inglés (fase 2)
@@ -68,8 +66,8 @@ cssclasses:
 
 > [!abstract] Pasos
 >
-> - [ ] Cerrar fase 0 (límite + árbol + naming)
-> - [ ] `max-lines` en aviso
+> - [x] Cerrar fase 0 (límite + árbol + naming)
+> - [x] `max-lines` en aviso (`eslint.config.mjs`)
 > - [ ] Extraer renders/valores de `base.ts`
 > - [ ] Extraer formularios/acciones de `base.ts`
 > - [ ] Partir `panel.ts`
@@ -90,6 +88,7 @@ cssclasses:
 
 > [!note] Enlaces
 > [[Revisión masiva de documentación]] (pase de docs del vault; complementary)
+> [[Documentación/Desarrollo|Desarrollo]] — árbol objetivo, naming y tope
 >
 > - Obsidian: [guía de plugins](https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines)
 > - ESLint: [`max-lines`](https://eslint.org/docs/latest/rules/max-lines)
@@ -97,14 +96,23 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Rellenar al terminar
+> [!example]- Fase 0 (2026-12-08)
 >
 > ### Resumen de lo implementado
+> Convención documentada; `max-lines` 800 en *warn*. Sin extracciones aún.
 >
 > ### Archivos / commits / PR
+> - `eslint.config.mjs` — regla `max-lines`
+> - `Documentación/Desarrollo.md` — árbol / naming / tope
+> - Esta ficha — decisiones cerradas
 >
 > ### Decisiones y desviaciones
+> - 800 líneas; skip blancos y comentarios.
+> - i18n: locale Obsidian → `en`.
+> - Naming: kebab-case (alineado a `settings-mapping.ts`, `safe-mode.ts`).
 >
 > ### Pendiente / seguimiento
+> Fase 1: partir `base.ts` y `panel.ts`.
 >
 > ### Fecha de cierre y versión
+> Fase 0: 2026-12-08 (sin bump de versión; solo docs + lint).

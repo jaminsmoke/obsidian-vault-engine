@@ -10,13 +10,41 @@ tags:
 
 `C:\Users\jaminsmoke\Documents\Proyectos\Juegos\ObsidianComposioPlugin`
 
+### Árbol objetivo (`src/`)
+
+```text
+src/
+  main.ts                 # ciclo de vida del plugin
+  styles.css              # reexporta estilos; el build empaqueta styles.css
+  api/                    # cliente REST Composio
+  blocks/                 # bloques embebidos en notas
+    render/               # (fase 1) renders de colección / UI de bloque
+    form/                 # (fase 1) formularios y acciones
+  lib/                    # utilidades compartidas (cifrado, caché, grupos…)
+  ui/
+    panel/                # (fase 1) vista principal partida
+    styles/
+  workflows/
+    canvas/ engine/ nodes/ storage/ ui/ workpage/ workspace/
+  i18n/                   # (fase 2) es.ts + en.ts + t()
+```
+
+### Naming y tamaño
+
+- Archivos y carpetas en **kebab-case** (`settings-mapping.ts`, `safe-mode.ts`). Un solo segmento puede ser una palabra (`panel.ts`).
+- Clases / tipos en **PascalCase**; funciones y variables en **camelCase**.
+- Tope duro: **800 líneas** por archivo (`eslint` `max-lines`, hoy en *warn*; pasará a *error* al cerrar [[Documentación/Desarrollo/Backlog/Fichas/Partir los monolitos base.ts y panel.ts e internacionalizar|partir monolitos]]). Cuentan sin líneas en blanco ni comentarios.
+- Exclusiones solo si son inevitables y quedan anotadas en ese ítem.
+
+### Puntos de entrada actuales
+
 - `src/main.ts` — ciclo de vida, comandos y cachés.
 - `src/api/composio.ts` — cliente REST v3.1.
-- `src/ui/` — panel, ajustes y modales.
-- `src/blocks/` — renderizador de bloques y helpers.
+- `src/ui/` — panel, ajustes y modales (panel se partirá en `ui/panel/`).
+- `src/blocks/` — renderizador de bloques y helpers (`base.ts` se partirá en fase 1).
 - `src/lib/` — cifrado, caché comprimida, grupos y utilidades.
 - `main.js` — build que carga Obsidian.
-- `src/workflows/` — motor, nodos, integración con Canvas e interfaz de workflows.
+- `src/workflows/` — motor, nodos, Canvas, work pages y workspaces.
 - `src/styles.css` — entradas de estilos de cada sección. El build agrupa los estilos en `styles.css`.
 
 ## Build
