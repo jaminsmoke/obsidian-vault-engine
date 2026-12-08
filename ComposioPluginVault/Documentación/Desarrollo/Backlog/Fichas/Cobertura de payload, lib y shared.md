@@ -1,11 +1,12 @@
 ---
-estado: En curso
+estado: Hecho
 prioridad: Alta
 area: Desarrollo
 tipo: Deuda técnica
 esfuerzo: M
 orden: 355
 creado: 2026-12-08
+cerrado: 2026-12-08
 depende_de: []
 propuesta: P39
 origen: Huecos puros de cobertura en payload, lib y workflows/shared
@@ -85,7 +86,7 @@ cssclasses:
 > - [x] Lint sin excepciones nuevas.
 > - [x] Cobertura actualizada con módulos directos y exenciones.
 > - [x] Sin cambios en `main.js` por este trabajo, salvo los derivados de tests.
-> - [ ] Release publicado (la ficha pasa a `Hecho` al publicar).
+> - [x] Release 0.5.37 publicado.
 
 ## Documentación / Enlaces
 
@@ -98,7 +99,7 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Implementación 2026-12-08 (pendiente de release)
+> [!example]- Implementación 2026-12-08 (cierre 0.5.37)
 >
 > ### Resumen
 > 11 tests hermanos nuevos para la base pura. Sin cambios de comportamiento: solo tests y documentación.

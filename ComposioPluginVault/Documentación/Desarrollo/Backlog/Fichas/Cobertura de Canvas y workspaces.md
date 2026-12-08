@@ -1,11 +1,12 @@
 ---
-estado: En curso
+estado: Hecho
 prioridad: Media
 area: Desarrollo
 tipo: Deuda técnica
 esfuerzo: M
 orden: 365
 creado: 2026-12-08
+cerrado: 2026-12-08
 depende_de:
   - "[[Cobertura del motor y los nodos]]"
 propuesta: P41
@@ -73,7 +74,7 @@ cssclasses:
 > - [x] Fixtures sin duplicados ni rutas absolutas.
 > - [x] Build y lint sin excepciones nuevas.
 > - [x] Cobertura actualizada.
-> - [ ] Release publicado (la ficha pasa a `Hecho` al publicar).
+> - [x] Release 0.5.37 publicado.
 
 ## Documentación / Enlaces
 
@@ -86,7 +87,7 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Implementación 2026-12-08 (pendiente de release)
+> [!example]- Implementación 2026-12-08 (cierre 0.5.37)
 >
 > ### Resumen
 > 3 tests hermanos nuevos para Canvas y workspaces. Incluye una extracción mínima para poder probar `package.ts` sin Obsidian.

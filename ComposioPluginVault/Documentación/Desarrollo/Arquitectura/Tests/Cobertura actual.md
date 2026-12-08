@@ -238,10 +238,10 @@ tags:
 > [!todo] Fichas del plan
 > El trabajo se hace en cuatro frentes, uno tras otro. Se cierran cuando su release correspondiente esté publicado.
 >
-> - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de payload, lib y shared|P39]] — `payload/`, `lib/` y `workflows/shared/` · **En curso** (tests hechos, pendiente de release).
-> - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura del motor y los nodos|P40]] — `engine/`, `nodes/` y `storage/rows` · **En curso** (tests hechos, pendiente de release).
-> - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de Canvas y workspaces|P41]] — `canvas/graph`, `canvas/placement` y `workspace/package` · **En curso** (tests hechos, pendiente de release).
-> - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de UI y frames|P42]] — auditoría de `ui/`, `frames/`, `plugin/` y `workflows/ui/` · **En curso** (tests y auditoría hechos, pendiente de release).
+> - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de payload, lib y shared|P39]] — `payload/`, `lib/` y `workflows/shared/` · Hecho.
+> - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura del motor y los nodos|P40]] — `engine/`, `nodes/` y `storage/rows` · Hecho.
+> - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de Canvas y workspaces|P41]] — `canvas/graph`, `canvas/placement` y `workspace/package` · Hecho.
+> - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de UI y frames|P42]] — auditoría de `ui/`, `frames/`, `plugin/` y `workflows/ui/` · Hecho.
 
 ## Mantenimiento
 

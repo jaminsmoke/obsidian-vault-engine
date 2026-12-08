@@ -1,11 +1,12 @@
 ---
-estado: En curso
+estado: Hecho
 prioridad: Alta
 area: Desarrollo
 tipo: Deuda técnica
 esfuerzo: L
 orden: 360
 creado: 2026-12-08
+cerrado: 2026-12-08
 depende_de:
   - "[[Cobertura de payload, lib y shared]]"
 propuesta: P40
@@ -81,7 +82,7 @@ cssclasses:
 > - [x] Build y lint sin excepciones nuevas.
 > - [x] Cobertura actualizada.
 > - [x] Sin cambios funcionales no intencionados.
-> - [ ] Release publicado (la ficha pasa a `Hecho` al publicar).
+> - [x] Release 0.5.37 publicado.
 
 ## Documentación / Enlaces
 
@@ -94,7 +95,7 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Implementación 2026-12-08 (pendiente de release)
+> [!example]- Implementación 2026-12-08 (cierre 0.5.37)
 >
 > ### Resumen
 > 7 tests hermanos nuevos para el motor, los nodos y la publicación de filas. Sin cambios de comportamiento.

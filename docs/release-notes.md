@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.37
+
+- **Cobertura por capas (P39–P42).** 26 tests hermanos nuevos: base pura (`payload/`, `lib/`, `workflows/shared/`), motor y nodos, Canvas y workspaces, y lógica pura de UI/frames/plugin. Total: 60 archivos, 500 casos. Cada módulo acoplado a Obsidian queda con decisión anotada (test, hueco o exención) en la cobertura del vault. Sin cambios de comportamiento; `workspace/package` gana una extracción interna para poder probarse sin Obsidian.
+
 ## 0.5.36
 
 - **Tests SourceSide y SourceMirror (P38).** Los 34 tests viven junto al módulo que cubren (`src/**/*.test.ts`), con fixtures en `src/workflows/fixtures/`; desaparece la carpeta `test/`. La política y el mapa de cobertura quedan documentados en el vault. Sin cambios de comportamiento del plugin; el build ahora typechequea también los tests.

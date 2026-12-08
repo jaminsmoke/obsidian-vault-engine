@@ -1,11 +1,12 @@
 ---
-estado: En curso
+estado: Hecho
 prioridad: Media
 area: Desarrollo
 tipo: Deuda técnica
 esfuerzo: L
 orden: 370
 creado: 2026-12-08
+cerrado: 2026-12-08
 depende_de:
   - "[[Cobertura de Canvas y workspaces]]"
 propuesta: P42
@@ -78,7 +79,7 @@ cssclasses:
 > - [x] Los tests nuevos no dependen de una bóveda real.
 > - [x] Cobertura actualizada y legible.
 > - [x] Sin cambios de comportamiento no intencionados.
-> - [ ] Release publicado (la ficha pasa a `Hecho` al publicar).
+> - [x] Release 0.5.37 publicado.
 
 ## Documentación / Enlaces
 
@@ -91,7 +92,7 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Implementación 2026-12-08 (pendiente de release)
+> [!example]- Implementación 2026-12-08 (cierre 0.5.37)
 >
 > ### Resumen
 > Auditoría cerrada de la capa acoplada y 5 tests hermanos nuevos. Cada módulo de `ui/`, `frames/`, `plugin/`, `workflows/ui/`, `workpage/view.ts`, `storage/vault.ts`, `lib/vault-path.ts`, `engine/controller.ts` y `main.ts` tiene decisión anotada.
