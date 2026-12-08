@@ -20,19 +20,15 @@ cssclasses:
 
 # Extensión .workflow para workflows
 
-> [!note] Arranque 2026-12-08
-> En curso. Primer paso: registrar `.workflow`, parser/serializador compatible con el JSON de Canvas (`nodes`/`edges`), lectura en locator/controller y tests de equivalencia. Sin migración de `Workflows/` ni work page. Decisión provisional: JSON idéntico al Canvas + `composioWorkflowVersion` opcional.
+> [!success] Cierre 2026-12-08 · 0.5.15
+> Extensión `.workflow` entregada (vista Canvas nativa). Los demos que entonces vivían bajo `Workflows/GitHub/` se migraron y más tarde salieron del vault; el canónico actual es [[Workspaces/GitHub/Repositories List/Flujo.workflow|Repositories List]].
 >
-> **Avance 2026-12-08 (paso inicial):** extensión registrada (`WorkflowFileView` + `registerExtensions`), `format.ts` con parse/serialize, locator/controller/inspector/card leen `.workflow` y `.canvas`, tests en `test/workflow-format.test.ts`.
->
-> **Cierre 2026-12-08:** migración de los 2 flujos en `Workflows/` a `.workflow`; el Canvas nativo `Revisión de bloques.canvas` no se tocó.
->
-> **Corrección 0.5.15:** `.workflow` se registra con la vista nativa `canvas` (deja de abrirse como textarea). Comprobar siempre con la build instalada desde complementos comunitarios.
+> **Avance / corrección:** parser + locator (`.workflow` y `.canvas`); corrección 0.5.15 registra la vista nativa `canvas` (no textarea).
 
 ## Contexto / Problema
 
-> [!info] Situación actual
-> Los workflows viven en archivos `.canvas` nativos de Obsidian. El motor lee el grafo con `readWorkflowGraph` (`src/workflows/canvas/graph.ts`), los localiza con `locateWorkflow` dentro de `Workflows/` (`canvas/locator.ts`) y los edita/inserta vía la API del Canvas (`canvas/edit.ts`, `canvas/insert.ts`, `canvas/commands.ts`). Los paneles `composio-workflow` apuntan a esos Canvas (`src/workflows/ui/card.ts`).
+> [!info] Situación al diseñar (histórico)
+> Los workflows vivían en `.canvas` nativos. El motor los leía con `readWorkflowGraph`, los localizaba con `locateWorkflow` dentro de `Workflows/` y los editaba vía la API del Canvas. Los paneles `composio-workflow` apuntaban a esos Canvas.
 >
 > **Hoy en el código**
 > - Un workflow es un `.canvas` con nodos `start` / `tool` / `for` / `if` / `print` / `return` / `call` embebidos en el JSON de Canvas.

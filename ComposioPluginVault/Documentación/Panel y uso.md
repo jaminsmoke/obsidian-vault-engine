@@ -87,6 +87,10 @@ Con el **modo seguro** activo (Ajustes), fuera de las carpetas de confianza los 
 
 ![[panel-grupos.png|380]]
 
+## Workspaces
+
+En Ajustes, **Usar Workspaces** (con Project API key) activa la raíz `Workspaces/`: paquetes con `workspace.json`, workflows `.workflow` y work pages. El explorador muestra etiquetas y un «+» para crear family, workspace, workflow o work page. Detalle y nodos en [[Documentación/Desarrollo/Workflows en Canvas|Workflows en Canvas]]. Ejemplo canónico: [[Workspaces/GitHub/Repositories List/Repositories List.workpage|Repositories List]].
+
 ## Estado actual
 
 - El [[Conexiones|catálogo de la bóveda]] tiene 1.769 fichas de herramientas. Los estados de partida son 383 verificadas, 1.075 con un ejemplo documentado y 311 sin verificar.

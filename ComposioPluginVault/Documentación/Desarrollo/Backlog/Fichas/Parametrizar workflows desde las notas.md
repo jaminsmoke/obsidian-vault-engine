@@ -15,19 +15,22 @@ cssclasses:
 
 # Parametrizar workflows desde las notas
 
+> [!note] Estado en vault (2026-12-08)
+> El demo con umbral `dias` ya no está bajo `Workspaces/`; vive en `test/fixtures/workflows/repositorios-sin-actividad.workflow`. El ejemplo canónico del vault es [[Workspaces/GitHub/Repositories List/Repositories List.workpage|Repositories List]]. El [[Paneles/Repositorios sin actividad|panel legado]] solo ilustra `type: view`.
+
 ## Contexto / Problema
 
-> [!info] Situación actual
+> [!info] Situación al diseñar (histórico)
 > Permitir que un workflow declare entradas con nombre, tipo y valor predeterminado. El bloque de una nota podrá proporcionar sus valores al ejecutar el flujo por identificador.
 >
 > **Primer caso**
 >
-> El workflow [[Workspaces/GitHub/Repositorios sin actividad/Flujo.workflow|Repositorios sin actividad]] usa un umbral de 30 días. Un panel podrá pedir 60 o 90 días sin cambiar el Canvas y recibirá la salida nombrada `repositorios`.
+> El workflow de repositorios sin actividad (`github.repositorios-sin-actividad`, hoy en fixtures) usaba un umbral de 30 días. Un panel podía pedir 60 o 90 días sin cambiar el Canvas y recibía la salida nombrada `repositorios`.
 >
-> **Hoy en el código**
+> **Hoy en el código** (líneas de entonces; la feature ya está entregada)
 > - El nodo `start` solo tiene `value` y `workflow` (`src/workflows/nodes/types.ts:5`, `nodes/parse.ts:33-34`). El motor arranca con `value(undefined)` y `start` emite `node.value` (`engine/run.ts:70-72`, `:132`). `WorkflowController.run(path, startId, view)` no tiene ningún canal para pasar parámetros (`engine/controller.ts:50`).
 > - El bloque `type: view` de una nota solo admite `canvas`, `workflow`, `start`, `output`, `base` y `label` (`ui/config.ts:7-15`, `:21-36`). La tarjeta lo resuelve con `locateWorkflow` y ejecuta (`ui/card.ts:59-75`).
-> - La única plantilla de datos es `{{item.campo}}` como valor completo de un argumento (`engine/values.ts:4-18`). El umbral de 30 días está escrito a mano en la tarjeta `filtro` del Canvas (`Workspaces/GitHub/Repositorios sin actividad/Flujo.workflow`, nodo `filtro`: `op: older-than-days`, `value: 30`), y `parseWorkflowNode` exige que sea un número (`nodes/parse.ts:62-64`).
+> - La única plantilla de datos es `{{item.campo}}` como valor completo de un argumento (`engine/values.ts:4-18`). El umbral de 30 días estaba en la tarjeta `filtro` del flujo de repositorios (nodo `filtro`: `op: older-than-days`, `value: 30`), y `parseWorkflowNode` exige que sea un número (`nodes/parse.ts:62-64`).
 > - La Base se publica por workflow y salida: `<paquete>/_datos/<salida>/actual` (`storage/vault.ts:44-50`), y `Resultados.base` filtra por `composio_workflow` y `composio_salida`. Dos ejecuciones con parámetros distintos reemplazarían la misma carpeta `actual`.
 > - La instantánea de una ejecución se guarda por ruta de Canvas (`engine/controller.ts:23`, `:29-32`, `:57`) y `activePaths` impide dos ejecuciones simultáneas del mismo Canvas (`:51`): dos paneles con parámetros distintos compartirían resultado y se bloquearían entre sí.
 
@@ -98,11 +101,11 @@ cssclasses:
 ## Documentación / Enlaces
 
 > [!note] Enlaces
-> - [[Workflows en Canvas]] (documentación de nodos que habrá que ampliar)
-> - [[Repositorios sin actividad]] (panel de ejemplo)
-> - [[Variables]] (variables de bloque, para la pregunta sobre `{{content}}`)
-> - Plugin API: [`MarkdownPostProcessorContext`](https://docs.obsidian.md/Reference/TypeScript+API/MarkdownPostProcessorContext)
-> - Relacionada: [[Llamar a un workflow desde otro Canvas]] (usa `inputs` y `with`) e [[Inspeccionar nodos y ejecuciones]] (editaría los valores predeterminados).
+> - [[Workflows en Canvas]]
+> - [[Paneles/Repositorios sin actividad|Panel legado `view`]] · fixture `test/fixtures/workflows/repositorios-sin-actividad.workflow`
+> - [[Workspaces/GitHub/Repositories List/Repositories List.workpage|Repositories List]] (ejemplo canónico del vault)
+> - [[Variables]] (variables de bloque)
+> - Relacionada: [[Llamar a un workflow desde otro Canvas]] e [[Inspeccionar nodos y ejecuciones]]
 
 ## Implementación
 

@@ -21,12 +21,12 @@ cssclasses:
 # Work page: página de herramienta con workflows
 
 > [!note] Cierre 2026-12-08
-> Contenedor mínimo entregado (`.workpage` + vista + ejemplo). Formato JSON vs Markdown: **dual** ([[Work page - elementos de página insertables]], 0.5.18). Presentación V1 en [[Work page V1 - bloques de presentación]]. Alta desde el árbol del workspace: [[Workspace - crear work page desde el árbol]].
+> Contenedor mínimo entregado (`.workpage` + vista + ejemplo). Formato JSON vs Markdown: **dual** ([[Work page - elementos de página insertables]], 0.5.18). Presentación V1 en [[Work page V1 - bloques de presentación]]. Alta desde el árbol del workspace: [[Workspace - crear work page desde el árbol]]. Ejemplo canónico del vault: [[Workspaces/GitHub/Repositories List/Repositories List.workpage|Repositories List]].
 
 ## Contexto / Problema
 
-> [!info] Situación actual
-> Hoy una «herramienta» compuesta se reparte entre archivos `.workflow` en `Workflows/`, paneles markdown con bloques `composio-workflow` y notas con bloques `composio` sueltos.
+> [!info] Situación al diseñar (histórico)
+> Una «herramienta» compuesta se repartía entre archivos `.workflow` / `.canvas` bajo la raíz antigua `Workflows/`, paneles markdown con bloques `composio-workflow` y notas con bloques `composio` sueltos.
 
 ## Por qué importa
 

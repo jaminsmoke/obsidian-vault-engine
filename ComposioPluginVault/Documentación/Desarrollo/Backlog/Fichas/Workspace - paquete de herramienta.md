@@ -21,9 +21,9 @@ cssclasses:
 # Workspace: paquete de herramienta
 
 > [!note] Cierre 2026-12-08
-> Contrato entregado: raíz `Workspaces/`, *family* opcional, `workspace.json`, etiquetas en el tree (`workspaces` / `family` / `workspace`), comando **Crear workspace…**, Base `.base` nativa. Ejemplo limpio: `Workspaces/Ejemplo/` (mínimo: manifiesto + `Flujo.workflow`).
+> Contrato entregado: raíz `Workspaces/`, *family* opcional, `workspace.json`, etiquetas en el tree (`workspaces` / `family` / `workspace`), comando **Crear workspace…**, Base `.base` nativa. En 0.5.21 el ejemplo mínimo fue `Workspaces/Ejemplo/`; el canónico actual es [[Workspaces/GitHub/Repositories List/Flujo.workflow|Repositories List]] (0.5.26).
 >
-> Seguimiento: [[Workspace - activación y creación desde el árbol]] (Hecho 0.5.23) · [[Workspace - contenido progresivo desde el árbol]] (Hecho 0.5.24).
+> Seguimiento: [[Workspace - activación y creación desde el árbol]] (Hecho 0.5.23) · [[Workspace - contenido progresivo desde el árbol]] (Hecho 0.5.24) · [[Workspace - ejemplo GitHub Repositories List]] (Hecho 0.5.26).
 
 ## Contexto / Problema
 
@@ -41,7 +41,7 @@ cssclasses:
 > - Layout plano o con family (1 nivel)
 > - Manifiesto `workspace.json`
 > - Etiquetas en explorador; creación por comando
-> - Ejemplo mínimo en `Workspaces/Ejemplo/`
+> - Ejemplo mínimo en vault (entonces `Ejemplo/`; hoy Repositories List)
 
 ## Criterios de aceptación
 
@@ -75,7 +75,7 @@ cssclasses:
 > [!note] Enlaces
 > [[Workspace - activación y creación desde el árbol]] · [[Documentación/Desarrollo/Workflows en Canvas|Workflows en Canvas]]
 >
-> Ejemplo: `Workspaces/Ejemplo/`
+> Ejemplo canónico: [[Workspaces/GitHub/Repositories List/Repositories List.workpage|Repositories List]]
 
 ## Implementación
 

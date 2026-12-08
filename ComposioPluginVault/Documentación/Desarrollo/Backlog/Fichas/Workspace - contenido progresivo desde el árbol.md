@@ -82,7 +82,7 @@ cssclasses:
 > [!note] Enlaces
 > [[Workspace - activación y creación desde el árbol]] · [[Workspace - paquete de herramienta]] · [[Documentación/Desarrollo/Workflows en Canvas|Workflows en Canvas]]
 >
-> Family de prueba vacía: `Workspaces/GitHub/` · ejemplo: `Workspaces/Ejemplo/`
+> Family GitHub con ejemplo canónico: [[Workspaces/GitHub/Repositories List/Repositories List.workpage|Repositories List]] (`Ejemplo/` retirado en 0.5.26).
 
 ## Implementación
 

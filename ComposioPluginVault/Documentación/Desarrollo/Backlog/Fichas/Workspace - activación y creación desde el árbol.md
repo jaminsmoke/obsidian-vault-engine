@@ -85,7 +85,7 @@ cssclasses:
 > [!note] Enlaces
 > [[Workspace - paquete de herramienta]] · [[Workspace - contenido progresivo desde el árbol]] · [[Documentación/Desarrollo/Workflows en Canvas|Workflows en Canvas]]
 >
-> Ejemplo actual: `Workspaces/Ejemplo/` · family vacía de prueba: `Workspaces/GitHub/`
+> Ejemplo canónico: [[Workspaces/GitHub/Repositories List/Repositories List.workpage|Repositories List]] (sustituye el `Ejemplo/` de 0.5.23).
 
 ## Implementación
 

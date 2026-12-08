@@ -82,9 +82,8 @@ cssclasses:
 
 > [!note] Enlaces
 > - [[Workflows en Canvas]]
-> - [[Repositorios sin actividad]]
-> - Obsidian: [`ItemView`](https://docs.obsidian.md/Reference/TypeScript+API/ItemView), [`TextFileView`](https://docs.obsidian.md/Reference/TypeScript+API/TextFileView), [`Vault.process`](https://docs.obsidian.md/Reference/TypeScript+API/Vault/process), [Vistas](https://docs.obsidian.md/Plugins/User+interface/Views)
-> - Relacionada: [[Parametrizar workflows desde las notas]], [[Llamar a un workflow desde otro Canvas]] y [[Registrar un log de ejecuciones en memoria]] (el log de llamadas a herramientas es otra cosa: aquí se inspecciona un workflow).
+> - [[Workspaces/GitHub/Repositories List/Flujo.workflow|Repositories List]] · [[Paneles/Repositorios sin actividad|Panel legado]]
+> - Relacionada: [[Parametrizar workflows desde las notas]], [[Llamar a un workflow desde otro Canvas]] y [[Registrar un log de ejecuciones en memoria]]
 
 ## Implementación
 

@@ -52,6 +52,7 @@ Settings: connection status, encrypted keys and behaviour controls.
 - Inserts the result into the note, at the cursor or at the end.
 - **Connections** tab: lists every app in the project (with **All** / **Connected** tabs and full-catalogue search), marks the connected ones and opens each Connect Link.
 - Caches the app catalogue and the compressed tool list on disk so the panel opens without waiting for the network; size and clearing live in Settings.
+- **Workspaces** (optional in Settings): packages under `Workspaces/` with `workspace.json`, `.workflow` files, work pages and Base publishing. Docs vault example: `Workspaces/GitHub/Repositories List/`.
 
 ## Note blocks
 

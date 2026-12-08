@@ -112,11 +112,11 @@ args:
 - Escritura protegida por permiso global y confirmación.
 - API key cifrada con `safeStorage` (DPAPI en Windows).
 
-## Paneles
+## Paneles y workspaces
 
 - [[Issues de GitHub]] — ver y crear issues del repositorio.
-- [[Workspaces/GitHub/Repositories List/Repositories List.workpage|Repositories List]] — ejemplo GitHub: listar repos en work page.
-- [[Paneles/Repositorios sin actividad.md|Panel legado]] — referencia de `type: view` (el demo de GitHub se retiró).
+- [[Workspaces/GitHub/Repositories List/Repositories List.workpage|Repositories List]] — ejemplo canónico: listar repos (workflow + work page).
+- [[Paneles/Repositorios sin actividad|Panel legado `view`]] — solo referencia del bloque; el flujo con umbral está en fixtures de test.
 
 ## Documentación
 

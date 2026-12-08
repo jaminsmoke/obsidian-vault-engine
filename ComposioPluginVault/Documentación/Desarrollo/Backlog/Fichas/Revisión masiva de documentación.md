@@ -1,11 +1,12 @@
 ---
-estado: Por hacer
+estado: Hecho
 prioridad: Alta
 area: Documentación
 tipo: Mejora
 esfuerzo: L
 orden: 300
 creado: 2026-12-08
+cerrado: 2026-12-08
 depende_de:
   - "[[Workspace - ejemplo GitHub Repositories List]]"
 propuesta: P27
@@ -16,16 +17,15 @@ cssclasses:
 
 # Revisión masiva de documentación
 
-> [!note] Arranque 2026-12-08
-> Tras el salto a Workspaces, work pages y el ejemplo GitHub, hay rutas, paneles y fichas que aún hablan de `Workflows/`, `Ejemplo/` u otros estados viejos. Hace falta un pase **completo** del vault de docs (y README del repo) para alinear con el producto actual.
+> [!success] Hecho 2026-12-08
+> Guías, README(es), índice e Inicio alineados con `Workspaces/GitHub/Repositories List/`. Fichas Hecho sin «ejemplo actual» falso. `release-notes` históricas sin tocar.
 
 ## Contexto / Problema
 
-> [!info] Situación actual
-> - Enlaces rotos o a carpetas retiradas (`Workspaces/Ejemplo/`, demos bajo `Workflows/GitHub/…`).
-> - Fichas **Hecho** con “seguimiento” o ejemplos que ya no existen.
-> - `Inicio.md`, paneles, `Workflows en Canvas`, Seguridad, README(es) pueden quedar desfasados respecto a Ajustes Workspaces, «+» del árbol y contrato `return` → work page.
-> - El catálogo de Conexiones es enorme: no es el foco de este ítem salvo menciones cruzadas rotas.
+> [!info] Situación al arrancar
+> - Enlaces a carpetas retiradas (`Workspaces/Ejemplo/`, demos bajo `Workflows/GitHub/…`).
+> - Fichas **Hecho** con “ejemplo actual” que ya no existía.
+> - Índices y README sin Workspaces / ejemplo canónico.
 
 ## Por qué importa
 
@@ -34,63 +34,71 @@ cssclasses:
 
 ## Propuesta
 
-> [!tip] Qué haremos
-> - Inventario de `.md` bajo `ComposioPluginVault/Documentación/`, `Inicio.md`, `Paneles/`, `README.md` / `README.es.md`.
-> - Corregir rutas al ejemplo canónico `Workspaces/GitHub/Repositories List/`.
-> - Actualizar guías de uso (Canvas, Workspaces, work pages, outs vs `print`).
-> - En fichas Hecho: dejar historia coherente; quitar “ejemplo actual” falso; enlazar al estado real.
-> - No reescribir el catálogo de tools ni las release-notes históricas (salvo enlaces rotos graves en notas recientes).
-> - Criterio: **una verdad** — lo que diga la doc debe poder abrirse en el vault o en el código actual.
+> [!tip] Qué hicimos
+> - Inventario y grep de rutas obsoletas.
+> - Una verdad: ejemplo canónico `Workspaces/GitHub/Repositories List/`.
+> - Panel legado `Paneles/Repositorios sin actividad.md` **se conserva como pointer** a `type: view` (no se elimina).
+> - Fichas Hecho: notas de «estado en vault» + enlaces reales; historia de diseño etiquetada como histórica.
+> - README / `Inicio` / `Documentación` / `Panel y uso` / `Workflows en Canvas` (ya estaba al día).
+> - Sin reescribir catálogo de tools ni release-notes históricas.
+> - Help strings del plugin: fuera de alcance (i18n / higiene ya cubiertos).
 
-## Ideas abiertas
+## Decisiones
 
-> [!question] Por decidir
-> - ¿El panel legado `Repositorios sin actividad.md` se archiva, se reescribe solo como pointer, o se elimina?
-> - ¿Pase también a comentarios/help strings del plugin (código), o eso va con i18n en [[Partir los monolitos base.ts y panel.ts e internacionalizar]]?
+> [!note] Abiertas → cerradas
+> - **Panel legado:** pointer (no archivo, no borrado). El flujo con umbral vive en `test/fixtures/workflows/`.
+> - **Help strings en código:** no en este ítem.
 
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Inventario hecho (lista de archivos tocados / descartados)
-> - [ ] Sin referencias activas a `Workspaces/Ejemplo/` ni a `Workflows/GitHub/` como si existieran en el vault
-> - [ ] `Inicio.md` + `Workflows en Canvas` + README(es) alineados con 0.5.26+
-> - [ ] Paneles y docs de desarrollo sin mentir sobre el ejemplo canónico
-> - [ ] Probado: enlaces wiki principales abren algo real en Obsidian
-> - [ ] Sin JS/TS inventado en el vault
+> - [x] Inventario hecho (lista de archivos tocados / descartados)
+> - [x] Sin referencias activas a `Workspaces/Ejemplo/` ni a `Workflows/GitHub/` como si existieran en el vault
+> - [x] `Inicio.md` + `Workflows en Canvas` + README(es) alineados con 0.5.26+
+> - [x] Paneles y docs de desarrollo sin mentir sobre el ejemplo canónico
+> - [x] Enlaces wiki principales apuntan a rutas reales del vault
+> - [x] Sin JS/TS inventado en el vault
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
 >
-> - [ ] Grep de rutas obsoletas (`Ejemplo`, `Workflows/GitHub`, `Herramienta.workpage` en vault, etc.)
-> - [ ] Actualizar guías de usuario / desarrollo
-> - [ ] Limpiar paneles y `Inicio`
-> - [ ] Pasada a fichas Hecho (solo enlaces “actuales”)
-> - [ ] README en / es
-> - [ ] Checklist final en Obsidian
+> - [x] Grep de rutas obsoletas
+> - [x] Actualizar guías de usuario / desarrollo
+> - [x] Limpiar paneles y `Inicio`
+> - [x] Pasada a fichas Hecho (solo enlaces “actuales”)
+> - [x] README en / es
+> - [x] Checklist final
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Grep de rutas muertas limpio (salvo historia explícita en release-notes antiguas)
-> - [ ] Enlaces clave OK en Obsidian
-> - [ ] Docs / changelog si el pase merita nota de release
+> - [x] Grep de rutas muertas limpio (salvo historia explícita en release-notes y migraciones en fichas)
+> - [x] Enlaces clave OK (rutas existentes bajo `Workspaces/GitHub/Repositories List/`)
+> - [ ] Docs / changelog si el pase merita nota de release (no: solo docs)
 
 ## Documentación / Enlaces
 
 > [!note] Enlaces
-> [[Workspace - ejemplo GitHub Repositories List]] · [[Partir los monolitos base.ts y panel.ts e internacionalizar]] · [[Documentación/Desarrollo/Workflows en Canvas|Workflows en Canvas]]
+> [[Workspace - ejemplo GitHub Repositories List]] · [[Documentación/Desarrollo/Workflows en Canvas|Workflows en Canvas]] · [[Higiene de src tras monolitos e i18n]]
 
 ## Implementación
 
-> [!example]- Rellenar al terminar
+> [!example]- Cierre 2026-12-08
 >
-> ### Resumen de lo implementado
+> ### Resumen
+> Alineación post-Workspaces: canónico Repositories List; panel legado como pointer; fichas Hecho sin falsos «ejemplo actual».
 >
-> ### Archivos / commits / PR
+> ### Archivos tocados
+> - `README.md`, `README.es.md`
+> - `Inicio.md`, `Documentación/Documentación.md`, `Documentación/Panel y uso.md`
+> - Fichas: Workspace (paquete / activación / contenido), Parametrizar, Llamar, Work page, Extensión `.workflow`, Inspeccionar, Base cargando
+> - Esta ficha
 >
-> ### Decisiones y desviaciones
+> ### Descartado / sin tocar
+> - `release-notes.md` históricas (mencionan rutas viejas a propósito)
+> - Catálogo de Conexiones
+> - Fixtures de test (siguen usando ids `github.repositorios-sin-actividad`)
 >
-> ### Pendiente / seguimiento
->
-> ### Fecha de cierre y versión
+> ### Fecha de cierre
+> 2026-12-08

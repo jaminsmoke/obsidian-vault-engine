@@ -16,15 +16,18 @@ cssclasses:
 
 # Llamar a un workflow desde otro Canvas
 
+> [!note] Estado en vault (2026-12-08)
+> El Canvas de ejemplo «Archivados» (llamada con `dias: 60`) ya no está en el vault; vive en `test/fixtures/workflows/repositorios-archivados.workflow`. El paquete llamado también es fixture. Ejemplo canónico del vault: [[Workspaces/GitHub/Repositories List/Repositories List.workpage|Repositories List]].
+
 ## Contexto / Problema
 
-> [!info] Situación actual
+> [!info] Situación al diseñar (histórico)
 > Añadir un nodo **Llamar workflow**. El nodo selecciona el flujo por su identificador, le pasa entradas con nombre y entrega la salida elegida a las tarjetas que siguen.
 >
-> **Hoy en el código**
+> **Hoy en el código** (líneas de entonces; la feature ya está entregada)
 > - No existe un nodo de llamada: los tipos son `start`, `tool`, `for`, `if`, `print` y `return` (`src/workflows/nodes/types.ts:29`, `nodes/library.ts:22-47`, `nodes/parse.ts:32-94`).
 > - `readWorkflowGraph` lee un solo Canvas, rechaza más de 64 nodos y comprueba ciclos dentro de ese Canvas (`canvas/graph.ts:44-92`). Los ciclos entre Canvas no se contemplan.
-> - `locateWorkflow(vault, id, start)` ya encuentra un Canvas por el `workflow` de su nodo `start`, solo dentro de `Workflows/` (`canvas/locator.ts:7-40`), pero hoy solo lo usan los paneles (`ui/card.ts:65`).
+> - `locateWorkflow(vault, id, start)` ya encuentra un Canvas por el `workflow` de su nodo `start`, entonces acotado a `Workflows/` (`canvas/locator.ts:7-40`), pero hoy solo lo usan los paneles (`ui/card.ts:65`).
 > - El límite de 50 consultas es una variable local de cada `runWorkflow` (`engine/run.ts:38-43`), así que un workflow llamado tendría su propio límite.
 > - Las salidas con nombre salen de los nodos `return` (`run.ts:115-119`) y `runWorkflow` devuelve el mapa `results`. El controlador publica la Base de la salida que la declare y exige que haya una sola (`engine/controller.ts:94-101`).
 > - Cada herramienta se comprueba como de solo lectura antes de ejecutarse (`controller.ts:83-85`, `nodes/read-tools.ts`).
@@ -62,7 +65,7 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [x] Probar un Canvas que llame a [[Workspaces/GitHub/Repositorios sin actividad/Flujo.workflow|Repositorios sin actividad]] y cuente los repositorios archivados de la lista recibida.
+> - [x] Probar un Canvas que llame a repositorios sin actividad y cuente los archivados (hoy en `test/fixtures/workflows/repositorios-archivados.workflow`).
 > - [x] Señalar las llamadas circulares, por ejemplo A → B → A, antes de repetir la ejecución.
 > - [x] Compartir el límite de consultas entre el flujo principal y los llamados. Si falla un subworkflow, mostrar en qué nodo ocurrió el fallo.
 > - [x] El nodo `call` aparece en la paleta «Añadir nodo de workflow», se crea con un id único y el motor lo reconoce (`test/workflow-nodes.test.ts`, caso de la paleta).
@@ -83,7 +86,7 @@ cssclasses:
 > - [x] Añadir `call` a `WorkflowRuntime` y al caso `call` de `visit` (`run.ts:60-130`), con soporte para entrada en lista.
 > - [x] Implementar `call` en `WorkflowController`: localizar, leer el grafo, comprobar ciclos y profundidad antes de ejecutar y ejecutar el subflujo con el mismo `assertScope`.
 > - [x] Construir el mensaje de error anidado y mostrarlo en la tarjeta (`ui/card.ts`).
-> - [x] Crear un Canvas de ejemplo en `Workflows/GitHub/` que use `call` y sus pruebas.
+> - [x] Crear un Canvas de ejemplo con `call` y sus pruebas (entonces bajo `Workflows/GitHub/`; hoy fixture `repositorios-archivados.workflow`).
 > - [x] Documentar el nodo en `Workflows en Canvas`.
 
 ## Verificación
@@ -101,9 +104,9 @@ cssclasses:
 > **Depende de:** [[Parametrizar workflows desde las notas]]
 >
 > - [[Workflows en Canvas]]
-> - [[Repositorios sin actividad]]
-> - JSON Canvas: <https://jsoncanvas.org/spec/1.0/>
-> - Relacionada: [[Inspeccionar nodos y ejecuciones]] (mostraría la traza de un flujo llamado).
+> - [[Paneles/Repositorios sin actividad|Panel legado]] · fixtures de llamada / umbral
+> - [[Workspaces/GitHub/Repositories List/Repositories List.workpage|Repositories List]]
+> - Relacionada: [[Inspeccionar nodos y ejecuciones]]
 
 ## Implementación
 
@@ -114,7 +117,7 @@ cssclasses:
 > ### Archivos / commits / PR
 > - `src/workflows/engine/calls.ts` (nuevo), `engine/run.ts`, `engine/controller.ts`, `nodes/types.ts`, `nodes/parse.ts`, `nodes/library.ts`, `canvas/locator.ts`, `canvas/insert.ts`, `canvas/commands.ts`, `ui/appearance.ts`.
 > - Tests: `test/workflows.test.ts` (seis casos nuevos, incluido el Canvas de ejemplo) y `test/workflow-nodes.test.ts` (paleta).
-> - `Workflows en Canvas.md`, `release-notes.md` y `Workspaces/GitHub/Archivados/Flujo.workflow` (ejemplo).
+> - `Workflows en Canvas.md`, `release-notes.md` y el Canvas Archivados (migrado a fixture `repositorios-archivados.workflow`).
 >
 > ### Decisiones y desviaciones
 > - El flujo llamado no cambia de cuenta: cada `tool` usa la suya (pregunta abierta de la ficha).

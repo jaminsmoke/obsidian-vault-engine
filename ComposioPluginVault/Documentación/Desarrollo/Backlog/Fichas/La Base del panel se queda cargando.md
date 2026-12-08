@@ -17,8 +17,8 @@ cssclasses:
 
 ## Contexto / Problema
 
-> [!info] Situación actual
-> Al publicar desde el panel, la Base incrustada termina con un `div.bases-table-container.is-loading` vacío que no se resuelve nunca. Se ve en la nota [[Paneles/Repositorios sin actividad|Repositorios sin actividad]] tras pulsar «Ejecutar workflow».
+> [!info] Situación al reportar
+> Al publicar desde el panel, la Base incrustada terminaba con un `div.bases-table-container.is-loading` vacío que no se resolvía nunca. Se reproducía en [[Paneles/Repositorios sin actividad|el panel legado]] (entonces ligado al demo con Base; hoy el panel solo ilustra `type: view`).
 >
 > **Hoy en el código**
 > - Obsidian mantiene vivas dos copias del mismo bloque: la del editor (aunque la nota esté en lectura) y la de la vista de lectura. Cada una crea su `WorkflowCard` y su `WorkflowBaseEmbed` (`src/workflows/ui/base-embed.ts`).
