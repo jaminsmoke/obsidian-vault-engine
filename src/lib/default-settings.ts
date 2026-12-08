@@ -26,4 +26,6 @@ export const DEFAULT_SETTINGS: ComposioSettings = {
   workspacesEnabled: true,
   /** Avanzado cerrado por defecto; el resto abiertos. */
   gruposPlegados: { advanced: true },
+  onboardingDone: false,
+  onboardingSkipped: false,
 };

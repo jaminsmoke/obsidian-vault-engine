@@ -2,6 +2,11 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.31
+
+- **Asistente de primera vez y tarjeta de seguridad (P8).** Modal por pasos (clave acotada → probar → conectar app → bloque de ejemplo); se abre sin clave si no se saltó; comando y botón en Ajustes. La tarjeta de estado muestra filas con semáforo (almacén, alcance, escritura, toolkits, URL base).
+- **Docs públicas en `docs/` (P33/P34).** Uso, seguridad, comunidad, release notes e imágenes viven fuera del vault; el README apunta ahí.
+
 ## 0.5.30
 
 - **Ajustes: tema y secciones (P12).** Colores de estado e insignias con variables del tema; grupos plegables (Avanzado cerrado por defecto, estado en `gruposPlegados`); iconos Lucide por fila.

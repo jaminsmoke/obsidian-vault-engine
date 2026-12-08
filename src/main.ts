@@ -11,6 +11,7 @@ import { createComposioFrame } from "./frames/factory";
 import { setLanguageProvider, t } from "./i18n";
 import { createInlineEditorExtension } from "./frames/inline-editor";
 import { ConnectModal } from "./ui/modals";
+import { OnboardingModal } from "./ui/onboarding";
 import { isDocumentBarTarget } from "./lib/document-bar-target";
 import { errorMessage } from "./lib/errors";
 import {
@@ -187,6 +188,12 @@ export default class ComposioToolsPlugin extends Plugin {
     });
 
     this.addCommand({
+      id: "open-onboarding",
+      name: t("cmd.openOnboarding"),
+      callback: () => this.openOnboarding(),
+    });
+
+    this.addCommand({
       id: "inspect-workflow",
       name: t("cmd.inspectWorkflow"),
       checkCallback: (checking) => {
@@ -198,7 +205,14 @@ export default class ComposioToolsPlugin extends Plugin {
     });
 
     this.app.workspace.onLayoutReady(() => {
-      if (!this.settings.projectApiKey) {
+      const hasKey = Boolean(this.settings.projectApiKey.trim());
+      const showOnboarding =
+        !hasKey && !this.settings.onboardingDone && !this.settings.onboardingSkipped;
+      if (showOnboarding) {
+        this.openOnboarding();
+        return;
+      }
+      if (!hasKey) {
         new Notice(t("main.configureKey"), 6000);
       }
     });
@@ -410,6 +424,10 @@ export default class ComposioToolsPlugin extends Plugin {
     } else {
       new Notice(t("main.openSettingsManually"));
     }
+  }
+
+  openOnboarding(): void {
+    new OnboardingModal(this).open();
   }
 
   /** Almacén de secretos; en tests se puede sustituir. */

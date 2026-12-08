@@ -58,6 +58,10 @@ export interface ComposioSettings {
    * (`status`, `connection`, `workspaces`, `view`, `advanced`).
    */
   gruposPlegados: Record<string, boolean>;
+  /** El asistente de primera vez se completó. */
+  onboardingDone: boolean;
+  /** El usuario saltó el asistente; no se vuelve a abrir solo. */
+  onboardingSkipped: boolean;
 }
 
 /**

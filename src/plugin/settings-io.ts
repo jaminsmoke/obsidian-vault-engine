@@ -73,6 +73,16 @@ export async function loadSettings(this: ComposioToolsPlugin): Promise<void> {
     dirty = true;
   }
 
+  // Migración: quien ya tenía clave no ve el asistente al actualizar.
+  if (typeof data?.onboardingDone !== "boolean") {
+    this.settings.onboardingDone = Boolean(this.settings.projectApiKey.trim());
+    dirty = true;
+  }
+  if (typeof data?.onboardingSkipped !== "boolean") {
+    this.settings.onboardingSkipped = false;
+    dirty = true;
+  }
+
   if (dirty) await this.saveSettings();
 }
 

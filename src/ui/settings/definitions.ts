@@ -46,6 +46,7 @@ export function getSettingDefinitions(this: ComposioSettingTab): SettingDefiniti
           id: "status-summary",
           name: t("settings.statusSummary"),
           aliases: t("settings.statusAliases").split(",").map((alias) => alias.trim()),
+          desc: t("settings.statusSummaryDesc"),
           render: (setting) => this.renderStatusCard(setting),
         },
       ],

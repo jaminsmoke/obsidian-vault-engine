@@ -1,10 +1,13 @@
 import { Notice, Setting } from "obsidian";
 import { t } from "../../i18n";
+import { SCOPED_KEY_DOCS_URL } from "../../lib/scoped-key";
 import { errorMessage } from "../../lib/errors";
+import { encryptionBackend, encryptionBackendLabel } from "../../lib/secure";
 import {
-  encryptionBackend,
-  encryptionBackendLabel,
-} from "../../lib/secure";
+  buildSecurityRows,
+  overallSecurityLevel,
+  securityLevelClass,
+} from "../../lib/security-card";
 import { validateBaseUrl } from "../../lib/settings-mapping";
 import type { ComposioSettingTab } from "./tab";
 import { storeBadge } from "./helpers";
@@ -17,13 +20,22 @@ export function renderStatusCard(this: ComposioSettingTab, setting: Setting): vo
   const secrets = Boolean(this.plugin.secretStore());
   const strength = encryptionBackend();
   const badge = storeBadge(secrets, strength);
+  const rows = buildSecurityRows({
+    hasKey: Boolean(settings.projectApiKey.trim()),
+    secrets,
+    strength,
+    allowWriteActions: settings.allowWriteActions,
+    toolkits: settings.toolkits,
+    urlCheck,
+  });
+  const overall = overallSecurityLevel(rows);
 
   setting.settingEl.empty();
   setting.settingEl.addClass("composio-status-card-row");
 
   const card = setting.settingEl.createDiv({ cls: "composio-status-card" });
   const head = card.createDiv({ cls: "composio-status-head" });
-  head.createSpan({ cls: `composio-dot ${configured ? "is-ok" : "is-warn"}` });
+  head.createSpan({ cls: `composio-dot ${securityLevelClass(overall)}` });
   head.createEl("strong", {
     text: urlInvalid
       ? t("settings.urlInvalid")
@@ -40,10 +52,6 @@ export function renderStatusCard(this: ComposioSettingTab, setting: Setting): vo
   }
   if (configured && settings.sessionId) {
     head.createSpan({ cls: "composio-badge is-blue", text: t("settings.sessionActive") });
-  }
-  // Composio no expone si la clave es total o acotada; solo se sabrá por un 403.
-  if (configured) {
-    head.createSpan({ cls: "composio-badge", text: t("settings.scopeUnknown") });
   }
 
   const summary: string[] = [];
@@ -67,11 +75,45 @@ export function renderStatusCard(this: ComposioSettingTab, setting: Setting): vo
         : t("settings.statusHintMissing"),
   });
 
+  const security = card.createDiv({ cls: "composio-security-section" });
+  security.createEl("strong", {
+    cls: "composio-security-title",
+    text: t("security.sectionTitle"),
+  });
+  const list = security.createDiv({ cls: "composio-security-rows" });
+  for (const row of rows) {
+    const line = list.createDiv({ cls: "composio-security-row" });
+    line.createSpan({ cls: `composio-dot ${securityLevelClass(row.level)}` });
+    const body = line.createDiv({ cls: "composio-security-body" });
+    body.createSpan({ cls: "composio-security-label", text: row.label });
+    body.createSpan({ cls: "composio-security-detail", text: row.detail });
+    if (row.actionLabel && row.actionId) {
+      const action = line.createEl("button", {
+        text: row.actionLabel,
+        cls: "composio-security-action",
+      });
+      const actionId = row.actionId;
+      action.onclick = () => {
+        if (actionId === "open-docs") {
+          window.open(SCOPED_KEY_DOCS_URL, "_blank");
+          return;
+        }
+        if (actionId === "open-view") {
+          void this.plugin.activateView();
+          return;
+        }
+        this.plugin.openSettings();
+      };
+    }
+  }
+
   const actions = card.createDiv({ cls: "composio-actions" });
   const test = actions.createEl("button", { text: t("settings.testConnection") });
   test.disabled = !configured;
   const openView = actions.createEl("button", { text: t("settings.openView"), cls: "mod-cta" });
   openView.onclick = () => void this.plugin.activateView();
+  const onboard = actions.createEl("button", { text: t("settings.openOnboarding") });
+  onboard.onclick = () => this.plugin.openOnboarding();
   const copy = actions.createEl("button", { text: t("settings.copyDiagnostics") });
   copy.onclick = () => void this.copyDiagnostic();
 
