@@ -421,3 +421,47 @@
   font-size: 12px;
 }
 
+.composio-workpage-view {
+  height: 100%;
+  overflow: auto;
+}
+
+.composio-workpage-root {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem 2rem;
+}
+
+.composio-workpage-kicker {
+  margin: 0 0 0.25rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.composio-workpage-header h1 {
+  margin: 0 0 0.5rem;
+}
+
+.composio-workpage-description {
+  margin: 0 0 1.25rem;
+  color: var(--text-muted);
+}
+
+.composio-workpage-empty {
+  color: var(--text-muted);
+}
+
+.composio-workpage-workflows {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.composio-workpage-workflow-meta {
+  margin: 0 0 0.35rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+

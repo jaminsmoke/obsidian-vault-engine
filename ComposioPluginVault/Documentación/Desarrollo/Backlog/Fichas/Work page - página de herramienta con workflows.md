@@ -1,5 +1,5 @@
 ---
-estado: Por hacer
+estado: En curso
 prioridad: Media
 area: Workflows
 tipo: Mejora
@@ -18,10 +18,20 @@ cssclasses:
 
 # Work page: página de herramienta con workflows
 
+> [!note] Arranque 2026-12-08
+> En curso tras cerrar `.workflow` (0.5.15). Primer paso: fijar extensión/modelo provisionales, registrar `.workpage` y una vista mínima (lista de workflows + ejecutar) sin migrar aún el panel markdown. Sale en **0.5.16** como prototipo; la ficha **sigue En curso**.
+>
+> **Decisiones provisionales**
+> - Nombre: **Work page** (se puede renombrar luego).
+> - Extensión: **`.workpage`**.
+> - Formato actual: JSON con `composioWorkpageVersion`, `title`, `description` opcional y `workflows[]`. **A valorar en una release siguiente:** si el documento debe ser HTML (con CSS/JS o TS) u otro formato más presentable, en lugar de JSON puro.
+> - La Base sigue en `.base` hermano del paquete; la work page solo la referencia.
+> - Las notas `composio` sueltas y los paneles `.md` no se tocan en este paso.
+
 ## Contexto / Problema
 
 > [!info] Situación actual
-> Hoy una «herramienta» compuesta se reparte entre Canvas de workflow (`.canvas` en `Workflows/`), paneles markdown con bloques `composio-workflow` y notas con bloques `composio` sueltos (`src/workflows/ui/card.ts`, `src/blocks/`). No hay un documento que diga «estos workflows juntos forman esta herramienta» ni que separe visualmente lo que es el flujo de lo que es la página.
+> Hoy una «herramienta» compuesta se reparte entre archivos `.workflow` en `Workflows/`, paneles markdown con bloques `composio-workflow` y notas con bloques `composio` sueltos (`src/workflows/ui/card.ts`, `src/blocks/`). No hay un documento que diga «estos workflows juntos forman esta herramienta» ni que separe visualmente lo que es el flujo de lo que es la página.
 >
 > **Hoy en el código**
 > - El panel/nota embebe un workflow con `composio-workflow` (tipo `view`) y opcionalmente una Base (`WorkflowBaseEmbed`).
@@ -51,30 +61,31 @@ cssclasses:
 
 > [!question] Por decidir
 > - **Nombre definitivo:** «work page» es provisional. Alternativas a valorar: tool page, kit, playbook, panel de herramienta, superficie…
-> - **Extensión de archivo:** `.workpage`, `.composio`, `.tool`, otra — debe ser estable y no chocar con Obsidian.
-> - ¿Una work page puede embeber también bloques markdown sueltos, o solo workflows + chrome de la página?
-> - ¿La Base publicada vive dentro de la work page, al lado del `.workflow`, o sigue en un `.base` hermano?
-> - ¿Hace falta un índice «herramientas» en el panel lateral del plugin?
-> - Orden de implementación: ¿después de estabilizar `.workflow`, o un prototipo de work page que aún apunte a `.canvas`?
+> - **Extensión de archivo:** `.workpage` adoptada de forma provisional en el arranque; renombrable si hace falta.
+> - **Formato del documento:** JSON sirve para el prototipo 0.5.16; valorar HTML (+ CSS / JS o TS) u otra arquitectura de presentación antes de cerrar la ficha.
+> - ¿Una work page puede embeber también bloques markdown sueltos, o solo workflows + chrome de la página? → **Solo workflows + chrome** en el primer paso.
+> - ¿La Base publicada vive dentro de la work page, al lado del `.workflow`, o sigue en un `.base` hermano? → **Sigue en `.base` hermano**; la work page la referencia.
+> - ¿Hace falta un índice «herramientas» en el panel lateral del plugin? → Más adelante.
+> - Orden de implementación: ¿después de estabilizar `.workflow`, o un prototipo de work page que aún apunte a `.canvas`? → **Después de `.workflow`** (ya estable en 0.5.15).
 
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Existe un tipo de documento del plugin que agrupa uno o más workflows de una herramienta.
-> - [ ] Se distingue en la UI qué es del workflow y qué es de la página.
-> - [ ] No rompe las notas con bloques `composio` sueltos ni los paneles actuales hasta migrarlos.
-> - [ ] El nombre y la extensión definitivos están documentados (aunque el título de la ficha diga «work page»).
-> - [ ] Hay al menos un ejemplo migrado o creado en la bóveda de desarrollo.
-> - [ ] Tests de parseo/apertura del documento nuevo.
+> - [x] Existe un tipo de documento del plugin que agrupa uno o más workflows de una herramienta. *(`.workpage` + vista)*
+> - [x] Se distingue en la UI qué es del workflow y qué es de la página. *(kicker/título vs. tarjetas)*
+> - [x] No rompe las notas con bloques `composio` sueltos ni los paneles actuales hasta migrarlos.
+> - [ ] El nombre y la extensión definitivos están documentados (aunque el título de la ficha diga «work page»). *(provisional `.workpage`)*
+> - [x] Hay al menos un ejemplo migrado o creado en la bóveda de desarrollo. *(`Herramienta.workpage`)*
+> - [x] Tests de parseo/apertura del documento nuevo.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
 >
-> - [ ] Acordar nombre, extensión y modelo de datos (con Jorge).
-> - [ ] Esperar o alinear con [[Extensión .workflow para workflows]].
-> - [ ] Registrar la extensión y una vista mínima (lista de workflows + ejecutar).
-> - [ ] Separar layout de página vs. estado/salida del workflow.
+> - [x] Acordar nombre, extensión y modelo de datos (provisional en nota de arranque).
+> - [x] Esperar o alinear con [[Extensión .workflow para workflows]].
+> - [x] Registrar la extensión y una vista mínima (lista de workflows + ejecutar).
+> - [ ] Separar layout de página vs. estado/salida del workflow. *(chrome de página vs. tarjetas de workflow ya separado en la vista mínima)*
 > - [ ] Migración opcional desde notas `composio-workflow`.
 > - [ ] Docs en [[Panel y uso]] / [[Workflows en Canvas]] (o documento sucesor).
 
@@ -83,7 +94,7 @@ cssclasses:
 > [!success] Antes de cerrar
 > - [ ] Tests pasan
 > - [ ] Build OK
-> - [ ] Probado en Obsidian
+> - [ ] Probado en Obsidian *(con la build instalada)*
 > - [ ] Docs / changelog actualizados
 > - [ ] Revisión de seguridad (si aplica)
 
@@ -97,14 +108,22 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Rellenar al terminar
+> [!example]- En curso (paso inicial 2026-12-08)
 >
 > ### Resumen de lo implementado
+> Extensión `.workpage`, parse/serialize, vista mínima con chrome de página + `WorkflowCard` por ref, ejemplo `Herramienta.workpage`, tests.
 >
 > ### Archivos / commits / PR
+> - `src/workflows/workpage/format.ts`, `view.ts`
+> - `src/main.ts`, `src/blocks/styles.css`
+> - `test/workpage-format.test.ts`
+> - `Workflows/GitHub/Repositorios sin actividad/Herramienta.workpage`
+> - Release **0.5.16** (prototipo; ficha sigue En curso).
 >
 > ### Decisiones y desviaciones
+> Nombre/extensión provisionales. JSON solo como prototipo. Reutiliza tarjetas del panel; no migra `Paneles/*.md` aún.
 >
 > ### Pendiente / seguimiento
+> Arquitectura del formato (¿JSON vs HTML/CSS/JS|TS?), nombre definitivo, migración del panel markdown, docs, prueba en Obsidian con 0.5.16, índice en el panel lateral.
 >
 > ### Fecha de cierre y versión

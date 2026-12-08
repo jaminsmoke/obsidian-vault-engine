@@ -44,6 +44,11 @@ import {
   isWorkflowSourceExtension,
   workflowFileExtensions,
 } from "./workflows/canvas/format";
+import {
+  WORKPAGE_VIEW_TYPE,
+  WorkpageView,
+  workpageFileExtensions,
+} from "./workflows/workpage/view";
 import { ComposioView, VIEW_TYPE } from "./ui/panel";
 import { ComposioSettingTab } from "./ui/settings";
 
@@ -115,6 +120,8 @@ export default class ComposioToolsPlugin extends Plugin {
     // Misma estructura JSON que Canvas: la vista nativa pinta nodos/aristas.
     // Una vista propia (sin textarea) puede sustituir esto más adelante.
     this.registerExtensions(workflowFileExtensions(), "canvas");
+    this.registerView(WORKPAGE_VIEW_TYPE, (leaf) => new WorkpageView(leaf, this));
+    this.registerExtensions(workpageFileExtensions(), WORKPAGE_VIEW_TYPE);
     this.addSettingTab(new ComposioSettingTab(this.app, this));
 
     this.registerMarkdownCodeBlockProcessor("composio", (source, el, ctx) => {

@@ -2,6 +2,11 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.16
+
+- **Work page (prototipo).** Nueva extensión `.workpage`: página de herramienta que lista workflows por identificador y reutiliza las tarjetas del panel para ejecutarlos.
+- Ejemplo en `Workflows/GitHub/Repositorios sin actividad/Herramienta.workpage`. El formato JSON es provisional; la ficha sigue abierta para valorar HTML u otra presentación.
+
 ## 0.5.15
 
 - **`.workflow` se abre como Canvas.** La extensión se registra con la vista nativa `canvas` (mismo JSON de nodos y aristas), así que el grafo se ve y edita como antes. Se elimina el editor textarea provisional.

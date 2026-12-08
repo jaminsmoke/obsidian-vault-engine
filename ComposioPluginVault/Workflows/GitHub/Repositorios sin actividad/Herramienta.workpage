@@ -1,0 +1,18 @@
+{
+	"composioWorkpageVersion": 1,
+	"title": "Repositorios sin actividad",
+	"description": "Página de herramienta de ejemplo: ejecuta el workflow de GitHub y muestra resultados (incluye un umbral distinto de 90 días).",
+	"workflows": [
+		{
+			"workflow": "github.repositorios-sin-actividad",
+			"base": "Resultados.base#Repositorios",
+			"label": "Actualizar desde GitHub"
+		},
+		{
+			"workflow": "github.repositorios-sin-actividad",
+			"with": { "dias": 90 },
+			"output": "repositorios",
+			"label": "Repositorios sin push en 90 días"
+		}
+	]
+}
