@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.40
+
+- **Módulos Documents y Workspaces (P46).** `src/frames`, la barra de documento, el selector/inserción de marcos y el render inline pasan a `src/modules/documents`; `src/workspaces` pasa a `src/modules/workspaces`. La base compartida (`api`, `payload`, `lib`, `i18n`) queda fuera de `modules/`. Sin cambios de comportamiento; 575 tests, build y lint en verde.
+
 ## 0.5.39
 
 - **Reorganización en torno a Workspaces (P45).** `src/workflows` desaparece: familias, paquetes, workflows y work pages pasan a `src/workspaces/{families,packages,workflows,workpages}`. La lógica de familia sale del manifiesto a su propio módulo y los fixtures quedan en `src/workspaces/fixtures`. Sin cambios de comportamiento; 575 tests, build y lint en verde.

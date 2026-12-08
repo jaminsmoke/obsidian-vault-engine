@@ -1,11 +1,12 @@
 ---
-estado: En curso
+estado: Hecho
 prioridad: Media
 area: Desarrollo
 tipo: Deuda técnica
 esfuerzo: M
 orden: 390
 creado: 2026-12-08
+cerrado: 2026-12-08
 depende_de:
   - "[[Reorganizar src en torno a Workspaces]]"
 propuesta: P46
@@ -106,7 +107,7 @@ cssclasses:
 > - [x] Build y lint en verde.
 > - [x] Sin imports rotos ni rutas de estilo antiguas.
 > - [x] Cobertura y arquitectura actualizadas.
-> - [ ] Release publicada.
+> - [x] Release 0.5.40 publicada.
 
 ## Documentación / Enlaces
 
@@ -118,7 +119,7 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Implementación 2026-12-08 (pendiente de release)
+> [!example]- Implementación 2026-12-08 (cierre 0.5.40)
 >
 > ### Resumen
 > `src/modules/` agrupa las dos capacidades: `documents/` y `workspaces/`. La base compartida (`api`, `payload`, `lib`, `i18n`) queda fuera, igual que `plugin/` y `ui/`. Sin cambios de comportamiento.
