@@ -64,7 +64,11 @@ export class WorkflowCard extends MarkdownRenderChild {
     try {
       if (panel.workflow) this.panelTarget = await this.plugin.workflows.locate(panel.workflow, panel.start);
       else if (panel.canvas && panel.start) this.panelTarget = { path: panel.canvas, start: panel.start };
-      if (execute && this.panelTarget) await this.plugin.workflows.run(this.panelTarget.path, this.panelTarget.start);
+      if (execute && this.panelTarget) {
+        await this.plugin.workflows.run(this.panelTarget.path, this.panelTarget.start, {
+          params: panel.with, publish: panel.publish,
+        });
+      }
     } catch (error) {
       this.panelTarget = undefined;
       this.panelError = errorMessage(error);
@@ -79,7 +83,7 @@ export class WorkflowCard extends MarkdownRenderChild {
     if (!config) return;
     const store = this.plugin.workflows;
     const path = this.path();
-    const snapshot = store.snapshot(path);
+    const snapshot = store.snapshot(path, config.type === "view" ? config.with : undefined);
     const controls = this.controls ?? this.containerEl;
     controls.empty();
     const panel = config.type === "view";
@@ -105,7 +109,7 @@ export class WorkflowCard extends MarkdownRenderChild {
           return;
         }
         const path = this.path();
-        if (path) void store.run(path, config.id, this.nativeView());
+        if (path) void store.run(path, config.id, { view: this.nativeView() });
         else message.setText("Abre el Canvas que contiene este nodo.");
       };
       const error = this.panelError ?? snapshot?.message;

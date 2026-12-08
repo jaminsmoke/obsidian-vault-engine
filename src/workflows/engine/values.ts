@@ -1,18 +1,28 @@
 import { getByPath, isRecord } from "../../blocks/helpers";
+import { inputName } from "../nodes/inputs";
 import type { IfNode, PrintNode } from "../nodes/types";
+import type { WorkflowInputs } from "./inputs";
 
-export function bindings(template: unknown, item: unknown, depth = 0): unknown {
+function substitute(value: unknown, inputs: WorkflowInputs): unknown {
+  const name = inputName(value);
+  if (!name) return value;
+  if (!(name in inputs)) throw new Error(`El parámetro ${name} no está declarado en el nodo de inicio.`);
+  return inputs[name];
+}
+
+export function bindings(template: unknown, item: unknown, inputs: WorkflowInputs = {}, depth = 0): unknown {
   if (depth > 20) throw new Error("Los argumentos del nodo tienen demasiados niveles.");
   if (typeof template === "string") {
+    if (inputName(template)) return substitute(template, inputs);
     const ref = /^\{\{\s*item(?:\.([^}]+?))?\s*\}\}$/.exec(template);
     if (!ref) return template;
     const bound = getByPath(item, ref[1]?.trim());
     if (bound === undefined) throw new Error(`El elemento no contiene ${ref[1] ?? "datos"}.`);
     return bound;
   }
-  if (Array.isArray(template)) return template.map((entry: unknown) => bindings(entry, item, depth + 1));
+  if (Array.isArray(template)) return template.map((entry: unknown) => bindings(entry, item, inputs, depth + 1));
   if (isRecord(template)) {
-    return Object.fromEntries(Object.entries(template).map(([key, data]) => [key, bindings(data, item, depth + 1)]));
+    return Object.fromEntries(Object.entries(template).map(([key, data]) => [key, bindings(data, item, inputs, depth + 1)]));
   }
   return template;
 }
@@ -23,17 +33,18 @@ function comparable(a: unknown, b: unknown): number | undefined {
   return undefined;
 }
 
-export function matches(node: IfNode, item: unknown, now: number): boolean {
+export function matches(node: IfNode, item: unknown, now: number, inputs: WorkflowInputs = {}): boolean {
   const actual = getByPath(item, node.path);
   if (node.op === "exists") return actual !== null && actual !== undefined;
-  if (node.op === "eq") return actual === node.value;
-  if (node.op === "neq") return actual !== node.value;
+  const expected = substitute(node.value, inputs);
+  if (node.op === "eq") return actual === expected;
+  if (node.op === "neq") return actual !== expected;
   if (node.op === "older-than-days") {
-    if (typeof actual !== "string" || typeof node.value !== "number") return false;
+    if (typeof actual !== "string" || typeof expected !== "number") return false;
     const date = Date.parse(actual);
-    return Number.isFinite(date) && date <= now - node.value * 86_400_000;
+    return Number.isFinite(date) && date <= now - expected * 86_400_000;
   }
-  const comparison = comparable(actual, node.value);
+  const comparison = comparable(actual, expected);
   if (comparison === undefined) return false;
   switch (node.op) {
     case "gt": return comparison > 0;

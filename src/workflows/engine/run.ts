@@ -2,6 +2,7 @@ import { getByPath, resolveCollection } from "../../blocks/helpers";
 import { errorMessage } from "../../lib/errors";
 import type { WorkflowGraph, WorkflowPort } from "../canvas/graph";
 import type { PrintNode, ReturnNode, ToolNode } from "../nodes/types";
+import { resolveInputs } from "./inputs";
 import { bindings, matches, printData } from "./values";
 
 type Value = { kind: "value"; data: unknown } | { kind: "items"; data: unknown[] };
@@ -30,8 +31,11 @@ function items(data: unknown[]): Value {
 
 export async function runWorkflow(
   graph: WorkflowGraph, startId: string, runtime: WorkflowRuntime,
+  params?: Record<string, unknown>,
 ): Promise<Map<string, WorkflowResult>> {
-  if (graph.nodes.get(startId)?.type !== "start") throw new Error(`No existe el nodo de inicio ${startId}.`);
+  const start = graph.nodes.get(startId);
+  if (start?.type !== "start") throw new Error(`No existe el nodo de inicio ${startId}.`);
+  const inputs = resolveInputs(start, params);
   const ran = new Set<string>();
   const results = new Map<string, WorkflowResult>();
   const now = runtime.now?.() ?? Date.now();
@@ -43,7 +47,7 @@ export async function runWorkflow(
   }
 
   async function toolValue(node: ToolNode, input: unknown): Promise<unknown> {
-    const args = bindings(node.args, input) as Record<string, unknown>;
+    const args = bindings(node.args, input, inputs) as Record<string, unknown>;
     if (!node.paginate) return call(node, args);
     const { path, pageSize, maxPages } = node.paginate;
     const combined: unknown[] = [];
@@ -97,12 +101,12 @@ export async function runWorkflow(
           if (input.kind === "items") {
             const yes: unknown[] = [];
             const no: unknown[] = [];
-            for (const entry of input.data) (matches(node, entry, now) ? yes : no).push(entry);
+            for (const entry of input.data) (matches(node, entry, now, inputs) ? yes : no).push(entry);
             outputs.true = items(yes);
             outputs.false = items(no);
             count = yes.length;
           } else {
-            const yes = matches(node, input.data, now);
+            const yes = matches(node, input.data, now, inputs);
             outputs[yes ? "true" : "false"] = input;
             count = yes ? 1 : 0;
           }

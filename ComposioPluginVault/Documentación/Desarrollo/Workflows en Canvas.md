@@ -8,12 +8,14 @@ Cada familia se distingue por su color, icono y nombre. Las tarjetas muestran **
 
 | Nodo | Qué hace |
 | --- | --- |
-| `start` | Muestra el botón de ejecución manual. Admite un `value` inicial opcional. |
+| `start` | Muestra el botón de ejecución manual. Admite un `value` inicial opcional y `inputs` con los parámetros del workflow. |
 | `tool` | Ejecuta una herramienta con una etiqueta explícita de lectura. Usa `tool`, `args` y, si hay varias cuentas, `account` con el alias o ID de la elegida. |
 | `for` | Recorre una lista. Usa `path` si la lista está dentro de un objeto. Una herramienta situada después recibe cada elemento por separado. |
 | `if` | Evalúa `path`, `op` y `value`. Las flechas salientes se etiquetan `sí` o `no`. Después de un `for`, cada elemento va a la rama que le corresponde. |
 | `print` | Muestra la salida. `format: auto` elige texto, JSON o lista según el dato. También admite `text`, `json`, `list` y `table`. |
 | `return` | Declara una salida con `name` y pasa los mismos datos al siguiente nodo. Con `base`, publica una lista de filas y asigna cada propiedad de la Base a un campo de la lista. |
+
+Un workflow puede declarar `inputs` en el nodo de inicio, con `type` (`text`, `number` o `boolean`), `default` y, según el tipo, `min`/`max` u `options`. Escribe `{{input.dias}}` como valor completo de un argumento o en el `value` de un `if`; el motor valida nombres, tipos, rangos y opciones antes de la primera consulta, con un mensaje que nombra el parámetro. Sin `inputs`, el workflow se ejecuta igual que antes.
 
 En un nodo `tool`, escribe `"{{item.id}}"` como valor completo de un argumento para tomar el ID del elemento actual. Para APIs con `page` y `per_page`, `paginate` acepta `path`, `pageSize` (hasta 100) y `maxPages` (hasta 20). Si se llega al límite con una página llena, se muestra un error para evitar un resultado incompleto.
 
@@ -25,7 +27,7 @@ En un `print` de tipo `table` puedes usar las mismas `columns` y `link` que en u
 
 Crea una carpeta por workflow dentro de `Workflows/`, con `Flujo.canvas` y, si publica datos tabulares, `Resultados.base`. Declara un identificador estable con `workflow` en el nodo de inicio. El plugin genera las filas técnicas en `_datos/` y las excluye de Git en esta bóveda. La Base muestra la última ejecución que se publicó completa y conserva sus vistas al reejecutar.
 
-Los paneles viven en `Paneles/`. Un bloque `type: view` usa el identificador `workflow` para ejecutar desde cualquier nota y puede mostrar una salida nombrada con `output`. Si quieres filtros y vistas nativas, indica por ejemplo `base: "Resultados.base#Repositorios"`. El bloque incrusta la Base del paquete y actualiza la vista al publicar. Las referencias antiguas por `canvas` y `start` siguen disponibles. Las salidas estructuradas de la ejecución viven en memoria y la proyección tabular queda guardada en la bóveda.
+Los paneles viven en `Paneles/`. Un bloque `type: view` usa el identificador `workflow` para ejecutar desde cualquier nota y puede mostrar una salida nombrada con `output`. También acepta `with: { dias: 60 }` para pasar parámetros, y cada conjunto de valores guarda su propia ejecución en memoria. La Base solo la publica la ejecución que usa los valores predeterminados; añade `publish: true` al bloque para publicar desde un panel con parámetros. Si quieres filtros y vistas nativas, indica por ejemplo `base: "Resultados.base#Repositorios"`. El bloque incrusta la Base del paquete y actualiza la vista al publicar. Las referencias antiguas por `canvas` y `start` siguen disponibles. Las salidas estructuradas de la ejecución viven en memoria y la proyección tabular queda guardada en la bóveda.
 
 Esta primera versión admite una entrada por nodo, varias salidas y hasta 50 consultas por ejecución. Usa `for` para recorrer datos y conserva el grafo sin ciclos.
 

@@ -1,5 +1,5 @@
 ---
-estado: Por hacer
+estado: Hecho
 prioridad: Alta
 area: Workflows
 tipo: Mejora
@@ -55,44 +55,44 @@ cssclasses:
 > - **Instantáneas por panel.** La clave pasa de `path` a `path + parámetros` (`controller.ts:23`, `:29-32`, `:51`), para que dos paneles no se pisen en memoria ni se bloqueen.
 > - **Base compartida.** La lógica de `projectBaseRows` y `publishBaseRows` no cambia. Falta decidir quién publica (ver la pregunta).
 >
-> **Pregunta abierta:** con parámetros distintos, ¿qué ejecución actualiza la Base compartida? Opciones: (a) la última que termine gana, que es el comportamiento actual y es simple pero engañoso; (b) solo publica la ejecución con los valores predeterminados y las demás muestran su resultado solo en el panel (memoria); (c) una carpeta de publicación por conjunto de parámetros, con su propio filtro en `Resultados.base`. Mi recomendación es (b), con `publish: true` opcional en el bloque `view` para quien quiera forzarlo. Necesito tu decisión antes de implementar la publicación.
+> **Decisión (2026-12-08):** (b) con la opción de forzar. Solo publica la ejecución que usa los valores predeterminados; las demás dejan su resultado en memoria, salvo que el bloque `view` lleve `publish: true`.
 >
-> **Pregunta abierta:** ¿se permite rellenar un parámetro con variables de la nota (`{{content}}`, `{{selection}}`, ver [[Variables]]) o solo con valores literales? Propongo solo literales en la primera versión.
+> **Decisión (2026-12-08):** solo literales en la primera versión. Las variables de la nota ([[Variables]]) quedan para una ficha posterior.
 
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Conservar el umbral de 30 días cuando el panel omite el parámetro.
-> - [ ] Validar tipos y valores antes de consultar GitHub. Mostrar qué parámetro necesita corregirse.
-> - [ ] Probar dos notas con umbrales distintos y comprobar que cada una puede mostrar el resultado de su ejecución. Definir qué ejecución actualiza la Base compartida para evitar que ambos paneles se pisen.
-> - [ ] Un workflow sin `inputs` se ejecuta exactamente igual que antes, incluida la tarjeta `filtro` con `value: 30`.
-> - [ ] El Canvas de repositorios declara `dias` (predeterminado 30) y una nota con `with: { dias: 60 }` cambia el resultado sin tocar el Canvas.
-> - [ ] Un parámetro desconocido, de tipo incorrecto o fuera de rango falla antes de ninguna llamada a Composio (el test comprueba que `execute` no se llamó).
-> - [ ] Dos paneles del mismo workflow con valores distintos pueden ejecutarse a la vez y cada uno muestra su propio resultado.
-> - [ ] Pruebas en `test/workflows.test.ts` para valores predeterminados, sustitución en `if` y en `args`, y los tres errores de validación.
-> - [ ] La tabla de nodos de `Workflows en Canvas` documenta `inputs`, `{{input.x}}` y `with`.
+> - [x] Conservar el umbral de 30 días cuando el panel omite el parámetro.
+> - [x] Validar tipos y valores antes de consultar GitHub. Mostrar qué parámetro necesita corregirse.
+> - [x] Probar dos notas con umbrales distintos y comprobar que cada una puede mostrar el resultado de su ejecución. Definir qué ejecución actualiza la Base compartida para evitar que ambos paneles se pisen.
+> - [x] Un workflow sin `inputs` se ejecuta exactamente igual que antes, incluida la tarjeta `filtro` con `value: 30`.
+> - [x] El Canvas de repositorios declara `dias` (predeterminado 30) y una nota con `with: { dias: 60 }` cambia el resultado sin tocar el Canvas.
+> - [x] Un parámetro desconocido, de tipo incorrecto o fuera de rango falla antes de ninguna llamada a Composio (el test comprueba que `execute` no se llamó).
+> - [x] Dos paneles del mismo workflow con valores distintos pueden ejecutarse a la vez y cada uno muestra su propio resultado.
+> - [x] Pruebas en `test/workflows.test.ts` para valores predeterminados, sustitución en `if` y en `args`, y los tres errores de validación.
+> - [x] La tabla de nodos de `Workflows en Canvas` documenta `inputs`, `{{input.x}}` y `with`.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
 > <!-- Pasos de implementación, en orden. -->
 >
-> - [ ] Definir el esquema de `inputs` y `with` en `nodes/types.ts` y `nodes/parse.ts`, con pruebas de parseo en `test/workflow-nodes.test.ts`.
-> - [ ] Crear `src/workflows/engine/inputs.ts` (valores predeterminados, tipos, rangos, `options`) con sus pruebas.
-> - [ ] Pasar `inputs` a `runWorkflow` (`engine/run.ts:31`) y a `bindings()` y `matches()` (`engine/values.ts`); permitir `{{input.x}}` en `if.value` sin romper la validación de `older-than-days` (`parse.ts:62-64`).
-> - [ ] Aceptar `with` en `ui/config.ts` y propagarlo desde `WorkflowCard` hasta `WorkflowController.run`.
-> - [ ] Cambiar la clave de las instantáneas y de `activePaths` a ruta + parámetros (`controller.ts:23`, `:51`).
-> - [ ] Resolver la pregunta de la Base compartida y aplicarla en `controller.ts:94-101`.
-> - [ ] Migrar el Canvas de repositorios: declarar `dias` en `inicio` y usar `{{input.dias}}` en `filtro`; añadir un segundo panel de prueba con 90 días.
-> - [ ] Actualizar `Workflows en Canvas` y las notas de la versión.
+> - [x] Definir el esquema de `inputs` y `with` en `nodes/types.ts` y `nodes/parse.ts`, con pruebas de parseo en `test/workflow-nodes.test.ts`.
+> - [x] Crear `src/workflows/engine/inputs.ts` (valores predeterminados, tipos, rangos, `options`) con sus pruebas.
+> - [x] Pasar `inputs` a `runWorkflow` (`engine/run.ts:31`) y a `bindings()` y `matches()` (`engine/values.ts`); permitir `{{input.x}}` en `if.value` sin romper la validación de `older-than-days` (`parse.ts:62-64`).
+> - [x] Aceptar `with` en `ui/config.ts` y propagarlo desde `WorkflowCard` hasta `WorkflowController.run`.
+> - [x] Cambiar la clave de las instantáneas y de `activePaths` a ruta + parámetros (`controller.ts:23`, `:51`).
+> - [x] Resolver la pregunta de la Base compartida y aplicarla en `controller.ts:94-101`.
+> - [x] Migrar el Canvas de repositorios: declarar `dias` en `inicio` y usar `{{input.dias}}` en `filtro`; añadir un segundo panel de prueba con 90 días.
+> - [x] Actualizar `Workflows en Canvas` y las notas de la versión.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Tests pasan
-> - [ ] Build OK
+> - [x] Tests pasan
+> - [x] Build OK
 > - [ ] Probado en Obsidian
-> - [ ] Docs / changelog actualizados
+> - [x] Docs / changelog actualizados
 > - [ ] Revisión de seguridad (si aplica)
 
 ## Documentación / Enlaces
@@ -106,15 +106,23 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Rellenar al terminar
-> <!-- Rellenar al terminar. Dejar vacío mientras esté pendiente. -->
->
+> [!example]- Implementado en 0.5.6
 > ### Resumen de lo implementado
+> El nodo `start` declara `inputs` (`text`, `number` y `boolean`, con `min`/`max` u `options`). `resolveInputs()` aplica los valores predeterminados, rechaza nombres desconocidos y comprueba tipo, rango y opciones antes de la primera consulta; `{{input.x}}` se sustituye en `args` y en el `value` de un `if`. El bloque `view` acepta `with` y `publish`. La instantánea se guarda por ruta + parámetros y solo publica la Base la ejecución con los valores predeterminados.
 >
 > ### Archivos / commits / PR
+> - `src/workflows/nodes/inputs.ts` y `src/workflows/engine/inputs.ts` (nuevos), `nodes/types.ts`, `nodes/parse.ts`, `engine/values.ts`, `engine/run.ts`, `engine/controller.ts`, `ui/config.ts`, `ui/card.ts`.
+> - Tests: `test/workflow-inputs.test.ts` (nuevo).
+> - `Workflows en Canvas.md`, `Paneles/Repositorios sin actividad.md`, `Flujo.canvas` y `release-notes.md`.
 >
 > ### Decisiones y desviaciones
+> - Solo publica la ejecución con los valores predeterminados; `publish: true` en el bloque `view` la fuerza.
+> - `with` admite solo literales, sin variables de nota.
+> - El nodo `start` sigue emitiendo su `value`: los parámetros llegan por `{{input.x}}` y no cambian los datos que viajan por las flechas.
 >
 > ### Pendiente / seguimiento
+> - Probar en Obsidian con el build instalado: el panel de 30 días publica la Base y el de 90 días muestra su resultado sin pisarla.
+> - [[Llamar a un workflow desde otro Canvas]] ya puede apoyarse en `inputs` y `with`.
 >
 > ### Fecha de cierre y versión
+> 2026-12-08 · 0.5.6

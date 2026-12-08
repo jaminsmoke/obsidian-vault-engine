@@ -8,7 +8,14 @@ import { locateWorkflow, type WorkflowTarget } from "../canvas/locator";
 import { isWorkflowReadTool } from "../nodes/read-tools";
 import { projectBaseRows } from "../storage/rows";
 import { publishBaseRows } from "../storage/vault";
+import { runKey, usesOnlyDefaults } from "./inputs";
 import { runWorkflow, type WorkflowNodeState, type WorkflowResult } from "./run";
+
+type RunOptions = {
+  view?: TextFileView;
+  params?: Record<string, unknown>;
+  publish?: boolean;
+};
 
 type Snapshot = {
   scope: string;
@@ -26,8 +33,8 @@ export class WorkflowController {
 
   constructor(private readonly plugin: ComposioToolsPlugin) {}
 
-  snapshot(path: string | undefined): Snapshot | undefined {
-    const snapshot = path ? this.snapshots.get(path) : undefined;
+  snapshot(path: string | undefined, params?: Record<string, unknown>): Snapshot | undefined {
+    const snapshot = path ? this.snapshots.get(runKey(path, params)) : undefined;
     return snapshot?.scope === this.plugin.client.accountScope ? snapshot : undefined;
   }
 
@@ -47,14 +54,15 @@ export class WorkflowController {
     this.notify();
   }
 
-  async run(path: string, startId: string, view?: TextFileView): Promise<void> {
-    if (this.activePaths.has(path)) return;
-    this.activePaths.add(path);
+  async run(path: string, startId: string, options: RunOptions = {}): Promise<void> {
+    const key = runKey(path, options.params);
+    if (this.activePaths.has(key)) return;
+    this.activePaths.add(key);
     const client = this.plugin.client;
     const snapshot: Snapshot = {
       scope: client.accountScope, status: "running", nodes: new Map(), outputs: new Map(),
     };
-    this.snapshots.set(path, snapshot);
+    this.snapshots.set(key, snapshot);
     this.notify();
     const tools = new Map<string, ComposioTool>();
     const assertScope = () => {
@@ -63,6 +71,7 @@ export class WorkflowController {
     try {
       const file = this.plugin.app.vault.getFileByPath(path);
       if (!file || file.extension !== "canvas") throw new Error("No se encontró el Canvas del workflow.");
+      const view = options.view;
       const source = view?.file?.path === path ? view.getViewData() : await this.plugin.app.vault.read(file);
       const raw: unknown = JSON.parse(source);
       const graph = readWorkflowGraph(raw, (source) => parseYaml(source) as unknown);
@@ -89,11 +98,12 @@ export class WorkflowController {
           if (isExecutionFailed(response)) throw new Error(executionErrorMessage(response));
           return response.data ?? response;
         },
-      });
+      }, options.params);
       assertScope();
       const bases = [...results.values()].filter((result) => result.node.base);
       if (bases.length > 1) throw new Error("Cada ejecución puede publicar una Base.");
-      if (bases.length === 1) {
+      const publish = options.publish === true || usesOnlyDefaults(start, options.params);
+      if (bases.length === 1 && publish) {
         if (!start.workflow) throw new Error("Asigna un identificador de workflow al inicio antes de publicar la Base.");
         const publishedAt = new Date().toISOString();
         await publishBaseRows(this.plugin.app, file, projectBaseRows(start.workflow, bases[0], publishedAt), assertScope);
@@ -105,7 +115,7 @@ export class WorkflowController {
       snapshot.status = "error";
       snapshot.message = errorMessage(error);
     } finally {
-      this.activePaths.delete(path);
+      this.activePaths.delete(key);
       this.notify();
     }
   }

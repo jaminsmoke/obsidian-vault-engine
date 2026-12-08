@@ -2,7 +2,16 @@ import type { ComposioColumn } from "../../blocks/types";
 
 type NamedNode = { id: string; label?: string };
 
-export type StartNode = NamedNode & { type: "start"; value?: unknown; workflow?: string };
+export type WorkflowInput =
+  | { type: "text"; default?: string; options?: string[] }
+  | { type: "number"; default?: number; min?: number; max?: number }
+  | { type: "boolean"; default?: boolean };
+export type StartNode = NamedNode & {
+  type: "start";
+  value?: unknown;
+  workflow?: string;
+  inputs?: Record<string, WorkflowInput>;
+};
 export type ToolNode = NamedNode & {
   type: "tool";
   tool: string;

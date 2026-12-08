@@ -12,6 +12,8 @@ export type Panel = {
   output?: string;
   base?: string;
   label?: string;
+  with?: Record<string, unknown>;
+  publish?: boolean;
 };
 
 function optionalText(value: unknown): string | undefined {
@@ -32,5 +34,15 @@ export function parseCard(source: string): WorkflowNode | Panel {
   if (base && (!/^[^[\]\r\n#|]+\.base(?:#[^[\]\r\n|#]+)?$/.test(base) || base.split("/").includes(".."))) {
     throw new Error("Selecciona un archivo .base del paquete y, si quieres, una vista con #.");
   }
-  return { type: "view", canvas, workflow, start, base, output: optionalText(data.output), label: optionalText(data.label) };
+  if (data.with !== undefined && !isRecord(data.with)) {
+    throw new Error("Los parámetros de la vista van en un objeto with.");
+  }
+  if (data.publish !== undefined && typeof data.publish !== "boolean") {
+    throw new Error("publish debe ser true o false.");
+  }
+  return {
+    type: "view", canvas, workflow, start, base, output: optionalText(data.output), label: optionalText(data.label),
+    with: isRecord(data.with) ? data.with : undefined,
+    publish: data.publish === true ? true : undefined,
+  };
 }

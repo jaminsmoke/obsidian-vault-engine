@@ -2,6 +2,14 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.6
+
+- **Workflows con parámetros**. El nodo de inicio declara `inputs` con tipo (`text`, `number` o `boolean`), valor predeterminado y, según el tipo, `min`/`max` u `options`.
+- **Valores desde la nota**: un panel pasa los parámetros con `with: { dias: 60 }` y el workflow los usa con `{{input.dias}}` en los argumentos de una herramienta o en la condición.
+- **Validación antes de consultar**: un parámetro desconocido, de tipo incorrecto o fuera de rango falla con el nombre del parámetro, sin llamar a Composio.
+- **Una ejecución por panel**: dos paneles del mismo workflow con valores distintos no se pisan. La Base solo la publica la ejecución con los valores predeterminados, salvo que el panel use `publish: true`.
+- **Repositorios sin actividad** declara `dias` (30 por defecto) y el panel de ejemplo de 90 días muestra su propio resultado sin tocar la Base.
+
 ## 0.5.5
 
 - **Límites en el servidor**. «Toolkits permitidos» ya no es solo un filtro de la interfaz: la sesión de ejecución se crea en Composio con `toolkits.enable`, así que una tool de otra app se rechaza aunque se llame desde un bloque o desde otro plugin.

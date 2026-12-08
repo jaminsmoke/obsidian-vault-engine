@@ -17,7 +17,7 @@
       "width": 240,
       "height": 195,
       "color": "6",
-      "text": "```composio-workflow\ntype: start\nid: inicio\nworkflow: github.repositorios-sin-actividad\nlabel: Inicio\n```"
+      "text": "```composio-workflow\ntype: start\nid: inicio\nworkflow: github.repositorios-sin-actividad\nlabel: Inicio\ninputs:\n  dias:\n    type: number\n    default: 30\n    min: 0\n```"
     },
     {
       "id": "consulta",
@@ -47,7 +47,7 @@
       "width": 380,
       "height": 195,
       "color": "3",
-      "text": "```composio-workflow\ntype: if\nid: filtro\nlabel: ¿Supera el umbral sin push?\npath: pushed_at\nop: older-than-days\nvalue: 30\n```"
+      "text": "```composio-workflow\ntype: if\nid: filtro\nlabel: ¿Supera el umbral sin push?\npath: pushed_at\nop: older-than-days\nvalue: \"{{input.dias}}\"\n```"
     },
     {
       "id": "antiguos",

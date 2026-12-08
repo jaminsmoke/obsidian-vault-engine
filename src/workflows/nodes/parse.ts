@@ -1,6 +1,7 @@
 import { isRecord } from "../../blocks/helpers";
 import type { ComposioColumn } from "../../blocks/types";
 import type { WorkflowNode } from "./types";
+import { inputName, parseInputs } from "./inputs";
 import { parseReturn, workflowId } from "./outputs";
 
 const operators = ["eq", "neq", "gt", "gte", "lt", "lte", "exists", "older-than-days"] as const;
@@ -31,7 +32,10 @@ export function parseWorkflowNode(data: unknown): WorkflowNode {
   const label = string(data.label);
   switch (data.type) {
     case "start":
-      return { id, label, type: data.type, value: data.value, workflow: workflowId(data.workflow) };
+      return {
+        id, label, type: data.type, value: data.value,
+        workflow: workflowId(data.workflow), inputs: parseInputs(data.inputs, id),
+      };
     case "return":
       return parseReturn(data, id, label);
     case "tool": {
@@ -59,7 +63,9 @@ export function parseWorkflowNode(data: unknown): WorkflowNode {
     case "if": {
       const op = option(data.op, operators);
       if (!op) throw new Error(`Operador de if inválido en ${id}.`);
-      if (op === "older-than-days" && (typeof data.value !== "number" || !Number.isFinite(data.value) || data.value < 0)) {
+      const template = inputName(data.value) !== undefined;
+      if (op === "older-than-days" && !template
+        && (typeof data.value !== "number" || !Number.isFinite(data.value) || data.value < 0)) {
         throw new Error(`El umbral de días en ${id} debe ser un número mayor o igual a cero.`);
       }
       if (op !== "exists" && data.value === undefined) throw new Error(`Falta value en ${id}.`);
