@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.26
+
+- **Ejemplo GitHub Repositories List.** Sustituye `Workspaces/Ejemplo/` por `Workspaces/GitHub/Repositories List/` (workflow de listado + work page). La página consume la salida nombrada `repositorios` del nodo `return`; el `print` no es el puente a la página.
+
 ## 0.5.25
 
 - **Work page desde el árbol.** El «+» del workspace ofrece Workflow o Work page. La work page nace como JSON mínimo (título, sin refs); el manifiesto solo fija `workpage` si falta el primario. Comando *Crear work page en el workspace activo…*.

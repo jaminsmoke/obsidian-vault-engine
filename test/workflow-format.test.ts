@@ -165,7 +165,7 @@ describe("parse/serialize .workflow", () => {
     const canvasInWorkflows = walk(workflowsRoot).filter((path) => path.endsWith(".canvas"));
     expect(canvasInWorkflows).toEqual([]);
     expect(workflowFiles.map(toPosix)).toEqual([
-      toPosix(resolve(workflowsRoot, "Ejemplo/Flujo.workflow")),
+      toPosix(resolve(workflowsRoot, "GitHub/Repositories List/Flujo.workflow")),
     ]);
 
     expect(workflowFiles).toHaveLength(1);
@@ -174,7 +174,10 @@ describe("parse/serialize .workflow", () => {
     const doc = parseWorkflowDocument(readFileSync(only, "utf8"));
     const graph = readWorkflowGraph(doc, Bun.YAML.parse);
     expect(graph.nodes.has("inicio")).toBe(true);
+    expect(graph.nodes.has("salida")).toBe(true);
     const start = graph.nodes.get("inicio");
-    expect(start?.type === "start" ? start.workflow : undefined).toBe("ejemplo.minimo");
+    const ret = graph.nodes.get("salida");
+    expect(start?.type === "start" ? start.workflow : undefined).toBe("github.repositories-list");
+    expect(ret?.type === "return" ? ret.name : undefined).toBe("repositorios");
   });
 });

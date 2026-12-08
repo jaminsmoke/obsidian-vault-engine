@@ -18,7 +18,7 @@ import {
 
 const ejemploManifest = resolve(
   import.meta.dir,
-  "../ComposioPluginVault/Workspaces/Ejemplo/workspace.json",
+  "../ComposioPluginVault/Workspaces/GitHub/Repositories List/workspace.json",
 );
 
 describe("workspace formato", () => {
@@ -55,13 +55,14 @@ describe("workspace formato", () => {
     expect(isWorkspaceFolder("Workspaces/GitHub/hijo", has)).toBe(false);
   });
 
-  test("parsea el manifiesto del ejemplo mínimo", () => {
+  test("parsea el manifiesto del ejemplo GitHub Repositories List", () => {
     const doc = parseWorkspaceManifest(readFileSync(ejemploManifest, "utf8"));
     expect(doc.composioWorkspaceVersion).toBe(WORKSPACE_FORMAT_VERSION);
-    expect(doc.id).toBe("ejemplo.minimo");
-    expect(doc.title).toBe("Ejemplo");
+    expect(doc.id).toBe("github.repositories-list");
+    expect(doc.title).toBe("Repositories List");
+    expect(doc.family).toBe("GitHub");
     expect(doc.workflow).toBe("Flujo.workflow");
-    expect(doc.family).toBeUndefined();
+    expect(doc.workpage).toBe("Repositories List.workpage");
     expect(parseWorkspaceManifest(serializeWorkspaceManifest(doc))).toEqual(doc);
   });
 

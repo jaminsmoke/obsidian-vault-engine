@@ -1,0 +1,12 @@
+{
+	"composioWorkpageVersion": 1,
+	"title": "Repositories List",
+	"description": "Lista los repositorios de la cuenta GitHub conectada. La página pide la salida nombrada `repositorios` del workflow (nodo return), no un print del Canvas.",
+	"workflows": [
+		{
+			"workflow": "github.repositories-list",
+			"output": "repositorios",
+			"label": "List repositories"
+		}
+	]
+}

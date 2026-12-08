@@ -1,0 +1,8 @@
+{
+	"composioWorkspaceVersion": 1,
+	"id": "github.repositories-list",
+	"title": "Repositories List",
+	"family": "GitHub",
+	"workflow": "Flujo.workflow",
+	"workpage": "Repositories List.workpage"
+}

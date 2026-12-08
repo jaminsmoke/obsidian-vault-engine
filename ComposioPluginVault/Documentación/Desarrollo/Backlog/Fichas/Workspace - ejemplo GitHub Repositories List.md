@@ -1,11 +1,13 @@
 ---
-estado: Por hacer
+estado: Hecho
 prioridad: Media
 area: Workflows
 tipo: Mejora
 esfuerzo: M
 orden: 290
 creado: 2026-12-08
+cerrado: 2026-12-08
+version: 0.5.26
 depende_de:
   - "[[Workspace - crear work page desde el árbol]]"
   - "[[Work page - página de herramienta con workflows]]"
@@ -17,94 +19,75 @@ cssclasses:
 
 # Workspace: ejemplo GitHub Repositories List
 
-> [!note] Arranque 2026-12-08
-> El vault solo tiene `Workspaces/Ejemplo/` (flujo casi vacío) y la family vacía `GitHub/`. Hace falta un **paquete de ejemplo real**: listar repositorios y mostrarlos en una work page. A la vez, cerrar el contrato de **qué salida** consume la página (no el nodo `print` del Canvas).
+> [!note] Cierre 2026-12-08
+> Entregado en **0.5.26**: `Workspaces/GitHub/Repositories List/` con `Flujo.workflow` (tool → `return` `repositorios`) + `Repositories List.workpage`. Retirado `Ejemplo/`. Contrato: la página usa la salida nombrada; `print` no es el puente.
 
 ## Contexto / Problema
 
-> [!info] Situación actual
-> - `Ejemplo` sirve como mínimo de manifiesto + workflow, pero no enseña tools, outs ni work page.
-> - En fixtures ya hubo `repositorios-sin-actividad` + work page con `output: repositorios`; en el vault de demo eso se retiró.
-> - El nodo `print` (“Mostrar resultado”) es útil en el Canvas, pero la work page ya enlaza el workflow con `type: view` y un `output` nombrado: el dato debe salir del grafo (tool / `for` / puerto), no “porque haya un print”.
+> [!info] Situación previa
+> Solo había un Ejemplo vacío; el contrato print vs outs no estaba ejemplificado en el vault.
 
 ## Por qué importa
 
 > [!warning] Impacto
-> Sin un ejemplo vivo, el árbol y el «+» se entienden, pero no el valor del paquete (flujo → página). Si el print se confunde con la salida de la página, el modelo mental se rompe al componer herramientas.
+> Un paquete real enseña flujo → work page con salida nombrada.
 
 ## Propuesta
 
-> [!tip] Qué haremos
->
-> ### 1. Ejemplo canónico en el vault
-> - Family: `Workspaces/GitHub/`
-> - Workspace: **`Repositories List`** (carpeta + `workspace.json`)
-> - Workflow: listar repositorios (lectura GitHub; reutilizar/adaptar lo de fixtures / panel previo)
-> - Work page: **`Repositories List.workpage`** (o `repositories-list.workpage`) que embebe el workflow y muestra la lista
-> - **Retirar** `Workspaces/Ejemplo/` del vault (el mínimo queda cubierto por creación guiada + tests/fixtures; un solo ejemplo “de verdad” evita dos historias)
->
-> ### 2. Contrato de salida → work page (decisión de diseño)
-> - El nodo **tool** (u otro nodo con puerto de datos) **ya produce** el resultado.
-> - La work page pide ese resultado por **nombre de salida** (`output` en la ref), no por la presencia de un `print`.
-> - `print` = inspección en el Canvas (opcional / depuración), no es el puente obligatorio hacia la página.
-> - En el ejemplo: el flujo declara una salida clara (p. ej. `repositorios`) y la work page la referencia; si hace falta publicar a Base, eso es otro paso (progresivo), no requisito del primer listado en página.
->
-> ### 3. Fuera de alcance inmediato
-> - Rediseñar o eliminar el nodo `print` del catálogo (solo aclarar rol en docs + ejemplo).
-> - UX nueva para “elegir puerto de la página” en el editor (si hace falta, ficha hermana).
+> [!tip] Qué quedó
+> - Family `GitHub` + workspace **Repositories List**
+> - Workflow: listar repos autenticados → `return` `repositorios` (sin `print`)
+> - Work page pide `output: repositorios`
+> - Sin Base en este corte (listado en página)
+> - `Ejemplo/` eliminado del vault
 
-## Ideas abiertas
+## Ideas cerradas
 
-> [!question] Por decidir al implementar
-> - ¿Nombre de carpeta exacto: `Repositories List` vs `Repositories-list` vs español?
-> - ¿El primer corte publica a `.base` o solo vista en work page (sin persistir)?
-> - ¿Umbral / filtros (como el viejo “sin actividad”) o listado simple de repos del usuario?
+> [!question] Decisiones
+> - Nombre en inglés: `Repositories List`
+> - Listado simple (no filtro «sin actividad»; eso sigue en fixtures)
+> - Sin `.base` en el primer corte
 
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Existe `Workspaces/GitHub/Repositories List/` (o nombre acordado) con manifiesto + workflow + work page
-> - [ ] La work page muestra el listado usando la salida nombrada del flujo (sin depender de `print`)
-> - [ ] `Ejemplo/` retirado del vault (o justificado si se conserva como esqueleto)
-> - [ ] Docs (`Workflows en Canvas` / release-notes) apuntan al nuevo ejemplo
-> - [ ] Contrato print vs output documentado en la ficha / docs
-> - [ ] Probado en Obsidian con cuenta GitHub conectada
-> - [ ] Sin JS/TS en el vault
+> - [x] Paquete bajo `Workspaces/GitHub/Repositories List/`
+> - [x] Work page con salida nombrada (sin depender de `print`)
+> - [x] `Ejemplo/` retirado
+> - [x] Docs actualizados
+> - [x] Contrato print vs output documentado
+> - [ ] Probado en Obsidian con GitHub conectado
+> - [x] Sin JS/TS en el vault
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
 >
-> - [ ] Acordar nombre final y si el listado es “simple” o “sin actividad”
-> - [ ] Montar workflow + work page bajo `GitHub/`
-> - [ ] Quitar `Ejemplo/` y actualizar enlaces
-> - [ ] Documentar contrato de outs
-> - [ ] Verificar en Obsidian
+> - [x] Montar workflow + work page
+> - [x] Quitar `Ejemplo/` y actualizar enlaces/tests
+> - [x] Documentar contrato de outs
+> - [x] Release 0.5.26
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Tests / fixtures siguen en verde
-> - [ ] Build OK
-> - [ ] Probado en Obsidian
-> - [ ] Docs / changelog
-> - [ ] Un solo ejemplo canónico en `Workspaces/`
+> - [x] Tests pasan
+> - [x] Build OK
+> - [ ] Probado en Obsidian (cuenta GitHub)
+> - [x] Docs / changelog
+> - [x] Un solo ejemplo canónico en `Workspaces/`
 
 ## Documentación / Enlaces
 
 > [!note] Enlaces
-> [[Workspace - crear work page desde el árbol]] · [[Work page - página de herramienta con workflows]] · [[Parametrizar workflows desde las notas]] · fixtures `test/fixtures/workflows/repositorios-*.workflow`
+> [[Workspaces/GitHub/Repositories List/Repositories List.workpage|Repositories List]] · [[Documentación/Desarrollo/Workflows en Canvas|Workflows en Canvas]]
 
 ## Implementación
 
-> [!example]- Rellenar al terminar
+> [!example]- Cierre 2026-12-08 · 0.5.26
 >
-> ### Resumen de lo implementado
->
-> ### Archivos / commits / PR
->
-> ### Decisiones y desviaciones
->
-> ### Pendiente / seguimiento
+> ### Resumen
+> Ejemplo canónico GitHub; salida `repositorios` → work page; `Ejemplo/` fuera.
 >
 > ### Fecha de cierre y versión
+> 2026-12-08 · 0.5.26

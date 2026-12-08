@@ -35,7 +35,7 @@ describe("isTrustedNotePath", () => {
     };
     expect(isTrustedNotePath("Paneles/Inicio.md", settings)).toBe(true);
     expect(isTrustedNotePath("paneles/sub/nota.md", settings)).toBe(true);
-    expect(isTrustedNotePath("Workspaces/Ejemplo/nota.md", settings)).toBe(true);
+    expect(isTrustedNotePath("Workspaces/GitHub/Repositories List/nota.md", settings)).toBe(true);
     expect(isTrustedNotePath("Documentación/Seguridad.md", settings)).toBe(false);
   });
 
