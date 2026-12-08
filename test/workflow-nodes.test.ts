@@ -1,0 +1,45 @@
+import { expect, test } from "bun:test";
+import { existingNodeIds, readWorkflowGraph } from "../src/workflows/canvas/graph";
+import { placeInCanvas } from "../src/workflows/canvas/placement";
+import { createNodeText, nextNodeId, nodeLibrary } from "../src/workflows/nodes/library";
+import { isWorkflowReadTool } from "../src/workflows/nodes/read-tools";
+
+test("cada opción del catálogo crea una tarjeta que el motor reconoce", () => {
+  const nodes = Object.values(nodeLibrary).map((definition, index) => {
+    const tool = definition.type === "tool" ? { slug: "GITHUB_GET_PROFILE", name: "Leer: perfil" } : undefined;
+    return {
+      id: `canvas-${index}`, type: "text",
+      text: createNodeText(definition.type, definition.prefix, tool),
+    };
+  });
+  const graph = readWorkflowGraph({ nodes, edges: [] }, Bun.YAML.parse);
+  expect([...graph.nodes.values()].map((node) => node.type)).toEqual(["start", "tool", "for", "if", "print"]);
+  expect(graph.nodes.get("herramienta")).toMatchObject({ label: "Leer: perfil", tool: "GITHUB_GET_PROFILE", args: {} });
+  expect(graph.nodes.get("condicion")).toMatchObject({ op: "exists" });
+});
+
+test("añadir nodos evita IDs existentes incluso cuando el Canvas tiene borradores", () => {
+  const nodes = [
+    { type: "text", text: createNodeText("start", "inicio") },
+    { type: "text", text: "\n```composio-workflow\nid: \"inicio-2\"\ntype: start\n```" },
+    { type: "text", text: "```composio-workflow\nid: [\n```" },
+    { type: "text", text: "Nota con la palabra inicio-3" },
+  ];
+  const taken = existingNodeIds({ nodes }, Bun.YAML.parse);
+  expect(nextNodeId("start", taken)).toBe("inicio-3");
+  expect(nextNodeId("print", taken)).toBe("resultado");
+});
+
+test("el selector de herramientas y el motor excluyen mutaciones y etiquetas ambiguas", () => {
+  expect(isWorkflowReadTool({ tags: ["readOnlyHint"] })).toBe(true);
+  expect(isWorkflowReadTool({ tags: ["readonly", "destructiveHint"] })).toBe(false);
+  expect(isWorkflowReadTool({ tags: ["github"] })).toBe(false);
+});
+
+test("inserta en el clic exacto y busca espacio cuando se usa la paleta", () => {
+  const at = { x: 10, y: 20 };
+  const size = { width: 280, height: 190 };
+  const data = { nodes: [{ type: "text", ...at, ...size }] };
+  expect(placeInCanvas({ at }, size, data)).toEqual(at);
+  expect(placeInCanvas({ at, avoidOverlap: true }, size, data)).toEqual({ x: 314, y: 20 });
+});

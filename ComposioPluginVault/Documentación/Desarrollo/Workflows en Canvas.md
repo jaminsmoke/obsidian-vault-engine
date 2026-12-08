@@ -2,6 +2,10 @@
 
 Cada nodo es una tarjeta de texto del Canvas nativo con un bloque `composio-workflow`. Edita la tarjeta para cambiar su YAML. Une las tarjetas con flechas en la dirección en que deben viajar los datos. Cada nodo tiene un `id` único y puede tener un `label` para mostrar en la tarjeta.
 
+Haz **clic derecho en una zona vacía del Canvas → Añadir nodo de workflow** y elige un nodo por nombre o categoría. El nodo aparece en el punto del clic, con un ID único. Desde la paleta de comandos, **Añadir nodo de workflow** busca un hueco cerca del centro. Al elegir una herramienta se abre un selector con las herramientas de lectura del catálogo.
+
+Cada familia se distingue por su color, icono y nombre. Las tarjetas muestran **Entrada** y **Salida** según su función. En un `if`, usa las conexiones nativas y etiqueta las flechas `sí` y `no` para indicar qué rama debe seguir cada elemento.
+
 | Nodo | Qué hace |
 | --- | --- |
 | `start` | Muestra el botón de ejecución manual. Admite un `value` inicial opcional. |

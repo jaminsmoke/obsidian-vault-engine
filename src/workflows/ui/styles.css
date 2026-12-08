@@ -1,0 +1,86 @@
+.composio-workflow-card {
+  display: grid;
+  gap: var(--size-4-2);
+  --workflow-color: var(--text-accent);
+}
+
+.composio-workflow-card[data-family="event"] { --workflow-color: var(--color-purple); }
+.composio-workflow-card[data-family="tool"] { --workflow-color: var(--color-cyan); }
+.composio-workflow-card[data-family="logic"] { --workflow-color: var(--color-orange); }
+.composio-workflow-card[data-family="output"] { --workflow-color: var(--color-green); }
+
+.composio-workflow-card h3 {
+  margin: 0;
+  font-size: var(--font-ui-large);
+  overflow-wrap: anywhere;
+}
+
+.composio-workflow-card button {
+  justify-self: start;
+}
+
+.composio-workflow-node-heading,
+.composio-workflow-picker-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--size-4-3);
+}
+
+.composio-workflow-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  color: var(--workflow-color, var(--text-accent));
+  background-color: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+}
+
+.composio-workflow-card[data-family="event"] .composio-workflow-icon {
+  border-radius: 50%;
+}
+
+.composio-workflow-family {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  font-weight: var(--font-semibold);
+}
+
+.composio-workflow-ports {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-4-1);
+}
+
+.composio-workflow-port {
+  padding: 1px var(--size-4-2);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+}
+
+.composio-workflow-port.is-yes { border-color: var(--color-green); }
+.composio-workflow-port.is-no { border-color: var(--color-red); }
+
+.composio-workflow-status,
+.composio-workflow-detail,
+.composio-workflow-footer {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  overflow-wrap: anywhere;
+}
+
+.composio-workflow-payload {
+  max-width: 100%;
+  overflow: auto;
+}
+
+.composio-workflow-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-4-2);
+}

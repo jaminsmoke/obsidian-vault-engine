@@ -16,6 +16,8 @@ tags:
 - `src/blocks/` — renderizador de bloques y helpers.
 - `src/lib/` — cifrado, caché comprimida, grupos y utilidades.
 - `main.js` — build que carga Obsidian.
+- `src/workflows/` — motor, nodos, integración con Canvas e interfaz de workflows.
+- `src/styles.css` — entradas de estilos de cada sección. El build agrupa los estilos en `styles.css`.
 
 ## Build
 

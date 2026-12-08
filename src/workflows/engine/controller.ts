@@ -1,9 +1,10 @@
 import { parseYaml, type TextFileView } from "obsidian";
-import type { ComposioTool } from "../api/composio";
-import { executionErrorMessage, isExecutionFailed } from "../blocks/types";
-import { errorMessage } from "../lib/errors";
-import type ComposioToolsPlugin from "../main";
-import { readWorkflowGraph } from "./graph";
+import type { ComposioTool } from "../../api/composio";
+import { executionErrorMessage, isExecutionFailed } from "../../blocks/types";
+import { errorMessage } from "../../lib/errors";
+import type ComposioToolsPlugin from "../../main";
+import { readWorkflowGraph } from "../canvas/graph";
+import { isWorkflowReadTool } from "../nodes/read-tools";
 import { runWorkflow, type WorkflowNodeState } from "./run";
 
 type Snapshot = {
@@ -12,12 +13,6 @@ type Snapshot = {
   nodes: Map<string, WorkflowNodeState>;
   message?: string;
 };
-
-function isExplicitRead(tool: ComposioTool): boolean {
-  const tags = (tool.tags ?? []).map((tag) => tag.toLowerCase());
-  return tags.some((tag) => tag === "readonlyhint" || tag === "readonly")
-    && !tags.some((tag) => /(create|update|delete|destructive|write)/.test(tag));
-}
 
 export class WorkflowController {
   private readonly snapshots = new Map<string, Snapshot>();
@@ -70,7 +65,7 @@ export class WorkflowController {
             tool = await client.getTool(node.tool);
             tools.set(node.tool, tool);
           }
-          if (!isExplicitRead(tool)) {
+          if (!isWorkflowReadTool(tool)) {
             throw new Error(`${node.tool} necesita una etiqueta explícita de lectura para ejecutar un workflow.`);
           }
           assertScope();

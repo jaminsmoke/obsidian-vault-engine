@@ -1,6 +1,7 @@
 # Dependencias y build
 node_modules/
 main.js
+/styles.css
 
 # Sistema
 .DS_Store

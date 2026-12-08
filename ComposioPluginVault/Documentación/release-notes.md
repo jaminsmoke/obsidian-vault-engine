@@ -2,6 +2,13 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.1
+
+- **Añadir nodo de workflow** desde el menú contextual del Canvas o la paleta de comandos. El selector agrupa los cinco tipos de nodo y ofrece las herramientas de lectura del catálogo.
+- **Tarjetas identificables** por icono, categoría y color. Las etiquetas de entrada y salida resaltan las ramas **Sí** y **No** de los nodos de condición.
+- **Inserción nativa** con identificadores únicos, guardado y deshacer. La paleta busca un hueco libre cerca del centro del Canvas.
+- Código de workflows organizado por integración con Canvas, motor, nodos e interfaz. La compilación genera el CSS de instalación a partir de hojas por sección.
+
 ## 0.5.0
 
 - **Workflows en el Canvas nativo de Obsidian**. Las conexiones entre tarjetas determinan el recorrido, y cada nodo muestra su estado en la ejecución.

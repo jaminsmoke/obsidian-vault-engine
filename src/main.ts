@@ -23,8 +23,9 @@ import { openInBrowser } from "./lib/open-external";
 import { decryptSecret, encryptSecret } from "./lib/secure";
 import { TOOL_CACHE_SHAPE, compactTool } from "./lib/tool-cache";
 import { executionErrorMessage, isExecutionFailed } from "./blocks/types";
-import { WorkflowCard } from "./workflows/card";
-import { WorkflowController } from "./workflows/controller";
+import { registerWorkflowCommands } from "./workflows/canvas/commands";
+import { WorkflowController } from "./workflows/engine/controller";
+import { WorkflowCard } from "./workflows/ui/card";
 import { ComposioView, VIEW_TYPE } from "./ui/panel";
 import { ComposioSettingTab } from "./ui/settings";
 
@@ -92,6 +93,7 @@ export default class ComposioToolsPlugin extends Plugin {
     this.registerMarkdownCodeBlockProcessor("composio-workflow", (source, el, ctx) => {
       ctx.addChild(new WorkflowCard(el, this, ctx, source));
     });
+    registerWorkflowCommands(this);
 
     this.registerEditorExtension(createInlineEditorExtension(this));
 

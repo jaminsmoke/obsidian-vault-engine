@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { readWorkflowGraph } from "../src/workflows/graph";
-import { runWorkflow, type WorkflowNodeState } from "../src/workflows/run";
+import { readWorkflowGraph } from "../src/workflows/canvas/graph";
+import { runWorkflow, type WorkflowNodeState } from "../src/workflows/engine/run";
 
 type Edge = { fromNode: string; toNode: string; label?: string };
 
