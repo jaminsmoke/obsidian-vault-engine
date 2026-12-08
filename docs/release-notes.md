@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.32
+
+- **Estilos del semáforo y del asistente.** CSS de la tarjeta de seguridad y del modal de onboarding (faltaba en el paquete de 0.5.31).
+
 ## 0.5.31
 
 - **Asistente de primera vez y tarjeta de seguridad (P8).** Modal por pasos (clave acotada → probar → conectar app → bloque de ejemplo); se abre sin clave si no se saltó; comando y botón en Ajustes. La tarjeta de estado muestra filas con semáforo (almacén, alcance, escritura, toolkits, URL base).
