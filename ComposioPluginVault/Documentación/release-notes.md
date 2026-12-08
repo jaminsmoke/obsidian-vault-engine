@@ -2,6 +2,11 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.30
+
+- **Ajustes: tema y secciones (P12).** Colores de estado e insignias con variables del tema; grupos plegables (Avanzado cerrado por defecto, estado en `gruposPlegados`); iconos Lucide por fila.
+- **Cuentas y Desconectar todo (P10).** Lista de cuentas del User ID actual en Ajustes (nombres ocultos hasta «Mostrar»); confirmación al cambiar User ID; «Desconectar todo» solo local (clave, sesiones y cachés), con enlace al panel de Composio para revocar.
+
 ## 0.5.29
 
 - **Document bar (P32).** Barra en notas `.md` en edición: formato core + insertar marco Composio (suggester). Comando *Insertar marco Composio*.
