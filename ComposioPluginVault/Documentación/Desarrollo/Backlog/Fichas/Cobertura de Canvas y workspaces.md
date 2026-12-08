@@ -1,5 +1,5 @@
 ---
-estado: Por hacer
+estado: En curso
 prioridad: Media
 area: Desarrollo
 tipo: Deuda técnica
@@ -48,31 +48,32 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] `src/workflows/canvas/graph.test.ts`, `placement.test.ts` y `src/workflows/workspace/package.test.ts` existen.
-> - [ ] Los casos cubren datos inválidos y grafos/carpetas incompletos.
-> - [ ] Los fixtures usados viven en `src/workflows/fixtures/`, no en una carpeta raíz.
-> - [ ] [[Documentación/Desarrollo/Arquitectura/Tests/Cobertura actual|Cobertura actual]] refleja la nueva cobertura directa.
-> - [ ] `bun test`, `bun run build` y `bun run lint` pasan.
-> - [ ] Sin cambios de comportamiento del plugin.
+> - [x] `src/workflows/canvas/graph.test.ts`, `placement.test.ts` y `src/workflows/workspace/package.test.ts` existen.
+> - [x] Los casos cubren datos inválidos y grafos/carpetas incompletos.
+> - [x] Los fixtures usados viven en `src/workflows/fixtures/`, no en una carpeta raíz. → No hicieron falta fixtures nuevos.
+> - [x] [[Documentación/Desarrollo/Arquitectura/Tests/Cobertura actual|Cobertura actual]] refleja la nueva cobertura directa.
+> - [x] `bun test`, `bun run build` y `bun run lint` pasan.
+> - [x] Sin cambios de comportamiento del plugin.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [ ] Revisar exports y dependencias de `canvas/graph` y `canvas/placement`.
-> - [ ] Escribir `graph.test.ts` y `placement.test.ts`.
-> - [ ] Revisar `workspace/package` y separar la lógica pura si hace falta.
-> - [ ] Escribir `package.test.ts`.
-> - [ ] Reutilizar o ampliar los fixtures de workflows.
-> - [ ] Actualizar cobertura y verificar.
+> - [x] Revisar exports y dependencias de `canvas/graph` y `canvas/placement`.
+> - [x] Escribir `graph.test.ts` y `placement.test.ts`.
+> - [x] Revisar `workspace/package` y separar la lógica pura: `manifestFoldersInTree` ya no usa `instanceof` de Obsidian.
+> - [x] Escribir `package.test.ts`.
+> - [x] Reutilizar o ampliar los fixtures de workflows. → No hicieron falta.
+> - [x] Actualizar cobertura y verificar.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Tests nuevos en verde.
-> - [ ] Casos de grafo vacío, referencia rota y carpeta incompleta incluidos.
-> - [ ] Fixtures sin duplicados ni rutas absolutas.
-> - [ ] Build y lint sin excepciones nuevas.
-> - [ ] Cobertura actualizada.
+> - [x] Tests nuevos en verde.
+> - [x] Casos de grafo vacío, referencia rota y carpeta incompleta incluidos.
+> - [x] Fixtures sin duplicados ni rutas absolutas.
+> - [x] Build y lint sin excepciones nuevas.
+> - [x] Cobertura actualizada.
+> - [ ] Release publicado (la ficha pasa a `Hecho` al publicar).
 
 ## Documentación / Enlaces
 
@@ -85,5 +86,27 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Implementación
-> <!-- Rellenar al terminar. Dejar vacío mientras esté pendiente. -->
+> [!example]- Implementación 2026-12-08 (pendiente de release)
+>
+> ### Resumen
+> 3 tests hermanos nuevos para Canvas y workspaces. Incluye una extracción mínima para poder probar `package.ts` sin Obsidian.
+>
+> ### Tests añadidos
+>
+> | Módulo | Test | Qué fija |
+> | --- | --- | --- |
+> | `canvas/graph` | `graph.test.ts` | bloque de tarjeta, ids duplicados, salidas repetidas, tope de 64, aristas, etiquetas de `if`, ciclos |
+> | `canvas/placement` | `placement.test.ts` | posición libre, hueco ocupado, grupos ignorados y respaldo |
+> | `workspace/package` | `package.test.ts` | árbol de manifiestos, respaldo por `getFiles`, `workspaceCheck` y ruta válida |
+>
+> ### Extracción
+> - `manifestFoldersInTree(root)` sustituye el recorrido con `instanceof TFile`/`TFolder` por una comprobación estructural (`children` + `path`). `workspaceManifestFolders` conserva el respaldo por `getFiles`.
+> - Efecto: `package.ts` ya no importa `TFile`/`TFolder` en tiempo de ejecución y se puede probar con un `Vault` simulado. El bundle crece ~0.1 kb por el helper.
+>
+> ### Decisión
+> - **Sin fixtures nuevos:** los casos de grafo y colocación se construyen en el propio test; los fixtures de workflows no aportaban nada aquí.
+>
+> ### Resultado
+> - 55 archivos de test, 479 casos, 1 836 expectativas.
+> - `bun test`, `bun run build` y `bun run lint` en verde.
+> - Cobertura directa: 55 módulos; indirecta: 3; sin test hermano: 66.

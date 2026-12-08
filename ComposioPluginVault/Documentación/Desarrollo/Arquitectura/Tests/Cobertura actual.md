@@ -13,10 +13,10 @@ tags:
 ## Resumen
 
 - 124 módulos TypeScript en `src/` (sin contar tests).
-- 52 tests hermanos, 445 casos y 1 791 expectativas.
-- 52 módulos con cobertura directa.
-- 5 módulos con cobertura indirecta conocida.
-- 67 módulos sin test hermano; de ellos, una parte son exentos por DOM/Obsidian/tipos.
+- 55 tests hermanos, 479 casos y 1 836 expectativas.
+- 55 módulos con cobertura directa.
+- 3 módulos con cobertura indirecta conocida.
+- 66 módulos sin test hermano; de ellos, una parte son exentos por DOM/Obsidian/tipos.
 
 ## Cobertura directa
 
@@ -55,6 +55,8 @@ tags:
 | `src/payload/format.ts` | `src/payload/format.test.ts` |
 | `src/payload/table.ts` | `src/payload/table.test.ts` |
 | `src/workflows/canvas/format.ts` | `src/workflows/canvas/format.test.ts` |
+| `src/workflows/canvas/graph.ts` | `src/workflows/canvas/graph.test.ts` |
+| `src/workflows/canvas/placement.ts` | `src/workflows/canvas/placement.test.ts` |
 | `src/workflows/canvas/rewrite.ts` | `src/workflows/canvas/rewrite.test.ts` |
 | `src/workflows/engine/inputs.ts` | `src/workflows/engine/inputs.test.ts` |
 | `src/workflows/engine/calls.ts` | `src/workflows/engine/calls.test.ts` |
@@ -74,6 +76,7 @@ tags:
 | `src/workflows/workpage/format.ts` | `src/workflows/workpage/format.test.ts` |
 | `src/workflows/workspace/format.ts` | `src/workflows/workspace/format.test.ts` |
 | `src/workflows/workspace/gates.ts` | `src/workflows/workspace/gates.test.ts` |
+| `src/workflows/workspace/package.ts` | `src/workflows/workspace/package.test.ts` |
 
 ## Cobertura indirecta conocida
 
@@ -82,8 +85,6 @@ tags:
 | `src/i18n/en.ts` | `src/i18n/index.test.ts` (paridad de claves) |
 | `src/i18n/es.ts` | `src/i18n/index.test.ts` (paridad de claves) |
 | `src/payload/path.ts` | `src/payload/collection.test.ts` y tests de `payload/` |
-| `src/workflows/canvas/graph.ts` | tests de `canvas/format`, `canvas/rewrite`, `engine/run`, `engine/inputs`, `engine/trace` y `nodes/library` |
-| `src/workflows/canvas/placement.ts` | `src/workflows/nodes/library.test.ts` |
 
 ## Sin test hermano
 
@@ -191,17 +192,15 @@ tags:
 - `commands.ts`
 - `create.ts`
 - `explorer.ts`
-- `package.ts`
 
 ## Huecos puros prioritarios
 
 > [!tip] Orden sugerido
-> P39 cubrió la base pura y P40 el motor y los nodos. Quedan los módulos con más acoplamiento:
+> P39 cubrió la base pura, P40 el motor y los nodos y P41 el Canvas y los workspaces. Queda la capa acoplada a Obsidian:
 >
-> - `src/workflows/canvas/graph.ts`, `placement.ts`
-> - `src/workflows/workspace/package.ts`
 > - `src/workflows/engine/controller.ts`
-> - `src/lib/vault-path.ts` y los adaptadores de Obsidian de P42
+> - `src/lib/vault-path.ts`
+> - Los adaptadores de `ui/`, `frames/`, `plugin/`, `workflows/ui/`, `workpage/view.ts`, `storage/vault.ts` y `main.ts`, que se auditan en P42.
 
 ## Plan de cobertura
 
@@ -210,7 +209,7 @@ tags:
 >
 > - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de payload, lib y shared|P39]] — `payload/`, `lib/` y `workflows/shared/` · **En curso** (tests hechos, pendiente de release).
 > - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura del motor y los nodos|P40]] — `engine/`, `nodes/` y `storage/rows` · **En curso** (tests hechos, pendiente de release).
-> - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de Canvas y workspaces|P41]] — `canvas/graph`, `canvas/placement` y `workspace/package` · Por hacer.
+> - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de Canvas y workspaces|P41]] — `canvas/graph`, `canvas/placement` y `workspace/package` · **En curso** (tests hechos, pendiente de release).
 > - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de UI y frames|P42]] — auditoría de `ui/`, `frames/`, `plugin/` y `workflows/ui/` · Por hacer.
 
 ## Mantenimiento

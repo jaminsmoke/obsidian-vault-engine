@@ -1,4 +1,5 @@
-import { TFile, TFolder, type Vault } from "obsidian";
+import type { Vault } from "obsidian";
+import { isRecord } from "../../lib/guards";
 import { posix } from "../../lib/posix";
 import {
   WORKSPACE_MANIFEST_NAME,
@@ -6,23 +7,33 @@ import {
   isWorkspaceFolder,
 } from "./format";
 
-/** Recorre carpetas bajo Workspaces/ y recoge las que tienen `workspace.json`. */
-function collectManifestFolders(folder: TFolder, out: Set<string>): void {
-  const path = posix(folder.path);
-  for (const child of folder.children) {
-    if (child instanceof TFile && child.name === WORKSPACE_MANIFEST_NAME) {
-      out.add(path);
-    } else if (child instanceof TFolder) {
-      collectManifestFolders(child, out);
+type FolderLike = { path: string; children: readonly unknown[] };
+
+function isFolderLike(item: unknown): item is FolderLike {
+  return isRecord(item) && typeof item.path === "string" && Array.isArray(item.children);
+}
+
+function isManifestFile(item: unknown): boolean {
+  return isRecord(item) && item.name === WORKSPACE_MANIFEST_NAME;
+}
+
+/** Carpetas del árbol que contienen un `workspace.json`, sin depender de Obsidian. */
+export function manifestFoldersInTree(root: unknown): Set<string> {
+  const out = new Set<string>();
+  const walk = (folder: FolderLike): void => {
+    const path = posix(folder.path);
+    for (const child of folder.children) {
+      if (isManifestFile(child)) out.add(path);
+      else if (isFolderLike(child)) walk(child);
     }
-  }
+  };
+  if (isFolderLike(root)) walk(root);
+  return out;
 }
 
 /** Carpetas bajo Workspaces/ que tienen `workspace.json`. */
 export function workspaceManifestFolders(vault: Vault): Set<string> {
-  const folders = new Set<string>();
-  const root = vault.getAbstractFileByPath(WORKSPACES_ROOT);
-  if (root instanceof TFolder) collectManifestFolders(root, folders);
+  const folders = manifestFoldersInTree(vault.getAbstractFileByPath(WORKSPACES_ROOT));
   // Respaldo: por si algún cliente no lista bien los hijos aún.
   for (const file of vault.getFiles()) {
     if (file.name !== WORKSPACE_MANIFEST_NAME) continue;
