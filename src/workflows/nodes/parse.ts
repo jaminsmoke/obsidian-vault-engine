@@ -1,5 +1,5 @@
 import { isRecord } from "../../lib/guards";
-import type { ComposioColumn } from "../../blocks/types";
+import type { ComposioColumn } from "../../payload";
 import { t } from "../../i18n";
 import type { WorkflowNode } from "./types";
 import { inputName, parseInputs } from "./inputs";

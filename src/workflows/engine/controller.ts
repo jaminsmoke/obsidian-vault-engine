@@ -1,6 +1,6 @@
 import { parseYaml, type TextFileView } from "obsidian";
 import type { ComposioTool } from "../../api/composio";
-import { executionErrorMessage, isExecutionFailed } from "../../blocks/types";
+import { executionErrorMessage, isExecutionFailed } from "../../payload";
 import { t } from "../../i18n";
 import { errorMessage } from "../../lib/errors";
 import type ComposioToolsPlugin from "../../main";

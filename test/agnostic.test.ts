@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { resolveCollection, summarizeItem } from "../src/blocks/helpers";
+import { resolveCollection, summarizeItem } from "../src/payload";
 
 describe("resolveCollection", () => {
   test("acepta un array directo", () => {

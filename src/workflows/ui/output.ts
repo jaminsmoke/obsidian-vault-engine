@@ -1,5 +1,9 @@
-import { asText, renderTemplate, summarizeItem } from "../../blocks/helpers";
-import { appendDataTable } from "../../blocks/table";
+import {
+  appendDataTable,
+  asText,
+  renderTemplate,
+  summarizeItem,
+} from "../../payload";
 import { t } from "../../i18n";
 import { isRecord } from "../../lib/guards";
 import { prettyJson } from "../../lib/json";

@@ -1,5 +1,5 @@
 import { isRecord } from "../../lib/guards";
-import { getByPath } from "../../blocks/helpers";
+import { getByPath } from "../../payload";
 import { t } from "../../i18n";
 import { inputName } from "../nodes/inputs";
 import type { IfNode, PrintNode } from "../nodes/types";

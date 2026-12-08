@@ -1,4 +1,4 @@
-import { getByPath, resolveCollection } from "../../blocks/helpers";
+import { getByPath, resolveCollection } from "../../payload";
 import { t } from "../../i18n";
 import { errorMessage } from "../../lib/errors";
 import { MAX_WORKFLOW_ITEMS } from "../../lib/limits";

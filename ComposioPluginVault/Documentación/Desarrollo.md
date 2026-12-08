@@ -17,14 +17,13 @@ src/
   main.ts                 # ciclo de vida del plugin
   styles.css              # reexporta estilos; el build empaqueta styles.css
   api/                    # cliente REST Composio
-  blocks/                 # bloques embebidos en notas
-    render/               # (fase 1) renders de colección / UI de bloque
-    form/                 # (fase 1) formularios y acciones
+  payload/                # sobre execute + path/colección/formato (compartido)
+  blocks/                 # marcos de documento (fence composio); rename → frames pendiente
+    render/ form/ load/
   lib/                    # utilidades compartidas (cifrado, caché, grupos…)
-  plugin/                 # piezas de la clase del plugin (ajustes, inline, imágenes, cachés)
+  plugin/                 # ajustes, inline, imágenes, cachés
   ui/
-    panel/                # (fase 1) vista principal partida
-    styles/
+    panel/ styles/
   workflows/
     canvas/ engine/ nodes/ storage/ ui/ workpage/ workspace/
   i18n/                   # es.ts + en.ts + t(); idioma de Obsidian, respaldo en
@@ -58,7 +57,8 @@ Así se conserva la API pública (`plugin.loadSettings()`) y el cuerpo puede viv
 - `src/plugin/` — lógica sacada de `main.ts`: `settings-io` (cargar/guardar ajustes, clave), `inline-render` (`composio:` en línea), `external-images` (modo seguro de imágenes), `catalog-cache` (caché en disco de tools y apps). Son funciones con `this: ComposioToolsPlugin` que `main.ts` asigna como campos de clase (`loadSettings = loadSettings`), así los métodos públicos no cambian.
 - `src/api/composio.ts` — cliente REST v3.1.
 - `src/ui/` — panel (`ui/panel/` + `panel.ts`), ajustes y modales.
-- `src/blocks/` — base delgada + `load/`, `render/`, `form/`, `resolve.ts`, helpers.
+- `src/blocks/` — marcos de documento (UI del fence `composio`): base + `load/`, `render/`, `form/`, `resolve.ts`. Helpers de datos compartidos en `payload/` ([[Separar payload de tools y frames de documento|P29]]; fase 2 renombrará a frames).
+- `src/payload/` — sobre de `execute` (`result_type`), path/colección/formato y tabla compartidos con workflows (sin tipar el JSON de cada tool).
 - `src/lib/` — cifrado, caché, grupos, `guards` (`isRecord`, `optionalText`), `posix`, `vault-path`, `default-settings`, `limits` (TTL, esperas y topes `MAX_*`), `timing` (`sleep`), `disk-cache` (JSON en la carpeta del plugin, con gzip opcional; sin importar `obsidian`).
 - `src/workflows/shared/` — extensiones (`.workflow` / `.workpage` / `.base`) y `isValidBaseRef`.
 - `src/i18n/` — textos de la interfaz en `es` y `en` (`t("clave", { var })`). Las dos tablas deben tener las mismas claves; en tests se fija el idioma con `withLocale("es", () => …)`.

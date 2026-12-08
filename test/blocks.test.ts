@@ -1,22 +1,21 @@
 import { describe, expect, test } from "bun:test";
 import { YAML } from "bun";
 import { withLocale } from "../src/i18n";
+import { isWriteTool, parseBlockConfig, parseInlineArgs } from "../src/blocks/helpers";
 import {
+  actionResultValue,
   asText,
   chartSeries,
-  actionResultValue,
+  executionErrorMessage,
   formOptions,
   formatScalar,
   getByPath,
-  isWriteTool,
-  parseBlockConfig,
-  parseInlineArgs,
+  isExecutionFailed,
   renderTemplate,
   safeHref,
   templateKeys,
   type ScalarOptions,
-} from "../src/blocks/helpers";
-import { executionErrorMessage, isExecutionFailed } from "../src/blocks/types";
+} from "../src/payload";
 
 const parse = (text: string): unknown => YAML.parse(text);
 
@@ -255,6 +254,8 @@ describe("isExecutionFailed", () => {
   test("detecta errores de Composio", () => {
     expect(isExecutionFailed({ error: "boom" })).toBe(true);
     expect(isExecutionFailed({ result_type: "failed" })).toBe(true);
+    expect(isExecutionFailed({ result_type: "blocked", message: "hook" })).toBe(true);
+    expect(isExecutionFailed({ result_type: "completed", data: { ok: true } })).toBe(false);
   });
 });
 

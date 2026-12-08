@@ -1,6 +1,6 @@
 import { isRecord } from "../../lib/guards";
 import { MAX_BASE_ROWS } from "../../lib/limits";
-import { getByPath } from "../../blocks/helpers";
+import { getByPath } from "../../payload";
 import { t } from "../../i18n";
 import type { WorkflowResult } from "../engine/run";
 

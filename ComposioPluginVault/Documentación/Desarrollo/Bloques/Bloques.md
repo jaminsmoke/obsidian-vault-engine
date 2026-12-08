@@ -60,3 +60,7 @@ No hay un recetario genérico: cada ejemplo vive en la ficha de su herramienta, 
 ## Añadir un tipo
 
 El código se divide por familias en `src/blocks/`: `values.ts` para `value` y `fields`, `collections.ts` para `list`, `table`, `chart` y `timeline`, y `actions.ts` para `button`, `actions` y `form`. La lógica compartida está en `base.ts` y `factory.ts` elige la clase según `type`. La documentación sigue la misma organización en esta carpeta. Para una tool concreta, la ficha va en [[Conexiones]].
+
+## Deuda / reorganización
+
+Los helpers de path, colecciones y errores de ejecución se están sacando a una capa **payload** compartida con workflows; el fence `composio` se mantiene. Seguimiento: [[Separar payload de tools y frames de documento]].

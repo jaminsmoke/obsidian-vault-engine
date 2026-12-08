@@ -1,5 +1,5 @@
 import { ItemView, Notice, parseYaml, type WorkspaceLeaf } from "obsidian";
-import { asText } from "../../blocks/helpers";
+import { asText } from "../../payload";
 import { t } from "../../i18n";
 import { errorMessage } from "../../lib/errors";
 import { prettyJson } from "../../lib/json";

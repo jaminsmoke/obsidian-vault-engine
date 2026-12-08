@@ -55,13 +55,25 @@ export interface ComposioSettings {
   workspacesEnabled: boolean;
 }
 
+/**
+ * Sobre de `POST …/tool_router/session/{id}/execute` (API v3.1).
+ * Composio tipifica el resultado de la llamada con `result_type`, no el
+ * contenido de `data` (JSON de la tool: objeto con claves libres).
+ */
+export type ComposioResultType = "completed" | "failed" | "blocked";
+
 export interface ComposioExecutionResult {
+  /** Payload de la tool; en completed/failed es un objeto (claves libres). */
   data?: unknown;
   error?: string | null;
-  result_type?: string;
-  resultType?: string;
+  result_type?: ComposioResultType;
+  resultType?: ComposioResultType;
   log_id?: string;
   logId?: string;
+  /** Presente en respuestas `blocked` (mensaje del hook). */
+  message?: string;
+  /** Motivo estructurado cuando `result_type` es `blocked`. */
+  reason?: unknown;
 }
 
 export interface JsonSchemaProperty {

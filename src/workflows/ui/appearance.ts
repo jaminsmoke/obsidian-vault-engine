@@ -1,5 +1,5 @@
 import { setIcon } from "obsidian";
-import { asText } from "../../blocks/helpers";
+import { asText } from "../../payload";
 import { t } from "../../i18n";
 import type { WorkflowNodeState } from "../engine/run";
 import { nodeFamilies, nodeLibrary } from "../nodes/library";

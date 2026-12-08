@@ -7,7 +7,7 @@ import {
   TextComponent,
   type SettingDefinitionItem,
 } from "obsidian";
-import { asText } from "../blocks/helpers";
+import { asText } from "../payload";
 import { errorMessage, explainComposioError, httpStatus } from "../lib/errors";
 import { t } from "../i18n";
 import { checkKeyShape } from "../lib/key-shape";
