@@ -1,5 +1,5 @@
 ---
-estado: Por hacer
+estado: En curso
 prioridad: Media
 area: Desarrollo
 tipo: Deuda técnica
@@ -52,32 +52,33 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Cada módulo de `ui/`, `frames/`, `plugin/`, `lib/vault-path.ts`, `workflows/ui/`, `workpage/view.ts`, `storage/vault.ts` y `main.ts` tiene una decisión anotada: test hermano, extracción o exención.
-> - [ ] Las extracciones tienen su test hermano y no cambian el comportamiento.
-> - [ ] [[Documentación/Desarrollo/Arquitectura/Tests/Cobertura actual|Cobertura actual]] distingue huecos reales de exenciones revisadas.
-> - [ ] No se mockea Obsidian si la lógica se puede sacar a un módulo puro.
-> - [ ] `bun test`, `bun run build` y `bun run lint` pasan.
-> - [ ] Sin cambios funcionales no intencionados.
+> - [x] Cada módulo de `ui/`, `frames/`, `plugin/`, `lib/vault-path.ts`, `workflows/ui/`, `workpage/view.ts`, `storage/vault.ts` y `main.ts` tiene una decisión anotada: test hermano, extracción o exención.
+> - [x] Las extracciones tienen su test hermano y no cambian el comportamiento.
+> - [x] [[Documentación/Desarrollo/Arquitectura/Tests/Cobertura actual|Cobertura actual]] distingue huecos reales de exenciones revisadas.
+> - [x] No se mockea Obsidian si la lógica se puede sacar a un módulo puro.
+> - [x] `bun test`, `bun run build` y `bun run lint` pasan.
+> - [x] Sin cambios funcionales no intencionados.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [ ] Inventariar los módulos de UI/frames/plugin y sus dependencias.
-> - [ ] Marcar candidatos claros de extracción pura.
-> - [ ] Extraer y probar los de mayor riesgo (seguridad, validación, estado).
-> - [ ] Revisar `lib/vault-path.ts`: probar con un mock aislado o extraer la lógica de carpetas a un módulo puro.
-> - [ ] Anotar las exenciones con motivo.
-> - [ ] Actualizar la cobertura y enlazar las extracciones.
-> - [ ] Verificar tests, build y lint.
+> - [x] Inventariar los módulos de UI/frames/plugin y sus dependencias.
+> - [x] Marcar candidatos claros de extracción pura.
+> - [x] Extraer y probar los de mayor riesgo (seguridad, validación, estado).
+> - [x] Revisar `lib/vault-path.ts`: exento razonado como adaptador fino.
+> - [x] Anotar las exenciones con motivo.
+> - [x] Actualizar la cobertura y enlazar las extracciones.
+> - [x] Verificar tests, build y lint.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] No queda ningún módulo de la lista sin decisión.
-> - [ ] Las extracciones no rompen la UI ni el build.
-> - [ ] Los tests nuevos no dependen de una bóveda real.
-> - [ ] Cobertura actualizada y legible.
-> - [ ] Sin cambios de comportamiento no intencionados.
+> - [x] No queda ningún módulo de la lista sin decisión.
+> - [x] Las extracciones no rompen la UI ni el build.
+> - [x] Los tests nuevos no dependen de una bóveda real.
+> - [x] Cobertura actualizada y legible.
+> - [x] Sin cambios de comportamiento no intencionados.
+> - [ ] Release publicado (la ficha pasa a `Hecho` al publicar).
 
 ## Documentación / Enlaces
 
@@ -90,5 +91,28 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Implementación
-> <!-- Rellenar al terminar. Dejar vacío mientras esté pendiente. -->
+> [!example]- Implementación 2026-12-08 (pendiente de release)
+>
+> ### Resumen
+> Auditoría cerrada de la capa acoplada y 5 tests hermanos nuevos. Cada módulo de `ui/`, `frames/`, `plugin/`, `workflows/ui/`, `workpage/view.ts`, `storage/vault.ts`, `lib/vault-path.ts`, `engine/controller.ts` y `main.ts` tiene decisión anotada.
+>
+> ### Tests añadidos
+>
+> | Módulo | Test | Qué fija |
+> | --- | --- | --- |
+> | `ui/settings/helpers` | `helpers.test.ts` | badges de almacén, pistas por fortaleza y `formatBytes` |
+> | `plugin/external-images` | `external-images.test.ts` | alta de hosts, normalización, duplicados y entradas inválidas |
+> | `plugin/disconnect-all` | `disconnect-all.test.ts` | reset de clave/sesiones/tools/cachés y corte si falla el borrado |
+> | `frames/render/collection` | `collection.test.ts` | despacho a tabla, gráfico, timeline y lista |
+> | `frames/render/error` | `error.test.ts` | marcador de error, estado y ausencia de elementos |
+>
+> ### Decisiones
+> - **Probado con dobles, no con mocks de Obsidian:** `external-images` y `disconnect-all` usan un host estructural; `frames/render` usa un frame simulado.
+> - **Exentos con motivo:** UI, ajustes, modales, fence base, formularios, vista de work page, IO de vault, `settings-io` y `main.ts`.
+> - **Huecos reales anotados:** `frames/load/*`, `frames/render/*` (parte DOM), `frames/form/form`, `plugin/catalog-cache` y `plugin/inline-render`.
+> - **Adaptadores finos:** `lib/vault-path` y `engine/controller` siguen exentos; su lógica se ejerce desde `workspace/package` y `engine/run`.
+>
+> ### Resultado
+> - 60 archivos de test, 500 casos, 1 891 expectativas.
+> - `bun test`, `bun run build` y `bun run lint` en verde.
+> - Cobertura directa: 60 módulos; indirecta: 3; sin test hermano: 61 con decisión anotada.
