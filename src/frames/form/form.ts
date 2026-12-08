@@ -240,7 +240,10 @@ export async function loadDynamicOptions(
         const cacheKey = this.plugin.blockCacheKey(tool.slug, args, account);
         let result = this.plugin.getCachedBlock(cacheKey, ttl)?.result;
         if (!result) {
-          result = await this.plugin.client.execute(tool.slug, args, account);
+          result = await this.plugin.client.execute(tool.slug, args, account, {
+            origin: "block",
+            notePath: this.ctx.sourcePath,
+          });
           this.plugin.setCachedBlock(cacheKey, result);
         }
         if (item.select.dataset.optionsRequest !== String(request)) return;

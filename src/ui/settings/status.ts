@@ -114,6 +114,8 @@ export function renderStatusCard(this: ComposioSettingTab, setting: Setting): vo
   openView.onclick = () => void this.plugin.activateView();
   const onboard = actions.createEl("button", { text: t("settings.openOnboarding") });
   onboard.onclick = () => this.plugin.openOnboarding();
+  const execLog = actions.createEl("button", { text: t("settings.openExecutionLog") });
+  execLog.onclick = () => this.plugin.openExecutionLog();
   const copy = actions.createEl("button", { text: t("settings.copyDiagnostics") });
   copy.onclick = () => void this.copyDiagnostic();
 

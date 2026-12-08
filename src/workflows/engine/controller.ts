@@ -28,6 +28,7 @@ type RunOptions = {
 };
 
 type Execution = {
+  path: string;
   assertScope: () => void;
   budget: RequestBudget;
   stack: CallFrame[];
@@ -88,6 +89,7 @@ export class WorkflowController {
       if (snapshot.scope !== client.accountScope) throw new Error(t("wfe.accountChanged"));
     };
     const execution: Execution = {
+      path,
       assertScope,
       budget: { used: 0, max: requestLimit },
       stack: [],
@@ -159,7 +161,10 @@ export class WorkflowController {
           throw new Error(t("wfe.needReadLabel", { tool: node.tool }));
         }
         execution.assertScope();
-        const response = await client.execute(node.tool, args, node.account);
+        const response = await client.execute(node.tool, args, node.account, {
+          origin: "workflow",
+          notePath: execution.path,
+        });
         execution.assertScope();
         if (isExecutionFailed(response)) throw new Error(executionErrorMessage(response));
         return response.data ?? response;

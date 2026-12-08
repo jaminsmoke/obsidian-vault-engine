@@ -273,6 +273,10 @@ export async function execute(this: ComposioView, tool: ComposioTool): Promise<v
         tool.slug,
         args,
         account?.id,
+        {
+          origin: "panel",
+          accountAlias: account ? this.accountLabel(account) : undefined,
+        },
       );
       if (isExecutionFailed(result)) throw new Error(executionErrorMessage(result));
       this.lastResult = result;

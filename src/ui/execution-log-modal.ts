@@ -1,0 +1,78 @@
+import { Modal, Notice } from "obsidian";
+import type ComposioToolsPlugin from "../main";
+import { t } from "../i18n";
+import { originLabel, type ExecutionLogEntry } from "../lib/execution-log";
+
+/** Visor del registro en memoria: tool, cuenta, origen y hora; copiar sin rutas. */
+export class ExecutionLogModal extends Modal {
+  constructor(private plugin: ComposioToolsPlugin) {
+    super(plugin.app);
+  }
+
+  onOpen(): void {
+    this.modalEl.addClass("composio-execution-log-modal");
+    this.render();
+  }
+
+  onClose(): void {
+    this.contentEl.empty();
+  }
+
+  private render(): void {
+    const { contentEl } = this;
+    contentEl.empty();
+    contentEl.createEl("h3", { text: t("execLog.title") });
+    contentEl.createEl("p", {
+      cls: "composio-hint",
+      text: t("execLog.hint", { count: this.plugin.executionLog.size() }),
+    });
+
+    const actions = contentEl.createDiv({ cls: "composio-actions" });
+    const copy = actions.createEl("button", {
+      text: t("execLog.copy"),
+      cls: "mod-cta",
+    });
+    copy.disabled = this.plugin.executionLog.size() === 0;
+    copy.onclick = () => void this.copy();
+    const clear = actions.createEl("button", { text: t("execLog.clear") });
+    clear.disabled = this.plugin.executionLog.size() === 0;
+    clear.onclick = () => {
+      this.plugin.executionLog.clear();
+      this.render();
+    };
+    const refresh = actions.createEl("button", { text: t("execLog.refresh") });
+    refresh.onclick = () => this.render();
+
+    const list = contentEl.createDiv({ cls: "composio-execution-log-list" });
+    const entries = this.plugin.executionLog.list();
+    if (entries.length === 0) {
+      list.createEl("p", { cls: "composio-hint", text: t("execLog.empty") });
+      return;
+    }
+    for (const entry of entries) {
+      this.renderRow(list, entry);
+    }
+  }
+
+  private renderRow(parent: HTMLElement, entry: ExecutionLogEntry): void {
+    const row = parent.createDiv({ cls: "composio-execution-log-row" });
+    row.createEl("strong", { text: entry.tool });
+    const meta = [
+      new Date(entry.at).toLocaleString(),
+      originLabel(entry.origin),
+      entry.accountAlias || t("execLog.noAccount"),
+    ];
+    if (entry.notePath) meta.push(t("execLog.note", { path: entry.notePath }));
+    row.createDiv({ cls: "composio-hint", text: meta.join(" · ") });
+  }
+
+  private async copy(): Promise<void> {
+    const text = this.plugin.executionLog.toCopyText();
+    try {
+      await navigator.clipboard.writeText(text);
+      new Notice(t("execLog.copied"));
+    } catch {
+      new Notice(t("execLog.copyFail"));
+    }
+  }
+}

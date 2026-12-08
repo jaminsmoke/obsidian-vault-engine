@@ -60,7 +60,10 @@ export async function loadListInner(this: BaseComposioFrame, force: boolean): Pr
 
   if (this.statusEl) this.statusEl.setText(t("common.loading"));
   try {
-    const result = await this.plugin.client.execute(tool.slug, args, this.config.account);
+    const result = await this.plugin.client.execute(tool.slug, args, this.config.account, {
+      origin: "block",
+      notePath: this.ctx.sourcePath,
+    });
     this.plugin.setCachedBlock(cacheKey, result);
     this.renderCollection(tool, result, Date.now());
   } catch (error) {
@@ -96,7 +99,10 @@ export async function loadPagedCollection(
       const cached = force ? null : this.plugin.getCachedBlock(cacheKey, ttl);
       let result = cached?.result;
       if (!result) {
-        result = await this.plugin.client.execute(tool.slug, args, this.config.account);
+        result = await this.plugin.client.execute(tool.slug, args, this.config.account, {
+          origin: "block",
+          notePath: this.ctx.sourcePath,
+        });
         this.plugin.setCachedBlock(cacheKey, result);
       }
       latestAt = cached?.at ?? Date.now();
@@ -167,7 +173,10 @@ export async function loadFieldsInner(this: BaseComposioFrame, force: boolean): 
 
   if (this.statusEl) this.statusEl.setText(t("common.loading"));
   try {
-    const result = await this.plugin.client.execute(tool.slug, args, this.config.account);
+    const result = await this.plugin.client.execute(tool.slug, args, this.config.account, {
+      origin: "block",
+      notePath: this.ctx.sourcePath,
+    });
     this.plugin.setCachedBlock(cacheKey, result);
     this.renderFields(tool, result, Date.now());
   } catch (error) {

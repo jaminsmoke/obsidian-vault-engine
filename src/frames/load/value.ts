@@ -36,7 +36,10 @@ export async function loadValueInner(this: BaseComposioFrame, force: boolean): P
 
   if (this.statusEl) this.statusEl.setText(t("common.loading"));
   try {
-    const result = await this.plugin.client.execute(tool.slug, args, this.config.account);
+    const result = await this.plugin.client.execute(tool.slug, args, this.config.account, {
+      origin: "block",
+      notePath: this.ctx.sourcePath,
+    });
     this.plugin.setCachedBlock(cacheKey, result);
     this.renderValue(tool, result, Date.now());
   } catch (error) {

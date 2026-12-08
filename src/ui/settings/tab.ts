@@ -89,6 +89,7 @@ export class ComposioSettingTab extends PluginSettingTab {
     }
     if (scope !== this.plugin.client.accountScope) {
       this.plugin.clearBlockCache();
+      this.plugin.clearExecutionLog();
       this.plugin.invalidateToolkits();
     }
     if (update.persist) await this.plugin.saveSettings();

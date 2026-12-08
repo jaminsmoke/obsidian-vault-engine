@@ -7,6 +7,7 @@ import {
   policyFingerprint,
   type ExecutionPolicy,
 } from "../lib/execution-policy";
+import type { ExecutionLog, ExecutionOrigin } from "../lib/execution-log";
 import { validateBaseUrl } from "../lib/settings-mapping";
 
 /** Sube cuando cambia la forma de crear la sesión y hay que renovarla. */
@@ -154,11 +155,21 @@ type RequestOptions = {
   headers?: Record<string, string>;
 };
 
+/** Metadatos de auditoría para el registro en memoria (sin args ni resultados). */
+export type ExecuteMeta = {
+  origin: ExecutionOrigin;
+  notePath?: string;
+  /** Alias visible; no pasar el id de cuenta. */
+  accountAlias?: string;
+};
+
 export class ComposioClient {
   private sessionRequests = new Map<
     SessionKind,
     { scope: string; policy: string; promise: Promise<string> }
   >();
+  /** Lo asigna el plugin; solo vive en memoria. */
+  executionLog: ExecutionLog | null = null;
 
   constructor(
     private getSettings: () => ComposioSettings,
@@ -377,6 +388,7 @@ export class ComposioClient {
     toolSlug: string,
     args: Record<string, unknown>,
     account?: string,
+    meta: ExecuteMeta = { origin: "panel" },
   ): Promise<ComposioExecutionResult> {
     const policy = executionPolicy(this.settings());
     // Defensa en profundidad: el servidor también rechaza la tool, pero así no
@@ -392,6 +404,12 @@ export class ComposioClient {
     const scope = this.accountScope;
     const sessionId = await this.createSession(false, "execution");
     if (this.accountScope !== scope) throw new ComposioError(t("block.connectionChanged"));
+    this.executionLog?.record({
+      tool: toolSlug,
+      origin: meta.origin,
+      accountAlias: meta.accountAlias,
+      notePath: meta.notePath,
+    });
     try {
       return await this.request<ComposioExecutionResult>(
         `/tool_router/session/${encodeURIComponent(sessionId)}/execute`,

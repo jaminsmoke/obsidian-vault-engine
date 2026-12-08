@@ -12,6 +12,8 @@ import { setLanguageProvider, t } from "./i18n";
 import { createInlineEditorExtension } from "./frames/inline-editor";
 import { ConnectModal } from "./ui/modals";
 import { OnboardingModal } from "./ui/onboarding";
+import { ExecutionLogModal } from "./ui/execution-log-modal";
+import { ExecutionLog } from "./lib/execution-log";
 import { isDocumentBarTarget } from "./lib/document-bar-target";
 import { errorMessage } from "./lib/errors";
 import {
@@ -59,6 +61,7 @@ import { ComposioSettingTab } from "./ui/settings/tab";
 export default class ComposioToolsPlugin extends Plugin {
   settings: ComposioSettings;
   client: ComposioClient;
+  executionLog = new ExecutionLog();
   workflows: WorkflowController;
   tools: ComposioTool[] = [];
   toolsLoaded = false;
@@ -100,6 +103,7 @@ export default class ComposioToolsPlugin extends Plugin {
       () => this.settings,
       () => this.saveSettings(),
     );
+    this.client.executionLog = this.executionLog;
     this.workflows = new WorkflowController(this);
     await this.loadToolkitsCache();
     await this.loadToolsCache();
@@ -191,6 +195,12 @@ export default class ComposioToolsPlugin extends Plugin {
       id: "open-onboarding",
       name: t("cmd.openOnboarding"),
       callback: () => this.openOnboarding(),
+    });
+
+    this.addCommand({
+      id: "open-execution-log",
+      name: t("cmd.openExecutionLog"),
+      callback: () => this.openExecutionLog(),
     });
 
     this.addCommand({
@@ -428,6 +438,14 @@ export default class ComposioToolsPlugin extends Plugin {
 
   openOnboarding(): void {
     new OnboardingModal(this).open();
+  }
+
+  openExecutionLog(): void {
+    new ExecutionLogModal(this).open();
+  }
+
+  clearExecutionLog(): void {
+    this.executionLog.clear();
   }
 
   /** Almacén de secretos; en tests se puede sustituir. */

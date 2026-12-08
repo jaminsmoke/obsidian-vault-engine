@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.33
+
+- **Registro de ejecuciones en memoria (P17).** Buffer circular (200) con tool, origen (panel/bloque/inline/workflow), alias de cuenta y hora; sin args ni resultados. Comando *Ver el registro de ejecuciones* y botón en Ajustes; copiar omite rutas de notas. Se borra al cambiar de cuenta o de clave.
+
 ## 0.5.32
 
 - **Estilos del semáforo y del asistente.** CSS de la tarjeta de seguridad y del modal de onboarding (faltaba en el paquete de 0.5.31).

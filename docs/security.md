@@ -57,6 +57,10 @@ Los permisos se eligen al crear la clave y no se pueden editar después. Si falt
 - Con el modo seguro, `format: image` no carga hosts externos hasta permitirlos en Ajustes o desde el marcador del bloque.
 - Los paneles `composio-workflow` siguen siendo solo manuales (botón Ejecutar).
 
+## Registro de ejecuciones
+
+En memoria (no en disco): cada `execute` anota tool, origen (panel, bloque, inline, workflow), alias de cuenta si se conoce y hora. No guarda argumentos ni resultados. Comando *Ver el registro de ejecuciones de Composio* o el botón en Ajustes; «Copiar» omite rutas de notas. Se vacía al cambiar de cuenta o de clave, y al cerrar Obsidian.
+
 ## Rotación
 
 Si la key se filtra:

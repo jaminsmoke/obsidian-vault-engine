@@ -107,6 +107,7 @@ export async function setProjectApiKey(this: ComposioToolsPlugin, value: string)
     if (previous) this.settings.keyRevision += 1;
     this.settings.sessionId = "";
     this.clearBlockCache();
+    this.clearExecutionLog();
     this.invalidateToolkits();
     this.invalidateTools();
     await this.saveSettings();
@@ -132,6 +133,7 @@ export async function setProjectApiKey(this: ComposioToolsPlugin, value: string)
   if (previous !== trimmed) this.settings.keyRevision += 1;
   this.settings.sessionId = "";
   this.clearBlockCache();
+  this.clearExecutionLog();
   this.invalidateToolkits();
   this.invalidateTools();
   await this.saveSettings();

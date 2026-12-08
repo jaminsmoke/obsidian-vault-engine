@@ -226,3 +226,25 @@
 .composio-settings-group.is-collapsed > .setting-items {
   display: none;
 }
+
+.composio-execution-log-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+  max-height: 360px;
+  overflow: auto;
+}
+
+.composio-execution-log-row {
+  padding: 8px 10px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  background: var(--background-secondary);
+}
+
+.composio-execution-log-row strong {
+  display: block;
+  font-size: 12px;
+  word-break: break-all;
+}

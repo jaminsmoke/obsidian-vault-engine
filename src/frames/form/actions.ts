@@ -164,7 +164,10 @@ export async function executeAction(
   try {
     if (scope !== this.plugin.client.accountScope) throw new Error(t("block.connectionChanged"));
     if (isWriteTool(tool) && !this.plugin.settings.allowWriteActions) throw new Error(t("block.writeDisabledShort"));
-    const result = await this.plugin.client.execute(tool.slug, args, config.account);
+    const result = await this.plugin.client.execute(tool.slug, args, config.account, {
+      origin: "block",
+      notePath: this.ctx.sourcePath,
+    });
     if (isExecutionFailed(result)) {
       const message = executionErrorMessage(result);
       resultEl.setText(message);

@@ -62,17 +62,18 @@ export async function renderInline(
     gate.createSpan({ text: t("main.inlineSafe") });
     const button = gate.createEl("button", { text: t("block.load"), cls: "mod-cta" });
     button.onclick = () => {
-      void renderInlineLoaded(this, el, config);
+      void renderInlineLoaded(this, el, config, sourcePath);
     };
     return;
   }
-  await renderInlineLoaded(this, el, config);
+  await renderInlineLoaded(this, el, config, sourcePath);
 }
 
 async function renderInlineLoaded(
   plugin: ComposioToolsPlugin,
   el: HTMLElement,
   config: Record<string, string>,
+  notePath = "",
 ): Promise<void> {
   try {
     let tool = plugin.tools.find((item) => item.slug === config.tool);
@@ -86,7 +87,12 @@ async function renderInlineLoaded(
     const args = parseInlineArgs(config);
     const cacheKey = plugin.blockCacheKey(tool.slug, args, config.account);
     const cached = plugin.getCachedBlock(cacheKey);
-    const result = cached?.result ?? (await plugin.client.execute(tool.slug, args, config.account));
+    const result =
+      cached?.result ??
+      (await plugin.client.execute(tool.slug, args, config.account, {
+        origin: "inline",
+        notePath: notePath || undefined,
+      }));
     if (!cached) plugin.setCachedBlock(cacheKey, result);
     if (isExecutionFailed(result)) {
       throw new Error(executionErrorMessage(result));
