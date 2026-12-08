@@ -5,6 +5,7 @@ import {
   type MarkdownPostProcessorContext,
   type WorkspaceLeaf,
 } from "obsidian";
+import { t } from "../../i18n";
 import { errorMessage } from "../../lib/errors";
 import type ComposioToolsPlugin from "../../main";
 import { WorkflowCard } from "../ui/card";
@@ -119,7 +120,7 @@ export class WorkpageView extends TextFileView {
   private async renderMarkdown(token: number): Promise<void> {
     if (!this.rootEl) return;
     const badge = this.rootEl.createDiv({ cls: "composio-workpage-format-badge" });
-    badge.setText("Formato · Markdown");
+    badge.setText(t("wp.formatMarkdown"));
     const host = this.rootEl.createDiv({ cls: "composio-workpage-markdown markdown-preview-view" });
     const path = this.file?.path ?? "";
     try {
@@ -156,7 +157,7 @@ export class WorkpageView extends TextFileView {
 
     this.rootEl.createDiv({
       cls: "composio-workpage-format-badge",
-      text: "Formato · JSON",
+      text: t("wp.formatJson"),
     });
 
     const header = this.rootEl.createDiv({ cls: "composio-workpage-header" });
@@ -170,7 +171,7 @@ export class WorkpageView extends TextFileView {
       } else {
         header.createDiv({
           cls: "composio-workpage-banner-missing",
-          text: `No se encontró la imagen: ${document.header.banner}`,
+          text: t("wp.bannerMissing", { path: document.header.banner }),
         });
       }
     }
@@ -207,7 +208,7 @@ export class WorkpageView extends TextFileView {
     if (!document.workflows.length) {
       this.rootEl.createDiv({
         cls: "composio-workpage-empty",
-        text: "Esta página aún no referencia ningún workflow.",
+        text: t("wp.noWorkflows"),
       });
       return;
     }

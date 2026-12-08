@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { YAML } from "bun";
+import { withLocale } from "../src/i18n";
 import {
   asText,
   chartSeries,
@@ -345,7 +346,7 @@ describe("formatScalar", () => {
 
   for (const [nombre, value, options, expected] of cases) {
     test(nombre, () => {
-      expect(formatScalar(value, options)).toBe(expected);
+      expect(withLocale("es", () => formatScalar(value, options))).toBe(expected);
     });
   }
 });

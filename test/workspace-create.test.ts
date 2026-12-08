@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { withLocale } from "../src/i18n";
 import {
   canUseWorkspaces,
   slugifyWorkspaceName,
@@ -32,8 +33,14 @@ describe("workflowFileFromTitle", () => {
   });
 
   test("rechaza vacío o inválido", () => {
-    expect(() => workflowFileFromTitle("   ")).toThrow(/nombre/);
-    expect(() => workflowFileFromTitle("!!!")).toThrow(/válido/);
+    withLocale("es", () => {
+      expect(() => workflowFileFromTitle("   ")).toThrow(/nombre/);
+      expect(() => workflowFileFromTitle("!!!")).toThrow(/válido/);
+    });
+    withLocale("en", () => {
+      expect(() => workflowFileFromTitle("   ")).toThrow(/name/);
+      expect(() => workflowFileFromTitle("!!!")).toThrow(/valid/);
+    });
   });
 });
 
@@ -53,8 +60,10 @@ describe("workpageFileFromTitle", () => {
   });
 
   test("rechaza vacío o inválido", () => {
-    expect(() => workpageFileFromTitle("   ")).toThrow(/nombre/);
-    expect(() => workpageFileFromTitle("!!!")).toThrow(/válido/);
+    withLocale("es", () => {
+      expect(() => workpageFileFromTitle("   ")).toThrow(/nombre/);
+      expect(() => workpageFileFromTitle("!!!")).toThrow(/válido/);
+    });
   });
 });
 

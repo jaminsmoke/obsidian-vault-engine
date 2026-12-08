@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { withLocale } from "../src/i18n";
 import { explainComposioError, httpStatus } from "../src/lib/errors";
 
 const withStatus = (status: number): Error =>
@@ -19,11 +20,15 @@ describe("httpStatus", () => {
 
 describe("explainComposioError", () => {
   test("401 pide una clave nueva", () => {
-    expect(explainComposioError(withStatus(401))).toMatch(/nueva/);
+    withLocale("es", () => {
+      expect(explainComposioError(withStatus(401))).toMatch(/nueva/);
+    });
   });
 
   test("403 habla de permisos", () => {
-    expect(explainComposioError(withStatus(403))).toMatch(/permiso/);
+    withLocale("es", () => {
+      expect(explainComposioError(withStatus(403))).toMatch(/permiso/);
+    });
   });
 
   test("403 nombra el área si el cuerpo la incluye", () => {
@@ -31,19 +36,27 @@ describe("explainComposioError", () => {
       new Error("Forbidden: missing Session tool execution for this key"),
       { status: 403 },
     );
-    expect(explainComposioError(error)).toContain("Session tool execution");
+    withLocale("es", () => {
+      expect(explainComposioError(error)).toContain("Session tool execution");
+    });
   });
 
   test("429 pide esperar", () => {
-    expect(explainComposioError(withStatus(429))).toMatch(/espera|limita/i);
+    withLocale("es", () => {
+      expect(explainComposioError(withStatus(429))).toMatch(/espera|limita/i);
+    });
   });
 
   test("5xx lo trata como error temporal", () => {
-    expect(explainComposioError(withStatus(503))).toMatch(/temporal/);
+    withLocale("es", () => {
+      expect(explainComposioError(withStatus(503))).toMatch(/temporal/);
+    });
   });
 
   test("un fallo sin código se trata como error de red", () => {
-    expect(explainComposioError(new Error("fetch failed"))).toMatch(/conectar/);
+    withLocale("es", () => {
+      expect(explainComposioError(new Error("fetch failed"))).toMatch(/conectar/);
+    });
   });
 
   test("400 de toolkit bloqueado nombra el toolkit", () => {
@@ -51,8 +64,10 @@ describe("explainComposioError", () => {
       new Error("[Session Restriction] Toolkit 'gmail' is not allowed for this session."),
       { status: 400 },
     );
-    expect(explainComposioError(error)).toContain("gmail");
-    expect(explainComposioError(error)).toMatch(/Toolkits permitidos/);
+    withLocale("es", () => {
+      expect(explainComposioError(error)).toContain("gmail");
+      expect(explainComposioError(error)).toMatch(/Toolkits permitidos/);
+    });
   });
 
   test("400 de tag bloqueado remite a la escritura", () => {
@@ -60,11 +75,23 @@ describe("explainComposioError", () => {
       new Error("[Session Restriction] Tool 'X' is blocked for this session (disabled tags: destructiveHint)."),
       { status: 400 },
     );
-    expect(explainComposioError(error)).toMatch(/escritura/);
+    withLocale("es", () => {
+      expect(explainComposioError(error)).toMatch(/escritura/);
+    });
   });
 
   test("otros códigos conservan el detalle", () => {
-    expect(explainComposioError(withStatus(418))).toContain("418");
-    expect(explainComposioError(withStatus(418))).toContain("detalle del servidor");
+    withLocale("es", () => {
+      expect(explainComposioError(withStatus(418))).toContain("418");
+      expect(explainComposioError(withStatus(418))).toContain("detalle del servidor");
+    });
+  });
+
+  test("en inglés usa el catálogo en", () => {
+    withLocale("en", () => {
+      expect(explainComposioError(withStatus(401))).toMatch(/invalid or was rotated/);
+      expect(explainComposioError(withStatus(429))).toMatch(/rate-limiting/);
+      expect(explainComposioError(new Error("fetch failed"))).toMatch(/Could not reach/);
+    });
   });
 });

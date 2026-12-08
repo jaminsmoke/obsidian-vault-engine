@@ -1,6 +1,7 @@
 import { parseYaml, type TextFileView } from "obsidian";
 import type { ComposioTool } from "../../api/composio";
 import { executionErrorMessage, isExecutionFailed } from "../../blocks/types";
+import { t } from "../../i18n";
 import { errorMessage } from "../../lib/errors";
 import type ComposioToolsPlugin from "../../main";
 import {
@@ -84,7 +85,7 @@ export class WorkflowController {
     this.snapshots.set(key, snapshot);
     this.notify();
     const assertScope = () => {
-      if (snapshot.scope !== client.accountScope) throw new Error("Cambió la cuenta de Composio. Ejecuta el workflow de nuevo.");
+      if (snapshot.scope !== client.accountScope) throw new Error(t("wfe.accountChanged"));
     };
     const execution: Execution = {
       assertScope,
@@ -99,20 +100,20 @@ export class WorkflowController {
     try {
       const graph = await this.readGraph(path, options.view);
       const start = graph.nodes.get(startId);
-      if (start?.type !== "start") throw new Error(`No existe el nodo de inicio ${startId}.`);
+      if (start?.type !== "start") throw new Error(t("wfe.noStartNode", { id: startId }));
       execution.stack = [{ key: `${path}#${startId}`, name: start.workflow ?? path }];
       const results = await this.runGraph(graph, startId, options.params, execution);
       assertScope();
       const bases = [...results.values()].filter((result) => result.node.base);
-      if (bases.length > 1) throw new Error("Cada ejecución puede publicar una Base.");
+      if (bases.length > 1) throw new Error(t("wfe.oneBase"));
       const publish = options.publish === true || usesOnlyDefaults(start, options.params);
       if (bases.length === 1 && publish) {
         if (!canUseWorkspaces(this.plugin.settings)) {
-          throw new Error("Workspaces está desactivado en Ajustes; no se puede publicar la Base.");
+          throw new Error(t("wfe.workspacesOff"));
         }
         const file = this.plugin.app.vault.getFileByPath(path);
-        if (!file) throw new Error("No se encontró el Canvas del workflow.");
-        if (!start.workflow) throw new Error("Asigna un identificador de workflow al inicio antes de publicar la Base.");
+        if (!file) throw new Error(t("wfe.canvasNotFound"));
+        if (!start.workflow) throw new Error(t("wfe.needWorkflowId"));
         const publishedAt = new Date().toISOString();
         await publishBaseRows(this.plugin.app, file, projectBaseRows(start.workflow, bases[0], publishedAt), assertScope);
         snapshot.publishedAt = publishedAt;
@@ -131,7 +132,7 @@ export class WorkflowController {
   private async readGraph(path: string, view?: TextFileView): Promise<WorkflowGraph> {
     const file = this.plugin.app.vault.getFileByPath(path);
     if (!file || !isWorkflowSourceExtension(file.extension)) {
-      throw new Error("No se encontró el archivo del workflow.");
+      throw new Error(t("wf.insp.notFound"));
     }
     const source = view?.file?.path === path ? view.getViewData() : await this.plugin.app.vault.read(file);
     return readWorkflowGraph(
@@ -155,7 +156,7 @@ export class WorkflowController {
           execution.tools.set(node.tool, tool);
         }
         if (!isWorkflowReadTool(tool)) {
-          throw new Error(`${node.tool} necesita una etiqueta explícita de lectura para ejecutar un workflow.`);
+          throw new Error(t("wfe.needReadLabel", { tool: node.tool }));
         }
         execution.assertScope();
         const response = await client.execute(node.tool, args, node.account);

@@ -1,5 +1,6 @@
 import { ItemView, Notice, parseYaml, type WorkspaceLeaf } from "obsidian";
 import { asText } from "../../blocks/helpers";
+import { t } from "../../i18n";
 import { errorMessage } from "../../lib/errors";
 import { prettyJson } from "../../lib/json";
 import type ComposioToolsPlugin from "../../main";
@@ -22,7 +23,7 @@ export const INSPECTOR_VIEW_TYPE = "composio-workflow-inspector";
 
 function renderPreview(parent: HTMLElement, data: unknown): void {
   const text = typeof data === "string" ? data : prettyJson(data);
-  parent.createEl("pre", { cls: "composio-workflow-payload", text: text || "Sin datos" });
+  parent.createEl("pre", { cls: "composio-workflow-payload", text: text || t("wf.out.noData") });
 }
 
 function stateTrace(state: WorkflowNodeState | undefined): WorkflowTrace | undefined {
@@ -46,7 +47,7 @@ export class WorkflowInspectorView extends ItemView {
   }
 
   getDisplayText(): string {
-    return "Inspector de workflow";
+    return t("wf.insp.title");
   }
 
   getIcon(): string {
@@ -88,7 +89,7 @@ export class WorkflowInspectorView extends ItemView {
     try {
       const file = this.app.vault.getFileByPath(path);
       if (!file || !isWorkflowSourceExtension(file.extension)) {
-        throw new Error("No se encontró el archivo del workflow.");
+        throw new Error(t("wf.insp.notFound"));
       }
       const raw = parseWorkflowDocument(await this.app.vault.read(file));
       this.graph = readWorkflowGraph(raw, (source) => parseYaml(source) as unknown);
@@ -114,7 +115,7 @@ export class WorkflowInspectorView extends ItemView {
     if (!this.path) {
       wrap.createDiv({
         cls: "composio-workflow-status",
-        text: "Abre un Canvas y pulsa «Inspeccionar» en una tarjeta para ver su última ejecución.",
+        text: t("wf.insp.empty"),
       });
       return;
     }
@@ -128,12 +129,12 @@ export class WorkflowInspectorView extends ItemView {
     if (!graph) return;
     const snapshot = this.plugin.workflows.snapshot(this.path);
     const status = !snapshot
-      ? "Sin ejecuciones en esta sesión"
+      ? t("wf.insp.noRuns")
       : snapshot.status === "running"
-        ? "Ejecutando…"
+        ? t("detail.running")
         : snapshot.status === "done"
-          ? "Última ejecución completada"
-          : `Error: ${snapshot.message ?? ""}`;
+          ? t("wf.insp.lastDone")
+          : t("wf.insp.errorPrefix", { message: snapshot.message ?? "" });
     wrap.createDiv({ cls: "composio-workflow-status", text: status });
 
     const list = wrap.createDiv({ cls: "composio-workflow-inspector-list", attr: { role: "list" } });
@@ -159,38 +160,38 @@ export class WorkflowInspectorView extends ItemView {
     if (!node) return;
     const state = snapshot?.nodes.get(node.id);
     this.renderSettings(wrap, node);
-    const run = this.section(wrap, "Última ejecución");
+    const run = this.section(wrap, t("wf.insp.lastRun"));
     const trace = stateTrace(state);
     if (trace) this.renderTrace(run, trace, 0);
     else run.createDiv({
       cls: "composio-workflow-status",
-      text: "Sin datos: ejecuta el workflow para ver qué recibió y qué devolvió este nodo.",
+      text: t("wf.insp.noTrace"),
     });
     if (state?.status === "error") {
-      const error = this.section(wrap, "Error");
+      const error = this.section(wrap, t("common.error"));
       error.createDiv({ cls: "composio-workflow-inspector-error", text: state.message });
     }
   }
 
   private renderSettings(parent: HTMLElement, node: WorkflowNode): void {
-    const box = this.section(parent, "Ajustes");
+    const box = this.section(parent, t("wf.insp.settings"));
     const rows: [string, string][] = [
-      ["Tipo", `${nodeLibrary[node.type].title} (${node.type})`],
+      [t("wf.insp.type"), `${nodeLibrary[node.type].title} (${node.type})`],
       ["id", node.id],
     ];
     if (node.label) rows.push(["label", node.label]);
     const detail = nodeDetail(node);
-    if (detail) rows.push(["Detalle", detail]);
+    if (detail) rows.push([t("wf.insp.detail"), detail]);
     switch (node.type) {
       case "tool":
-        rows.push(["Herramienta", node.tool]);
-        if (node.account) rows.push(["Cuenta", node.account]);
+        rows.push([t("wf.insp.tool"), node.tool]);
+        if (node.account) rows.push([t("wf.insp.account"), node.account]);
         rows.push(["args", prettyJson(node.args)]);
         if (node.paginate) rows.push(["paginate", prettyJson(node.paginate)]);
         break;
       case "call":
-        rows.push(["Workflow", node.workflow]);
-        if (node.output) rows.push(["Salida", node.output]);
+        rows.push([t("wf.insp.workflow"), node.workflow]);
+        if (node.output) rows.push([t("wf.insp.output"), node.output]);
         rows.push(["with", prettyJson(node.with ?? {})]);
         break;
       case "if":
@@ -231,7 +232,7 @@ export class WorkflowInspectorView extends ItemView {
       return { row, name };
     };
 
-    const path = line("path").row.createEl("input", { type: "text", placeholder: "p. ej. archived" });
+    const path = line("path").row.createEl("input", { type: "text", placeholder: t("wf.insp.pathPlaceholder") });
     path.value = node.path ?? "";
 
     const op = line("op").row.createEl("select");
@@ -247,20 +248,20 @@ export class WorkflowInspectorView extends ItemView {
     const syncValue = () => {
       const current = op.value as IfOperator;
       value.disabled = current === "exists";
-      valueLine.name.setText(current === "older-than-days" ? "días" : "value");
-      if (current === "older-than-days") value.placeholder = "30 o {{input.dias}}";
-      else if (current === "exists") value.placeholder = "No hace falta";
-      else value.placeholder = "valor o {{input.nombre}}";
+      valueLine.name.setText(current === "older-than-days" ? t("wf.insp.days") : "value");
+      if (current === "older-than-days") value.placeholder = t("wf.insp.daysPlaceholder");
+      else if (current === "exists") value.placeholder = t("wf.insp.notNeeded");
+      else value.placeholder = t("wf.insp.valuePlaceholder");
     };
     op.onchange = syncValue;
     syncValue();
 
     const actions = form.createDiv({ cls: "composio-workflow-inspector-actions" });
-    const save = actions.createEl("button", { text: "Guardar en el Canvas", cls: "mod-cta" });
+    const save = actions.createEl("button", { text: t("wf.insp.save"), cls: "mod-cta" });
     const status = form.createDiv({ cls: "composio-workflow-status" });
     if (this.path && this.plugin.workflows.snapshot(this.path)?.status === "running") {
       save.disabled = true;
-      status.setText("Espera a que termine la ejecución para editar los ajustes.");
+      status.setText(t("wf.insp.waitRun"));
     }
     save.onclick = () => {
       void this.saveIfSettings(node, { path: path.value, op: op.value as IfOperator, text: value.value }, status, save);
@@ -276,7 +277,7 @@ export class WorkflowInspectorView extends ItemView {
     const path = this.path;
     if (!path) return;
     button.disabled = true;
-    status.setText("Guardando…");
+    status.setText(t("wf.insp.saving"));
     try {
       const patch: Record<string, unknown> = {
         path: fields.path.trim() || undefined,
@@ -286,7 +287,7 @@ export class WorkflowInspectorView extends ItemView {
       parseIfSettings(patch, node.id);
       await updateCanvasNode(this.app, path, node.id, patch);
       await this.loadGraph(path);
-      new Notice(`Nodo ${node.id} actualizado en el Canvas.`);
+      new Notice(t("wf.insp.nodeUpdated", { id: node.id }));
       this.render();
     } catch (error) {
       status.setText(errorMessage(error));
@@ -297,18 +298,21 @@ export class WorkflowInspectorView extends ItemView {
   private renderTrace(parent: HTMLElement, trace: WorkflowTrace, depth: number): void {
     const meta = parent.createDiv({ cls: "composio-workflow-footer" });
     meta.createSpan({ text: `${trace.ms} ms` });
-    if (trace.truncated) meta.createSpan({ text: "Recortado" });
-    parent.createDiv({ cls: "composio-workflow-detail", text: "Entrada" });
+    if (trace.truncated) meta.createSpan({ text: t("wf.insp.truncated") });
+    parent.createDiv({ cls: "composio-workflow-detail", text: t("wf.insp.input") });
     renderPreview(parent, trace.input);
     for (const output of trace.outputs) {
       parent.createDiv({
         cls: "composio-workflow-detail",
-        text: `Salida · ${output.port}${output.size !== undefined ? ` · ${output.size} elementos` : ""}`,
+        text:
+          output.size !== undefined
+            ? t("wf.insp.outputSized", { port: output.port, size: output.size })
+            : t("wf.insp.outputPort", { port: output.port }),
       });
       renderPreview(parent, output.preview);
     }
     if (depth >= 3 || !trace.nested?.length) return;
-    const box = this.section(parent, `Flujos llamados (${trace.nested.length})`);
+    const box = this.section(parent, t("wf.insp.nested", { count: trace.nested.length }));
     for (const nested of trace.nested) this.renderNested(box, nested, depth + 1);
   }
 
@@ -316,7 +320,7 @@ export class WorkflowInspectorView extends ItemView {
     const card = parent.createDiv({ cls: "composio-workflow-inspector-nested" });
     card.createEl("h6", { text: nested.workflow });
     if (nested.error) card.createDiv({ cls: "composio-workflow-inspector-error", text: nested.error });
-    card.createDiv({ cls: "composio-workflow-detail", text: "Parámetros" });
+    card.createDiv({ cls: "composio-workflow-detail", text: t("wf.insp.params") });
     renderPreview(card, nested.params);
     for (const node of nested.nodes) {
       const row = card.createDiv({ cls: "composio-workflow-inspector-nested-node" });

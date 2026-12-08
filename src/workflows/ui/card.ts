@@ -1,4 +1,5 @@
 import { MarkdownRenderChild, TextFileView, type MarkdownPostProcessorContext } from "obsidian";
+import { t } from "../../i18n";
 import { errorMessage } from "../../lib/errors";
 import type ComposioToolsPlugin from "../../main";
 import { isWorkflowSourcePath } from "../canvas/format";
@@ -100,7 +101,7 @@ export class WorkflowCard extends MarkdownRenderChild {
     }
     if (config.type === "start" || panel) {
       const button = root.createEl("button", {
-        text: snapshot?.status === "running" ? "Ejecutando…" : "Ejecutar workflow",
+        text: snapshot?.status === "running" ? t("detail.running") : t("wf.card.run"),
         cls: "mod-cta",
       });
       button.disabled = this.locating || snapshot?.status === "running";
@@ -111,10 +112,10 @@ export class WorkflowCard extends MarkdownRenderChild {
         }
         const path = this.path();
         if (path) void store.run(path, config.id, { view: this.nativeView() });
-        else message.setText("Abre el Canvas que contiene este nodo.");
+        else message.setText(t("wf.card.openCanvas"));
       };
       if (!panel) {
-        const inspect = root.createEl("button", { text: "Inspeccionar" });
+        const inspect = root.createEl("button", { text: t("wf.card.inspect") });
         inspect.onclick = () => {
           const path = this.path();
           if (path) void this.plugin.inspectWorkflow(path, config.id);
@@ -123,7 +124,7 @@ export class WorkflowCard extends MarkdownRenderChild {
       const error = this.panelError ?? snapshot?.message;
       const message = root.createDiv({
         cls: error ? "composio-block-error" : "composio-workflow-status",
-        text: error ?? (snapshot?.status === "done" ? "Ejecución completada" : "Solo lectura"),
+        text: error ?? (snapshot?.status === "done" ? t("wf.card.done") : t("wf.card.readOnly")),
         attr: { role: "status" },
       });
       if (panel && config.output) {
@@ -148,7 +149,7 @@ export class WorkflowCard extends MarkdownRenderChild {
     }
     const nodePath = this.path();
     if (nodePath) {
-      const inspect = root.createEl("button", { text: "Inspeccionar" });
+      const inspect = root.createEl("button", { text: t("wf.card.inspect") });
       inspect.onclick = () => void this.plugin.inspectWorkflow(nodePath, config.id);
     }
   }

@@ -9,6 +9,7 @@ import type {
   ComposioTool,
   ComposioToolkitStatus,
 } from "../api/composio";
+import { t } from "../i18n";
 import { buildCatalogIndex, type CatalogEntry } from "../lib/catalog";
 import { errorMessage } from "../lib/errors";
 import type ComposioToolsPlugin from "../main";
@@ -207,40 +208,40 @@ export class ComposioView extends ItemView {
     title.createSpan({ text: "Composio" });
 
     const actions = header.createDiv({ cls: "composio-header-actions" });
-    iconButton(actions, "refresh-cw", "Refrescar", () => {
+    iconButton(actions, "refresh-cw", t("common.refresh"), () => {
       if (this.mode === "connections") void this.refreshToolkits();
       else void this.refresh();
     });
-    iconButton(actions, "settings", "Ajustes del plugin", () => {
+    iconButton(actions, "settings", t("panel.openPluginSettings"), () => {
       this.plugin.openSettings();
     });
 
     const subtitle = root.createDiv({ cls: "composio-subtitle" });
     if (!this.plugin.settings.projectApiKey.trim()) {
-      subtitle.setText("Sin configurar");
+      subtitle.setText(t("panel.subtitleUnconfigured"));
       return;
     }
     const project =
       this.plugin.settings.projectName ||
       this.plugin.settings.projectId ||
-      "Proyecto actual";
+      t("panel.currentProject");
     const parts = [project, this.plugin.settings.userId];
     parts.push(
-      this.plugin.toolsLoaded ? `${this.tools.length} herramientas` : "herramientas sin cargar",
+      this.plugin.toolsLoaded
+        ? t("panel.toolsCount", { count: this.tools.length })
+        : t("panel.toolsNotLoaded"),
     );
     subtitle.setText(parts.join(" · "));
   }
 
   protected renderSetup(root: HTMLElement): void {
     const empty = root.createDiv({ cls: "composio-empty" });
-    empty.createEl("p", {
-      text: "Añade tu Project API key para cargar las herramientas y ejecutar acciones.",
+    empty.createEl("p", { text: t("panel.setupBody") });
+    empty.createEl("p", { text: t("panel.setupHint"), cls: "composio-hint" });
+    const button = empty.createEl("button", {
+      text: t("panel.openSettings"),
+      cls: "mod-cta",
     });
-    empty.createEl("p", {
-      text: "La encontrarás en Composio → Project Settings → API keys.",
-      cls: "composio-hint",
-    });
-    const button = empty.createEl("button", { text: "Abrir ajustes", cls: "mod-cta" });
     button.onclick = () => this.plugin.openSettings();
   }
 
@@ -250,7 +251,7 @@ export class ComposioView extends ItemView {
     const toolsTab = tabs.createEl("button", {
       cls: "composio-tab" + (this.mode === "tools" ? " is-active" : ""),
     });
-    toolsTab.createSpan({ text: "Herramientas" });
+    toolsTab.createSpan({ text: t("panel.tabTools") });
     if (this.tools.length > 0) {
       toolsTab.createSpan({ cls: "composio-tab-count", text: String(this.tools.length) });
     }
@@ -264,7 +265,7 @@ export class ComposioView extends ItemView {
     const connectionsTab = tabs.createEl("button", {
       cls: "composio-tab" + (this.mode === "connections" ? " is-active" : ""),
     });
-    connectionsTab.createSpan({ text: "Conexiones" });
+    connectionsTab.createSpan({ text: t("panel.tabConnections") });
     if (this.toolkitsLoaded) {
       connectionsTab.createSpan({
         cls: "composio-tab-count",

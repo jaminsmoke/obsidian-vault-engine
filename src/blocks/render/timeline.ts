@@ -1,4 +1,5 @@
 import type { ComposioExecutionResult, ComposioTool } from "../../api/composio";
+import { t } from "../../i18n";
 import {
   formatScalar,
   getByPath,
@@ -28,14 +29,14 @@ export function renderTimelineData(
   const data = result.data ?? result;
   const raw = resolveCollection(data, this.config.path)?.items;
   if (!Array.isArray(raw)) {
-    this.renderError("La tool no devolvió una lista. Indica `path` o revisa la respuesta.");
+    this.renderError(t("block.listNeedPath"));
     return;
   }
 
   const limit = Math.min(Math.max(this.config.limit ?? 50, 1), 200);
   const items = raw.slice(0, limit);
   if (items.length === 0) {
-    this.valueEl.setText(this.config.empty ?? "Sin resultados.");
+    this.valueEl.setText(this.config.empty ?? t("block.empty"));
   } else {
     const list = this.valueEl.createEl("ul", { cls: "composio-timeline" });
     for (const item of items) {
@@ -78,9 +79,9 @@ export function renderTimelineData(
 
   if (this.statusEl) {
     this.statusEl.setText(
-      `${raw.length} elementos · ${new Date(at).toLocaleTimeString("es-ES")}`,
+      t("block.statusItems", { count: raw.length, time: new Date(at).toLocaleTimeString("es-ES") }),
     );
   }
   if (this.config.id) this.plugin.setBlockValue(this.config.id, String(raw.length));
-  this.valueEl.title = `${tool.slug} · ${raw.length} elementos`;
+  this.valueEl.title = t("block.titleItems", { tool: tool.slug, count: raw.length });
 }

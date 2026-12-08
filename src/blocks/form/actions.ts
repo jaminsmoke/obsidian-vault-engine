@@ -1,5 +1,6 @@
 import { MarkdownView, Notice, TFile } from "obsidian";
 import type { ComposioTool } from "../../api/composio";
+import { t } from "../../i18n";
 import { errorMessage } from "../../lib/errors";
 import { shouldConfirmWriteAction } from "../../lib/safe-mode";
 import { ConfirmActionModal } from "../../ui/modals";
@@ -16,23 +17,23 @@ export function createResultArea(this: BaseComposioBlock, root: HTMLElement): HT
   const resultEl = wrap.createEl("pre", { cls: "composio-block-result" });
   resultEl.setText("");
   const copy = wrap.createEl("button", {
-    text: "Copiar",
+    text: t("common.copy"),
     cls: "composio-block-copy",
   });
-  copy.title = "Copiar resultado";
+  copy.title = t("block.copyResult");
   copy.onclick = () => {
     const text = resultEl.textContent ?? "";
     if (!text) return;
     const done = (): void => {
-      new Notice("Resultado copiado.");
+      new Notice(t("block.resultCopied"));
     };
     if (navigator.clipboard?.writeText) {
       void navigator.clipboard
         .writeText(text)
-        .then(done, () => new Notice("No se pudo copiar el resultado."));
+        .then(done, () => new Notice(t("block.resultCopyFail")));
       return;
     }
-    new Notice("No se pudo copiar el resultado.");
+    new Notice(t("block.resultCopyFail"));
   };
   return resultEl;
 }
@@ -50,7 +51,7 @@ export async function renderButton(this: BaseComposioBlock, root: HTMLElement): 
   const writeDisabled = await this.renderAction(actions, this.config, resultEl);
   if (writeDisabled) {
     root.createDiv({
-      text: "Acciones de escritura desactivadas en Ajustes → Composio Tools.",
+      text: t("block.writeDisabled"),
       cls: "composio-hint",
     });
   }
@@ -60,7 +61,7 @@ export async function renderActions(this: BaseComposioBlock, root: HTMLElement):
   const configs = Array.isArray(this.config.buttons) ? this.config.buttons : [];
   if (configs.length === 0) {
     root.createDiv({
-      text: "El bloque `actions` necesita una lista `buttons`.",
+      text: t("block.actionsNeedButtons"),
       cls: "composio-block-error",
     });
     return;
@@ -82,7 +83,7 @@ export async function renderActions(this: BaseComposioBlock, root: HTMLElement):
   }
   if (writeDisabled) {
     root.createDiv({
-      text: "Algunas acciones de escritura están desactivadas en Ajustes → Composio Tools.",
+      text: t("block.writeDisabledSome"),
       cls: "composio-hint",
     });
   }
@@ -159,16 +160,16 @@ export async function executeAction(
   scope: string,
 ): Promise<void> {
   button.disabled = true;
-  resultEl.setText("Ejecutando…");
+  resultEl.setText(t("detail.running"));
   try {
-    if (scope !== this.plugin.client.accountScope) throw new Error("La conexión cambió. Vuelve a intentarlo.");
-    if (isWriteTool(tool) && !this.plugin.settings.allowWriteActions) throw new Error("Las acciones de escritura están desactivadas.");
+    if (scope !== this.plugin.client.accountScope) throw new Error(t("block.connectionChanged"));
+    if (isWriteTool(tool) && !this.plugin.settings.allowWriteActions) throw new Error(t("block.writeDisabledShort"));
     const result = await this.plugin.client.execute(tool.slug, args, config.account);
     if (isExecutionFailed(result)) {
       const message = executionErrorMessage(result);
       resultEl.setText(message);
       resultEl.addClass("composio-block-error");
-      new Notice(`Composio: ${message}`);
+      new Notice(t("common.composioNotice", { message }));
       return;
     }
     const pretty = JSON.stringify(result.data ?? result, null, 2);
@@ -177,7 +178,7 @@ export async function executeAction(
     resultEl.setText(mode === "notice" ? "" : pretty);
     if (mode === "notice" || mode === "both") {
       new Notice(
-        config.successMessage || `Composio: ${tool.name || tool.slug} ejecutada.`,
+        config.successMessage || t("block.toolRan", { name: tool.name || tool.slug }),
       );
     }
     if (config.id)
@@ -190,7 +191,7 @@ export async function executeAction(
     const message = errorMessage(error);
     resultEl.setText(message);
     resultEl.addClass("composio-block-error");
-    new Notice(`Composio: ${message}`);
+    new Notice(t("common.composioNotice", { message }));
   } finally {
     button.disabled = false;
   }
@@ -202,18 +203,18 @@ export function insertPayload(this: BaseComposioBlock, payload: string, config: 
   if (config.insert === "end") {
     const file = this.plugin.app.vault.getAbstractFileByPath(this.ctx.sourcePath);
     if (!(file instanceof TFile)) {
-      new Notice("No se encontró la nota de origen.");
+      new Notice(t("block.noteNotFound"));
       return;
     }
     void this.plugin.app.vault.append(file, "\n" + text);
-    new Notice("Resultado añadido al final de la nota.");
+    new Notice(t("block.appended"));
     return;
   }
   const view = this.plugin.app.workspace.getActiveViewOfType(MarkdownView);
   if (!view) {
-    new Notice("Abre una nota para insertar el resultado.");
+    new Notice(t("block.openNote"));
     return;
   }
   view.editor.replaceSelection(text);
-  new Notice("Resultado insertado en la nota.");
+  new Notice(t("block.inserted"));
 }

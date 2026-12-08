@@ -1,4 +1,5 @@
 import { BaseComposioBlock } from "./base";
+import { t } from "../i18n";
 
 /** Bloques de lectura `list` y `table`. */
 export class CollectionsBlock extends BaseComposioBlock {
@@ -7,7 +8,7 @@ export class CollectionsBlock extends BaseComposioBlock {
 
     if (!this.config.tool) {
       root.createDiv({
-        text: "Bloque composio sin `tool`.",
+        text: t("block.noTool"),
         cls: "composio-block-error",
       });
       return;
@@ -16,7 +17,7 @@ export class CollectionsBlock extends BaseComposioBlock {
     const supported = ["list", "table", "chart", "timeline"];
     if (!supported.includes(this.config.type ?? "value")) {
       root.createDiv({
-        text: "Tipo de bloque no soportado. Usa `list`, `table`, `chart` o `timeline`.",
+        text: t("block.unsupportedType"),
         cls: "composio-block-error",
       });
       return;
@@ -28,12 +29,12 @@ export class CollectionsBlock extends BaseComposioBlock {
     this.createRefreshButton(
       header,
       this.config.type === "table"
-        ? "Refrescar tabla"
+        ? t("block.refreshTable")
         : this.config.type === "chart"
-          ? "Refrescar gráfico"
+          ? t("block.refreshChart")
           : this.config.type === "timeline"
-            ? "Refrescar cronología"
-            : "Refrescar lista",
+            ? t("block.refreshTimeline")
+            : t("block.refreshList"),
       () => load(true),
     );
     this.createValueStatus(plain);

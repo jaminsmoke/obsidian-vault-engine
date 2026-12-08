@@ -1,5 +1,6 @@
 import { parseYaml, type Vault } from "obsidian";
 import { isRecord } from "../../blocks/helpers";
+import { t } from "../../i18n";
 import { isWorkflowSourceExtension, parseWorkflowDocument } from "./format";
 import { workflowSource } from "./graph";
 import { WORKSPACES_ROOT, workspaceFolderForFile } from "../workspace/format";
@@ -63,9 +64,13 @@ export async function locateWorkflow(
 ): Promise<WorkflowTarget> {
   const matches = (await scan(vault, enabled)).filter((entry) => entry.workflow === id);
   const paths = new Set(matches.map((item) => item.path));
-  if (paths.size > 1) throw new Error(`Hay varios archivos de workflow con el identificador ${id}.`);
+  if (paths.size > 1) throw new Error(t("wfe.manyFiles", { id }));
   const candidates = start ? matches.filter((item) => item.start === start) : matches;
-  if (candidates.length > 1) throw new Error(`Indica el nodo de inicio para ${id}.`);
-  if (!candidates.length) throw new Error(`No se encontró el workflow ${id}${start ? ` con inicio ${start}` : ""}.`);
+  if (candidates.length > 1) throw new Error(t("wfe.chooseStart", { id }));
+  if (!candidates.length) throw new Error(
+      start
+        ? t("wfe.workflowNotFoundStart", { id, start })
+        : t("wfe.workflowNotFound", { id }),
+    );
   return { path: candidates[0].path, start: candidates[0].start };
 }

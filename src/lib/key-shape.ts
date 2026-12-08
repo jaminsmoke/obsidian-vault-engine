@@ -1,4 +1,5 @@
 import { asText } from "../blocks/helpers";
+import { t } from "../i18n";
 
 export type KeyKind = "project";
 
@@ -19,12 +20,12 @@ const MIN_LENGTH = 8;
  */
 export function checkKeyShape(value: string, kind: KeyKind = "project"): KeyShapeCheck {
   const raw = asText(value).trim();
-  if (!raw) return { ok: false, motivo: "La clave está vacía." };
+  if (!raw) return { ok: false, motivo: t("keyShape.empty") };
   if (/\s/.test(raw)) {
-    return { ok: false, motivo: "La clave no puede contener espacios ni saltos de línea." };
+    return { ok: false, motivo: t("keyShape.whitespace") };
   }
   if (raw.length < MIN_LENGTH) {
-    return { ok: false, motivo: "La clave parece incompleta: es demasiado corta." };
+    return { ok: false, motivo: t("keyShape.tooShort") };
   }
 
   if (kind !== "project") {
@@ -36,11 +37,11 @@ export function checkKeyShape(value: string, kind: KeyKind = "project"): KeyShap
   if (lower.startsWith("uak_")) {
     return {
       ok: true,
-      aviso: "Parece una user API key; el plugin necesita una Project API key (ak_…).",
+      aviso: t("keyShape.userKey"),
     };
   }
   if (!lower.startsWith("ak_")) {
-    return { ok: true, aviso: "El formato no empieza por ak_; se probará igualmente al guardarla." };
+    return { ok: true, aviso: t("keyShape.badPrefix") };
   }
   return { ok: true };
 }

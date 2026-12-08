@@ -1,4 +1,5 @@
 import type { ComposioExecutionResult, ComposioTool } from "../../api/composio";
+import { t } from "../../i18n";
 import { resolveCollection } from "../helpers";
 import { appendDataTable } from "../table";
 import { executionErrorMessage, isExecutionFailed } from "../types";
@@ -24,13 +25,13 @@ export function renderTableData(
   const data = result.data ?? result;
   const raw = rawOverride ?? resolveCollection(data, this.config.path)?.items;
   if (!Array.isArray(raw)) {
-    this.renderError("La tool no devolvió una lista. Indica `path` o revisa la respuesta.");
+    this.renderError(t("block.listNeedPath"));
     return;
   }
 
   const columns = Array.isArray(this.config.columns) ? this.config.columns : [];
   if (columns.length === 0) {
-    this.renderError("El bloque `table` necesita `columns`.");
+    this.renderError(t("block.tableNeedColumns"));
     return;
   }
 
@@ -51,7 +52,7 @@ export function renderTableData(
       : available;
 
   if (rows.length === 0) {
-    this.valueEl.setText(this.config.empty ?? "Sin resultados.");
+    this.valueEl.setText(this.config.empty ?? t("block.empty"));
   } else {
     appendDataTable(this.valueEl, rows, columns, this.config.link);
   }
@@ -63,18 +64,18 @@ export function renderTableData(
       this.renderTableData(tool, result, at, rawOverride, pagesLoaded);
     };
     const prev = pager.createEl("button", {
-      text: "← Anterior",
+      text: t("block.pagerPrev"),
       cls: "composio-pager-button",
     });
     prev.type = "button";
     prev.disabled = currentPage <= 1;
     prev.addEventListener("click", () => go(currentPage - 1));
     pager.createSpan({
-      text: `Página ${currentPage} de ${pageCount}`,
+      text: t("block.pagerStatus", { page: currentPage, pages: pageCount }),
       cls: "composio-pager-status",
     });
     const next = pager.createEl("button", {
-      text: "Siguiente →",
+      text: t("block.pagerNext"),
       cls: "composio-pager-button",
     });
     next.type = "button";
@@ -83,12 +84,20 @@ export function renderTableData(
   }
 
   if (this.statusEl) {
-    const pageInfo = pageCount > 1 ? ` · página ${currentPage} de ${pageCount}` : "";
-    const loadedInfo = pagesLoaded > 1 ? ` · ${pagesLoaded} cargadas` : "";
+    const time = new Date(at).toLocaleTimeString("es-ES");
+    const count = raw.length;
+    const paged = pageCount > 1;
+    const loaded = pagesLoaded > 1;
     this.statusEl.setText(
-      `${raw.length} elementos${pageInfo}${loadedInfo} · ${new Date(at).toLocaleTimeString("es-ES")}`,
+      paged && loaded
+        ? t("block.statusItemsPageLoaded", { count, page: currentPage, pages: pageCount, loaded: pagesLoaded, time })
+        : paged
+          ? t("block.statusItemsPage", { count, page: currentPage, pages: pageCount, time })
+          : loaded
+            ? t("block.statusItemsLoaded", { count, loaded: pagesLoaded, time })
+            : t("block.statusItems", { count, time }),
     );
   }
   if (this.config.id) this.plugin.setBlockValue(this.config.id, String(raw.length));
-  this.valueEl.title = `${tool.slug} · ${raw.length} elementos`;
+  this.valueEl.title = t("block.titleItems", { tool: tool.slug, count: raw.length });
 }

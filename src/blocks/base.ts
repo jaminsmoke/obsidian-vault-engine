@@ -4,6 +4,7 @@ import {
   parseYaml,
 } from "obsidian";
 import type { ComposioTool } from "../api/composio";
+import { t } from "../i18n";
 import { parseBlockConfig } from "./helpers";
 import type { ComposioBlockConfig } from "./types";
 import { isTrustedNotePath } from "../lib/safe-mode";
@@ -135,12 +136,12 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
     this.valueEl.removeClass("composio-block-error");
     const gate = this.valueEl.createDiv({ cls: "composio-safe-gate" });
     gate.createDiv({
-      text: "Modo seguro: esta nota no está en una carpeta de confianza. Pulsa para consultar Composio.",
+      text: t("block.safeGate"),
       cls: "composio-safe-gate-text",
     });
-    const button = gate.createEl("button", { text: "Cargar", cls: "mod-cta" });
+    const button = gate.createEl("button", { text: t("block.load"), cls: "mod-cta" });
     button.onclick = () => onLoad();
-    if (this.statusEl) this.statusEl.setText("Pendiente de carga manual");
+    if (this.statusEl) this.statusEl.setText(t("block.safeGateStatus"));
   }
 
   protected mountBlockImage(
@@ -155,7 +156,7 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
     });
   }
   protected async getTool(slug = this.config.tool): Promise<ComposioTool> {
-    if (!slug) throw new Error("Falta `tool`.");
+    if (!slug) throw new Error(t("block.missingTool"));
     const cached = this.plugin.tools.find((tool) => tool.slug === slug);
     if (cached) return cached;
     const tool = await this.plugin.client.getTool(slug);

@@ -1,4 +1,5 @@
 import { asText } from "../blocks/helpers";
+import { t } from "../i18n";
 import { parseImageHosts, parseTrustedFolders } from "./safe-mode";
 
 export type SettingsLike = {
@@ -59,20 +60,20 @@ export function validateBaseUrl(texto: string): BaseUrlCheck {
     pideConfirmar: false,
   });
 
-  if (!raw) return reject("La URL base no puede estar vacía.");
+  if (!raw) return reject(t("baseUrl.empty"));
 
   let url: URL;
   try {
     url = new URL(raw);
   } catch {
-    return reject("La URL base no es una dirección válida.");
+    return reject(t("baseUrl.invalid"));
   }
-  if (url.protocol !== "https:") return reject("La URL base debe empezar por https://.");
+  if (url.protocol !== "https:") return reject(t("baseUrl.https"));
   if (url.username || url.password) {
-    return reject("La URL base no puede incluir usuario ni contraseña.");
+    return reject(t("baseUrl.credentials"));
   }
-  if (url.search) return reject("La URL base no puede incluir una consulta (?…).");
-  if (url.hash) return reject("La URL base no puede incluir un fragmento (#…).");
+  if (url.search) return reject(t("baseUrl.query"));
+  if (url.hash) return reject(t("baseUrl.fragment"));
 
   const host = url.hostname.toLowerCase();
   if (host === COMPOSIO_DOMAIN || host.endsWith(`.${COMPOSIO_DOMAIN}`)) {
@@ -80,7 +81,7 @@ export function validateBaseUrl(texto: string): BaseUrlCheck {
   }
   return {
     ok: false,
-    motivo: `La URL base apunta a «${host}», que no es de Composio. La API key se enviará a ese servidor.`,
+    motivo: t("baseUrl.foreign", { host }),
     host,
     pideConfirmar: true,
   };
@@ -157,7 +158,7 @@ export function applyControlValue(
       if (Boolean(value) && !settings.projectApiKey.trim()) {
         return {
           persist: false,
-          error: "Configura la Project API key antes de activar Workspaces.",
+          error: t("settings.workspacesNeedKey"),
         };
       }
       settings.workspacesEnabled = Boolean(value);

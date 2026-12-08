@@ -1,4 +1,5 @@
 import type { ComposioExecutionResult, ComposioTool } from "../../api/composio";
+import { t } from "../../i18n";
 import { asText, formatScalar, getByPath, renderTemplate, safeHref } from "../helpers";
 import { executionErrorMessage, isExecutionFailed } from "../types";
 import type { BaseComposioBlock } from "../base";
@@ -48,7 +49,7 @@ export function renderValue(
       : date.toLocaleString("es-ES");
     this.valueEl.setText(`${this.config.prefix ?? ""}${formatted}${this.config.suffix ?? ""}`);
   } else if (format === "boolean") {
-    this.valueEl.setText(`${this.config.prefix ?? ""}${raw ? "Sí" : "No"}${this.config.suffix ?? ""}`);
+    this.valueEl.setText(`${this.config.prefix ?? ""}${raw ? t("block.yes") : t("block.no")}${this.config.suffix ?? ""}`);
   } else if (format === "badge") {
     this.renderBadge(display, String(raw));
   } else if (format === "link") {
@@ -98,7 +99,7 @@ export function renderValue(
   }
 
   if (this.statusEl) {
-    this.statusEl.setText(`Actualizado ${new Date(at).toLocaleTimeString("es-ES")}`);
+    this.statusEl.setText(t("block.updatedAt", { time: new Date(at).toLocaleTimeString("es-ES") }));
   }
   if (this.config.id) {
     this.plugin.setBlockValue(this.config.id, display);

@@ -26,14 +26,14 @@ src/
     styles/
   workflows/
     canvas/ engine/ nodes/ storage/ ui/ workpage/ workspace/
-  i18n/                   # (fase 2) es.ts + en.ts + t()
+  i18n/                   # es.ts + en.ts + t(); idioma de Obsidian, respaldo en
 ```
 
 ### Naming y tamaño
 
 - Archivos y carpetas en **kebab-case** (`settings-mapping.ts`, `safe-mode.ts`). Un solo segmento puede ser una palabra (`panel.ts`).
 - Clases / tipos en **PascalCase**; funciones y variables en **camelCase**.
-- Tope duro: **800 líneas** por archivo (`eslint` `max-lines`, hoy en *warn*; pasará a *error* al cerrar [[Documentación/Desarrollo/Backlog/Fichas/Partir los monolitos base.ts y panel.ts e internacionalizar|partir monolitos]]). Cuentan sin líneas en blanco ni comentarios.
+- Tope duro: **800 líneas** por archivo (`eslint` `max-lines`, en *error*; ver [[Documentación/Desarrollo/Backlog/Fichas/Partir los monolitos base.ts y panel.ts e internacionalizar|partir monolitos]]). Cuentan sin líneas en blanco ni comentarios.
 - Exclusiones solo si son inevitables y quedan anotadas en ese ítem.
 
 ### Puntos de entrada actuales
@@ -43,6 +43,7 @@ src/
 - `src/ui/` — panel (`ui/panel/` + `panel.ts`), ajustes y modales.
 - `src/blocks/` — base delgada + `load/`, `render/`, `form/`, `resolve.ts`, helpers.
 - `src/lib/` — cifrado, caché comprimida, grupos, `default-settings` y utilidades.
+- `src/i18n/` — textos de la interfaz en `es` y `en` (`t("clave", { var })`). Las dos tablas deben tener las mismas claves; en tests se fija el idioma con `withLocale("es", () => …)`.
 - `main.js` — build que carga Obsidian.
 - `src/workflows/` — motor, nodos, Canvas, work pages y workspaces.
 - `src/styles.css` — entradas de estilos de cada sección. El build agrupa los estilos en `styles.css`.

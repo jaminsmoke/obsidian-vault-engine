@@ -6,6 +6,7 @@ import {
   openWorkspaceContentChooser,
 } from "./commands";
 import { canUseWorkspaces } from "./create";
+import { t } from "../../i18n";
 import {
   classifyWorkspaceFolder,
   workspaceTreeLabel,
@@ -60,10 +61,10 @@ function paintExplorer(plugin: ComposioToolsPlugin): void {
       }
 
       const addLabel = role === "root"
-        ? "Añadir family o workspace"
+        ? t("ws.addFamilyOrWorkspace")
         : role === "family"
-          ? "Añadir workspace"
-          : "Añadir workflow o work page";
+          ? t("ws.addWorkspace")
+          : t("ws.addWorkflowOrWorkpage");
 
       let add = existingAddEl;
       if (!add) {

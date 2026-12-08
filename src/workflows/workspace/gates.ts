@@ -1,3 +1,5 @@
+import { t } from "../../i18n";
+
 /** Workspaces activos: interruptor + Project API key configurada. */
 export function canUseWorkspaces(settings: {
   workspacesEnabled: boolean;
@@ -21,12 +23,12 @@ export function slugifyWorkspaceName(name: string): string {
 /** Nombre de archivo `.workflow` a partir del título del modal. */
 export function workflowFileFromTitle(title: string): string {
   let name = title.trim();
-  if (!name) throw new Error("Indica un nombre para el workflow.");
+  if (!name) throw new Error(t("wsn.workflowNameRequired"));
   if (name.toLowerCase().endsWith(".workflow")) {
     name = name.slice(0, -".workflow".length).trim();
   }
   const slug = slugifyWorkspaceName(name);
-  if (!slug) throw new Error("El nombre del workflow no es válido.");
+  if (!slug) throw new Error(t("wsn.workflowNameInvalid"));
   return `${slug}.workflow`;
 }
 
@@ -47,11 +49,11 @@ export function workflowIdForFile(
 /** Nombre de archivo `.workpage` a partir del título del modal. */
 export function workpageFileFromTitle(title: string): string {
   let name = title.trim();
-  if (!name) throw new Error("Indica un nombre para la work page.");
+  if (!name) throw new Error(t("wsn.workpageNameRequired"));
   if (name.toLowerCase().endsWith(".workpage")) {
     name = name.slice(0, -".workpage".length).trim();
   }
   const slug = slugifyWorkspaceName(name);
-  if (!slug) throw new Error("El nombre de la work page no es válido.");
+  if (!slug) throw new Error(t("wsn.workpageNameInvalid"));
   return `${slug}.workpage`;
 }

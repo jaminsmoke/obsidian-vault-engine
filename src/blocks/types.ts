@@ -1,4 +1,5 @@
 import type { ComposioExecutionResult } from "../api/composio";
+import { t } from "../i18n";
 
 export type ComposioColumn = {
   label?: string;
@@ -116,5 +117,5 @@ export function executionErrorMessage(result: ComposioExecutionResult): string {
     const message = (data as { message?: unknown }).message;
     if (typeof message === "string" && message.trim()) return message;
   }
-  return "La tool devolvió un error.";
+  return t("block.toolError");
 }

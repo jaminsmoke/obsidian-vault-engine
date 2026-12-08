@@ -1,4 +1,4 @@
-import { Notice, Plugin, WorkspaceLeaf } from "obsidian";
+import { getLanguage, Notice, Plugin, WorkspaceLeaf } from "obsidian";
 import { ComposioClient } from "./api/composio";
 import type {
   ComposioConnectedAccount,
@@ -8,6 +8,7 @@ import type {
   ComposioToolkitStatus,
 } from "./api/composio";
 import { createComposioBlock } from "./blocks/factory";
+import { setLanguageProvider, t } from "./i18n";
 import { createInlineEditorExtension } from "./blocks/inline-editor";
 import {
   formatScalar,
@@ -84,6 +85,7 @@ export default class ComposioToolsPlugin extends Plugin {
   private blockValues = new Map<string, string>();
 
   async onload(): Promise<void> {
+    setLanguageProvider(getLanguage);
     await this.loadSettings();
     this.client = new ComposioClient(
       () => this.settings,
@@ -145,7 +147,7 @@ export default class ComposioToolsPlugin extends Plugin {
 
     this.addCommand({
       id: "open-panel",
-      name: "Abrir panel de Composio",
+      name: t("cmd.openPanel"),
       callback: () => {
         void this.activateView();
       },
@@ -153,29 +155,29 @@ export default class ComposioToolsPlugin extends Plugin {
 
     this.addCommand({
       id: "refresh-tools",
-      name: "Refrescar herramientas de Composio",
+      name: t("cmd.refreshTools"),
       callback: () => {
         void this.refreshTools(true).catch((error) => {
-          new Notice(`Composio: ${errorMessage(error)}`);
+          new Notice(t("common.composioNotice", { message: errorMessage(error) }));
         });
       },
     });
 
     this.addCommand({
       id: "connect-toolkit",
-      name: "Conectar una app con Composio",
+      name: t("modal.connect.title"),
       callback: () => new ConnectModal(this.app, this).open(),
     });
 
     this.addCommand({
       id: "open-settings",
-      name: "Abrir ajustes de Composio",
+      name: t("cmd.openSettings"),
       callback: () => this.openSettings(),
     });
 
     this.addCommand({
       id: "inspect-workflow",
-      name: "Inspeccionar el workflow del Canvas activo",
+      name: t("cmd.inspectWorkflow"),
       checkCallback: (checking) => {
         const file = this.app.workspace.getActiveFile();
         if (!file || !isWorkflowSourceExtension(file.extension)) return false;
@@ -186,7 +188,7 @@ export default class ComposioToolsPlugin extends Plugin {
 
     this.app.workspace.onLayoutReady(() => {
       if (!this.settings.projectApiKey) {
-        new Notice("Composio Tools: configura tu Project API key en Ajustes.", 6000);
+        new Notice(t("main.configureKey"), 6000);
       }
     });
 
@@ -210,7 +212,7 @@ export default class ComposioToolsPlugin extends Plugin {
   ): Promise<void> {
     const config = this.parseInlineConfig(source);
     if (!config.tool) {
-      el.setText("Falta tool= en el bloque inline.");
+      el.setText(t("main.inlineNoTool"));
       el.addClass("composio-inline-error");
       return;
     }
@@ -218,8 +220,8 @@ export default class ComposioToolsPlugin extends Plugin {
       el.empty();
       el.removeClass("composio-inline-error");
       const gate = el.createSpan({ cls: "composio-safe-gate composio-inline-safe-gate" });
-      gate.createSpan({ text: "Modo seguro · " });
-      const button = gate.createEl("button", { text: "Cargar", cls: "mod-cta" });
+      gate.createSpan({ text: t("main.inlineSafe") });
+      const button = gate.createEl("button", { text: t("block.load"), cls: "mod-cta" });
       button.onclick = () => {
         void this.renderInlineLoaded(el, config);
       };
@@ -239,7 +241,7 @@ export default class ComposioToolsPlugin extends Plugin {
         this.tools.push(tool);
       }
       if (isWriteTool(tool)) {
-        throw new Error("El código inline solo admite tools de lectura.");
+        throw new Error(t("main.inlineReadOnly"));
       }
       const args = parseInlineArgs(config);
       const cacheKey = this.blockCacheKey(tool.slug, args, config.account);
@@ -253,7 +255,7 @@ export default class ComposioToolsPlugin extends Plugin {
       const data = result.data ?? result;
       if (config.format === "image") {
         const src = safeHref(getByPath(data, config.path));
-        if (!src) throw new Error("La ruta no contiene una URL de imagen.");
+        if (!src) throw new Error(t("main.noImageUrl"));
         el.empty();
         this.mountExternalImage(el, src, tool.name || tool.slug, "composio-inline-image", {
           width: config.width,
@@ -318,14 +320,14 @@ export default class ComposioToolsPlugin extends Plugin {
       if (Object.keys(props).length > 0) img.setCssProps(props);
       return;
     }
-    const host = imageHostFromUrl(src) ?? "desconocido";
+    const host = imageHostFromUrl(src) ?? t("main.unknownHost");
     const gate = parent.createDiv({ cls: "composio-safe-gate" });
     gate.createDiv({
-      text: `Imagen de «${host}» bloqueada por el modo seguro.`,
+      text: t("main.imageBlocked", { host }),
       cls: "composio-safe-gate-text",
     });
     const button = gate.createEl("button", {
-      text: `Permitir ${host}`,
+      text: t("main.allowHost", { host }),
       cls: "mod-cta",
     });
     button.onclick = () => {
@@ -371,7 +373,7 @@ export default class ComposioToolsPlugin extends Plugin {
     await this.persistTools();
     this.notifyToolsChanged();
     await this.saveSettings();
-    new Notice(`Composio: ${this.tools.length} herramientas disponibles.`);
+    new Notice(t("main.toolsAvailable", { count: this.tools.length }));
     return this.tools;
   }
 
@@ -577,7 +579,7 @@ export default class ComposioToolsPlugin extends Plugin {
     const promise = this.client
       .listToolkits()
       .then(async (items) => {
-        if (scope !== this.client.accountScope) throw new Error("La conexión cambió. Vuelve a intentarlo.");
+        if (scope !== this.client.accountScope) throw new Error(t("block.connectionChanged"));
         this.toolkits = items;
         this.toolkitsLoaded = true;
         this.toolkitsAt = Date.now();
@@ -672,11 +674,9 @@ export default class ComposioToolsPlugin extends Plugin {
   async startToolkitConnection(toolkit: string): Promise<string> {
     const scope = this.client.accountScope;
     const link = await this.client.connectToolkit(toolkit);
-    if (scope !== this.client.accountScope) throw new Error("La conexión cambió. Vuelve a intentarlo.");
+    if (scope !== this.client.accountScope) throw new Error(t("block.connectionChanged"));
     if (!isComposioLink(link.redirect_url)) {
-      throw new Error(
-        "El enlace de conexión no es una dirección https de Composio; no se ha abierto por seguridad.",
-      );
+      throw new Error(t("main.badConnectLink"));
     }
     openInBrowser(link.redirect_url);
     return link.connected_account_id;
@@ -701,7 +701,7 @@ export default class ComposioToolsPlugin extends Plugin {
     const deadline = Date.now() + timeoutMs;
     while (Date.now() < deadline) {
       await sleep(2000);
-      if (this.client.accountScope !== scope) throw new Error("La conexión cambió. Vuelve a intentarlo.");
+      if (this.client.accountScope !== scope) throw new Error(t("block.connectionChanged"));
       try {
         const account = await this.client.getConnectedAccount(accountId);
         if (this.client.accountScope !== scope) continue;
@@ -727,7 +727,7 @@ export default class ComposioToolsPlugin extends Plugin {
       setting.open();
       setting.openTabById(this.manifest.id);
     } else {
-      new Notice("Abre Ajustes → Plugins de la comunidad → Composio Tools.");
+      new Notice(t("main.openSettingsManually"));
     }
   }
 
@@ -780,7 +780,7 @@ export default class ComposioToolsPlugin extends Plugin {
     this.settings.projectApiKeySecretId = project.secretId;
     if (project.clearEncrypted) this.settings.projectApiKeyEncrypted = "";
     if (project.dirty) dirty = true;
-    if (project.warning) new Notice(`Composio: ${project.warning}`);
+    if (project.warning) new Notice(t("common.composioNotice", { message: project.warning }));
 
     // 0.5.12: la Organization API key se elimina; limpiar data.json y SecretStorage.
     if (
@@ -832,15 +832,13 @@ export default class ComposioToolsPlugin extends Plugin {
       // Respaldo legado mientras SecretStorage no está: no perder la clave.
       const encrypted = encryptSecret(trimmed);
       if (!encrypted) {
-        new Notice(`Composio: ${wrote.warning}`);
+        new Notice(t("common.composioNotice", { message: wrote.warning }));
         return false;
       }
       this.settings.projectApiKey = trimmed;
       this.settings.projectApiKeySecretId = "";
       this.settings.projectApiKeyEncrypted = encrypted;
-      new Notice(
-        "Composio: SecretStorage no está disponible; la clave se guardó con el cifrado legado.",
-      );
+      new Notice(t("main.legacySaved"));
     }
     if (previous !== trimmed) this.settings.keyRevision += 1;
     this.settings.sessionId = "";

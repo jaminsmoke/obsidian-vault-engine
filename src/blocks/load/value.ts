@@ -1,4 +1,5 @@
 import { errorMessage } from "../../lib/errors";
+import { t } from "../../i18n";
 import { isWriteTool } from "../helpers";
 import type { BaseComposioBlock } from "../base";
 
@@ -15,7 +16,7 @@ export async function loadValueInner(this: BaseComposioBlock, force: boolean): P
   if (!this.valueEl) return;
   const tool = await this.getTool();
   if (isWriteTool(tool)) {
-    this.valueEl.setText("Los bloques `value` solo admiten tools de lectura.");
+    this.valueEl.setText(t("block.valueReadOnly"));
     this.valueEl.addClass("composio-block-error");
     return;
   }
@@ -33,7 +34,7 @@ export async function loadValueInner(this: BaseComposioBlock, force: boolean): P
     return;
   }
 
-  if (this.statusEl) this.statusEl.setText("Cargando…");
+  if (this.statusEl) this.statusEl.setText(t("common.loading"));
   try {
     const result = await this.plugin.client.execute(tool.slug, args, this.config.account);
     this.plugin.setCachedBlock(cacheKey, result);

@@ -1,5 +1,6 @@
 import { App, Modal, Notice } from "obsidian";
 import type ComposioToolsPlugin from "../main";
+import { t } from "../i18n";
 import { errorMessage } from "../lib/errors";
 import { prettyJson } from "../lib/json";
 
@@ -15,10 +16,8 @@ export class ConnectModal extends Modal {
 
   onOpen(): void {
     const { contentEl } = this;
-    contentEl.createEl("h3", { text: "Conectar una app con Composio" });
-    contentEl.createEl("p", {
-      text: "Escribe el slug del toolkit (por ejemplo gmail, github, slack o notion). Se abrirá el Connect Link de Composio.",
-    });
+    contentEl.createEl("h3", { text: t("modal.connect.title") });
+    contentEl.createEl("p", { text: t("modal.connect.body") });
 
     let input: HTMLInputElement | null = null;
     const status = contentEl.createEl("p", { cls: "composio-hint" });
@@ -31,11 +30,14 @@ export class ConnectModal extends Modal {
       value: this.toolkit,
     });
     input = field;
-    const button = row.createEl("button", { text: "Conectar", cls: "mod-cta" });
+    const button = row.createEl("button", {
+      text: t("modal.connect.button"),
+      cls: "mod-cta",
+    });
     button.onclick = () => {
       this.toolkit = (input?.value || "").trim().toLowerCase();
       if (!this.toolkit) {
-        status.setText("Escribe el slug de una app.");
+        status.setText(t("modal.connect.needSlug"));
         return;
       }
       void this.connect();
@@ -45,20 +47,20 @@ export class ConnectModal extends Modal {
   private async connect(): Promise<void> {
     if (!this.statusEl) return;
     this.statusEl.removeClass("composio-block-error");
-    this.statusEl.setText("Abriendo el enlace de autorización…");
+    this.statusEl.setText(t("modal.connect.opening"));
     try {
       const accountId = await this.plugin.startToolkitConnection(this.toolkit);
-      this.statusEl.setText("Esperando autorización en el navegador…");
+      this.statusEl.setText(t("modal.connect.waiting"));
       const result = await this.plugin.waitForConnection(accountId);
       if (result === "ACTIVE") {
         await this.plugin.includeToolkit(this.toolkit);
         await this.plugin.refreshTools(true);
-        this.statusEl.setText("Conexión completada.");
-        new Notice(`Composio: ${this.toolkit} conectada.`);
+        this.statusEl.setText(t("modal.connect.done"));
+        new Notice(t("modal.connect.notice", { toolkit: this.toolkit }));
         this.close();
         return;
       }
-      this.statusEl.setText(`La conexión terminó en estado ${result}.`);
+      this.statusEl.setText(t("modal.connect.ended", { status: result }));
     } catch (error) {
       this.statusEl.addClass("composio-block-error");
       this.statusEl.setText(errorMessage(error));
@@ -85,16 +87,14 @@ export class ConfirmHostModal extends Modal {
 
   onOpen(): void {
     const { contentEl } = this;
-    contentEl.createEl("h3", { text: "URL base fuera de Composio" });
-    contentEl.createEl("p", {
-      text: `La API key se enviará a «${this.host}». Úsala solo con un proxy o una instancia propia de confianza.`,
-    });
+    contentEl.createEl("h3", { text: t("modal.host.title") });
+    contentEl.createEl("p", { text: t("modal.host.body", { host: this.host }) });
     contentEl.createEl("pre", { text: this.baseUrl, cls: "composio-block-result" });
     const actions = contentEl.createDiv({ cls: "composio-actions" });
-    const cancel = actions.createEl("button", { text: "Cancelar" });
+    const cancel = actions.createEl("button", { text: t("common.cancel") });
     cancel.onclick = () => this.close();
     const confirm = actions.createEl("button", {
-      text: "Usar esta URL",
+      text: t("modal.host.confirm"),
       cls: "mod-warning",
     });
     confirm.onclick = () => {
@@ -130,21 +130,25 @@ export class ConfirmActionModal extends Modal {
 
   onOpen(): void {
     const { contentEl } = this;
-    contentEl.createEl("h3", { text: `Ejecutar ${this.title}?` });
+    contentEl.createEl("h3", { text: t("modal.action.title", { name: this.title }) });
     contentEl.createEl("p", {
-      text: "Revisa los argumentos antes de ejecutar la acción.",
+      text: t("modal.action.body"),
       cls: "composio-hint",
     });
-    if (this.account) contentEl.createEl("p", { text: `Cuenta: ${this.account}` });
+    if (this.account) {
+      contentEl.createEl("p", {
+        text: t("modal.action.account", { account: this.account }),
+      });
+    }
     contentEl.createEl("pre", {
       text: prettyJson(this.args),
       cls: "composio-block-result",
     });
     const actions = contentEl.createDiv({ cls: "composio-actions" });
-    const cancel = actions.createEl("button", { text: "Cancelar" });
+    const cancel = actions.createEl("button", { text: t("common.cancel") });
     cancel.onclick = () => this.close();
     const confirm = actions.createEl("button", {
-      text: "Ejecutar",
+      text: t("common.execute"),
       cls: "mod-cta",
     });
     confirm.onclick = () => {

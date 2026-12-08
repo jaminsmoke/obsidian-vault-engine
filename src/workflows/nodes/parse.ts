@@ -1,5 +1,6 @@
 import { isRecord } from "../../blocks/helpers";
 import type { ComposioColumn } from "../../blocks/types";
+import { t } from "../../i18n";
 import type { WorkflowNode } from "./types";
 import { inputName, parseInputs } from "./inputs";
 import { parseReturn, workflowId } from "./outputs";
@@ -8,14 +9,14 @@ export const ifOperators = ["eq", "neq", "gt", "gte", "lt", "lte", "exists", "ol
 export type IfOperator = (typeof ifOperators)[number];
 
 export const ifOperatorLabels: Record<IfOperator, string> = {
-  eq: "es igual a",
-  neq: "es distinto de",
-  gt: "es mayor que",
-  gte: "es mayor o igual que",
-  lt: "es menor que",
-  lte: "es menor o igual que",
-  exists: "existe",
-  "older-than-days": "tiene al menos (días)",
+  get eq() { return t("wf.op.eq"); },
+  get neq() { return t("wf.op.neq"); },
+  get gt() { return t("wf.op.gt"); },
+  get gte() { return t("wf.op.gte"); },
+  get lt() { return t("wf.op.lt"); },
+  get lte() { return t("wf.op.lte"); },
+  get exists() { return t("wf.op.exists"); },
+  get "older-than-days"() { return t("wf.op.olderThanDays"); },
 };
 
 export type IfSettings = { path?: string; op: IfOperator; value?: unknown };

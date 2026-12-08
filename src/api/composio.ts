@@ -1,4 +1,5 @@
 import { requestUrl } from "obsidian";
+import { t } from "../i18n";
 import { explainComposioError, httpStatus } from "../lib/errors";
 import {
   executionPolicy,
@@ -161,7 +162,7 @@ export class ComposioClient {
     const check = validateBaseUrl(raw);
     // Un host ajeno ya se confirmó en Ajustes; una URL imposible no llega a la red.
     if (!check.ok && !check.pideConfirmar) {
-      throw new ComposioError(`La URL base de la API no es válida. ${check.motivo}`);
+      throw new ComposioError(t("api.invalidBaseUrl", { reason: check.motivo }));
     }
     return raw.replace(/\/+$/, "");
   }
@@ -185,7 +186,9 @@ export class ComposioClient {
       });
     } catch (error) {
       throw new ComposioError(
-        `No se pudo conectar con Composio: ${error instanceof Error ? error.message : String(error)}`,
+        t("api.cannotConnect", {
+          detail: error instanceof Error ? error.message : String(error),
+        }),
       );
     }
 
@@ -219,7 +222,7 @@ export class ComposioClient {
 
   private projectHeaders(): Record<string, string> {
     const key = this.settings().projectApiKey.trim();
-    if (!key) throw new ComposioError("Falta la Project API key en los ajustes del plugin.");
+    if (!key) throw new ComposioError(t("api.missingKey"));
     return { "x-api-key": key };
   }
 
@@ -243,7 +246,7 @@ export class ComposioClient {
     const stored = kind === "execution" ? settings.executionSessionId : settings.sessionId;
     if (!force && stored) return stored;
     if (!settings.projectApiKey.trim()) {
-      throw new ComposioError("Configura la Project API key en los ajustes del plugin.");
+      throw new ComposioError(t("api.configureKey"));
     }
 
     // Conexiones se crea sin allowlist para listar todas las apps; la de
@@ -282,8 +285,8 @@ export class ComposioClient {
       headers: this.projectHeaders(),
       body,
     });
-    if (!data.session_id) throw new ComposioError("Composio no devolvió un session_id.");
-    if (this.accountScope !== scope) throw new ComposioError("La conexión cambió. Vuelve a intentarlo.");
+    if (!data.session_id) throw new ComposioError(t("api.noSessionId"));
+    if (this.accountScope !== scope) throw new ComposioError(t("block.connectionChanged"));
     if (kind === "execution") settings.executionSessionId = data.session_id;
     else settings.sessionId = data.session_id;
     await this.save();
@@ -359,12 +362,15 @@ export class ComposioClient {
     // sale ninguna petición con un toolkit que Ajustes no permite.
     if (policy.toolkits && !isToolkitAllowed(toolSlug, policy.toolkits.enable)) {
       throw new ComposioError(
-        `La tool ${toolSlug} no pertenece a los toolkits permitidos (${policy.toolkits.enable.join(", ")}).`,
+        t("api.toolNotAllowed", {
+          tool: toolSlug,
+          toolkits: policy.toolkits.enable.join(", "),
+        }),
       );
     }
     const scope = this.accountScope;
     const sessionId = await this.createSession(false, "execution");
-    if (this.accountScope !== scope) throw new ComposioError("La conexión cambió. Vuelve a intentarlo.");
+    if (this.accountScope !== scope) throw new ComposioError(t("block.connectionChanged"));
     try {
       return await this.request<ComposioExecutionResult>(
         `/tool_router/session/${encodeURIComponent(sessionId)}/execute`,
@@ -422,7 +428,7 @@ export class ComposioClient {
       }>(`/connected_accounts?${params.toString()}`, {
         headers: this.projectHeaders(),
       });
-      if (this.accountScope !== scope) throw new ComposioError("La conexión cambió. Vuelve a intentarlo.");
+      if (this.accountScope !== scope) throw new ComposioError(t("block.connectionChanged"));
       items.push(...(data.items ?? []).filter((account) => projectWide || (
         account.user_id === userId && account.status === "ACTIVE" && !account.is_disabled
       )));

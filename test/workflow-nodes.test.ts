@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test";
+import { withLocale } from "../src/i18n";
 import { existingNodeIds, readWorkflowGraph } from "../src/workflows/canvas/graph";
 import { placeInCanvas } from "../src/workflows/canvas/placement";
 import { createNodeText, nextNodeId, nodeLibrary } from "../src/workflows/nodes/library";
@@ -19,7 +20,12 @@ test("cada opción del catálogo crea una tarjeta que el motor reconoce", () => 
   expect(graph.nodes.get("herramienta")).toMatchObject({ label: "Leer: perfil", tool: "GITHUB_GET_PROFILE", args: {} });
   expect(graph.nodes.get("condicion")).toMatchObject({ op: "exists" });
   expect(graph.nodes.get("llamar")).toMatchObject({ workflow: "github.repositorios-sin-actividad", with: {} });
-  expect(() => createNodeText("call", "llamar")).toThrow("Elige un workflow");
+  withLocale("es", () => {
+    expect(() => createNodeText("call", "llamar")).toThrow("Elige un workflow");
+  });
+  withLocale("en", () => {
+    expect(() => createNodeText("call", "llamar")).toThrow("Choose a workflow");
+  });
 });
 
 test("añadir nodos evita IDs existentes incluso cuando el Canvas tiene borradores", () => {

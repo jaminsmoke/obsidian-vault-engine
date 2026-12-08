@@ -1,4 +1,5 @@
 import { isRecord } from "../../blocks/helpers";
+import { t } from "../../i18n";
 import { parseWorkflowNode } from "../nodes/parse";
 import type { WorkflowNode } from "../nodes/types";
 
@@ -42,7 +43,7 @@ function edgePort(node: WorkflowNode, edge: Record<string, unknown>): WorkflowPo
 }
 
 export function readWorkflowGraph(canvas: unknown, parseYaml: (source: string) => unknown): WorkflowGraph {
-  if (!isRecord(canvas) || !Array.isArray(canvas.nodes)) throw new Error("El Canvas no contiene tarjetas.");
+  if (!isRecord(canvas) || !Array.isArray(canvas.nodes)) throw new Error(t("wfe.canvasEmpty"));
   const nodes = new Map<string, WorkflowNode>();
   const byCard = new Map<string, WorkflowNode>();
   const outputNames = new Set<string>();

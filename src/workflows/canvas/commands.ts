@@ -1,4 +1,5 @@
 import { Notice } from "obsidian";
+import { t } from "../../i18n";
 import { errorMessage } from "../../lib/errors";
 import type ComposioToolsPlugin from "../../main";
 import { nodeFamilies, nodeLibrary, type NodeDefinition } from "../nodes/library";
@@ -10,20 +11,20 @@ import { listWorkflows } from "./locator";
 import { canvasCenter, getCanvasSurface, withCanvasMenu, type CanvasSurface } from "./native";
 import type { NodePlacement } from "./placement";
 
-const commandName = "Añadir nodo de workflow";
+const commandName = (): string => t("wf.cmdAddNode");
 
 export function registerWorkflowCommands(plugin: ComposioToolsPlugin): void {
   const { workspace } = plugin.app;
   plugin.addCommand({
     id: "add-workflow-node",
-    name: commandName,
+    name: commandName(),
     checkCallback: (checking) => {
       const target = getCanvasSurface(workspace.getMostRecentLeaf()?.view);
       if (!target || target.canvas.readonly) return false;
       if (!checking) {
         const position = canvasCenter(target.canvas);
         if (position) chooseNode(plugin, target, { at: position, avoidOverlap: true });
-        else new Notice("Canvas no ha podido localizar el centro de la vista.");
+        else new Notice(t("wf.canvasCenter"));
       }
       return true;
     },
@@ -39,7 +40,7 @@ export function registerWorkflowCommands(plugin: ComposioToolsPlugin): void {
         const target = getCanvasSurface(leaf.view);
         if (!target || target.canvas.readonly || target.canvas.wrapperEl !== event.target) continue;
         withCanvasMenu(target.canvas, (menu, position) => {
-          menu.addItem((item) => item.setTitle(commandName + "…").setIcon("git-fork").setSection("create")
+          menu.addItem((item) => item.setTitle(commandName() + "…").setIcon("git-fork").setSection("create")
             .onClick(() => chooseNode(plugin, target, { at: position })));
         });
         break;
@@ -52,7 +53,7 @@ export function registerWorkflowCommands(plugin: ComposioToolsPlugin): void {
 }
 
 function chooseNode(plugin: ComposioToolsPlugin, target: CanvasSurface, placement: NodePlacement): void {
-  new WorkflowPicker(plugin.app, "Busca un nodo por nombre o categoría…", Object.values(nodeLibrary).map((definition) => ({
+  new WorkflowPicker(plugin.app, t("wf.pickNode"), Object.values(nodeLibrary).map((definition) => ({
     value: definition,
     title: definition.title,
     detail: `${nodeFamilies[definition.family].label} · ${definition.help}`,
@@ -74,10 +75,10 @@ async function chooseTool(
   let tools = plugin.tools.filter(isWorkflowReadTool);
   if (!tools.length) tools = (await plugin.refreshTools()).filter(isWorkflowReadTool);
   if (!tools.length) {
-    new Notice("No hay herramientas de lectura en el catálogo actual. Revisa Conexiones y los toolkits de Ajustes.");
+    new Notice(t("wf.noReadTools"));
     return;
   }
-  new WorkflowPicker(plugin.app, "Busca una herramienta de lectura…", tools.map((tool) => ({
+  new WorkflowPicker(plugin.app, t("wf.pickTool"), tools.map((tool) => ({
     value: tool, title: tool.name || tool.slug,
     detail: [tool.toolkit?.name, tool.slug].filter(Boolean).join(" · "), icon: definition.icon,
   })), (tool) => insert(target, placement, definition, tool)).open();
@@ -88,10 +89,10 @@ async function chooseWorkflow(
 ): Promise<void> {
   const workflows = await listWorkflows(plugin.app.vault, canUseWorkspaces(plugin.settings));
   if (!workflows.length) {
-    new Notice("No hay workflows con identificador. Añade un workspace en Workspaces/ (con workspace.json) y escribe `workflow` en el nodo de inicio.");
+    new Notice(t("wf.noWorkflows"));
     return;
   }
-  new WorkflowPicker(plugin.app, "Busca el workflow que quieres llamar…", workflows.map((entry) => ({
+  new WorkflowPicker(plugin.app, t("wf.pickWorkflow"), workflows.map((entry) => ({
     value: entry, title: entry.workflow, detail: entry.path, icon: definition.icon,
   })), (entry) => insert(target, placement, definition, undefined, entry.workflow)).open();
 }

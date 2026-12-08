@@ -1,3 +1,5 @@
+import { t } from "../i18n";
+
 /** Documentación de claves de proyecto con alcance. */
 export const SCOPED_KEY_DOCS_URL =
   "https://docs.composio.dev/reference/authenticating-to-composio/project-api-key-permissions";
@@ -39,13 +41,9 @@ export const COMPOSIO_PERMISSION_AREAS = [
 /** Texto corto para la fila de Ajustes. */
 export function scopedKeySettingsHint(): string {
   const list = SCOPED_KEY_MIN_PERMISSIONS.map(
-    (item) => `${item.area} (${nivelEs(item.level)})`,
+    (item) => `${item.area} (${levelLabel(item.level)})`,
   ).join("; ");
-  return (
-    `Recomendada: una clave acotada con ${list}. ` +
-    "Los permisos no se pueden cambiar después de crearla. " +
-    "Opcional: limita por IP en Composio si tu red es fija."
-  );
+  return t("scopedKey.hint", { list });
 }
 
 /**
@@ -69,14 +67,14 @@ export function missingPermissionFromDetail(detail: string): string | null {
 
 type AccessLevel = (typeof SCOPED_KEY_MIN_PERMISSIONS)[number]["level"];
 
-function nivelEs(level: AccessLevel): string {
+function levelLabel(level: AccessLevel): string {
   switch (level) {
     case "Read only":
-      return "solo lectura";
+      return t("scopedKey.levelRead");
     case "Write only":
-      return "solo escritura";
+      return t("scopedKey.levelWrite");
     case "Read and write":
-      return "lectura y escritura";
+      return t("scopedKey.levelReadWrite");
     default: {
       const _exhaustive: never = level;
       return _exhaustive;

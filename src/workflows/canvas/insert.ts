@@ -1,4 +1,5 @@
 import { parseYaml } from "obsidian";
+import { t } from "../../i18n";
 import { createNodeText, nextNodeId, nodeFamilies, type NodeDefinition } from "../nodes/library";
 import { existingNodeIds } from "./graph";
 import { getCanvasSurface, type CanvasSurface } from "./native";
@@ -13,7 +14,7 @@ export function insertWorkflowNode(
 ): void {
   const live = getCanvasSurface(target.view);
   if (!live || live.canvas !== target.canvas || live.path !== target.path || live.canvas.readonly) {
-    throw new Error("Vuelve a abrir el Canvas en modo edición para añadir el nodo.");
+    throw new Error(t("wfe.reopenEdit"));
   }
   const raw: unknown = JSON.parse(live.view.getViewData());
   const ids = existingNodeIds(raw, (source) => parseYaml(source) as unknown);

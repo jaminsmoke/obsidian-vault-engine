@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { withLocale } from "../src/i18n";
 import {
   encryptionBackend,
   encryptionBackendLabel,
@@ -17,7 +18,8 @@ function fakeStorage(backend?: string): SafeStorageLike {
 describe("encryptionBackend", () => {
   test("sin almacén → ninguno", () => {
     expect(encryptionBackend("linux", null)).toBe("ninguno");
-    expect(encryptionBackendLabel("ninguno")).toBe("Sin cifrado legado");
+    expect(withLocale("es", () => encryptionBackendLabel("ninguno"))).toBe("Sin cifrado legado");
+    expect(withLocale("en", () => encryptionBackendLabel("ninguno"))).toBe("No legacy encryption");
   });
 
   test("Windows y macOS se tratan como fuertes", () => {
@@ -27,7 +29,7 @@ describe("encryptionBackend", () => {
 
   test("Linux basic_text → débil", () => {
     expect(encryptionBackend("linux", fakeStorage("basic_text"))).toBe("débil");
-    expect(encryptionBackendLabel("débil")).toBe("Cifrado débil");
+    expect(withLocale("es", () => encryptionBackendLabel("débil"))).toBe("Cifrado débil");
   });
 
   test("Linux libsecret o kwallet → fuerte", () => {
@@ -38,6 +40,6 @@ describe("encryptionBackend", () => {
   test("Linux sin API o backend raro → desconocido", () => {
     expect(encryptionBackend("linux", fakeStorage())).toBe("desconocido");
     expect(encryptionBackend("linux", fakeStorage("otro"))).toBe("desconocido");
-    expect(encryptionBackendLabel("desconocido")).toBe("Cifrado desconocido");
+    expect(withLocale("es", () => encryptionBackendLabel("desconocido"))).toBe("Cifrado desconocido");
   });
 });

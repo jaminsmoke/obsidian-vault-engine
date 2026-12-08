@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { withLocale } from "../src/i18n";
 import {
   missingPermissionFromDetail,
   SCOPED_KEY_MIN_PERMISSIONS,
@@ -19,10 +20,16 @@ describe("SCOPED_KEY_MIN_PERMISSIONS", () => {
 
 describe("scopedKeySettingsHint", () => {
   test("enumera los permisos mínimos en español", () => {
-    const hint = scopedKeySettingsHint();
+    const hint = withLocale("es", scopedKeySettingsHint);
     expect(hint).toMatch(/Session management/);
     expect(hint).toMatch(/solo lectura/);
     expect(hint).toMatch(/IP/);
+  });
+
+  test("enumera los permisos mínimos en inglés", () => {
+    const hint = withLocale("en", scopedKeySettingsHint);
+    expect(hint).toMatch(/Session management \(read and write\)/);
+    expect(hint).toMatch(/read only/);
   });
 });
 

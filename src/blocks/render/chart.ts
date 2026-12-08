@@ -1,4 +1,5 @@
 import type { ComposioExecutionResult, ComposioTool } from "../../api/composio";
+import { t } from "../../i18n";
 import { chartSeries, formatScalar } from "../helpers";
 import { executionErrorMessage, isExecutionFailed } from "../types";
 import type { BaseComposioBlock } from "../base";
@@ -27,11 +28,11 @@ export function renderChartData(
     limit: this.config.limit,
   });
   if (points === null) {
-    this.renderError("La tool no devolvió una lista. Revisa `path`.");
+    this.renderError(t("block.listNeedPathShort"));
     return;
   }
   if (points.length === 0) {
-    this.valueEl.setText(this.config.empty ?? "Sin resultados.");
+    this.valueEl.setText(this.config.empty ?? t("block.empty"));
   } else if (this.config.chartType === "line") {
     const max = Math.max(...points.map((point) => point.value));
     const min = Math.min(...points.map((point) => point.value));
@@ -82,9 +83,9 @@ export function renderChartData(
 
   if (this.statusEl) {
     this.statusEl.setText(
-      `${points.length} elementos · ${new Date(at).toLocaleTimeString("es-ES")}`,
+      t("block.statusItems", { count: points.length, time: new Date(at).toLocaleTimeString("es-ES") }),
     );
   }
   if (this.config.id) this.plugin.setBlockValue(this.config.id, String(points.length));
-  this.valueEl.title = `${tool.slug} · ${points.length} elementos`;
+  this.valueEl.title = t("block.titleItems", { tool: tool.slug, count: points.length });
 }

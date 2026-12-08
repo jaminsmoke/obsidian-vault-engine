@@ -1,4 +1,5 @@
 import { Modal, Notice, Setting, type App } from "obsidian";
+import { t } from "../../i18n";
 import type ComposioToolsPlugin from "../../main";
 import {
   canUseWorkspaces,
@@ -27,13 +28,13 @@ class CreateFamilyModal extends Modal {
   onOpen(): void {
     const { contentEl } = this;
     contentEl.empty();
-    contentEl.createEl("h2", { text: "Crear family" });
+    contentEl.createEl("h2", { text: t("ws.createFamilyTitle") });
     contentEl.createEl("p", {
-      text: "Carpeta de agrupación bajo Workspaces/. Puede quedar vacía hasta que añadas workspaces.",
+      text: t("ws.familyHint"),
       cls: "composio-modal-hint",
     });
     new Setting(contentEl)
-      .setName("Nombre")
+      .setName(t("ws.name"))
       .addText((text) => {
         text.setPlaceholder("GitHub");
         text.onChange((value) => { this.nameValue = value; });
@@ -42,7 +43,7 @@ class CreateFamilyModal extends Modal {
         });
       });
     new Setting(contentEl).addButton((button) => {
-      button.setButtonText("Crear").setCta().onClick(() => void this.submit());
+      button.setButtonText(t("ws.create")).setCta().onClick(() => void this.submit());
     });
   }
 
@@ -53,7 +54,11 @@ class CreateFamilyModal extends Modal {
       await this.onCreate(this.nameValue);
       this.close();
     } catch (error) {
-      new Notice(`Composio: ${error instanceof Error ? error.message : String(error)}`);
+      new Notice(
+        t("common.composioNotice", {
+          message: error instanceof Error ? error.message : String(error),
+        }),
+      );
       this.busy = false;
     }
   }
@@ -78,17 +83,17 @@ class CreateWorkspaceModal extends Modal {
   onOpen(): void {
     const { contentEl } = this;
     contentEl.empty();
-    contentEl.createEl("h2", { text: "Crear workspace" });
+    contentEl.createEl("h2", { text: t("ws.createWorkspaceTitle") });
     contentEl.createEl("p", {
-      text: "Mínimo: carpeta con workspace.json y un Flujo.workflow. Solo esas carpetas cuentan como paquetes.",
+      text: t("ws.workspaceHint"),
       cls: "composio-modal-hint",
     });
 
     new Setting(contentEl)
-      .setName("Nombre")
-      .setDesc("Título de la carpeta del workspace.")
+      .setName(t("ws.name"))
+      .setDesc(t("ws.workspaceNameDesc"))
       .addText((text) => {
-        text.setPlaceholder("Ejemplo");
+        text.setPlaceholder(t("ws.workspacePlaceholder"));
         text.onChange((value) => { this.titleValue = value; });
         text.inputEl.addEventListener("keydown", (event) => {
           if (event.key === "Enter") void this.submit();
@@ -103,8 +108,8 @@ class CreateWorkspaceModal extends Modal {
         .setDisabled(true);
     } else {
       new Setting(contentEl)
-        .setName("Family (opcional)")
-        .setDesc("Vacío = workspace directamente bajo Workspaces/.")
+        .setName(t("ws.familyOptional"))
+        .setDesc(t("ws.familyEmptyDesc"))
         .addText((text) => {
           text.setPlaceholder("GitHub");
           text.onChange((value) => { this.familyValue = value; });
@@ -112,7 +117,7 @@ class CreateWorkspaceModal extends Modal {
     }
 
     new Setting(contentEl).addButton((button) => {
-      button.setButtonText("Crear").setCta().onClick(() => void this.submit());
+      button.setButtonText(t("ws.create")).setCta().onClick(() => void this.submit());
     });
   }
 
@@ -123,7 +128,11 @@ class CreateWorkspaceModal extends Modal {
       await this.options.onCreate(this.titleValue, this.familyValue.trim());
       this.close();
     } catch (error) {
-      new Notice(`Composio: ${error instanceof Error ? error.message : String(error)}`);
+      new Notice(
+        t("common.composioNotice", {
+          message: error instanceof Error ? error.message : String(error),
+        }),
+      );
       this.busy = false;
     }
   }
@@ -140,9 +149,9 @@ class ChooseRootCreateModal extends Modal {
   onOpen(): void {
     const { contentEl } = this;
     contentEl.empty();
-    contentEl.createEl("h2", { text: "Añadir en Workspaces" });
+    contentEl.createEl("h2", { text: t("ws.addInRoot") });
     contentEl.createEl("p", {
-      text: "¿Qué quieres crear bajo la raíz?",
+      text: t("ws.whatInRoot"),
       cls: "composio-modal-hint",
     });
     new Setting(contentEl).addButton((button) => {
@@ -186,7 +195,7 @@ class CreateNamedFileModal extends Modal {
       cls: "composio-modal-hint",
     });
     new Setting(contentEl)
-      .setName("Nombre")
+      .setName(t("ws.name"))
       .setDesc(this.options.nameDesc)
       .addText((text) => {
         text.setPlaceholder(this.options.placeholder);
@@ -196,7 +205,7 @@ class CreateNamedFileModal extends Modal {
         });
       });
     new Setting(contentEl).addButton((button) => {
-      button.setButtonText("Crear").setCta().onClick(() => void this.submit());
+      button.setButtonText(t("ws.create")).setCta().onClick(() => void this.submit());
     });
   }
 
@@ -207,7 +216,11 @@ class CreateNamedFileModal extends Modal {
       await this.options.onCreate(this.nameValue);
       this.close();
     } catch (error) {
-      new Notice(`Composio: ${error instanceof Error ? error.message : String(error)}`);
+      new Notice(
+        t("common.composioNotice", {
+          message: error instanceof Error ? error.message : String(error),
+        }),
+      );
       this.busy = false;
     }
   }
@@ -224,9 +237,9 @@ class ChooseWorkspaceContentModal extends Modal {
   onOpen(): void {
     const { contentEl } = this;
     contentEl.empty();
-    contentEl.createEl("h2", { text: "Añadir al workspace" });
+    contentEl.createEl("h2", { text: t("ws.addToWorkspace") });
     contentEl.createEl("p", {
-      text: "¿Qué quieres crear en este paquete?",
+      text: t("ws.whatInPackage"),
       cls: "composio-modal-hint",
     });
     new Setting(contentEl).addButton((button) => {
@@ -247,9 +260,9 @@ class ChooseWorkspaceContentModal extends Modal {
 function requireActive(plugin: ComposioToolsPlugin): boolean {
   if (canUseWorkspaces(plugin.settings)) return true;
   if (!plugin.settings.workspacesEnabled) {
-    new Notice("Composio: activa Workspaces en Ajustes para crear paquetes.");
+    new Notice(t("ws.needEnable"));
   } else {
-    new Notice("Composio: configura la Project API key para usar Workspaces.");
+    new Notice(t("ws.needKey"));
   }
   return false;
 }
@@ -258,7 +271,7 @@ export function openCreateFamilyModal(plugin: ComposioToolsPlugin): void {
   if (!requireActive(plugin)) return;
   new CreateFamilyModal(plugin.app, async (name) => {
     const path = await createWorkspaceFamily(plugin.app, name);
-    new Notice(`Composio: family creada en ${path}.`);
+    new Notice(t("ws.familyCreated", { path }));
   }).open();
 }
 
@@ -274,7 +287,7 @@ export function openCreateWorkspaceModal(
         title,
         family: lockedFamily || family || undefined,
       });
-      new Notice(`Composio: workspace creado en ${created.folder}.`);
+      new Notice(t("ws.workspaceCreated", { folder: created.folder }));
       await openCreatedWorkflow(plugin.app, created.workflowPath);
     },
   }).open();
@@ -295,16 +308,16 @@ export function openCreateWorkflowModal(
 ): void {
   if (!requireActive(plugin)) return;
   new CreateNamedFileModal(plugin.app, {
-    heading: "Crear workflow",
-    hint: "Se crea un .workflow mínimo (nodo de inicio). No añade Base ni work page.",
-    placeholder: "Segundo flujo",
-    nameDesc: "Nombre del archivo (sin ruta). Ejemplo: Segundo flujo → segundo-flujo.workflow",
+    heading: t("ws.createWorkflowTitle"),
+    hint: t("ws.workflowHint"),
+    placeholder: t("ws.workflowPlaceholder"),
+    nameDesc: t("ws.workflowNameDesc"),
     onCreate: async (name) => {
       const created = await createWorkspaceWorkflow(plugin.app, workspaceFolder, name);
       new Notice(
         created.updatedManifest
-          ? `Composio: workflow creado y marcado como primario en ${created.workflowPath}.`
-          : `Composio: workflow creado en ${created.workflowPath}.`,
+          ? t("ws.workflowCreatedPrimary", { path: created.workflowPath })
+          : t("ws.workflowCreated", { path: created.workflowPath }),
       );
       await openCreatedWorkflow(plugin.app, created.workflowPath);
     },
@@ -318,16 +331,16 @@ export function openCreateWorkpageModal(
 ): void {
   if (!requireActive(plugin)) return;
   new CreateNamedFileModal(plugin.app, {
-    heading: "Crear work page",
-    hint: "Se crea un .workpage JSON mínimo (título, sin workflows). No añade Base ni flujos.",
-    placeholder: "Herramienta",
-    nameDesc: "Nombre del archivo (sin ruta). Ejemplo: Herramienta → herramienta.workpage",
+    heading: t("ws.createWorkpageTitle"),
+    hint: t("ws.workpageHint"),
+    placeholder: t("ws.workpagePlaceholder"),
+    nameDesc: t("ws.workpageNameDesc"),
     onCreate: async (name) => {
       const created = await createWorkspaceWorkpage(plugin.app, workspaceFolder, name);
       new Notice(
         created.updatedManifest
-          ? `Composio: work page creada y marcada como primaria en ${created.workpagePath}.`
-          : `Composio: work page creada en ${created.workpagePath}.`,
+          ? t("ws.workpageCreatedPrimary", { path: created.workpagePath })
+          : t("ws.workpageCreated", { path: created.workpagePath }),
       );
       await openCreatedFile(plugin.app, created.workpagePath);
     },
@@ -357,7 +370,7 @@ export function registerWorkspaceCommands(plugin: ComposioToolsPlugin): void {
 
   plugin.addCommand({
     id: "create-workspace",
-    name: "Crear workspace…",
+    name: t("ws.cmdCreateWorkspace"),
     checkCallback: (checking) => {
       if (!canUseWorkspaces(plugin.settings)) return false;
       if (!checking) openCreateWorkspaceModal(plugin);
@@ -367,7 +380,7 @@ export function registerWorkspaceCommands(plugin: ComposioToolsPlugin): void {
 
   plugin.addCommand({
     id: "create-workspace-family",
-    name: "Crear family de workspace…",
+    name: t("ws.cmdCreateFamily"),
     checkCallback: (checking) => {
       if (!canUseWorkspaces(plugin.settings)) return false;
       if (!checking) openCreateFamilyModal(plugin);
@@ -377,7 +390,7 @@ export function registerWorkspaceCommands(plugin: ComposioToolsPlugin): void {
 
   plugin.addCommand({
     id: "create-workspace-workflow",
-    name: "Crear workflow en el workspace activo…",
+    name: t("ws.cmdCreateWorkflow"),
     checkCallback: (checking) => {
       if (!canUseWorkspaces(plugin.settings)) return false;
       const folder = workspaceFolderFromActiveFile(plugin);
@@ -389,7 +402,7 @@ export function registerWorkspaceCommands(plugin: ComposioToolsPlugin): void {
 
   plugin.addCommand({
     id: "create-workspace-workpage",
-    name: "Crear work page en el workspace activo…",
+    name: t("ws.cmdCreateWorkpage"),
     checkCallback: (checking) => {
       if (!canUseWorkspaces(plugin.settings)) return false;
       const folder = workspaceFolderFromActiveFile(plugin);
@@ -417,7 +430,7 @@ export async function applyWorkspacesEnabled(
 ): Promise<{ ok: boolean; error?: string }> {
   if (enabled) {
     if (!plugin.settings.projectApiKey.trim()) {
-      return { ok: false, error: "Configura la Project API key antes de activar Workspaces." };
+      return { ok: false, error: t("settings.workspacesNeedKey") };
     }
     plugin.settings.workspacesEnabled = true;
     await plugin.saveSettings();

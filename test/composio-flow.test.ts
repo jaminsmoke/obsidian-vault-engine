@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
 import type { App, RequestUrlParam } from "obsidian";
 import type { ComposioSettings, ComposioTool } from "../src/api/composio";
+import { withLocale } from "../src/i18n";
 import { buildCatalogIndex, isVerified, lookupEntry } from "../src/lib/catalog";
 import { buildBlockSnippet } from "../src/lib/snippet";
 
@@ -184,7 +185,10 @@ test("la sesión de ejecución lleva la política y rechaza tools fuera de ella"
   expect(settings.executionSessionId).toBe("sesion-1");
 
   const called = requestUrl.mock.calls.length;
-  const error = await client.execute("SLACK_SEND_MESSAGE", {}).catch((value: unknown) => value);
+  // La política rechaza antes del primer await, así que el idioma se resuelve dentro de withLocale.
+  const error = await withLocale("es", () =>
+    client.execute("SLACK_SEND_MESSAGE", {}).catch((value: unknown) => value),
+  );
   expect(error).toBeInstanceOf(Error);
   expect((error as Error).message).toMatch(/toolkits permitidos/i);
   expect(requestUrl.mock.calls.length).toBe(called);

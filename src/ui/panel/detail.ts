@@ -8,6 +8,7 @@ import type {
 } from "../../api/composio";
 import { isWriteTool } from "../../blocks/helpers";
 import { executionErrorMessage, isExecutionFailed } from "../../blocks/types";
+import { t } from "../../i18n";
 import { isSupported, isVerified, lookupEntry, type CatalogEntry } from "../../lib/catalog";
 import { errorMessage } from "../../lib/errors";
 import { prettyJson } from "../../lib/json";
@@ -30,7 +31,7 @@ export function renderDetail(this: ComposioView, root: HTMLElement): void {
   const back = root.createEl("button", { cls: "composio-back" });
   const backIcon = back.createSpan({ cls: "composio-back-icon" });
   setIcon(backIcon, "chevron-left");
-  back.createSpan({ text: "Herramientas" });
+  back.createSpan({ text: t("panel.tabTools") });
   back.onclick = () => {
     this.detailOpen = false;
     void this.render();
@@ -40,7 +41,7 @@ export function renderDetail(this: ComposioView, root: HTMLElement): void {
   const titleRow = detail.createDiv({ cls: "composio-detail-title" });
   titleRow.createEl("h3", { text: tool.name || tool.slug });
   if (isWriteTool(tool)) {
-    titleRow.createSpan({ cls: "composio-badge is-yellow", text: "Escritura" });
+    titleRow.createSpan({ cls: "composio-badge is-yellow", text: t("panel.kindWrite") });
   }
 
   const meta = [tool.toolkit?.name, tool.slug].filter(Boolean).join(" · ");
@@ -68,7 +69,7 @@ export function renderDetail(this: ComposioView, root: HTMLElement): void {
 
   if (entries.length === 0) {
     detail.createEl("p", {
-      text: "Esta herramienta no necesita argumentos.",
+      text: t("detail.noArgs"),
       cls: "composio-hint",
     });
   } else {
@@ -79,52 +80,52 @@ export function renderDetail(this: ComposioView, root: HTMLElement): void {
   }
 
   const actions = detail.createDiv({ cls: "composio-detail-actions" });
-  const useNote = actions.createEl("button", { text: "Usar nota actual" });
+  const useNote = actions.createEl("button", { text: t("detail.useNote") });
   useNote.onclick = () => void this.useActiveNote();
-  const execute = actions.createEl("button", { text: "Ejecutar", cls: "mod-cta" });
+  const execute = actions.createEl("button", { text: t("common.execute"), cls: "mod-cta" });
   execute.onclick = () => void this.execute(tool);
 
   const insertRow = detail.createDiv({ cls: "composio-insert" });
   const entry = lookupEntry(this.catalog, tool);
   const options = blockOptions(entry, tool);
   if (options.length) {
-    insertRow.createEl("label", { text: "Insertar bloque", cls: "composio-insert-label" });
+    insertRow.createEl("label", { text: t("detail.insertBlock"), cls: "composio-insert-label" });
     const select = insertRow.createEl("select", {
-      cls: "composio-insert-type", attr: { "aria-label": "Tipo de bloque" },
+      cls: "composio-insert-type", attr: { "aria-label": t("detail.blockType") },
     });
     for (const type of options) {
       select.createEl("option", { text: type, value: type });
     }
-    const insert = insertRow.createEl("button", { text: "Insertar" });
+    const insert = insertRow.createEl("button", { text: t("detail.insert") });
     insert.onclick = () => void this.insertBlock(tool, entry, select.value);
     if (!isVerified(entry)) {
       insertRow.createSpan({
         cls: "composio-hint",
         text: isSupported(entry)
-          ? "Ejemplo documentado. Revisa los argumentos antes de ejecutarlo."
-          : "Revisa los argumentos del bloque antes de ejecutarlo.",
+          ? t("detail.documentedExample")
+          : t("detail.reviewArgs"),
       });
     }
   }
 
   const resultHead = detail.createDiv({ cls: "composio-result-head" });
-  resultHead.createSpan({ cls: "composio-result-label", text: "Resultado" });
+  resultHead.createSpan({ cls: "composio-result-label", text: t("detail.result") });
   this.resultActionsEl = resultHead.createDiv({ cls: "composio-result-actions" });
   const copy = this.resultActionsEl.createEl("button", {
     cls: "composio-ghost-button",
-    text: "Copiar",
+    text: t("common.copy"),
   });
   copy.disabled = true;
   copy.onclick = () => void this.copyResult();
   const insert = this.resultActionsEl.createEl("button", {
     cls: "composio-ghost-button",
-    text: "Insertar",
+    text: t("detail.insert"),
   });
   insert.disabled = true;
   insert.onclick = () => this.insertResult();
 
   this.resultEl = detail.createEl("pre", { cls: "composio-result" });
-  this.resultEl.setText("Ejecuta la herramienta para ver aquí la respuesta.");
+  this.resultEl.setText(t("detail.resultPlaceholder"));
 }
 
 export function renderField(
@@ -196,13 +197,13 @@ export function collectArgs(this: ComposioView, tool: ComposioTool): Record<stri
     }
 
     if (typeof raw === "string" && raw.trim() === "") {
-      if (required.has(key)) throw new Error(`Falta el campo obligatorio: ${key}`);
+      if (required.has(key)) throw new Error(t("block.requiredField", { field: key }));
       continue;
     }
 
     if (property.type === "number" || property.type === "integer") {
       const number = Number(raw);
-      if (Number.isNaN(number)) throw new Error(`${key} debe ser un número.`);
+      if (Number.isNaN(number)) throw new Error(t("detail.mustBeNumber", { field: key }));
       args[key] = number;
     } else if (property.type === "boolean") {
       args[key] = Boolean(raw);
@@ -210,7 +211,7 @@ export function collectArgs(this: ComposioView, tool: ComposioTool): Record<stri
       try {
         args[key] = JSON.parse(String(raw));
       } catch {
-        throw new Error(`${key} no es JSON válido.`);
+        throw new Error(t("detail.fieldNotJson", { field: key }));
       }
     } else {
       args[key] = raw;
@@ -223,7 +224,7 @@ export function collectArgs(this: ComposioView, tool: ComposioTool): Record<stri
 export async function useActiveNote(this: ComposioView): Promise<void> {
   const file = this.app.workspace.getActiveFile();
   if (!file) {
-    new Notice("Abre una nota antes de usar esta acción.");
+    new Notice(t("detail.openNoteFirst"));
     return;
   }
   const text = await this.app.vault.read(file);
@@ -237,8 +238,8 @@ export async function useActiveNote(this: ComposioView): Promise<void> {
   }
   new Notice(
     filled > 0
-      ? `Nota insertada en ${filled} campo(s).`
-      : "Esta herramienta no tiene campos de contenido.",
+      ? t("detail.noteInserted", { count: filled })
+      : t("detail.noContentFields"),
   );
 }
 
@@ -257,18 +258,16 @@ export async function execute(this: ComposioView, tool: ComposioTool): Promise<v
 
   const write = isWriteTool(tool);
   if (write && !this.plugin.settings.allowWriteActions) {
-    this.setResultError(
-      "Las acciones de escritura están desactivadas. Actívalas en Ajustes → Panel y bloques.",
-    );
-    new Notice("Composio: las acciones de escritura están desactivadas en Ajustes.");
+    this.setResultError(t("detail.writeDisabledResult"));
+    new Notice(t("detail.writeDisabledNotice"));
     return;
   }
 
   const run = async (): Promise<void> => {
-    this.setResultText("Ejecutando…");
+    this.setResultText(t("detail.running"));
     try {
-      if (scope !== this.plugin.client.accountScope) throw new Error("La conexión cambió. Vuelve a intentarlo.");
-      if (write && !this.plugin.settings.allowWriteActions) throw new Error("Las acciones de escritura están desactivadas.");
+      if (scope !== this.plugin.client.accountScope) throw new Error(t("block.connectionChanged"));
+      if (write && !this.plugin.settings.allowWriteActions) throw new Error(t("block.writeDisabledShort"));
       const result: ComposioExecutionResult = await this.plugin.client.execute(
         tool.slug,
         args,
@@ -278,12 +277,12 @@ export async function execute(this: ComposioView, tool: ComposioTool): Promise<v
       this.lastResult = result;
       this.setResultText(prettyJson(result));
       this.enableResultActions(true);
-      new Notice("Composio: herramienta ejecutada.");
+      new Notice(t("detail.executed"));
     } catch (error) {
       this.lastResult = null;
       this.enableResultActions(false);
       this.setResultError(errorMessage(error));
-      new Notice(`Composio: ${errorMessage(error)}`);
+      new Notice(t("common.composioNotice", { message: errorMessage(error) }));
     }
   };
 
@@ -320,25 +319,25 @@ export async function copyResult(this: ComposioView): Promise<void> {
   if (this.lastResult === null) return;
   try {
     await navigator.clipboard.writeText(prettyJson(this.lastResult));
-    new Notice("Composio: resultado copiado.");
+    new Notice(t("detail.resultCopied"));
   } catch {
-    new Notice("Composio: no se pudo copiar el resultado.");
+    new Notice(t("detail.resultCopyFail"));
   }
 }
 
 export function insertResult(this: ComposioView): void {
   if (this.lastResult === null) {
-    new Notice("Ejecuta una herramienta primero.");
+    new Notice(t("detail.runFirst"));
     return;
   }
   const view = this.app.workspace.getActiveViewOfType(MarkdownView);
   if (!view) {
-    new Notice("Abre una nota para insertar el resultado.");
+    new Notice(t("block.openNote"));
     return;
   }
   const text = "```json\n" + prettyJson(this.lastResult) + "\n```\n";
   view.editor.replaceSelection(text);
-  new Notice("Composio: resultado insertado en la nota.");
+  new Notice(t("detail.resultInserted"));
 }
 
 export async function insertBlock(
@@ -350,7 +349,7 @@ export async function insertBlock(
   const workspace = this.app.workspace;
   const view = workspace.getActiveViewOfType(MarkdownView) ?? workspace.getMostRecentLeaf()?.view;
   if (!(view instanceof MarkdownView) || !view.file || view.getMode() !== "source") {
-    new Notice("Abre una nota para insertar el bloque.");
+    new Notice(t("detail.openNoteForBlock"));
     return;
   }
   if (!blockOptions(entry, tool).includes(type)) return;
@@ -371,7 +370,7 @@ export async function insertBlock(
     return;
   }
   if (view.file !== target || scope !== this.plugin.client.accountScope) {
-    new Notice("La nota o la conexión cambió. Vuelve a insertar el bloque.");
+    new Notice(t("detail.noteChanged"));
     return;
   }
   const snippet = buildBlockSnippet(tool, type, entry, fichaText, account?.id);
@@ -383,7 +382,7 @@ export async function insertBlock(
   editor.transaction({
     changes: [{ from, to, text: before + snippet + after }],
   });
-  new Notice(`Composio: bloque ${type} insertado.`);
+  new Notice(t("detail.blockInserted", { type }));
 }
 
 export function paintConnectionBanner(this: ComposioView, tool: ComposioTool): void {
@@ -407,9 +406,9 @@ export function paintConnectionBanner(this: ComposioView, tool: ComposioTool): v
     if (accounts.length > 1) {
       const key = this.accountSelectionKey(slug);
       const picker = banner.createEl("select", {
-        attr: { "aria-label": "Cuenta para ejecutar en " + name },
+        attr: { "aria-label": t("detail.accountPickerLabel", { name }) },
       });
-      picker.createEl("option", { value: "", text: "Elige la cuenta" });
+      picker.createEl("option", { value: "", text: t("detail.pickAccount") });
       for (const account of accounts) {
         const label = this.accountLabel(account);
         const duplicate = accounts.some((item) => item.id !== account.id && this.accountLabel(item) === label);
@@ -419,28 +418,28 @@ export function paintConnectionBanner(this: ComposioView, tool: ComposioTool): v
       picker.onchange = () => this.accountSelections.set(key, picker.value);
     } else {
       const accountText = accounts.length
-        ? `Cuenta: ${this.accountLabel(accounts[0])}`
+        ? t("detail.account", { account: this.accountLabel(accounts[0]) })
         : this.accountsRequest?.scope === this.plugin.client.accountScope
-          ? `${name}: cargando cuenta…`
-          : `${name}: no se encontró una cuenta activa para este User ID.`;
+          ? t("detail.accountLoading", { name })
+          : t("detail.noActiveAccount", { name });
       banner.createSpan({
         text: accountText,
         cls: "composio-connect-text",
       });
     }
     if (!toolkit) return;
-    const add = banner.createEl("button", { text: "Añadir cuenta" });
-    add.setAttribute("title", "Conectar otra cuenta en la misma app");
+    const add = banner.createEl("button", { text: t("detail.addAccount") });
+    add.setAttribute("title", t("detail.addAccountTitle"));
     add.onclick = () => void this.connectFromDetail(toolkit, banner, tool);
     return;
   }
 
   if (!toolkit) return;
   banner.createSpan({
-    text: `${name} no está conectada.`,
+    text: t("detail.notConnected", { name }),
     cls: "composio-connect-text",
   });
-  const connect = banner.createEl("button", { text: "Conectar", cls: "mod-cta" });
+  const connect = banner.createEl("button", { text: t("modal.connect.button"), cls: "mod-cta" });
   connect.onclick = () => {
     void this.connectFromDetail(toolkit, banner, tool);
   };
@@ -453,11 +452,11 @@ export async function connectFromDetail(
   tool: ComposioTool,
 ): Promise<void> {
   banner.empty();
-  banner.createSpan({ text: "Abriendo autorización…", cls: "composio-hint" });
+  banner.createSpan({ text: t("detail.openingAuth"), cls: "composio-hint" });
   try {
     const accountId = await this.plugin.startToolkitConnection(toolkit.slug);
     banner.empty();
-    banner.createSpan({ text: "Esperando autorización…", cls: "composio-hint" });
+    banner.createSpan({ text: t("detail.waitingAuth"), cls: "composio-hint" });
     const result = await this.plugin.waitForConnection(accountId);
     if (result === "ACTIVE") {
       await this.plugin.includeToolkit(toolkit.slug);
@@ -470,14 +469,14 @@ export async function connectFromDetail(
       this.paintConnectionBanner(tool);
     }
     if (result === "ACTIVE") {
-      new Notice(`Composio: ${toolkit.name || toolkit.slug} conectada.`);
+      new Notice(t("modal.connect.notice", { toolkit: toolkit.name || toolkit.slug }));
     } else {
-      new Notice(`Composio: la conexión terminó en estado ${result}.`);
+      new Notice(t("detail.connectionEnded", { status: result }));
     }
   } catch (error) {
     if (this.detailOpen && this.selectedSlug === tool.slug) {
       this.paintConnectionBanner(tool);
     }
-    new Notice(`Composio: ${errorMessage(error)}`);
+    new Notice(t("common.composioNotice", { message: errorMessage(error) }));
   }
 }

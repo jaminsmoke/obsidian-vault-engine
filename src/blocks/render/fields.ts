@@ -1,4 +1,5 @@
 import type { ComposioExecutionResult, ComposioTool } from "../../api/composio";
+import { t } from "../../i18n";
 import { asText, formatScalar, getByPath, renderTemplate, safeHref } from "../helpers";
 import { executionErrorMessage, isExecutionFailed } from "../types";
 import type { BaseComposioBlock } from "../base";
@@ -20,7 +21,7 @@ export function renderFields(
 
   const props = Array.isArray(this.config.props) ? this.config.props : [];
   if (props.length === 0) {
-    this.renderError("El bloque `fields` necesita una lista `props`.");
+    this.renderError(t("block.fieldsNeedProps"));
     return;
   }
 
@@ -80,8 +81,8 @@ export function renderFields(
   }
 
   if (this.statusEl) {
-    this.statusEl.setText(`Actualizado ${new Date(at).toLocaleTimeString("es-ES")}`);
+    this.statusEl.setText(t("block.updatedAt", { time: new Date(at).toLocaleTimeString("es-ES") }));
   }
   if (this.config.id) this.plugin.setBlockValue(this.config.id, this.valueEl.textContent ?? "");
-  this.valueEl.title = `${tool.slug} · ${props.length} campos`;
+  this.valueEl.title = t("block.titleFields", { tool: tool.slug, count: props.length });
 }

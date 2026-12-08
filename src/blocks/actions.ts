@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 import { BaseComposioBlock } from "./base";
 
 /** Bloques de interacción `button`, `actions` y `form`. */
@@ -19,7 +20,7 @@ export class ActionsBlock extends BaseComposioBlock {
     }
 
     root.createDiv({
-      text: "Tipo de bloque no soportado. Usa `button`, `actions` o `form`.",
+      text: t("block.unsupportedTypeActions"),
       cls: "composio-block-error",
     });
   }

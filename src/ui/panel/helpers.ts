@@ -1,4 +1,5 @@
 import { setIcon } from "obsidian";
+import { t } from "../../i18n";
 
 export type FieldInput = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
 
@@ -21,7 +22,7 @@ export function formatCatalogTime(at: number): string {
   const date = new Date(at);
   const now = new Date();
   const time = date.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
-  if (date.toDateString() === now.toDateString()) return `actualizado ${time}`;
+  if (date.toDateString() === now.toDateString()) return t("panel.updatedAt", { time });
   const day = date.toLocaleDateString(undefined, { day: "2-digit", month: "2-digit" });
-  return `actualizado ${day} ${time}`;
+  return t("panel.updatedAtDay", { day, time });
 }

@@ -1,3 +1,5 @@
+import { t } from "../i18n";
+
 export type SafeStorageLike = {
   isEncryptionAvailable: () => boolean;
   encryptString: (value: string) => Uint8Array;
@@ -64,13 +66,13 @@ export function encryptionBackend(
 export function encryptionBackendLabel(strength: EncryptionStrength): string {
   switch (strength) {
     case "fuerte":
-      return "Cifrado legado";
+      return t("secure.legacy");
     case "débil":
-      return "Cifrado débil";
+      return t("secure.weak");
     case "desconocido":
-      return "Cifrado desconocido";
+      return t("secure.unknown");
     case "ninguno":
-      return "Sin cifrado legado";
+      return t("secure.none");
     default: {
       const _exhaustive: never = strength;
       return _exhaustive;

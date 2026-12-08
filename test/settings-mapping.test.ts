@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { withLocale } from "../src/i18n";
 import {
   applyBaseUrl,
   applyControlValue,
@@ -166,7 +167,9 @@ describe("applyControlValue", () => {
   test("Workspaces exige Project API key para activar", () => {
     const settings = baseSettings();
     settings.projectApiKey = "";
-    expect(applyControlValue(settings, "workspacesEnabled", true)).toEqual({
+    expect(
+      withLocale("es", () => applyControlValue(settings, "workspacesEnabled", true)),
+    ).toEqual({
       persist: false,
       error: "Configura la Project API key antes de activar Workspaces.",
     });
@@ -196,10 +199,19 @@ describe("validateBaseUrl", () => {
   });
 
   test("exige https y rechaza credenciales, consulta y fragmento", () => {
-    expect(validateBaseUrl("http://composio.dev").motivo).toMatch(/https/);
-    expect(validateBaseUrl("https://usuario:clave@composio.dev").motivo).toMatch(/usuario/);
-    expect(validateBaseUrl("https://composio.dev?x=1").motivo).toMatch(/consulta/);
-    expect(validateBaseUrl("https://composio.dev#x").motivo).toMatch(/fragmento/);
+    withLocale("es", () => {
+      expect(validateBaseUrl("http://composio.dev").motivo).toMatch(/https/);
+      expect(validateBaseUrl("https://usuario:clave@composio.dev").motivo).toMatch(/usuario/);
+      expect(validateBaseUrl("https://composio.dev?x=1").motivo).toMatch(/consulta/);
+      expect(validateBaseUrl("https://composio.dev#x").motivo).toMatch(/fragmento/);
+    });
+  });
+
+  test("los motivos de rechazo salen en inglés con el idioma en", () => {
+    withLocale("en", () => {
+      expect(validateBaseUrl("https://usuario:clave@composio.dev").motivo).toMatch(/username/);
+      expect(validateBaseUrl("https://composio.dev?x=1").motivo).toMatch(/query/);
+    });
   });
 
   test("pide confirmación con un host ajeno", () => {

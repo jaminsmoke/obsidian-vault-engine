@@ -1,4 +1,5 @@
 import type { ComposioExecutionResult, ComposioTool } from "../../api/composio";
+import { t } from "../../i18n";
 import { renderTemplate, resolveCollection, safeHref, summarizeItem } from "../helpers";
 import { executionErrorMessage, isExecutionFailed } from "../types";
 import type { BaseComposioBlock } from "../base";
@@ -23,14 +24,14 @@ export function renderListData(
   const data = result.data ?? result;
   const raw = rawOverride ?? resolveCollection(data, this.config.path)?.items;
   if (!Array.isArray(raw)) {
-    this.renderError("La tool no devolvió una lista. Indica `path` o revisa la respuesta.");
+    this.renderError(t("block.listNeedPath"));
     return;
   }
 
   const limit = Math.min(Math.max(this.config.limit ?? 50, 1), 200);
   const items = raw.slice(0, limit);
   if (items.length === 0) {
-    this.valueEl.setText(this.config.empty ?? "Sin resultados.");
+    this.valueEl.setText(this.config.empty ?? t("block.empty"));
   } else {
     const list = this.valueEl.createEl("ul", { cls: "composio-list-block" });
     for (const item of items) {
@@ -57,10 +58,13 @@ export function renderListData(
   }
 
   if (this.statusEl) {
+    const time = new Date(at).toLocaleTimeString("es-ES");
     this.statusEl.setText(
-      `${raw.length} elementos${pagesLoaded > 1 ? ` · ${pagesLoaded} páginas` : ""} · ${new Date(at).toLocaleTimeString("es-ES")}`,
+      pagesLoaded > 1
+        ? t("block.statusItemsPages", { count: raw.length, pages: pagesLoaded, time })
+        : t("block.statusItems", { count: raw.length, time }),
     );
   }
   if (this.config.id) this.plugin.setBlockValue(this.config.id, String(raw.length));
-  this.valueEl.title = `${tool.slug} · ${raw.length} elementos`;
+  this.valueEl.title = t("block.titleItems", { tool: tool.slug, count: raw.length });
 }

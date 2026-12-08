@@ -1,4 +1,5 @@
 import { TFile, normalizePath, type App } from "obsidian";
+import { t } from "../../i18n";
 import { WORKFLOW_FORMAT_VERSION, serializeWorkflowDocument } from "../canvas/format";
 import {
   WORKPAGE_FORMAT_VERSION,
@@ -72,8 +73,8 @@ function minimalWorkpage(title: string): string {
 /** Crea una family vacía bajo Workspaces/. */
 export async function createWorkspaceFamily(app: App, name: string): Promise<string> {
   const folderName = name.trim();
-  if (!folderName) throw new Error("Indica un nombre para la family.");
-  if (!slugifyWorkspaceName(folderName)) throw new Error("El nombre de la family no es válido.");
+  if (!folderName) throw new Error(t("wsn.familyNameRequired"));
+  if (!slugifyWorkspaceName(folderName)) throw new Error(t("wsn.familyInvalid"));
   const path = normalizePath(`${WORKSPACES_ROOT}/${folderName}`);
   if (app.vault.getAbstractFileByPath(path)) throw new Error(`Ya existe ${path}.`);
   await ensureWorkspacesRoot(app);
@@ -93,13 +94,13 @@ export async function createWorkspacePackage(
   options: CreateWorkspaceOptions,
 ): Promise<{ folder: string; workflowPath: string }> {
   const folderName = options.title.trim();
-  if (!folderName) throw new Error("Indica un nombre para el workspace.");
+  if (!folderName) throw new Error(t("wsn.workspaceNameRequired"));
   const slug = slugifyWorkspaceName(folderName);
-  if (!slug) throw new Error("El nombre no deja un identificador válido.");
+  if (!slug) throw new Error(t("wsn.nameNoId"));
 
   const family = options.family?.trim() ?? "";
   const familySlug = family ? slugifyWorkspaceName(family) : "";
-  if (family && !familySlug) throw new Error("El nombre de la family no es válido.");
+  if (family && !familySlug) throw new Error(t("wsn.familyInvalid"));
 
   const familyFolder = family ? normalizePath(`${WORKSPACES_ROOT}/${family}`) : "";
   const workspaceFolder = normalizePath(
@@ -150,7 +151,7 @@ export async function createWorkspaceWorkflow(
 ): Promise<{ workflowPath: string; updatedManifest: boolean }> {
   const folder = normalizePath(workspaceFolder.trim());
   if (!folder.startsWith(`${WORKSPACES_ROOT}/`)) {
-    throw new Error("El workflow debe crearse dentro de Workspaces/.");
+    throw new Error(t("wsn.workflowInRoot"));
   }
   const manifestPath = normalizePath(`${folder}/${WORKSPACE_MANIFEST_NAME}`);
   const manifestFile = app.vault.getAbstractFileByPath(manifestPath);
@@ -195,7 +196,7 @@ export async function createWorkspaceWorkpage(
 ): Promise<{ workpagePath: string; updatedManifest: boolean }> {
   const folder = normalizePath(workspaceFolder.trim());
   if (!folder.startsWith(`${WORKSPACES_ROOT}/`)) {
-    throw new Error("La work page debe crearse dentro de Workspaces/.");
+    throw new Error(t("wsn.workpageInRoot"));
   }
   const manifestPath = normalizePath(`${folder}/${WORKSPACE_MANIFEST_NAME}`);
   const manifestFile = app.vault.getAbstractFileByPath(manifestPath);
@@ -204,7 +205,7 @@ export async function createWorkspaceWorkpage(
   }
 
   const pageTitle = title.trim();
-  if (!pageTitle) throw new Error("Indica un nombre para la work page.");
+  if (!pageTitle) throw new Error(t("wsn.workpageNameRequired"));
 
   const manifest = parseWorkspaceManifest(await app.vault.read(manifestFile));
   const workpageFile = workpageFileFromTitle(pageTitle);

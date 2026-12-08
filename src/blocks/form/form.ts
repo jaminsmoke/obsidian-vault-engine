@@ -1,4 +1,5 @@
 import type { ComposioTool } from "../../api/composio";
+import { t } from "../../i18n";
 import { errorMessage } from "../../lib/errors";
 import { ConfirmActionModal } from "../../ui/modals";
 import { asText, formOptions, isWriteTool, templateKeys } from "../helpers";
@@ -31,7 +32,7 @@ export async function renderForm(this: BaseComposioBlock, root: HTMLElement): Pr
   const write = isWriteTool(tool);
   if (write && !this.plugin.settings.allowWriteActions) {
     root.createDiv({
-      text: "Acciones de escritura desactivadas en Ajustes → Composio Tools.",
+      text: t("block.writeDisabled"),
       cls: "composio-hint",
     });
     return;
@@ -40,7 +41,7 @@ export async function renderForm(this: BaseComposioBlock, root: HTMLElement): Pr
   const fields = Array.isArray(this.config.fields) ? this.config.fields : [];
   if (fields.length === 0) {
     root.createDiv({
-      text: "El bloque `form` necesita una lista `fields`.",
+      text: t("block.formNeedFields"),
       cls: "composio-block-error",
     });
     return;
@@ -69,7 +70,7 @@ export async function renderForm(this: BaseComposioBlock, root: HTMLElement): Pr
       if (field.default !== undefined) select.value = asText(field.default);
       if (field.optionsFrom?.tool) {
         const status = wrapper.createSpan({
-          text: "Cargando opciones…",
+          text: t("block.loadingOptions"),
           cls: "composio-field-status",
         });
         dynamicFields.push({ field, select, status });
@@ -111,7 +112,7 @@ export async function renderForm(this: BaseComposioBlock, root: HTMLElement): Pr
 
   const actions = root.createDiv({ cls: "composio-block-actions" });
   const submit = actions.createEl("button", {
-    text: this.config.submit || "Ejecutar",
+    text: this.config.submit || t("block.submit"),
     cls: "mod-cta",
   });
   const resultEl = this.createResultArea(root);
@@ -137,7 +138,7 @@ export function collectForm(
     const raw = input.value.trim();
     if (!raw) {
       if (field.required) {
-        throw new Error(`Falta el campo obligatorio: ${field.label || field.key}`);
+        throw new Error(t("block.requiredField", { field: field.label || field.key }));
       }
       continue;
     }
@@ -145,7 +146,7 @@ export function collectForm(
       try {
         values[field.key] = JSON.parse(raw);
       } catch {
-        throw new Error(`JSON no válido en ${field.label || field.key}.`);
+        throw new Error(t("block.invalidJson", { field: field.label || field.key }));
       }
     } else {
       values[field.key] = field.type === "number" ? Number(raw) : raw;
@@ -206,11 +207,11 @@ export async function loadDynamicOptions(
   const previous = preserve ? item.select.value : "";
   item.select.disabled = true;
   item.status.removeClass("is-error");
-  item.status.setText("Cargando opciones…");
+  item.status.setText(t("block.loadingOptions"));
   try {
     const tool = await this.getTool(source.tool);
     if (isWriteTool(tool)) {
-      throw new Error("`optionsFrom` solo admite tools de lectura.");
+      throw new Error(t("block.optionsFromReadOnly"));
     }
     const formTool = await this.getTool();
     const account = source.account ?? (tool.toolkit?.slug && tool.toolkit.slug === formTool.toolkit?.slug
@@ -262,7 +263,7 @@ export async function loadDynamicOptions(
     }
 
     if (item.select.dataset.optionsRequest !== String(request)) return;
-    if (options.length === 0) throw new Error("La tool no devolvió opciones.");
+    if (options.length === 0) throw new Error(t("block.noOptions"));
     item.select.empty();
     item.select.createEl("option", { text: "—", value: "" });
     for (const option of options) {
@@ -272,7 +273,9 @@ export async function loadDynamicOptions(
       ? previous
       : "";
     item.status.setText(
-      `${options.length} opciones${loadedPages > 1 ? ` · ${loadedPages} páginas` : ""}`,
+      loadedPages > 1
+        ? t("block.optionsCountPages", { count: options.length, pages: loadedPages })
+        : t("block.optionsCount", { count: options.length }),
     );
   } catch (error) {
     if (item.select.dataset.optionsRequest === String(request)) {

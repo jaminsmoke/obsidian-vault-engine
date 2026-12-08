@@ -1,4 +1,5 @@
 import { parseYaml, stringifyYaml, TextFileView, type App } from "obsidian";
+import { t } from "../../i18n";
 import { rewriteCardInJson, type Yaml } from "./rewrite";
 import { getCanvasSurface } from "./native";
 
@@ -21,12 +22,12 @@ export async function updateCanvasNode(
     leaf.view instanceof TextFileView && leaf.view.file?.path === path);
   const live = getCanvasSurface(open?.view);
   if (live) {
-    if (live.canvas.readonly) throw new Error("El Canvas está en modo lectura: no se puede guardar.");
+    if (live.canvas.readonly) throw new Error(t("wfe.canvasReadonly"));
     live.view.setViewData(rewriteCardInJson(live.view.getViewData(), nodeId, patch, nativeYaml), false);
     live.canvas.requestSave();
     return;
   }
   const file = app.vault.getFileByPath(path);
-  if (!file) throw new Error("No se encontró el Canvas del workflow.");
+  if (!file) throw new Error(t("wfe.canvasNotFound"));
   await app.vault.process(file, (data) => rewriteCardInJson(data, nodeId, patch, nativeYaml));
 }

@@ -17,12 +17,12 @@ cssclasses:
 # Partir los monolitos base.ts y panel.ts e internacionalizar
 
 > [!note] En curso 2026-12-08
-> **Fases 0 y 1 cerradas** (convención + reparto sin cambiar comportamiento). Queda fase 2 — i18n — y pasar `max-lines` a error en CI.
+> **Fases 0, 1 y 2 implementadas** (convención, reparto sin cambiar comportamiento e i18n es/en). `max-lines` ya está en error. Queda solo el humo en Obsidian y traducir los mensajes de validación del motor de workflows.
 
 ## Contexto / Problema
 
 > [!info] Situación actual
-> Los monolitos de bloques y panel ya están partidos. `src/` respeta el tope de 800 (`max-lines` en *warn* sin avisos). La interfaz sigue solo en español (fase 2).
+> Los monolitos de bloques y panel ya están partidos. `src/` respeta el tope de 800 (`max-lines` en *error* sin fallos). La interfaz ya se muestra en español o inglés según el idioma de Obsidian (fase 2).
 
 ## Por qué importa
 
@@ -42,8 +42,9 @@ cssclasses:
 > - `main.ts` bajo el tope vía `lib/default-settings.ts`.
 > - Convención: funciones con `this: Host` asignadas como campos de clase.
 >
-> ### Fase 2 — i18n
-> - `src/i18n/es.ts` + `en.ts`, `t(clave)`, idioma vía `getLanguage()` de Obsidian (respaldo `en`).
+> ### Fase 2 — i18n ✅
+> - `src/i18n/es.ts` + `en.ts`, `t(clave, vars)`, idioma vía `getLanguage()` de Obsidian (respaldo `en`; solo `es` y `en`).
+> - Migrados: errores de Composio, modales, panel (herramientas, detalle, conexiones), bloques, ajustes, avisos de `main.ts`, comandos y UI de workflows (tarjeta, inspector, salida, Workspaces).
 
 ## Criterios de aceptación
 
@@ -52,8 +53,8 @@ cssclasses:
 > - [x] Convención aplicada en lo tocado (fase 1)
 > - [x] Ningún archivo de `src` supera el límite acordado
 > - [x] Tests del repo en verde (fase 1)
-> - [ ] Interfaz puede mostrarse en inglés (fase 2)
-> - [ ] ESLint `max-lines` en error en CI
+> - [x] Interfaz puede mostrarse en inglés (fase 2)
+> - [x] ESLint `max-lines` en error en CI
 > - [ ] Comportamiento panel/bloques sin regresiones (humo en Obsidian)
 
 ## Plan / Tareas
@@ -66,16 +67,18 @@ cssclasses:
 > - [x] Extraer formularios/acciones de `base.ts`
 > - [x] Partir `panel.ts`
 > - [x] Ajustar `main` si sigue por encima del tope
-> - [ ] i18n es/en
-> - [ ] `max-lines` a error + CI
+> - [x] i18n es/en
+> - [x] `max-lines` a error + CI
+> - [ ] Traducir los errores de validación del motor de workflows (`nodes/`, `engine/`, `canvas/format|graph`, `storage/`, `*/format.ts`)
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [x] Tests pasan
-> - [x] Build OK
-> - [ ] Probado en Obsidian
-> - [ ] Docs / changelog
+> - [x] Tests pasan (`bun test`, incluye `test/i18n.test.ts`)
+> - [x] Build OK (`npm run build`)
+> - [x] Lint OK (`npm run lint`, `max-lines` en error)
+> - [ ] Probado en Obsidian (humo en español e inglés: cambiar el idioma de Obsidian y reabrir panel, ajustes y un bloque)
+> - [x] Docs (`Desarrollo.md` menciona `src/i18n/`); changelog pendiente al publicar versión
 > - [ ] Revisión de seguridad (si aplica)
 
 ## Documentación / Enlaces
@@ -114,3 +117,24 @@ cssclasses:
 >
 > ### Fecha de cierre y versión
 > Fase 1: 2026-12-08 (sin bump; refactor interno).
+
+> [!example]- Fase 2 (2026-12-08)
+>
+> ### Resumen de lo implementado
+> Catálogos `en`/`es` con las mismas claves (`Record<MessageKey, string>`), `t()` con variables `{nombre}`, idioma desde `getLanguage()` de Obsidian (inyectado desde `main.ts` con `setLanguageProvider`, para que los módulos puros y los tests no importen `obsidian`). `max-lines` pasa a error.
+>
+> ### Archivos / commits / PR
+> - `src/i18n/{en,es,index}.ts`, `test/i18n.test.ts`
+> - Migrados `lib/errors`, `lib/{scoped-key,key-shape,settings-mapping,secure,secrets}`, `api/composio`, `main`, `ui/{modals,panel,settings}` + `ui/panel/*`, `blocks/**`, `workflows/{ui,canvas/commands,workspace,workpage/view}` y los errores de Canvas/controlador que salen en avisos.
+> - Tests con texto en español envueltos en `withLocale("es", …)`.
+>
+> ### Decisiones y desviaciones
+> - Los títulos/ayudas de `nodeLibrary` y las etiquetas de operadores `if` son *getters* para que sigan el idioma activo.
+> - Sin traducir a propósito: contenido de notas generado (`lib/snippet.ts`), familias funcionales (`lib/tool-groups.ts`, ligadas al catálogo), formato de fechas/números (`es-ES` fijo) y los mensajes de validación del motor de workflows (`nodes/`, `engine/`, `canvas/{format,graph}`, `storage/`, `*/format.ts`, `ui/config.ts`).
+> - `locator.ts` detecta un error de `format.ts` por su texto («grafo válido»); no se tradujo para no romper esa comparación.
+>
+> ### Pendiente / seguimiento
+> Humo en Obsidian (ES/EN) y traducir los errores de validación del motor.
+>
+> ### Fecha de cierre y versión
+> Fase 2: 2026-12-08 (sin bump de versión).

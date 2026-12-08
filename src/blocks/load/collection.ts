@@ -1,4 +1,5 @@
 import type { ComposioExecutionResult, ComposioTool } from "../../api/composio";
+import { t } from "../../i18n";
 import { errorMessage } from "../../lib/errors";
 import { getByPath, isWriteTool } from "../helpers";
 import { isExecutionFailed } from "../types";
@@ -26,7 +27,7 @@ export async function loadListInner(this: BaseComposioBlock, force: boolean): Pr
           : "list";
   const tool = await this.getTool();
   if (isWriteTool(tool)) {
-    this.valueEl.setText(`Los bloques \`${kind}\` solo admiten tools de lectura.`);
+    this.valueEl.setText(t("block.collectionReadOnly", { kind }));
     this.valueEl.addClass("composio-block-error");
     return;
   }
@@ -57,7 +58,7 @@ export async function loadListInner(this: BaseComposioBlock, force: boolean): Pr
     return;
   }
 
-  if (this.statusEl) this.statusEl.setText("Cargando…");
+  if (this.statusEl) this.statusEl.setText(t("common.loading"));
   try {
     const result = await this.plugin.client.execute(tool.slug, args, this.config.account);
     this.plugin.setCachedBlock(cacheKey, result);
@@ -86,7 +87,7 @@ export async function loadPagedCollection(
   let latestAt = Date.now();
   let loadedPages = 0;
 
-  if (this.statusEl) this.statusEl.setText("Cargando…");
+  if (this.statusEl) this.statusEl.setText(t("common.loading"));
 
   for (let page = 1; page <= pages; page += 1) {
     const args = { ...baseArgs, [pageParam]: page };
@@ -113,7 +114,7 @@ export async function loadPagedCollection(
       const raw = this.config.path ? getByPath(data, this.config.path) : data;
       if (!Array.isArray(raw)) {
         if (page === 1) {
-          throw new Error("La tool no devolvió una lista. Revisa `path`.");
+          throw new Error(t("block.listNeedPathShort"));
         }
         break;
       }
@@ -128,7 +129,7 @@ export async function loadPagedCollection(
   }
 
   if (!firstResult) {
-    throw new Error("La tool no devolvió una lista. Revisa `path`.");
+    throw new Error(t("block.listNeedPathShort"));
   }
   this.renderCollection(tool, firstResult, latestAt, combined, loadedPages);
 }
@@ -146,7 +147,7 @@ export async function loadFieldsInner(this: BaseComposioBlock, force: boolean): 
   if (!this.valueEl) return;
   const tool = await this.getTool();
   if (isWriteTool(tool)) {
-    this.valueEl.setText("Los bloques `fields` solo admiten tools de lectura.");
+    this.valueEl.setText(t("block.fieldsReadOnly"));
     this.valueEl.addClass("composio-block-error");
     return;
   }
@@ -164,7 +165,7 @@ export async function loadFieldsInner(this: BaseComposioBlock, force: boolean): 
     return;
   }
 
-  if (this.statusEl) this.statusEl.setText("Cargando…");
+  if (this.statusEl) this.statusEl.setText(t("common.loading"));
   try {
     const result = await this.plugin.client.execute(tool.slug, args, this.config.account);
     this.plugin.setCachedBlock(cacheKey, result);

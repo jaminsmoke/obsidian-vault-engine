@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { withLocale } from "../src/i18n";
 import {
   ORG_API_KEY_SECRET_ID,
   PROJECT_API_KEY_SECRET_ID,
@@ -45,11 +46,13 @@ describe("resolveSecretOnLoad", () => {
 
   test("si el descifrado falla no borra el cifrado ni inventa un secreto", () => {
     const store = createMemorySecretStore();
-    const outcome = resolveSecretOnLoad(
-      "project",
-      { encrypted: "roto", secretId: "", plaintext: "" },
-      store,
-      () => null,
+    const outcome = withLocale("es", () =>
+      resolveSecretOnLoad(
+        "project",
+        { encrypted: "roto", secretId: "", plaintext: "" },
+        store,
+        () => null,
+      ),
     );
     expect(outcome.value).toBe("");
     expect(outcome.clearEncrypted).toBe(false);
@@ -75,11 +78,13 @@ describe("resolveSecretOnLoad", () => {
   });
 
   test("sin SecretStorage conserva la clave descifrada y avisa", () => {
-    const outcome = resolveSecretOnLoad(
-      "project",
-      { encrypted: "blob", secretId: "", plaintext: "" },
-      null,
-      () => "ak_legado",
+    const outcome = withLocale("es", () =>
+      resolveSecretOnLoad(
+        "project",
+        { encrypted: "blob", secretId: "", plaintext: "" },
+        null,
+        () => "ak_legado",
+      ),
     );
     expect(outcome.value).toBe("ak_legado");
     expect(outcome.secretId).toBe("");

@@ -1,3 +1,4 @@
+import { t } from "../../i18n";
 import type { WorkflowNode } from "./types";
 
 export type NodeKind = WorkflowNode["type"];
@@ -13,40 +14,40 @@ export type NodeDefinition = {
 };
 
 export const nodeFamilies: Record<NodeFamily, { label: string; color: string }> = {
-  event: { label: "Evento", color: "6" },
-  tool: { label: "Herramienta", color: "5" },
-  logic: { label: "Lógica", color: "3" },
-  output: { label: "Resultado", color: "4" },
+  event: { get label() { return t("wf.family.event"); }, color: "6" },
+  tool: { get label() { return t("wf.family.tool"); }, color: "5" },
+  logic: { get label() { return t("wf.family.logic"); }, color: "3" },
+  output: { get label() { return t("wf.family.output"); }, color: "4" },
 };
 
 export const nodeLibrary: Record<NodeKind, NodeDefinition> = {
   start: {
-    type: "start", title: "Inicio manual", family: "event", icon: "zap", prefix: "inicio",
-    help: "Dispara el workflow con un botón.", size: { width: 280, height: 190 },
+    type: "start", get title() { return t("wf.node.start.title"); }, family: "event", icon: "zap", prefix: "inicio",
+    get help() { return t("wf.node.start.help"); }, size: { width: 280, height: 190 },
   },
   tool: {
-    type: "tool", title: "Herramienta de lectura", family: "tool", icon: "plug", prefix: "herramienta",
-    help: "Consulta datos de una aplicación conectada.", size: { width: 350, height: 195 },
+    type: "tool", get title() { return t("wf.node.tool.title"); }, family: "tool", icon: "plug", prefix: "herramienta",
+    get help() { return t("wf.node.tool.help"); }, size: { width: 350, height: 195 },
   },
   for: {
-    type: "for", title: "Por cada elemento", family: "logic", icon: "repeat", prefix: "recorrer",
-    help: "Pasa cada elemento de una lista al siguiente nodo.", size: { width: 300, height: 195 },
+    type: "for", get title() { return t("wf.node.for.title"); }, family: "logic", icon: "repeat", prefix: "recorrer",
+    get help() { return t("wf.node.for.help"); }, size: { width: 300, height: 195 },
   },
   if: {
-    type: "if", title: "Condición", family: "logic", icon: "git-branch", prefix: "condicion",
-    help: "Reparte los datos entre las ramas Sí y No.", size: { width: 300, height: 195 },
+    type: "if", get title() { return t("wf.node.if.title"); }, family: "logic", icon: "git-branch", prefix: "condicion",
+    get help() { return t("wf.node.if.help"); }, size: { width: 300, height: 195 },
   },
   call: {
-    type: "call", title: "Llamar workflow", family: "logic", icon: "workflow", prefix: "llamar",
-    help: "Ejecuta otro workflow y usa su salida.", size: { width: 340, height: 200 },
+    type: "call", get title() { return t("wf.node.call.title"); }, family: "logic", icon: "workflow", prefix: "llamar",
+    get help() { return t("wf.node.call.help"); }, size: { width: 340, height: 200 },
   },
   print: {
-    type: "print", title: "Mostrar resultado", family: "output", icon: "list-tree", prefix: "resultado",
-    help: "Muestra texto, JSON, una lista o una tabla.", size: { width: 420, height: 340 },
+    type: "print", get title() { return t("wf.node.print.title"); }, family: "output", icon: "list-tree", prefix: "resultado",
+    get help() { return t("wf.node.print.help"); }, size: { width: 420, height: 340 },
   },
   return: {
-    type: "return", title: "Devolver resultado", family: "output", icon: "log-out", prefix: "salida",
-    help: "Expone los datos con un nombre para reutilizarlos.", size: { width: 310, height: 190 },
+    type: "return", get title() { return t("wf.node.return.title"); }, family: "output", icon: "log-out", prefix: "salida",
+    get help() { return t("wf.node.return.help"); }, size: { width: 310, height: 190 },
   },
 };
 
@@ -63,11 +64,11 @@ export function createNodeText(
 ): string {
   const body = [`type: ${type}`, `id: ${id}`];
   if (type === "call") {
-    if (!workflow) throw new Error("Elige un workflow para llamar.");
+    if (!workflow) throw new Error(t("wf.chooseWorkflow"));
     body.push(`workflow: ${workflow}`, "with: {}");
   }
   if (type === "tool") {
-    if (!tool || !/^[A-Z][A-Z0-9_]*$/.test(tool.slug)) throw new Error("Elige una herramienta de lectura.");
+    if (!tool || !/^[A-Z][A-Z0-9_]*$/.test(tool.slug)) throw new Error(t("wf.chooseTool"));
     body.push(`tool: ${tool.slug}`, `label: ${JSON.stringify(tool.name || tool.slug)}`, "args: {}");
   }
   if (type === "if") body.push("op: exists");

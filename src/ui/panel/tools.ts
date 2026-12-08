@@ -1,6 +1,7 @@
 import { SearchComponent, setIcon } from "obsidian";
 import type { ComposioTool } from "../../api/composio";
 import { isWriteTool } from "../../blocks/helpers";
+import { t } from "../../i18n";
 import { isSupported, isVerified, lookupEntry } from "../../lib/catalog";
 import { functionalGroup, functionalGroupRank } from "../../lib/tool-groups";
 import type { ComposioView } from "../panel";
@@ -8,17 +9,18 @@ import type { ComposioView } from "../panel";
 export function renderTools(this: ComposioView, root: HTMLElement): void {
   if (!this.tools.length && !this.plugin.toolsLoaded) {
     const empty = root.createDiv({ cls: "composio-empty" });
-    empty.createEl("p", {
-      text: "Todo listo. Carga el catálogo de herramientas para empezar.",
+    empty.createEl("p", { text: t("panel.loadCatalogBody") });
+    const button = empty.createEl("button", {
+      text: t("panel.loadTools"),
+      cls: "mod-cta",
     });
-    const button = empty.createEl("button", { text: "Cargar herramientas", cls: "mod-cta" });
     button.onclick = () => void this.refresh();
     return;
   }
 
   const searchWrap = root.createDiv({ cls: "composio-search-wrap" });
   const search = new SearchComponent(searchWrap);
-  search.setPlaceholder("Buscar herramienta o app…");
+  search.setPlaceholder(t("panel.searchPlaceholder"));
   search.setValue(this.search);
   search.onChange((value) => {
     this.search = value;
@@ -54,7 +56,9 @@ export function paintTools(this: ComposioView): void {
   if (filtered.length === 0) {
     this.listEl.createDiv({
       cls: "composio-empty-inline",
-      text: query ? `Sin resultados para «${this.search.trim()}».` : "Sin herramientas.",
+      text: query
+        ? t("panel.noResultsFor", { query: this.search.trim() })
+        : t("panel.noTools"),
     });
     if (this.listStatusEl) this.listStatusEl.empty();
     return;
@@ -65,7 +69,7 @@ export function paintTools(this: ComposioView): void {
   for (const tool of filtered) {
     const slug = tool.toolkit?.slug ?? "otros";
     const raw = tool.toolkit?.slug ?? "";
-    const pretty = raw ? raw.charAt(0).toUpperCase() + raw.slice(1) : "Otros";
+    const pretty = raw ? raw.charAt(0).toUpperCase() + raw.slice(1) : t("panel.otherApps");
     const name = tool.toolkit?.name || pretty;
     const entry = apps.get(slug) ?? { slug, name, total: 0, tools: [] };
     entry.total += 1;
@@ -97,7 +101,7 @@ export function paintTools(this: ComposioView): void {
     summary.createSpan({ text: app.name, cls: "composio-app-name" });
     const toolkit = this.toolkits.find((item) => item.slug === app.slug);
     if (toolkit && this.isConnected(toolkit)) {
-      summary.createSpan({ cls: "composio-badge is-green", text: "Conectada" });
+      summary.createSpan({ cls: "composio-badge is-green", text: t("panel.connectedBadge") });
     }
     summary.createSpan({ text: String(app.total), cls: "composio-app-count" });
 
@@ -111,7 +115,7 @@ export function paintTools(this: ComposioView): void {
       details,
       app.slug,
       "read",
-      "Lectura",
+      t("panel.kindRead"),
       verified.filter((tool) => !isWriteTool(tool)),
       query,
     );
@@ -119,23 +123,39 @@ export function paintTools(this: ComposioView): void {
       details,
       app.slug,
       "write",
-      "Escritura",
+      t("panel.kindWrite"),
       verified.filter((tool) => isWriteTool(tool)),
       query,
     );
-    this.renderToolKind(details, app.slug, "examples", "Ejemplos documentados", examples, query);
-    this.renderToolKind(details, app.slug, "unsupported", "Sin verificar", unsupported, query);
+    this.renderToolKind(
+      details,
+      app.slug,
+      "examples",
+      t("panel.kindExamples"),
+      examples,
+      query,
+    );
+    this.renderToolKind(
+      details,
+      app.slug,
+      "unsupported",
+      t("panel.kindUnverified"),
+      unsupported,
+      query,
+    );
     if (verified.length === 0 && examples.length === 0) {
       details.createDiv({
         cls: "composio-hint",
-        text: "Este toolkit aún no tiene fichas completadas: cuando las tenga aparecerán en Lectura y Escritura.",
+        text: t("panel.noSheets"),
       });
     }
   }
 
   if (!this.listStatusEl) return;
   this.listStatusEl.setText(
-    query ? `${filtered.length} resultados` : `${filtered.length} herramientas`,
+    query
+      ? t("panel.resultsCount", { count: filtered.length })
+      : t("panel.toolsCount", { count: filtered.length }),
   );
 }
 
@@ -226,8 +246,8 @@ export function renderToolRow(this: ComposioView, parent: HTMLElement, tool: Com
   if (isWriteTool(tool)) {
     const flag = item.createSpan({ cls: "composio-tool-flag" });
     setIcon(flag, "pencil");
-    flag.setAttribute("aria-label", "Acción de escritura");
-    flag.setAttribute("title", "Acción de escritura");
+    flag.setAttribute("aria-label", t("panel.writeAction"));
+    flag.setAttribute("title", t("panel.writeAction"));
   }
   const chevron = item.createSpan({ cls: "composio-tool-chevron" });
   setIcon(chevron, "chevron-right");

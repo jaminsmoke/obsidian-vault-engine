@@ -1,3 +1,5 @@
+import { t } from "../i18n";
+
 /** Verbos de lectura y escritura habituales en los slugs de cualquier toolkit. */
 const READ_VERBS =
   /(^|_)(GET|LIST|SEARCH|FETCH|READ|DESCRIBE|RETRIEVE|COUNT|CHECK|DOWNLOAD|EXPORT|VERIFY)(_|$)/;
@@ -206,7 +208,7 @@ export function formatScalar(value: unknown, options: ScalarOptions = {}): strin
     return `${prefix}${relative.format(Math.round(seconds / size), unit)}${suffix}`;
   }
   if (format === "boolean") {
-    return `${prefix}${value ? "Sí" : "No"}${suffix}`;
+    return `${prefix}${value ? t("block.yes") : t("block.no")}${suffix}`;
   }
   if (format === "short") {
     return text.slice(0, 7);

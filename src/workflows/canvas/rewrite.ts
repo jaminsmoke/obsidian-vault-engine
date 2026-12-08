@@ -1,4 +1,5 @@
 import { isRecord } from "../../blocks/helpers";
+import { t } from "../../i18n";
 
 /** YAML inyectable para poder probar la reescritura sin cargar Obsidian. */
 export type Yaml = {
@@ -28,10 +29,10 @@ export function patchCardText(
   yaml: Yaml,
 ): string {
   const match = fence.exec(text);
-  if (!match) throw new Error("La tarjeta no contiene un nodo de workflow.");
+  if (!match) throw new Error(t("wfe.cardNoNode"));
   const config = yaml.parse(match[2]);
   if (!isRecord(config) || config.id !== nodeId) {
-    throw new Error("La tarjeta no pertenece al nodo seleccionado.");
+    throw new Error(t("wfe.cardWrongNode"));
   }
   const next: Record<string, unknown> = { ...config };
   for (const [key, value] of Object.entries(patch)) {
@@ -50,7 +51,7 @@ export function patchCanvas(
   patch: Record<string, unknown>,
   yaml: Yaml,
 ): unknown {
-  if (!isRecord(canvas) || !Array.isArray(canvas.nodes)) throw new Error("El Canvas no contiene tarjetas.");
+  if (!isRecord(canvas) || !Array.isArray(canvas.nodes)) throw new Error(t("wfe.canvasEmpty"));
   let found = false;
   const nodes = (canvas.nodes as unknown[]).map((card) => {
     if (!isRecord(card) || card.type !== "text" || typeof card.text !== "string") return card;
@@ -58,7 +59,7 @@ export function patchCanvas(
     found = true;
     return { ...card, text: patchCardText(card.text, nodeId, patch, yaml) };
   });
-  if (!found) throw new Error(`No se encontró el nodo ${nodeId} en el Canvas.`);
+  if (!found) throw new Error(t("wfe.nodeNotFound", { id: nodeId }));
   return { ...canvas, nodes };
 }
 
@@ -88,7 +89,7 @@ export function rewriteCardInJson(
       isRecord(entry) && entry.type === "text" && typeof entry.text === "string"
       && cardNodeId(entry.text, yaml) === nodeId)
     : undefined;
-  if (!card) throw new Error(`No se encontró el nodo ${nodeId} en el Canvas.`);
+  if (!card) throw new Error(t("wfe.nodeNotFound", { id: nodeId }));
   const text = patchCardText(card.text, nodeId, patch, yaml);
   const from = JSON.stringify(card.text);
   const at = json.indexOf(from);

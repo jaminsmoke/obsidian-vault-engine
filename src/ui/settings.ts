@@ -9,6 +9,7 @@ import {
 } from "obsidian";
 import { asText } from "../blocks/helpers";
 import { errorMessage, explainComposioError, httpStatus } from "../lib/errors";
+import { t } from "../i18n";
 import { checkKeyShape } from "../lib/key-shape";
 import { openInBrowser } from "../lib/open-external";
 import {
@@ -36,7 +37,7 @@ function storeBadge(
   secrets: boolean,
   strength: EncryptionStrength,
 ): { cls: string; text: string } {
-  if (secrets) return { cls: "composio-badge is-green", text: "SecretStorage" };
+  if (secrets) return { cls: "composio-badge is-green", text: t("settings.secretStorage") };
   switch (strength) {
     case "fuerte":
       return { cls: "composio-badge is-green", text: encryptionBackendLabel(strength) };
@@ -45,7 +46,7 @@ function storeBadge(
     case "desconocido":
       return { cls: "composio-badge is-yellow", text: encryptionBackendLabel(strength) };
     case "ninguno":
-      return { cls: "composio-badge is-red", text: "Sin almacén" };
+      return { cls: "composio-badge is-red", text: t("settings.noStore") };
     default: {
       const _exhaustive: never = strength;
       return _exhaustive;
@@ -57,21 +58,21 @@ function storeHintText(secrets: boolean, strength: EncryptionStrength): string {
   if (secrets) {
     const legacy =
       strength === "débil"
-        ? " El cifrado legado de Electron en este equipo es débil (basic_text); SecretStorage es el almacén principal."
+        ? t("settings.storeLegacyWeak")
         : strength === "desconocido"
-          ? " El backend de cifrado legado no se pudo clasificar; SecretStorage es el almacén principal."
+          ? t("settings.storeLegacyUnknown")
           : "";
-    return `Se guarda en el SecretStorage de Obsidian; data.json solo guarda el nombre del secreto.${legacy}`;
+    return t("settings.storeInSecrets", { legacy });
   }
   switch (strength) {
     case "fuerte":
-      return "SecretStorage no está disponible; se usa el cifrado legado del sistema mientras tanto.";
+      return t("settings.storeNoSecretsStrong");
     case "débil":
-      return "Aviso: el cifrado legado usa basic_text (contraseña fija de Electron). Sin SecretStorage las claves no quedan bien protegidas. Actualiza Obsidian o usa un gestor de secretos del sistema (libsecret/KWallet).";
+      return t("settings.storeNoSecretsWeak");
     case "desconocido":
-      return "SecretStorage no está disponible y el cifrado legado no se pudo clasificar. Las claves pueden quedar menos protegidas.";
+      return t("settings.storeNoSecretsUnknown");
     case "ninguno":
-      return "Aviso: no hay SecretStorage ni cifrado legado; las claves no se podrán persistir.";
+      return t("settings.storeNoSecretsNone");
     default: {
       const _exhaustive: never = strength;
       return _exhaustive;
@@ -116,7 +117,7 @@ export class ComposioSettingTab extends PluginSettingTab {
     if (key === "workspacesEnabled") {
       const result = await applyWorkspacesEnabled(this.plugin, Boolean(value));
       if (!result.ok) {
-        new Notice(`Composio: ${result.error}`);
+        new Notice(t("common.composioNotice", { message: result.error ?? "" }));
         this.update();
         return;
       }
@@ -129,7 +130,7 @@ export class ComposioSettingTab extends PluginSettingTab {
     const update = applyControlValue(this.plugin.settings, key, value);
 
     if (update.error) {
-      new Notice(`Composio: ${update.error}`);
+      new Notice(t("common.composioNotice", { message: update.error }));
       this.update();
       return;
     }
@@ -140,7 +141,7 @@ export class ComposioSettingTab extends PluginSettingTab {
 
     if (update.secret === "project") {
       if (await this.plugin.setProjectApiKey(asText(value))) {
-        new Notice("Composio: Project API key guardada en SecretStorage.");
+        new Notice(t("settings.keySaved"));
         this.update();
       }
       return;
@@ -163,7 +164,7 @@ export class ComposioSettingTab extends PluginSettingTab {
           this.plugin.clearBlockCache();
           this.plugin.invalidateToolkits();
           await this.plugin.saveSettings();
-          new Notice(`Composio: URL base «${baseUrl}».`);
+          new Notice(t("settings.baseUrlSet", { url: baseUrl }));
           this.update();
         })();
       },
@@ -177,53 +178,53 @@ export class ComposioSettingTab extends PluginSettingTab {
     const secrets = Boolean(this.plugin.secretStore());
     const strength = encryptionBackend();
     const sessionText = settings.sessionId
-      ? "Hay una sesión guardada y se reutiliza hasta que la borres."
-      : "No hay sesión guardada; se creará en el primer uso.";
+      ? t("settings.sessionSaved")
+      : t("settings.sessionNone");
     const toolsText = this.plugin.toolsLoaded
-      ? `${this.plugin.tools.length} herramientas cargadas en memoria.`
-      : "Todavía no has cargado el catálogo de herramientas.";
+      ? t("settings.toolsLoaded", { count: this.plugin.tools.length })
+      : t("settings.toolsNotLoaded");
     const projectFeedback = this.keyFeedback?.kind === "project" ? this.keyFeedback : null;
     const storeHint = storeHintText(secrets, strength);
     const urlCheck = validateBaseUrl(settings.baseUrl);
     const baseUrlDesc = urlCheck.ok
-      ? "Cámbiala solo si usas un proxy o una versión distinta de la API v3.1."
+      ? t("settings.baseUrlDesc")
       : urlCheck.pideConfirmar
-        ? `Ahora apunta a «${urlCheck.host}», fuera de Composio. Al guardarla se pedirá confirmación.`
-        : `${urlCheck.motivo} Mientras siga así, el plugin no enviará ninguna petición.`;
+        ? t("settings.baseUrlForeign", { host: urlCheck.host })
+        : t("settings.baseUrlInvalid", { reason: urlCheck.motivo });
 
     return [
       {
         type: "group",
-        heading: "Estado",
+        heading: t("settings.groupStatus"),
         items: [
           {
-            name: "Resumen de la conexión",
-            aliases: ["estado", "diagnóstico", "api key", "conexión"],
+            name: t("settings.statusSummary"),
+            aliases: t("settings.statusAliases").split(",").map((alias) => alias.trim()),
             render: (setting) => this.renderStatusCard(setting),
           },
         ],
       },
       {
         type: "group",
-        heading: "Conexión con Composio",
+        heading: t("settings.groupConnection"),
         items: [
           {
             name: "Project API key",
             desc: keyDesc(
               hasProjectKey
-                ? `Guardada. Elige o crea otro secreto para reemplazarla. ${scopedKeySettingsHint()}`
-                : `Obligatoria. Crea o elige un secreto con la clave de Composio → Project Settings → API keys. ${scopedKeySettingsHint()}`,
+                ? t("settings.keyDescSaved", { hint: scopedKeySettingsHint() })
+                : t("settings.keyDescRequired", { hint: scopedKeySettingsHint() }),
               projectFeedback,
             ),
             render: (setting) => this.renderKeyRow(setting, hasProjectKey),
           },
           {
-            name: "User ID de Composio",
-            desc: `El nombre con el que se guardan tus cuentas conectadas. Ahora mismo: «${settings.userId}». Al cambiarlo se crea una sesión nueva y se dejan de ver las cuentas del anterior.`,
+            name: t("settings.userIdName"),
+            desc: t("settings.userIdDesc", { userId: settings.userId }),
             render: (setting) => this.renderUserRow(setting),
           },
           {
-            name: "Almacén de las claves",
+            name: t("settings.storeName"),
             desc: storeHint,
           },
         ],
@@ -233,50 +234,50 @@ export class ComposioSettingTab extends PluginSettingTab {
         heading: "Workspaces",
         items: [
           {
-            name: "Usar Workspaces",
+            name: t("settings.workspacesName"),
             desc: hasProjectKey
-              ? "Activa la raíz Workspaces/ para paquetes, el «+» del explorador y la publicación de Bases. Al desactivar se deja la carpeta intacta y deja de usarse como raíz."
-              : "Necesitas una Project API key configurada para activar Workspaces.",
+              ? t("settings.workspacesDesc")
+              : t("settings.workspacesNeedsKey"),
             control: { type: "toggle", key: "workspacesEnabled" },
           },
         ],
       },
       {
         type: "group",
-        heading: "Panel y bloques",
+        heading: t("settings.groupPanel"),
         items: [
           {
-            name: "Toolkits permitidos",
-            desc: "Lista separada por comas que limita el catálogo y, en el servidor, las tools que puede ejecutar el plugin (gmail, github…). Vacío = todas. Conexiones sigue mostrando todas las apps.",
+            name: t("settings.toolkitsName"),
+            desc: t("settings.toolkitsDesc"),
             control: { type: "text", key: "toolkits", placeholder: "gmail, github, slack" },
           },
           {
-            name: "Permitir acciones de escritura",
-            desc: "Con la escritura desactivada, Composio bloquea en la sesión las tools que crean, editan o borran; no solo la interfaz. Al activarla, el panel y los bloques piden confirmación.",
+            name: t("settings.writeName"),
+            desc: t("settings.writeDesc"),
             control: { type: "toggle", key: "allowWriteActions" },
           },
           {
-            name: "Modo seguro",
-            desc: "Fuera de las carpetas de confianza, los bloques de lectura y el código inline no llaman a Composio hasta pulsar «Cargar». También bloquea imágenes de hosts no permitidos.",
+            name: t("settings.safeModeName"),
+            desc: t("settings.safeModeDesc"),
             control: { type: "toggle", key: "modoSeguro" },
           },
           {
-            name: "Carpetas de confianza",
-            desc: "Rutas desde la raíz del vault (separadas por comas). Solo se configuran aquí; una nota no puede declararse confiable a sí misma.",
+            name: t("settings.trustedName"),
+            desc: t("settings.trustedDesc"),
             control: {
               type: "text",
               key: "carpetasConfiables",
-              placeholder: "Paneles, Workspaces",
+              placeholder: t("settings.trustedPlaceholder"),
             },
           },
           {
-            name: "Permitir confirm: false en notas",
-            desc: "Por defecto se ignora `confirm: false` en bloques de escritura. Actívalo solo si confías en el contenido de tus notas.",
+            name: t("settings.confirmFalseName"),
+            desc: t("settings.confirmFalseDesc"),
             control: { type: "toggle", key: "permitirConfirmFalse" },
           },
           {
-            name: "Dominios de imagen permitidos",
-            desc: "Hosts https/http autorizados para `format: image` con el modo seguro activo (por ejemplo github.com). También se pueden añadir desde el marcador del bloque.",
+            name: t("settings.imageDomainsName"),
+            desc: t("settings.imageDomainsDesc"),
             control: {
               type: "text",
               key: "dominiosImagenPermitidos",
@@ -284,40 +285,44 @@ export class ComposioSettingTab extends PluginSettingTab {
             },
           },
           {
-            name: "Refresco de valores de bloque",
-            desc: "Segundos que un bloque value reutiliza el dato antes de refrescarlo. 0 = siempre.",
+            name: t("settings.ttlName"),
+            desc: t("settings.ttlDesc"),
             control: { type: "number", key: "blockCacheTtl", min: 0, step: 1 },
           },
           {
-            name: "Caché de bloques",
-            desc: "Borra los valores y resultados guardados en memoria.",
+            name: t("settings.blockCacheName"),
+            desc: t("settings.blockCacheDesc"),
             render: (setting) => {
               setting.addButton((button) =>
-                button.setButtonText("Limpiar caché").onClick(() => {
+                button.setButtonText(t("settings.clearCache")).onClick(() => {
                   this.plugin.clearBlockCache();
-                  new Notice("Composio: caché de bloques limpiada.");
+                  new Notice(t("settings.blockCacheCleared"));
                 }),
               );
             },
           },
           {
-            name: "Caché del catálogo",
-            desc: "Apps y herramientas guardadas en disco para abrir el panel al instante. Se renueva sola y caduca a los 7 días.",
+            name: t("settings.catalogCacheName"),
+            desc: t("settings.catalogCacheDesc"),
             render: (setting) => {
               const refreshDesc = async (): Promise<void> => {
                 const info = await this.plugin.getCacheInfo();
                 const total = info.toolkitsBytes + info.toolsBytes;
                 const text = total
-                  ? `Copia en disco: ${formatBytes(total)} (apps ${formatBytes(info.toolkitsBytes)}, herramientas ${formatBytes(info.toolsBytes)}).`
-                  : "Todavía no hay copia en disco; se creará al abrir el panel o refrescar.";
+                  ? t("settings.diskCopy", {
+                      total: formatBytes(total),
+                      apps: formatBytes(info.toolkitsBytes),
+                      tools: formatBytes(info.toolsBytes),
+                    })
+                  : t("settings.noDiskCopy");
                 if (setting.descEl.isConnected) setting.descEl.setText(text);
               };
               void refreshDesc();
               setting.addButton((button) =>
-                button.setButtonText("Vaciar caché").onClick(async () => {
+                button.setButtonText(t("settings.emptyCache")).onClick(async () => {
                   button.setDisabled(true);
                   await this.plugin.clearCaches();
-                  new Notice("Composio: caché del catálogo vaciada.");
+                  new Notice(t("settings.catalogCacheCleared"));
                   await refreshDesc();
                   button.setDisabled(false);
                 }),
@@ -328,10 +333,10 @@ export class ComposioSettingTab extends PluginSettingTab {
       },
       {
         type: "group",
-        heading: "Avanzado",
+        heading: t("settings.groupAdvanced"),
         items: [
           {
-            name: "URL base de la API",
+            name: t("settings.baseUrlName"),
             desc: baseUrlDesc,
             control: {
               type: "text",
@@ -344,26 +349,26 @@ export class ComposioSettingTab extends PluginSettingTab {
             },
           },
           {
-            name: "Sesión de Composio",
+            name: t("settings.sessionName"),
             desc: sessionText,
             render: (setting) => {
               setting.addButton((button) =>
-                button.setButtonText("Borrar sesión").onClick(async () => {
+                button.setButtonText(t("settings.deleteSession")).onClick(async () => {
                   this.plugin.settings.sessionId = "";
                   await this.plugin.saveSettings();
-                  new Notice("Composio: sesión borrada.");
+                  new Notice(t("settings.sessionCleared"));
                   this.update();
                 }),
               );
             },
           },
           {
-            name: "Herramientas cargadas",
+            name: t("settings.toolsName"),
             desc: toolsText,
             render: (setting) => {
               setting.addButton((button) =>
                 button
-                  .setButtonText("Refrescar")
+                  .setButtonText(t("common.refresh"))
                   .setDisabled(!hasProjectKey)
                   .onClick(async () => {
                     button.setDisabled(true);
@@ -371,7 +376,7 @@ export class ComposioSettingTab extends PluginSettingTab {
                       await this.plugin.refreshTools(true);
                       this.update();
                     } catch (error) {
-                      new Notice(`Composio: ${errorMessage(error)}`);
+                      new Notice(t("common.composioNotice", { message: errorMessage(error) }));
                       button.setDisabled(false);
                     }
                   }),
@@ -400,24 +405,24 @@ export class ComposioSettingTab extends PluginSettingTab {
     head.createSpan({ cls: `composio-dot ${configured ? "is-ok" : "is-warn"}` });
     head.createEl("strong", {
       text: urlInvalid
-        ? "URL base no válida"
+        ? t("settings.urlInvalid")
         : configured
-          ? "Plugin configurado"
-          : "Falta la Project API key",
+          ? t("settings.configured")
+          : t("settings.missingKey"),
     });
     head.createSpan({ cls: badge.cls, text: badge.text });
     if (!secrets && (strength === "débil" || strength === "desconocido")) {
       head.createSpan({
         cls: "composio-badge is-yellow",
-        text: strength === "débil" ? "basic_text" : "Backend desconocido",
+        text: strength === "débil" ? "basic_text" : t("settings.unknownBackend"),
       });
     }
     if (configured && settings.sessionId) {
-      head.createSpan({ cls: "composio-badge is-blue", text: "Sesión activa" });
+      head.createSpan({ cls: "composio-badge is-blue", text: t("settings.sessionActive") });
     }
     // Composio no expone si la clave es total o acotada; solo se sabrá por un 403.
     if (configured) {
-      head.createSpan({ cls: "composio-badge", text: "Alcance desconocido" });
+      head.createSpan({ cls: "composio-badge", text: t("settings.scopeUnknown") });
     }
 
     const summary: string[] = [];
@@ -427,26 +432,26 @@ export class ComposioSettingTab extends PluginSettingTab {
       summary.push(settings.userId);
       summary.push(
         this.plugin.toolsLoaded
-          ? `${this.plugin.tools.length} herramientas`
-          : "herramientas sin cargar",
+          ? t("panel.toolsCount", { count: this.plugin.tools.length })
+          : t("panel.toolsNotLoaded"),
       );
-      if (!settings.sessionId) summary.push("sin sesión");
+      if (!settings.sessionId) summary.push(t("settings.noSession"));
     }
     card.createDiv({
       cls: "composio-hint",
       text: urlInvalid
-        ? `${urlCheck.motivo} Corrígela en Avanzado; mientras tanto el plugin no enviará ninguna petición.`
+        ? t("settings.statusHintUrl", { reason: urlCheck.motivo })
         : configured
-          ? `${summary.join(" · ")}. Se recomienda una clave acotada; el alcance exacto no se puede leer desde la API.`
-          : "Añade tu Project API key para cargar el catálogo y ejecutar acciones.",
+          ? t("settings.statusHintOk", { summary: summary.join(" · ") })
+          : t("settings.statusHintMissing"),
     });
 
     const actions = card.createDiv({ cls: "composio-actions" });
-    const test = actions.createEl("button", { text: "Probar conexión" });
+    const test = actions.createEl("button", { text: t("settings.testConnection") });
     test.disabled = !configured;
-    const panel = actions.createEl("button", { text: "Abrir panel", cls: "mod-cta" });
+    const panel = actions.createEl("button", { text: t("settings.openPanel"), cls: "mod-cta" });
     panel.onclick = () => void this.plugin.activateView();
-    const copy = actions.createEl("button", { text: "Copiar diagnóstico" });
+    const copy = actions.createEl("button", { text: t("settings.copyDiagnostics") });
     copy.onclick = () => void this.copyDiagnostic();
 
     const feedback = card.createDiv({ cls: "composio-status-feedback" });
@@ -467,9 +472,9 @@ export class ComposioSettingTab extends PluginSettingTab {
         this.keyFeedback = {
           kind: "project",
           ok: true,
-          text: shapeAviso ?? "Clave válida: Composio respondió correctamente.",
+          text: shapeAviso ?? t("settings.keyValidFeedback"),
         };
-        new Notice("Composio: Project API key válida y guardada.");
+        new Notice(t("settings.keyValid"));
       } catch (error) {
         const message = explainComposioError(error);
         const discard = httpStatus(error) === 401 || httpStatus(error) === 403;
@@ -480,16 +485,16 @@ export class ComposioSettingTab extends PluginSettingTab {
           this.keyFeedback = {
             kind: "project",
             ok: false,
-            text: `${message} Se conserva la clave anterior.`,
+            text: t("settings.keepPrevious", { message }),
           };
         } else {
           this.keyFeedback = {
             kind: "project",
             ok: false,
-            text: `${message} La clave se ha guardado.`,
+            text: t("settings.keySavedAnyway", { message }),
           };
         }
-        new Notice(`Composio: ${message}`);
+        new Notice(t("common.composioNotice", { message }));
       }
       this.update();
     };
@@ -497,7 +502,7 @@ export class ComposioSettingTab extends PluginSettingTab {
     const bindLinkedSecret = async (id: string, value: string): Promise<void> => {
       const shape = checkKeyShape(value, "project");
       if (!shape.ok) {
-        new Notice(`Composio: ${shape.motivo ?? "La clave no es válida."}`);
+        new Notice(t("common.composioNotice", { message: shape.motivo ?? t("settings.keyInvalid") }));
         return;
       }
       const previous = this.plugin.settings.projectApiKey;
@@ -517,7 +522,7 @@ export class ComposioSettingTab extends PluginSettingTab {
     const applyPlaintext = async (value: string): Promise<void> => {
       const shape = checkKeyShape(value, "project");
       if (!shape.ok) {
-        new Notice(`Composio: ${shape.motivo ?? "La clave no es válida."}`);
+        new Notice(t("common.composioNotice", { message: shape.motivo ?? t("settings.keyInvalid") }));
         return;
       }
       const previous = this.plugin.settings.projectApiKey;
@@ -536,14 +541,14 @@ export class ComposioSettingTab extends PluginSettingTab {
           if (!id) {
             const ok = await this.plugin.setProjectApiKey("");
             if (ok) {
-              new Notice("Composio: Project API key desvinculada.");
+              new Notice(t("settings.keyUnlinked"));
               this.update();
             }
             return;
           }
           const value = store.getSecret(id)?.trim() ?? "";
           if (!value) {
-            new Notice(`Composio: el secreto «${id}» está vacío.`);
+            new Notice(t("settings.secretEmpty", { id }));
             return;
           }
           await bindLinkedSecret(id, value);
@@ -556,16 +561,16 @@ export class ComposioSettingTab extends PluginSettingTab {
         text.inputEl.type = "password";
         text.inputEl.autocomplete = "off";
         text.inputEl.addClass("composio-secret-input");
-        text.setPlaceholder(saved ? "•••••••• (guardada)" : "ak_…");
+        text.setPlaceholder(saved ? t("settings.keyPlaceholderSaved") : t("settings.keyPlaceholder"));
       });
       setting.addButton((button) =>
-        button.setButtonText("Guardar").setCta().onClick(() => {
+        button.setButtonText(t("settings.save")).setCta().onClick(() => {
           const value = captured?.getValue() ?? "";
           if (!value.trim()) {
             new Notice(
               saved
-                ? "Composio: escribe una clave nueva o usa la papelera para borrar la guardada."
-                : "Composio: escribe una clave antes de guardar.",
+                ? t("settings.enterNewKey")
+                : t("settings.enterKey"),
             );
             return;
           }
@@ -576,12 +581,12 @@ export class ComposioSettingTab extends PluginSettingTab {
 
     setting.addButton((button) =>
       button
-        .setButtonText("Crear clave acotada")
-        .setTooltip(`Abre Composio para crear la clave. Guía: ${SCOPED_KEY_DOCS_URL}`)
+        .setButtonText(t("settings.createScopedKey"))
+        .setTooltip(t("settings.createScopedKeyTip", { url: SCOPED_KEY_DOCS_URL }))
         .onClick(() => {
           openInBrowser(SCOPED_KEY_DASHBOARD_URL);
           new Notice(
-            "Composio: Platform → proyecto → Settings → API Keys. Elige solo los permisos listados en la descripción de esta fila.",
+            t("settings.createScopedKeyNotice"),
             9000,
           );
         }),
@@ -591,11 +596,11 @@ export class ComposioSettingTab extends PluginSettingTab {
       setting.addExtraButton((button) =>
         button
           .setIcon("trash-2")
-          .setTooltip("Borrar la Project API key")
+          .setTooltip(t("settings.deleteKeyTip"))
           .onClick(async () => {
             const ok = await this.plugin.setProjectApiKey("");
             if (!ok) return;
-            new Notice("Composio: Project API key borrada.");
+            new Notice(t("settings.keyCleared"));
             this.update();
           }),
       );
@@ -607,7 +612,7 @@ export class ComposioSettingTab extends PluginSettingTab {
 
     setting.addText((text) => {
       captured = text;
-      text.setPlaceholder("obsidian-user");
+      text.setPlaceholder(t("settings.userIdPlaceholder"));
       text.setValue(this.plugin.settings.userId);
       text.inputEl.addEventListener("keydown", (event: KeyboardEvent) => {
         if (event.key !== "Enter") return;
@@ -618,7 +623,7 @@ export class ComposioSettingTab extends PluginSettingTab {
     });
 
     setting.addButton((button) =>
-      button.setButtonText("Guardar").onClick(() => void this.commitUserId(captured)),
+      button.setButtonText(t("settings.save")).onClick(() => void this.commitUserId(captured)),
     );
 
     // No es un login: solo dice con qué user_id de Composio se buscan las
@@ -626,7 +631,7 @@ export class ComposioSettingTab extends PluginSettingTab {
     setting.addExtraButton((button) =>
       button
         .setIcon("search")
-        .setTooltip("Ver los User ID del proyecto")
+        .setTooltip(t("settings.viewUserIdsTip"))
         .onClick(async () => {
           button.setDisabled(true);
           try {
@@ -635,7 +640,7 @@ export class ComposioSettingTab extends PluginSettingTab {
               (id): id is string => Boolean(id),
             );
             if (ids.length === 0) {
-              new Notice("Composio: todavía no hay cuentas conectadas.");
+              new Notice(t("settings.noAccounts"));
               return;
             }
             const labels = [
@@ -647,7 +652,7 @@ export class ComposioSettingTab extends PluginSettingTab {
             ];
             new Notice(`Composio: ${ids.join(", ")} · ${labels.join(", ")}`, 8000);
           } catch (error) {
-            new Notice(`Composio: ${errorMessage(error)}`);
+            new Notice(t("common.composioNotice", { message: errorMessage(error) }));
           } finally {
             button.setDisabled(false);
           }
@@ -664,7 +669,7 @@ export class ComposioSettingTab extends PluginSettingTab {
     }
     await this.setControlValue("userId", value);
     input.setValue(value);
-    new Notice(`Composio: User ID «${value}». Se creará una sesión nueva.`);
+    new Notice(t("settings.userIdSet", { value }));
     this.update();
   }
 
@@ -674,13 +679,11 @@ export class ComposioSettingTab extends PluginSettingTab {
   ): Promise<void> {
     button.disabled = true;
     feedback.removeClass("is-ok", "is-error");
-    feedback.setText("Comprobando conexión…");
+    feedback.setText(t("settings.testing"));
     try {
       const count = await this.plugin.client.validateProjectKey();
       feedback.addClass("is-ok");
-      feedback.setText(
-        `Conexión correcta · sesión creada · ${count} herramientas disponibles.`,
-      );
+      feedback.setText(t("settings.testOk", { count }));
     } catch (error) {
       feedback.addClass("is-error");
       feedback.setText(errorMessage(error));
@@ -693,22 +696,24 @@ export class ComposioSettingTab extends PluginSettingTab {
     const settings = this.plugin.settings;
     const strength = encryptionBackend();
     const secrets = Boolean(this.plugin.secretStore());
+    const yes = t("block.yes");
+    const no = t("block.no");
     const lines = [
       `Composio Tools ${this.plugin.manifest.version}`,
       `Base URL: ${settings.baseUrl}`,
-      `Project API key: ${settings.projectApiKey ? "sí" : "no"}`,
-      `Almacén: ${secrets ? "SecretStorage" : encryptionBackendLabel(strength)}`,
-      `Cifrado legado: ${strength}`,
+      `Project API key: ${settings.projectApiKey ? yes : no}`,
+      t("diag.store", { value: secrets ? t("settings.secretStorage") : encryptionBackendLabel(strength) }),
+      t("diag.legacy", { value: strength }),
       `User ID: ${settings.userId}`,
-      `Toolkits: ${settings.toolkits || "todos"}`,
-      `Herramientas cargadas: ${this.plugin.tools.length}`,
-      `Sesión: ${settings.sessionId ? "sí" : "no"}`,
+      `Toolkits: ${settings.toolkits || t("diag.all")}`,
+      t("diag.tools", { count: this.plugin.tools.length }),
+      t("diag.session", { value: settings.sessionId ? yes : no }),
     ];
     try {
       await navigator.clipboard.writeText(lines.join("\n"));
-      new Notice("Composio: diagnóstico copiado.");
+      new Notice(t("settings.diagCopied"));
     } catch {
-      new Notice("Composio: no se pudo copiar el diagnóstico.");
+      new Notice(t("settings.diagCopyFail"));
     }
   }
 }

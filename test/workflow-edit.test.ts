@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { withLocale } from "../src/i18n";
 import { readWorkflowGraph } from "../src/workflows/canvas/graph";
 import { canvasText, patchCanvas, patchCardText, rewriteCardInJson, type Yaml } from "../src/workflows/canvas/rewrite";
 import { ifValueFromText, parseIfSettings, parseWorkflowNode } from "../src/workflows/nodes/parse";
@@ -97,9 +98,11 @@ describe("guardar la tarjeta", () => {
   });
 
   test("avisa si el nodo no está en el Canvas", () => {
-    expect(() => patchCanvas({ nodes: [] }, "contar", { op: "exists" }, yaml)).toThrow("No se encontró el nodo contar en el Canvas.");
-    expect(() => patchCardText("sin bloque", "contar", {}, yaml)).toThrow("La tarjeta no contiene un nodo de workflow.");
-    expect(() => patchCardText(cardText, "otro", {}, yaml)).toThrow("La tarjeta no pertenece al nodo seleccionado.");
+    withLocale("es", () => {
+      expect(() => patchCanvas({ nodes: [] }, "contar", { op: "exists" }, yaml)).toThrow("No se encontró el nodo contar en el Canvas.");
+      expect(() => patchCardText("sin bloque", "contar", {}, yaml)).toThrow("La tarjeta no contiene un nodo de workflow.");
+      expect(() => patchCardText(cardText, "otro", {}, yaml)).toThrow("La tarjeta no pertenece al nodo seleccionado.");
+    });
   });
 
   test("conserva el formato del resto del Canvas", () => {

@@ -1,4 +1,5 @@
 import type { App } from "obsidian";
+import { t } from "../i18n";
 
 /** IDs fijos (minúsculas y guiones) para no chocar con otros plugins. */
 export const PROJECT_API_KEY_SECRET_ID = "composio-tools-project-api-key";
@@ -45,7 +46,7 @@ export function createMemorySecretStore(
     },
     setSecret(id: string, secret: string): void {
       if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) {
-        throw new Error(`ID de secreto inválido: ${id}`);
+        throw new Error(t("secrets.invalidId", { id }));
       }
       data.set(id, secret);
     },
@@ -111,7 +112,7 @@ export function resolveSecretOnLoad(
         secretId: input.secretId,
         clearEncrypted: false,
         dirty: false,
-        warning: `no se pudo descifrar la ${label} API key.`,
+        warning: t("secrets.decryptFail", { label }),
       };
     }
     if (store) {
@@ -129,8 +130,7 @@ export function resolveSecretOnLoad(
       secretId: "",
       clearEncrypted: false,
       dirty: false,
-      warning:
-        `SecretStorage no está disponible; la ${label} API key sigue en el cifrado legado.`,
+      warning: t("secrets.noStoreLegacy", { label }),
     };
   }
 
@@ -150,8 +150,7 @@ export function resolveSecretOnLoad(
       secretId: "",
       clearEncrypted: false,
       dirty: false,
-      warning:
-        `SecretStorage no está disponible; la ${label} API key no se persistirá en claro.`,
+      warning: t("secrets.noStorePlain", { label }),
     };
   }
 
@@ -161,8 +160,7 @@ export function resolveSecretOnLoad(
       secretId: input.secretId,
       clearEncrypted: false,
       dirty: false,
-      warning:
-        `SecretStorage no está disponible; no se pudo leer la ${label} API key vinculada.`,
+      warning: t("secrets.noStoreRead", { label }),
     };
   }
 
@@ -217,8 +215,7 @@ export function writeSecret(
     return {
       ok: false,
       secretId: "",
-      warning:
-        `SecretStorage no está disponible; no se pudo guardar la ${label} API key.`,
+      warning: t("secrets.noStoreSave", { label }),
     };
   }
 
@@ -226,11 +223,11 @@ export function writeSecret(
     store.setSecret(id, trimmed);
     return { ok: true, secretId: id, warning: "" };
   } catch (error) {
-    const detail = error instanceof Error ? error.message : "error desconocido";
+    const detail = error instanceof Error ? error.message : t("secrets.unknownError");
     return {
       ok: false,
       secretId: "",
-      warning: `no se pudo guardar la ${label} API key en SecretStorage (${detail}).`,
+      warning: t("secrets.saveFail", { label, detail }),
     };
   }
 }
