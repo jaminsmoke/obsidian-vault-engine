@@ -48,7 +48,7 @@ import {
 } from "./workflows/workpage/view";
 import { registerWorkspaceCommands } from "./workflows/workspace/commands";
 import { registerWorkspaceExplorer } from "./workflows/workspace/explorer";
-import { ComposioView, VIEW_TYPE } from "./ui/panel";
+import { ComposioView, VIEW_TYPE } from "./ui/view/tab";
 import { ComposioSettingTab } from "./ui/settings/tab";
 
 export default class ComposioToolsPlugin extends Plugin {
@@ -133,8 +133,8 @@ export default class ComposioToolsPlugin extends Plugin {
     });
 
     this.addCommand({
-      id: "open-panel",
-      name: t("cmd.openPanel"),
+      id: "open-view",
+      name: t("cmd.openView"),
       callback: () => {
         void this.activateView();
       },
@@ -231,7 +231,7 @@ export default class ComposioToolsPlugin extends Plugin {
     return () => this.toolListeners.delete(listener);
   }
 
-  /** Revalida las herramientas sin avisar ni bloquear el panel. */
+  /** Revalida las herramientas sin avisar ni bloquear la vista. */
   async refreshToolsSilently(): Promise<void> {
     if (this.toolsRefreshing) return;
     this.toolsRefreshing = true;

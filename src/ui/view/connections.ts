@@ -7,7 +7,7 @@ import type {
 import { t } from "../../i18n";
 import { lookupEntry } from "../../lib/catalog";
 import { errorMessage } from "../../lib/errors";
-import type { ComposioView } from "../panel";
+import type { ComposioView } from "./tab";
 import { formatCatalogTime } from "./helpers";
 
 export function renderConnections(this: ComposioView, root: HTMLElement): void {
@@ -302,7 +302,7 @@ export function renderToolkit(
       text:
         accounts.length > 1
           ? t("conn.accountsCount", { count: accounts.length })
-          : t("panel.connectedBadge"),
+          : t("view.connectedBadge"),
       cls: "composio-badge is-green",
     });
     const add = action.createEl("button", { text: t("detail.addAccount") });

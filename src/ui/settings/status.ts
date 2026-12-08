@@ -53,8 +53,8 @@ export function renderStatusCard(this: ComposioSettingTab, setting: Setting): vo
     summary.push(settings.userId);
     summary.push(
       this.plugin.toolsLoaded
-        ? t("panel.toolsCount", { count: this.plugin.tools.length })
-        : t("panel.toolsNotLoaded"),
+        ? t("view.toolsCount", { count: this.plugin.tools.length })
+        : t("view.toolsNotLoaded"),
     );
     if (!settings.sessionId) summary.push(t("settings.noSession"));
   }
@@ -70,8 +70,8 @@ export function renderStatusCard(this: ComposioSettingTab, setting: Setting): vo
   const actions = card.createDiv({ cls: "composio-actions" });
   const test = actions.createEl("button", { text: t("settings.testConnection") });
   test.disabled = !configured;
-  const panel = actions.createEl("button", { text: t("settings.openPanel"), cls: "mod-cta" });
-  panel.onclick = () => void this.plugin.activateView();
+  const openView = actions.createEl("button", { text: t("settings.openView"), cls: "mod-cta" });
+  openView.onclick = () => void this.plugin.activateView();
   const copy = actions.createEl("button", { text: t("settings.copyDiagnostics") });
   copy.onclick = () => void this.copyDiagnostic();
 

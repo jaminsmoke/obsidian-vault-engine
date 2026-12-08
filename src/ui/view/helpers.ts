@@ -22,7 +22,7 @@ export function formatCatalogTime(at: number): string {
   const date = new Date(at);
   const now = new Date();
   const time = date.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
-  if (date.toDateString() === now.toDateString()) return t("panel.updatedAt", { time });
+  if (date.toDateString() === now.toDateString()) return t("view.updatedAt", { time });
   const day = date.toLocaleDateString(undefined, { day: "2-digit", month: "2-digit" });
-  return t("panel.updatedAtDay", { day, time });
+  return t("view.updatedAtDay", { day, time });
 }

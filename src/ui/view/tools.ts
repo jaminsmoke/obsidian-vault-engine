@@ -4,14 +4,14 @@ import { isWriteTool } from "../../frames/helpers";
 import { t } from "../../i18n";
 import { isSupported, isVerified, lookupEntry } from "../../lib/catalog";
 import { functionalGroup, functionalGroupRank } from "../../lib/tool-groups";
-import type { ComposioView } from "../panel";
+import type { ComposioView } from "./tab";
 
 export function renderTools(this: ComposioView, root: HTMLElement): void {
   if (!this.tools.length && !this.plugin.toolsLoaded) {
     const empty = root.createDiv({ cls: "composio-empty" });
-    empty.createEl("p", { text: t("panel.loadCatalogBody") });
+    empty.createEl("p", { text: t("view.loadCatalogBody") });
     const button = empty.createEl("button", {
-      text: t("panel.loadTools"),
+      text: t("view.loadTools"),
       cls: "mod-cta",
     });
     button.onclick = () => void this.refresh();
@@ -20,7 +20,7 @@ export function renderTools(this: ComposioView, root: HTMLElement): void {
 
   const searchWrap = root.createDiv({ cls: "composio-search-wrap" });
   const search = new SearchComponent(searchWrap);
-  search.setPlaceholder(t("panel.searchPlaceholder"));
+  search.setPlaceholder(t("view.searchPlaceholder"));
   search.setValue(this.search);
   search.onChange((value) => {
     this.search = value;
@@ -57,8 +57,8 @@ export function paintTools(this: ComposioView): void {
     this.listEl.createDiv({
       cls: "composio-empty-inline",
       text: query
-        ? t("panel.noResultsFor", { query: this.search.trim() })
-        : t("panel.noTools"),
+        ? t("view.noResultsFor", { query: this.search.trim() })
+        : t("view.noTools"),
     });
     if (this.listStatusEl) this.listStatusEl.empty();
     return;
@@ -69,7 +69,7 @@ export function paintTools(this: ComposioView): void {
   for (const tool of filtered) {
     const slug = tool.toolkit?.slug ?? "otros";
     const raw = tool.toolkit?.slug ?? "";
-    const pretty = raw ? raw.charAt(0).toUpperCase() + raw.slice(1) : t("panel.otherApps");
+    const pretty = raw ? raw.charAt(0).toUpperCase() + raw.slice(1) : t("view.otherApps");
     const name = tool.toolkit?.name || pretty;
     const entry = apps.get(slug) ?? { slug, name, total: 0, tools: [] };
     entry.total += 1;
@@ -101,7 +101,7 @@ export function paintTools(this: ComposioView): void {
     summary.createSpan({ text: app.name, cls: "composio-app-name" });
     const toolkit = this.toolkits.find((item) => item.slug === app.slug);
     if (toolkit && this.isConnected(toolkit)) {
-      summary.createSpan({ cls: "composio-badge is-green", text: t("panel.connectedBadge") });
+      summary.createSpan({ cls: "composio-badge is-green", text: t("view.connectedBadge") });
     }
     summary.createSpan({ text: String(app.total), cls: "composio-app-count" });
 
@@ -115,7 +115,7 @@ export function paintTools(this: ComposioView): void {
       details,
       app.slug,
       "read",
-      t("panel.kindRead"),
+      t("view.kindRead"),
       verified.filter((tool) => !isWriteTool(tool)),
       query,
     );
@@ -123,7 +123,7 @@ export function paintTools(this: ComposioView): void {
       details,
       app.slug,
       "write",
-      t("panel.kindWrite"),
+      t("view.kindWrite"),
       verified.filter((tool) => isWriteTool(tool)),
       query,
     );
@@ -131,7 +131,7 @@ export function paintTools(this: ComposioView): void {
       details,
       app.slug,
       "examples",
-      t("panel.kindExamples"),
+      t("view.kindExamples"),
       examples,
       query,
     );
@@ -139,14 +139,14 @@ export function paintTools(this: ComposioView): void {
       details,
       app.slug,
       "unsupported",
-      t("panel.kindUnverified"),
+      t("view.kindUnverified"),
       unsupported,
       query,
     );
     if (verified.length === 0 && examples.length === 0) {
       details.createDiv({
         cls: "composio-hint",
-        text: t("panel.noSheets"),
+        text: t("view.noSheets"),
       });
     }
   }
@@ -154,8 +154,8 @@ export function paintTools(this: ComposioView): void {
   if (!this.listStatusEl) return;
   this.listStatusEl.setText(
     query
-      ? t("panel.resultsCount", { count: filtered.length })
-      : t("panel.toolsCount", { count: filtered.length }),
+      ? t("view.resultsCount", { count: filtered.length })
+      : t("view.toolsCount", { count: filtered.length }),
   );
 }
 
@@ -246,8 +246,8 @@ export function renderToolRow(this: ComposioView, parent: HTMLElement, tool: Com
   if (isWriteTool(tool)) {
     const flag = item.createSpan({ cls: "composio-tool-flag" });
     setIcon(flag, "pencil");
-    flag.setAttribute("aria-label", t("panel.writeAction"));
-    flag.setAttribute("title", t("panel.writeAction"));
+    flag.setAttribute("aria-label", t("view.writeAction"));
+    flag.setAttribute("title", t("view.writeAction"));
   }
   const chevron = item.createSpan({ cls: "composio-tool-chevron" });
   setIcon(chevron, "chevron-right");

@@ -80,7 +80,7 @@ export function getSettingDefinitions(this: ComposioSettingTab): SettingDefiniti
     },
     {
       type: "group",
-      heading: t("settings.groupPanel"),
+      heading: t("settings.groupView"),
       items: [
         {
           name: t("settings.toolkitsName"),

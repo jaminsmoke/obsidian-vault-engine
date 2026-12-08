@@ -31,7 +31,7 @@ src/
 
 ### Naming y tamaño
 
-- Archivos y carpetas en **kebab-case** (`settings-mapping.ts`, `safe-mode.ts`). Un solo segmento puede ser una palabra (`panel.ts`).
+- Archivos y carpetas en **kebab-case** (`settings-mapping.ts`, `safe-mode.ts`). Un solo segmento puede ser una palabra (`tab.ts`).
 - Clases / tipos en **PascalCase**; funciones y variables en **camelCase**.
 - Tope duro: **800 líneas** por archivo (`eslint` `max-lines`, en *error*; ver [[Documentación/Desarrollo/Backlog/Fichas/Partir los monolitos base.ts y panel.ts e internacionalizar|partir monolitos]]). Cuentan sin líneas en blanco ni comentarios.
 - Exclusiones solo si son inevitables y quedan anotadas en ese ítem.
@@ -39,7 +39,7 @@ src/
 
 ### Patrón `this: Host` (módulos extraídos)
 
-Cuando un método de clase se saca a un archivo (`plugin/`, `frames/load/`, `ui/panel/`, `ui/settings/`), se declara como función con primer parámetro tipado `this: Host` y en la clase se asigna el campo:
+Cuando un método de clase se saca a un archivo (`plugin/`, `frames/load/`, `ui/view/`, `ui/settings/`), se declara como función con primer parámetro tipado `this: Host` y en la clase se asigna el campo:
 
 ```ts
 // plugin/settings-io.ts
@@ -56,7 +56,7 @@ Así se conserva la API pública (`plugin.loadSettings()`) y el cuerpo puede viv
 - `src/main.ts` — ciclo de vida, comandos, estado de herramientas/apps y caché de marcos. `ComposioToolsPlugin` sigue siendo la entrada pública.
 - `src/plugin/` — lógica sacada de `main.ts`: `settings-io` (cargar/guardar ajustes, clave), `inline-render` (`composio:` en línea), `external-images` (modo seguro de imágenes), `catalog-cache` (caché en disco de tools y apps). Son funciones con `this: ComposioToolsPlugin` que `main.ts` asigna como campos de clase (`loadSettings = loadSettings`), así los métodos públicos no cambian.
 - `src/api/composio.ts` — cliente REST v3.1.
-- `src/ui/` — panel (`ui/panel.ts` + `ui/panel/`; quitar el hermano fuera de carpeta es ítem aparte), ajustes solo en `ui/settings/` (entry `settings/tab.ts`, sin barrel) y modales.
+- `src/ui/` — vista de tools solo en `ui/view/` (entry `view/tab.ts`, `ComposioView` / `ItemView` en el right split; sin barrel), ajustes solo en `ui/settings/` (entry `settings/tab.ts`, sin barrel) y modales. La carpeta vault `Paneles/` (bloques workflow) es otro concepto.
 - `src/frames/` — marcos de documento (UI del fence `composio`): base + `load/`, `render/`, `form/`, `resolve.ts`. Helpers de datos compartidos en `payload/` ([[Separar payload de tools y frames de documento|P29]]).
 - `src/payload/` — sobre de `execute` (`result_type`), path/colección/formato y tabla compartidos con workflows (sin tipar el JSON de cada tool).
 - `src/lib/` — cifrado, caché, grupos, `guards` (`isRecord`, `optionalText`), `posix`, `vault-path`, `default-settings`, `limits` (TTL, esperas y topes `MAX_*`), `timing` (`sleep`), `disk-cache` (JSON en la carpeta del plugin, con gzip opcional; sin importar `obsidian`).

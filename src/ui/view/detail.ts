@@ -14,7 +14,7 @@ import { errorMessage } from "../../lib/errors";
 import { prettyJson } from "../../lib/json";
 import { blockOptions, buildBlockSnippet } from "../../lib/snippet";
 import { ConfirmActionModal } from "../modals";
-import type { ComposioView } from "../panel";
+import type { ComposioView } from "./tab";
 import type { FieldInput } from "./helpers";
 
 export function renderDetail(this: ComposioView, root: HTMLElement): void {
@@ -31,7 +31,7 @@ export function renderDetail(this: ComposioView, root: HTMLElement): void {
   const back = root.createEl("button", { cls: "composio-back" });
   const backIcon = back.createSpan({ cls: "composio-back-icon" });
   setIcon(backIcon, "chevron-left");
-  back.createSpan({ text: t("panel.tabTools") });
+  back.createSpan({ text: t("view.tabTools") });
   back.onclick = () => {
     this.detailOpen = false;
     void this.render();
@@ -41,7 +41,7 @@ export function renderDetail(this: ComposioView, root: HTMLElement): void {
   const titleRow = detail.createDiv({ cls: "composio-detail-title" });
   titleRow.createEl("h3", { text: tool.name || tool.slug });
   if (isWriteTool(tool)) {
-    titleRow.createSpan({ cls: "composio-badge is-yellow", text: t("panel.kindWrite") });
+    titleRow.createSpan({ cls: "composio-badge is-yellow", text: t("view.kindWrite") });
   }
 
   const meta = [tool.toolkit?.name, tool.slug].filter(Boolean).join(" · ");

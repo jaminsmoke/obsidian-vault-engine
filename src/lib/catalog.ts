@@ -1,12 +1,12 @@
 import type { App } from "obsidian";
 
-/** Ficha del catálogo tal como la necesita el panel. */
+/** Ficha del catálogo tal como la necesita la vista. */
 export type CatalogEntry = {
   slug: string;
   /** Toolkit al que pertenece (`github`, `gmail`…), deducido de la ruta o del frontmatter. */
   toolkit: string;
   nombre: string;
-  /** Familia de la ficha; es la que agrupa las tools en el panel. */
+  /** Familia de la ficha; es la que agrupa las tools en la vista. */
   familia: string;
   estado: string;
   verificado?: boolean;

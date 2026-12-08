@@ -8,11 +8,11 @@ import type {
   ComposioConnectedAccount,
   ComposioTool,
   ComposioToolkitStatus,
-} from "../api/composio";
-import { t } from "../i18n";
-import { buildCatalogIndex, type CatalogEntry } from "../lib/catalog";
-import { errorMessage } from "../lib/errors";
-import type ComposioToolsPlugin from "../main";
+} from "../../api/composio";
+import { t } from "../../i18n";
+import { buildCatalogIndex, type CatalogEntry } from "../../lib/catalog";
+import { errorMessage } from "../../lib/errors";
+import type ComposioToolsPlugin from "../../main";
 import {
   accountLabel,
   accountSelectionKey,
@@ -28,7 +28,7 @@ import {
   renderToolkit,
   scheduleRemoteSearch,
   selectedAccount,
-} from "./panel/connections";
+} from "./connections";
 import {
   collectArgs,
   connectFromDetail,
@@ -43,8 +43,8 @@ import {
   setResultError,
   setResultText,
   useActiveNote,
-} from "./panel/detail";
-import { iconButton, type FieldInput } from "./panel/helpers";
+} from "./detail";
+import { iconButton, type FieldInput } from "./helpers";
 import {
   appRank,
   paintTools,
@@ -52,7 +52,7 @@ import {
   renderToolKind,
   renderToolRow,
   renderTools,
-} from "./panel/tools";
+} from "./tools";
 
 export const VIEW_TYPE = "composio-tools-view";
 
@@ -212,34 +212,34 @@ export class ComposioView extends ItemView {
       if (this.mode === "connections") void this.refreshToolkits();
       else void this.refresh();
     });
-    iconButton(actions, "settings", t("panel.openPluginSettings"), () => {
+    iconButton(actions, "settings", t("view.openPluginSettings"), () => {
       this.plugin.openSettings();
     });
 
     const subtitle = root.createDiv({ cls: "composio-subtitle" });
     if (!this.plugin.settings.projectApiKey.trim()) {
-      subtitle.setText(t("panel.subtitleUnconfigured"));
+      subtitle.setText(t("view.subtitleUnconfigured"));
       return;
     }
     const project =
       this.plugin.settings.projectName ||
       this.plugin.settings.projectId ||
-      t("panel.currentProject");
+      t("view.currentProject");
     const parts = [project, this.plugin.settings.userId];
     parts.push(
       this.plugin.toolsLoaded
-        ? t("panel.toolsCount", { count: this.tools.length })
-        : t("panel.toolsNotLoaded"),
+        ? t("view.toolsCount", { count: this.tools.length })
+        : t("view.toolsNotLoaded"),
     );
     subtitle.setText(parts.join(" · "));
   }
 
   protected renderSetup(root: HTMLElement): void {
     const empty = root.createDiv({ cls: "composio-empty" });
-    empty.createEl("p", { text: t("panel.setupBody") });
-    empty.createEl("p", { text: t("panel.setupHint"), cls: "composio-hint" });
+    empty.createEl("p", { text: t("view.setupBody") });
+    empty.createEl("p", { text: t("view.setupHint"), cls: "composio-hint" });
     const button = empty.createEl("button", {
-      text: t("panel.openSettings"),
+      text: t("view.openSettings"),
       cls: "mod-cta",
     });
     button.onclick = () => this.plugin.openSettings();
@@ -251,7 +251,7 @@ export class ComposioView extends ItemView {
     const toolsTab = tabs.createEl("button", {
       cls: "composio-tab" + (this.mode === "tools" ? " is-active" : ""),
     });
-    toolsTab.createSpan({ text: t("panel.tabTools") });
+    toolsTab.createSpan({ text: t("view.tabTools") });
     if (this.tools.length > 0) {
       toolsTab.createSpan({ cls: "composio-tab-count", text: String(this.tools.length) });
     }
@@ -265,7 +265,7 @@ export class ComposioView extends ItemView {
     const connectionsTab = tabs.createEl("button", {
       cls: "composio-tab" + (this.mode === "connections" ? " is-active" : ""),
     });
-    connectionsTab.createSpan({ text: t("panel.tabConnections") });
+    connectionsTab.createSpan({ text: t("view.tabConnections") });
     if (this.toolkitsLoaded) {
       connectionsTab.createSpan({
         cls: "composio-tab-count",
