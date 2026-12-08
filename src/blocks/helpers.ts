@@ -1,4 +1,7 @@
 import { t } from "../i18n";
+import { isRecord } from "../lib/guards";
+
+export { isRecord };
 
 /** Verbos de lectura y escritura habituales en los slugs de cualquier toolkit. */
 const READ_VERBS =
@@ -19,10 +22,6 @@ export function isWriteTool(tool: { tags?: string[]; slug?: string; name?: strin
   if (WRITE_VERBS.test(haystack)) return true;
   if (READ_VERBS.test(haystack)) return false;
   return tags.length === 0;
-}
-
-export function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
 export function getByPath(value: unknown, path?: string): unknown {

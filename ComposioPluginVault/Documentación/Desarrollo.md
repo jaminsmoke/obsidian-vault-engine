@@ -42,7 +42,8 @@ src/
 - `src/api/composio.ts` — cliente REST v3.1.
 - `src/ui/` — panel (`ui/panel/` + `panel.ts`), ajustes y modales.
 - `src/blocks/` — base delgada + `load/`, `render/`, `form/`, `resolve.ts`, helpers.
-- `src/lib/` — cifrado, caché comprimida, grupos, `default-settings` y utilidades.
+- `src/lib/` — cifrado, caché, grupos, `guards` (`isRecord`, `optionalText`), `posix`, `vault-path`, `default-settings`.
+- `src/workflows/shared/` — extensiones (`.workflow` / `.workpage` / `.base`) y `isValidBaseRef`.
 - `src/i18n/` — textos de la interfaz en `es` y `en` (`t("clave", { var })`). Las dos tablas deben tener las mismas claves; en tests se fija el idioma con `withLocale("es", () => …)`.
 - `main.js` — build que carga Obsidian.
 - `src/workflows/` — motor, nodos, Canvas, work pages y workspaces.

@@ -1,14 +1,11 @@
 import { TFile, TFolder, type Vault } from "obsidian";
+import { posix } from "../../lib/posix";
 import {
   WORKSPACE_MANIFEST_NAME,
   WORKSPACES_ROOT,
   isWorkspaceFolder,
   workspaceFolderForFile,
 } from "./format";
-
-function posix(path: string): string {
-  return path.replace(/\\/g, "/");
-}
 
 /** Recorre carpetas bajo Workspaces/ y recoge las que tienen `workspace.json`. */
 function collectManifestFolders(folder: TFolder, out: Set<string>): void {

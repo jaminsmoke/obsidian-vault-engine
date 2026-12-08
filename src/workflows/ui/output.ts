@@ -1,6 +1,7 @@
-import { asText, isRecord, renderTemplate, summarizeItem } from "../../blocks/helpers";
+import { asText, renderTemplate, summarizeItem } from "../../blocks/helpers";
 import { appendDataTable } from "../../blocks/table";
 import { t } from "../../i18n";
+import { isRecord } from "../../lib/guards";
 import { prettyJson } from "../../lib/json";
 import type { WorkflowNodeState } from "../engine/run";
 import type { PrintNode } from "../nodes/types";

@@ -1,8 +1,13 @@
-import { isRecord } from "../../blocks/helpers";
+import { isRecord, optionalText } from "../../lib/guards";
 import { t } from "../../i18n";
+import { isValidBaseRef } from "../shared/base-ref";
+import {
+  WORKPAGE_FILE_EXTENSION,
+  isFileExtension,
+  pathHasExtension,
+} from "../shared/extensions";
 
-/** Extensión de archivo de las work pages (sin el punto). */
-export const WORKPAGE_FILE_EXTENSION = "workpage";
+export { WORKPAGE_FILE_EXTENSION };
 
 export const WORKPAGE_FORMAT_VERSION = 1;
 
@@ -43,11 +48,11 @@ export type WorkpageDocument = {
 };
 
 export function isWorkpageExtension(extension: string): boolean {
-  return extension.toLowerCase() === WORKPAGE_FILE_EXTENSION;
+  return isFileExtension(extension, WORKPAGE_FILE_EXTENSION);
 }
 
 export function isWorkpagePath(path: string): boolean {
-  return path.toLowerCase().endsWith(`.${WORKPAGE_FILE_EXTENSION}`);
+  return pathHasExtension(path, WORKPAGE_FILE_EXTENSION);
 }
 
 export function workpageFileExtensions(): string[] {
@@ -73,10 +78,6 @@ export function stripMarkdownFrontmatter(raw: string): string {
   const match = raw.match(/^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/);
   if (!match) return raw;
   return raw.slice(match[0].length).replace(/^\r?\n/, "");
-}
-
-function optionalText(value: unknown): string | undefined {
-  return typeof value === "string" && value.trim() ? value.trim() : undefined;
 }
 
 /** Ruta de imagen del vault (sin `..` ni esquemas). */
@@ -124,7 +125,7 @@ function parseWorkflowRef(raw: unknown, index: number): WorkpageWorkflowRef {
     throw new Error(t("wpe.refPublish", { index }));
   }
   const base = optionalText(raw.base);
-  if (base && (!/^[^[\]\r\n#|]+\.base(?:#[^[\]\r\n|#]+)?$/.test(base) || base.split("/").includes(".."))) {
+  if (base && !isValidBaseRef(base)) {
     throw new Error(t("wpe.refBase", { index }));
   }
   return {

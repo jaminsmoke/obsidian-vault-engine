@@ -1,5 +1,5 @@
 import { parseYaml, type Vault } from "obsidian";
-import { isRecord } from "../../blocks/helpers";
+import { isRecord } from "../../lib/guards";
 import { t } from "../../i18n";
 import { isInvalidWorkflowGraphError, isWorkflowSourceExtension, parseWorkflowDocument } from "./format";
 import { workflowSource } from "./graph";

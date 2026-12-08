@@ -1,4 +1,4 @@
-import { isRecord } from "../../blocks/helpers";
+import { isRecord } from "../../lib/guards";
 import { t } from "../../i18n";
 import type { WorkflowInput } from "./types";
 

@@ -1,5 +1,6 @@
 import { TFile, normalizePath, type App } from "obsidian";
 import { t } from "../../i18n";
+import { ensureFolderTree } from "../../lib/vault-path";
 import { WORKFLOW_FORMAT_VERSION, serializeWorkflowDocument } from "../canvas/format";
 import {
   WORKPAGE_FORMAT_VERSION,
@@ -32,14 +33,6 @@ export async function ensureWorkspacesRoot(app: App): Promise<string> {
   const path = normalizePath(WORKSPACES_ROOT);
   if (!app.vault.getAbstractFileByPath(path)) await app.vault.createFolder(path);
   return path;
-}
-
-async function ensureFolder(app: App, path: string): Promise<void> {
-  const normalized = normalizePath(path);
-  if (app.vault.getAbstractFileByPath(normalized)) return;
-  const parent = normalized.includes("/") ? normalized.slice(0, normalized.lastIndexOf("/")) : "";
-  if (parent) await ensureFolder(app, parent);
-  if (!app.vault.getAbstractFileByPath(normalized)) await app.vault.createFolder(normalized);
 }
 
 function minimalWorkflow(id: string): string {
@@ -78,7 +71,7 @@ export async function createWorkspaceFamily(app: App, name: string): Promise<str
   const path = normalizePath(`${WORKSPACES_ROOT}/${folderName}`);
   if (app.vault.getAbstractFileByPath(path)) throw new Error(t("wsn.alreadyExists", { path }));
   await ensureWorkspacesRoot(app);
-  await ensureFolder(app, path);
+  await ensureFolderTree(app.vault, path);
   return path;
 }
 
@@ -111,8 +104,8 @@ export async function createWorkspacePackage(
   }
 
   await ensureWorkspacesRoot(app);
-  if (familyFolder) await ensureFolder(app, familyFolder);
-  await ensureFolder(app, workspaceFolder);
+  if (familyFolder) await ensureFolderTree(app.vault, familyFolder);
+  await ensureFolderTree(app.vault, workspaceFolder);
 
   const workflowId = familySlug ? `${familySlug}.${slug}` : slug;
   const workflowFile = "Flujo.workflow";

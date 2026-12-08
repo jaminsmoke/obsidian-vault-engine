@@ -1,4 +1,5 @@
-import { getByPath, isRecord } from "../../blocks/helpers";
+import { isRecord } from "../../lib/guards";
+import { getByPath } from "../../blocks/helpers";
 import { t } from "../../i18n";
 import type { WorkflowResult } from "../engine/run";
 

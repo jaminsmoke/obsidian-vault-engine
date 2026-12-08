@@ -1,4 +1,4 @@
-import { isRecord } from "../../blocks/helpers";
+import { isRecord } from "../../lib/guards";
 import { t } from "../../i18n";
 import { parseWorkflowNode } from "../nodes/parse";
 import type { WorkflowNode } from "../nodes/types";

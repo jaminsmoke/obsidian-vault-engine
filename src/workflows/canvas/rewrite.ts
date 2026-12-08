@@ -1,4 +1,4 @@
-import { isRecord } from "../../blocks/helpers";
+import { isRecord } from "../../lib/guards";
 import { t } from "../../i18n";
 
 /** YAML inyectable para poder probar la reescritura sin cargar Obsidian. */

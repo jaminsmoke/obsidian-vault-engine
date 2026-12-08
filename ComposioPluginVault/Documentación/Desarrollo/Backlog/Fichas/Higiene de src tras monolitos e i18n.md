@@ -1,5 +1,5 @@
 ---
-estado: Por hacer
+estado: En curso
 prioridad: Media
 area: Desarrollo
 tipo: Deuda técnica
@@ -16,8 +16,8 @@ cssclasses:
 
 # Higiene de src tras monolitos e i18n
 
-> [!note] Arranque 2026-12-08
-> Tras partir monolitos e i18n, un pase de `src/` (raíz y módulos) muestra **duplicación**, **constantes mágicas** y **restos de layouts/migraciones** viejos. Este ítem no añade features: unifica, recorta y documenta excepciones para que el siguiente cambio no tropiece con dos implementaciones iguales.
+> [!note] En curso 2026-12-08
+> **Bloque A hecho** (guards, paths, extensiones compartidas). Siguiente: bloque B (`main.ts` + cachés + límites).
 
 ## Contexto / Problema
 
@@ -69,9 +69,9 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] `optionalText`, `posix`, `ensureFolder`, `isRecord` y la regex `.base` existen **una sola vez**
-> - [ ] `workflows/*` no importa `isRecord` desde `blocks/helpers`
-> - [ ] Extensiones `.workflow` / `.workpage` / `.base` salen de constantes únicas
+> - [x] `optionalText`, `posix`, `ensureFolder*`, `isRecord` y la regex `.base` existen **una sola vez**
+> - [x] `workflows/*` no importa `isRecord` desde `blocks/helpers`
+> - [x] Extensiones `.workflow` / `.workpage` / `.base` salen de constantes únicas
 > - [ ] `main.ts` claramente bajo el tope; cachés tools/toolkits comparten helper
 > - [ ] Módulo de límites/TTL; el `2000` no está hardcodeado en tres sitios desincronizados
 > - [ ] Decisión documentada sobre `Workflows/`, caché JSON legada y migración Org key
@@ -82,7 +82,7 @@ cssclasses:
 
 > [!abstract] Pasos
 >
-> - [ ] Extraer guards / vault-path / shared de formatos
+> - [x] Extraer guards / vault-path / shared de formatos
 > - [ ] Unificar cachés y aligerar `main.ts`
 > - [ ] Constantes de límites y tiempos + i18n `{max}`
 > - [ ] Restos legado + i18n huérfana + literales
@@ -108,16 +108,18 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Hallazgos del pase (2026-12-08)
+> [!example]- Bloque A (2026-12-08)
 >
-> ### Alta
-> - Duplicación `optionalText` / `posix` / `ensureFolder` / regex `.base` / `*FileFromTitle`
+> ### Resumen
+> - `lib/guards.ts` — `isRecord`, `optionalText` (reexport en `blocks/helpers`)
+> - `lib/posix.ts` — sin deps de Obsidian (tests)
+> - `lib/vault-path.ts` — `ensureFolderTree` / `ensureLeafFolder` (+ reexport `posix`)
+> - `workflows/shared/extensions.ts` + `base-ref.ts` (`isValidBaseRef`)
+> - `workflowFileFromTitle` / `workpageFileFromTitle` unificados vía helper + constantes
 >
-> ### Media
-> - `main.ts` gordo; cachés tools/toolkits gemelas; TTL y `2000` mágicos; restos `Workflows/` + JSON legado + Org key
+> ### Desviaciones
+> - Dos `ensure*`: árbol (create) vs hoja con conflicto (Bases); no eran clones.
+> - `posix` separado de `vault-path` para no arrastrar `obsidian` a tests de formato.
 >
-> ### Baja
-> - Export muerto `isUnderWorkspacePackage`; claves i18n huérfanas; `Composio:` a mano; naming singular/plural
->
-> ### Pendiente / seguimiento
-> Arrancar por el bloque A (shared) en commits pequeños.
+> ### Pendiente
+> Bloque B: `main.ts` + cachés + límites.

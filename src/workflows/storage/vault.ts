@@ -1,15 +1,13 @@
 import { TFile, TFolder, normalizePath, parseYaml, type App, type Vault } from "obsidian";
 import { t } from "../../i18n";
+import { ensureLeafFolder } from "../../lib/vault-path";
 import { WORKSPACES_ROOT } from "../workspace/format";
 import { isWorkspacePackageFolder } from "../workspace/package";
 import { manifestName, isProjectionManifest, rowFilePattern, type BaseProjection } from "./rows";
 import { publishPrepared } from "./swap";
 
 async function ensureFolder(vault: Vault, path: string): Promise<void> {
-  const item = vault.getAbstractFileByPath(path);
-  if (item instanceof TFolder) return;
-  if (item) throw new Error(t("wfe.expectedFolder", { path }));
-  await vault.createFolder(path);
+  await ensureLeafFolder(vault, path, (folderPath) => new Error(t("wfe.expectedFolder", { path: folderPath })));
 }
 
 function folder(vault: Vault, path: string): TFolder | undefined {

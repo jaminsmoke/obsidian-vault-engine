@@ -1,4 +1,8 @@
-import { t } from "../../i18n";
+import { t, type MessageKey } from "../../i18n";
+import {
+  WORKFLOW_FILE_EXTENSION,
+  WORKPAGE_FILE_EXTENSION,
+} from "../shared/extensions";
 
 /** Workspaces activos: interruptor + Project API key configurada. */
 export function canUseWorkspaces(settings: {
@@ -20,16 +24,28 @@ export function slugifyWorkspaceName(name: string): string {
     .replace(/^-|-$/g, "");
 }
 
-/** Nombre de archivo `.workflow` a partir del título del modal. */
-export function workflowFileFromTitle(title: string): string {
+function fileFromTitle(
+  title: string,
+  extension: string,
+  errors: { required: MessageKey; invalid: MessageKey },
+): string {
   let name = title.trim();
-  if (!name) throw new Error(t("wsn.workflowNameRequired"));
-  if (name.toLowerCase().endsWith(".workflow")) {
-    name = name.slice(0, -".workflow".length).trim();
+  if (!name) throw new Error(t(errors.required));
+  const suffix = `.${extension}`;
+  if (name.toLowerCase().endsWith(suffix)) {
+    name = name.slice(0, -suffix.length).trim();
   }
   const slug = slugifyWorkspaceName(name);
-  if (!slug) throw new Error(t("wsn.workflowNameInvalid"));
-  return `${slug}.workflow`;
+  if (!slug) throw new Error(t(errors.invalid));
+  return `${slug}.${extension}`;
+}
+
+/** Nombre de archivo `.workflow` a partir del título del modal. */
+export function workflowFileFromTitle(title: string): string {
+  return fileFromTitle(title, WORKFLOW_FILE_EXTENSION, {
+    required: "wsn.workflowNameRequired",
+    invalid: "wsn.workflowNameInvalid",
+  });
 }
 
 /**
@@ -41,19 +57,18 @@ export function workflowIdForFile(
   workflowFile: string,
   isPrimary: boolean,
 ): string {
-  const slug = workflowFile.replace(/\.workflow$/i, "");
+  const slug = workflowFile.replace(
+    new RegExp(`\\.${WORKFLOW_FILE_EXTENSION}$`, "i"),
+    "",
+  );
   if (isPrimary) return manifestId;
   return `${manifestId}.${slug}`;
 }
 
 /** Nombre de archivo `.workpage` a partir del título del modal. */
 export function workpageFileFromTitle(title: string): string {
-  let name = title.trim();
-  if (!name) throw new Error(t("wsn.workpageNameRequired"));
-  if (name.toLowerCase().endsWith(".workpage")) {
-    name = name.slice(0, -".workpage".length).trim();
-  }
-  const slug = slugifyWorkspaceName(name);
-  if (!slug) throw new Error(t("wsn.workpageNameInvalid"));
-  return `${slug}.workpage`;
+  return fileFromTitle(title, WORKPAGE_FILE_EXTENSION, {
+    required: "wsn.workpageNameRequired",
+    invalid: "wsn.workpageNameInvalid",
+  });
 }

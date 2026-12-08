@@ -1,5 +1,12 @@
-import { isRecord } from "../../blocks/helpers";
+import { isRecord, optionalText } from "../../lib/guards";
+import { posix } from "../../lib/posix";
 import { t } from "../../i18n";
+import {
+  BASE_FILE_EXTENSION,
+  WORKFLOW_FILE_EXTENSION,
+  WORKPAGE_FILE_EXTENSION,
+  pathHasExtension,
+} from "../shared/extensions";
 
 /** Carpeta raíz de workspaces en el vault. */
 export const WORKSPACES_ROOT = "Workspaces";
@@ -19,16 +26,6 @@ export type WorkspaceManifest = {
   workpage?: string;
   base?: string;
 };
-
-function posix(path: string): string {
-  return path.replace(/\\/g, "/").replace(/^\/+/, "").replace(/\/+$/, "");
-}
-
-function optionalText(value: unknown): string | undefined {
-  if (typeof value !== "string") return undefined;
-  const text = value.trim();
-  return text || undefined;
-}
 
 function requiredText(value: unknown, field: string): string {
   const text = optionalText(value);
@@ -174,17 +171,27 @@ export function parseWorkspaceManifest(raw: string): WorkspaceManifest {
   if (workflow.includes("/") || workflow.includes("\\") || workflow.includes("..")) {
     throw new Error(t("wsm.workflowName"));
   }
-  if (!workflow.endsWith(".workflow")) {
+  if (!pathHasExtension(workflow, WORKFLOW_FILE_EXTENSION)) {
     throw new Error(t("wsm.workflowExt"));
   }
 
   const workpage = optionalText(data.workpage);
-  if (workpage && (workpage.includes("/") || workpage.includes("..") || !workpage.endsWith(".workpage"))) {
+  if (
+    workpage &&
+    (workpage.includes("/") ||
+      workpage.includes("..") ||
+      !pathHasExtension(workpage, WORKPAGE_FILE_EXTENSION))
+  ) {
     throw new Error(t("wsm.workpageName"));
   }
 
   const base = optionalText(data.base);
-  if (base && (base.includes("/") || base.includes("..") || !base.endsWith(".base"))) {
+  if (
+    base &&
+    (base.includes("/") ||
+      base.includes("..") ||
+      !pathHasExtension(base, BASE_FILE_EXTENSION))
+  ) {
     throw new Error(t("wsm.baseName"));
   }
 

@@ -1,4 +1,4 @@
-import { isRecord } from "../../blocks/helpers";
+import { isRecord } from "../../lib/guards";
 import type { Point } from "./native";
 
 type Size = { width: number; height: number };

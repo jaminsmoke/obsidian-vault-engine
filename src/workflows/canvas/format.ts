@@ -1,5 +1,13 @@
-import { isRecord } from "../../blocks/helpers";
+import { isRecord } from "../../lib/guards";
 import { t } from "../../i18n";
+import {
+  CANVAS_FILE_EXTENSION,
+  WORKFLOW_FILE_EXTENSION,
+  isFileExtension,
+  pathHasExtension,
+} from "../shared/extensions";
+
+export { CANVAS_FILE_EXTENSION, WORKFLOW_FILE_EXTENSION };
 
 /** Código estable (independiente del idioma) de un archivo sin grafo válido. */
 export const INVALID_WORKFLOW_GRAPH_CODE = "invalid-workflow-graph";
@@ -20,12 +28,6 @@ export function isInvalidWorkflowGraphError(error: unknown): boolean {
     || (error instanceof Error && (error as { code?: unknown }).code === INVALID_WORKFLOW_GRAPH_CODE);
 }
 
-/** Extensión de archivo de los workflows del plugin (sin el punto). */
-export const WORKFLOW_FILE_EXTENSION = "workflow";
-
-/** Extensión nativa de Obsidian que seguimos leyendo. */
-export const CANVAS_FILE_EXTENSION = "canvas";
-
 /** Versión del documento `.workflow` (metadato opcional; los `.canvas` no la llevan). */
 export const WORKFLOW_FORMAT_VERSION = 1;
 
@@ -41,11 +43,11 @@ export type WorkflowDocument = {
 };
 
 export function isWorkflowExtension(extension: string): boolean {
-  return extension.toLowerCase() === WORKFLOW_FILE_EXTENSION;
+  return isFileExtension(extension, WORKFLOW_FILE_EXTENSION);
 }
 
 export function isCanvasExtension(extension: string): boolean {
-  return extension.toLowerCase() === CANVAS_FILE_EXTENSION;
+  return isFileExtension(extension, CANVAS_FILE_EXTENSION);
 }
 
 /** True si el archivo puede alojar un grafo de workflow del plugin. */
@@ -59,11 +61,11 @@ export function workflowFileExtensions(): string[] {
 }
 
 export function isWorkflowPath(path: string): boolean {
-  return path.toLowerCase().endsWith(`.${WORKFLOW_FILE_EXTENSION}`);
+  return pathHasExtension(path, WORKFLOW_FILE_EXTENSION);
 }
 
 export function isCanvasPath(path: string): boolean {
-  return path.toLowerCase().endsWith(`.${CANVAS_FILE_EXTENSION}`);
+  return pathHasExtension(path, CANVAS_FILE_EXTENSION);
 }
 
 export function isWorkflowSourcePath(path: string): boolean {
