@@ -18,8 +18,14 @@ export interface ComposioSettings {
   baseUrl: string;
   orgApiKey: string;
   projectApiKey: string;
+  /** Legado: texto cifrado con safeStorage; se migra a SecretStorage y se borra. */
   orgApiKeyEncrypted: string;
   projectApiKeyEncrypted: string;
+  /** Nombre del secreto en `app.secretStorage` (no el valor). */
+  orgApiKeySecretId: string;
+  projectApiKeySecretId: string;
+  /** Sube al cambiar de clave; alimenta `accountScope` sin guardar secretos. */
+  keyRevision: number;
   projectId: string;
   projectName: string;
   userId: string;
@@ -136,8 +142,8 @@ export class ComposioClient {
   }
 
   get accountScope(): string {
-    const { baseUrl, projectId, projectApiKeyEncrypted } = this.settings();
-    return JSON.stringify([baseUrl, projectId, projectApiKeyEncrypted, this.userId]);
+    const { baseUrl, projectId, keyRevision } = this.settings();
+    return JSON.stringify([baseUrl, projectId, keyRevision, this.userId]);
   }
 
   private base(): string {

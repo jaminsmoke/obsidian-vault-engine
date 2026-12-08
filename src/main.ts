@@ -21,6 +21,12 @@ import { errorMessage } from "./lib/errors";
 import { gzipText, gunzipText } from "./lib/gzip";
 import { isComposioLink, openInBrowser } from "./lib/open-external";
 import { decryptSecret, encryptSecret } from "./lib/secure";
+import {
+  getAppSecretStore,
+  resolveSecretOnLoad,
+  writeSecret,
+  type SecretStore,
+} from "./lib/secrets";
 import { TOOL_CACHE_SHAPE, compactTool } from "./lib/tool-cache";
 import { executionErrorMessage, isExecutionFailed } from "./blocks/types";
 import { registerWorkflowCommands } from "./workflows/canvas/commands";
@@ -36,6 +42,9 @@ const DEFAULT_SETTINGS: ComposioSettings = {
   projectApiKey: "",
   orgApiKeyEncrypted: "",
   projectApiKeyEncrypted: "",
+  orgApiKeySecretId: "",
+  projectApiKeySecretId: "",
+  keyRevision: 0,
   projectId: "",
   projectName: "",
   userId: "obsidian-user",
@@ -643,6 +652,11 @@ export default class ComposioToolsPlugin extends Plugin {
     }
   }
 
+  /** Almacén de secretos; en tests se puede sustituir. */
+  secretStore(): SecretStore | null {
+    return getAppSecretStore(this.app);
+  }
+
   async loadSettings(): Promise<void> {
     const data = (await this.loadData()) as Partial<ComposioSettings> | null;
     this.settings = Object.assign({}, DEFAULT_SETTINGS, data ?? {});
@@ -650,41 +664,47 @@ export default class ComposioToolsPlugin extends Plugin {
     // renuevan una vez para que Conexiones muestre todas las apps.
     this.settings.sessionVersion =
       typeof data?.sessionVersion === "number" ? data.sessionVersion : 1;
-    const projectKey = data?.projectApiKey?.trim() ?? "";
-    const orgKey = data?.orgApiKey?.trim() ?? "";
+    this.settings.keyRevision =
+      typeof data?.keyRevision === "number" ? data.keyRevision : 0;
     this.settings.projectApiKey = "";
     this.settings.orgApiKey = "";
 
-    if (data?.projectApiKeyEncrypted) {
-      const decrypted = decryptSecret(data.projectApiKeyEncrypted);
-      if (decrypted) this.settings.projectApiKey = decrypted;
-      else new Notice("Composio: no se pudo descifrar la Project API key.");
-    } else if (projectKey) {
-      const encrypted = encryptSecret(projectKey);
-      if (encrypted) {
-        this.settings.projectApiKey = projectKey;
-        this.settings.projectApiKeyEncrypted = encrypted;
-        await this.saveSettings();
-      } else {
-        this.settings.projectApiKey = projectKey;
-        new Notice("Composio: no se pudo cifrar la Project API key; no se guardará en claro.");
-      }
-    }
+    const store = this.secretStore();
+    let dirty = false;
 
-    if (data?.orgApiKeyEncrypted) {
-      const decrypted = decryptSecret(data.orgApiKeyEncrypted);
-      if (decrypted) this.settings.orgApiKey = decrypted;
-      else new Notice("Composio: no se pudo descifrar la Organization API key.");
-    } else if (orgKey) {
-      const encrypted = encryptSecret(orgKey);
-      if (encrypted) {
-        this.settings.orgApiKey = orgKey;
-        this.settings.orgApiKeyEncrypted = encrypted;
-        await this.saveSettings();
-      } else {
-        this.settings.orgApiKey = orgKey;
-      }
-    }
+    const project = resolveSecretOnLoad(
+      "project",
+      {
+        encrypted: data?.projectApiKeyEncrypted?.trim() ?? "",
+        secretId: data?.projectApiKeySecretId?.trim() ?? "",
+        plaintext: data?.projectApiKey?.trim() ?? "",
+      },
+      store,
+      decryptSecret,
+    );
+    this.settings.projectApiKey = project.value;
+    this.settings.projectApiKeySecretId = project.secretId;
+    if (project.clearEncrypted) this.settings.projectApiKeyEncrypted = "";
+    if (project.dirty) dirty = true;
+    if (project.warning) new Notice(`Composio: ${project.warning}`);
+
+    const org = resolveSecretOnLoad(
+      "org",
+      {
+        encrypted: data?.orgApiKeyEncrypted?.trim() ?? "",
+        secretId: data?.orgApiKeySecretId?.trim() ?? "",
+        plaintext: data?.orgApiKey?.trim() ?? "",
+      },
+      store,
+      decryptSecret,
+    );
+    this.settings.orgApiKey = org.value;
+    this.settings.orgApiKeySecretId = org.secretId;
+    if (org.clearEncrypted) this.settings.orgApiKeyEncrypted = "";
+    if (org.dirty) dirty = true;
+    if (org.warning) new Notice(`Composio: ${org.warning}`);
+
+    if (dirty) await this.saveSettings();
   }
 
   async saveSettings(): Promise<void> {
@@ -698,9 +718,14 @@ export default class ComposioToolsPlugin extends Plugin {
 
   async setProjectApiKey(value: string): Promise<boolean> {
     const trimmed = value.trim();
+    const store = this.secretStore();
+    const previous = this.settings.projectApiKey;
     if (!trimmed) {
+      writeSecret("project", "", store);
       this.settings.projectApiKey = "";
+      this.settings.projectApiKeySecretId = "";
       this.settings.projectApiKeyEncrypted = "";
+      if (previous) this.settings.keyRevision += 1;
       this.settings.sessionId = "";
       this.clearBlockCache();
       this.invalidateToolkits();
@@ -708,15 +733,26 @@ export default class ComposioToolsPlugin extends Plugin {
       await this.saveSettings();
       return true;
     }
-    const encrypted = encryptSecret(trimmed);
-    if (!encrypted) {
+    const wrote = writeSecret("project", trimmed, store);
+    if (wrote.ok) {
+      this.settings.projectApiKey = trimmed;
+      this.settings.projectApiKeySecretId = wrote.secretId;
+      this.settings.projectApiKeyEncrypted = "";
+    } else {
+      // Respaldo legado mientras SecretStorage no está: no perder la clave.
+      const encrypted = encryptSecret(trimmed);
+      if (!encrypted) {
+        new Notice(`Composio: ${wrote.warning}`);
+        return false;
+      }
+      this.settings.projectApiKey = trimmed;
+      this.settings.projectApiKeySecretId = "";
+      this.settings.projectApiKeyEncrypted = encrypted;
       new Notice(
-        "Composio: no se pudo cifrar la Project API key. Revisa el almacén seguro del sistema.",
+        "Composio: SecretStorage no está disponible; la clave se guardó con el cifrado legado.",
       );
-      return false;
     }
-    this.settings.projectApiKey = trimmed;
-    this.settings.projectApiKeyEncrypted = encrypted;
+    if (previous !== trimmed) this.settings.keyRevision += 1;
     this.settings.sessionId = "";
     this.clearBlockCache();
     this.invalidateToolkits();
@@ -727,21 +763,33 @@ export default class ComposioToolsPlugin extends Plugin {
 
   async setOrgApiKey(value: string): Promise<boolean> {
     const trimmed = value.trim();
+    const store = this.secretStore();
+    const previous = this.settings.orgApiKey;
     if (!trimmed) {
+      writeSecret("org", "", store);
       this.settings.orgApiKey = "";
+      this.settings.orgApiKeySecretId = "";
       this.settings.orgApiKeyEncrypted = "";
+      if (previous) this.settings.keyRevision += 1;
       await this.saveSettings();
       return true;
     }
-    const encrypted = encryptSecret(trimmed);
-    if (!encrypted) {
-      new Notice(
-        "Composio: no se pudo cifrar la Organization API key. Revisa el almacén seguro del sistema.",
-      );
-      return false;
+    const wrote = writeSecret("org", trimmed, store);
+    if (wrote.ok) {
+      this.settings.orgApiKey = trimmed;
+      this.settings.orgApiKeySecretId = wrote.secretId;
+      this.settings.orgApiKeyEncrypted = "";
+    } else {
+      const encrypted = encryptSecret(trimmed);
+      if (!encrypted) {
+        new Notice(`Composio: ${wrote.warning}`);
+        return false;
+      }
+      this.settings.orgApiKey = trimmed;
+      this.settings.orgApiKeySecretId = "";
+      this.settings.orgApiKeyEncrypted = encrypted;
     }
-    this.settings.orgApiKey = trimmed;
-    this.settings.orgApiKeyEncrypted = encrypted;
+    if (previous !== trimmed) this.settings.keyRevision += 1;
     await this.saveSettings();
     return true;
   }

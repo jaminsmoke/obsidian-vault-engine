@@ -2,6 +2,12 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.11
+
+- **SecretStorage.** Las API keys se guardan en el almacén de secretos de Obsidian; `data.json` solo guarda el nombre del secreto.
+- **Migración transparente** desde el cifrado legado (`projectApiKeyEncrypted`): al cargar se mueve a SecretStorage y se borra el campo antiguo.
+- **`keyRevision`** alimenta el alcance de cuentas sin persistir secretos. Si SecretStorage no está, se avisa y se mantiene el cifrado legado.
+
 ## 0.5.10
 
 - **Empty state de workflows.** Si un `print` (tabla o lista) termina con cero filas, muestra que no hay resultados con esos criterios y que la consulta terminó bien; ya no usa el ambiguo «Sin resultados».

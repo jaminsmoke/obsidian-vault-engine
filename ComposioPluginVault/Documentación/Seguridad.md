@@ -8,7 +8,7 @@ tags:
 
 ## API key
 
-El cifrado y qué ocurre al mover la bóveda están en la sección [Privacy and network del README](https://github.com/jaminsmoke/obsidian-composio-tools#privacy-and-network). Aquí solo: `data.json` guarda `projectApiKeyEncrypted` y la key no se escribe en notas ni se pasa por el chat.
+El cifrado y qué ocurre al mover la bóveda están en la sección [Privacy and network del README](https://github.com/jaminsmoke/obsidian-composio-tools#privacy-and-network). Las API keys viven en el **SecretStorage** de Obsidian; `data.json` solo guarda el nombre del secreto (`projectApiKeySecretId` / `orgApiKeySecretId`), nunca la clave en claro. Si venía de una versión anterior con `projectApiKeyEncrypted`, el plugin la migra al arrancar y borra el campo cifrado.
 
 ### Clave acotada (recomendada)
 
