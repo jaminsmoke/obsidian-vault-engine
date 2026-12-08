@@ -1,6 +1,6 @@
 ---
-estado: Por hacer
-prioridad: Baja
+estado: En curso
+prioridad: Alta
 area: Desarrollo
 tipo: Deuda técnica
 esfuerzo: L
@@ -16,58 +16,66 @@ cssclasses:
 
 # Partir los monolitos base.ts y panel.ts e internacionalizar
 
+> [!note] En curso 2026-12-08
+> Desbloqueado ([[Modo seguro para bloques en notas no confiables|modo seguro]] ya Hecho). Prioridad alta **antes** de seguir metiendo features: organizar `src/` en subcarpetas con naming coherente, partir monolitos y dejar candado de tamaño. La i18n sigue siendo fase 2 del mismo ítem.
+
 ## Contexto / Problema
 
 > [!info] Situación actual
-> `src/blocks/base.ts` (unos 52 KB) y `src/ui/panel.ts` (unos 54 KB) concentran gran parte de la lógica de bloques y panel. La interfaz está solo en español.
+> `src/blocks/base.ts` (~52 KB) y `src/ui/panel.ts` (~53 KB) concentran gran parte de la lógica. También pesan `main.ts` y `settings.ts`. La interfaz está solo en español. El árbol de `src/` ha crecido (workflows/workspace, workpage, …) sin una convención de carpetas/nombres revisada de punta a punta.
 >
-> **Estado del código** (líneas actuales)
-> - `src/blocks/base.ts`: 1.450 líneas, con una sola clase abstracta `BaseComposioBlock` (`:54`) que mezcla cinco responsabilidades: carga (`loadValue`, `loadList`, `loadFields`, `:129-331`), dibujo de colecciones (`renderFields`, `renderListData`, `renderTimelineData`, `renderChartData`, `renderTableData`, `:332-738`), valores (`renderValue`, `:739-889`), acciones y formularios (`:890-1357`) y variables (`:1358-1450`).
-> - `src/ui/panel.ts`: 1.421 líneas con `ComposioView`, donde `renderField` ocupa unas 350 líneas (`:622-973`) y `renderConnections` unas 235 (`:974-1210`).
-> - `src/main.ts` (746) y `src/ui/settings.ts` (525) también son grandes. Hay unos 35 textos literales en español solo en `settings.ts`.
+> **Estado del código** (aprox.)
+> - `src/blocks/base.ts`: ~1.450 líneas — `BaseComposioBlock` mezcla carga, renders de colección, valores, formularios/acciones y variables.
+> - `src/ui/panel.ts`: ~1.400 líneas — `ComposioView` con `renderField` / `renderConnections` enormes.
+> - `src/main.ts` y `src/ui/settings.ts` también grandes.
 
 ## Por qué importa
 
 > [!warning] Impacto
-> Los dos archivos son los que más se tocan (cada ficha de seguridad y de ajustes los modifica), así que cada cambio nuevo choca con otro y es más difícil de revisar. Sin textos externalizados, el plugin no puede mostrarse en inglés en el directorio de la comunidad.
+> Cada feature choca en los mismos archivos; las reviews son pesadas. Sin estructura y naming claros, Workspaces/work pages seguirán amontonando deuda. Sin i18n, el directorio de la comunidad no puede ofrecer inglés.
 
 ## Propuesta
 
 > [!tip] Qué haremos
-> - Dividir `base.ts` por tipo de bloque y `panel.ts` por pestaña o responsabilidad, manteniendo los tests.
-> - Extraer los textos de la interfaz a un módulo de idiomas (es/en) para el directorio de la comunidad.
 >
-> **Diseño propuesto**
-> - **Fase 1, reparto por responsabilidad** (sin cambiar el comportamiento): extraer de `base.ts` funciones que reciban un contexto, empezando por las puras con tests: `blocks/render/*.ts` (campos, lista, línea de tiempo, gráfico, tabla), `blocks/form/*.ts` (formularios y acciones) y `blocks/variables.ts`. De `panel.ts`: `ui/panel/tools.ts`, `ui/panel/detail.ts`, `ui/panel/connections.ts`.
-> - **Fase 2, i18n:** `src/i18n/es.ts` y `en.ts` con `t(clave, variables)`, idioma elegido con `getLanguage()` de Obsidian y respaldo en inglés.
-> - **Candado:** regla ESLint `max-lines` en `eslint.config.mjs` para que no vuelvan a crecer.
-> - Se hace después de [[Modo seguro para bloques en notas no confiables]], que modifica `base.ts`, y con las demás ramas que toquen estos archivos paradas para evitar conflictos.
+> ### Fase 0 — Convención (rápida, documentada en el ítem)
+> - Árbol objetivo bajo `src/` (p. ej. `blocks/`, `ui/panel/`, `workflows/…`, `lib/`, `api/`, `i18n/`).
+> - Naming: archivos `kebab` o `camel` según lo ya usado en el repo; **una** convención y adherencia al partir.
+> - Límite de líneas acordado (propuesta: **800**) y ESLint `max-lines` (aviso → error).
 >
-> **Pregunta abierta:** ¿el idioma por defecto es español, o sigue el de Obsidian con inglés como respaldo? Propongo seguir el de Obsidian.
+> ### Fase 1 — Reparto sin cambiar comportamiento
+> - Extraer de `base.ts`: `blocks/render/*`, `blocks/form/*`, `blocks/values.ts` (o nombres alineados a la convención).
+> - Extraer de `panel.ts`: `ui/panel/tools.ts`, `detail.ts`, `connections.ts` (o equivalente).
+> - Si cabe en el mismo esfuerzo: recortar `main.ts` / `settings.ts` en módulos claros (sin feature creep).
+> - Tests en verde en cada extracción; commits pequeños.
 >
-> **Pregunta abierta:** ¿qué tamaño máximo por archivo se fija (800 líneas, como sugiere el criterio)?
+> ### Fase 2 — i18n
+> - `src/i18n/es.ts` + `en.ts`, `t(clave)`, idioma vía `getLanguage()` de Obsidian (respaldo en).
+>
+> **Pregunta abierta (cerrar al arrancar fase 0):** ¿800 líneas como tope duro? ¿Default de idioma = locale de Obsidian?
 
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Ningún archivo de `src` supera un tamaño acordado (por ejemplo 800 líneas).
-> - [ ] Los 119 tests siguen pasando.
-> - [ ] La interfaz puede mostrarse en inglés.
-> - [ ] ESLint (`max-lines`) falla en CI si un archivo de `src` supera el límite acordado.
-> - [ ] El comportamiento del panel y de los bloques no cambia tras la fase 1 (mismos tests, y revisión visual a mano).
+> - [ ] Convención de carpetas/naming documentada y aplicada en lo tocado
+> - [ ] Ningún archivo de `src` supera el límite acordado (salvo exclusiones explícitas y mínimas)
+> - [ ] Tests del repo en verde
+> - [ ] Interfaz puede mostrarse en inglés (fase 2)
+> - [ ] ESLint `max-lines` en error en CI
+> - [ ] Comportamiento panel/bloques sin regresiones (tests + humo en Obsidian)
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> <!-- Pasos de implementación, en orden. -->
 >
-> - [ ] Esperar a [[Modo seguro para bloques en notas no confiables]] y acordar una ventana sin otros cambios en `base.ts` y `panel.ts`.
-> - [ ] Fijar el límite de líneas y activar `max-lines` en modo aviso en `eslint.config.mjs`.
-> - [ ] Extraer el bloque de variables y los renders de colecciones de `base.ts`, con tests, uno por commit.
-> - [ ] Extraer formularios y acciones de `base.ts`.
-> - [ ] Partir `panel.ts` por pestañas (herramientas, detalle, conexiones).
-> - [ ] Crear `src/i18n` y mover los textos de `settings.ts`, y después los del resto.
-> - [ ] Pasar `max-lines` a error y comprobar el CI.
+> - [ ] Cerrar fase 0 (límite + árbol + naming)
+> - [ ] `max-lines` en aviso
+> - [ ] Extraer renders/valores de `base.ts`
+> - [ ] Extraer formularios/acciones de `base.ts`
+> - [ ] Partir `panel.ts`
+> - [ ] Ajustar `main` / `settings` si siguen por encima del tope
+> - [ ] i18n es/en
+> - [ ] `max-lines` a error + CI
 
 ## Verificación
 
@@ -75,23 +83,21 @@ cssclasses:
 > - [ ] Tests pasan
 > - [ ] Build OK
 > - [ ] Probado en Obsidian
-> - [ ] Docs / changelog actualizados
+> - [ ] Docs / changelog
 > - [ ] Revisión de seguridad (si aplica)
 
 ## Documentación / Enlaces
 
 > [!note] Enlaces
-> **Depende de:** [[Modo seguro para bloques en notas no confiables]]
+> [[Revisión masiva de documentación]] (pase de docs del vault; complementary)
 >
 > - Obsidian: [guía de plugins](https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines)
 > - ESLint: [`max-lines`](https://eslint.org/docs/latest/rules/max-lines)
-> - [[Desarrollo]]
-> - Relacionadas: las fichas que más tocan estos archivos: [[Modo seguro para bloques en notas no confiables]], [[Registrar un log de ejecuciones en memoria]] y [[Asistente de primera vez y tarjeta de seguridad]].
+> - Relacionadas: [[Modo seguro para bloques en notas no confiables]], [[Registrar un log de ejecuciones en memoria]], [[Asistente de primera vez y tarjeta de seguridad]]
 
 ## Implementación
 
 > [!example]- Rellenar al terminar
-> <!-- Rellenar al terminar. Dejar vacío mientras esté pendiente. -->
 >
 > ### Resumen de lo implementado
 >
