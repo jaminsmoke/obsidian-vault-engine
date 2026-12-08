@@ -23,6 +23,8 @@ import { openInBrowser } from "./lib/open-external";
 import { decryptSecret, encryptSecret } from "./lib/secure";
 import { TOOL_CACHE_SHAPE, compactTool } from "./lib/tool-cache";
 import { executionErrorMessage, isExecutionFailed } from "./blocks/types";
+import { WorkflowCard } from "./workflows/card";
+import { WorkflowController } from "./workflows/controller";
 import { ComposioView, VIEW_TYPE } from "./ui/panel";
 import { ComposioSettingTab } from "./ui/settings";
 
@@ -49,6 +51,7 @@ function sleep(ms: number): Promise<void> {
 export default class ComposioToolsPlugin extends Plugin {
   settings: ComposioSettings;
   client: ComposioClient;
+  workflows: WorkflowController;
   tools: ComposioTool[] = [];
   toolsLoaded = false;
   private toolsAt = 0;
@@ -75,6 +78,7 @@ export default class ComposioToolsPlugin extends Plugin {
       () => this.settings,
       () => this.saveSettings(),
     );
+    this.workflows = new WorkflowController(this);
     await this.loadToolkitsCache();
     await this.loadToolsCache();
 
@@ -84,6 +88,9 @@ export default class ComposioToolsPlugin extends Plugin {
     this.registerMarkdownCodeBlockProcessor("composio", (source, el, ctx) => {
       const child = createComposioBlock(el, this, ctx, source);
       ctx.addChild(child);
+    });
+    this.registerMarkdownCodeBlockProcessor("composio-workflow", (source, el, ctx) => {
+      ctx.addChild(new WorkflowCard(el, this, ctx, source));
     });
 
     this.registerEditorExtension(createInlineEditorExtension(this));
@@ -724,6 +731,7 @@ export default class ComposioToolsPlugin extends Plugin {
   clearBlockCache(): void {
     this.blockCache.clear();
     this.blockValues.clear();
+    this.workflows?.refreshContext();
   }
 
   getBlockValue(key: string): string | undefined {

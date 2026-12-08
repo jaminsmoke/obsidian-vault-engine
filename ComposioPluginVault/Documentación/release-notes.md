@@ -2,6 +2,12 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.0
+
+- **Workflows en el Canvas nativo de Obsidian**. Las conexiones entre tarjetas determinan el recorrido, y cada nodo muestra su estado en la ejecución.
+- **Cinco tipos de nodo**: inicio manual, herramienta de lectura, `for` por elemento, `if` con ramas `sí` y `no`, y `print` con salida en texto, JSON, lista o tabla.
+- **Repositorios sin actividad** es el primer workflow. Consulta todos los repositorios accesibles dentro del límite de paginación, separa los que llevan al menos 30 días sin push y ordena el resultado. El Canvas y el panel Markdown muestran la misma ejecución.
+
 ## 0.4.93
 
 - **Inserción de bloques** desde el panel con ejemplos de la ficha en Windows y plantillas básicas en bóvedas sin catálogo. El selector respeta los tipos incompatibles.

@@ -34,6 +34,7 @@ import {
   type ComposioFormField,
 } from "./types";
 import { errorMessage } from "../lib/errors";
+import { appendDataTable } from "./table";
 import { ConfirmActionModal } from "../ui/modals";
 import type ComposioToolsPlugin from "../main";
 
@@ -696,30 +697,7 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
     if (rows.length === 0) {
       this.valueEl.setText(this.config.empty ?? "Sin resultados.");
     } else {
-      const table = this.valueEl.createEl("table", { cls: "composio-table" });
-      const head = table.createEl("thead").createEl("tr");
-      for (const column of columns) {
-        head.createEl("th", { text: column.label || column.path });
-      }
-      const body = table.createEl("tbody");
-      for (const item of rows) {
-        const tr = body.createEl("tr");
-        for (const column of columns) {
-          const td = tr.createEl("td");
-          const value = getByPath(item, column.path);
-          const text = formatScalar(value, { format: column.format });
-          const href =
-            column.link && this.config.link
-              ? safeHref(renderTemplate(this.config.link, item))
-              : null;
-          if (href) {
-            const link = td.createEl("a", { text, href });
-            link.rel = "noopener";
-          } else {
-            td.setText(text);
-          }
-        }
-      }
+      appendDataTable(this.valueEl, rows, columns, this.config.link);
     }
 
     if (pageSize > 0 && pageCount > 1) {

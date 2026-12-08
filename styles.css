@@ -1151,3 +1151,37 @@
   padding: 0 10px;
   font-size: 12px;
 }
+.composio-workflow-card {
+  display: grid;
+  gap: var(--size-4-2);
+}
+
+.composio-workflow-card h3 {
+  margin: 0;
+  font-size: var(--font-ui-large);
+  overflow-wrap: anywhere;
+}
+
+.composio-workflow-card button {
+  justify-self: start;
+}
+
+.composio-workflow-status,
+.composio-workflow-detail,
+.composio-workflow-footer {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  overflow-wrap: anywhere;
+}
+
+.composio-workflow-payload {
+  max-width: 100%;
+  overflow: auto;
+}
+
+.composio-workflow-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-4-2);
+}
