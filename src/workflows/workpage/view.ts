@@ -19,7 +19,7 @@ export { workpageFileExtensions };
 export const WORKPAGE_VIEW_TYPE = "composio-workpage";
 
 /**
- * Vista mínima de work page: chrome de la herramienta + una tarjeta por workflow.
+ * Vista V1 de work page: header (banner), sections y workflows.
  * El grafo sigue en los `.workflow`; aquí solo se presenta y ejecuta.
  */
 export class WorkpageView extends TextFileView {
@@ -91,6 +91,11 @@ export class WorkpageView extends TextFileView {
     return ctx;
   }
 
+  private bannerUrl(path: string): string | undefined {
+    const file = this.app.vault.getFileByPath(path);
+    return file ? this.app.vault.getResourcePath(file) : undefined;
+  }
+
   private render(): void {
     if (!this.rootEl) return;
     this.clearCards();
@@ -108,16 +113,48 @@ export class WorkpageView extends TextFileView {
     }
 
     const header = this.rootEl.createDiv({ cls: "composio-workpage-header" });
+    if (document.header?.banner) {
+      const url = this.bannerUrl(document.header.banner);
+      if (url) {
+        header.createEl("img", {
+          cls: "composio-workpage-banner",
+          attr: { src: url, alt: "" },
+        });
+      } else {
+        header.createDiv({
+          cls: "composio-workpage-banner-missing",
+          text: `No se encontró la imagen: ${document.header.banner}`,
+        });
+      }
+    }
     header.createEl("p", {
       cls: "composio-workpage-kicker",
       text: "Work page",
     });
     header.createEl("h1", { text: document.title });
-    if (document.description) {
+    const lead = document.header?.subtitle ?? document.description;
+    if (lead) {
+      header.createEl("p", {
+        cls: "composio-workpage-description",
+        text: lead,
+      });
+    }
+    if (document.description && document.header?.subtitle) {
       header.createEl("p", {
         cls: "composio-workpage-description",
         text: document.description,
       });
+    }
+
+    if (document.sections?.length) {
+      const sections = this.rootEl.createDiv({ cls: "composio-workpage-sections" });
+      for (const section of document.sections) {
+        const block = sections.createDiv({ cls: "composio-workpage-section" });
+        block.createEl("h2", { text: section.title });
+        if (section.body) {
+          block.createEl("p", { text: section.body });
+        }
+      }
     }
 
     if (!document.workflows.length) {
@@ -129,6 +166,7 @@ export class WorkpageView extends TextFileView {
     }
 
     const list = this.rootEl.createDiv({ cls: "composio-workpage-workflows" });
+    list.createEl("h2", { text: "Workflows" });
     const ctx = this.panelContext();
     for (const ref of document.workflows) {
       const section = list.createDiv({ cls: "composio-workpage-workflow" });

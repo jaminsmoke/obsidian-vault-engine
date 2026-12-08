@@ -432,6 +432,24 @@
   padding: 1.25rem 1.5rem 2rem;
 }
 
+.composio-workpage-banner {
+  display: block;
+  width: 100%;
+  max-height: 12rem;
+  object-fit: cover;
+  border-radius: 8px;
+  margin: 0 0 1rem;
+}
+
+.composio-workpage-banner-missing {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: var(--background-secondary);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
 .composio-workpage-kicker {
   margin: 0 0 0.25rem;
   font-size: 0.75rem;
@@ -445,8 +463,30 @@
 }
 
 .composio-workpage-description {
-  margin: 0 0 1.25rem;
+  margin: 0 0 1rem;
   color: var(--text-muted);
+}
+
+.composio-workpage-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 0 0 1.5rem;
+}
+
+.composio-workpage-section h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.1rem;
+}
+
+.composio-workpage-section p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.composio-workpage-workflows > h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
 }
 
 .composio-workpage-empty {

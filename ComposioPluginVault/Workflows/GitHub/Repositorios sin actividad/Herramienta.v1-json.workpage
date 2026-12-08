@@ -1,0 +1,32 @@
+{
+	"composioWorkpageVersion": 1,
+	"title": "Repositorios sin actividad",
+	"description": "Gemelo JSON (V1): misma herramienta que Herramienta.v1-md.md. Cabecera, secciones y workflows; el plugin renderiza el protocolo.",
+	"header": {
+		"banner": "Documentación/Desarrollo/images/panel.png",
+		"subtitle": "Herramienta GitHub · preview formato JSON"
+	},
+	"sections": [
+		{
+			"title": "Qué hace",
+			"body": "Consulta los repositorios accesibles, filtra por días sin push y publica la Base cuando usas los valores predeterminados."
+		},
+		{
+			"title": "Cómo usarla",
+			"body": "Ejecuta la primera tarjeta para actualizar la Base (30 días). La segunda usa 90 días y solo muestra el resultado en la página."
+		}
+	],
+	"workflows": [
+		{
+			"workflow": "github.repositorios-sin-actividad",
+			"base": "Resultados.base#Repositorios",
+			"label": "Actualizar desde GitHub"
+		},
+		{
+			"workflow": "github.repositorios-sin-actividad",
+			"with": { "dias": 90 },
+			"output": "repositorios",
+			"label": "Repositorios sin push en 90 días"
+		}
+	]
+}

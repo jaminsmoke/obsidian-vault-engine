@@ -36,6 +36,31 @@ describe("work page formato", () => {
     expect(doc.workflows[1]?.with).toEqual({ dias: 90 });
   });
 
+  test("parsea el gemelo V1 con header y sections", () => {
+    const path = resolve(
+      import.meta.dir,
+      "../ComposioPluginVault/Workflows/GitHub/Repositorios sin actividad/Herramienta.v1-json.workpage",
+    );
+    const doc = parseWorkpageDocument(readFileSync(path, "utf8"));
+    expect(doc.header?.banner).toBe("Documentación/Desarrollo/images/panel.png");
+    expect(doc.header?.subtitle).toContain("JSON");
+    expect(doc.sections).toHaveLength(2);
+    expect(doc.sections?.[0]?.title).toBe("Qué hace");
+    expect(doc.workflows).toHaveLength(2);
+  });
+
+  test("rechaza banner fuera del vault", () => {
+    expect(() =>
+      parseWorkpageDocument(
+        JSON.stringify({
+          title: "x",
+          header: { banner: "https://evil.example/a.png" },
+          workflows: [{ workflow: "a.b" }],
+        }),
+      ),
+    ).toThrow(/ruta relativa/);
+  });
+
   test("round-trip serialize → parse", () => {
     const once = parseWorkpageDocument(readFileSync(examplePath, "utf8"));
     const twice = parseWorkpageDocument(serializeWorkpageDocument(once));

@@ -2,10 +2,15 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.17
+
+- **Work page V1.** El documento `.workpage` admite `header` (banner del vault), `sections` y `workflows`; la vista del plugin los pinta.
+- **Gemelos de comparación:** `Herramienta.v1-json.workpage` y `Herramienta.v1-md.md` (misma herramienta en JSON y Markdown). La elección de formato queda para un ítem posterior.
+
 ## 0.5.16
 
 - **Work page (prototipo).** Nueva extensión `.workpage`: página de herramienta que lista workflows por identificador y reutiliza las tarjetas del panel para ejecutarlos.
-- Ejemplo en `Workflows/GitHub/Repositorios sin actividad/Herramienta.workpage`. El formato JSON es provisional; la ficha sigue abierta para valorar HTML u otra presentación.
+- Ejemplo en `Workflows/GitHub/Repositorios sin actividad/Herramienta.workpage`.
 
 ## 0.5.15
 

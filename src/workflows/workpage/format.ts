@@ -5,6 +5,18 @@ export const WORKPAGE_FILE_EXTENSION = "workpage";
 
 export const WORKPAGE_FORMAT_VERSION = 1;
 
+/** Cabecera de página (V1): título ya va en el documento; aquí banner y subtítulo. */
+export type WorkpageHeader = {
+  banner?: string;
+  subtitle?: string;
+};
+
+/** Sección de contenido de la página (no es un nodo de workflow). */
+export type WorkpageSection = {
+  title: string;
+  body?: string;
+};
+
 /** Referencia a un workflow embebido en la página (como un panel `type: view`). */
 export type WorkpageWorkflowRef = {
   workflow: string;
@@ -17,13 +29,15 @@ export type WorkpageWorkflowRef = {
 };
 
 /**
- * Documento de work page: metadatos de la herramienta + lista ordenada de workflows.
- * No contiene nodos del grafo; esos viven en `.workflow`.
+ * Documento de work page V1: chrome de página + secciones + refs a workflows.
+ * El grafo vive en `.workflow`. Sin TS/JS en el archivo.
  */
 export type WorkpageDocument = {
   composioWorkpageVersion?: number;
   title: string;
   description?: string;
+  header?: WorkpageHeader;
+  sections?: WorkpageSection[];
   workflows: WorkpageWorkflowRef[];
 };
 
@@ -41,6 +55,36 @@ export function workpageFileExtensions(): string[] {
 
 function optionalText(value: unknown): string | undefined {
   return typeof value === "string" && value.trim() ? value.trim() : undefined;
+}
+
+/** Ruta de imagen del vault (sin `..` ni esquemas). */
+function vaultImagePath(value: unknown, label: string): string | undefined {
+  const path = optionalText(value);
+  if (!path) return undefined;
+  if (path.includes("..") || path.includes("://") || path.startsWith("/")) {
+    throw new Error(`${label} debe ser una ruta relativa del vault.`);
+  }
+  return path;
+}
+
+function parseHeader(raw: unknown): WorkpageHeader | undefined {
+  if (raw === undefined) return undefined;
+  if (!isRecord(raw)) throw new Error("header debe ser un objeto.");
+  const banner = vaultImagePath(raw.banner, "header.banner");
+  const subtitle = optionalText(raw.subtitle);
+  if (!banner && !subtitle) return undefined;
+  return { banner, subtitle };
+}
+
+function parseSections(raw: unknown): WorkpageSection[] | undefined {
+  if (raw === undefined) return undefined;
+  if (!Array.isArray(raw)) throw new Error("sections debe ser un array.");
+  return raw.map((item, index) => {
+    if (!isRecord(item)) throw new Error(`sections[${index}] debe ser un objeto.`);
+    const title = optionalText(item.title);
+    if (!title) throw new Error(`sections[${index}] necesita un title.`);
+    return { title, body: optionalText(item.body) };
+  });
 }
 
 function parseWorkflowRef(raw: unknown, index: number): WorkpageWorkflowRef {
@@ -91,6 +135,8 @@ export function parseWorkpageDocument(raw: string): WorkpageDocument {
         : undefined,
     title,
     description: optionalText(data.description),
+    header: parseHeader(data.header),
+    sections: parseSections(data.sections),
     workflows: data.workflows.map((item, index) => parseWorkflowRef(item, index)),
   };
 }
@@ -109,6 +155,8 @@ export function serializeWorkpageDocument(data: WorkpageDocument): string {
         : WORKPAGE_FORMAT_VERSION,
     title: data.title.trim(),
     description: data.description?.trim() || undefined,
+    header: data.header,
+    sections: data.sections,
     workflows: data.workflows,
   };
   return `${JSON.stringify(document, null, "\t")}\n`;
