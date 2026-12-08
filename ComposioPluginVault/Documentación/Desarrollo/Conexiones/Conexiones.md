@@ -8,6 +8,10 @@ tags:
 > [!summary] Apps conectadas y sus tools
 > Cada ficha es un ejemplo completo con una tool real y los [[Marcos]] que la usan. No hay un recetario genérico: el ejemplo vive en su ficha.
 
+## Investigación
+
+- [[OAuth Composio Connect]] — P11: redirect URIs y por qué OAuth Connect no sustituye la Project API key (REST).
+
 ## Conexiones
 
 - [[GitHub]] — usuario, repositorios, revisión, acciones y actividad.

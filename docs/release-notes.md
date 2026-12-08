@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.34
+
+- **OAuth Composio Connect (P11, investigación).** Verificación: registro dinámico admite `obsidian://…` y localhost; el token de Connect no sustituye la Project API key en REST v3.1 (MCP sí). Decisión: no-go de un modo OAuth sobre el cliente actual. Nota en el vault y sonda `scripts/oauth-connect-probe.mjs`.
+
 ## 0.5.33
 
 - **Registro de ejecuciones en memoria (P17).** Buffer circular (200) con tool, origen (panel/bloque/inline/workflow), alias de cuenta y hora; sin args ni resultados. Comando *Ver el registro de ejecuciones* y botón en Ajustes; copiar omite rutas de notas. Se borra al cambiar de cuenta o de clave.
