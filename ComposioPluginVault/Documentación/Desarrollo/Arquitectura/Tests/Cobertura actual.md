@@ -13,10 +13,10 @@ tags:
 ## Resumen
 
 - 124 módulos TypeScript en `src/` (sin contar tests).
-- 45 tests hermanos, 361 casos y 1 625 expectativas.
-- 45 módulos con cobertura directa.
-- 9 módulos con cobertura indirecta conocida.
-- 70 módulos sin test hermano; de ellos, una parte son exentos por DOM/Obsidian/tipos.
+- 52 tests hermanos, 445 casos y 1 791 expectativas.
+- 52 módulos con cobertura directa.
+- 5 módulos con cobertura indirecta conocida.
+- 67 módulos sin test hermano; de ellos, una parte son exentos por DOM/Obsidian/tipos.
 
 ## Cobertura directa
 
@@ -57,11 +57,18 @@ tags:
 | `src/workflows/canvas/format.ts` | `src/workflows/canvas/format.test.ts` |
 | `src/workflows/canvas/rewrite.ts` | `src/workflows/canvas/rewrite.test.ts` |
 | `src/workflows/engine/inputs.ts` | `src/workflows/engine/inputs.test.ts` |
+| `src/workflows/engine/calls.ts` | `src/workflows/engine/calls.test.ts` |
 | `src/workflows/engine/run.ts` | `src/workflows/engine/run.test.ts` |
 | `src/workflows/engine/trace.ts` | `src/workflows/engine/trace.test.ts` |
+| `src/workflows/engine/values.ts` | `src/workflows/engine/values.test.ts` |
+| `src/workflows/nodes/inputs.ts` | `src/workflows/nodes/inputs.test.ts` |
 | `src/workflows/nodes/library.ts` | `src/workflows/nodes/library.test.ts` |
+| `src/workflows/nodes/outputs.ts` | `src/workflows/nodes/outputs.test.ts` |
+| `src/workflows/nodes/parse.ts` | `src/workflows/nodes/parse.test.ts` |
+| `src/workflows/nodes/read-tools.ts` | `src/workflows/nodes/read-tools.test.ts` |
 | `src/workflows/shared/base-ref.ts` | `src/workflows/shared/base-ref.test.ts` |
 | `src/workflows/shared/extensions.ts` | `src/workflows/shared/extensions.test.ts` |
+| `src/workflows/storage/rows.ts` | `src/workflows/storage/rows.test.ts` |
 | `src/workflows/storage/swap.ts` | `src/workflows/storage/swap.test.ts` |
 | `src/workflows/ui/output.ts` | `src/workflows/ui/output.test.ts` |
 | `src/workflows/workpage/format.ts` | `src/workflows/workpage/format.test.ts` |
@@ -77,15 +84,11 @@ tags:
 | `src/payload/path.ts` | `src/payload/collection.test.ts` y tests de `payload/` |
 | `src/workflows/canvas/graph.ts` | tests de `canvas/format`, `canvas/rewrite`, `engine/run`, `engine/inputs`, `engine/trace` y `nodes/library` |
 | `src/workflows/canvas/placement.ts` | `src/workflows/nodes/library.test.ts` |
-| `src/workflows/engine/calls.ts` | `src/workflows/engine/run.test.ts` |
-| `src/workflows/nodes/parse.ts` | tests de `canvas/rewrite` y `engine/inputs` |
-| `src/workflows/nodes/read-tools.ts` | `src/workflows/nodes/library.test.ts` |
-| `src/workflows/storage/rows.ts` | `src/workflows/storage/swap.test.ts` |
 
 ## Sin test hermano
 
 > [!warning] Revisar antes de crear test
-> Esta es la lista exacta de módulos sin `*.test.ts` al lado. No todos son huecos: los de `ui/`, `frames/render/`, `frames/load/` y `frames/form/` dependen de Obsidian o del DOM y están exentos mientras no se extraiga lógica pura. Los módulos de `payload/`, `lib/` y `workflows/shared/` son los candidatos más claros a test hermano.
+> Esta es la lista exacta de módulos sin `*.test.ts` al lado. No todos son huecos: los de `ui/`, `frames/render/`, `frames/load/` y `frames/form/` dependen de Obsidian o del DOM y están exentos mientras no se extraiga lógica pura. Los módulos de `payload/` y `lib/` que quedan son exenciones anotadas.
 
 **`src/`**
 - `main.ts`
@@ -165,13 +168,10 @@ tags:
 - `native.ts`
 
 **`src/workflows/engine/`**
-- `controller.ts`
-- `values.ts`
+- `controller.ts` — depende de `obsidian` y del plugin; revisar en [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de UI y frames|P42]].
 
 **`src/workflows/nodes/`**
-- `inputs.ts`
-- `outputs.ts`
-- `types.ts`
+- `types.ts` — exento: solo tipos.
 
 **`src/workflows/storage/`**
 - `vault.ts`
@@ -196,13 +196,11 @@ tags:
 ## Huecos puros prioritarios
 
 > [!tip] Orden sugerido
-> P39 ya cubrió la base pura (`payload/`, `lib/` y `shared/`). Quedan los módulos con más acoplamiento:
+> P39 cubrió la base pura y P40 el motor y los nodos. Quedan los módulos con más acoplamiento:
 >
-> - `src/workflows/engine/calls.ts`, `controller.ts`, `values.ts`
-> - `src/workflows/nodes/inputs.ts`, `outputs.ts`, `parse.ts`, `read-tools.ts`
 > - `src/workflows/canvas/graph.ts`, `placement.ts`
-> - `src/workflows/storage/rows.ts`
 > - `src/workflows/workspace/package.ts`
+> - `src/workflows/engine/controller.ts`
 > - `src/lib/vault-path.ts` y los adaptadores de Obsidian de P42
 
 ## Plan de cobertura
@@ -211,7 +209,7 @@ tags:
 > El trabajo se hace en cuatro frentes, uno tras otro. Se cierran cuando su release correspondiente esté publicado.
 >
 > - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de payload, lib y shared|P39]] — `payload/`, `lib/` y `workflows/shared/` · **En curso** (tests hechos, pendiente de release).
-> - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura del motor y los nodos|P40]] — `engine/`, `nodes/` y `storage/rows` · Por hacer.
+> - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura del motor y los nodos|P40]] — `engine/`, `nodes/` y `storage/rows` · **En curso** (tests hechos, pendiente de release).
 > - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de Canvas y workspaces|P41]] — `canvas/graph`, `canvas/placement` y `workspace/package` · Por hacer.
 > - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de UI y frames|P42]] — auditoría de `ui/`, `frames/`, `plugin/` y `workflows/ui/` · Por hacer.
 

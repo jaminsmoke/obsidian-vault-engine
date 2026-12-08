@@ -1,5 +1,5 @@
 ---
-estado: Por hacer
+estado: En curso
 prioridad: Alta
 area: Desarrollo
 tipo: Deuda técnica
@@ -55,32 +55,33 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Cada módulo listado tiene su `*.test.ts` hermano o una exención razonada.
-> - [ ] Los casos cubren errores, límites, valores vacíos y datos malformados.
-> - [ ] `controller.ts` no se prueba con mocks de Obsidian si se puede extraer la lógica pura.
-> - [ ] [[Documentación/Desarrollo/Arquitectura/Tests/Cobertura actual|Cobertura actual]] refleja la cobertura directa y las exenciones.
-> - [ ] `bun test`, `bun run build` y `bun run lint` pasan.
-> - [ ] No hay cambios de comportamiento del plugin.
+> - [x] Cada módulo listado tiene su `*.test.ts` hermano o una exención razonada.
+> - [x] Los casos cubren errores, límites, valores vacíos y datos malformados.
+> - [x] `controller.ts` no se prueba con mocks de Obsidian si se puede extraer la lógica pura. → Se aplaza a P42 con motivo.
+> - [x] [[Documentación/Desarrollo/Arquitectura/Tests/Cobertura actual|Cobertura actual]] refleja la cobertura directa y las exenciones.
+> - [x] `bun test`, `bun run build` y `bun run lint` pasan.
+> - [x] No hay cambios de comportamiento del plugin.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [ ] Revisar exports y dependencias de `engine/` y `nodes/`.
-> - [ ] Escribir `src/workflows/engine/values.test.ts` y `calls.test.ts`.
-> - [ ] Decidir la costura de `controller.ts` y escribir su test.
-> - [ ] Escribir `nodes/inputs.test.ts`, `outputs.test.ts`, `parse.test.ts` y `read-tools.test.ts`.
-> - [ ] Escribir `storage/rows.test.ts`.
-> - [ ] Anotar exenciones si alguna parte queda acoplada a Obsidian.
-> - [ ] Actualizar cobertura y verificar.
+> - [x] Revisar exports y dependencias de `engine/` y `nodes/`.
+> - [x] Escribir `src/workflows/engine/values.test.ts` y `calls.test.ts`.
+> - [x] Decidir la costura de `controller.ts`: depende de `obsidian` y del plugin; se revisa en P42.
+> - [x] Escribir `nodes/inputs.test.ts`, `outputs.test.ts`, `parse.test.ts` y `read-tools.test.ts`.
+> - [x] Escribir `storage/rows.test.ts`.
+> - [x] Anotar exenciones (`nodes/types.ts`, `engine/controller.ts`).
+> - [x] Actualizar cobertura y verificar.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Tests nuevos en verde y aislados entre sí.
-> - [ ] Casos de error y límites incluidos, no solo camino feliz.
-> - [ ] Build y lint sin excepciones nuevas.
-> - [ ] Cobertura actualizada.
-> - [ ] Sin cambios funcionales no intencionados.
+> - [x] Tests nuevos en verde y aislados entre sí.
+> - [x] Casos de error y límites incluidos, no solo camino feliz.
+> - [x] Build y lint sin excepciones nuevas.
+> - [x] Cobertura actualizada.
+> - [x] Sin cambios funcionales no intencionados.
+> - [ ] Release publicado (la ficha pasa a `Hecho` al publicar).
 
 ## Documentación / Enlaces
 
@@ -93,5 +94,29 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Implementación
-> <!-- Rellenar al terminar. Dejar vacío mientras esté pendiente. -->
+> [!example]- Implementación 2026-12-08 (pendiente de release)
+>
+> ### Resumen
+> 7 tests hermanos nuevos para el motor, los nodos y la publicación de filas. Sin cambios de comportamiento.
+>
+> ### Tests añadidos
+>
+> | Módulo | Test | Qué fija |
+> | --- | --- | --- |
+> | `engine/calls` | `calls.test.ts` | pila de llamadas, ciclo, profundidad máxima y camino |
+> | `engine/values` | `values.test.ts` | bindings, `{{item}}`/`{{input}}`, condiciones y orden de `print` |
+> | `nodes/inputs` | `inputs.test.ts` | referencias, tipos, opciones, rangos y defaults |
+> | `nodes/outputs` | `outputs.test.ts` | `workflowId`, nombre de salida y columnas Base |
+> | `nodes/parse` | `parse.test.ts` | todos los tipos de nodo, errores y defaults de paginación |
+> | `nodes/read-tools` | `read-tools.test.ts` | etiquetas de solo lectura frente a escritura |
+> | `storage/rows` | `rows.test.ts` | proyección Base, escalares, tope y manifiesto |
+>
+> ### Decisiones
+> - **`engine/controller` aplazado a P42:** importa `obsidian` y `main`; probarlo aquí exigiría mocks que contaminan la suite. La lógica pura que se pueda separar se abordará con el resto de UI/Obsidian.
+> - **`nodes/types` exento:** solo tipos.
+> - **Mensajes exactos:** los tests afirman los textos de error reales de `es.ts` para que un cambio de contrato se note.
+>
+> ### Resultado
+> - 52 archivos de test, 445 casos, 1 791 expectativas.
+> - `bun test`, `bun run build` y `bun run lint` en verde.
+> - Cobertura directa: 52 módulos; indirecta: 5; sin test hermano: 67.
