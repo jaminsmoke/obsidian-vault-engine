@@ -45,6 +45,7 @@ El plugin está instalado en las dos. La key cifrada se copió con la bóveda; f
 
 ## Documentación de desarrollo
 
+- [[Documentación/Desarrollo/Backlog/Backlog.base|Backlog]] — tablero único de trabajo. Cada ítem tiene una nota en `Backlog/Fichas/`; al mover la tarjeta se actualiza su estado.
 - `Documentación/Desarrollo/Bloques/` — tipos de bloque, variables y revisión.
 - `Documentación/Desarrollo/Conexiones/` — apps conectadas; cada una guarda su catálogo por familias.
 - `Documentación/Desarrollo/images/` — capturas usadas en la documentación.

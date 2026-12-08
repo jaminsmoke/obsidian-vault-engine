@@ -1,9 +1,9 @@
 filters:
   and:
-    - 'note.composio_workflow == "github.repositorios-sin-actividad"'
-    - 'note.composio_salida == "repositorios"'
-    - 'note.composio_registro == "fila"'
-    - 'file.folder.endsWith("/_datos/repositorios/actual")'
+    - note.composio_workflow == "github.repositorios-sin-actividad"
+    - note.composio_salida == "repositorios"
+    - note.composio_registro == "fila"
+    - file.folder.endsWith("/_datos/repositorios/actual")
 formulas:
   repositorio_link: link(note.enlace, note.repositorio)
 properties:
@@ -30,7 +30,7 @@ views:
     name: Archivados
     filters:
       and:
-        - 'note.archivado == true'
+        - note.archivado == true
     order:
       - formula.repositorio_link
       - ultimo_push
