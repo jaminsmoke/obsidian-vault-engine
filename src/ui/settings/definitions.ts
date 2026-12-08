@@ -45,7 +45,7 @@ export function getSettingDefinitions(this: ComposioSettingTab): SettingDefiniti
       heading: t("settings.groupConnection"),
       items: [
         {
-          name: "Project API key",
+          name: t("settings.projectKeyName"),
           desc: keyDesc(
             hasProjectKey
               ? t("settings.keyDescSaved", { hint: scopedKeySettingsHint() })

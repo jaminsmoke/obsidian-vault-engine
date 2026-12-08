@@ -106,15 +106,15 @@ export async function copyDiagnostic(this: ComposioSettingTab): Promise<void> {
   const yes = t("block.yes");
   const no = t("block.no");
   const lines = [
-    `Composio Tools ${this.plugin.manifest.version}`,
-    `Base URL: ${settings.baseUrl}`,
-    `Project API key: ${settings.projectApiKey ? yes : no}`,
+    t("diag.header", { version: this.plugin.manifest.version }),
+    t("diag.baseUrl", { url: settings.baseUrl }),
+    t("diag.projectKey", { value: settings.projectApiKey ? yes : no }),
     t("diag.store", {
       value: secrets ? t("settings.secretStorage") : encryptionBackendLabel(strength),
     }),
     t("diag.legacy", { value: strength }),
-    `User ID: ${settings.userId}`,
-    `Toolkits: ${settings.toolkits || t("diag.all")}`,
+    t("diag.userId", { value: settings.userId }),
+    t("diag.toolkits", { value: settings.toolkits || t("diag.all") }),
     t("diag.tools", { count: this.plugin.tools.length }),
     t("diag.session", { value: settings.sessionId ? yes : no }),
   ];

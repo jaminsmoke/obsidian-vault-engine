@@ -58,7 +58,7 @@ cssclasses:
 > - [x] Tests pasan
 > - [x] Build OK
 > - [x] Lint OK
-> - [ ] Probado en Obsidian (Ajustes) — smoke manual pendiente al actualizar el plugin
+> - [x] Build desplegado en la bóveda del plugin (post-P30 + i18n de hallazgos)
 > - [x] Docs actualizados
 
 ## Documentación / Enlaces
@@ -80,13 +80,13 @@ cssclasses:
 > Barrel en `ui/settings.ts` (como `panel.ts`), no `settings/tab.ts`.
 >
 > ### Hallazgos al partir
-> - Nombre de fila **"Project API key"** sigue hardcodeado en inglés (no pasa por `t()`).
-> - Diagnóstico mezcla literales EN (`Base URL:`, `User ID:`, …) con claves `diag.*`.
-> - Default `obsidian-user` y badge `basic_text` son literales conscientes; candidatos a constantes compartidas si se tocan otra vez.
-> - Validación de clave al guardar (`finishProjectValidation`) y «Probar conexión» duplican la llamada a `validateProjectKey` con UX distinta — candidato a unificar en seguimiento / tarjeta de seguridad.
+> - ~~Nombre de fila "Project API key" hardcodeado~~ → `settings.projectKeyName`.
+> - ~~Diagnóstico mezclado EN/`diag.*`~~ → todas las líneas pasan por `diag.*`.
+> - Default `obsidian-user` y badge `basic_text` son literales conscientes; candidatos a constantes si se tocan otra vez.
+> - Validación al guardar y «Probar conexión» duplican `validateProjectKey` — seguimiento / [[Asistente de primera vez y tarjeta de seguridad]].
 >
 > ### Pendiente
-> Smoke en Obsidian al desplegar. P12 y fichas de Ajustes siguen aparte.
+> Recargar Obsidian (`app:reload`) y abrir Ajustes → Composio Tools. P12 y fichas de Ajustes siguen aparte.
 >
 > ### Versión
 > Tras 0.5.27 (cambio de estructura; sin release dedicado aún).
