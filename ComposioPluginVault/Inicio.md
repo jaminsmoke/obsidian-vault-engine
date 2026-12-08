@@ -115,7 +115,8 @@ args:
 ## Paneles
 
 - [[Issues de GitHub]] — ver y crear issues del repositorio.
-- [[Paneles/Repositorios sin actividad.md|Repositorios sin actividad]] — panel de resultados del [[Workspaces/GitHub/Repositorios sin actividad/Flujo.workflow|workflow de GitHub]].
+- [[Workspaces/Ejemplo/Flujo.workflow|Workspace Ejemplo]] — paquete mínimo (`workspace.json` + workflow).
+- [[Paneles/Repositorios sin actividad.md|Panel legado]] — referencia de `type: view` (el demo de GitHub se retiró).
 
 ## Documentación
 

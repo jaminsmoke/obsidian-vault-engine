@@ -16,9 +16,9 @@ import {
   workspaceTreeLabel,
 } from "../src/workflows/workspace/format";
 
-const reposManifest = resolve(
+const ejemploManifest = resolve(
   import.meta.dir,
-  "../ComposioPluginVault/Workspaces/GitHub/Repositorios sin actividad/workspace.json",
+  "../ComposioPluginVault/Workspaces/Ejemplo/workspace.json",
 );
 
 describe("workspace formato", () => {
@@ -31,12 +31,12 @@ describe("workspace formato", () => {
   });
 
   test("discrimina family vs workspace por profundidad y manifiesto", () => {
-    const manifests = new Set(["Workspaces/GitHub/Repositorios sin actividad"]);
+    const manifests = new Set(["Workspaces/GitHub/demo"]);
     const has = (folder: string) => manifests.has(folder);
 
     expect(isFamilyFolder("Workspaces/GitHub", has)).toBe(true);
     expect(isWorkspaceFolder("Workspaces/GitHub", has)).toBe(false);
-    expect(isWorkspaceFolder("Workspaces/GitHub/Repositorios sin actividad", has)).toBe(true);
+    expect(isWorkspaceFolder("Workspaces/GitHub/demo", has)).toBe(true);
     expect(isWorkspaceFolder("Workspaces/solo", has)).toBe(false);
 
     manifests.add("Workspaces/solo");
@@ -44,11 +44,8 @@ describe("workspace formato", () => {
     expect(isFamilyFolder("Workspaces/solo", has)).toBe(false);
 
     expect(
-      workspaceFolderForFile(
-        "Workspaces/GitHub/Repositorios sin actividad/Flujo.workflow",
-        has,
-      ),
-    ).toBe("Workspaces/GitHub/Repositorios sin actividad");
+      workspaceFolderForFile("Workspaces/GitHub/demo/Flujo.workflow", has),
+    ).toBe("Workspaces/GitHub/demo");
     expect(workspaceFolderForFile("Workspaces/GitHub/Flujo.workflow", has)).toBeUndefined();
   });
 
@@ -58,14 +55,13 @@ describe("workspace formato", () => {
     expect(isWorkspaceFolder("Workspaces/GitHub/hijo", has)).toBe(false);
   });
 
-  test("parsea el manifiesto del ejemplo migrado", () => {
-    const doc = parseWorkspaceManifest(readFileSync(reposManifest, "utf8"));
+  test("parsea el manifiesto del ejemplo mínimo", () => {
+    const doc = parseWorkspaceManifest(readFileSync(ejemploManifest, "utf8"));
     expect(doc.composioWorkspaceVersion).toBe(WORKSPACE_FORMAT_VERSION);
-    expect(doc.id).toBe("github.repositorios-sin-actividad");
-    expect(doc.family).toBe("GitHub");
+    expect(doc.id).toBe("ejemplo.minimo");
+    expect(doc.title).toBe("Ejemplo");
     expect(doc.workflow).toBe("Flujo.workflow");
-    expect(doc.workpage).toBe("Herramienta.workpage");
-    expect(doc.base).toBe("Resultados.base");
+    expect(doc.family).toBeUndefined();
     expect(parseWorkspaceManifest(serializeWorkspaceManifest(doc))).toEqual(doc);
   });
 
@@ -86,20 +82,15 @@ describe("workspace formato", () => {
     expect(workspaceTreeLabel("family")).toBe("family");
     expect(workspaceTreeLabel("workspace")).toBe("workspace");
 
-    const manifests = new Set(["Workspaces/GitHub/Repositorios sin actividad"]);
+    const manifests = new Set(["Workspaces/Ejemplo"]);
     const has = (folder: string) => manifests.has(folder);
     expect(classifyWorkspaceFolder("Workspaces", has)).toBe("root");
+    expect(classifyWorkspaceFolder("Workspaces/Ejemplo", has)).toBe("workspace");
     expect(classifyWorkspaceFolder("Workspaces/GitHub", has)).toBe("family");
-    expect(classifyWorkspaceFolder("Workspaces/GitHub/Repositorios sin actividad", has)).toBe("workspace");
     expect(classifyWorkspaceFolder("Paneles", has)).toBeUndefined();
 
     expect(isLooseUnderWorkspaces("Workspaces/nota.md", has)).toBe(true);
     expect(isLooseUnderWorkspaces("Workspaces/GitHub/readme.md", has)).toBe(true);
-    expect(
-      isLooseUnderWorkspaces(
-        "Workspaces/GitHub/Repositorios sin actividad/Flujo.workflow",
-        has,
-      ),
-    ).toBe(false);
+    expect(isLooseUnderWorkspaces("Workspaces/Ejemplo/Flujo.workflow", has)).toBe(false);
   });
 });

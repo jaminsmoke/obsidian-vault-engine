@@ -17,7 +17,7 @@ import { readWorkflowGraph, type WorkflowGraph } from "../src/workflows/canvas/g
 
 const workflowPath = resolve(
   import.meta.dir,
-  "../ComposioPluginVault/Workspaces/GitHub/Repositorios sin actividad/Flujo.workflow",
+  "fixtures/workflows/repositorios-sin-actividad.workflow",
 );
 
 const nativeCanvasPath = resolve(
@@ -159,30 +159,22 @@ describe("parse/serialize .workflow", () => {
     expect(edgeKeys(graph)).toEqual(["inicio>next>salida"]);
   });
 
-  test("los workflows migrados viven como .workflow y el Canvas nativo de docs no", () => {
+  test("el workspace de ejemplo en la bóveda es .workflow y el Canvas nativo de docs no", () => {
     const toPosix = (path: string) => path.split("\\").join("/");
     const workflowFiles = walk(workflowsRoot).filter((path) => path.endsWith(".workflow"));
     const canvasInWorkflows = walk(workflowsRoot).filter((path) => path.endsWith(".canvas"));
     expect(canvasInWorkflows).toEqual([]);
-    expect(workflowFiles.map(toPosix).sort()).toEqual([
-      toPosix(resolve(workflowsRoot, "GitHub/Archivados/Flujo.workflow")),
-      toPosix(resolve(workflowsRoot, "GitHub/Repositorios sin actividad/Flujo.workflow")),
-    ].sort());
-
-    const ids = new Set<string>();
-    for (const path of workflowFiles) {
-      const doc = parseWorkflowDocument(readFileSync(path, "utf8"));
-      const graph = readWorkflowGraph(doc, Bun.YAML.parse);
-      expect(graph.nodes.has("inicio")).toBe(true);
-      for (const node of graph.nodes.values()) {
-        if (node.type === "start" && typeof node.workflow === "string") {
-          ids.add(node.workflow);
-        }
-      }
-    }
-    expect([...ids].sort()).toEqual([
-      "github.repositorios-archivados",
-      "github.repositorios-sin-actividad",
+    expect(workflowFiles.map(toPosix)).toEqual([
+      toPosix(resolve(workflowsRoot, "Ejemplo/Flujo.workflow")),
     ]);
+
+    expect(workflowFiles).toHaveLength(1);
+    const only = workflowFiles[0];
+    if (!only) throw new Error("sin Flujo.workflow de ejemplo");
+    const doc = parseWorkflowDocument(readFileSync(only, "utf8"));
+    const graph = readWorkflowGraph(doc, Bun.YAML.parse);
+    expect(graph.nodes.has("inicio")).toBe(true);
+    const start = graph.nodes.get("inicio");
+    expect(start?.type === "start" ? start.workflow : undefined).toBe("ejemplo.minimo");
   });
 });

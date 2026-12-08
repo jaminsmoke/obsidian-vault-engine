@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.22
+
+- **Workspace de ejemplo mínimo.** Se retiran los demos de GitHub bajo `Workspaces/`; queda `Workspaces/Ejemplo/` (`workspace.json` + `Flujo.workflow`). La UX de activación en Ajustes y «+» en el árbol sigue en backlog.
+
 ## 0.5.21
 
 - **Etiqueta `workspace` en carpetas de paquete.** Se detecta el `workspace.json` recorriendo el árbol de `Workspaces/` y se repinta el explorador al expandir carpetas, para que cada workspace muestre su badge (además de `workspaces` y `family`).

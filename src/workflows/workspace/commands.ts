@@ -73,7 +73,7 @@ class CreateWorkspaceModal extends Modal {
       .setName("Nombre")
       .setDesc("Título de la carpeta del workspace.")
       .addText((text) => {
-        text.setPlaceholder("Repositorios sin actividad");
+        text.setPlaceholder("Ejemplo");
         text.onChange((value) => { this.titleValue = value; });
         text.inputEl.addEventListener("keydown", (event) => {
           if (event.key === "Enter") void this.submit();

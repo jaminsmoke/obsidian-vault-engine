@@ -31,11 +31,11 @@ describe("isTrustedNotePath", () => {
   test("acepta notas bajo una carpeta de confianza (sin importar mayúsculas)", () => {
     const settings = {
       modoSeguro: true,
-      carpetasConfiables: ["Paneles", "Workspaces/GitHub"],
+      carpetasConfiables: ["Paneles", "Workspaces"],
     };
     expect(isTrustedNotePath("Paneles/Inicio.md", settings)).toBe(true);
     expect(isTrustedNotePath("paneles/sub/nota.md", settings)).toBe(true);
-    expect(isTrustedNotePath("Workspaces/GitHub/Archivados.md", settings)).toBe(true);
+    expect(isTrustedNotePath("Workspaces/Ejemplo/nota.md", settings)).toBe(true);
     expect(isTrustedNotePath("Documentación/Seguridad.md", settings)).toBe(false);
   });
 
