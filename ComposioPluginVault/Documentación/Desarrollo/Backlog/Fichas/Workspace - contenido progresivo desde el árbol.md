@@ -95,7 +95,7 @@ cssclasses:
 > Sin chooser aún; `.base` nativo aplazado a la publicación.
 >
 > ### Pendiente / seguimiento
-> Verificar en Obsidian tras actualizar; chooser work page/Base si hace falta.
+> Work page desde el «+»: [[Workspace - crear work page desde el árbol]].
 >
 > ### Fecha de cierre y versión
 > 2026-12-08 · 0.5.24

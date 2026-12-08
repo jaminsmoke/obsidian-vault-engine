@@ -21,7 +21,7 @@ cssclasses:
 # Work page: página de herramienta con workflows
 
 > [!note] Cierre 2026-12-08
-> Contenedor mínimo entregado (`.workpage` + vista + ejemplo). Formato JSON vs Markdown: **dual** ([[Work page - elementos de página insertables]], 0.5.18). Presentación V1 en [[Work page V1 - bloques de presentación]]. Siguiente: [[Workspace - paquete de herramienta]].
+> Contenedor mínimo entregado (`.workpage` + vista + ejemplo). Formato JSON vs Markdown: **dual** ([[Work page - elementos de página insertables]], 0.5.18). Presentación V1 en [[Work page V1 - bloques de presentación]]. Alta desde el árbol del workspace: [[Workspace - crear work page desde el árbol]].
 
 ## Contexto / Problema
 
