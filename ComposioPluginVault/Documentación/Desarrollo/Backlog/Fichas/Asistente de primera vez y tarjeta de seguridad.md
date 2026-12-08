@@ -10,6 +10,7 @@ depende_de:
   - "[[Probar la API key al guardarla]]"
   - "[[Detectar el cifrado débil de Linux (basic_text)]]"
   - "[[Soportar claves de proyecto con permisos acotados]]"
+  - "[[Validar la URL base y el enlace de conexión]]"
 propuesta: P8
 origen: Revisión seguridad Composio 2026-12-08
 cssclasses:
@@ -82,7 +83,7 @@ cssclasses:
 ## Documentación / Enlaces
 
 > [!note] Enlaces
-> **Depende de:** [[Probar la API key al guardarla]], [[Detectar el cifrado débil de Linux (basic_text)]], [[Soportar claves de proyecto con permisos acotados]]
+> **Depende de:** [[Probar la API key al guardarla]], [[Detectar el cifrado débil de Linux (basic_text)]], [[Soportar claves de proyecto con permisos acotados]] y [[Validar la URL base y el enlace de conexión]] (la tarjeta muestra su estado).
 >
 > - Composio: [primeros pasos y tipos de clave](https://docs.composio.dev/reference/authenticating-to-composio)
 > - Obsidian: [`Modal`](https://docs.obsidian.md/Reference/TypeScript+API/Modal) y [`Setting`](https://docs.obsidian.md/Reference/TypeScript+API/Setting)

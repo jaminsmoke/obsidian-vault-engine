@@ -6,7 +6,8 @@ tipo: Seguridad
 esfuerzo: M
 orden: 90
 creado: 2026-12-08
-depende_de: []
+depende_de:
+  - "[[Rehacer o quitar la Organization API key]]"
 propuesta: P3
 origen: Revisión seguridad Composio 2026-12-08
 cssclasses:
@@ -48,7 +49,9 @@ cssclasses:
 >
 > **Pregunta abierta:** ¿el nombre del secreto es fijo o elegible por el usuario con el selector nativo de Obsidian? Un nombre elegible permitiría reutilizar un mismo secreto entre plugins o vaults, pero es más fácil equivocarse. Propongo fijo por defecto y elegible desde un ajuste avanzado.
 >
-> **Pregunta abierta:** ¿migramos también la Organization API key o primero se decide [[Rehacer o quitar la Organization API key]]? Si se decide quitarla, migrarla sería trabajo perdido.
+> **Pregunta abierta:** ¿migramos también la Organization API key o primero se decide [[Rehacer o quitar la Organization API key]]? Si se decide quitarla, migrarla sería trabajo perdido. Por eso esta ficha depende de P6: primero se decide si la clave de organización se queda.
+>
+> **Decisión (2026-12-08):** esta migración absorbe [[Detectar el cifrado débil de Linux (basic_text)]]. SecretStorage no usa `safeStorage`, así que el aviso de `basic_text` deja de aplicar; P9 solo se haría como parche si la migración se retrasa.
 
 ## Criterios de aceptación
 
@@ -87,6 +90,8 @@ cssclasses:
 ## Documentación / Enlaces
 
 > [!note] Enlaces
+> **Depende de:** [[Rehacer o quitar la Organization API key]] (decide si la clave de organización se queda antes de migrarla).
+>
 > - [Store secrets](https://docs.obsidian.md/Plugins/Guides/Store+secrets)
 > - [App.secretStorage](https://docs.obsidian.md/Reference/TypeScript+API/App/secretStorage)
 >

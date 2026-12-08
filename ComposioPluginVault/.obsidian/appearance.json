@@ -3,5 +3,8 @@
   "accentColor": "#8b5cf6",
   "baseFontSize": 16,
   "showRibbon": true,
-  "nativeMenus": true
+  "nativeMenus": true,
+  "enabledCssSnippets": [
+    "backlog"
+  ]
 }

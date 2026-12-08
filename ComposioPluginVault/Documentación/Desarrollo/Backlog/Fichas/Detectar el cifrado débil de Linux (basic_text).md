@@ -1,5 +1,5 @@
 ---
-estado: Por hacer
+estado: Bloqueado
 prioridad: Media
 area: Seguridad
 tipo: Seguridad
@@ -19,6 +19,8 @@ cssclasses:
 
 > [!info] Situación actual
 > El plugin decide si hay cifrado con `isEncryptionAvailable()` de `safeStorage` (`src/lib/secure.ts:7-31`) y muestra el distintivo «Claves cifradas» (`src/ui/settings.ts:64`, `:254-257`).
+>
+> **Decisión (2026-12-08):** queda bloqueada porque [[Migrar el almacén de claves a SecretStorage de Obsidian]] absorbe este caso: SecretStorage no depende de `safeStorage`. Solo se haría como parche si la migración se retrasa.
 >
 > **Hoy en el código**
 > - `isEncryptionAvailable()` devuelve lo que diga `safeStorage` (`src/lib/secure.ts:29`). Nunca se consulta `getSelectedStorageBackend()`.
