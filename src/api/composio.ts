@@ -36,6 +36,17 @@ export interface ComposioSettings {
   sessionVersion: number;
   allowWriteActions: boolean;
   blockCacheTtl: number;
+  /**
+   * Si está activo, los bloques de lectura fuera de `carpetasConfiables`
+   * no llaman a Composio hasta pulsar «Cargar».
+   */
+  modoSeguro: boolean;
+  /** Rutas de carpeta (desde la raíz del vault) donde sí se autoejecuta. */
+  carpetasConfiables: string[];
+  /** Permite que un bloque de escritura use `confirm: false`. */
+  permitirConfirmFalse: boolean;
+  /** Hosts https/http autorizados para `format: image` con modo seguro. */
+  dominiosImagenPermitidos: string[];
 }
 
 export interface ComposioExecutionResult {

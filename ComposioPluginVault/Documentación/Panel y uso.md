@@ -83,6 +83,8 @@ El desplegable respeta la ficha de la tool: primero los bloques **recomendados**
 
 El bloque insertado incluye la cuenta elegida en `account`. Al preparar una nota para compartir, quita ese campo y usa datos de ejemplo. Cuando vayas a ejecutar un ejemplo, reemplaza los valores `RECURSO_EJEMPLO_…` y los correos de `example.com` por los de tu entorno de prueba. Si tienes varias cuentas y preparas el bloque a mano, indica la cuenta con su alias o ID.
 
+Con el **modo seguro** activo (Ajustes), fuera de las carpetas de confianza los bloques de lectura y el código inline muestran «Cargar» en lugar de consultar Composio al abrir la nota. Detalle en [[Seguridad]].
+
 ![[panel-grupos.png|380]]
 
 ## Estado actual

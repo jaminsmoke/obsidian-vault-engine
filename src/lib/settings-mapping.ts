@@ -1,4 +1,5 @@
 import { asText } from "../blocks/helpers";
+import { parseImageHosts, parseTrustedFolders } from "./safe-mode";
 
 export type SettingsLike = {
   baseUrl: string;
@@ -10,6 +11,10 @@ export type SettingsLike = {
   allowWriteActions: boolean;
   blockCacheTtl: number;
   projectApiKey: string;
+  modoSeguro: boolean;
+  carpetasConfiables: string[];
+  permitirConfirmFalse: boolean;
+  dominiosImagenPermitidos: string[];
 };
 
 export type ProjectLike = { id: string; name: string };
@@ -94,6 +99,10 @@ export function applyBaseUrl(settings: SettingsLike, texto: string): void {
 /** Valor inicial de un control; las claves nunca se devuelven. */
 export function readControlValue(settings: SettingsLike, key: string): unknown {
   if (key === "projectApiKey") return "";
+  if (key === "carpetasConfiables") return settings.carpetasConfiables.join(", ");
+  if (key === "dominiosImagenPermitidos") {
+    return settings.dominiosImagenPermitidos.join(", ");
+  }
   return (settings as unknown as Record<string, unknown>)[key];
 }
 
@@ -136,6 +145,18 @@ export function applyControlValue(
       return { persist: true };
     case "allowWriteActions":
       settings.allowWriteActions = Boolean(value);
+      return { persist: true };
+    case "modoSeguro":
+      settings.modoSeguro = Boolean(value);
+      return { persist: true };
+    case "permitirConfirmFalse":
+      settings.permitirConfirmFalse = Boolean(value);
+      return { persist: true };
+    case "carpetasConfiables":
+      settings.carpetasConfiables = parseTrustedFolders(asText(value));
+      return { persist: true };
+    case "dominiosImagenPermitidos":
+      settings.dominiosImagenPermitidos = parseImageHosts(asText(value));
       return { persist: true };
     case "blockCacheTtl": {
       const raw = asText(value).trim();

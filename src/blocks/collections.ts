@@ -22,6 +22,9 @@ export class CollectionsBlock extends BaseComposioBlock {
       return;
     }
 
+    const load = (force: boolean): void => {
+      void this.loadList(force);
+    };
     this.createRefreshButton(
       header,
       this.config.type === "table"
@@ -31,14 +34,17 @@ export class CollectionsBlock extends BaseComposioBlock {
           : this.config.type === "timeline"
             ? "Refrescar cronología"
             : "Refrescar lista",
-      () => {
-        void this.loadList(true);
-      },
+      () => load(true),
     );
     this.createValueStatus(plain);
+    if (!this.autoLoadAllowed()) {
+      this.renderManualLoadGate(() => {
+        load(true);
+        this.scheduleRefresh(() => load(true));
+      });
+      return;
+    }
     await this.loadList(false);
-    this.scheduleRefresh(() => {
-      void this.loadList(true);
-    });
+    this.scheduleRefresh(() => load(true));
   }
 }

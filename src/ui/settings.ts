@@ -229,6 +229,34 @@ export class ComposioSettingTab extends PluginSettingTab {
             control: { type: "toggle", key: "allowWriteActions" },
           },
           {
+            name: "Modo seguro",
+            desc: "Fuera de las carpetas de confianza, los bloques de lectura y el código inline no llaman a Composio hasta pulsar «Cargar». También bloquea imágenes de hosts no permitidos.",
+            control: { type: "toggle", key: "modoSeguro" },
+          },
+          {
+            name: "Carpetas de confianza",
+            desc: "Rutas desde la raíz del vault (separadas por comas). Solo se configuran aquí; una nota no puede declararse confiable a sí misma.",
+            control: {
+              type: "text",
+              key: "carpetasConfiables",
+              placeholder: "Paneles, Workflows",
+            },
+          },
+          {
+            name: "Permitir confirm: false en notas",
+            desc: "Por defecto se ignora `confirm: false` en bloques de escritura. Actívalo solo si confías en el contenido de tus notas.",
+            control: { type: "toggle", key: "permitirConfirmFalse" },
+          },
+          {
+            name: "Dominios de imagen permitidos",
+            desc: "Hosts https/http autorizados para `format: image` con el modo seguro activo (por ejemplo github.com). También se pueden añadir desde el marcador del bloque.",
+            control: {
+              type: "text",
+              key: "dominiosImagenPermitidos",
+              placeholder: "github.com, avatars.githubusercontent.com",
+            },
+          },
+          {
             name: "Refresco de valores de bloque",
             desc: "Segundos que un bloque value reutiliza el dato antes de refrescarlo. 0 = siempre.",
             control: { type: "number", key: "blockCacheTtl", min: 0, step: 1 },

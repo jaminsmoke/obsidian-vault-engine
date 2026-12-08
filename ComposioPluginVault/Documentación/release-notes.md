@@ -2,6 +2,13 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.13
+
+- **Modo seguro de bloques.** Ajuste que, fuera de las carpetas de confianza, no ejecuta lecturas de bloques `composio` ni del código inline hasta pulsar «Cargar».
+- **Carpetas de confianza** solo desde Ajustes (rutas del vault); una nota no puede declararse confiable a sí misma. Instalaciones nuevas lo activan; al migrar queda desactivado.
+- **`confirm: false` ignorado** en escritura salvo el ajuste global «Permitir confirm: false en notas».
+- **Imágenes externas** (`format: image`): con modo seguro, marcador por host hasta permitir el dominio en Ajustes o desde el propio bloque.
+
 ## 0.5.12
 
 - **Cifrado débil en Linux (`basic_text`).** Se consulta `safeStorage.getSelectedStorageBackend()`; en Linux, `basic_text` muestra el distintivo ámbar «Cifrado débil» (y el aviso en «Almacén de las claves»). Windows/macOS siguen como cifrado legado fuerte. Un backend desconocido es aviso suave, no error.

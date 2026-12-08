@@ -34,6 +34,7 @@ import {
   type ComposioFormField,
 } from "./types";
 import { errorMessage } from "../lib/errors";
+import { isTrustedNotePath, shouldConfirmWriteAction } from "../lib/safe-mode";
 import { appendDataTable } from "./table";
 import { ConfirmActionModal } from "../ui/modals";
 import type ComposioToolsPlugin from "../main";
@@ -117,6 +118,38 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
       const seconds = Math.max(30, Number(interval[1]));
       this.registerInterval(window.setInterval(callback, seconds * 1000));
     }
+  }
+
+  /** Lecturas automáticas solo en carpetas de confianza (o con modo seguro off). */
+  protected autoLoadAllowed(): boolean {
+    return isTrustedNotePath(this.ctx.sourcePath, this.plugin.settings);
+  }
+
+  /** Marcador «Cargar» cuando el modo seguro bloquea la autoejecución. */
+  protected renderManualLoadGate(onLoad: () => void): void {
+    if (!this.valueEl) return;
+    this.valueEl.empty();
+    this.valueEl.removeClass("composio-block-error");
+    const gate = this.valueEl.createDiv({ cls: "composio-safe-gate" });
+    gate.createDiv({
+      text: "Modo seguro: esta nota no está en una carpeta de confianza. Pulsa para consultar Composio.",
+      cls: "composio-safe-gate-text",
+    });
+    const button = gate.createEl("button", { text: "Cargar", cls: "mod-cta" });
+    button.onclick = () => onLoad();
+    if (this.statusEl) this.statusEl.setText("Pendiente de carga manual");
+  }
+
+  protected mountBlockImage(
+    parent: HTMLElement,
+    src: string,
+    alt: string,
+    size?: { width?: number; height?: number },
+  ): void {
+    this.plugin.mountExternalImage(parent, src, alt, "composio-image", {
+      width: size?.width != null ? String(size.width) : undefined,
+      height: size?.height != null ? String(size.height) : undefined,
+    });
   }
   protected async getTool(slug = this.config.tool): Promise<ComposioTool> {
     if (!slug) throw new Error("Falta `tool`.");
@@ -379,12 +412,7 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
       if (format === "image") {
         const src = safeHref(prop.hrefPath ? getByPath(data, prop.hrefPath) : raw);
         if (src) {
-          const img = valueEl.createEl("img", { cls: "composio-image" });
-          img.src = src;
-          img.alt = prop.label || text;
-          img.loading = "lazy";
-          img.decoding = "async";
-          img.referrerPolicy = "no-referrer";
+          this.mountBlockImage(valueEl, src, prop.label || text);
         } else {
           valueEl.setText(display);
         }
@@ -798,19 +826,12 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
         this.config.hrefPath ? getByPath(data, this.config.hrefPath) : raw,
       );
       if (src) {
-        const img = this.valueEl.createEl("img", { cls: "composio-image" });
-        img.src = src;
-        img.alt = this.config.label || asText(raw);
-        img.loading = "lazy";
-        img.decoding = "async";
-        img.referrerPolicy = "no-referrer";
         const width = Number(this.config.imageWidth);
         const height = Number(this.config.imageHeight);
-        const props: Record<string, string> = {};
-        if (Number.isFinite(width) && width > 0) props.width = `${width}px`;
-        if (Number.isFinite(height) && height > 0) props.height = `${height}px`;
-        if (Object.keys(props).length > 0) props.maxHeight = "none";
-        img.setCssProps(props);
+        this.mountBlockImage(this.valueEl, src, this.config.label || asText(raw), {
+          width: Number.isFinite(width) && width > 0 ? width : undefined,
+          height: Number.isFinite(height) && height > 0 ? height : undefined,
+        });
       } else {
         this.valueEl.setText(display);
       }
@@ -1296,7 +1317,10 @@ export abstract class BaseComposioBlock extends MarkdownRenderChild {
       unknown
     >;
     const write = isWriteTool(tool);
-    if (write && config.confirm !== false) {
+    if (
+      write &&
+      shouldConfirmWriteAction(config.confirm, this.plugin.settings.permitirConfirmFalse)
+    ) {
       new ConfirmActionModal(
         this.plugin.app,
         config.label || tool.name || tool.slug,

@@ -31,6 +31,30 @@
   color: var(--text-error);
   font-size: 0.9em;
 }
+.composio-safe-gate {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 0;
+}
+.composio-safe-gate-text {
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.composio-inline-safe-gate {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  flex-wrap: wrap;
+}
+.composio-inline-safe-gate button {
+  font-size: 12px;
+  padding: 2px 8px;
+}
 .composio-block {
   border: 1px solid var(--background-modifier-border);
   border-radius: 8px;

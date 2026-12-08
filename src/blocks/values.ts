@@ -14,14 +14,20 @@ export class ValuesBlock extends BaseComposioBlock {
     }
 
     if (this.config.type === "fields") {
-      this.createRefreshButton(header, "Refrescar valores", () => {
-        void this.loadFields(true);
-      });
+      const load = (force: boolean): void => {
+        void this.loadFields(force);
+      };
+      this.createRefreshButton(header, "Refrescar valores", () => load(true));
       this.createValueStatus(plain);
+      if (!this.autoLoadAllowed()) {
+        this.renderManualLoadGate(() => {
+          load(true);
+          this.scheduleRefresh(() => load(true));
+        });
+        return;
+      }
       await this.loadFields(false);
-      this.scheduleRefresh(() => {
-        void this.loadFields(true);
-      });
+      this.scheduleRefresh(() => load(true));
       return;
     }
 
@@ -33,13 +39,19 @@ export class ValuesBlock extends BaseComposioBlock {
       return;
     }
 
-    this.createRefreshButton(header, "Refrescar valor", () => {
-      void this.loadValue(true);
-    });
+    const load = (force: boolean): void => {
+      void this.loadValue(force);
+    };
+    this.createRefreshButton(header, "Refrescar valor", () => load(true));
     this.createValueStatus(plain);
+    if (!this.autoLoadAllowed()) {
+      this.renderManualLoadGate(() => {
+        load(true);
+        this.scheduleRefresh(() => load(true));
+      });
+      return;
+    }
     await this.loadValue(false);
-    this.scheduleRefresh(() => {
-      void this.loadValue(true);
-    });
+    this.scheduleRefresh(() => load(true));
   }
 }

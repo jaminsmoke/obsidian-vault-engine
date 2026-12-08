@@ -17,6 +17,10 @@ const baseSettings = (): SettingsLike => ({
   allowWriteActions: false,
   blockCacheTtl: 60,
   projectApiKey: "ak_secreta",
+  modoSeguro: false,
+  carpetasConfiables: ["Paneles"],
+  permitirConfirmFalse: false,
+  dominiosImagenPermitidos: [],
 });
 
 describe("readControlValue", () => {
@@ -123,6 +127,23 @@ describe("applyControlValue", () => {
     expect(settings.allowWriteActions).toBe(true);
     applyControlValue(settings, "allowWriteActions", false);
     expect(settings.allowWriteActions).toBe(false);
+  });
+
+  test("guarda el modo seguro y las carpetas/hosts desde texto", () => {
+    const settings = baseSettings();
+    expect(applyControlValue(settings, "modoSeguro", true)).toEqual({ persist: true });
+    expect(settings.modoSeguro).toBe(true);
+    expect(applyControlValue(settings, "carpetasConfiables", " Paneles, Workflows ")).toEqual({
+      persist: true,
+    });
+    expect(settings.carpetasConfiables).toEqual(["Paneles", "Workflows"]);
+    expect(readControlValue(settings, "carpetasConfiables")).toBe("Paneles, Workflows");
+    expect(applyControlValue(settings, "permitirConfirmFalse", true)).toEqual({ persist: true });
+    expect(settings.permitirConfirmFalse).toBe(true);
+    expect(
+      applyControlValue(settings, "dominiosImagenPermitidos", "github.com, Example.com"),
+    ).toEqual({ persist: true });
+    expect(settings.dominiosImagenPermitidos).toEqual(["github.com", "example.com"]);
   });
 
   test("acepta un TTL válido y rechaza vacío, negativo o no numérico", () => {

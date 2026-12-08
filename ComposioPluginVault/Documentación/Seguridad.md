@@ -47,6 +47,15 @@ Los permisos se eligen al crear la clave y no se pueden editar después. Si falt
 - El permiso global de escritura estará desactivado por defecto.
 - Con el permiso desactivado, la sesión de ejecución de Composio bloquea las tools con `createHint`, `updateHint` o `destructiveHint`: la barrera no depende solo de la interfaz.
 - «Toolkits permitidos» limita la sesión de ejecución en el servidor; la pestaña Conexiones sigue usando una sesión sin límites para listar todas las apps.
+- `confirm: false` en un bloque de escritura se ignora salvo que actives «Permitir confirm: false en notas» en Ajustes.
+
+## Modo seguro de bloques
+
+- Con **Modo seguro** activo, los bloques `composio` y el código inline fuera de las **carpetas de confianza** no llaman a Composio hasta pulsar «Cargar».
+- Las carpetas de confianza solo se configuran en Ajustes (rutas desde la raíz del vault); el YAML de una nota no puede ampliarlas.
+- Las instalaciones nuevas activan el modo seguro; al actualizar un vault existente se deja desactivado para no romper paneles actuales.
+- Con el modo seguro, `format: image` no carga hosts externos hasta permitirlos en Ajustes o desde el marcador del bloque.
+- Los paneles `composio-workflow` siguen siendo solo manuales (botón Ejecutar).
 
 ## MCP y certificado
 

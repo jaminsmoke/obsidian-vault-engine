@@ -28,6 +28,12 @@ import {
   writeSecret,
   type SecretStore,
 } from "./lib/secrets";
+import {
+  canLoadExternalImage,
+  imageHostFromUrl,
+  isTrustedNotePath,
+  parseImageHosts,
+} from "./lib/safe-mode";
 import { TOOL_CACHE_SHAPE, compactTool } from "./lib/tool-cache";
 import { executionErrorMessage, isExecutionFailed } from "./blocks/types";
 import { registerWorkflowCommands } from "./workflows/canvas/commands";
@@ -56,6 +62,10 @@ const DEFAULT_SETTINGS: ComposioSettings = {
   sessionVersion: 1,
   allowWriteActions: false,
   blockCacheTtl: 60,
+  modoSeguro: false,
+  carpetasConfiables: [],
+  permitirConfirmFalse: false,
+  dominiosImagenPermitidos: [],
 };
 
 function sleep(ms: number): Promise<void> {
@@ -111,7 +121,7 @@ export default class ComposioToolsPlugin extends Plugin {
 
     this.registerEditorExtension(createInlineEditorExtension(this));
 
-    this.registerMarkdownPostProcessor((element) => {
+    this.registerMarkdownPostProcessor((element, ctx) => {
       const processInline = (): void => {
         for (const code of Array.from(element.querySelectorAll("code"))) {
           if (code.closest("pre")) continue;
@@ -121,7 +131,7 @@ export default class ComposioToolsPlugin extends Plugin {
           if (!/^composio:\s*\S+=/.test(source)) continue;
           const span = createSpan({ cls: "composio-inline", text: "…" });
           code.replaceWith(span);
-          void this.renderInline(span, source);
+          void this.renderInline(span, source, ctx.sourcePath);
         }
       };
       processInline();
@@ -199,13 +209,35 @@ export default class ComposioToolsPlugin extends Plugin {
   }
 
   /** Variante `composio:` en código inline; solo lecturas, con `args.*` literales. */
-  async renderInline(el: HTMLElement, source: string): Promise<void> {
+  async renderInline(
+    el: HTMLElement,
+    source: string,
+    sourcePath = "",
+  ): Promise<void> {
     const config = this.parseInlineConfig(source);
     if (!config.tool) {
       el.setText("Falta tool= en el bloque inline.");
       el.addClass("composio-inline-error");
       return;
     }
+    if (!isTrustedNotePath(sourcePath, this.settings)) {
+      el.empty();
+      el.removeClass("composio-inline-error");
+      const gate = el.createSpan({ cls: "composio-safe-gate composio-inline-safe-gate" });
+      gate.createSpan({ text: "Modo seguro · " });
+      const button = gate.createEl("button", { text: "Cargar", cls: "mod-cta" });
+      button.onclick = () => {
+        void this.renderInlineLoaded(el, config);
+      };
+      return;
+    }
+    await this.renderInlineLoaded(el, config);
+  }
+
+  private async renderInlineLoaded(
+    el: HTMLElement,
+    config: Record<string, string>,
+  ): Promise<void> {
     try {
       let tool = this.tools.find((item) => item.slug === config.tool);
       if (!tool) {
@@ -229,22 +261,16 @@ export default class ComposioToolsPlugin extends Plugin {
         const src = safeHref(getByPath(data, config.path));
         if (!src) throw new Error("La ruta no contiene una URL de imagen.");
         el.empty();
-        const img = el.createEl("img", { cls: "composio-inline-image" });
-        img.src = src;
-        img.alt = tool.name || tool.slug;
-        img.loading = "lazy";
-        img.referrerPolicy = "no-referrer";
-        const props: Record<string, string> = {};
-        const width = Number(config.width);
-        const height = Number(config.height);
-        if (Number.isFinite(width) && width > 0) props.width = `${width}px`;
-        if (Number.isFinite(height) && height > 0) props.height = `${height}px`;
-        if (Object.keys(props).length > 0) props.maxHeight = "none";
-        img.setCssProps(props);
+        this.mountExternalImage(el, src, tool.name || tool.slug, "composio-inline-image", {
+          width: config.width,
+          height: config.height,
+        });
         return;
       }
 
       const raw = config.path ? getByPath(data, config.path) : data;
+      el.empty();
+      el.removeClass("composio-inline-error");
       el.setText(
         formatScalar(raw, {
           format: config.format,
@@ -254,9 +280,67 @@ export default class ComposioToolsPlugin extends Plugin {
         }),
       );
     } catch (error) {
+      el.empty();
       el.setText(errorMessage(error));
       el.addClass("composio-inline-error");
     }
+  }
+
+  /** Añade un host a la lista blanca de imágenes externas. */
+  async allowImageHost(host: string): Promise<void> {
+    const parsed = parseImageHosts(host);
+    if (parsed.length === 0) return;
+    const next = [...this.settings.dominiosImagenPermitidos];
+    for (const item of parsed) {
+      if (!next.some((existing) => existing.toLowerCase() === item)) next.push(item);
+    }
+    this.settings.dominiosImagenPermitidos = next;
+    await this.saveSettings();
+  }
+
+  /**
+   * Monta una imagen externa o un marcador si el modo seguro no permite el host.
+   */
+  mountExternalImage(
+    parent: HTMLElement,
+    src: string,
+    alt: string,
+    cssClass: string,
+    size?: { width?: string; height?: string },
+  ): void {
+    if (canLoadExternalImage(src, this.settings)) {
+      const img = parent.createEl("img", { cls: cssClass });
+      img.src = src;
+      img.alt = alt;
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.referrerPolicy = "no-referrer";
+      const props: Record<string, string> = {};
+      const width = Number(size?.width);
+      const height = Number(size?.height);
+      if (Number.isFinite(width) && width > 0) props.width = `${width}px`;
+      if (Number.isFinite(height) && height > 0) props.height = `${height}px`;
+      if (Object.keys(props).length > 0) props.maxHeight = "none";
+      if (Object.keys(props).length > 0) img.setCssProps(props);
+      return;
+    }
+    const host = imageHostFromUrl(src) ?? "desconocido";
+    const gate = parent.createDiv({ cls: "composio-safe-gate" });
+    gate.createDiv({
+      text: `Imagen de «${host}» bloqueada por el modo seguro.`,
+      cls: "composio-safe-gate-text",
+    });
+    const button = gate.createEl("button", {
+      text: `Permitir ${host}`,
+      cls: "mod-cta",
+    });
+    button.onclick = () => {
+      void (async () => {
+        await this.allowImageHost(host);
+        parent.empty();
+        this.mountExternalImage(parent, src, alt, cssClass, size);
+      })();
+    };
   }
 
   async activateView(): Promise<void> {
@@ -667,6 +751,18 @@ export default class ComposioToolsPlugin extends Plugin {
       typeof data?.sessionVersion === "number" ? data.sessionVersion : 1;
     this.settings.keyRevision =
       typeof data?.keyRevision === "number" ? data.keyRevision : 0;
+    // Modo seguro: activo en vaults nuevos; al migrar se deja desactivado.
+    if (data == null) this.settings.modoSeguro = true;
+    else if (typeof data.modoSeguro !== "boolean") this.settings.modoSeguro = false;
+    if (!Array.isArray(this.settings.carpetasConfiables)) {
+      this.settings.carpetasConfiables = [];
+    }
+    if (!Array.isArray(this.settings.dominiosImagenPermitidos)) {
+      this.settings.dominiosImagenPermitidos = [];
+    }
+    if (typeof this.settings.permitirConfirmFalse !== "boolean") {
+      this.settings.permitirConfirmFalse = false;
+    }
     this.settings.projectApiKey = "";
     this.settings.orgApiKey = "";
 
