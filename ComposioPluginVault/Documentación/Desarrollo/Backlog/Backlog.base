@@ -1,0 +1,139 @@
+filters:
+  and:
+    - file.inFolder("Documentación/Desarrollo/Backlog/Fichas")
+    - file.ext == "md"
+formulas:
+  prioridad_orden: if(prioridad == "Alta", 1, if(prioridad == "Media", 2, if(prioridad == "Baja", 3, 9)))
+  estado_chip: if(estado == "Por hacer", "⏳ Por hacer", if(estado == "En curso", "🚧 En curso", if(estado == "Bloqueado", "⛔ Bloqueado", if(estado == "Hecho", "✅ Hecho", estado))))
+  prioridad_chip: if(prioridad == "Alta", "🔴 Alta", if(prioridad == "Media", "🟠 Media", if(prioridad == "Baja", "🟢 Baja", prioridad)))
+  esfuerzo_chip: if(esfuerzo == "S", "⚡ S", if(esfuerzo == "M", "🔨 M", if(esfuerzo == "L", "🏗️ L", esfuerzo)))
+  tipo_chip: if(tipo == "Mejora", "✨ Mejora", if(tipo == "Bug", "🐞 Bug", if(tipo == "Seguridad", "🛡️ Seguridad", if(tipo == "Investigación", "🔬 Investigación", if(tipo == "Deuda técnica", "🧱 Deuda técnica", tipo)))))
+  area_chip: if(area == "Seguridad", "🔐 Seguridad", if(area == "Ajustes", "⚙️ Ajustes", if(area == "Workflows", "🔀 Workflows", if(area == "Bloques", "🧩 Bloques", if(area == "Panel", "🖥️ Panel", if(area == "Desarrollo", "🛠️ Desarrollo", if(area == "Documentación", "📚 Documentación", area)))))))
+properties:
+  file.name:
+    displayName: Ítem
+  note.estado:
+    displayName: Estado (valor)
+  note.prioridad:
+    displayName: Prioridad (valor)
+  note.area:
+    displayName: Área (valor)
+  note.tipo:
+    displayName: Tipo (valor)
+  note.esfuerzo:
+    displayName: Esfuerzo (valor)
+  note.orden:
+    displayName: Orden
+  note.creado:
+    displayName: Creado
+  note.depende_de:
+    displayName: Depende de
+  note.propuesta:
+    displayName: Propuesta
+  note.origen:
+    displayName: Origen
+  formula.prioridad_orden:
+    displayName: Prioridad (nº)
+  formula.estado_chip:
+    displayName: Estado
+  formula.prioridad_chip:
+    displayName: Prioridad
+  formula.esfuerzo_chip:
+    displayName: Esfuerzo
+  formula.tipo_chip:
+    displayName: Tipo
+  formula.area_chip:
+    displayName: Área
+views:
+  - type: kanban
+    name: Kanban
+    groupBy:
+      property: estado
+      direction: ASC
+    groupOrder:
+      - Por hacer
+      - En curso
+      - Bloqueado
+      - Hecho
+    order:
+      - file.name
+      - formula.prioridad_chip
+      - formula.area_chip
+      - formula.tipo_chip
+      - formula.esfuerzo_chip
+    sort:
+      - property: formula.prioridad_orden
+        direction: ASC
+      - property: orden
+        direction: ASC
+  - type: table
+    name: Tabla
+    order:
+      - file.name
+      - formula.estado_chip
+      - formula.prioridad_chip
+      - formula.area_chip
+      - formula.tipo_chip
+      - formula.esfuerzo_chip
+      - orden
+      - depende_de
+      - creado
+      - propuesta
+      - origen
+    sort:
+      - property: formula.prioridad_orden
+        direction: ASC
+      - property: orden
+        direction: ASC
+  - type: table
+    name: Seguridad
+    filters:
+      and:
+        - area == "Seguridad"
+    order:
+      - file.name
+      - formula.estado_chip
+      - formula.prioridad_chip
+      - formula.tipo_chip
+      - formula.esfuerzo_chip
+      - orden
+    sort:
+      - property: formula.prioridad_orden
+        direction: ASC
+      - property: orden
+        direction: ASC
+  - type: table
+    name: Rápidas (S)
+    filters:
+      and:
+        - esfuerzo == "S"
+        - estado != "Hecho"
+    order:
+      - file.name
+      - formula.estado_chip
+      - formula.prioridad_chip
+      - formula.area_chip
+      - formula.tipo_chip
+      - orden
+    sort:
+      - property: formula.prioridad_orden
+        direction: ASC
+      - property: orden
+        direction: ASC
+  - type: table
+    name: Por área
+    groupBy:
+      property: area
+      direction: ASC
+    order:
+      - file.name
+      - formula.estado_chip
+      - formula.prioridad_chip
+      - formula.tipo_chip
+      - formula.esfuerzo_chip
+      - orden
+    sort:
+      - property: formula.prioridad_orden
+        direction: ASC
+      - property: orden
+        direction: ASC

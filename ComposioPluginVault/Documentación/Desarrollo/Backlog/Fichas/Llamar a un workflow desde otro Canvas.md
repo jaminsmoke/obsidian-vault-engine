@@ -1,0 +1,121 @@
+---
+estado: Por hacer
+prioridad: Alta
+area: Workflows
+tipo: Mejora
+esfuerzo: M
+orden: 20
+creado: 2026-12-08
+depende_de:
+  - "[[Parametrizar workflows desde las notas]]"
+propuesta:
+origen: Backlog inicial
+cssclasses:
+  - backlog
+---
+
+# Llamar a un workflow desde otro Canvas
+
+## Contexto / Problema
+
+> [!info] Situación actual
+> Añadir un nodo **Llamar workflow**. El nodo selecciona el flujo por su identificador, le pasa entradas con nombre y entrega la salida elegida a las tarjetas que siguen.
+>
+> **Hoy en el código**
+> - No existe un nodo de llamada: los tipos son `start`, `tool`, `for`, `if`, `print` y `return` (`src/workflows/nodes/types.ts:29`, `nodes/library.ts:22-47`, `nodes/parse.ts:32-94`).
+> - `readWorkflowGraph` lee un solo Canvas, rechaza más de 64 nodos y comprueba ciclos dentro de ese Canvas (`canvas/graph.ts:44-92`). Los ciclos entre Canvas no se contemplan.
+> - `locateWorkflow(vault, id, start)` ya encuentra un Canvas por el `workflow` de su nodo `start`, solo dentro de `Workflows/` (`canvas/locator.ts:7-40`), pero hoy solo lo usan los paneles (`ui/card.ts:65`).
+> - El límite de 50 consultas es una variable local de cada `runWorkflow` (`engine/run.ts:38-43`), así que un workflow llamado tendría su propio límite.
+> - Las salidas con nombre salen de los nodos `return` (`run.ts:115-119`) y `runWorkflow` devuelve el mapa `results`. El controlador publica la Base de la salida que la declare y exige que haya una sola (`engine/controller.ts:94-101`).
+> - Cada herramienta se comprueba como de solo lectura antes de ejecutarse (`controller.ts:83-85`, `nodes/read-tools.ts`).
+
+## Por qué importa
+
+> [!warning] Impacto
+> Sin llamadas, cada flujo vuelve a copiar la misma consulta (por ejemplo «listar repositorios») y cualquier arreglo hay que repetirlo en cada Canvas. Con un nodo de llamada se componen flujos pequeños, probados por separado, sin salir del Canvas nativo. Es el paso natural tras [[Parametrizar workflows desde las notas]]: sin entradas con nombre, llamar a otro flujo no tendría sentido.
+
+## Propuesta
+
+> [!tip] Qué haremos
+> **Diseño propuesto**
+> - **Nodo `call`** (familia Lógica, icono `workflow`) en `nodes/library.ts`, con tipo `CallNode` en `nodes/types.ts` y parseo en `nodes/parse.ts`:
+>   ```yaml
+>   type: call
+>   id: contar
+>   label: Repositorios sin actividad
+>   workflow: github.repositorios-sin-actividad
+>   with: { dias: 60 }
+>   output: repositorios
+>   ```
+>   `with` y `output` usan las entradas y salidas con nombre de [[Parametrizar workflows desde las notas]]. La salida elegida sale por el puerto `next`. Si recibe una lista de elementos (por ejemplo después de un `for`), llama una vez por elemento, igual que hace `tool` (`run.ts:74-78`).
+> - **Ejecución.** `WorkflowRuntime` (`run.ts:16-20`) gana un `call(workflowId, params)` que implementa el controlador: `locateWorkflow` → `readWorkflowGraph` → `runWorkflow` recursivo con los mismos `execute` y `assertScope` (`controller.ts:60-92`). Cada herramienta del flujo llamado sigue pasando por `isWorkflowReadTool`, así que una llamada nunca amplía lo que el workflow puede hacer.
+> - **Presupuesto compartido.** El contador `requests` se convierte en un objeto `{ used, max }` que se pasa al subflujo (`run.ts:38-43`): el total entre flujo principal y llamados sigue siendo 50.
+> - **Ciclos.** Antes de la primera consulta se recorre el grafo de llamadas entre Canvas y se falla con la ruta completa: «Llamada circular: a → b → a». Se añade un límite de profundidad (propuesta: 3).
+> - **Fallos.** El error del nodo que falló dentro del subflujo sube con su camino: «contar › consulta: …», para mostrarlo en la tarjeta `call` y ver en qué nodo ocurrió (`WorkflowNodeState.error`, `run.ts:11-14`).
+> - **Publicación.** Un flujo llamado no publica su Base: solo la publica el flujo raíz. Así se mantiene la regla de una Base por ejecución (`controller.ts:94-101`).
+> - **Ejemplo de prueba.** Canvas que llama a [[Repositorios sin actividad]], pasa los resultados por un `if archived == true` y muestra el recuento en el pie de la tabla (`ui/output.ts:63`). No hay nodo de recuento y no se propone crear uno.
+>
+> **Pregunta abierta:** ¿el nodo `call` puede cambiar la cuenta (`account`) de las herramientas del flujo llamado? Hoy cada nodo `tool` fija su `account` (`nodes/types.ts:9`). Propongo que no: el flujo llamado usa sus propias cuentas, para que llamar a un workflow no redirija sus lecturas a otra cuenta sin que se vea.
+>
+> **Pregunta abierta:** ¿un flujo llamado puede publicar su propia Base cuando se llama desde otro? Propongo que no (lo indicado arriba). La alternativa es publicar siempre y relajar la regla de una Base por ejecución.
+
+## Criterios de aceptación
+
+> [!todo] Hecho cuando…
+> - [ ] Probar un Canvas que llame a [[Workflows/GitHub/Repositorios sin actividad/Flujo.canvas|Repositorios sin actividad]] y cuente los repositorios archivados de la lista recibida.
+> - [ ] Señalar las llamadas circulares, por ejemplo A → B → A, antes de repetir la ejecución.
+> - [ ] Compartir el límite de consultas entre el flujo principal y los llamados. Si falla un subworkflow, mostrar en qué nodo ocurrió el fallo.
+> - [ ] El nodo `call` aparece en la paleta «Añadir nodo de workflow», se crea con un id único y el motor lo reconoce (`test/workflow-nodes.test.ts`, caso de la paleta).
+> - [ ] Un flujo no puede pasar de 50 consultas en total entre el flujo principal y los llamados.
+> - [ ] Una cadena A → B → A, o una profundidad mayor que el límite, se rechaza antes de la primera consulta con el camino completo en el mensaje.
+> - [ ] Las herramientas de un flujo llamado siguen exigiendo la etiqueta explícita de solo lectura.
+> - [ ] Un flujo llamado no publica Base; solo lo hace el flujo raíz (o lo que se decida en la pregunta abierta).
+> - [ ] Pruebas en `test/workflows.test.ts`: llamada correcta con parámetros, ciclo, presupuesto compartido y fallo anidado.
+
+## Plan / Tareas
+
+> [!abstract] Pasos
+> <!-- Pasos de implementación, en orden. -->
+>
+> - [ ] Esperar a [[Parametrizar workflows desde las notas]] (entradas con nombre y validación en `engine/inputs.ts`).
+> - [ ] Añadir `CallNode` en `nodes/types.ts`, `nodes/parse.ts` y `nodes/library.ts` (título, icono, tamaño, `createNodeText`, `nodeDetail` en `ui/appearance.ts:28-38`).
+> - [ ] Refactorizar el contador de consultas de `runWorkflow` a un presupuesto compartido (`engine/run.ts:38-43`).
+> - [ ] Añadir `call` a `WorkflowRuntime` y al caso `call` de `visit` (`run.ts:60-130`), con soporte para entrada en lista.
+> - [ ] Implementar `call` en `WorkflowController`: localizar, leer el grafo, comprobar ciclos y profundidad antes de ejecutar y ejecutar el subflujo con el mismo `assertScope`.
+> - [ ] Construir el mensaje de error anidado y mostrarlo en la tarjeta (`ui/card.ts`).
+> - [ ] Crear un Canvas de ejemplo en `Workflows/GitHub/` que use `call` y sus pruebas.
+> - [ ] Documentar el nodo en `Workflows en Canvas`.
+
+## Verificación
+
+> [!success] Antes de cerrar
+> - [ ] Tests pasan
+> - [ ] Build OK
+> - [ ] Probado en Obsidian
+> - [ ] Docs / changelog actualizados
+> - [ ] Revisión de seguridad (si aplica)
+
+## Documentación / Enlaces
+
+> [!note] Enlaces
+> **Depende de:** [[Parametrizar workflows desde las notas]]
+>
+> - [[Workflows en Canvas]]
+> - [[Repositorios sin actividad]]
+> - JSON Canvas: <https://jsoncanvas.org/spec/1.0/>
+> - Relacionada: [[Inspeccionar nodos y ejecuciones]] (mostraría la traza de un flujo llamado).
+
+## Implementación
+
+> [!example]- Rellenar al terminar
+> <!-- Rellenar al terminar. Dejar vacío mientras esté pendiente. -->
+>
+> ### Resumen de lo implementado
+>
+> ### Archivos / commits / PR
+>
+> ### Decisiones y desviaciones
+>
+> ### Pendiente / seguimiento
+>
+> ### Fecha de cierre y versión

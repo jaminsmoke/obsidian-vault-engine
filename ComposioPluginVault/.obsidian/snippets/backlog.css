@@ -1,0 +1,66 @@
+/* Backlog de Composio Tools — estilos de las fichas
+   Se aplica solo a notas con `cssclasses: [backlog]` en el frontmatter.
+   Actívalo en Ajustes > Apariencia > Fragmentos CSS.
+   Usa variables del tema: funciona en claro y oscuro.
+   Convención de colores: ver Backlog/Leyenda.md */
+
+/* --- Callouts por sección (un color fijo por tipo de sección) --- */
+.backlog .callout[data-callout="info"]     { --callout-color: var(--color-blue-rgb);   }  /* Contexto / Problema */
+.backlog .callout[data-callout="warning"]  { --callout-color: var(--color-orange-rgb); }  /* Por qué importa */
+.backlog .callout[data-callout="tip"]      { --callout-color: var(--color-cyan-rgb);   }  /* Propuesta */
+.backlog .callout[data-callout="todo"]     { --callout-color: var(--color-purple-rgb); }  /* Criterios de aceptación */
+.backlog .callout[data-callout="abstract"] { --callout-color: var(--color-yellow-rgb); }  /* Plan / Tareas */
+.backlog .callout[data-callout="success"]  { --callout-color: var(--color-green-rgb);  }  /* Verificación */
+.backlog .callout[data-callout="note"]     { --callout-color: var(--color-base-60-rgb, 128, 128, 128); }  /* Documentación / Enlaces */
+.backlog .callout[data-callout="example"]  { --callout-color: var(--color-pink-rgb);   }  /* Implementación */
+
+.backlog .callout {
+  --callout-radius: var(--radius-m);
+  margin-block: 0.4em 1.2em;
+}
+.backlog .callout .callout-title { font-weight: var(--font-semibold); }
+.backlog .callout .callout-content > :first-child { margin-top: 0; }
+.backlog .callout .callout-content > :last-child  { margin-bottom: 0; }
+
+/* Subtítulos de "Implementación" dentro del callout: discretos */
+.backlog .callout[data-callout="example"] h3 {
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0.8em 0 0.2em;
+}
+
+/* --- Encabezados de sección: una línea fina de separación --- */
+.backlog .markdown-preview-view h2,
+.backlog .markdown-rendered h2 {
+  font-size: var(--font-ui-large);
+  border-bottom: 1px solid var(--background-modifier-border);
+  padding-bottom: 0.15em;
+  margin-top: 1.4em;
+}
+
+/* --- Panel de propiedades: un acento de color por propiedad ---
+   (Obsidian no expone el valor como atributo, así que el color va por
+   propiedad, no por valor; los colores por valor los dan los emojis de
+   las fórmulas de Backlog.base.) */
+.backlog .metadata-property[data-property-key="estado"]     { --prop-accent: var(--color-blue-rgb);   }
+.backlog .metadata-property[data-property-key="prioridad"]  { --prop-accent: var(--color-red-rgb);    }
+.backlog .metadata-property[data-property-key="area"]       { --prop-accent: var(--color-cyan-rgb);   }
+.backlog .metadata-property[data-property-key="tipo"]       { --prop-accent: var(--color-purple-rgb); }
+.backlog .metadata-property[data-property-key="esfuerzo"]   { --prop-accent: var(--color-yellow-rgb); }
+.backlog .metadata-property[data-property-key="orden"],
+.backlog .metadata-property[data-property-key="creado"],
+.backlog .metadata-property[data-property-key="depende_de"],
+.backlog .metadata-property[data-property-key="propuesta"],
+.backlog .metadata-property[data-property-key="origen"]     { --prop-accent: var(--color-base-50-rgb, 128, 128, 128); }
+
+.backlog .metadata-property[data-property-key] {
+  border-left: 3px solid rgba(var(--prop-accent, 128, 128, 128), 0.75);
+  padding-left: var(--size-4-2);
+  border-radius: var(--radius-s);
+}
+.backlog .metadata-property[data-property-key="estado"]    .metadata-input-longtext,
+.backlog .metadata-property[data-property-key="prioridad"] .metadata-input-longtext {
+  font-weight: var(--font-semibold);
+}
