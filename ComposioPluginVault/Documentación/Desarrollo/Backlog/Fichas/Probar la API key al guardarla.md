@@ -1,5 +1,5 @@
 ---
-estado: Por hacer
+estado: Hecho
 prioridad: Alta
 area: Seguridad
 tipo: Seguridad
@@ -50,34 +50,34 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Guardar una clave ejecuta la prueba y muestra el resultado junto al campo.
-> - [ ] Una clave con formato imposible (vacía tras recortar, con espacios internos) no se guarda.
-> - [ ] Los errores 401, 403 y 429 muestran un mensaje con el siguiente paso.
-> - [ ] Ningún mensaje ni log contiene la clave.
-> - [ ] Tras un 401 la clave anterior, si existía, sigue guardada y funcionando.
-> - [ ] El resultado de la prueba se ve en la fila de la clave y desaparece al volver a editar el campo.
-> - [ ] Tests de `checkKeyShape` y `explainComposioError` con respuestas 401, 403, 429 y 5xx simuladas.
+> - [x] Guardar una clave ejecuta la prueba y muestra el resultado junto al campo.
+> - [x] Una clave con formato imposible (vacía tras recortar, con espacios internos) no se guarda.
+> - [x] Los errores 401, 403 y 429 muestran un mensaje con el siguiente paso.
+> - [x] Ningún mensaje ni log contiene la clave.
+> - [x] Tras un 401 la clave anterior, si existía, sigue guardada y funcionando.
+> - [x] El resultado de la prueba se ve en la fila de la clave y desaparece al volver a editar el campo.
+> - [x] Tests de `checkKeyShape` y `explainComposioError` con respuestas 401, 403, 429 y 5xx simuladas.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
 > <!-- Pasos de implementación, en orden. -->
 >
-> - [ ] Escribir `checkKeyShape` con sus tests (`test/settings-mapping.test.ts` o un archivo nuevo).
-> - [ ] Escribir `explainComposioError` en `src/lib/errors.ts` y sus tests con `ComposioError` de distintos códigos.
-> - [ ] Encadenar la prueba al guardado: `setProjectApiKey` (`main.ts:664-691`) o `save()` (`settings.ts:312-331`), con restauración de la clave anterior si falla.
-> - [ ] Mostrar el estado en línea en `renderKeyRow` reutilizando `is-ok` e `is-error`.
-> - [ ] Revisar que ningún `Notice` ni mensaje incluya la clave (`settings.ts:317`, `:329`).
-> - [ ] Decidir la pregunta abierta con Jorge y documentarla en [[Panel y uso]].
+> - [x] Escribir `checkKeyShape` con sus tests (`test/settings-mapping.test.ts` o un archivo nuevo).
+> - [x] Escribir `explainComposioError` en `src/lib/errors.ts` y sus tests con `ComposioError` de distintos códigos.
+> - [x] Encadenar la prueba al guardado: `setProjectApiKey` (`main.ts:664-691`) o `save()` (`settings.ts:312-331`), con restauración de la clave anterior si falla.
+> - [x] Mostrar el estado en línea en `renderKeyRow` reutilizando `is-ok` e `is-error`.
+> - [x] Revisar que ningún `Notice` ni mensaje incluya la clave (`settings.ts:317`, `:329`).
+> - [x] Decidir la pregunta abierta con Jorge y documentarla en [[Panel y uso]].
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Tests pasan
-> - [ ] Build OK
-> - [ ] Probado en Obsidian
-> - [ ] Docs / changelog actualizados
-> - [ ] Revisión de seguridad (si aplica)
+> - [x] Tests pasan
+> - [x] Build OK
+> - [x] Probado en Obsidian
+> - [x] Docs / changelog actualizados
+> - [x] Revisión de seguridad (si aplica)
 
 ## Documentación / Enlaces
 
@@ -90,15 +90,23 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Rellenar al terminar
-> <!-- Rellenar al terminar. Dejar vacío mientras esté pendiente. -->
->
+> [!example]- Implementado en 0.5.4
 > ### Resumen de lo implementado
+> `checkKeyShape` rechaza vacío, espacios internos y claves demasiado cortas, y avisa (sin bloquear) si parece una user key o una clave del otro tipo. `explainComposioError` traduce 401, 403, 429, 5xx y fallos de red. Al guardar la Project API key se ejecuta `validateProjectKey()` y el resultado aparece bajo el campo con `is-ok`/`is-error`; se borra al volver a editar. Si el fallo es 401 o 403 se restaura la clave anterior; un fallo de red o 5xx conserva la nueva y lo dice.
 >
 > ### Archivos / commits / PR
+> - `src/lib/key-shape.ts` (nuevo), `src/lib/errors.ts`, `src/ui/settings.ts`.
+> - Tests: `test/key-shape.test.ts` y `test/errors.test.ts` (nuevos).
+> - `Documentación/Panel y uso.md` y `release-notes.md`.
 >
 > ### Decisiones y desviaciones
+> - Pregunta abierta resuelta: se guarda la clave ante un fallo de red o 5xx y se descarta ante 401/403, restaurando la anterior.
+> - La comprobación de formato no bloquea por un prefijo raro (`uak_`, sin `ak_`): avisa y deja que la prueba real decida.
+> - La Organization API key usa la misma comprobación de formato, pero no se prueba contra Composio porque no hay un endpoint de validación para ella.
 >
 > ### Pendiente / seguimiento
+> - [[Soportar claves de proyecto con permisos acotados]] puede nombrar el permiso que falta en el 403.
+> - [[Asistente de primera vez y tarjeta de seguridad]] reutiliza esta prueba en su paso 2.
 >
 > ### Fecha de cierre y versión
+> 2026-12-08 · 0.5.4

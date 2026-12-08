@@ -2,6 +2,13 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.4
+
+- **La clave se prueba al guardarla**. Tras guardar la Project API key, Ajustes consulta Composio y muestra el resultado en la misma fila: válida, sin permiso, límite de peticiones o error de red.
+- **Mensajes accionables** para 401, 403, 429, 5xx y fallos de red, con el siguiente paso y sin incluir nunca la clave.
+- **Formato comprobado antes de guardar**: se rechazan las claves vacías, truncadas o con espacios, y se avisa si parece una user key (`uak_…`) o una clave de otro tipo.
+- **Se conserva la clave anterior** si Composio la rechaza (401 o 403); un fallo de red o de Composio no descarta la clave nueva.
+
 ## 0.5.3
 
 - **URL base validada**. Solo se guardan direcciones `https://` sin usuario, contraseña, consulta ni fragmento. Si el host no es de Composio, Ajustes enseña el host completo y pide confirmación antes de guardarla.

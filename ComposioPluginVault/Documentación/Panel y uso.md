@@ -19,6 +19,8 @@ tags:
 
 La instalación y los ajustes comunes están en la sección [Configuration del README](https://github.com/jaminsmoke/obsidian-composio-tools#configuration). Usa la clave de tu proyecto y el User ID con el que vinculaste tus cuentas. Si es tu primera conexión, puedes empezar con `obsidian-user`.
 
+Al guardar la Project API key, el plugin la prueba contra Composio y muestra el resultado bajo el campo. Si Composio la rechaza (401 o 403) se conserva la clave anterior; un fallo de red no descarta la nueva.
+
 ![[ajustes.png|440]]
 
 ## Agentes: CLI primero

@@ -2,3 +2,31 @@ export function errorMessage(error: unknown): string {
   if (error instanceof Error) return error.message;
   return String(error);
 }
+
+/** Código HTTP de un fallo de Composio, si lo trae. */
+export function httpStatus(error: unknown): number | undefined {
+  if (typeof error !== "object" || error === null) return undefined;
+  const status = (error as { status?: unknown }).status;
+  return typeof status === "number" ? status : undefined;
+}
+
+/** Traduce un fallo de Composio a un mensaje con el siguiente paso. */
+export function explainComposioError(error: unknown): string {
+  const status = httpStatus(error);
+  if (status === 401) {
+    return "La clave es inválida o fue rotada; pega una Project API key nueva.";
+  }
+  if (status === 403) {
+    return "La clave no tiene permiso para esta operación; revisa sus permisos en Composio.";
+  }
+  if (status === 429) {
+    return "Composio está limitando las peticiones; espera unos minutos y vuelve a probar.";
+  }
+  if (status && status >= 500) {
+    return "Composio respondió con un error temporal; vuelve a probar en unos minutos.";
+  }
+  if (status) {
+    return `Composio respondió con un error HTTP ${status}: ${errorMessage(error)}`;
+  }
+  return "No se pudo conectar con Composio; revisa tu conexión y vuelve a probar.";
+}

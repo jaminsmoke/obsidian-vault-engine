@@ -8,7 +8,8 @@ import {
 } from "obsidian";
 import type { ComposioProject } from "../api/composio";
 import { asText } from "../blocks/helpers";
-import { errorMessage } from "../lib/errors";
+import { errorMessage, explainComposioError, httpStatus } from "../lib/errors";
+import { checkKeyShape } from "../lib/key-shape";
 import { isEncryptionAvailable } from "../lib/secure";
 import {
   applyBaseUrl,
@@ -25,9 +26,24 @@ function formatBytes(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
+type KeyFeedback = { text: string; ok: boolean };
+
+/** Descripción de la fila con el resultado de la última prueba, si lo hay. */
+function keyDesc(desc: string, feedback: KeyFeedback | null): string | DocumentFragment {
+  if (!feedback) return desc;
+  const fragment = createFragment();
+  fragment.createSpan({ text: desc });
+  fragment.createDiv({
+    cls: `composio-status-feedback ${feedback.ok ? "is-ok" : "is-error"}`,
+    text: feedback.text,
+  });
+  return fragment;
+}
+
 export class ComposioSettingTab extends PluginSettingTab {
   plugin: ComposioToolsPlugin;
   private projects: ComposioProject[] = [];
+  private keyFeedback: { kind: "project" | "org"; text: string; ok: boolean } | null = null;
 
   constructor(app: App, plugin: ComposioToolsPlugin) {
     super(app, plugin);
@@ -105,6 +121,8 @@ export class ComposioSettingTab extends PluginSettingTab {
     const toolsText = this.plugin.toolsLoaded
       ? `${this.plugin.tools.length} herramientas cargadas en memoria.`
       : "Todavía no has cargado el catálogo de herramientas.";
+    const projectFeedback = this.keyFeedback?.kind === "project" ? this.keyFeedback : null;
+    const orgFeedback = this.keyFeedback?.kind === "org" ? this.keyFeedback : null;
     const urlCheck = validateBaseUrl(settings.baseUrl);
     const baseUrlDesc = urlCheck.ok
       ? "Cámbiala solo si usas un proxy o una versión distinta de la API v3.1."
@@ -130,9 +148,12 @@ export class ComposioSettingTab extends PluginSettingTab {
         items: [
           {
             name: "Project API key",
-            desc: hasProjectKey
-              ? "Guardada y cifrada. Escribe otra para reemplazarla; pulsa Enter para guardar."
-              : "Obligatoria. Cópiala en Composio → Project Settings → API keys.",
+            desc: keyDesc(
+              hasProjectKey
+                ? "Guardada y cifrada. Escribe otra para reemplazarla; pulsa Enter para guardar."
+                : "Obligatoria. Cópiala en Composio → Project Settings → API keys.",
+              projectFeedback,
+            ),
             render: (setting) => this.renderKeyRow(setting, "project", hasProjectKey),
           },
           {
@@ -154,9 +175,12 @@ export class ComposioSettingTab extends PluginSettingTab {
         items: [
           {
             name: "Organization API key (opcional)",
-            desc: hasOrgKey
-              ? "Guardada y cifrada. Solo se usa para descubrir los proyectos de tu organización."
-              : "Solo hace falta para descubrir proyectos. El plugin funciona sin ella.",
+            desc: keyDesc(
+              hasOrgKey
+                ? "Guardada y cifrada. Solo se usa para descubrir los proyectos de tu organización."
+                : "Solo hace falta para descubrir proyectos. El plugin funciona sin ella.",
+              orgFeedback,
+            ),
             render: (setting) => this.renderKeyRow(setting, "org", hasOrgKey),
           },
           {
@@ -360,6 +384,10 @@ export class ComposioSettingTab extends PluginSettingTab {
       text.setPlaceholder(
         saved ? "•••••••• (guardada)" : isProject ? "ak_…" : "x-org-api-key",
       );
+      text.inputEl.addEventListener("input", () => {
+        if (this.keyFeedback?.kind === kind) this.keyFeedback = null;
+        setting.descEl.querySelector(".composio-status-feedback")?.remove();
+      });
     });
 
     const save = async (): Promise<void> => {
@@ -374,12 +402,53 @@ export class ComposioSettingTab extends PluginSettingTab {
         );
         return;
       }
+      const shape = checkKeyShape(value, kind);
+      if (!shape.ok) {
+        new Notice(`Composio: ${shape.motivo ?? "La clave no es válida."}`);
+        return;
+      }
+
+      const previous = isProject
+        ? this.plugin.settings.projectApiKey
+        : this.plugin.settings.orgApiKey;
       const ok = isProject
         ? await this.plugin.setProjectApiKey(value)
         : await this.plugin.setOrgApiKey(value);
       if (!ok) return;
       input.setValue("");
-      new Notice(`Composio: ${label} API key guardada y cifrada.`);
+
+      if (!isProject) {
+        this.keyFeedback = { kind, ok: true, text: shape.aviso ?? "Clave guardada." };
+        new Notice(`Composio: ${label} API key guardada y cifrada.`);
+        this.update();
+        return;
+      }
+
+      try {
+        await this.plugin.client.validateProjectKey();
+        this.keyFeedback = {
+          kind,
+          ok: true,
+          text: shape.aviso ?? "Clave válida: Composio respondió correctamente.",
+        };
+        new Notice("Composio: Project API key válida y guardada.");
+      } catch (error) {
+        const message = explainComposioError(error);
+        // 401 y 403 son culpa de la clave: se recupera la anterior. Un fallo de
+        // red o de Composio no invalida la clave, así que se conserva la nueva.
+        const discard = httpStatus(error) === 401 || httpStatus(error) === 403;
+        if (discard) {
+          await this.plugin.setProjectApiKey(previous);
+          this.keyFeedback = {
+            kind,
+            ok: false,
+            text: `${message} Se conserva la clave anterior.`,
+          };
+        } else {
+          this.keyFeedback = { kind, ok: false, text: `${message} La clave se ha guardado.` };
+        }
+        new Notice(`Composio: ${message}`);
+      }
       this.update();
     };
 
