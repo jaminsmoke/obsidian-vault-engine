@@ -432,6 +432,22 @@
   padding: 1.25rem 1.5rem 2rem;
 }
 
+.composio-workpage-format-badge {
+  display: inline-block;
+  margin: 0 0 0.75rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: var(--background-secondary);
+}
+
+.composio-workpage-markdown {
+  padding: 0;
+}
+
 .composio-workpage-banner {
   display: block;
   width: 100%;

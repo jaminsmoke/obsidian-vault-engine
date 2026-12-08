@@ -1,7 +1,7 @@
 {
 	"composioWorkpageVersion": 1,
 	"title": "Repositorios sin actividad",
-	"description": "Gemelo JSON (V1): misma herramienta que Herramienta.v1-md.md. Cabecera, secciones y workflows; el plugin renderiza el protocolo.",
+	"description": "Gemelo JSON (V1): misma extensión .workpage que Herramienta.v1-md.workpage. Solo protocolo header/section/workflow; sin bloques composio de tools.",
 	"header": {
 		"banner": "Documentación/Desarrollo/images/panel.png",
 		"subtitle": "Herramienta GitHub · preview formato JSON"
@@ -14,6 +14,10 @@
 		{
 			"title": "Cómo usarla",
 			"body": "Ejecuta la primera tarjeta para actualizar la Base (30 días). La segunda usa 90 días y solo muestra el resultado en la página."
+		},
+		{
+			"title": "Límite frente a Markdown",
+			"body": "Este formato no embebe bloques composio (fields, timeline, etc.). Eso solo aparece en el gemelo Markdown para la comparación."
 		}
 	],
 	"workflows": [

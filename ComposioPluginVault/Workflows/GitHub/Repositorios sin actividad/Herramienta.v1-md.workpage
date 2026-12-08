@@ -1,0 +1,94 @@
+---
+tags:
+  - composio
+  - workpage-preview
+  - gemelo
+formato: markdown
+pareja: Herramienta.v1-json.workpage
+---
+
+# Repositorios sin actividad
+
+> [!tip] Gemelo Markdown
+> Misma extensión **`.workpage`** que el JSON. La vista del plugin detecta Markdown y lo renderiza con Obsidian (incluye bloques `composio` y `composio-workflow`). Comparar con [[Herramienta.v1-json.workpage|gemelo JSON]].
+
+![Banner](../../../Documentación/Desarrollo/images/panel.png)
+
+*Herramienta GitHub · preview formato Markdown*
+
+## Qué hace
+
+Consulta los repositorios accesibles, filtra por días sin push y publica la Base cuando usas los valores predeterminados.
+
+## Cómo usarla
+
+Ejecuta la primera tarjeta de workflow para actualizar la Base (30 días). La segunda usa 90 días y solo muestra el resultado en la página.
+
+## Workflows
+
+```composio-workflow
+type: view
+workflow: github.repositorios-sin-actividad
+base: "Resultados.base#Repositorios"
+label: Actualizar desde GitHub
+```
+
+```composio-workflow
+type: view
+workflow: github.repositorios-sin-actividad
+with: { dias: 90 }
+output: repositorios
+label: Repositorios sin push en 90 días
+```
+
+## Bloques `composio` (solo en Markdown)
+
+En JSON V1 no hay hueco para bloques de herramienta sueltos: solo `header` / `section` / `workflow`. En Markdown sí caben, porque reutilizan el procesador de notas.
+
+### Datos del repo del plugin
+
+```composio
+type: fields
+tool: GITHUB_GET_A_REPOSITORY
+label: obsidian-composio-tools
+refresh: open
+ttl: 300
+props:
+  - path: full_name
+    label: Repositorio
+    format: link
+    hrefPath: html_url
+  - path: description
+    label: Descripción
+  - path: stargazers_count
+    label: Estrellas
+    format: number
+    decimals: 0
+  - path: pushed_at
+    label: Último push
+    format: relative
+args:
+  owner: jaminsmoke
+  repo: obsidian-composio-tools
+```
+
+### Línea de tiempo de commits
+
+```composio
+type: timeline
+tool: GITHUB_LIST_COMMITS
+path: commits
+label: Actividad del repositorio
+item: "{{commit.message}}"
+format: line
+limit: 5
+args:
+  owner: jaminsmoke
+  repo: obsidian-composio-tools
+```
+
+---
+
+**Qué mirar al comparar:** callouts, imagen, wikilinks y bloques `composio` arriba solo existen de forma natural en el gemelo Markdown. El JSON tipa cabecera/secciones/workflows y no admite (aún) bloques de tool sueltos.
+
+Panel clásico: [[Paneles/Repositorios sin actividad|Repositorios sin actividad]]

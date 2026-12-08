@@ -2,10 +2,14 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.18
+
+- **Work page dual.** Un `.workpage` puede ser JSON o Markdown (detección por contenido). El gemelo Markdown pasa a `Herramienta.v1-md.workpage` y muestra también bloques `composio` de tools para comparar con el protocolo JSON.
+
 ## 0.5.17
 
 - **Work page V1.** El documento `.workpage` admite `header` (banner del vault), `sections` y `workflows`; la vista del plugin los pinta.
-- **Gemelos de comparación:** `Herramienta.v1-json.workpage` y `Herramienta.v1-md.md` (misma herramienta en JSON y Markdown). La elección de formato queda para un ítem posterior.
+- **Gemelos de comparación:** JSON y Markdown bajo la misma extensión (ajustado en 0.5.18).
 
 ## 0.5.16
 

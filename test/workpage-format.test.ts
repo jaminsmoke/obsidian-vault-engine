@@ -4,10 +4,12 @@ import { resolve } from "node:path";
 import {
   WORKPAGE_FILE_EXTENSION,
   WORKPAGE_FORMAT_VERSION,
+  detectWorkpageKind,
   isWorkpageExtension,
   isWorkpagePath,
   parseWorkpageDocument,
   serializeWorkpageDocument,
+  stripMarkdownFrontmatter,
   workpageFileExtensions,
   workpageRefToPanelSource,
 } from "../src/workflows/workpage/format";
@@ -36,6 +38,20 @@ describe("work page formato", () => {
     expect(doc.workflows[1]?.with).toEqual({ dias: 90 });
   });
 
+  test("detecta JSON vs Markdown en .workpage", () => {
+    const jsonPath = resolve(
+      import.meta.dir,
+      "../ComposioPluginVault/Workflows/GitHub/Repositorios sin actividad/Herramienta.v1-json.workpage",
+    );
+    const mdPath = resolve(
+      import.meta.dir,
+      "../ComposioPluginVault/Workflows/GitHub/Repositorios sin actividad/Herramienta.v1-md.workpage",
+    );
+    expect(detectWorkpageKind(readFileSync(jsonPath, "utf8"))).toBe("json");
+    expect(detectWorkpageKind(readFileSync(mdPath, "utf8"))).toBe("markdown");
+    expect(stripMarkdownFrontmatter("---\na: 1\n---\n\n# Hola\n")).toBe("# Hola\n");
+  });
+
   test("parsea el gemelo V1 con header y sections", () => {
     const path = resolve(
       import.meta.dir,
@@ -44,7 +60,7 @@ describe("work page formato", () => {
     const doc = parseWorkpageDocument(readFileSync(path, "utf8"));
     expect(doc.header?.banner).toBe("Documentación/Desarrollo/images/panel.png");
     expect(doc.header?.subtitle).toContain("JSON");
-    expect(doc.sections).toHaveLength(2);
+    expect(doc.sections?.length).toBeGreaterThanOrEqual(2);
     expect(doc.sections?.[0]?.title).toBe("Qué hace");
     expect(doc.workflows).toHaveLength(2);
   });

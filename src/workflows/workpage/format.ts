@@ -53,6 +53,27 @@ export function workpageFileExtensions(): string[] {
   return [WORKPAGE_FILE_EXTENSION];
 }
 
+/** Contenido de un `.workpage`: JSON tipado o Markdown enriquecido. */
+export type WorkpageContentKind = "json" | "markdown";
+
+/**
+ * Detecta el formato por el texto (no por el nombre del archivo).
+ * Ambos gemelos usan extensión `.workpage`.
+ */
+export function detectWorkpageKind(raw: string): WorkpageContentKind {
+  const trimmed = raw.trimStart();
+  if (trimmed.startsWith("{")) return "json";
+  return "markdown";
+}
+
+/** Quita el frontmatter YAML inicial para pintar el cuerpo Markdown. */
+export function stripMarkdownFrontmatter(raw: string): string {
+  if (!raw.startsWith("---")) return raw;
+  const match = raw.match(/^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/);
+  if (!match) return raw;
+  return raw.slice(match[0].length).replace(/^\r?\n/, "");
+}
+
 function optionalText(value: unknown): string | undefined {
   return typeof value === "string" && value.trim() ? value.trim() : undefined;
 }

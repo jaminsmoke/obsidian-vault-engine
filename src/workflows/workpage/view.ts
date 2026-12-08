@@ -1,5 +1,6 @@
 import {
   MarkdownRenderChild,
+  MarkdownRenderer,
   TextFileView,
   type MarkdownPostProcessorContext,
   type WorkspaceLeaf,
@@ -8,7 +9,9 @@ import { errorMessage } from "../../lib/errors";
 import type ComposioToolsPlugin from "../../main";
 import { WorkflowCard } from "../ui/card";
 import {
+  detectWorkpageKind,
   parseWorkpageDocument,
+  stripMarkdownFrontmatter,
   workpageFileExtensions,
   workpageRefToPanelSource,
   type WorkpageDocument,
@@ -19,12 +22,13 @@ export { workpageFileExtensions };
 export const WORKPAGE_VIEW_TYPE = "composio-workpage";
 
 /**
- * Vista V1 de work page: header (banner), sections y workflows.
- * El grafo sigue en los `.workflow`; aquí solo se presenta y ejecuta.
+ * Vista de work page: `.workpage` puede ser JSON (protocolo) o Markdown
+ * (texto + bloques `composio` / `composio-workflow` vía el render de Obsidian).
  */
 export class WorkpageView extends TextFileView {
   private rootEl: HTMLElement | null = null;
   private cards: MarkdownRenderChild[] = [];
+  private renderToken = 0;
 
   constructor(
     leaf: WorkspaceLeaf,
@@ -49,7 +53,7 @@ export class WorkpageView extends TextFileView {
     this.contentEl.empty();
     this.contentEl.addClass("composio-workpage-view");
     this.rootEl = this.contentEl.createDiv({ cls: "composio-workpage-root" });
-    this.render();
+    void this.render();
   }
 
   async onClose(): Promise<void> {
@@ -59,7 +63,7 @@ export class WorkpageView extends TextFileView {
 
   setViewData(data: string, _clear: boolean): void {
     this.data = data;
-    this.render();
+    void this.render();
   }
 
   getViewData(): string {
@@ -96,10 +100,48 @@ export class WorkpageView extends TextFileView {
     return file ? this.app.vault.getResourcePath(file) : undefined;
   }
 
-  private render(): void {
+  private async render(): Promise<void> {
     if (!this.rootEl) return;
+    const token = ++this.renderToken;
     this.clearCards();
     this.rootEl.empty();
+
+    const kind = detectWorkpageKind(this.data || "");
+    this.rootEl.setAttr("data-workpage-kind", kind);
+
+    if (kind === "markdown") {
+      await this.renderMarkdown(token);
+      return;
+    }
+    this.renderJson();
+  }
+
+  private async renderMarkdown(token: number): Promise<void> {
+    if (!this.rootEl) return;
+    const badge = this.rootEl.createDiv({ cls: "composio-workpage-format-badge" });
+    badge.setText("Formato · Markdown");
+    const host = this.rootEl.createDiv({ cls: "composio-workpage-markdown markdown-preview-view" });
+    const path = this.file?.path ?? "";
+    try {
+      await MarkdownRenderer.render(
+        this.app,
+        stripMarkdownFrontmatter(this.data || ""),
+        host,
+        path,
+        this,
+      );
+    } catch (error) {
+      if (token !== this.renderToken) return;
+      host.empty();
+      host.createDiv({
+        cls: "composio-block-error",
+        text: errorMessage(error),
+      });
+    }
+  }
+
+  private renderJson(): void {
+    if (!this.rootEl) return;
 
     let document: WorkpageDocument;
     try {
@@ -111,6 +153,11 @@ export class WorkpageView extends TextFileView {
       });
       return;
     }
+
+    this.rootEl.createDiv({
+      cls: "composio-workpage-format-badge",
+      text: "Formato · JSON",
+    });
 
     const header = this.rootEl.createDiv({ cls: "composio-workpage-header" });
     if (document.header?.banner) {
