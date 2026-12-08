@@ -7,31 +7,76 @@ export type UserIdGroup = {
   displayNames: string[];
 };
 
+/** Resumen de cuenta para Ajustes (el displayName se oculta en UI hasta «Mostrar»). */
+export type AccountSummary = {
+  id: string;
+  toolkit: string;
+  alias: string;
+  status: string;
+  userId: string;
+  displayName: string;
+};
+
+export type AccountsByUser = {
+  userId: string;
+  accounts: AccountSummary[];
+};
+
+function accountDisplayName(account: ComposioConnectedAccount): string {
+  return (
+    account.data?.displayName?.trim() ||
+    account.state?.val?.displayName?.trim() ||
+    account.data?.email?.trim() ||
+    ""
+  );
+}
+
 /** Agrupa cuentas por `user_id` (ignora vacíos y deshabilitadas). */
 export function groupUserIds(accounts: ComposioConnectedAccount[]): UserIdGroup[] {
-  const map = new Map<string, { count: number; names: Set<string> }>();
+  return groupAccountsByUser(accounts).map((group) => ({
+    userId: group.userId,
+    accountCount: group.accounts.length,
+    displayNames: [
+      ...new Set(
+        group.accounts
+          .map((account) => account.displayName || account.alias)
+          .filter(Boolean),
+      ),
+    ].sort((a, b) => a.localeCompare(b)),
+  }));
+}
+
+/** Agrupa cuentas por `user_id` con detalle por cuenta (ignora vacíos y deshabilitadas). */
+export function groupAccountsByUser(
+  accounts: ComposioConnectedAccount[],
+): AccountsByUser[] {
+  const map = new Map<string, AccountSummary[]>();
   for (const account of accounts) {
     if (account.is_disabled) continue;
     const userId = account.user_id?.trim();
     if (!userId) continue;
-    let entry = map.get(userId);
-    if (!entry) {
-      entry = { count: 0, names: new Set() };
-      map.set(userId, entry);
+    let list = map.get(userId);
+    if (!list) {
+      list = [];
+      map.set(userId, list);
     }
-    entry.count += 1;
-    const name =
-      account.data?.displayName?.trim() ||
-      account.state?.val?.displayName?.trim() ||
-      account.alias?.trim() ||
-      "";
-    if (name) entry.names.add(name);
+    list.push({
+      id: account.id,
+      toolkit: account.toolkit?.slug?.trim() || account.toolkit?.name?.trim() || "—",
+      alias: account.alias?.trim() || "",
+      status: account.status?.trim() || (account.is_disabled ? "DISABLED" : "UNKNOWN"),
+      userId,
+      displayName: accountDisplayName(account),
+    });
   }
   return [...map.entries()]
-    .map(([userId, entry]) => ({
+    .map(([userId, list]) => ({
       userId,
-      accountCount: entry.count,
-      displayNames: [...entry.names].sort((a, b) => a.localeCompare(b)),
+      accounts: list.sort((a, b) => {
+        const byToolkit = a.toolkit.localeCompare(b.toolkit);
+        if (byToolkit !== 0) return byToolkit;
+        return a.id.localeCompare(b.id);
+      }),
     }))
     .sort((a, b) => a.userId.localeCompare(b.userId));
 }

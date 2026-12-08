@@ -163,6 +163,41 @@ export class ConfirmActionModal extends Modal {
   }
 }
 
+/** Confirmación genérica (cambio de User ID, Desconectar todo, etc.). */
+export class ConfirmMessageModal extends Modal {
+  constructor(
+    app: App,
+    private title: string,
+    private body: string,
+    private confirmLabel: string,
+    private onConfirm: () => void,
+    private warning = false,
+  ) {
+    super(app);
+  }
+
+  onOpen(): void {
+    const { contentEl } = this;
+    contentEl.createEl("h3", { text: this.title });
+    contentEl.createEl("p", { text: this.body, cls: "composio-hint" });
+    const actions = contentEl.createDiv({ cls: "composio-actions" });
+    const cancel = actions.createEl("button", { text: t("common.cancel") });
+    cancel.onclick = () => this.close();
+    const confirm = actions.createEl("button", {
+      text: this.confirmLabel,
+      cls: this.warning ? "mod-warning" : "mod-cta",
+    });
+    confirm.onclick = () => {
+      this.close();
+      this.onConfirm();
+    };
+  }
+
+  onClose(): void {
+    this.contentEl.empty();
+  }
+}
+
 /** Lista User IDs del proyecto; el displayName queda oculto hasta «Mostrar». */
 export class UserIdPickerModal extends Modal {
   private showNames = false;

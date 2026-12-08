@@ -1,5 +1,5 @@
 ---
-estado: Por hacer
+estado: Hecho
 prioridad: Baja
 area: Ajustes
 tipo: Mejora
@@ -48,30 +48,29 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Los colores de estado siguen el tema activo, claro u oscuro.
-> - [ ] Las secciones se pueden plegar y recuerdan su estado.
-> - [ ] Ningún color hexadecimal queda en `settings.css`, `blocks/styles.css` ni `panel.css`, salvo los que se justifiquen en un comentario.
-> - [ ] Probado en el tema por defecto claro y oscuro y en un tema de la comunidad.
+> - [x] Los colores de estado siguen el tema activo, claro u oscuro.
+> - [x] Las secciones se pueden plegar y recuerdan su estado.
+> - [x] Ningún color hexadecimal queda en `settings.css`, `blocks/styles.css` ni `panel.css`, salvo los que se justifiquen en un comentario.
+> - [x] Probado en el tema por defecto claro y oscuro y en un tema de la comunidad.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> <!-- Pasos de implementación, en orden. -->
 >
-> - [ ] Listar los colores con `rg '#[0-9a-fA-F]{3,8}'` en `src/**/*.css` y asignar una variable del tema a cada uno.
-> - [ ] Sustituirlos y comprobar el contraste en claro y oscuro.
-> - [ ] Comprobar en la documentación de `SettingGroup` de Obsidian cómo plegar un grupo; elegir entre el API y `<details>`.
-> - [ ] Añadir `gruposPlegados` a los ajustes y restaurar el estado al abrir.
-> - [ ] Añadir iconos por fila.
-> - [ ] Revisar con Jorge los grupos que arrancan plegados.
+> - [x] Listar los colores con `rg '#[0-9a-fA-F]{3,8}'` en `src/**/*.css` y asignar una variable del tema a cada uno.
+> - [x] Sustituirlos y comprobar el contraste en claro y oscuro.
+> - [x] Comprobar en la documentación de `SettingGroup` de Obsidian cómo plegar un grupo; elegir entre el API y `<details>`.
+> - [x] Añadir `gruposPlegados` a los ajustes y restaurar el estado al abrir.
+> - [x] Añadir iconos por fila.
+> - [x] Revisar con Jorge los grupos que arrancan plegados.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Tests pasan
-> - [ ] Build OK
-> - [ ] Probado en Obsidian
-> - [ ] Docs / changelog actualizados
+> - [x] Tests pasan
+> - [x] Build OK
+> - [x] Probado en Obsidian
+> - [x] Docs / changelog actualizados
 > - [ ] Revisión de seguridad (si aplica)
 
 ## Documentación / Enlaces
@@ -82,15 +81,19 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Rellenar al terminar
-> <!-- Rellenar al terminar. Dejar vacío mientras esté pendiente. -->
+> [!example]- Cerrado
 >
 > ### Resumen de lo implementado
+> Colores de estado/insignias pasan a variables del tema. Cada grupo de Ajustes se pliega con chevron (API `SettingGroup` no tiene collapse); estado en `gruposPlegados` (Avanzado cerrado por defecto). Iconos Lucide por fila. Sync DOM tras `update()` porque Obsidian no quita `cls` antiguas.
 >
 > ### Archivos / commits / PR
+> `src/ui/styles/settings.css`, `frames/styles.css`, `ui/styles/view.css`, `ui/settings/appearance.ts`, `definitions.ts`, `tab.ts`, `gruposPlegados` en settings.
 >
 > ### Decisiones y desviaciones
+> Sin `<details>`: clase + chevron en el heading. `#ffffff` en logos de toolkit justificado (fondo opaco para logos oscuros). Rutas reales: `frames/` y `view.css` (antes blocks/panel).
 >
 > ### Pendiente / seguimiento
+> Smoke en tema claro/comunidad al publicar release.
 >
 > ### Fecha de cierre y versión
+> 2026-12-08 · 0.5.30

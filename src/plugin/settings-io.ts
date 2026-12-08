@@ -2,9 +2,20 @@ import { Notice } from "obsidian";
 import type { ComposioSettings } from "../api/composio";
 import { t } from "../i18n";
 import { DEFAULT_SETTINGS } from "../lib/default-settings";
+import { isRecord } from "../lib/guards";
 import { decryptSecret, encryptSecret } from "../lib/secure";
 import { hasLegacyOrgKey, resolveSecretOnLoad, writeSecret } from "../lib/secrets";
 import type ComposioToolsPlugin from "../main";
+
+function normalizeGruposPlegados(value: unknown): Record<string, boolean> {
+  const base = { ...DEFAULT_SETTINGS.gruposPlegados };
+  if (!isRecord(value)) return base;
+  const next = { ...base };
+  for (const [key, folded] of Object.entries(value)) {
+    if (typeof folded === "boolean") next[key] = folded;
+  }
+  return next;
+}
 
 export async function loadSettings(this: ComposioToolsPlugin): Promise<void> {
   const data = (await this.loadData()) as Partial<ComposioSettings> | null;
@@ -30,6 +41,7 @@ export async function loadSettings(this: ComposioToolsPlugin): Promise<void> {
   if (typeof this.settings.workspacesEnabled !== "boolean") {
     this.settings.workspacesEnabled = true;
   }
+  this.settings.gruposPlegados = normalizeGruposPlegados(data?.gruposPlegados);
   this.settings.projectApiKey = "";
   this.settings.orgApiKey = "";
 

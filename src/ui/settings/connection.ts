@@ -8,7 +8,7 @@ import {
   SCOPED_KEY_DOCS_URL,
 } from "../../lib/scoped-key";
 import { groupUserIds } from "../../lib/user-ids";
-import { UserIdPickerModal } from "../modals";
+import { ConfirmMessageModal, UserIdPickerModal } from "../modals";
 import type { ComposioSettingTab } from "./tab";
 
 export function renderKeyRow(
@@ -214,12 +214,26 @@ export async function commitUserId(
 ): Promise<void> {
   if (!input) return;
   const value = input.getValue().trim() || "obsidian-user";
-  if (value === this.plugin.settings.userId) {
+  const previous = this.plugin.settings.userId;
+  if (value === previous) {
     input.setValue(value);
     return;
   }
-  await this.setControlValue("userId", value);
-  input.setValue(value);
-  new Notice(t("settings.userIdSet", { value }));
-  this.update();
+  input.setValue(previous);
+  new ConfirmMessageModal(
+    this.app,
+    t("settings.userIdConfirmTitle"),
+    t("settings.userIdConfirmBody", { previous, next: value }),
+    t("settings.userIdConfirm"),
+    () => {
+      void (async () => {
+        await this.setControlValue("userId", value);
+        input.setValue(value);
+        this.resetAccountsLoadState();
+        new Notice(t("settings.userIdSet", { value }));
+        this.update();
+      })();
+    },
+    true,
+  ).open();
 }

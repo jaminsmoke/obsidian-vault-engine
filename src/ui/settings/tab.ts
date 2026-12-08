@@ -14,6 +14,15 @@ import { applyWorkspacesEnabled } from "../../workflows/workspace/commands";
 import { refreshWorkspaceExplorer } from "../../workflows/workspace/explorer";
 import { ConfirmHostModal } from "../modals";
 import type ComposioToolsPlugin from "../../main";
+import {
+  decorateSettingIcons,
+  syncGroupCollapsedClasses,
+} from "./appearance";
+import {
+  renderAccountsSection,
+  renderDisconnectAllRow,
+  type AccountsLoadState,
+} from "./accounts";
 import { commitUserId, renderKeyRow, renderUserRow } from "./connection";
 import { getSettingDefinitions } from "./definitions";
 import { copyDiagnostic, renderStatusCard, testConnection } from "./status";
@@ -22,10 +31,23 @@ export class ComposioSettingTab extends PluginSettingTab {
   plugin: ComposioToolsPlugin;
   /** Feedback de la última prueba/validación de Project API key. */
   protected keyFeedback: { kind: "project"; text: string; ok: boolean } | null = null;
+  accountsLoadState: AccountsLoadState = { kind: "idle" };
+  accountsShowNames = false;
 
   constructor(app: App, plugin: ComposioToolsPlugin) {
     super(app, plugin);
     this.plugin = plugin;
+  }
+
+  resetAccountsLoadState(): void {
+    this.accountsLoadState = { kind: "idle" };
+    this.accountsShowNames = false;
+  }
+
+  update(): void {
+    super.update();
+    syncGroupCollapsedClasses(this);
+    decorateSettingIcons(this);
   }
 
   getControlValue(key: string): unknown {
@@ -97,6 +119,8 @@ export class ComposioSettingTab extends PluginSettingTab {
   renderKeyRow = renderKeyRow;
   renderUserRow = renderUserRow;
   commitUserId = commitUserId;
+  renderAccountsSection = renderAccountsSection;
+  renderDisconnectAllRow = renderDisconnectAllRow;
   testConnection = testConnection;
   copyDiagnostic = copyDiagnostic;
 }

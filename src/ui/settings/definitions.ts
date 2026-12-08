@@ -6,6 +6,12 @@ import { scopedKeySettingsHint } from "../../lib/scoped-key";
 import { encryptionBackend } from "../../lib/secure";
 import { validateBaseUrl } from "../../lib/settings-mapping";
 import type { ComposioSettingTab } from "./tab";
+import {
+  decorateSettingIcons,
+  groupCollapseButton,
+  groupCollapseClass,
+  syncGroupCollapsedClasses,
+} from "./appearance";
 import { formatBytes, keyDesc, storeHintText } from "./helpers";
 
 export function getSettingDefinitions(this: ComposioSettingTab): SettingDefinitionItem[] {
@@ -28,12 +34,16 @@ export function getSettingDefinitions(this: ComposioSettingTab): SettingDefiniti
       ? t("settings.baseUrlForeign", { host: urlCheck.host })
       : t("settings.baseUrlInvalid", { reason: urlCheck.motivo });
 
-  return [
+  const definitions: SettingDefinitionItem[] = [
     {
       type: "group",
+      id: "status",
       heading: t("settings.groupStatus"),
+      cls: groupCollapseClass(this, "status"),
+      extraButtons: [groupCollapseButton(this, "status")],
       items: [
         {
+          id: "status-summary",
           name: t("settings.statusSummary"),
           aliases: t("settings.statusAliases").split(",").map((alias) => alias.trim()),
           render: (setting) => this.renderStatusCard(setting),
@@ -42,9 +52,13 @@ export function getSettingDefinitions(this: ComposioSettingTab): SettingDefiniti
     },
     {
       type: "group",
+      id: "connection",
       heading: t("settings.groupConnection"),
+      cls: groupCollapseClass(this, "connection"),
+      extraButtons: [groupCollapseButton(this, "connection")],
       items: [
         {
+          id: "project-key",
           name: t("settings.projectKeyName"),
           desc: keyDesc(
             hasProjectKey
@@ -55,11 +69,13 @@ export function getSettingDefinitions(this: ComposioSettingTab): SettingDefiniti
           render: (setting) => this.renderKeyRow(setting, hasProjectKey),
         },
         {
+          id: "user-id",
           name: t("settings.userIdName"),
           desc: t("settings.userIdDesc", { userId: settings.userId }),
           render: (setting) => this.renderUserRow(setting),
         },
         {
+          id: "store",
           name: t("settings.storeName"),
           desc: storeHint,
         },
@@ -67,9 +83,34 @@ export function getSettingDefinitions(this: ComposioSettingTab): SettingDefiniti
     },
     {
       type: "group",
-      heading: t("settings.groupWorkspaces"),
+      id: "accounts",
+      heading: t("settings.groupAccounts"),
+      cls: groupCollapseClass(this, "accounts"),
+      extraButtons: [groupCollapseButton(this, "accounts")],
       items: [
         {
+          id: "accounts-list",
+          name: t("settings.accountsName"),
+          desc: t("settings.accountsDesc", { userId: settings.userId }),
+          render: (setting) => this.renderAccountsSection(setting),
+        },
+        {
+          id: "disconnect-all",
+          name: t("settings.disconnectAllName"),
+          desc: t("settings.disconnectAllDesc"),
+          render: (setting) => this.renderDisconnectAllRow(setting),
+        },
+      ],
+    },
+    {
+      type: "group",
+      id: "workspaces",
+      heading: t("settings.groupWorkspaces"),
+      cls: groupCollapseClass(this, "workspaces"),
+      extraButtons: [groupCollapseButton(this, "workspaces")],
+      items: [
+        {
+          id: "workspaces",
           name: t("settings.workspacesName"),
           desc: hasProjectKey
             ? t("settings.workspacesDesc")
@@ -80,24 +121,31 @@ export function getSettingDefinitions(this: ComposioSettingTab): SettingDefiniti
     },
     {
       type: "group",
+      id: "view",
       heading: t("settings.groupView"),
+      cls: groupCollapseClass(this, "view"),
+      extraButtons: [groupCollapseButton(this, "view")],
       items: [
         {
+          id: "toolkits",
           name: t("settings.toolkitsName"),
           desc: t("settings.toolkitsDesc"),
           control: { type: "text", key: "toolkits", placeholder: "gmail, github, slack" },
         },
         {
+          id: "write",
           name: t("settings.writeName"),
           desc: t("settings.writeDesc"),
           control: { type: "toggle", key: "allowWriteActions" },
         },
         {
+          id: "safe-mode",
           name: t("settings.safeModeName"),
           desc: t("settings.safeModeDesc"),
           control: { type: "toggle", key: "modoSeguro" },
         },
         {
+          id: "trusted",
           name: t("settings.trustedName"),
           desc: t("settings.trustedDesc"),
           control: {
@@ -107,11 +155,13 @@ export function getSettingDefinitions(this: ComposioSettingTab): SettingDefiniti
           },
         },
         {
+          id: "confirm-false",
           name: t("settings.confirmFalseName"),
           desc: t("settings.confirmFalseDesc"),
           control: { type: "toggle", key: "permitirConfirmFalse" },
         },
         {
+          id: "image-domains",
           name: t("settings.imageDomainsName"),
           desc: t("settings.imageDomainsDesc"),
           control: {
@@ -121,11 +171,13 @@ export function getSettingDefinitions(this: ComposioSettingTab): SettingDefiniti
           },
         },
         {
+          id: "ttl",
           name: t("settings.ttlName"),
           desc: t("settings.ttlDesc"),
           control: { type: "number", key: "blockCacheTtl", min: 0, step: 1 },
         },
         {
+          id: "block-cache",
           name: t("settings.blockCacheName"),
           desc: t("settings.blockCacheDesc"),
           render: (setting) => {
@@ -138,6 +190,7 @@ export function getSettingDefinitions(this: ComposioSettingTab): SettingDefiniti
           },
         },
         {
+          id: "catalog-cache",
           name: t("settings.catalogCacheName"),
           desc: t("settings.catalogCacheDesc"),
           render: (setting) => {
@@ -169,9 +222,13 @@ export function getSettingDefinitions(this: ComposioSettingTab): SettingDefiniti
     },
     {
       type: "group",
+      id: "advanced",
       heading: t("settings.groupAdvanced"),
+      cls: groupCollapseClass(this, "advanced"),
+      extraButtons: [groupCollapseButton(this, "advanced")],
       items: [
         {
+          id: "base-url",
           name: t("settings.baseUrlName"),
           desc: baseUrlDesc,
           control: {
@@ -185,6 +242,7 @@ export function getSettingDefinitions(this: ComposioSettingTab): SettingDefiniti
           },
         },
         {
+          id: "session",
           name: t("settings.sessionName"),
           desc: sessionText,
           render: (setting) => {
@@ -199,6 +257,7 @@ export function getSettingDefinitions(this: ComposioSettingTab): SettingDefiniti
           },
         },
         {
+          id: "tools",
           name: t("settings.toolsName"),
           desc: toolsText,
           render: (setting) => {
@@ -222,4 +281,11 @@ export function getSettingDefinitions(this: ComposioSettingTab): SettingDefiniti
       ],
     },
   ];
+
+  // El primer pintado de Ajustes no siempre pasa por update(); sync tras render.
+  void Promise.resolve().then(() => {
+    syncGroupCollapsedClasses(this);
+    decorateSettingIcons(this);
+  });
+  return definitions;
 }

@@ -34,13 +34,13 @@
 }
 
 .composio-dot.is-ok {
-  background: #22c55e;
-  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18);
+  background: var(--color-green);
+  box-shadow: 0 0 0 3px rgba(var(--color-green-rgb), 0.2);
 }
 
 .composio-dot.is-warn {
-  background: #eab308;
-  box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.18);
+  background: var(--color-yellow);
+  box-shadow: 0 0 0 3px rgba(var(--color-yellow-rgb), 0.2);
 }
 
 .composio-status-card .composio-hint {
@@ -66,7 +66,7 @@
 }
 
 .composio-status-feedback.is-ok {
-  color: #4ade80;
+  color: var(--text-success);
 }
 
 .composio-status-feedback.is-error {
@@ -101,4 +101,62 @@
   font-family: var(--font-monospace);
   font-size: 12px;
   word-break: break-all;
+}
+
+.composio-accounts-section .setting-item-control {
+  width: 100%;
+  justify-content: stretch;
+}
+
+.composio-accounts-panel {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.composio-accounts-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.composio-accounts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 360px;
+  overflow: auto;
+}
+
+.composio-account-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+}
+
+.composio-account-toolkit {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.composio-setting-icon {
+  display: inline-flex;
+  margin-right: 6px;
+  vertical-align: -2px;
+  color: var(--text-muted);
+}
+
+.composio-setting-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* SettingGroup no tiene API de plegado: el cuerpo vive en `.setting-items`. */
+.composio-settings-group.is-collapsed > .setting-items {
+  display: none;
 }

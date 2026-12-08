@@ -53,6 +53,11 @@ export interface ComposioSettings {
    * y se puede crear family/workspace. Al desactivar no se borra la carpeta.
    */
   workspacesEnabled: boolean;
+  /**
+   * Grupos de Ajustes plegados (`true` = cerrado). Claves: ids de grupo
+   * (`status`, `connection`, `workspaces`, `view`, `advanced`).
+   */
+  gruposPlegados: Record<string, boolean>;
 }
 
 /**

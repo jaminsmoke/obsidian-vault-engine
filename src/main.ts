@@ -33,6 +33,7 @@ import {
 } from "./plugin/catalog-cache";
 import { allowImageHost, mountExternalImage } from "./plugin/external-images";
 import { registerInlinePostProcessor, renderInline } from "./plugin/inline-render";
+import { disconnectAllLocal } from "./plugin/disconnect-all";
 import { loadSettings, saveSettings, setProjectApiKey } from "./plugin/settings-io";
 import { registerWorkflowCommands } from "./workflows/canvas/commands";
 import { WorkflowController } from "./workflows/engine/controller";
@@ -89,6 +90,7 @@ export default class ComposioToolsPlugin extends Plugin {
   invalidateToolkits = invalidateToolkits;
   getCacheInfo = getCacheInfo;
   clearCaches = clearCaches;
+  disconnectAllLocal = disconnectAllLocal;
 
   async onload(): Promise<void> {
     setLanguageProvider(getLanguage);

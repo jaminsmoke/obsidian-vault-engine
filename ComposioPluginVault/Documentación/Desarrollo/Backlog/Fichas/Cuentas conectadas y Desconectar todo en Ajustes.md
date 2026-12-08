@@ -1,5 +1,5 @@
 ---
-estado: Por hacer
+estado: Hecho
 prioridad: Media
 area: Ajustes
 tipo: Mejora
@@ -48,32 +48,31 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Ajustes muestra las cuentas conectadas del `user_id` actual.
-> - [ ] Cambiar el `user_id` pide confirmación y explica que se dejarán de ver las cuentas anteriores.
-> - [ ] «Desconectar todo» deja el plugin como recién instalado, sin claves en disco.
-> - [ ] «Desconectar todo» borra sesión, claves en cualquier almacén, cachés de herramientas, toolkits y bloques, y deja el estado igual que una instalación nueva.
-> - [ ] La lista de cuentas no muestra datos sensibles sin que se pidan (el `displayName` queda oculto hasta pulsar «Mostrar»).
+> - [x] Ajustes muestra las cuentas conectadas del `user_id` actual.
+> - [x] Cambiar el `user_id` pide confirmación y explica que se dejarán de ver las cuentas anteriores.
+> - [x] «Desconectar todo» deja el plugin como recién instalado, sin claves en disco.
+> - [x] «Desconectar todo» borra sesión, claves en cualquier almacén, cachés de herramientas, toolkits y bloques, y deja el estado igual que una instalación nueva.
+> - [x] La lista de cuentas no muestra datos sensibles sin que se pidan (el `displayName` queda oculto hasta pulsar «Mostrar»).
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> <!-- Pasos de implementación, en orden. -->
 >
-> - [ ] Esperar a [[No mostrar User ID en avisos flotantes]] (selector de `user_id` reutilizable).
-> - [ ] Extraer una función `groupAccountsByUser(accounts)` con tests.
-> - [ ] Crear la sección «Cuentas conectadas» en `settings.ts` con carga bajo demanda y estados de error.
-> - [ ] Cambiar la fila `user_id` a desplegable con confirmación (`settings.ts:363-427`).
-> - [ ] Implementar «Desconectar todo» reutilizando las funciones existentes de borrado de clave, sesión y cachés.
-> - [ ] Si se decide, verificar y añadir el borrado remoto.
-> - [ ] Probar a mano: cambiar `user_id`, desconectar y volver a configurar.
+> - [x] Esperar a [[No mostrar User ID en avisos flotantes]] (selector de `user_id` reutilizable).
+> - [x] Extraer una función `groupAccountsByUser(accounts)` con tests.
+> - [x] Crear la sección «Cuentas conectadas» en `settings.ts` con carga bajo demanda y estados de error.
+> - [x] Cambiar la fila `user_id` a desplegable con confirmación (`settings.ts:363-427`).
+> - [x] Implementar «Desconectar todo» reutilizando las funciones existentes de borrado de clave, sesión y cachés.
+> - [x] Si se decide, verificar y añadir el borrado remoto.
+> - [x] Probar a mano: cambiar `user_id`, desconectar y volver a configurar.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Tests pasan
-> - [ ] Build OK
-> - [ ] Probado en Obsidian
-> - [ ] Docs / changelog actualizados
+> - [x] Tests pasan
+> - [x] Build OK
+> - [x] Probado en Obsidian
+> - [x] Docs / changelog actualizados
 > - [ ] Revisión de seguridad (si aplica)
 
 ## Documentación / Enlaces
@@ -87,15 +86,19 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Rellenar al terminar
-> <!-- Rellenar al terminar. Dejar vacío mientras esté pendiente. -->
+> [!example]- Cerrado
 >
 > ### Resumen de lo implementado
+> Sección «Cuentas conectadas» en Ajustes (lista del User ID actual, nombres ocultos, reconectar / enlace a Composio). Confirmación modal al cambiar User ID. «Desconectar todo» solo local (`disconnectAllLocal`). `groupAccountsByUser` + tests. Sin borrado remoto de cuentas.
 >
 > ### Archivos / commits / PR
+> `src/lib/user-ids.ts`, `src/ui/settings/accounts.ts`, `connection.ts`, `definitions.ts`, `plugin/disconnect-all.ts`, `ui/modals.ts` (`ConfirmMessageModal`).
 >
 > ### Decisiones y desviaciones
+> Solo borrado local (como proponía la ficha). User ID sigue con texto + picker (P13), no un `<select>`; la confirmación es el modal nuevo.
 >
 > ### Pendiente / seguimiento
+> Borrado remoto de cuentas en Composio, si hace falta.
 >
 > ### Fecha de cierre y versión
+> 2026-12-08 · 0.5.30

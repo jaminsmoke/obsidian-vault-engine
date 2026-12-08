@@ -24,4 +24,6 @@ export const DEFAULT_SETTINGS: ComposioSettings = {
   permitirConfirmFalse: false,
   dominiosImagenPermitidos: [],
   workspacesEnabled: true,
+  /** Avanzado cerrado por defecto; el resto abiertos. */
+  gruposPlegados: { advanced: true },
 };

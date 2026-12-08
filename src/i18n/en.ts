@@ -132,6 +132,34 @@ export const en = {
   "settings.userIdPlaceholder": "obsidian-user",
   "settings.noAccounts": "Composio: no connected accounts yet.",
   "settings.userIdSet": "Composio: User ID “{value}”. A new session will be created.",
+  "settings.userIdConfirmTitle": "Change User ID",
+  "settings.userIdConfirmBody":
+    "You are switching from “{previous}” to “{next}”. A new session will be created and you will stop seeing connected accounts for the previous User ID in this vault.",
+  "settings.userIdConfirm": "Change User ID",
+  "settings.groupAccounts": "Connected accounts",
+  "settings.accountsName": "Accounts for the current User ID",
+  "settings.accountsDesc":
+    "Connected accounts in Composio for “{userId}”. Display names stay hidden until you press Show.",
+  "settings.accountsNeedKey": "Configure the Project API key to list accounts.",
+  "settings.accountsLoading": "Loading accounts…",
+  "settings.accountsEmpty": "No connected accounts for this User ID.",
+  "settings.showDisplayNames": "Show names",
+  "settings.hideDisplayNames": "Hide names",
+  "settings.displayNameHidden": "Name hidden",
+  "settings.reconnectAccount": "Reconnect",
+  "settings.reconnectOpened": "Composio: open the browser to reconnect “{toolkit}”.",
+  "settings.revokeInComposio": "Revoke in Composio",
+  "settings.disconnectAllName": "Disconnect everything",
+  "settings.disconnectAllDesc":
+    "Deletes the key, sessions, and caches in this vault. Does not revoke accounts in Composio (use the dashboard link).",
+  "settings.disconnectAll": "Disconnect everything",
+  "settings.disconnectAllTitle": "Disconnect everything in this vault",
+  "settings.disconnectAllBody":
+    "The Project API key, sessions, and local caches will be cleared. Accounts in Composio stay active until you revoke them in the dashboard.",
+  "settings.disconnectAllConfirm": "Disconnect everything",
+  "settings.disconnectAllDone":
+    "Composio: disconnected in this vault. Configure the key again to use the plugin.",
+  "settings.openComposioDashboard": "Open Composio dashboard",
   "settings.diagCopied": "Composio: diagnostics copied.",
   "settings.diagCopyFail": "Composio: could not copy diagnostics.",
 
@@ -328,6 +356,8 @@ export const en = {
   "settings.noDiskCopy": "There is no copy on disk yet; it will be created when you open the panel or refresh.",
   "settings.emptyCache": "Empty cache",
   "settings.groupAdvanced": "Advanced",
+  "settings.collapseGroup": "Collapse section",
+  "settings.expandGroup": "Expand section",
   "settings.baseUrlName": "API base URL",
   "settings.sessionName": "Composio session",
   "settings.deleteSession": "Delete session",
