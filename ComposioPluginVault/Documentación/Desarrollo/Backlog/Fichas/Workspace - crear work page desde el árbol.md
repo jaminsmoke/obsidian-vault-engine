@@ -90,3 +90,6 @@ cssclasses:
 >
 > ### Fecha de cierre y versión
 > 2026-12-08 · 0.5.25
+>
+> ### Pendiente / seguimiento
+> Ejemplo real GitHub + outs → página: [[Workspace - ejemplo GitHub Repositories List]].
