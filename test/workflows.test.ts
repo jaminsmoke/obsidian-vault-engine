@@ -2,7 +2,11 @@ import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { readWorkflowGraph } from "../src/workflows/canvas/graph";
-import { runWorkflow, type WorkflowNodeState } from "../src/workflows/engine/run";
+import { enterCall, type CallFrame } from "../src/workflows/engine/calls";
+import {
+  runWorkflow, type RequestBudget, type WorkflowNodeState, type WorkflowResult,
+} from "../src/workflows/engine/run";
+import type { ToolNode } from "../src/workflows/nodes/types";
 
 type Edge = { fromNode: string; toNode: string; label?: string };
 
@@ -113,5 +117,175 @@ describe("workflows del Canvas nativo", () => {
     expect(() => read([
       card("uno", ["type: for"]), card("dos", ["type: for"]),
     ], [edge("uno", "dos"), edge("dos", "uno")])).toThrow("Hay un ciclo");
+  });
+});
+
+describe("llamadas entre Canvas", () => {
+  type Child = { graph: ReturnType<typeof read>; start: string };
+  type Scenario = {
+    workflows: Record<string, Child>;
+    execute: (node: ToolNode, args: Record<string, unknown>) => Promise<unknown>;
+  };
+
+  function runner({ workflows, execute }: Scenario) {
+    const run = (
+      name: string, params: Record<string, unknown> | undefined,
+      stack: CallFrame[], budget: RequestBudget, prefix: string,
+    ): Promise<Map<string, WorkflowResult>> => runWorkflow(workflows[name].graph, workflows[name].start, {
+      update: () => {},
+      budget,
+      execute,
+      call: (workflow, args) => run(
+        workflow, args, enterCall(stack, { key: workflow, name: workflow }), budget, `${prefix}${workflow}/`,
+      ),
+    }, params);
+    return run;
+  }
+
+  test("una llamada pasa sus parámetros y entrega la salida elegida", async () => {
+    const child = read([
+      card("inicio", ["type: start", "workflow: b.dias", "inputs:", "  dias: { type: number, default: 30 }"]),
+      card("consulta", ["type: tool", "tool: EXAMPLE_LIST", "args:", '  dias: "{{input.dias}}"']),
+      card("salida", ["type: return", "name: repositorios"]),
+    ], [edge("inicio", "consulta"), edge("consulta", "salida")]);
+    const parent = read([
+      card("inicio", ["type: start", "workflow: a.repos"]),
+      card("contar", ["type: call", "workflow: b.dias", "output: repositorios", "with:", "  dias: 60"]),
+      card("salida", ["type: return", "name: final"]),
+    ], [edge("inicio", "contar"), edge("contar", "salida")]);
+    const calls: unknown[] = [];
+    const run = runner({
+      workflows: { "a.repos": { graph: parent, start: "inicio" }, "b.dias": { graph: child, start: "inicio" } },
+      execute: (_node, args) => { calls.push(args); return Promise.resolve({ rows: [1, 2] }); },
+    });
+    const results = await run("a.repos", undefined, [{ key: "a.repos", name: "a.repos" }], { used: 0, max: 50 }, "");
+    expect(calls).toEqual([{ dias: 60 }]);
+    expect(results.get("final")?.data).toEqual({ rows: [1, 2] });
+  });
+
+  test("después de un for, la llamada se repite por elemento", async () => {
+    const child = read([
+      card("inicio", ["type: start", "workflow: b.uno", "inputs:", "  id: { type: text }"]),
+      card("consulta", ["type: tool", "tool: EXAMPLE_GET", "args:", '  id: "{{input.id}}"']),
+      card("salida", ["type: return", "name: detalle"]),
+    ], [edge("inicio", "consulta"), edge("consulta", "salida")]);
+    const parent = read([
+      card("inicio", ["type: start", 'value: [{id: "4"}, {id: "9"}]']),
+      card("recorrer", ["type: for"]),
+      card("llamar", ["type: call", "workflow: b.uno", "output: detalle", "with:", '  id: "{{item.id}}"']),
+      card("salida", ["type: return", "name: final"]),
+    ], [edge("inicio", "recorrer"), edge("recorrer", "llamar"), edge("llamar", "salida")]);
+    const calls: unknown[] = [];
+    const run = runner({
+      workflows: { "a.lista": { graph: parent, start: "inicio" }, "b.uno": { graph: child, start: "inicio" } },
+      execute: (_node, args) => { calls.push(args); return Promise.resolve({ code: args.id }); },
+    });
+    const results = await run("a.lista", undefined, [{ key: "a.lista", name: "a.lista" }], { used: 0, max: 50 }, "");
+    expect(calls).toEqual([{ id: "4" }, { id: "9" }]);
+    expect(results.get("final")?.data).toEqual([{ code: "4" }, { code: "9" }]);
+  });
+
+  test("el límite de consultas se comparte con los workflows llamados", async () => {
+    const child = read([
+      card("inicio", ["type: start", "workflow: b.presupuesto"]),
+      card("consulta", ["type: tool", "tool: EXAMPLE_LIST"]),
+      card("salida", ["type: return", "name: datos"]),
+    ], [edge("inicio", "consulta"), edge("consulta", "salida")]);
+    const parent = read([
+      card("inicio", ["type: start", "workflow: a.presupuesto"]),
+      card("consulta", ["type: tool", "tool: EXAMPLE_LIST"]),
+      card("llamar", ["type: call", "workflow: b.presupuesto", "output: datos"]),
+      card("salida", ["type: return", "name: final"]),
+    ], [edge("inicio", "consulta"), edge("consulta", "llamar"), edge("llamar", "salida")]);
+    let executions = 0;
+    const run = runner({
+      workflows: {
+        "a.presupuesto": { graph: parent, start: "inicio" }, "b.presupuesto": { graph: child, start: "inicio" },
+      },
+      execute: () => { executions++; return Promise.resolve({ rows: [] }); },
+    });
+    const failure = await run("a.presupuesto", undefined, [{ key: "a.presupuesto", name: "a.presupuesto" }], { used: 0, max: 1 }, "")
+      .then(() => undefined, (error: unknown) => error);
+    if (!(failure instanceof Error)) throw new Error("Se esperaba un error de presupuesto compartido.");
+    expect(failure.message).toContain("máximo de 1 consultas");
+    expect(executions).toBe(1);
+  });
+
+  test("una llamada circular se rechaza antes de la primera consulta", async () => {
+    const a = read([
+      card("inicio", ["type: start", "workflow: a.ciclo"]),
+      card("llamar", ["type: call", "workflow: b.ciclo", "output: datos"]),
+    ], [edge("inicio", "llamar")]);
+    const b = read([
+      card("inicio", ["type: start", "workflow: b.ciclo"]),
+      card("volver", ["type: call", "workflow: a.ciclo", "output: datos"]),
+    ], [edge("inicio", "volver")]);
+    let executions = 0;
+    const run = runner({
+      workflows: { "a.ciclo": { graph: a, start: "inicio" }, "b.ciclo": { graph: b, start: "inicio" } },
+      execute: () => { executions++; return Promise.resolve({ rows: [] }); },
+    });
+    const failure = await run("a.ciclo", undefined, [{ key: "a.ciclo", name: "a.ciclo" }], { used: 0, max: 50 }, "")
+      .then(() => undefined, (error: unknown) => error);
+    if (!(failure instanceof Error)) throw new Error("Se esperaba un error de ciclo.");
+    expect(failure.message).toContain("Llamada circular: a.ciclo → b.ciclo → a.ciclo");
+    expect(executions).toBe(0);
+  });
+
+  test("la profundidad de llamadas tiene un límite", () => {
+    const stack = [{ key: "a", name: "a" }, { key: "b", name: "b" }, { key: "c", name: "c" }];
+    expect(() => enterCall(stack, { key: "d", name: "d" }))
+      .toThrow("hasta 3 workflows encadenados: a → b → c → d");
+  });
+
+  test("el fallo de un subworkflow nombra el nodo donde ocurrió", async () => {
+    const child = read([
+      card("inicio", ["type: start", "workflow: b.fallo"]),
+      card("consulta", ["type: tool", "tool: EXAMPLE_LIST"]),
+      card("salida", ["type: return", "name: datos"]),
+    ], [edge("inicio", "consulta"), edge("consulta", "salida")]);
+    const parent = read([
+      card("inicio", ["type: start", "workflow: a.fallo"]),
+      card("contar", ["type: call", "label: contar", "workflow: b.fallo", "output: datos"]),
+    ], [edge("inicio", "contar")]);
+    const run = runner({
+      workflows: { "a.fallo": { graph: parent, start: "inicio" }, "b.fallo": { graph: child, start: "inicio" } },
+      execute: () => Promise.reject(new Error("sin permiso")),
+    });
+    const failure = await run("a.fallo", undefined, [{ key: "a.fallo", name: "a.fallo" }], { used: 0, max: 50 }, "")
+      .then(() => undefined, (error: unknown) => error);
+    if (!(failure instanceof Error)) throw new Error("Se esperaba un error anidado.");
+    expect(failure.message).toBe("contar › consulta: sin permiso");
+  });
+
+  test("el Canvas de ejemplo llama con 60 días y deja los archivados", async () => {
+    const root = resolve(import.meta.dir, "../ComposioPluginVault/Workflows");
+    const load = (path: string) =>
+      readWorkflowGraph(JSON.parse(readFileSync(resolve(root, path), "utf8")) as unknown, Bun.YAML.parse);
+    const example = load("GitHub/Archivados/Flujo.canvas");
+    const called = load("GitHub/Repositorios sin actividad/Flujo.canvas");
+    const archived = {
+      full_name: "viejo/archivado", archived: true, pushed_at: "2025-01-01T00:00:00Z", html_url: "https://github.com/v",
+    };
+    const active = {
+      full_name: "nuevo/activo", archived: false, pushed_at: "2025-02-01T00:00:00Z", html_url: "https://github.com/n",
+    };
+    const calls: unknown[] = [];
+    const state = recorded();
+    const run = (
+      graph: ReturnType<typeof read>, start: string, params: Record<string, unknown> | undefined,
+      stack: CallFrame[], budget: RequestBudget,
+    ): Promise<Map<string, WorkflowResult>> => runWorkflow(graph, start, {
+      update: (id, value) => { if (graph === example) state.update(id, value); },
+      budget,
+      execute: (_node, args) => { calls.push(args); return Promise.resolve({ repositories: [archived, active] }); },
+      call: (workflow, inputs) => {
+        expect(workflow).toBe("github.repositorios-sin-actividad");
+        return run(called, "inicio", inputs, enterCall(stack, { key: workflow, name: workflow }), budget);
+      },
+    }, params);
+    await run(example, "inicio", undefined, [{ key: "ejemplo", name: "ejemplo" }], { used: 0, max: 50 });
+    expect(calls).toEqual([{ page: 1, per_page: 100 }]);
+    expect(state.payload("resultado")).toEqual([archived]);
   });
 });

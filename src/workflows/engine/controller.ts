@@ -3,18 +3,27 @@ import type { ComposioTool } from "../../api/composio";
 import { executionErrorMessage, isExecutionFailed } from "../../blocks/types";
 import { errorMessage } from "../../lib/errors";
 import type ComposioToolsPlugin from "../../main";
-import { readWorkflowGraph } from "../canvas/graph";
+import { readWorkflowGraph, type WorkflowGraph } from "../canvas/graph";
 import { locateWorkflow, type WorkflowTarget } from "../canvas/locator";
 import { isWorkflowReadTool } from "../nodes/read-tools";
 import { projectBaseRows } from "../storage/rows";
 import { publishBaseRows } from "../storage/vault";
+import { enterCall, type CallFrame } from "./calls";
 import { runKey, usesOnlyDefaults } from "./inputs";
-import { runWorkflow, type WorkflowNodeState, type WorkflowResult } from "./run";
+import { requestLimit, runWorkflow, type RequestBudget, type WorkflowNodeState, type WorkflowResult } from "./run";
 
 type RunOptions = {
   view?: TextFileView;
   params?: Record<string, unknown>;
   publish?: boolean;
+};
+
+type Execution = {
+  assertScope: () => void;
+  budget: RequestBudget;
+  stack: CallFrame[];
+  tools: Map<string, ComposioTool>;
+  update: (id: string, state: WorkflowNodeState) => void;
 };
 
 type Snapshot = {
@@ -64,46 +73,32 @@ export class WorkflowController {
     };
     this.snapshots.set(key, snapshot);
     this.notify();
-    const tools = new Map<string, ComposioTool>();
     const assertScope = () => {
       if (snapshot.scope !== client.accountScope) throw new Error("Cambió la cuenta de Composio. Ejecuta el workflow de nuevo.");
     };
+    const execution: Execution = {
+      assertScope,
+      budget: { used: 0, max: requestLimit },
+      stack: [],
+      tools: new Map(),
+      update: (id, state) => {
+        snapshot.nodes.set(id, state);
+        this.notify();
+      },
+    };
     try {
-      const file = this.plugin.app.vault.getFileByPath(path);
-      if (!file || file.extension !== "canvas") throw new Error("No se encontró el Canvas del workflow.");
-      const view = options.view;
-      const source = view?.file?.path === path ? view.getViewData() : await this.plugin.app.vault.read(file);
-      const raw: unknown = JSON.parse(source);
-      const graph = readWorkflowGraph(raw, (source) => parseYaml(source) as unknown);
+      const graph = await this.readGraph(path, options.view);
       const start = graph.nodes.get(startId);
       if (start?.type !== "start") throw new Error(`No existe el nodo de inicio ${startId}.`);
-      const results = await runWorkflow(graph, startId, {
-        update: (id, state) => {
-          snapshot.nodes.set(id, state);
-          this.notify();
-        },
-        execute: async (node, args) => {
-          assertScope();
-          let tool = tools.get(node.tool);
-          if (!tool) {
-            tool = await client.getTool(node.tool);
-            tools.set(node.tool, tool);
-          }
-          if (!isWorkflowReadTool(tool)) {
-            throw new Error(`${node.tool} necesita una etiqueta explícita de lectura para ejecutar un workflow.`);
-          }
-          assertScope();
-          const response = await client.execute(node.tool, args, node.account);
-          assertScope();
-          if (isExecutionFailed(response)) throw new Error(executionErrorMessage(response));
-          return response.data ?? response;
-        },
-      }, options.params);
+      execution.stack = [{ key: `${path}#${startId}`, name: start.workflow ?? path }];
+      const results = await this.runGraph(graph, startId, options.params, execution);
       assertScope();
       const bases = [...results.values()].filter((result) => result.node.base);
       if (bases.length > 1) throw new Error("Cada ejecución puede publicar una Base.");
       const publish = options.publish === true || usesOnlyDefaults(start, options.params);
       if (bases.length === 1 && publish) {
+        const file = this.plugin.app.vault.getFileByPath(path);
+        if (!file) throw new Error("No se encontró el Canvas del workflow.");
         if (!start.workflow) throw new Error("Asigna un identificador de workflow al inicio antes de publicar la Base.");
         const publishedAt = new Date().toISOString();
         await publishBaseRows(this.plugin.app, file, projectBaseRows(start.workflow, bases[0], publishedAt), assertScope);
@@ -118,6 +113,52 @@ export class WorkflowController {
       this.activePaths.delete(key);
       this.notify();
     }
+  }
+
+  private async readGraph(path: string, view?: TextFileView): Promise<WorkflowGraph> {
+    const file = this.plugin.app.vault.getFileByPath(path);
+    if (!file || file.extension !== "canvas") throw new Error("No se encontró el Canvas del workflow.");
+    const source = view?.file?.path === path ? view.getViewData() : await this.plugin.app.vault.read(file);
+    return readWorkflowGraph(JSON.parse(source) as unknown, (text) => parseYaml(text) as unknown);
+  }
+
+  private runGraph(
+    graph: WorkflowGraph, startId: string, params: Record<string, unknown> | undefined, execution: Execution,
+  ): Promise<Map<string, WorkflowResult>> {
+    const client = this.plugin.client;
+    return runWorkflow(graph, startId, {
+      update: execution.update,
+      budget: execution.budget,
+      execute: async (node, args) => {
+        execution.assertScope();
+        let tool = execution.tools.get(node.tool);
+        if (!tool) {
+          tool = await client.getTool(node.tool);
+          execution.tools.set(node.tool, tool);
+        }
+        if (!isWorkflowReadTool(tool)) {
+          throw new Error(`${node.tool} necesita una etiqueta explícita de lectura para ejecutar un workflow.`);
+        }
+        execution.assertScope();
+        const response = await client.execute(node.tool, args, node.account);
+        execution.assertScope();
+        if (isExecutionFailed(response)) throw new Error(executionErrorMessage(response));
+        return response.data ?? response;
+      },
+      call: (workflow, inputs) => this.callWorkflow(workflow, inputs, execution),
+    }, params);
+  }
+
+  private async callWorkflow(
+    workflow: string, params: Record<string, unknown>, execution: Execution,
+  ): Promise<Map<string, WorkflowResult>> {
+    execution.assertScope();
+    const target = await locateWorkflow(this.plugin.app.vault, workflow);
+    const stack = enterCall(execution.stack, { key: `${target.path}#${target.start}`, name: workflow });
+    const graph = await this.readGraph(target.path);
+    execution.assertScope();
+    // Un flujo llamado no publica Base ni escribe el estado de sus nodos en la tarjeta raíz.
+    return this.runGraph(graph, target.start, params, { ...execution, stack, update: () => {} });
   }
 
   private notify(): void {

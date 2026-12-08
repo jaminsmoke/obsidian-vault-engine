@@ -2,6 +2,15 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.7
+
+- **Llamar a un workflow desde otro Canvas**. Nodo `call`: elige un flujo por su identificador (`workflow`), le pasa entradas con `with` y entrega la salida elegida con `output`. Después de un `for` llama una vez por elemento.
+- **Presupuesto compartido**: las 50 consultas de una ejecución cuentan también las de los workflows llamados.
+- **Sin ciclos silenciosos**: una llamada circular (A → B → A) o una cadena de más de 3 workflows se rechaza antes de la primera consulta, con el camino completo en el mensaje.
+- **Errores con camino**: si falla un subworkflow, la tarjeta muestra dónde (`llamar › consulta: …`). El flujo llamado usa sus propias cuentas, exige herramientas de lectura y no publica Base.
+- **Canvas de ejemplo**: `Workflows/GitHub/Archivados` llama al workflow de repositorios con `dias: 60` y deja los archivados.
+- **La Base del panel ya no se queda cargando**: la copia oculta del panel no pinta su Base, así que desaparece el contenedor en carga permanente.
+
 ## 0.5.6
 
 - **Workflows con parámetros**. El nodo de inicio declara `inputs` con tipo (`text`, `number` o `boolean`), valor predeterminado y, según el tipo, `min`/`max` u `options`.

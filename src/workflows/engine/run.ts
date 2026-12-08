@@ -1,7 +1,7 @@
 import { getByPath, resolveCollection } from "../../blocks/helpers";
 import { errorMessage } from "../../lib/errors";
 import type { WorkflowGraph, WorkflowPort } from "../canvas/graph";
-import type { PrintNode, ReturnNode, ToolNode } from "../nodes/types";
+import type { CallNode, PrintNode, ReturnNode, ToolNode } from "../nodes/types";
 import { resolveInputs } from "./inputs";
 import { bindings, matches, printData } from "./values";
 
@@ -9,14 +9,28 @@ type Value = { kind: "value"; data: unknown } | { kind: "items"; data: unknown[]
 type Outputs = Partial<Record<WorkflowPort, Value>>;
 export type WorkflowResult = { node: ReturnNode; data: unknown };
 
+/** Consultas de una ejecución completa, contando también las de los workflows llamados. */
+export const requestLimit = 50;
+export type RequestBudget = { used: number; max: number };
+
+/** Error de un nodo concreto: guarda qué nodo falló para poder anidar el camino. */
+export class WorkflowNodeError extends Error {
+  constructor(message: string, readonly node: string) {
+    super(message);
+    this.name = "WorkflowNodeError";
+  }
+}
+
 export type WorkflowNodeState =
   | { status: "running" | "skipped" }
   | { status: "error"; message: string }
   | { status: "done"; count?: number; result?: { node: PrintNode; data: unknown } };
 
-type WorkflowRuntime = {
+export type WorkflowRuntime = {
   execute: (node: ToolNode, args: Record<string, unknown>) => Promise<unknown>;
   update: (id: string, state: WorkflowNodeState) => void;
+  call?: (workflow: string, params: Record<string, unknown>) => Promise<Map<string, WorkflowResult>>;
+  budget?: RequestBudget;
   now?: () => number;
 };
 
@@ -39,26 +53,51 @@ export async function runWorkflow(
   const ran = new Set<string>();
   const results = new Map<string, WorkflowResult>();
   const now = runtime.now?.() ?? Date.now();
-  let requests = 0;
+  const budget = runtime.budget ?? { used: 0, max: requestLimit };
 
-  async function call(node: ToolNode, args: Record<string, unknown>): Promise<unknown> {
-    if (++requests > 50) throw new Error("La ejecución alcanzó el máximo de 50 consultas.");
+  async function request(node: ToolNode, args: Record<string, unknown>): Promise<unknown> {
+    if (++budget.used > budget.max) {
+      throw new Error(`La ejecución alcanzó el máximo de ${budget.max} consultas.`);
+    }
     return runtime.execute(node, args);
   }
 
   async function toolValue(node: ToolNode, input: unknown): Promise<unknown> {
     const args = bindings(node.args, input, inputs) as Record<string, unknown>;
-    if (!node.paginate) return call(node, args);
+    if (!node.paginate) return request(node, args);
     const { path, pageSize, maxPages } = node.paginate;
     const combined: unknown[] = [];
     for (let page = 1; page <= maxPages; page++) {
-      const result = await call(node, { ...args, page, per_page: pageSize });
+      const result = await request(node, { ...args, page, per_page: pageSize });
       const rows = getByPath(result, path);
       if (!Array.isArray(rows)) throw new Error(`La respuesta de ${node.tool} no trae una lista en ${path}.`);
       combined.push(...rows as unknown[]);
       if (rows.length < pageSize) return combined;
     }
     throw new Error(`Se alcanzó el máximo de páginas en ${node.label ?? node.id}.`);
+  }
+
+  async function callValue(node: CallNode, item: unknown): Promise<unknown> {
+    if (!runtime.call) throw new Error("Este contexto no puede llamar a otros workflows.");
+    const params = bindings(node.with ?? {}, item, inputs) as Record<string, unknown>;
+    let called: Map<string, WorkflowResult>;
+    try {
+      called = await runtime.call(node.workflow, params);
+    } catch (error) {
+      const inner = error instanceof WorkflowNodeError ? `${error.node}: ${error.message}` : errorMessage(error);
+      throw new Error(`${node.label ?? node.id} › ${inner}`, { cause: error });
+    }
+    if (!node.output) {
+      return Object.fromEntries([...called].map(([name, result]) => [name, result.data]));
+    }
+    const chosen = called.get(node.output);
+    if (!chosen) {
+      const names = [...called.keys()];
+      throw new Error(names.length
+        ? `${node.workflow} no devuelve «${node.output}». Salidas disponibles: ${names.join(", ")}.`
+        : `${node.workflow} no devolvió ninguna salida con nombre.`);
+    }
+    return chosen.data;
   }
 
   async function visit(id: string, input: Value): Promise<void> {
@@ -81,6 +120,17 @@ export async function runWorkflow(
             outputs.next = items(batch);
           } else {
             outputs.next = value(await toolValue(node, input.data));
+          }
+          if (Array.isArray(outputs.next.data)) count = outputs.next.data.length;
+          break;
+        }
+        case "call": {
+          if (input.kind === "items") {
+            const batch: unknown[] = [];
+            for (const entry of input.data) batch.push(await callValue(node, entry));
+            outputs.next = items(batch);
+          } else {
+            outputs.next = value(await callValue(node, input.data));
           }
           if (Array.isArray(outputs.next.data)) count = outputs.next.data.length;
           break;
@@ -124,7 +174,7 @@ export async function runWorkflow(
       }
     } catch (error) {
       runtime.update(id, { status: "error", message: errorMessage(error) });
-      throw error;
+      throw new WorkflowNodeError(errorMessage(error), node.label ?? node.id);
     }
     runtime.update(id, { status: "done", count, result });
     for (const edge of graph.outgoing.get(id) ?? []) {

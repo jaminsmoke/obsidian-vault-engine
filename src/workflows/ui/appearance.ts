@@ -28,6 +28,7 @@ export function renderNodePorts(root: HTMLElement, node: WorkflowNode): void {
 export function nodeDetail(node: WorkflowNode): string | undefined {
   switch (node.type) {
     case "tool": return node.account ? `${node.tool} · ${node.account}` : node.tool;
+    case "call": return node.output ? `${node.workflow} · ${node.output}` : node.workflow;
     case "for": return node.path ? `Recorre ${node.path}` : "Pasa cada elemento de la lista.";
     case "return": return `Salida ${node.name}${node.base ? " · Base" : ""}`;
     case "if": return node.op === "older-than-days"

@@ -2,7 +2,7 @@
 
 Cada nodo es una tarjeta de texto del Canvas nativo con un bloque `composio-workflow`. Edita la tarjeta para cambiar su YAML. Une las tarjetas con flechas en la dirección en que deben viajar los datos. Cada nodo tiene un `id` único y puede tener un `label` para mostrar en la tarjeta.
 
-Haz **clic derecho en una zona vacía del Canvas → Añadir nodo de workflow** y elige un nodo por nombre o categoría. El nodo aparece en el punto del clic, con un ID único. Desde la paleta de comandos, **Añadir nodo de workflow** busca un hueco cerca del centro. Al elegir una herramienta se abre un selector con las herramientas de lectura del catálogo.
+Haz **clic derecho en una zona vacía del Canvas → Añadir nodo de workflow** y elige un nodo por nombre o categoría. El nodo aparece en el punto del clic, con un ID único. Desde la paleta de comandos, **Añadir nodo de workflow** busca un hueco cerca del centro. Al elegir una herramienta se abre un selector con las herramientas de lectura del catálogo, y al elegir **Llamar workflow** otro con los workflows que declaran un identificador en `Workflows/`.
 
 Cada familia se distingue por su color, icono y nombre. Las tarjetas muestran **Entrada** y **Salida** según su función. En un `if`, usa las conexiones nativas y etiqueta las flechas `sí` y `no` para indicar qué rama debe seguir cada elemento.
 
@@ -12,6 +12,7 @@ Cada familia se distingue por su color, icono y nombre. Las tarjetas muestran **
 | `tool` | Ejecuta una herramienta con una etiqueta explícita de lectura. Usa `tool`, `args` y, si hay varias cuentas, `account` con el alias o ID de la elegida. |
 | `for` | Recorre una lista. Usa `path` si la lista está dentro de un objeto. Una herramienta situada después recibe cada elemento por separado. |
 | `if` | Evalúa `path`, `op` y `value`. Las flechas salientes se etiquetan `sí` o `no`. Después de un `for`, cada elemento va a la rama que le corresponde. |
+| `call` | Ejecuta otro workflow por su identificador. Usa `with` para pasar sus entradas y `output` para elegir la salida que sigue; después de un `for`, llama una vez por elemento. |
 | `print` | Muestra la salida. `format: auto` elige texto, JSON o lista según el dato. También admite `text`, `json`, `list` y `table`. |
 | `return` | Declara una salida con `name` y pasa los mismos datos al siguiente nodo. Con `base`, publica una lista de filas y asigna cada propiedad de la Base a un campo de la lista. |
 
@@ -21,6 +22,8 @@ En un nodo `tool`, escribe `"{{item.id}}"` como valor completo de un argumento p
 
 El nodo `if` admite `eq`, `neq`, `gt`, `gte`, `lt`, `lte`, `exists` y `older-than-days`. En este último, `value` es un número de días y `path` apunta a una fecha.
 
+En un nodo `call`, `workflow` es el identificador del flujo que se ejecuta y `with` sus entradas, con literales o `"{{item.campo}}"`. `output` elige la salida que sigue al nodo; sin `output`, entrega todas las salidas por su nombre. El flujo llamado usa sus propias cuentas y solo herramientas de lectura, no publica Base y comparte el presupuesto de consultas con el flujo que lo llama.
+
 En un `print` de tipo `table` puedes usar las mismas `columns` y `link` que en un bloque de tabla. Un `print` de tipo `list` acepta una plantilla `item`. Para ordenar, usa `sort.path`, `sort.direction` (`asc` o `desc`) y `sort.as` (`text`, `number` o `date`).
 
 ## Paquetes y paneles
@@ -29,6 +32,8 @@ Crea una carpeta por workflow dentro de `Workflows/`, con `Flujo.canvas` y, si p
 
 Los paneles viven en `Paneles/`. Un bloque `type: view` usa el identificador `workflow` para ejecutar desde cualquier nota y puede mostrar una salida nombrada con `output`. También acepta `with: { dias: 60 }` para pasar parámetros, y cada conjunto de valores guarda su propia ejecución en memoria. La Base solo la publica la ejecución que usa los valores predeterminados; añade `publish: true` al bloque para publicar desde un panel con parámetros. Si quieres filtros y vistas nativas, indica por ejemplo `base: "Resultados.base#Repositorios"`. El bloque incrusta la Base del paquete y actualiza la vista al publicar. Las referencias antiguas por `canvas` y `start` siguen disponibles. Las salidas estructuradas de la ejecución viven en memoria y la proyección tabular queda guardada en la bóveda.
 
-Esta primera versión admite una entrada por nodo, varias salidas y hasta 50 consultas por ejecución. Usa `for` para recorrer datos y conserva el grafo sin ciclos.
+Esta primera versión admite una entrada por nodo, varias salidas y hasta 50 consultas por ejecución, contando las de los workflows llamados. Una llamada encadena hasta 3 workflows y las llamadas circulares se rechazan antes de la primera consulta, con el camino completo en el mensaje («Llamada circular: a → b → a»). Usa `for` para recorrer datos y conserva el grafo sin ciclos.
+
+Ejemplo de llamada: [[Workflows/GitHub/Archivados/Flujo.canvas|Repositorios archivados]] llama al workflow de repositorios con `dias: 60`, se queda con los archivados y muestra el recuento en el pie de la tabla.
 
 [[Workflows/GitHub/Repositorios sin actividad/Flujo.canvas|Abrir el workflow de repositorios]]

@@ -35,4 +35,10 @@ export type PrintNode = NamedNode & {
   sort?: { path: string; direction: "asc" | "desc"; as: "text" | "number" | "date" };
 };
 export type ReturnNode = NamedNode & { type: "return"; name: string; base?: Record<string, string> };
-export type WorkflowNode = StartNode | ToolNode | ForNode | IfNode | PrintNode | ReturnNode;
+export type CallNode = NamedNode & {
+  type: "call";
+  workflow: string;
+  with?: Record<string, unknown>;
+  output?: string;
+};
+export type WorkflowNode = StartNode | ToolNode | ForNode | IfNode | CallNode | PrintNode | ReturnNode;

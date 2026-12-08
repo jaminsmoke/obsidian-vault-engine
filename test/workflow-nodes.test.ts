@@ -7,15 +7,19 @@ import { isWorkflowReadTool } from "../src/workflows/nodes/read-tools";
 test("cada opción del catálogo crea una tarjeta que el motor reconoce", () => {
   const nodes = Object.values(nodeLibrary).map((definition, index) => {
     const tool = definition.type === "tool" ? { slug: "GITHUB_GET_PROFILE", name: "Leer: perfil" } : undefined;
+    const workflow = definition.type === "call" ? "github.repositorios-sin-actividad" : undefined;
     return {
       id: `canvas-${index}`, type: "text",
-      text: createNodeText(definition.type, definition.prefix, tool),
+      text: createNodeText(definition.type, definition.prefix, tool, workflow),
     };
   });
   const graph = readWorkflowGraph({ nodes, edges: [] }, Bun.YAML.parse);
-  expect([...graph.nodes.values()].map((node) => node.type)).toEqual(["start", "tool", "for", "if", "print", "return"]);
+  expect([...graph.nodes.values()].map((node) => node.type))
+    .toEqual(["start", "tool", "for", "if", "call", "print", "return"]);
   expect(graph.nodes.get("herramienta")).toMatchObject({ label: "Leer: perfil", tool: "GITHUB_GET_PROFILE", args: {} });
   expect(graph.nodes.get("condicion")).toMatchObject({ op: "exists" });
+  expect(graph.nodes.get("llamar")).toMatchObject({ workflow: "github.repositorios-sin-actividad", with: {} });
+  expect(() => createNodeText("call", "llamar")).toThrow("Elige un workflow");
 });
 
 test("añadir nodos evita IDs existentes incluso cuando el Canvas tiene borradores", () => {
@@ -28,6 +32,7 @@ test("añadir nodos evita IDs existentes incluso cuando el Canvas tiene borrador
   const taken = existingNodeIds({ nodes }, Bun.YAML.parse);
   expect(nextNodeId("start", taken)).toBe("inicio-3");
   expect(nextNodeId("print", taken)).toBe("resultado");
+  expect(nextNodeId("call", taken)).toBe("llamar");
 });
 
 test("el selector de herramientas y el motor excluyen mutaciones y etiquetas ambiguas", () => {

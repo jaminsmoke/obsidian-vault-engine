@@ -5,6 +5,7 @@ import { nodeFamilies, nodeLibrary, type NodeDefinition } from "../nodes/library
 import { isWorkflowReadTool } from "../nodes/read-tools";
 import { WorkflowPicker } from "../ui/picker";
 import { insertWorkflowNode } from "./insert";
+import { listWorkflows } from "./locator";
 import { canvasCenter, getCanvasSurface, withCanvasMenu, type CanvasSurface } from "./native";
 import type { NodePlacement } from "./placement";
 
@@ -58,6 +59,8 @@ function chooseNode(plugin: ComposioToolsPlugin, target: CanvasSurface, placemen
   })), (definition) => {
     if (definition.type === "tool") {
       void chooseTool(plugin, target, placement, definition).catch((error) => new Notice(errorMessage(error)));
+    } else if (definition.type === "call") {
+      void chooseWorkflow(plugin, target, placement, definition).catch((error) => new Notice(errorMessage(error)));
     } else {
       insert(target, placement, definition);
     }
@@ -79,11 +82,25 @@ async function chooseTool(
   })), (tool) => insert(target, placement, definition, tool)).open();
 }
 
+async function chooseWorkflow(
+  plugin: ComposioToolsPlugin, target: CanvasSurface, placement: NodePlacement, definition: NodeDefinition,
+): Promise<void> {
+  const workflows = await listWorkflows(plugin.app.vault);
+  if (!workflows.length) {
+    new Notice("No hay workflows con identificador. Escribe `workflow` en el nodo de inicio de otro Canvas dentro de Workflows/.");
+    return;
+  }
+  new WorkflowPicker(plugin.app, "Busca el workflow que quieres llamar…", workflows.map((entry) => ({
+    value: entry, title: entry.workflow, detail: entry.path, icon: definition.icon,
+  })), (entry) => insert(target, placement, definition, undefined, entry.workflow)).open();
+}
+
 function insert(
-  target: CanvasSurface, placement: NodePlacement, definition: NodeDefinition, tool?: { name: string; slug: string },
+  target: CanvasSurface, placement: NodePlacement, definition: NodeDefinition,
+  tool?: { name: string; slug: string }, workflow?: string,
 ): void {
   try {
-    insertWorkflowNode(target, placement, definition, tool);
+    insertWorkflowNode(target, placement, definition, tool, workflow);
   } catch (error) {
     new Notice(errorMessage(error));
   }

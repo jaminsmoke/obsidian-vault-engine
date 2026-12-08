@@ -9,6 +9,7 @@ export function insertWorkflowNode(
   placement: NodePlacement,
   definition: NodeDefinition,
   tool?: { slug: string; name: string },
+  workflow?: string,
 ): void {
   const live = getCanvasSurface(target.view);
   if (!live || live.canvas !== target.canvas || live.path !== target.path || live.canvas.readonly) {
@@ -19,7 +20,7 @@ export function insertWorkflowNode(
   const id = nextNodeId(definition.type, ids);
   const pos = placeInCanvas(placement, definition.size, raw);
   const node = live.canvas.createTextNode({
-    pos, size: definition.size, text: createNodeText(definition.type, id, tool), save: false, focus: false,
+    pos, size: definition.size, text: createNodeText(definition.type, id, tool, workflow), save: false, focus: false,
   });
   node.setColor?.(nodeFamilies[definition.family].color);
   live.canvas.requestSave();

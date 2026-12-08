@@ -38,6 +38,19 @@ export function parseWorkflowNode(data: unknown): WorkflowNode {
       };
     case "return":
       return parseReturn(data, id, label);
+    case "call": {
+      const workflow = workflowId(data.workflow);
+      if (!workflow) throw new Error(`Falta el identificador del workflow en ${id}.`);
+      if (data.with !== undefined && !isRecord(data.with)) throw new Error(`with debe ser un objeto en ${id}.`);
+      const output = string(data.output);
+      if (output !== undefined && !/^[a-z][a-z0-9_-]*$/.test(output)) {
+        throw new Error(`La salida elegida en ${id} no es un nombre válido.`);
+      }
+      return {
+        id, label, type: data.type, workflow,
+        with: isRecord(data.with) ? data.with : undefined, output,
+      };
+    }
     case "tool": {
       const tool = string(data.tool);
       if (!tool || !/^[A-Z][A-Z0-9_]*$/.test(tool)) throw new Error(`Falta una herramienta válida en ${id}.`);

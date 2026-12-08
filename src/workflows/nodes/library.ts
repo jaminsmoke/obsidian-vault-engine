@@ -36,6 +36,10 @@ export const nodeLibrary: Record<NodeKind, NodeDefinition> = {
     type: "if", title: "Condición", family: "logic", icon: "git-branch", prefix: "condicion",
     help: "Reparte los datos entre las ramas Sí y No.", size: { width: 300, height: 195 },
   },
+  call: {
+    type: "call", title: "Llamar workflow", family: "logic", icon: "workflow", prefix: "llamar",
+    help: "Ejecuta otro workflow y usa su salida.", size: { width: 340, height: 200 },
+  },
   print: {
     type: "print", title: "Mostrar resultado", family: "output", icon: "list-tree", prefix: "resultado",
     help: "Muestra texto, JSON, una lista o una tabla.", size: { width: 420, height: 340 },
@@ -54,8 +58,14 @@ export function nextNodeId(type: NodeKind, taken: ReadonlySet<string>): string {
   return `${prefix}-${suffix}`;
 }
 
-export function createNodeText(type: NodeKind, id: string, tool?: { slug: string; name: string }): string {
+export function createNodeText(
+  type: NodeKind, id: string, tool?: { slug: string; name: string }, workflow?: string,
+): string {
   const body = [`type: ${type}`, `id: ${id}`];
+  if (type === "call") {
+    if (!workflow) throw new Error("Elige un workflow para llamar.");
+    body.push(`workflow: ${workflow}`, "with: {}");
+  }
   if (type === "tool") {
     if (!tool || !/^[A-Z][A-Z0-9_]*$/.test(tool.slug)) throw new Error("Elige una herramienta de lectura.");
     body.push(`tool: ${tool.slug}`, `label: ${JSON.stringify(tool.name || tool.slug)}`, "args: {}");
