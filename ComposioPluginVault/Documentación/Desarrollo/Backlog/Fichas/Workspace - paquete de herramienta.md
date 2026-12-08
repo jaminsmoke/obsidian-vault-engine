@@ -19,7 +19,7 @@ cssclasses:
 # Workspace: paquete de herramienta
 
 > [!note] Arranque 2026-12-08
-> **En curso.** Parte 1 (contrato + migración) en 0.5.19. **Parte 2** (etiquetas en el tree + protección blanda + comando crear): **0.5.20**.
+> **En curso.** Parte 1 en 0.5.19 · Parte 2 (tree + crear) en 0.5.20 · **0.5.21** corrige la etiqueta `workspace` en cada carpeta de paquete (detección de manifiesto + repintado al expandir).
 >
 > Decisiones:
 > - **family** (*familia*); manifiesto `workspace.json`
@@ -72,7 +72,7 @@ cssclasses:
 > - [x] Etiquetas `workspaces` / `family` / `workspace` en el file explorer
 > - [x] Comando **Crear workspace…** y raíz asegurada
 > - [x] Archivos sueltos bajo raíz/family clasificados como loose (ignorados por el motor)
-> - [ ] Probado en Obsidian con 0.5.20
+> - [ ] Probado en Obsidian con 0.5.21 (etiquetas raíz / family / workspace)
 
 ## Plan / Tareas
 
@@ -80,8 +80,8 @@ cssclasses:
 >
 > - [x] Parte 1: contrato, código, migración, 0.5.19
 > - [x] Parte 2: tree labels + crear workspace + protección blanda
-> - [x] Tests, docs, bump 0.5.20
-> - [ ] Verificar en Obsidian y cerrar ficha
+> - [x] Tests, docs, bump 0.5.20–0.5.21
+> - [ ] Verificar en Obsidian (badge en cada workspace) y cerrar ficha
 
 ## Verificación
 
@@ -89,7 +89,7 @@ cssclasses:
 > - [x] Tests pasan
 > - [x] Build OK
 > - [ ] Probado en Obsidian (etiquetas + crear workspace)
-> - [x] Docs / changelog (0.5.20)
+> - [x] Docs / changelog (0.5.21)
 > - [x] Family no ejecuta; solo carpetas con manifiesto publican
 
 ## Documentación / Enlaces
@@ -101,12 +101,12 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- En curso 2026-12-08 · 0.5.20
+> [!example]- En curso 2026-12-08 · 0.5.21
 >
 > ### Resumen de lo implementado
-> Parte 1: `workspace.json`, locator, migración. Parte 2: etiquetas en el explorador, comando crear, clasificación loose.
+> Parte 1–2 + fix: manifiesto por árbol de carpetas y MutationObserver para etiquetar cada workspace al expandir.
 >
 > ### Pendiente / seguimiento
-> Probar 0.5.20 en Obsidian y cerrar.
+> Probar 0.5.21 en Obsidian y cerrar.
 >
 > ### Fecha de cierre y versión

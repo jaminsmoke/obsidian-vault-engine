@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.21
+
+- **Etiqueta `workspace` en carpetas de paquete.** Se detecta el `workspace.json` recorriendo el árbol de `Workspaces/` y se repinta el explorador al expandir carpetas, para que cada workspace muestre su badge (además de `workspaces` y `family`).
+
 ## 0.5.20
 
 - **Workspaces en el árbol.** La raíz `Workspaces/`, cada *family* y cada workspace muestran etiqueta en el explorador (`workspaces` / `family` / `workspace`). Comando **Crear workspace…**; archivos sueltos fuera de un paquete se ignoran.
