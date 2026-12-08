@@ -2,6 +2,11 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.29
+
+- **Document bar (P32).** Barra en notas `.md` en edición: formato core + insertar marco Composio (suggester). Comando *Insertar marco Composio*.
+- **Seguridad / higiene (P14, P13, P15).** Detalles de entorno local fuera de la docs pública; User IDs en modal (sin Notice con nombres); bun 1.4.0 fijo en CI, `bun audit` y Dependabot.
+
 ## 0.5.28
 
 - **Ajustes sin barrel (P30).** La pestaña de ajustes vive en `ui/settings/tab.ts` (módulos helpers/definitions/status/connection); literales de Ajustes y diagnóstico traducidos.
