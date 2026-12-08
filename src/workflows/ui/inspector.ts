@@ -4,6 +4,10 @@ import { errorMessage } from "../../lib/errors";
 import { prettyJson } from "../../lib/json";
 import type ComposioToolsPlugin from "../../main";
 import { updateCanvasNode } from "../canvas/edit";
+import {
+  isWorkflowSourceExtension,
+  parseWorkflowDocument,
+} from "../canvas/format";
 import { readWorkflowGraph, type WorkflowGraph } from "../canvas/graph";
 import type { NestedTrace, WorkflowTrace } from "../engine/trace";
 import type { WorkflowNodeState } from "../engine/run";
@@ -83,8 +87,10 @@ export class WorkflowInspectorView extends ItemView {
     this.loadError = undefined;
     try {
       const file = this.app.vault.getFileByPath(path);
-      if (!file) throw new Error("No se encontró el Canvas del workflow.");
-      const raw: unknown = JSON.parse(await this.app.vault.read(file));
+      if (!file || !isWorkflowSourceExtension(file.extension)) {
+        throw new Error("No se encontró el archivo del workflow.");
+      }
+      const raw = parseWorkflowDocument(await this.app.vault.read(file));
       this.graph = readWorkflowGraph(raw, (source) => parseYaml(source) as unknown);
       if (!this.selected || !this.graph.nodes.has(this.selected)) {
         this.selected = [...this.graph.nodes.keys()][0];

@@ -1,6 +1,7 @@
 import { MarkdownRenderChild, TextFileView, type MarkdownPostProcessorContext } from "obsidian";
 import { errorMessage } from "../../lib/errors";
 import type ComposioToolsPlugin from "../../main";
+import { isWorkflowSourcePath } from "../canvas/format";
 import type { WorkflowTarget } from "../canvas/locator";
 import { nodeLibrary } from "../nodes/library";
 import type { WorkflowNode } from "../nodes/types";
@@ -52,7 +53,7 @@ export class WorkflowCard extends MarkdownRenderChild {
 
   private path(): string | undefined {
     if (this.config?.type === "view") return this.panelTarget?.path ?? this.config.canvas;
-    if (this.ctx.sourcePath.endsWith(".canvas")) return this.ctx.sourcePath;
+    if (isWorkflowSourcePath(this.ctx.sourcePath)) return this.ctx.sourcePath;
     return this.nativeView()?.file?.path;
   }
 

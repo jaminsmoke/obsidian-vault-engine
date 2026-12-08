@@ -22,12 +22,12 @@ cssclasses:
 >
 > **Primer caso**
 >
-> El workflow [[Workflows/GitHub/Repositorios sin actividad/Flujo.canvas|Repositorios sin actividad]] usa un umbral de 30 días. Un panel podrá pedir 60 o 90 días sin cambiar el Canvas y recibirá la salida nombrada `repositorios`.
+> El workflow [[Workflows/GitHub/Repositorios sin actividad/Flujo.workflow|Repositorios sin actividad]] usa un umbral de 30 días. Un panel podrá pedir 60 o 90 días sin cambiar el Canvas y recibirá la salida nombrada `repositorios`.
 >
 > **Hoy en el código**
 > - El nodo `start` solo tiene `value` y `workflow` (`src/workflows/nodes/types.ts:5`, `nodes/parse.ts:33-34`). El motor arranca con `value(undefined)` y `start` emite `node.value` (`engine/run.ts:70-72`, `:132`). `WorkflowController.run(path, startId, view)` no tiene ningún canal para pasar parámetros (`engine/controller.ts:50`).
 > - El bloque `type: view` de una nota solo admite `canvas`, `workflow`, `start`, `output`, `base` y `label` (`ui/config.ts:7-15`, `:21-36`). La tarjeta lo resuelve con `locateWorkflow` y ejecuta (`ui/card.ts:59-75`).
-> - La única plantilla de datos es `{{item.campo}}` como valor completo de un argumento (`engine/values.ts:4-18`). El umbral de 30 días está escrito a mano en la tarjeta `filtro` del Canvas (`Workflows/GitHub/Repositorios sin actividad/Flujo.canvas`, nodo `filtro`: `op: older-than-days`, `value: 30`), y `parseWorkflowNode` exige que sea un número (`nodes/parse.ts:62-64`).
+> - La única plantilla de datos es `{{item.campo}}` como valor completo de un argumento (`engine/values.ts:4-18`). El umbral de 30 días está escrito a mano en la tarjeta `filtro` del Canvas (`Workflows/GitHub/Repositorios sin actividad/Flujo.workflow`, nodo `filtro`: `op: older-than-days`, `value: 30`), y `parseWorkflowNode` exige que sea un número (`nodes/parse.ts:62-64`).
 > - La Base se publica por workflow y salida: `<paquete>/_datos/<salida>/actual` (`storage/vault.ts:44-50`), y `Resultados.base` filtra por `composio_workflow` y `composio_salida`. Dos ejecuciones con parámetros distintos reemplazarían la misma carpeta `actual`.
 > - La instantánea de una ejecución se guarda por ruta de Canvas (`engine/controller.ts:23`, `:29-32`, `:57`) y `activePaths` impide dos ejecuciones simultáneas del mismo Canvas (`:51`): dos paneles con parámetros distintos compartirían resultado y se bloquearían entre sí.
 
@@ -113,7 +113,7 @@ cssclasses:
 > ### Archivos / commits / PR
 > - `src/workflows/nodes/inputs.ts` y `src/workflows/engine/inputs.ts` (nuevos), `nodes/types.ts`, `nodes/parse.ts`, `engine/values.ts`, `engine/run.ts`, `engine/controller.ts`, `ui/config.ts`, `ui/card.ts`.
 > - Tests: `test/workflow-inputs.test.ts` (nuevo).
-> - `Workflows en Canvas.md`, `Paneles/Repositorios sin actividad.md`, `Flujo.canvas` y `release-notes.md`.
+> - `Workflows en Canvas.md`, `Paneles/Repositorios sin actividad.md`, `Flujo.workflow` y `release-notes.md`.
 > - Commit `1faae22` · tag `0.5.6` con release publicado en GitHub (2026-12-08). CI y Release en verde.
 >
 > ### Decisiones y desviaciones

@@ -115,7 +115,7 @@ args:
 ## Paneles
 
 - [[Issues de GitHub]] — ver y crear issues del repositorio.
-- [[Paneles/Repositorios sin actividad.md|Repositorios sin actividad]] — panel de resultados del [[Workflows/GitHub/Repositorios sin actividad/Flujo.canvas|workflow de GitHub]].
+- [[Paneles/Repositorios sin actividad.md|Repositorios sin actividad]] — panel de resultados del [[Workflows/GitHub/Repositorios sin actividad/Flujo.workflow|workflow de GitHub]].
 
 ## Documentación
 

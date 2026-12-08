@@ -1,5 +1,6 @@
 import { parseYaml } from "obsidian";
 import { isRecord } from "../../blocks/helpers";
+import { isWorkflowSourcePath } from "../canvas/format";
 import { workflowId } from "../nodes/outputs";
 import { parseWorkflowNode } from "../nodes/parse";
 import type { WorkflowNode } from "../nodes/types";
@@ -26,7 +27,7 @@ export function parseCard(source: string): WorkflowNode | Panel {
   const workflow = workflowId(data.workflow);
   const canvas = optionalText(data.canvas);
   const start = optionalText(data.start);
-  if (!workflow && (!canvas?.endsWith(".canvas") || !start)) {
+  if (!workflow && (!canvas || !isWorkflowSourcePath(canvas) || !start)) {
     throw new Error("La vista necesita un identificador de workflow, o canvas y start.");
   }
   if (workflow && canvas) throw new Error("Usa workflow o canvas en la vista.");

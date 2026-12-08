@@ -7,7 +7,7 @@ tags:
 
 # Repositorios sin actividad
 
-Abre el [[Workflows/GitHub/Repositorios sin actividad/Flujo.canvas|Canvas del workflow]] para editar los nodos y sus conexiones. Ejecuta el flujo para actualizar la Base.
+Abre el [[Workflows/GitHub/Repositorios sin actividad/Flujo.workflow|archivo del workflow]] para editar los nodos y sus conexiones. Ejecuta el flujo para actualizar la Base.
 
 ## Vista de resultados
 

@@ -1,6 +1,6 @@
 # Workflows en Canvas
 
-Cada nodo es una tarjeta de texto del Canvas nativo con un bloque `composio-workflow`. Edita la tarjeta para cambiar su YAML. Une las tarjetas con flechas en la dirección en que deben viajar los datos. Cada nodo tiene un `id` único y puede tener un `label` para mostrar en la tarjeta.
+Los workflows del plugin viven en archivos **`.workflow`** (JSON con la misma estructura de nodos y aristas que un Canvas). Cada nodo es una tarjeta de texto con un bloque `composio-workflow`. Edita la tarjeta para cambiar su YAML. Une las tarjetas con flechas en la dirección en que deben viajar los datos. Cada nodo tiene un `id` único y puede tener un `label` para mostrar en la tarjeta. Los Canvas nativos de Obsidian (`.canvas`) que no son workflows del plugin no se tocan.
 
 Haz **clic derecho en una zona vacía del Canvas → Añadir nodo de workflow** y elige un nodo por nombre o categoría. El nodo aparece en el punto del clic, con un ID único. Desde la paleta de comandos, **Añadir nodo de workflow** busca un hueco cerca del centro. Al elegir una herramienta se abre un selector con las herramientas de lectura del catálogo, y al elegir **Llamar workflow** otro con los workflows que declaran un identificador en `Workflows/`.
 
@@ -32,12 +32,12 @@ En un nodo `if`, el panel deja editar `path`, `op` y `value` y guardar el cambio
 
 ## Paquetes y paneles
 
-Crea una carpeta por workflow dentro de `Workflows/`, con `Flujo.canvas` y, si publica datos tabulares, `Resultados.base`. Declara un identificador estable con `workflow` en el nodo de inicio. El plugin genera las filas técnicas en `_datos/` y las excluye de Git en esta bóveda. La Base muestra la última ejecución que se publicó completa y conserva sus vistas al reejecutar.
+Crea una carpeta por workflow dentro de `Workflows/`, con `Flujo.workflow` y, si publica datos tabulares, `Resultados.base`. Declara un identificador estable con `workflow` en el nodo de inicio. El plugin genera las filas técnicas en `_datos/` y las excluye de Git en esta bóveda. La Base muestra la última ejecución que se publicó completa y conserva sus vistas al reejecutar.
 
 Los paneles viven en `Paneles/`. Un bloque `type: view` usa el identificador `workflow` para ejecutar desde cualquier nota y puede mostrar una salida nombrada con `output`. También acepta `with: { dias: 60 }` para pasar parámetros, y cada conjunto de valores guarda su propia ejecución en memoria. La Base solo la publica la ejecución que usa los valores predeterminados; añade `publish: true` al bloque para publicar desde un panel con parámetros. Si quieres filtros y vistas nativas, indica por ejemplo `base: "Resultados.base#Repositorios"`. El bloque incrusta la Base del paquete y actualiza la vista al publicar. Las referencias antiguas por `canvas` y `start` siguen disponibles. Las salidas estructuradas de la ejecución viven en memoria y la proyección tabular queda guardada en la bóveda.
 
 Esta primera versión admite una entrada por nodo, varias salidas y hasta 50 consultas por ejecución, contando las de los workflows llamados. Una llamada encadena hasta 3 workflows y las llamadas circulares se rechazan antes de la primera consulta, con el camino completo en el mensaje («Llamada circular: a → b → a»). Usa `for` para recorrer datos y conserva el grafo sin ciclos.
 
-Ejemplo de llamada: [[Workflows/GitHub/Archivados/Flujo.canvas|Repositorios archivados]] llama al workflow de repositorios con `dias: 60`, se queda con los archivados y muestra el recuento en el pie de la tabla.
+Ejemplo de llamada: [[Workflows/GitHub/Archivados/Flujo.workflow|Repositorios archivados]] llama al workflow de repositorios con `dias: 60`, se queda con los archivados y muestra el recuento en el pie de la tabla.
 
-[[Workflows/GitHub/Repositorios sin actividad/Flujo.canvas|Abrir el workflow de repositorios]]
+[[Workflows/GitHub/Repositorios sin actividad/Flujo.workflow|Abrir el workflow de repositorios]]

@@ -3,6 +3,10 @@ import type { ComposioTool } from "../../api/composio";
 import { executionErrorMessage, isExecutionFailed } from "../../blocks/types";
 import { errorMessage } from "../../lib/errors";
 import type ComposioToolsPlugin from "../../main";
+import {
+  isWorkflowSourceExtension,
+  parseWorkflowDocument,
+} from "../canvas/format";
 import { readWorkflowGraph, type WorkflowGraph } from "../canvas/graph";
 import { locateWorkflow, type WorkflowTarget } from "../canvas/locator";
 import { isWorkflowReadTool } from "../nodes/read-tools";
@@ -120,9 +124,14 @@ export class WorkflowController {
 
   private async readGraph(path: string, view?: TextFileView): Promise<WorkflowGraph> {
     const file = this.plugin.app.vault.getFileByPath(path);
-    if (!file || file.extension !== "canvas") throw new Error("No se encontró el Canvas del workflow.");
+    if (!file || !isWorkflowSourceExtension(file.extension)) {
+      throw new Error("No se encontró el archivo del workflow.");
+    }
     const source = view?.file?.path === path ? view.getViewData() : await this.plugin.app.vault.read(file);
-    return readWorkflowGraph(JSON.parse(source) as unknown, (text) => parseYaml(text) as unknown);
+    return readWorkflowGraph(
+      parseWorkflowDocument(source),
+      (text) => parseYaml(text) as unknown,
+    );
   }
 
   private runGraph(

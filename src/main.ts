@@ -40,6 +40,11 @@ import { registerWorkflowCommands } from "./workflows/canvas/commands";
 import { WorkflowController } from "./workflows/engine/controller";
 import { WorkflowCard } from "./workflows/ui/card";
 import { INSPECTOR_VIEW_TYPE, WorkflowInspectorView } from "./workflows/ui/inspector";
+import {
+  WORKFLOW_VIEW_TYPE,
+  WorkflowFileView,
+  workflowFileExtensions,
+} from "./workflows/ui/file-view";
 import { ComposioView, VIEW_TYPE } from "./ui/panel";
 import { ComposioSettingTab } from "./ui/settings";
 
@@ -108,6 +113,8 @@ export default class ComposioToolsPlugin extends Plugin {
 
     this.registerView(VIEW_TYPE, (leaf) => new ComposioView(leaf, this));
     this.registerView(INSPECTOR_VIEW_TYPE, (leaf) => new WorkflowInspectorView(leaf, this));
+    this.registerView(WORKFLOW_VIEW_TYPE, (leaf) => new WorkflowFileView(leaf));
+    this.registerExtensions(workflowFileExtensions(), WORKFLOW_VIEW_TYPE);
     this.addSettingTab(new ComposioSettingTab(this.app, this));
 
     this.registerMarkdownCodeBlockProcessor("composio", (source, el, ctx) => {

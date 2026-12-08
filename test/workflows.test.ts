@@ -36,7 +36,7 @@ function recorded() {
 
 describe("workflows del Canvas nativo", () => {
   test("el Canvas de la bóveda ejecuta el listado paginado y devuelve las dos ramas ordenadas", async () => {
-    const path = resolve(import.meta.dir, "../ComposioPluginVault/Workflows/GitHub/Repositorios sin actividad/Flujo.canvas");
+    const path = resolve(import.meta.dir, "../ComposioPluginVault/Workflows/GitHub/Repositorios sin actividad/Flujo.workflow");
     const graph = readWorkflowGraph(JSON.parse(readFileSync(path, "utf8")) as unknown, Bun.YAML.parse);
     const state = recorded();
     const cutoff = "2026-10-31T12:00:00Z";
@@ -264,8 +264,8 @@ describe("llamadas entre Canvas", () => {
     const root = resolve(import.meta.dir, "../ComposioPluginVault/Workflows");
     const load = (path: string) =>
       readWorkflowGraph(JSON.parse(readFileSync(resolve(root, path), "utf8")) as unknown, Bun.YAML.parse);
-    const example = load("GitHub/Archivados/Flujo.canvas");
-    const called = load("GitHub/Repositorios sin actividad/Flujo.canvas");
+    const example = load("GitHub/Archivados/Flujo.workflow");
+    const called = load("GitHub/Repositorios sin actividad/Flujo.workflow");
     const archived = {
       full_name: "viejo/archivado", archived: true, pushed_at: "2025-01-01T00:00:00Z", html_url: "https://github.com/v",
     };
