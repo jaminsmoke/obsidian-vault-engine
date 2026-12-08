@@ -7,6 +7,7 @@ import {
   MAX_BASE_ROWS,
   MAX_WORKFLOW_ITEMS,
   MEMORY_CACHE_TTL_MS,
+  clamp,
 } from "./limits";
 
 describe("limits", () => {
@@ -28,5 +29,12 @@ describe("limits", () => {
     expect(INLINE_RERENDER_DELAY_MS).toBe(50);
     expect(MAX_WORKFLOW_ITEMS).toBe(2_000);
     expect(MAX_BASE_ROWS).toBe(2_000);
+  });
+
+  test("clamp recorta al rango cerrado", () => {
+    expect(clamp(5, 1, 10)).toBe(5);
+    expect(clamp(0, 1, 10)).toBe(1);
+    expect(clamp(11, 1, 10)).toBe(10);
+    expect(clamp(-3, 0, 0)).toBe(0);
   });
 });

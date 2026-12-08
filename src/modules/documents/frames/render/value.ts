@@ -35,21 +35,30 @@ export function renderValue(
   const display = `${this.config.prefix ?? ""}${text}${this.config.suffix ?? ""}`;
 
   if (format === "number") {
-    const number = Number(raw);
-    const formatted = Number.isNaN(number)
-      ? display
-      : new Intl.NumberFormat("es-ES", {
-          maximumFractionDigits: this.config.decimals ?? 2,
-        }).format(number);
-    this.valueEl.setText(`${this.config.prefix ?? ""}${formatted}${this.config.suffix ?? ""}`);
+    this.valueEl.setText(
+      formatScalar(raw, {
+        format: "number",
+        decimals: this.config.decimals,
+        prefix: this.config.prefix,
+        suffix: this.config.suffix,
+      }),
+    );
   } else if (format === "date") {
-    const date = raw instanceof Date ? raw : new Date(String(raw));
-    const formatted = Number.isNaN(date.getTime())
-      ? display
-      : date.toLocaleString("es-ES");
-    this.valueEl.setText(`${this.config.prefix ?? ""}${formatted}${this.config.suffix ?? ""}`);
+    this.valueEl.setText(
+      formatScalar(raw, {
+        format: "datetime",
+        prefix: this.config.prefix,
+        suffix: this.config.suffix,
+      }),
+    );
   } else if (format === "boolean") {
-    this.valueEl.setText(`${this.config.prefix ?? ""}${raw ? t("block.yes") : t("block.no")}${this.config.suffix ?? ""}`);
+    this.valueEl.setText(
+      formatScalar(raw, {
+        format: "boolean",
+        prefix: this.config.prefix,
+        suffix: this.config.suffix,
+      }),
+    );
   } else if (format === "badge") {
     this.renderBadge(display, String(raw));
   } else if (format === "link") {

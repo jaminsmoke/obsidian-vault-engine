@@ -1,6 +1,7 @@
 import { errorMessage } from "../../../../lib/errors";
 import { t } from "../../../../i18n";
-import { isWriteTool } from "../helpers";
+import { isWriteTool } from "../../../../lib/tool-kind";
+import { loadCachedResult } from "../../load-cache";
 import type { BaseComposioFrame } from "../base";
 
 export async function loadValue(this: BaseComposioFrame, force: boolean): Promise<void> {
@@ -25,23 +26,19 @@ export async function loadValueInner(this: BaseComposioFrame, force: boolean): P
     string,
     unknown
   >;
-  const cacheKey = this.plugin.blockCacheKey(tool.slug, args, this.config.account);
   const ttl = this.config.ttl ?? this.plugin.settings.blockCacheTtl;
-  const cached = force ? null : this.plugin.getCachedBlock(cacheKey, ttl);
-
-  if (cached) {
-    this.renderValue(tool, cached.result, cached.at);
-    return;
-  }
-
-  if (this.statusEl) this.statusEl.setText(t("common.loading"));
   try {
-    const result = await this.plugin.client.execute(tool.slug, args, this.config.account, {
+    const loaded = await loadCachedResult(this.plugin, tool, args, {
+      force,
+      ttl,
+      account: this.config.account,
       origin: "block",
       notePath: this.ctx.sourcePath,
+      beforeRequest: () => {
+        if (this.statusEl) this.statusEl.setText(t("common.loading"));
+      },
     });
-    this.plugin.setCachedBlock(cacheKey, result);
-    this.renderValue(tool, result, Date.now());
+    this.renderValue(tool, loaded.result, loaded.at);
   } catch (error) {
     this.renderError(errorMessage(error));
   }

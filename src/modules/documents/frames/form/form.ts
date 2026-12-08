@@ -2,8 +2,9 @@ import type { ComposioTool } from "../../../../api/composio";
 import { t } from "../../../../i18n";
 import { errorMessage } from "../../../../lib/errors";
 import { ConfirmActionModal } from "../../../../ui/modals";
-import { asText, formOptions, isWriteTool, templateKeys } from "../helpers";
-import {
+import { isWriteTool } from "../../../../lib/tool-kind";
+import { asText, formOptions, templateKeys } from "../helpers";
+import { loadCachedResult } from "../../load-cache";import {
   executionErrorMessage,
   isExecutionFailed,
   type ComposioFormField,
@@ -225,15 +226,13 @@ export async function loadDynamicOptions(
       const args =
         pages > 1 ? { ...baseArgs, [pageParam]: page } : baseArgs;
       try {
-        const cacheKey = this.plugin.blockCacheKey(tool.slug, args, account);
-        let result = this.plugin.getCachedBlock(cacheKey, ttl)?.result;
-        if (!result) {
-          result = await this.plugin.client.execute(tool.slug, args, account, {
-            origin: "block",
-            notePath: this.ctx.sourcePath,
-          });
-          this.plugin.setCachedBlock(cacheKey, result);
-        }
+        const loaded = await loadCachedResult(this.plugin, tool, args, {
+          ttl,
+          account,
+          origin: "block",
+          notePath: this.ctx.sourcePath,
+        });
+        const result = loaded.result;
         if (item.select.dataset.optionsRequest !== String(request)) return;
         if (isExecutionFailed(result)) {
           throw new Error(executionErrorMessage(result));

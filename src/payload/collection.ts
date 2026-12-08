@@ -1,4 +1,5 @@
 import { isRecord } from "../lib/guards";
+import { clamp } from "../lib/limits";
 import { asText, getByPath, renderTemplate } from "./path";
 
 export type CollectionPick = { items: unknown[]; path: string };
@@ -79,7 +80,7 @@ export type ChartSeriesOptions = {
 export function chartSeries(data: unknown, options: ChartSeriesOptions = {}): ChartPoint[] | null {
   const raw = options.path ? getByPath(data, options.path) : data;
   if (!Array.isArray(raw)) return null;
-  const limit = Math.min(Math.max(options.limit ?? 50, 1), 200);
+  const limit = clamp(options.limit ?? 50, 1, 200);
   const points: ChartPoint[] = [];
   for (const [index, item] of raw.slice(0, limit).entries()) {
     const value = Number(options.valuePath ? getByPath(item, options.valuePath) : item);

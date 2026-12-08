@@ -7,7 +7,6 @@ import {
   toolkitFromPath,
   type CatalogEntry,
 } from "./catalog";
-import { isWriteTool } from "../modules/documents/frames/helpers";
 
 const entry = (toolkit: string, slug: string): CatalogEntry => ({
   slug,
@@ -93,25 +92,4 @@ test("una ficha completada solo cuenta como probada si la verificación está re
   expect(isVerified(card)).toBe(false);
   expect(isVerified({ ...card, verificado: true })).toBe(true);
   expect(isVerified({ ...card, estado: "parcial", verificado: true })).toBe(false);
-});
-
-describe("isWriteTool por verbo", () => {
-  test("detecta escrituras de un toolkit sin etiquetas estándar", () => {
-    expect(isWriteTool({ slug: "GMAIL_SEND_EMAIL", tags: ["gmail"] })).toBe(true);
-    expect(isWriteTool({ slug: "GMAIL_CREATE_DRAFT", tags: ["gmail"] })).toBe(true);
-  });
-
-  test("detecta lecturas por verbo", () => {
-    expect(isWriteTool({ slug: "GMAIL_LIST_MESSAGES", tags: ["gmail"] })).toBe(false);
-    expect(isWriteTool({ slug: "GMAIL_GET_PROFILE", tags: [] })).toBe(false);
-    expect(isWriteTool({ slug: "SLACK_SEARCH_FILES", tags: ["slack"] })).toBe(false);
-  });
-
-  test("la etiqueta readonly manda sobre el verbo", () => {
-    expect(isWriteTool({ slug: "GITHUB_UPDATE_ISSUE", tags: ["readOnlyHint"] })).toBe(false);
-  });
-
-  test("sin pistas sigue asumiendo escritura", () => {
-    expect(isWriteTool({ tags: [] })).toBe(true);
-  });
 });

@@ -26,6 +26,15 @@ describe("formatScalar", () => {
     expect(value).not.toBe("2026-12-08");
   });
 
+  test("fecha y hora se formatean juntas", () => {
+    const value = formatScalar("2026-12-08T12:00:00Z", {
+      format: "datetime",
+      locale: "en-US",
+    });
+    expect(value).toContain("2026");
+    expect(value).toMatch(/\d{1,2}:\d{2}/);
+  });
+
   test("fecha inválida deja el texto original", () => {
     expect(formatScalar("sin fecha", { format: "date" })).toBe("sin fecha");
   });

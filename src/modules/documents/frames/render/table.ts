@@ -1,5 +1,6 @@
 import type { ComposioExecutionResult, ComposioTool } from "../../../../api/composio";
 import { t } from "../../../../i18n";
+import { clamp } from "../../../../lib/limits";
 import { resolveCollection } from "../helpers";
 import { appendDataTable } from "../table";
 import { executionErrorMessage, isExecutionFailed } from "../types";
@@ -20,7 +21,7 @@ export function tableWindow<T>(
     200,
   );
   const pageCount = pageSize > 0 ? Math.max(1, Math.ceil(items.length / pageSize)) : 1;
-  const currentPage = pageSize > 0 ? Math.min(Math.max(tablePage, 1), pageCount) : 1;
+  const currentPage = pageSize > 0 ? clamp(tablePage, 1, pageCount) : 1;
   const from = (currentPage - 1) * pageSize;
   const rows = pageSize > 0 ? items.slice(from, from + pageSize) : items;
   return { pageSize, pageCount, currentPage, rows };

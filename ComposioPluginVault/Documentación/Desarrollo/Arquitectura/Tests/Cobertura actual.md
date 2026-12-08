@@ -12,9 +12,9 @@ tags:
 
 ## Resumen
 
-- 128 módulos TypeScript en `src/` (sin contar tests).
-- 70 tests hermanos, 575 casos y 2 017 expectativas.
-- 70 módulos con cobertura directa.
+- 130 módulos TypeScript en `src/` (sin contar tests).
+- 72 tests hermanos, 582 casos y 2 041 expectativas.
+- 72 módulos con cobertura directa.
 - 4 módulos con cobertura indirecta conocida.
 - 54 módulos sin test hermano; cada uno tiene una decisión anotada (exento o hueco pendiente).
 
@@ -38,6 +38,7 @@ tags:
 | `src/lib/default-settings.ts` | `src/lib/default-settings.test.ts` |
 | `src/lib/disk-cache.ts` | `src/lib/disk-cache.test.ts` |
 | `src/modules/documents/document-bar-target.ts` | `src/modules/documents/document-bar-target.test.ts` |
+| `src/modules/documents/load-cache.ts` | `src/modules/documents/load-cache.test.ts` |
 | `src/lib/errors.ts` | `src/lib/errors.test.ts` |
 | `src/lib/execution-log.ts` | `src/lib/execution-log.test.ts` |
 | `src/lib/execution-policy.ts` | `src/lib/execution-policy.test.ts` |
@@ -57,6 +58,7 @@ tags:
 | `src/lib/snippet.ts` | `src/lib/snippet.test.ts` |
 | `src/lib/tool-cache.ts` | `src/lib/tool-cache.test.ts` |
 | `src/lib/tool-groups.ts` | `src/lib/tool-groups.test.ts` |
+| `src/lib/tool-kind.ts` | `src/lib/tool-kind.test.ts` |
 | `src/lib/user-ids.ts` | `src/lib/user-ids.test.ts` |
 | `src/ui/settings/helpers.ts` | `src/ui/settings/helpers.test.ts` |
 | `src/payload/action-value.ts` | `src/payload/action-value.test.ts` |
@@ -253,7 +255,7 @@ tags:
 > - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de render y formularios|P44]] — `frames/render/*` y `frames/form/form` · Hecho.
 > - [[Documentación/Desarrollo/Backlog/Fichas/Reorganizar src en torno a Workspaces|P45]] — reestructuración de `src/` en torno a Workspaces · Hecho.
 > - [[Documentación/Desarrollo/Backlog/Fichas/Módulos Documents y Workspaces|P46]] — `src/modules` con Documents y Workspaces · Hecho.
-> - [[Documentación/Desarrollo/Backlog/Fichas/Limpieza de duplicaciones en src|P47]] — duplicaciones y capas tras `modules/` · **En curso**.
+> - [[Documentación/Desarrollo/Backlog/Fichas/Limpieza de duplicaciones en src|P47]] — duplicaciones y capas tras `modules/` · **En curso** (código hecho, pendiente de release).
 
 ## Mantenimiento
 

@@ -33,6 +33,11 @@ export function formatScalar(value: unknown, options: ScalarOptions = {}): strin
     if (Number.isNaN(date.getTime())) return display;
     return `${prefix}${date.toLocaleDateString(locale)}${suffix}`;
   }
+  if (format === "datetime") {
+    const date = new Date(text);
+    if (Number.isNaN(date.getTime())) return display;
+    return `${prefix}${date.toLocaleString(locale)}${suffix}`;
+  }
   if (format === "relative") {
     const date = new Date(text);
     if (Number.isNaN(date.getTime())) return display;

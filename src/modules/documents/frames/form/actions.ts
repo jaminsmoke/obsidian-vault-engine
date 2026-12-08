@@ -4,7 +4,8 @@ import { t } from "../../../../i18n";
 import { errorMessage } from "../../../../lib/errors";
 import { shouldConfirmWriteAction } from "../../../../lib/safe-mode";
 import { ConfirmActionModal } from "../../../../ui/modals";
-import { actionResultValue, isWriteTool } from "../helpers";
+import { isWriteTool } from "../../../../lib/tool-kind";
+import { actionResultValue } from "../helpers";
 import {
   executionErrorMessage,
   isExecutionFailed,

@@ -1,8 +1,10 @@
 import type { ComposioExecutionResult, ComposioTool } from "../../../../api/composio";
 import { t } from "../../../../i18n";
 import { errorMessage } from "../../../../lib/errors";
-import { getByPath, isWriteTool } from "../helpers";
+import { isWriteTool } from "../../../../lib/tool-kind";
+import { getByPath } from "../helpers";
 import { isExecutionFailed } from "../types";
+import { loadCachedResult } from "../../load-cache";
 import type { BaseComposioFrame } from "../base";
 
 export async function loadList(this: BaseComposioFrame, force: boolean): Promise<void> {
@@ -50,22 +52,18 @@ export async function loadListInner(this: BaseComposioFrame, force: boolean): Pr
     return;
   }
 
-  const cacheKey = this.plugin.blockCacheKey(tool.slug, args, this.config.account);
-  const cached = force ? null : this.plugin.getCachedBlock(cacheKey, ttl);
-
-  if (cached) {
-    this.renderCollection(tool, cached.result, cached.at);
-    return;
-  }
-
-  if (this.statusEl) this.statusEl.setText(t("common.loading"));
   try {
-    const result = await this.plugin.client.execute(tool.slug, args, this.config.account, {
+    const loaded = await loadCachedResult(this.plugin, tool, args, {
+      force,
+      ttl,
+      account: this.config.account,
       origin: "block",
       notePath: this.ctx.sourcePath,
+      beforeRequest: () => {
+        if (this.statusEl) this.statusEl.setText(t("common.loading"));
+      },
     });
-    this.plugin.setCachedBlock(cacheKey, result);
-    this.renderCollection(tool, result, Date.now());
+    this.renderCollection(tool, loaded.result, loaded.at);
   } catch (error) {
     this.renderError(errorMessage(error));
   }
@@ -95,17 +93,15 @@ export async function loadPagedCollection(
   for (let page = 1; page <= pages; page += 1) {
     const args = { ...baseArgs, [pageParam]: page };
     try {
-      const cacheKey = this.plugin.blockCacheKey(tool.slug, args, this.config.account);
-      const cached = force ? null : this.plugin.getCachedBlock(cacheKey, ttl);
-      let result = cached?.result;
-      if (!result) {
-        result = await this.plugin.client.execute(tool.slug, args, this.config.account, {
-          origin: "block",
-          notePath: this.ctx.sourcePath,
-        });
-        this.plugin.setCachedBlock(cacheKey, result);
-      }
-      latestAt = cached?.at ?? Date.now();
+      const loaded = await loadCachedResult(this.plugin, tool, args, {
+        force,
+        ttl,
+        account: this.config.account,
+        origin: "block",
+        notePath: this.ctx.sourcePath,
+      });
+      const result = loaded.result;
+      latestAt = loaded.at;
       firstResult ??= result;
 
       if (isExecutionFailed(result)) {
@@ -162,23 +158,19 @@ export async function loadFieldsInner(this: BaseComposioFrame, force: boolean): 
     string,
     unknown
   >;
-  const cacheKey = this.plugin.blockCacheKey(tool.slug, args, this.config.account);
   const ttl = this.config.ttl ?? this.plugin.settings.blockCacheTtl;
-  const cached = force ? null : this.plugin.getCachedBlock(cacheKey, ttl);
-
-  if (cached) {
-    this.renderFields(tool, cached.result, cached.at);
-    return;
-  }
-
-  if (this.statusEl) this.statusEl.setText(t("common.loading"));
   try {
-    const result = await this.plugin.client.execute(tool.slug, args, this.config.account, {
+    const loaded = await loadCachedResult(this.plugin, tool, args, {
+      force,
+      ttl,
+      account: this.config.account,
       origin: "block",
       notePath: this.ctx.sourcePath,
+      beforeRequest: () => {
+        if (this.statusEl) this.statusEl.setText(t("common.loading"));
+      },
     });
-    this.plugin.setCachedBlock(cacheKey, result);
-    this.renderFields(tool, result, Date.now());
+    this.renderFields(tool, loaded.result, loaded.at);
   } catch (error) {
     this.renderError(errorMessage(error));
   }

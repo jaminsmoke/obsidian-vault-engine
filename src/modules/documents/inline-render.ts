@@ -1,5 +1,7 @@
 import { t } from "../../i18n";
-import { isWriteTool, parseInlineArgs } from "./frames/helpers";
+import { isWriteTool } from "../../lib/tool-kind";
+import { loadCachedResult } from "./load-cache";
+import { parseInlineArgs } from "./frames/helpers";
 import {
   executionErrorMessage,
   formatScalar,
@@ -85,15 +87,12 @@ async function renderInlineLoaded(
       throw new Error(t("main.inlineReadOnly"));
     }
     const args = parseInlineArgs(config);
-    const cacheKey = plugin.blockCacheKey(tool.slug, args, config.account);
-    const cached = plugin.getCachedBlock(cacheKey);
-    const result =
-      cached?.result ??
-      (await plugin.client.execute(tool.slug, args, config.account, {
-        origin: "inline",
-        notePath: notePath || undefined,
-      }));
-    if (!cached) plugin.setCachedBlock(cacheKey, result);
+    const loaded = await loadCachedResult(plugin, tool, args, {
+      account: config.account,
+      origin: "inline",
+      notePath: notePath || undefined,
+    });
+    const result = loaded.result;
     if (isExecutionFailed(result)) {
       throw new Error(executionErrorMessage(result));
     }

@@ -1,4 +1,6 @@
+import { clamp } from "../../../../lib/limits";
+
 /** Elementos visibles de una lista o timeline: límite entre 1 y 200. */
 export function collectionWindow<T>(items: T[], limit?: number): T[] {
-  return items.slice(0, Math.min(Math.max(limit ?? 50, 1), 200));
+  return items.slice(0, clamp(limit ?? 50, 1, 200));
 }

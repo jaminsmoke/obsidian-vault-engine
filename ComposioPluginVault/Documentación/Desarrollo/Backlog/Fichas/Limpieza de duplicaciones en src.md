@@ -49,31 +49,31 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] `render/value.ts` no reimplementa formatos que ya cubre `payload/format`.
-> - [ ] El patrón de caché de bloques vive en un solo helper y lo usan todos los llamadores.
-> - [ ] `catalog-cache` comparte la mecánica de tools y toolkits.
-> - [ ] `lib/` no importa `modules/documents`.
-> - [ ] Los tests existentes siguen pasando y los nuevos cubren cada extracción.
-> - [ ] `bun test`, `bun run build` y `bun run lint` pasan.
-> - [ ] Sin cambios visibles en la UI.
+> - [x] `render/value.ts` no reimplementa formatos que ya cubre `payload/format`.
+> - [x] El patrón de caché de bloques vive en un solo helper y lo usan todos los llamadores.
+> - [x] `catalog-cache` comparte la mecánica de tools y toolkits.
+> - [x] `lib/` no importa `modules/documents`.
+> - [x] Los tests existentes siguen pasando y los nuevos cubren cada extracción.
+> - [x] `bun test`, `bun run build` y `bun run lint` pasan.
+> - [x] Sin cambios visibles en la UI.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [ ] Mover `isWriteTool` a `lib/tool-kind.ts` y actualizar imports/tests.
-> - [ ] Extraer el helper de caché de bloques y migrar los cinco llamadores.
-> - [ ] Unificar la caché de catálogo.
-> - [ ] Extender `formatScalar` y migrar `render/value`.
-> - [ ] Decidir sobre `clamp`.
-> - [ ] Verificar tests, build y lint.
+> - [x] Mover `isWriteTool` a `lib/tool-kind.ts` y actualizar imports/tests.
+> - [x] Extraer el helper de caché de bloques y migrar los cinco llamadores.
+> - [x] Unificar la caché de catálogo.
+> - [x] Extender `formatScalar` y migrar `render/value`.
+> - [x] Decidir sobre `clamp`: se añade a `lib/limits` y se usa en los tres topes.
+> - [x] Verificar tests, build y lint.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Comportamiento visible idéntico (fechas, números, badges).
-> - [ ] Sin dependencias invertidas de `lib/` o `payload/` hacia módulos.
-> - [ ] Tests nuevos junto a cada helper.
-> - [ ] Cobertura actualizada si cambia el mapa.
+> - [x] Comportamiento visible idéntico (fechas, números, badges).
+> - [x] Sin dependencias invertidas de `lib/` o `payload/` hacia módulos.
+> - [x] Tests nuevos junto a cada helper.
+> - [x] Cobertura actualizada si cambia el mapa.
 > - [ ] Release publicada.
 
 ## Documentación / Enlaces
@@ -86,5 +86,19 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Implementación
-> <!-- Rellenar al terminar. Dejar vacío mientras esté pendiente. -->
+> [!example]- Implementación 2026-12-08 (pendiente de release)
+>
+> ### Resumen
+> Cinco limpiezas cerradas sin cambios de comportamiento: predicado compartido, caché de bloques, caché de catálogo, formato y topes.
+>
+> ### Cambios
+> - **`lib/tool-kind.ts`:** `isWriteTool` sale de `documents/frames/helpers`; `lib/snippet` y `ui/view` dejan de depender de un módulo de producto.
+> - **`documents/load-cache.ts`:** helper `loadCachedResult` con `force`, TTL, cuenta, origen y `beforeRequest`; migrados `frames/load/value`, `frames/load/collection` (simple y paginada), `frames/load/fields`, `frames/form` e `inline-render`.
+> - **`plugin/catalog-cache.ts`:** tools y toolkits comparten `loadCache`/`persistCache`/`invalidateCache` con un descriptor; mismo formato en disco.
+> - **`payload/format.ts`:** nuevo `datetime`; `render/value` usa `formatScalar` para número, fecha/hora y booleano.
+> - **`lib/limits.ts`:** `clamp`; usado en `payload/collection`, `render/window` y `render/table`.
+>
+> ### Resultado
+> - 72 archivos de test, 582 casos, 2 041 expectativas.
+> - 130 módulos; 72 con test hermano, 4 indirectos y 54 con decisión anotada.
+> - `bun test`, `bun run build` y `bun run lint` en verde.

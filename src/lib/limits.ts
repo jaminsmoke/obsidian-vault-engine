@@ -16,3 +16,8 @@ export const MAX_WORKFLOW_ITEMS = 2000;
 
 /** Filas que se publican en una Base. */
 export const MAX_BASE_ROWS = 2000;
+
+/** Limita un valor numérico al rango cerrado [min, max]. */
+export function clamp(value: number, min: number, max: number): number {
+  return Math.min(Math.max(value, min), max);
+}
