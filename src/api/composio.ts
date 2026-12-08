@@ -47,6 +47,11 @@ export interface ComposioSettings {
   permitirConfirmFalse: boolean;
   /** Hosts https/http autorizados para `format: image` con modo seguro. */
   dominiosImagenPermitidos: string[];
+  /**
+   * Si está activo (y hay Project API key), se usa la raíz `Workspaces/`
+   * y se puede crear family/workspace. Al desactivar no se borra la carpeta.
+   */
+  workspacesEnabled: boolean;
 }
 
 export interface ComposioExecutionResult {

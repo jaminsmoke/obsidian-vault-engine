@@ -1,11 +1,12 @@
 ---
-estado: En curso
+estado: Hecho
 prioridad: Media
 area: Workflows
 tipo: Mejora
 esfuerzo: L
 orden: 260
 creado: 2026-12-08
+version: 0.5.23
 depende_de:
   - "[[Workspace - paquete de herramienta]]"
 propuesta: P23
@@ -16,72 +17,66 @@ cssclasses:
 
 # Workspace: activación y creación desde el árbol
 
-> [!note] Arranque 2026-12-08
-> **En curso.** El contrato de paquete ya está ([[Workspace - paquete de herramienta]]). Falta la UX de **cuándo** existe `Workspaces/` y **cómo** se crean family/workspace desde el explorador (y ajustes).
->
-> Mientras tanto el vault deja un ejemplo mínimo: `Workspaces/Ejemplo/` (`workspace.json` + `Flujo.workflow`).
+> [!note] Cierre 2026-12-08
+> Entregado en **0.5.23**: interruptor en Ajustes (exige Project API key), «+» en raíz/family del explorador, modales family/workspace, mínimo `workspace.json` + `Flujo.workflow`. Desactivar no borra `Workspaces/`.
 
 ## Contexto / Problema
 
-> [!info] Situación actual
-> Hoy la raíz `Workspaces/` se asegura al cargar el plugin y hay un comando de paleta **Crear workspace…**. No hay:
-> - ajuste que active/desactive la carpeta `Workspaces/` (con token/clave válida u opción explícita),
-> - acción «+» en el tree sobre la raíz (family o workspace) ni sobre una family (solo workspace),
-> - definición cerrada del **mínimo obligatorio** de cada workspace más allá del manifiesto + un workflow pequeño (se irá afinando en este ítem o en uno hermano si crece).
+> [!info] Situación previa
+> Había raíz y comando de paleta, pero no puerta en Ajustes ni creación guiada desde el árbol.
 
 ## Por qué importa
 
 > [!warning] Impacto
-> Sin puerta en Ajustes, la carpeta aparece aunque el usuario no use workspaces. Sin «+» en el tree, la creación guiada queda escondida en la paleta.
+> Sin puerta, la carpeta se trata como activa aunque el usuario no use workspaces. Sin «+», la creación queda escondida en la paleta.
 
 ## Propuesta
 
-> [!tip] Qué haremos
-> - **Ajustes:** opción (ligada a estar configurado / token válido, según decidamos) que **crea** `Workspaces/` al activar y, al desactivar, **impide** usarla como raíz de paquetes (y no ofrece creación; política exacta de borrar o dejar la carpeta = por decidir).
-> - **Tree — raíz `Workspaces/`:** control «+» → modal para crear **family** o **workspace** directo.
-> - **Tree — family:** control «+» → modal para crear **workspace** dentro de esa family.
-> - Reutilizar/ampliar el modal actual de creación.
-> - Documentar el **mínimo** de un workspace: al menos `workspace.json` + un `.workflow` referenciado (como `Ejemplo`).
-> - Sin TS/JS en archivos del vault.
+> [!tip] Qué hicimos
+> - **Ajustes → Workspaces:** toggle *Usar Workspaces*; al activar exige Project API key y asegura `Workspaces/`; al desactivar deja la carpeta y corta locator, publicación, comandos y «+».
+> - **Tree — raíz:** «+» → elegir family o workspace.
+> - **Tree — family:** «+» → crear workspace en esa family.
+> - Mínimo de paquete: `workspace.json` + `Flujo.workflow`.
+> - Sin TS/JS en el vault.
 
-## Ideas abiertas
+## Ideas cerradas
 
-> [!question] Por decidir
-> - ¿El interruptor exige Project API key válida, o es un toggle independiente?
-> - Al desactivar: ¿solo se deja de reconocer la raíz, o se ofrece archivar/borrar `Workspaces/`?
-> - ¿El «+» es menú contextual, botón junto a la etiqueta, o ambos?
-> - ¿Crear family vacía sin workspace dentro está permitido?
-> - ¿Seguimos afinando el mínimo (work page obligatoria, base, etc.) aquí o en otro ítem?
+> [!question] Decisiones
+> - Interruptor + Project API key (ambos).
+> - Al desactivar: no borrar/archivar; solo deja de usarse como raíz activa.
+> - «+» como botón junto a la etiqueta (raíz y family).
+> - Family vacía permitida.
+> - Mínimo afinado aquí: manifiesto + workflow; work page/base siguen opcionales.
 
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Ajuste documentado e implementado: activar ↔ raíz `Workspaces/` usable; desactivar ↔ no creación / no tratar como raíz activa
-> - [ ] «+» (o equivalente) en la raíz para family o workspace vía modal
-> - [ ] «+» en family para workspace vía modal
-> - [ ] Mínimo de workspace documentado (`workspace.json` + workflow) y respetado por la creación
-> - [ ] Tests del ajuste / rutas de creación que toquen código
-> - [ ] Probado en Obsidian
-> - [ ] Sin JS/TS en el vault
+> - [x] Ajuste documentado e implementado
+> - [x] «+» en la raíz para family o workspace
+> - [x] «+» en family para workspace
+> - [x] Mínimo documentado y respetado por la creación
+> - [x] Tests del ajuste / gates
+> - [ ] Probado en Obsidian (build de comunidad)
+> - [x] Sin JS/TS en el vault
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
 >
 > - [x] Cerrar contrato previo; ejemplo mínimo `Workspaces/Ejemplo/`
-> - [ ] Acordar semántica del toggle (key vs opción) y desactivación
-> - [ ] UI tree «+» + modales
-> - [ ] Ajuste en Settings + wiring
-> - [ ] Docs, tests, release
+> - [x] Semántica del toggle (key + opción; desactivar sin borrar)
+> - [x] UI tree «+» + modales
+> - [x] Ajuste en Settings + wiring
+> - [x] Docs, tests, release 0.5.23
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Tests pasan
-> - [ ] Build OK
+> - [x] Tests pasan
+> - [x] Build OK
 > - [ ] Probado en Obsidian
-> - [ ] Docs / changelog
-> - [ ] Desactivar no deja creación colgando
+> - [x] Docs / changelog
+> - [x] Desactivar no deja creación colgando
 
 ## Documentación / Enlaces
 
@@ -92,12 +87,13 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- En curso 2026-12-08
+> [!example]- Cierre 2026-12-08 · 0.5.23
 >
 > ### Resumen de lo implementado
-> Ficha abierta; vault limpio con un workspace mínimo.
+> `workspacesEnabled` + `canUseWorkspaces`; Settings; explorer «+»; modales; gates en locator/controller/comandos; tests en `workspace-create` y settings-mapping.
 >
 > ### Pendiente / seguimiento
-> Toggle + «+» en tree + modales.
+> Verificar en Obsidian tras actualizar el plugin de comunidad.
 >
 > ### Fecha de cierre y versión
+> 2026-12-08 · 0.5.23

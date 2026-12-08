@@ -27,6 +27,8 @@ import {
   readControlValue,
   validateBaseUrl,
 } from "../lib/settings-mapping";
+import { applyWorkspacesEnabled } from "../workflows/workspace/commands";
+import { refreshWorkspaceExplorer } from "../workflows/workspace/explorer";
 import { ConfirmHostModal } from "./modals";
 import type ComposioToolsPlugin from "../main";
 
@@ -111,6 +113,18 @@ export class ComposioSettingTab extends PluginSettingTab {
   }
 
   async setControlValue(key: string, value: unknown): Promise<void> {
+    if (key === "workspacesEnabled") {
+      const result = await applyWorkspacesEnabled(this.plugin, Boolean(value));
+      if (!result.ok) {
+        new Notice(`Composio: ${result.error}`);
+        this.update();
+        return;
+      }
+      refreshWorkspaceExplorer();
+      this.update();
+      return;
+    }
+
     const scope = this.plugin.client.accountScope;
     const update = applyControlValue(this.plugin.settings, key, value);
 
@@ -211,6 +225,19 @@ export class ComposioSettingTab extends PluginSettingTab {
           {
             name: "Almacén de las claves",
             desc: storeHint,
+          },
+        ],
+      },
+      {
+        type: "group",
+        heading: "Workspaces",
+        items: [
+          {
+            name: "Usar Workspaces",
+            desc: hasProjectKey
+              ? "Activa la raíz Workspaces/ para paquetes, el «+» del explorador y la publicación de Bases. Al desactivar se deja la carpeta intacta y deja de usarse como raíz."
+              : "Necesitas una Project API key configurada para activar Workspaces.",
+            control: { type: "toggle", key: "workspacesEnabled" },
           },
         ],
       },

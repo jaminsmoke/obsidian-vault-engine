@@ -1,4 +1,10 @@
-import type { Plugin } from "obsidian";
+import { setIcon, type Plugin } from "obsidian";
+import type ComposioToolsPlugin from "../../main";
+import {
+  openCreateWorkspaceModal,
+  openRootCreateChooser,
+} from "./commands";
+import { canUseWorkspaces } from "./create";
 import {
   classifyWorkspaceFolder,
   workspaceTreeLabel,
@@ -7,6 +13,7 @@ import {
 import { workspaceCheck } from "./package";
 
 const TAG_CLASS = "composio-nav-folder-tag";
+const ADD_CLASS = "composio-nav-folder-add";
 const ROLE_ATTR = "data-composio-workspace-role";
 
 function isHtmlElement(node: Element): node is HTMLElement {
@@ -14,8 +21,9 @@ function isHtmlElement(node: Element): node is HTMLElement {
   return Boolean(view && node instanceof view.HTMLElement);
 }
 
-function paintExplorer(plugin: Plugin): void {
+function paintExplorer(plugin: ComposioToolsPlugin): void {
   const check = workspaceCheck(plugin.app.vault);
+  const active = canUseWorkspaces(plugin.settings);
   const docs = new Set<Document>([plugin.app.workspace.containerEl.ownerDocument]);
   plugin.app.workspace.iterateAllLeaves((leaf) => {
     docs.add(leaf.view.containerEl.ownerDocument);
@@ -27,31 +35,73 @@ function paintExplorer(plugin: Plugin): void {
       if (!isHtmlElement(node)) continue;
       const path = node.getAttribute("data-path") ?? "";
       const role = classifyWorkspaceFolder(path, check);
-      const existing = node.querySelector(`:scope > .${TAG_CLASS}`);
-      const existingEl = existing && isHtmlElement(existing) ? existing : null;
+      const existingTag = node.querySelector(`:scope > .${TAG_CLASS}`);
+      const existingTagEl = existingTag && isHtmlElement(existingTag) ? existingTag : null;
+      const existingAdd = node.querySelector(`:scope > .${ADD_CLASS}`);
+      const existingAddEl = existingAdd && isHtmlElement(existingAdd) ? existingAdd : null;
+
       if (!role) {
-        existingEl?.remove();
+        existingTagEl?.remove();
+        existingAddEl?.remove();
         node.removeAttribute(ROLE_ATTR);
         continue;
       }
+
       node.setAttribute(ROLE_ATTR, role);
-      const tag = existingEl ?? node.createSpan({ cls: `nav-file-tag ${TAG_CLASS}` });
+      const tag = existingTagEl ?? node.createSpan({ cls: `nav-file-tag ${TAG_CLASS}` });
       const label = workspaceTreeLabel(role);
       if (tag.textContent !== label) tag.setText(label);
+
+      const wantsAdd = active && (role === "root" || role === "family");
+      if (!wantsAdd) {
+        existingAddEl?.remove();
+        continue;
+      }
+
+      let add = existingAddEl;
+      if (!add) {
+        add = node.createEl("button", {
+          cls: ADD_CLASS,
+          attr: {
+            type: "button",
+            "aria-label": role === "root" ? "Añadir family o workspace" : "Añadir workspace",
+            title: role === "root" ? "Añadir family o workspace" : "Añadir workspace",
+          },
+        });
+        setIcon(add, "plus");
+        add.addEventListener("click", (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          if (role === "root") openRootCreateChooser(plugin);
+          else {
+            const name = path.includes("/") ? path.slice(path.lastIndexOf("/") + 1) : path;
+            openCreateWorkspaceModal(plugin, name);
+          }
+        });
+      }
     }
   }
 }
 
-/** Pinta etiquetas workspaces / family / workspace en el explorador de archivos. */
+let refreshExplorer: (() => void) | undefined;
+
+/** Repinta etiquetas/botones tras cambiar Ajustes. */
+export function refreshWorkspaceExplorer(): void {
+  refreshExplorer?.();
+}
+
+/** Pinta etiquetas y botones «+» en el explorador de archivos. */
 export function registerWorkspaceExplorer(plugin: Plugin): void {
+  const composio = plugin as ComposioToolsPlugin;
   let scheduled = 0;
   const schedule = (): void => {
     if (scheduled) return;
     scheduled = window.setTimeout(() => {
       scheduled = 0;
-      paintExplorer(plugin);
+      paintExplorer(composio);
     }, 50);
   };
+  refreshExplorer = schedule;
 
   const observers: MutationObserver[] = [];
   const watchExplorer = (): void => {
@@ -72,6 +122,7 @@ export function registerWorkspaceExplorer(plugin: Plugin): void {
   plugin.register(() => {
     if (scheduled) window.clearTimeout(scheduled);
     for (const observer of observers) observer.disconnect();
+    if (refreshExplorer === schedule) refreshExplorer = undefined;
   });
 
   plugin.app.workspace.onLayoutReady(() => {

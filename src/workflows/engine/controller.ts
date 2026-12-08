@@ -12,6 +12,7 @@ import { locateWorkflow, type WorkflowTarget } from "../canvas/locator";
 import { isWorkflowReadTool } from "../nodes/read-tools";
 import { projectBaseRows } from "../storage/rows";
 import { publishBaseRows } from "../storage/vault";
+import { canUseWorkspaces } from "../workspace/create";
 import { enterCall, type CallFrame } from "./calls";
 import { runKey, usesOnlyDefaults } from "./inputs";
 import {
@@ -60,7 +61,9 @@ export class WorkflowController {
   }
 
   locate(workflow: string, start?: string): Promise<WorkflowTarget> {
-    return locateWorkflow(this.plugin.app.vault, workflow, start);
+    return locateWorkflow(
+      this.plugin.app.vault, workflow, start, canUseWorkspaces(this.plugin.settings),
+    );
   }
 
   refreshContext(): void {
@@ -104,6 +107,9 @@ export class WorkflowController {
       if (bases.length > 1) throw new Error("Cada ejecución puede publicar una Base.");
       const publish = options.publish === true || usesOnlyDefaults(start, options.params);
       if (bases.length === 1 && publish) {
+        if (!canUseWorkspaces(this.plugin.settings)) {
+          throw new Error("Workspaces está desactivado en Ajustes; no se puede publicar la Base.");
+        }
         const file = this.plugin.app.vault.getFileByPath(path);
         if (!file) throw new Error("No se encontró el Canvas del workflow.");
         if (!start.workflow) throw new Error("Asigna un identificador de workflow al inicio antes de publicar la Base.");
@@ -165,7 +171,9 @@ export class WorkflowController {
     workflow: string, params: Record<string, unknown>, execution: Execution,
   ): Promise<CallOutcome> {
     execution.assertScope();
-    const target = await locateWorkflow(this.plugin.app.vault, workflow);
+    const target = await locateWorkflow(
+      this.plugin.app.vault, workflow, undefined, canUseWorkspaces(this.plugin.settings),
+    );
     const stack = enterCall(execution.stack, { key: `${target.path}#${target.start}`, name: workflow });
     const graph = await this.readGraph(target.path);
     execution.assertScope();

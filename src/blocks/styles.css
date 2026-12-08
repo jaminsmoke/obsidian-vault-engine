@@ -421,10 +421,39 @@
   font-size: 12px;
 }
 
-/* Etiquetas de carpetas Workspaces / family / workspace en el explorador. */
+/* Etiquetas y «+» de carpetas Workspaces / family / workspace en el explorador. */
 .nav-folder-title .composio-nav-folder-tag {
   margin-inline-start: auto;
   flex-shrink: 0;
+}
+
+.nav-folder-title .composio-nav-folder-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-inline-start: 4px;
+  padding: 0;
+  width: 18px;
+  height: 18px;
+  border: none;
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  opacity: 0.55;
+}
+
+.nav-folder-title:hover .composio-nav-folder-add,
+.nav-folder-title .composio-nav-folder-add:focus-visible {
+  opacity: 1;
+  color: var(--text-normal);
+  background: var(--background-modifier-hover);
+}
+
+.nav-folder-title .composio-nav-folder-add svg {
+  width: 14px;
+  height: 14px;
 }
 
 .composio-modal-hint {

@@ -77,6 +77,7 @@ const DEFAULT_SETTINGS: ComposioSettings = {
   carpetasConfiables: [],
   permitirConfirmFalse: false,
   dominiosImagenPermitidos: [],
+  workspacesEnabled: true,
 };
 
 function sleep(ms: number): Promise<void> {
@@ -780,6 +781,9 @@ export default class ComposioToolsPlugin extends Plugin {
     }
     if (typeof this.settings.permitirConfirmFalse !== "boolean") {
       this.settings.permitirConfirmFalse = false;
+    }
+    if (typeof this.settings.workspacesEnabled !== "boolean") {
+      this.settings.workspacesEnabled = true;
     }
     this.settings.projectApiKey = "";
     this.settings.orgApiKey = "";

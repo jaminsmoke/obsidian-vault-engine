@@ -1,0 +1,111 @@
+import { TFile, normalizePath, type App } from "obsidian";
+import { WORKFLOW_FORMAT_VERSION, serializeWorkflowDocument } from "../canvas/format";
+import {
+  WORKSPACE_FORMAT_VERSION,
+  WORKSPACE_MANIFEST_NAME,
+  WORKSPACES_ROOT,
+  serializeWorkspaceManifest,
+} from "./format";
+import { canUseWorkspaces, slugifyWorkspaceName } from "./gates";
+
+export { canUseWorkspaces, slugifyWorkspaceName };
+
+export async function ensureWorkspacesRoot(app: App): Promise<string> {
+  const path = normalizePath(WORKSPACES_ROOT);
+  if (!app.vault.getAbstractFileByPath(path)) await app.vault.createFolder(path);
+  return path;
+}
+
+async function ensureFolder(app: App, path: string): Promise<void> {
+  const normalized = normalizePath(path);
+  if (app.vault.getAbstractFileByPath(normalized)) return;
+  const parent = normalized.includes("/") ? normalized.slice(0, normalized.lastIndexOf("/")) : "";
+  if (parent) await ensureFolder(app, parent);
+  if (!app.vault.getAbstractFileByPath(normalized)) await app.vault.createFolder(normalized);
+}
+
+function minimalWorkflow(id: string): string {
+  return serializeWorkflowDocument({
+    composioWorkflowVersion: WORKFLOW_FORMAT_VERSION,
+    nodes: [
+      {
+        id: "inicio-card",
+        type: "text",
+        x: 0,
+        y: 0,
+        width: 260,
+        height: 120,
+        text: "```composio-workflow\ntype: start\nid: inicio\nworkflow: "
+          + id
+          + "\nlabel: Inicio\n```",
+      },
+    ],
+    edges: [],
+  });
+}
+
+/** Crea una family vacía bajo Workspaces/. */
+export async function createWorkspaceFamily(app: App, name: string): Promise<string> {
+  const folderName = name.trim();
+  if (!folderName) throw new Error("Indica un nombre para la family.");
+  if (!slugifyWorkspaceName(folderName)) throw new Error("El nombre de la family no es válido.");
+  const path = normalizePath(`${WORKSPACES_ROOT}/${folderName}`);
+  if (app.vault.getAbstractFileByPath(path)) throw new Error(`Ya existe ${path}.`);
+  await ensureWorkspacesRoot(app);
+  await ensureFolder(app, path);
+  return path;
+}
+
+export type CreateWorkspaceOptions = {
+  title: string;
+  /** Nombre de carpeta family; vacío = workspace en la raíz. */
+  family?: string;
+};
+
+/** Crea un workspace mínimo: carpeta + Flujo.workflow + workspace.json. */
+export async function createWorkspacePackage(
+  app: App,
+  options: CreateWorkspaceOptions,
+): Promise<{ folder: string; workflowPath: string }> {
+  const folderName = options.title.trim();
+  if (!folderName) throw new Error("Indica un nombre para el workspace.");
+  const slug = slugifyWorkspaceName(folderName);
+  if (!slug) throw new Error("El nombre no deja un identificador válido.");
+
+  const family = options.family?.trim() ?? "";
+  const familySlug = family ? slugifyWorkspaceName(family) : "";
+  if (family && !familySlug) throw new Error("El nombre de la family no es válido.");
+
+  const familyFolder = family ? normalizePath(`${WORKSPACES_ROOT}/${family}`) : "";
+  const workspaceFolder = normalizePath(
+    familyFolder ? `${familyFolder}/${folderName}` : `${WORKSPACES_ROOT}/${folderName}`,
+  );
+  if (app.vault.getAbstractFileByPath(workspaceFolder)) {
+    throw new Error(`Ya existe ${workspaceFolder}.`);
+  }
+
+  await ensureWorkspacesRoot(app);
+  if (familyFolder) await ensureFolder(app, familyFolder);
+  await ensureFolder(app, workspaceFolder);
+
+  const workflowId = familySlug ? `${familySlug}.${slug}` : slug;
+  const workflowFile = "Flujo.workflow";
+  const workflowPath = normalizePath(`${workspaceFolder}/${workflowFile}`);
+  await app.vault.create(workflowPath, minimalWorkflow(workflowId));
+  await app.vault.create(
+    normalizePath(`${workspaceFolder}/${WORKSPACE_MANIFEST_NAME}`),
+    serializeWorkspaceManifest({
+      composioWorkspaceVersion: WORKSPACE_FORMAT_VERSION,
+      id: workflowId,
+      title: folderName,
+      family: family || undefined,
+      workflow: workflowFile,
+    }),
+  );
+  return { folder: workspaceFolder, workflowPath };
+}
+
+export async function openCreatedWorkflow(app: App, workflowPath: string): Promise<void> {
+  const file = app.vault.getAbstractFileByPath(workflowPath);
+  if (file instanceof TFile) await app.workspace.getLeaf(true).openFile(file);
+}

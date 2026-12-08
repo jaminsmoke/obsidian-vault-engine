@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.23
+
+- **Activación de Workspaces.** Ajuste *Usar Workspaces* (requiere Project API key): al activar crea `Workspaces/`; al desactivar deja la carpeta y deja de usarla como raíz (sin locator, publicación ni creación). Botón «+» en la raíz (family o workspace) y en cada family; mínimo de paquete = `workspace.json` + `Flujo.workflow`.
+
 ## 0.5.22
 
 - **Workspace de ejemplo mínimo.** Se retiran los demos de GitHub bajo `Workspaces/`; queda `Workspaces/Ejemplo/` (`workspace.json` + `Flujo.workflow`). La UX de activación en Ajustes y «+» en el árbol sigue en backlog.

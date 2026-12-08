@@ -15,6 +15,7 @@ export type SettingsLike = {
   carpetasConfiables: string[];
   permitirConfirmFalse: boolean;
   dominiosImagenPermitidos: string[];
+  workspacesEnabled: boolean;
 };
 
 export type ProjectLike = { id: string; name: string };
@@ -151,6 +152,15 @@ export function applyControlValue(
       return { persist: true };
     case "permitirConfirmFalse":
       settings.permitirConfirmFalse = Boolean(value);
+      return { persist: true };
+    case "workspacesEnabled":
+      if (Boolean(value) && !settings.projectApiKey.trim()) {
+        return {
+          persist: false,
+          error: "Configura la Project API key antes de activar Workspaces.",
+        };
+      }
+      settings.workspacesEnabled = Boolean(value);
       return { persist: true };
     case "carpetasConfiables":
       settings.carpetasConfiables = parseTrustedFolders(asText(value));

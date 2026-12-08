@@ -5,6 +5,7 @@ import { nodeFamilies, nodeLibrary, type NodeDefinition } from "../nodes/library
 import { isWorkflowReadTool } from "../nodes/read-tools";
 import { WorkflowPicker } from "../ui/picker";
 import { insertWorkflowNode } from "./insert";
+import { canUseWorkspaces } from "../workspace/create";
 import { listWorkflows } from "./locator";
 import { canvasCenter, getCanvasSurface, withCanvasMenu, type CanvasSurface } from "./native";
 import type { NodePlacement } from "./placement";
@@ -85,7 +86,7 @@ async function chooseTool(
 async function chooseWorkflow(
   plugin: ComposioToolsPlugin, target: CanvasSurface, placement: NodePlacement, definition: NodeDefinition,
 ): Promise<void> {
-  const workflows = await listWorkflows(plugin.app.vault);
+  const workflows = await listWorkflows(plugin.app.vault, canUseWorkspaces(plugin.settings));
   if (!workflows.length) {
     new Notice("No hay workflows con identificador. Añade un workspace en Workspaces/ (con workspace.json) y escribe `workflow` en el nodo de inicio.");
     return;

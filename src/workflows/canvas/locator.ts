@@ -8,7 +8,8 @@ import { workspaceCheck } from "../workspace/package";
 export type WorkflowTarget = { path: string; start: string };
 export type WorkflowEntry = WorkflowTarget & { workflow: string };
 
-async function scan(vault: Vault): Promise<WorkflowEntry[]> {
+async function scan(vault: Vault, enabled: boolean): Promise<WorkflowEntry[]> {
+  if (!enabled) return [];
   const check = workspaceCheck(vault);
   const files = vault.getFiles().filter((file) => {
     if (!isWorkflowSourceExtension(file.extension)) return false;
@@ -50,15 +51,17 @@ async function scan(vault: Vault): Promise<WorkflowEntry[]> {
 }
 
 /** Workflows con identificador, para el selector del nodo call. Uno por identificador. */
-export async function listWorkflows(vault: Vault): Promise<WorkflowEntry[]> {
-  const entries = await scan(vault);
+export async function listWorkflows(vault: Vault, enabled = true): Promise<WorkflowEntry[]> {
+  const entries = await scan(vault, enabled);
   return entries
     .filter((entry, index) => entries.findIndex((item) => item.workflow === entry.workflow) === index)
     .sort((a, b) => a.workflow.localeCompare(b.workflow));
 }
 
-export async function locateWorkflow(vault: Vault, id: string, start?: string): Promise<WorkflowTarget> {
-  const matches = (await scan(vault)).filter((entry) => entry.workflow === id);
+export async function locateWorkflow(
+  vault: Vault, id: string, start?: string, enabled = true,
+): Promise<WorkflowTarget> {
+  const matches = (await scan(vault, enabled)).filter((entry) => entry.workflow === id);
   const paths = new Set(matches.map((item) => item.path));
   if (paths.size > 1) throw new Error(`Hay varios archivos de workflow con el identificador ${id}.`);
   const candidates = start ? matches.filter((item) => item.start === start) : matches;
