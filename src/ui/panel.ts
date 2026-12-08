@@ -292,7 +292,7 @@ export class ComposioView extends ItemView {
       this.remoteQuery = "";
       await this.render();
     } catch (error) {
-      new Notice(`Composio: ${errorMessage(error)}`);
+      new Notice(t("common.composioNotice", { message: errorMessage(error) }));
     }
   }
 

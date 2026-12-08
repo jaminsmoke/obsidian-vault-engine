@@ -31,7 +31,7 @@ export function nodeDetail(node: WorkflowNode): string | undefined {
     case "tool": return node.account ? `${node.tool} · ${node.account}` : node.tool;
     case "call": return node.output ? `${node.workflow} · ${node.output}` : node.workflow;
     case "for": return node.path ? t("wf.forPath", { path: node.path }) : t("wf.forDefault");
-    case "return": return `${t("wf.returnDetail", { name: node.name })}${node.base ? " · Base" : ""}`;
+    case "return": return `${t("wf.returnDetail", { name: node.name })}${node.base ? t("wf.returnBaseSuffix") : ""}`;
     case "if": return node.op === "older-than-days"
       ? t("wf.ifAtLeast", { path: node.path ?? t("wf.ifDate"), value: asText(node.value) })
       : [node.path, node.op, asText(node.value)].filter(Boolean).join(" ");

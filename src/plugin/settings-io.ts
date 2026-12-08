@@ -52,7 +52,7 @@ export async function loadSettings(this: ComposioToolsPlugin): Promise<void> {
   if (project.dirty) dirty = true;
   if (project.warning) new Notice(t("common.composioNotice", { message: project.warning }));
 
-  // 0.5.12: la Organization API key se elimina; limpiar data.json y SecretStorage.
+  // Org key retirada en 0.5.12; se limpia al cargar hasta 0.6 (por si data.json aún la trae).
   if (hasLegacyOrgKey(data) || hasLegacyOrgKey(this.settings)) {
     writeSecret("org", "", store);
     this.settings.orgApiKey = "";

@@ -36,6 +36,21 @@ src/
 - Clases / tipos en **PascalCase**; funciones y variables en **camelCase**.
 - Tope duro: **800 líneas** por archivo (`eslint` `max-lines`, en *error*; ver [[Documentación/Desarrollo/Backlog/Fichas/Partir los monolitos base.ts y panel.ts e internacionalizar|partir monolitos]]). Cuentan sin líneas en blanco ni comentarios.
 - Exclusiones solo si son inevitables y quedan anotadas en ese ítem.
+- **Excepción de plural:** en `blocks/` los entrypoints públicos son `values.ts` / `collections.ts` (tipos de bloque), mientras `load/` y `render/` usan singular (`value.ts`, `collection.ts`) porque cargan o pintan **una** instancia. No unificar nombres sin un commit dedicado.
+
+### Patrón `this: Host` (módulos extraídos)
+
+Cuando un método de clase se saca a un archivo (`plugin/`, `blocks/load/`, `ui/panel/`), se declara como función con primer parámetro tipado `this: Host` y en la clase se asigna el campo:
+
+```ts
+// plugin/settings-io.ts
+export async function loadSettings(this: ComposioToolsPlugin): Promise<void> { … }
+
+// main.ts
+loadSettings = loadSettings;
+```
+
+Así se conserva la API pública (`plugin.loadSettings()`) y el cuerpo puede vivir fuera del monolito. No usar imports dinámicos dentro del método para «arreglar» el `this`.
 
 ### Puntos de entrada actuales
 

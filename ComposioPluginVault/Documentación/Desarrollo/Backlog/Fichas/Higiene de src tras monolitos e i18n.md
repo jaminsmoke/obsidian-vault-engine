@@ -1,5 +1,5 @@
 ﻿---
-estado: En curso
+estado: Hecho
 prioridad: Media
 area: Desarrollo
 tipo: Deuda técnica
@@ -16,55 +16,44 @@ cssclasses:
 
 # Higiene de src tras monolitos e i18n
 
-> [!note] En curso 2026-12-08
-> **Bloques A y B hechos.** Siguiente: bloque C (restos legado, i18n huérfana, literales, docs de patrones).
+> [!success] Hecho 2026-12-08
+> Bloques A–C cerrados. Complementario a [[Revisión masiva de documentación]] (docs del vault).
 
 ## Contexto / Problema
 
-> [!info] Situación actual (pase 2026-12-08)
-> - `src/main.ts` y `src/styles.css` son lo único en la raíz: el CSS es el entry de `@import` (OK); `main.ts` sigue mezclando bootstrap, cachés, inline, ajustes e imágenes y está al límite del tope (pasa `max-lines` gracias a skip blancos/comentarios).
-> - Helpers de formato **copiados** entre `workspace/`, `workpage/` y `ui/config` (`optionalText`, `posix`, `ensureFolder`, regex `.base`).
-> - Cachés de tools y toolkits en `main.ts` casi calcadas (TTL 10 min / disco 7 días duplicados ×2).
-> - Límites mágicos: `2000` filas en motor y Bases; `pageSize` distintos sin módulo común; duraciones de Notice sueltas.
-> - Restos: prefijo `Workflows/` en `base-embed.ts`; `tools-cache.json` legado junto al `.gz`; migración Org key desde 0.5.12.
-> - Claves i18n huérfanas / `Composio: …` a mano en un par de sitios; `isUnderWorkspacePackage` sin usos.
-> - Naming singular/plural entre `blocks/*` y `load|render/*` (documentar o unificar).
->
-> **Fuera de alcance (ya hecho):** reparto `base`/`panel`, `max-lines` en error, i18n UI + validación del motor, `InvalidWorkflowGraphError`, `default-settings.ts`. Complementario a [[Revisión masiva de documentación]] (docs del vault, no código).
+> [!info] Situación al arrancar (pase 2026-12-08)
+> - `src/main.ts` mezclaba bootstrap, cachés, inline, ajustes e imágenes.
+> - Helpers de formato copiados entre `workspace/`, `workpage/` y `ui/config`.
+> - Cachés tools/toolkits casi calcadas; límites mágicos desincronizados.
+> - Restos: prefijo `Workflows/` en embed, JSON de tools legado, migración Org key, i18n huérfana, export muerto.
 
 ## Por qué importa
 
 > [!warning] Impacto
-> Cada feature toca dos sitios «iguales» o números sueltos que se desincronizan (p. ej. el `2000` también está escrito en el texto i18n). Unificar reduce bugs y hace visibles fallos reales en reviews.
+> Cada feature tocaba dos sitios «iguales» o números sueltos que se desincronizan. Unificar reduce bugs y hace visibles fallos reales en reviews.
 
 ## Propuesta
 
-> [!tip] Qué haremos
+> [!tip] Qué hicimos
 >
-> ### A — Shared puro (prioridad alta)
-> - `lib/guards.ts` (`isRecord`, `optionalText`) — workflows deja de depender de `blocks/helpers` para `isRecord`.
-> - `lib/vault-path.ts` (`posix`, `ensureFolder`).
-> - `workflows/shared/` (o similar): extensiones `.workflow` / `.workpage` / `.base`, regex de ref `.base`, predicados de extensión.
+> ### A — Shared puro
+> - `lib/guards.ts`, `lib/posix.ts`, `lib/vault-path.ts`, `workflows/shared/` (extensiones + `isValidBaseRef`).
 >
-> ### B — `main.ts` y cachés (media)
-> - Helper de caché en disco (tools + toolkits).
-> - Extraer inline / settings / imagen a módulos claros; objetivo: `main` claramente por debajo del tope **sin** depender del skip de blancos.
-> - `lib/timing.ts` o `lib/limits.ts`: TTL, sleeps, `MAX_WORKFLOW_ITEMS` / `MAX_BASE_ROWS`, page sizes; i18n con `{max}`.
+> ### B — `main.ts` y cachés
+> - `lib/disk-cache`, `lib/limits`, `lib/timing`; módulos `plugin/*`; `main.ts` bajo el tope.
 >
-> ### C — Restos y limpieza (media → baja)
-> - Decidir versión de corte: quitar o documentar `Workflows/` en embed, JSON de tools legado, migración Org key.
-> - Borrar `isUnderWorkspacePackage` si sigue sin usos; fusionar claves i18n huérfanas; `Notice` con `t("common.composioNotice")`.
-> - Literales: `Flujo.workflow`, heading `Workspaces`, ` · Base` → i18n o constantes.
-> - Documentar en [[Documentación/Desarrollo|Desarrollo]] el patrón `this: Host` + campos de clase, y la excepción de naming `blocks` vs `load|render` (o unificar en un commit dedicado).
->
-> Commits pequeños; tests en verde en cada extracción; sin cambiar comportamiento observable ni romper `data.json` existentes.
+> ### C — Restos y limpieza
+> - Decisiones de legado documentadas (abajo).
+> - Borrado `isUnderWorkspacePackage`; i18n huérfana; Notices vía `common.composioNotice`.
+> - Literales → constantes / i18n (`DEFAULT_WORKSPACE_WORKFLOW_FILE`, `settings.groupWorkspaces`, `wf.returnBaseSuffix`).
+> - Patrón `this: Host` y excepción de naming en [[Documentación/Desarrollo|Desarrollo]].
 
-## Ideas abiertas
+## Decisiones de legado (bloque C)
 
-> [!question] Por decidir al arrancar
-> - ¿Versión mínima a partir de la cual se puede borrar `tools-cache.json` y el prefijo `Workflows/`?
-> - ¿Unificar nombres `value`/`values` y `collection`/`collections` ahora, o solo documentar?
-> - ¿`sleep` y límites viven en `lib/` o en `workflows/limits.ts` + `lib/timing.ts`?
+> [!note] Cortes
+> - **`Workflows/` en embed:** retirado. Solo rutas absolutas bajo `Workspaces/` cuentan; el resto se resuelve relativo al Canvas. Vaults con Bases aún bajo `Workflows/` deben moverlas o usar ruta relativa (cubre [[Revisión masiva de documentación]]).
+> - **`tools-cache.json` plano:** se mantiene como parte de `DiskCache` con gzip (leer plano → al escribir `.gz` se borra el JSON). No es deuda temporal; es el camino de migración genérico.
+> - **Org API key (desde 0.5.12):** la limpieza al cargar se **conserva hasta 0.6**. Barata y con tests; quitar campos `orgApiKey*` del tipo queda para el salto mayor.
 
 ## Criterios de aceptación
 
@@ -74,9 +63,9 @@ cssclasses:
 > - [x] Extensiones `.workflow` / `.workpage` / `.base` salen de constantes únicas
 > - [x] `main.ts` claramente bajo el tope; cachés tools/toolkits comparten helper
 > - [x] Módulo de límites/TTL; el `2000` no está hardcodeado en tres sitios desincronizados
-> - [ ] Decisión documentada sobre `Workflows/`, caché JSON legada y migración Org key
-> - [ ] Sin exportaciones muertas relevantes; i18n huérfana y `Composio:` manual corregidos
-> - [ ] `bun test`, build y lint en verde; sin regresiones de comportamiento
+> - [x] Decisión documentada sobre `Workflows/`, caché JSON legada y migración Org key
+> - [x] Sin exportaciones muertas relevantes; i18n huérfana y `Composio:` manual corregidos
+> - [x] `bun test`, build y lint en verde; sin regresiones de comportamiento
 
 ## Plan / Tareas
 
@@ -85,18 +74,18 @@ cssclasses:
 > - [x] Extraer guards / vault-path / shared de formatos
 > - [x] Unificar cachés y aligerar `main.ts`
 > - [x] Constantes de límites y tiempos + i18n `{max}`
-> - [ ] Restos legado + i18n huérfana + literales
-> - [ ] Actualizar [[Documentación/Desarrollo|Desarrollo]] (patrones y excepciones)
-> - [ ] Tests / humo breve en Obsidian si se toca caché o embed
+> - [x] Restos legado + i18n huérfana + literales
+> - [x] Actualizar [[Documentación/Desarrollo|Desarrollo]] (patrones y excepciones)
+> - [x] Tests / humo breve
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Tests pasan
-> - [ ] Build OK
-> - [ ] Lint OK
+> - [x] Tests pasan
+> - [x] Build OK
+> - [x] Lint OK
 > - [ ] Probado en Obsidian (si aplica)
-> - [ ] Docs / changelog
+> - [x] Docs / changelog (ficha + Desarrollo)
 > - [ ] Revisión de seguridad (si aplica)
 
 ## Documentación / Enlaces
@@ -104,7 +93,7 @@ cssclasses:
 > [!note] Enlaces
 > [[Partir los monolitos base.ts y panel.ts e internacionalizar]] (hecho; este ítem es la siguiente pasada)
 > [[Revisión masiva de documentación]] (docs del vault; complementary)
-> [[Documentación/Desarrollo|Desarrollo]] — árbol y naming
+> [[Documentación/Desarrollo|Desarrollo]] — árbol, naming y patrón `this: Host`
 
 ## Implementación
 
@@ -120,28 +109,25 @@ cssclasses:
 > ### Desviaciones
 > - Dos `ensure*`: árbol (create) vs hoja con conflicto (Bases); no eran clones.
 > - `posix` separado de `vault-path` para no arrastrar `obsidian` a tests de formato.
->
-> ### Pendiente
-> Bloque B: `main.ts` + cachés + límites.
 
 > [!example]- Bloque B (2026-12-08)
 >
 > ### Resumen
-> - main.ts: ~781 → ~370 líneas reales (884 → 428 totales); ya no depende del skip de blancos.
-> - lib/limits.ts — MEMORY_CACHE_TTL_MS, DISK_CACHE_TTL_MS, CONNECTION_WAIT_TIMEOUT_MS / CONNECTION_POLL_INTERVAL_MS, INLINE_RERENDER_DELAY_MS, MAX_WORKFLOW_ITEMS, MAX_BASE_ROWS
-> - lib/timing.ts — sleep
-> - lib/disk-cache.ts — DiskCache (leer/escribir/borrar/tamaño, gzip + JSON antiguo) y loadCacheItems (TTL + cabecera + no vacío); tests en 	est/disk-cache.test.ts
-> - plugin/catalog-cache.ts, inline-render.ts, external-images.ts, settings-io.ts — funciones 	his: ComposioToolsPlugin asignadas como campos de clase
-> - engine/run.ts y storage/rows.ts usan MAX_*; wfe.maxItems / wfe.baseMaxRows usan {max}
+> - `main.ts`: ~781 → ~370 líneas reales; ya no depende del skip de blancos.
+> - `lib/limits.ts`, `lib/timing.ts`, `lib/disk-cache.ts` + `test/disk-cache.test.ts`
+> - `plugin/catalog-cache.ts`, `inline-render.ts`, `external-images.ts`, `settings-io.ts`
+> - `engine/run.ts` y `storage/rows.ts` usan `MAX_*`; i18n con `{max}`
 >
 > ### Desviaciones
-> - El texto es ahora «2000» (antes «2.000» en es / «2,000» en en): 	() no formatea números.
-> - 	oolsAt, 	oolkitsAt, 
-otifyToolsChanged y 
-otifyToolkitsChanged pasan de private a públicos para los módulos de plugin/.
-> - Sin cambio de formato en disco: 	ools-cache.json.gz (+ 	ools-cache.json antiguo) y 	oolkits-cache.json.
+> - El texto es ahora «2000» (antes «2.000» / «2,000»): `t()` no formatea números.
+> - Métodos de caché pasan a públicos para los módulos de `plugin/`.
+
+> [!example]- Bloque C (2026-12-08)
 >
-> ### Pendiente (bloque C)
-> - Decidir cuándo borrar el 	ools-cache.json legado (ahora vive en DiskCache con gzip), Workflows/ en ase-embed.ts y la migración Org key (settings-io.ts).
-> - Límites aún sueltos: equestLimit (50) en engine/run.ts, pageSize y duraciones de Notice.
-> - Documentar el patrón 	his: Host y la excepción de naming locks vs load|render.
+> ### Resumen
+> - `base-embed.ts`: solo `Workspaces/` como ruta absoluta (sin `Workflows/`).
+> - Borrado `isUnderWorkspacePackage`.
+> - i18n: quitadas 6 claves huérfanas; añadidas `settings.groupWorkspaces`, `wf.returnBaseSuffix`.
+> - Notices manuales → `common.composioNotice`; `Flujo.workflow` → `DEFAULT_WORKSPACE_WORKFLOW_FILE`.
+> - [[Documentación/Desarrollo|Desarrollo]]: patrón `this: Host` + excepción plural `blocks` vs `load|render`.
+> - Org key: limpieza retenida hasta 0.6; DiskCache plano = migración genérica permanente.

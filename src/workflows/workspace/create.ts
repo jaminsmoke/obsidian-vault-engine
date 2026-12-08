@@ -7,6 +7,7 @@ import {
   serializeWorkpageDocument,
 } from "../workpage/format";
 import {
+  DEFAULT_WORKSPACE_WORKFLOW_FILE,
   WORKSPACE_FORMAT_VERSION,
   WORKSPACE_MANIFEST_NAME,
   WORKSPACES_ROOT,
@@ -108,7 +109,7 @@ export async function createWorkspacePackage(
   await ensureFolderTree(app.vault, workspaceFolder);
 
   const workflowId = familySlug ? `${familySlug}.${slug}` : slug;
-  const workflowFile = "Flujo.workflow";
+  const workflowFile = DEFAULT_WORKSPACE_WORKFLOW_FILE;
   const workflowPath = normalizePath(`${workspaceFolder}/${workflowFile}`);
   await app.vault.create(workflowPath, minimalWorkflow(workflowId));
   await app.vault.create(

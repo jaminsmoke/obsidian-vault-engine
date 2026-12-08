@@ -231,7 +231,7 @@ export class ComposioSettingTab extends PluginSettingTab {
       },
       {
         type: "group",
-        heading: "Workspaces",
+        heading: t("settings.groupWorkspaces"),
         items: [
           {
             name: t("settings.workspacesName"),
@@ -650,7 +650,12 @@ export class ComposioSettingTab extends PluginSettingTab {
                   .filter((name): name is string => Boolean(name)),
               ),
             ];
-            new Notice(`Composio: ${ids.join(", ")} · ${labels.join(", ")}`, 8000);
+            new Notice(
+              t("common.composioNotice", {
+                message: `${ids.join(", ")} · ${labels.join(", ")}`,
+              }),
+              8000,
+            );
           } catch (error) {
             new Notice(t("common.composioNotice", { message: errorMessage(error) }));
           } finally {

@@ -14,6 +14,9 @@ export const WORKSPACES_ROOT = "Workspaces";
 /** Nombre fijo del manifiesto de un workspace. */
 export const WORKSPACE_MANIFEST_NAME = "workspace.json";
 
+/** Workflow primario por defecto al crear un workspace. */
+export const DEFAULT_WORKSPACE_WORKFLOW_FILE = `Flujo.${WORKFLOW_FILE_EXTENSION}`;
+
 /** Versión del documento `workspace.json`. */
 export const WORKSPACE_FORMAT_VERSION = 1;
 

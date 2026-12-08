@@ -1,5 +1,6 @@
 import { Component, MarkdownRenderer, type App } from "obsidian";
 import { errorMessage } from "../../lib/errors";
+import { WORKSPACES_ROOT } from "../workspace/format";
 
 /** Reabre la vista nativa cuando se publica una generación de archivos nueva. */
 export class WorkflowBaseEmbed extends Component {
@@ -17,7 +18,8 @@ export class WorkflowBaseEmbed extends Component {
   show(canvas: string | undefined, publishedAt?: string): void {
     if (!canvas) return;
     const folder = canvas.slice(0, canvas.lastIndexOf("/") + 1);
-    const reference = this.base.startsWith("Workspaces/") || this.base.startsWith("Workflows/")
+    // Ruta absoluta solo bajo Workspaces/; el prefijo legado Workflows/ ya no cuenta.
+    const reference = this.base.startsWith(`${WORKSPACES_ROOT}/`)
       ? this.base
       : folder + this.base;
     if (this.reference === reference && (!publishedAt || this.revision === publishedAt)) return;
