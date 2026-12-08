@@ -49,6 +49,8 @@ import {
   WorkpageView,
   workpageFileExtensions,
 } from "./workflows/workpage/view";
+import { registerWorkspaceCommands } from "./workflows/workspace/commands";
+import { registerWorkspaceExplorer } from "./workflows/workspace/explorer";
 import { ComposioView, VIEW_TYPE } from "./ui/panel";
 import { ComposioSettingTab } from "./ui/settings";
 
@@ -132,6 +134,8 @@ export default class ComposioToolsPlugin extends Plugin {
       ctx.addChild(new WorkflowCard(el, this, ctx, source));
     });
     registerWorkflowCommands(this);
+    registerWorkspaceCommands(this);
+    registerWorkspaceExplorer(this);
 
     this.registerEditorExtension(createInlineEditorExtension(this));
 

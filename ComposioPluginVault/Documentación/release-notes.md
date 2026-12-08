@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.20
+
+- **Workspaces en el árbol.** La raíz `Workspaces/`, cada *family* y cada workspace muestran etiqueta en el explorador (`workspaces` / `family` / `workspace`). Comando **Crear workspace…**; archivos sueltos fuera de un paquete se ignoran.
+
 ## 0.5.19
 
 - **Workspaces.** Los paquetes viven bajo `Workspaces/` (family opcional + carpeta con `workspace.json`). Locator y publicación de Base solo reconocen workspaces con manifiesto; los ejemplos migran desde `Workflows/`.

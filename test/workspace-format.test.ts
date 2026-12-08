@@ -5,12 +5,15 @@ import {
   WORKSPACE_FORMAT_VERSION,
   WORKSPACE_MANIFEST_NAME,
   WORKSPACES_ROOT,
+  classifyWorkspaceFolder,
   isFamilyFolder,
+  isLooseUnderWorkspaces,
   isWorkspaceFolder,
   isWorkspaceManifestPath,
   parseWorkspaceManifest,
   serializeWorkspaceManifest,
   workspaceFolderForFile,
+  workspaceTreeLabel,
 } from "../src/workflows/workspace/format";
 
 const reposManifest = resolve(
@@ -76,5 +79,27 @@ describe("workspace formato", () => {
         workflow: "../Flujo.workflow",
       })),
     ).toThrow(/workflow/);
+  });
+
+  test("etiquetas del árbol y archivos sueltos fuera de un workspace", () => {
+    expect(workspaceTreeLabel("root")).toBe("workspaces");
+    expect(workspaceTreeLabel("family")).toBe("family");
+    expect(workspaceTreeLabel("workspace")).toBe("workspace");
+
+    const manifests = new Set(["Workspaces/GitHub/Repositorios sin actividad"]);
+    const has = (folder: string) => manifests.has(folder);
+    expect(classifyWorkspaceFolder("Workspaces", has)).toBe("root");
+    expect(classifyWorkspaceFolder("Workspaces/GitHub", has)).toBe("family");
+    expect(classifyWorkspaceFolder("Workspaces/GitHub/Repositorios sin actividad", has)).toBe("workspace");
+    expect(classifyWorkspaceFolder("Paneles", has)).toBeUndefined();
+
+    expect(isLooseUnderWorkspaces("Workspaces/nota.md", has)).toBe(true);
+    expect(isLooseUnderWorkspaces("Workspaces/GitHub/readme.md", has)).toBe(true);
+    expect(
+      isLooseUnderWorkspaces(
+        "Workspaces/GitHub/Repositorios sin actividad/Flujo.workflow",
+        has,
+      ),
+    ).toBe(false);
   });
 });

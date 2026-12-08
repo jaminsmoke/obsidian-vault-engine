@@ -19,64 +19,68 @@ cssclasses:
 # Workspace: paquete de herramienta
 
 > [!note] Arranque 2026-12-08
-> **En curso.** Contrato aplicado en código y vault de ejemplo. Pendiente: probar en Obsidian con **0.5.19** y cerrar la ficha.
+> **En curso.** Parte 1 (contrato + migración) en 0.5.19. **Parte 2** (etiquetas en el tree + protección blanda + comando crear): **0.5.20**.
 >
 > Decisiones:
 > - **family** (*familia*); manifiesto `workspace.json`
 > - Base: **`.base` nativa** declarada en el manifiesto
-> - Work page principal en manifiesto; gemelos V1 como archivos extra
-> - Raíz `Workspaces/`; `Workflows/` ya no es raíz de paquetes
+> - Etiquetas en el explorador: `workspaces` (raíz) · `family` · `workspace`
+> - Protección blanda: solo carpetas con manifiesto son paquetes; archivos sueltos bajo la raíz/family se ignoran; comando **Crear workspace…**
 > - Paneles en `Paneles/` (sin absorber aún)
 
 ## Contexto / Problema
 
 > [!info] Situación
-> Los paquetes viven en `Workspaces/<family?>/<workspace>/` con `workspace.json`. El locator y la publicación solo actúan ahí.
+> Los paquetes viven en `Workspaces/<family?>/<workspace>/` con `workspace.json`. Sin marcas en el árbol, la raíz se confunde con una carpeta normal; sin camino de creación guiada, cualquiera puede meter notas sueltas en `Workspaces/`.
 
 ## Por qué importa
 
 > [!warning] Impacto
-> Delimita workspace vs family vs carpeta normal sin heurísticas frágiles.
+> Delimita visualmente raíz / family / workspace y empuja a crear paquetes por el comando (Obsidian no permite bloquear del todo el alta manual de archivos).
 
 ## Propuesta
 
-> [!tip] Layout
+> [!tip] Layout + tree + protección
 >
 > 1. Plano: `Workspaces/<workspace>/`
 > 2. Family: `Workspaces/<family>/<workspace>/`
 >
-> | Carpeta | Criterio |
-> | --- | --- |
-> | Family | profundidad 1, sin `workspace.json` |
-> | Workspace | profundidad 1–2 **con** `workspace.json` |
+> | Carpeta | Criterio | Etiqueta tree |
+> | --- | --- | --- |
+> | Raíz | `Workspaces/` | `workspaces` |
+> | Family | profundidad 1, sin `workspace.json` | `family` |
+> | Workspace | profundidad 1–2 **con** `workspace.json` | `workspace` |
+>
+> **Protección (blando):** el plugin no trata como paquete lo que cuelga suelto de la raíz o de una family. Creación recomendada: comando **Crear workspace…** (asegura `workspace.json` + `Flujo.workflow` mínimo).
 >
 > Campos del manifiesto: `composioWorkspaceVersion`, `id`, `title`, `family?`, `workflow`, `workpage?`, `base?`.
 
 ## Fallos e incomodidades previstas
 
 > [!warning] Riesgos
-> - `.workflow` en family sin manifiesto → ignorado
+> - Obsidian sigue permitiendo crear notas a mano en `Workspaces/` → quedan «sueltas» (ignoradas)
+> - Etiquetas del tree dependen del DOM del explorador (repintado en create/rename/layout)
 > - Ids duplicados; wikilinks viejos a `Workflows/`
-> - Carpetas confiables de modo seguro: actualizar a `Workspaces` si hacía falta
 
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
 > - [x] Contrato documentado (family + `workspace.json` + Base nativa)
 > - [x] Reconocimiento en locator / publicación
-> - [x] Ejemplos migrados: `Workspaces/GitHub/Repositorios sin actividad/`, `…/Archivados/`
-> - [x] Docs (`Workflows en Canvas`) + tests (`workspace-format`)
-> - [x] Sin JS/TS en documentos del workspace
-> - [ ] Probado en Obsidian con 0.5.19
+> - [x] Ejemplos migrados bajo `Workspaces/`
+> - [x] Docs + tests del contrato
+> - [x] Etiquetas `workspaces` / `family` / `workspace` en el file explorer
+> - [x] Comando **Crear workspace…** y raíz asegurada
+> - [x] Archivos sueltos bajo raíz/family clasificados como loose (ignorados por el motor)
+> - [ ] Probado en Obsidian con 0.5.20
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
 >
-> - [x] Decisiones + ficha En curso
-> - [x] Módulo `src/workflows/workspace/` + locator + vault
-> - [x] Migrar ejemplos y refs
-> - [x] Tests, docs, bump 0.5.19
+> - [x] Parte 1: contrato, código, migración, 0.5.19
+> - [x] Parte 2: tree labels + crear workspace + protección blanda
+> - [x] Tests, docs, bump 0.5.20
 > - [ ] Verificar en Obsidian y cerrar ficha
 
 ## Verificación
@@ -84,8 +88,8 @@ cssclasses:
 > [!success] Antes de cerrar
 > - [x] Tests pasan
 > - [x] Build OK
-> - [ ] Probado en Obsidian
-> - [x] Docs / changelog (0.5.19)
+> - [ ] Probado en Obsidian (etiquetas + crear workspace)
+> - [x] Docs / changelog (0.5.20)
 > - [x] Family no ejecuta; solo carpetas con manifiesto publican
 
 ## Documentación / Enlaces
@@ -97,12 +101,12 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- En curso 2026-12-08 · 0.5.19
+> [!example]- En curso 2026-12-08 · 0.5.20
 >
 > ### Resumen de lo implementado
-> `workspace.json`, locator bajo `Workspaces/`, publicación solo en workspace válido, migración de ejemplos, docs y tests.
+> Parte 1: `workspace.json`, locator, migración. Parte 2: etiquetas en el explorador, comando crear, clasificación loose.
 >
 > ### Pendiente / seguimiento
-> Probar en Obsidian tras actualizar el plugin; luego cerrar ficha.
+> Probar 0.5.20 en Obsidian y cerrar.
 >
 > ### Fecha de cierre y versión

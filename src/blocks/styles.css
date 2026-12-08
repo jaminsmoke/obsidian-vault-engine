@@ -421,6 +421,18 @@
   font-size: 12px;
 }
 
+/* Etiquetas de carpetas Workspaces / family / workspace en el explorador. */
+.nav-folder-title .composio-nav-folder-tag {
+  margin-inline-start: auto;
+  flex-shrink: 0;
+}
+
+.composio-modal-hint {
+  margin: 0 0 1rem;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
 .composio-workpage-view {
   height: 100%;
   overflow: auto;
