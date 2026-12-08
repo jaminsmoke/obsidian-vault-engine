@@ -13,7 +13,7 @@ test("cada opción del catálogo crea una tarjeta que el motor reconoce", () => 
     };
   });
   const graph = readWorkflowGraph({ nodes, edges: [] }, Bun.YAML.parse);
-  expect([...graph.nodes.values()].map((node) => node.type)).toEqual(["start", "tool", "for", "if", "print"]);
+  expect([...graph.nodes.values()].map((node) => node.type)).toEqual(["start", "tool", "for", "if", "print", "return"]);
   expect(graph.nodes.get("herramienta")).toMatchObject({ label: "Leer: perfil", tool: "GITHUB_GET_PROFILE", args: {} });
   expect(graph.nodes.get("condicion")).toMatchObject({ op: "exists" });
 });

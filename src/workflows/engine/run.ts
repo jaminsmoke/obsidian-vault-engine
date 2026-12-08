@@ -1,11 +1,12 @@
 import { getByPath, resolveCollection } from "../../blocks/helpers";
 import { errorMessage } from "../../lib/errors";
 import type { WorkflowGraph, WorkflowPort } from "../canvas/graph";
-import type { PrintNode, ToolNode } from "../nodes/types";
+import type { PrintNode, ReturnNode, ToolNode } from "../nodes/types";
 import { bindings, matches, printData } from "./values";
 
 type Value = { kind: "value"; data: unknown } | { kind: "items"; data: unknown[] };
 type Outputs = Partial<Record<WorkflowPort, Value>>;
+export type WorkflowResult = { node: ReturnNode; data: unknown };
 
 export type WorkflowNodeState =
   | { status: "running" | "skipped" }
@@ -27,9 +28,12 @@ function items(data: unknown[]): Value {
   return { kind: "items", data };
 }
 
-export async function runWorkflow(graph: WorkflowGraph, startId: string, runtime: WorkflowRuntime): Promise<void> {
+export async function runWorkflow(
+  graph: WorkflowGraph, startId: string, runtime: WorkflowRuntime,
+): Promise<Map<string, WorkflowResult>> {
   if (graph.nodes.get(startId)?.type !== "start") throw new Error(`No existe el nodo de inicio ${startId}.`);
   const ran = new Set<string>();
+  const results = new Map<string, WorkflowResult>();
   const now = runtime.now?.() ?? Date.now();
   let requests = 0;
 
@@ -108,6 +112,11 @@ export async function runWorkflow(graph: WorkflowGraph, startId: string, runtime
           result = { node, data: printData(node, input.data) };
           if (Array.isArray(result.data)) count = result.data.length;
           break;
+        case "return":
+          results.set(node.name, { node, data: input.data });
+          outputs.next = input;
+          if (Array.isArray(input.data)) count = input.data.length;
+          break;
       }
     } catch (error) {
       runtime.update(id, { status: "error", message: errorMessage(error) });
@@ -124,4 +133,5 @@ export async function runWorkflow(graph: WorkflowGraph, startId: string, runtime
   for (const id of graph.nodes.keys()) {
     if (!ran.has(id)) runtime.update(id, { status: "skipped" });
   }
+  return results;
 }

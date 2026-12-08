@@ -4,17 +4,27 @@ import { prettyJson } from "../../lib/json";
 import type { WorkflowNodeState } from "../engine/run";
 import type { PrintNode } from "../nodes/types";
 
+const automatic: PrintNode = { type: "print", id: "salida", format: "auto", columns: [] };
+
 export class WorkflowOutput {
   private page = 0;
   private shown?: { node: PrintNode; data: unknown };
 
   render(root: HTMLElement, state: WorkflowNodeState | undefined, repaint: () => void): void {
     if (state?.status !== "done" || !state.result) return;
-    if (this.shown !== state.result) {
-      this.shown = state.result;
+    this.renderResult(root, state.result, repaint);
+  }
+
+  renderValue(root: HTMLElement, data: unknown, repaint: () => void): void {
+    this.renderResult(root, { node: automatic, data }, repaint);
+  }
+
+  private renderResult(root: HTMLElement, result: { node: PrintNode; data: unknown }, repaint: () => void): void {
+    if (!this.shown || this.shown.data !== result.data || this.shown.node !== result.node) {
+      this.shown = result;
       this.page = 0;
     }
-    const { data, node } = state.result;
+    const { data, node } = result;
     const format = node.format === "auto"
       ? Array.isArray(data) ? "list" : typeof data === "object" && data !== null ? "json" : "text"
       : node.format;

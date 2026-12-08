@@ -7,17 +7,18 @@ tags:
 
 # Repositorios sin actividad
 
-Abre el [[Paneles/Workflows/Repositorios sin actividad.canvas|Canvas del workflow]] para editar los nodos y sus conexiones. Desde este panel puedes ejecutar el mismo flujo y consultar el resultado.
+Abre el [[Workflows/GitHub/Repositorios sin actividad/Flujo.canvas|Canvas del workflow]] para editar los nodos y sus conexiones. Ejecuta el flujo para actualizar la Base.
 
 ## Vista de resultados
 
 ```composio-workflow
 type: view
-canvas: "Paneles/Workflows/Repositorios sin actividad.canvas"
-start: inicio
-output: antiguos
-label: Repositorios sin actividad
+workflow: github.repositorios-sin-actividad
+base: "Resultados.base#Repositorios"
+label: Actualizar desde GitHub
 ```
+
+La Base muestra la última publicación completada en esta bóveda.
 
 ## Criterio del workflow
 

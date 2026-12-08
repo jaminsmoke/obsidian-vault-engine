@@ -1,30 +1,22 @@
-import { MarkdownRenderChild, TextFileView, parseYaml, type MarkdownPostProcessorContext } from "obsidian";
-import { isRecord } from "../../blocks/helpers";
+import { MarkdownRenderChild, TextFileView, type MarkdownPostProcessorContext } from "obsidian";
 import { errorMessage } from "../../lib/errors";
 import type ComposioToolsPlugin from "../../main";
+import type { WorkflowTarget } from "../canvas/locator";
 import { nodeLibrary } from "../nodes/library";
-import { parseWorkflowNode } from "../nodes/parse";
 import type { WorkflowNode } from "../nodes/types";
 import { describeNodeState, nodeDetail, renderNodeHeading, renderNodePorts } from "./appearance";
+import { parseCard, type Panel } from "./config";
 import { WorkflowOutput } from "./output";
-
-type Panel = { type: "view"; canvas: string; start: string; output: string; label?: string };
-function parseCard(source: string): WorkflowNode | Panel {
-  const data = parseYaml(source) as unknown;
-  if (isRecord(data) && data.type === "view") {
-    const { canvas, start, output, label } = data;
-    if (typeof canvas !== "string" || !canvas.endsWith(".canvas") ||
-      typeof start !== "string" || !start.trim() || typeof output !== "string" || !output.trim()) {
-      throw new Error("La vista necesita canvas, start y output.");
-    }
-    return { type: "view", canvas, start, output, label: typeof label === "string" ? label : undefined };
-  }
-  return parseWorkflowNode(data);
-}
+import { WorkflowBaseEmbed } from "./base-embed";
 
 export class WorkflowCard extends MarkdownRenderChild {
   private config?: WorkflowNode | Panel;
   private readonly output = new WorkflowOutput();
+  private panelTarget?: WorkflowTarget;
+  private panelError?: string;
+  private locating = false;
+  private controls?: HTMLElement;
+  private baseEmbed?: WorkflowBaseEmbed;
 
   constructor(
     el: HTMLElement,
@@ -42,8 +34,14 @@ export class WorkflowCard extends MarkdownRenderChild {
       this.containerEl.createDiv({ cls: "composio-block-error", text: errorMessage(error) });
       return;
     }
+    if (this.config.type === "view" && this.config.base) {
+      this.controls = this.containerEl.createDiv();
+      const base = this.containerEl.createDiv();
+      this.baseEmbed = this.addChild(new WorkflowBaseEmbed(this.plugin.app, base, this.ctx.sourcePath, this.config.base));
+    }
     this.register(this.plugin.workflows.subscribe(() => this.render()));
     this.render();
+    if (this.config.type === "view" && this.config.workflow) void this.resolvePanel(this.config, false);
   }
 
   private nativeView(): TextFileView | undefined {
@@ -53,19 +51,39 @@ export class WorkflowCard extends MarkdownRenderChild {
   }
 
   private path(): string | undefined {
-    if (this.config?.type === "view") return this.config.canvas;
+    if (this.config?.type === "view") return this.panelTarget?.path ?? this.config.canvas;
     if (this.ctx.sourcePath.endsWith(".canvas")) return this.ctx.sourcePath;
     return this.nativeView()?.file?.path;
+  }
+
+  private async resolvePanel(panel: Panel, execute: boolean): Promise<void> {
+    if (this.locating) return;
+    this.locating = true;
+    this.panelError = undefined;
+    this.render();
+    try {
+      if (panel.workflow) this.panelTarget = await this.plugin.workflows.locate(panel.workflow, panel.start);
+      else if (panel.canvas && panel.start) this.panelTarget = { path: panel.canvas, start: panel.start };
+      if (execute && this.panelTarget) await this.plugin.workflows.run(this.panelTarget.path, this.panelTarget.start);
+    } catch (error) {
+      this.panelTarget = undefined;
+      this.panelError = errorMessage(error);
+    } finally {
+      this.locating = false;
+      this.render();
+    }
   }
 
   private render(): void {
     const config = this.config;
     if (!config) return;
     const store = this.plugin.workflows;
-    const snapshot = store.snapshot(this.path());
-    this.containerEl.empty();
+    const path = this.path();
+    const snapshot = store.snapshot(path);
+    const controls = this.controls ?? this.containerEl;
+    controls.empty();
     const panel = config.type === "view";
-    const root = this.containerEl.createDiv({
+    const root = controls.createDiv({
       cls: "composio-workflow-card",
       attr: { "data-kind": config.type, "data-family": panel ? "output" : nodeLibrary[config.type].family },
     });
@@ -76,23 +94,32 @@ export class WorkflowCard extends MarkdownRenderChild {
       renderNodePorts(root, config);
     }
     if (config.type === "start" || panel) {
-      const start = panel ? config.start : config.id;
       const button = root.createEl("button", {
         text: snapshot?.status === "running" ? "Ejecutando…" : "Ejecutar workflow",
         cls: "mod-cta",
       });
-      button.disabled = snapshot?.status === "running";
+      button.disabled = this.locating || snapshot?.status === "running";
       button.onclick = () => {
+        if (panel) {
+          void this.resolvePanel(config, true);
+          return;
+        }
         const path = this.path();
-        if (path) void store.run(path, start, this.nativeView());
+        if (path) void store.run(path, config.id, this.nativeView());
         else message.setText("Abre el Canvas que contiene este nodo.");
       };
+      const error = this.panelError ?? snapshot?.message;
       const message = root.createDiv({
-        cls: snapshot?.message ? "composio-block-error" : "composio-workflow-status",
-        text: snapshot?.message ?? (snapshot?.status === "done" ? "Ejecución completada" : "Solo lectura"),
+        cls: error ? "composio-block-error" : "composio-workflow-status",
+        text: error ?? (snapshot?.status === "done" ? "Ejecución completada" : "Solo lectura"),
         attr: { role: "status" },
       });
-      if (panel) this.output.render(root, snapshot?.nodes.get(config.output), () => this.render());
+      if (panel && config.output) {
+        const result = snapshot?.outputs.get(config.output);
+        if (result) this.output.renderValue(root, result.data, () => this.render());
+        else this.output.render(root, snapshot?.nodes.get(config.output), () => this.render());
+      }
+      if (panel) this.baseEmbed?.show(path, snapshot?.publishedAt);
       return;
     }
     const detail = nodeDetail(config);

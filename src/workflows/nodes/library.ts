@@ -40,6 +40,10 @@ export const nodeLibrary: Record<NodeKind, NodeDefinition> = {
     type: "print", title: "Mostrar resultado", family: "output", icon: "list-tree", prefix: "resultado",
     help: "Muestra texto, JSON, una lista o una tabla.", size: { width: 420, height: 340 },
   },
+  return: {
+    type: "return", title: "Devolver resultado", family: "output", icon: "log-out", prefix: "salida",
+    help: "Expone los datos con un nombre para reutilizarlos.", size: { width: 310, height: 190 },
+  },
 };
 
 export function nextNodeId(type: NodeKind, taken: ReadonlySet<string>): string {
@@ -58,5 +62,6 @@ export function createNodeText(type: NodeKind, id: string, tool?: { slug: string
   }
   if (type === "if") body.push("op: exists");
   if (type === "print") body.push("format: auto");
+  if (type === "return") body.push(`name: ${id}`);
   return ["```composio-workflow", ...body, "```"].join("\n");
 }

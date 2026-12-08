@@ -1,6 +1,7 @@
 import { isRecord } from "../../blocks/helpers";
 import type { ComposioColumn } from "../../blocks/types";
 import type { WorkflowNode } from "./types";
+import { parseReturn, workflowId } from "./outputs";
 
 const operators = ["eq", "neq", "gt", "gte", "lt", "lte", "exists", "older-than-days"] as const;
 const formats = ["auto", "text", "json", "list", "table"] as const;
@@ -30,7 +31,9 @@ export function parseWorkflowNode(data: unknown): WorkflowNode {
   const label = string(data.label);
   switch (data.type) {
     case "start":
-      return { id, label, type: data.type, value: data.value };
+      return { id, label, type: data.type, value: data.value, workflow: workflowId(data.workflow) };
+    case "return":
+      return parseReturn(data, id, label);
     case "tool": {
       const tool = string(data.tool);
       if (!tool || !/^[A-Z][A-Z0-9_]*$/.test(tool)) throw new Error(`Falta una herramienta válida en ${id}.`);

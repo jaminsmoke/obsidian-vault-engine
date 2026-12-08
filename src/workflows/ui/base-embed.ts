@@ -1,0 +1,34 @@
+import { Component, MarkdownRenderer, type App } from "obsidian";
+import { errorMessage } from "../../lib/errors";
+
+/** Reabre la vista nativa cuando se publica una generación de archivos nueva. */
+export class WorkflowBaseEmbed extends Component {
+  private rendered?: Component;
+  private reference?: string;
+  private revision?: string;
+
+  constructor(
+    private readonly app: App,
+    private readonly host: HTMLElement,
+    private readonly sourcePath: string,
+    private readonly base: string,
+  ) { super(); }
+
+  show(canvas: string | undefined, publishedAt?: string): void {
+    if (!canvas) return;
+    const folder = canvas.slice(0, canvas.lastIndexOf("/") + 1);
+    const reference = this.base.startsWith("Workflows/") ? this.base : folder + this.base;
+    if (this.reference === reference && (!publishedAt || this.revision === publishedAt)) return;
+    this.reference = reference;
+    this.revision = publishedAt;
+    if (this.rendered) this.removeChild(this.rendered);
+    const component = this.addChild(new Component());
+    this.rendered = component;
+    this.host.empty();
+    const content = this.host.createDiv();
+    void MarkdownRenderer.render(this.app, `![[${reference}]]`, content, this.sourcePath, component)
+      .catch((error: unknown) => {
+        if (this.rendered === component) content.setText(errorMessage(error));
+      });
+  }
+}

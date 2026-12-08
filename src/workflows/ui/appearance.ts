@@ -29,6 +29,7 @@ export function nodeDetail(node: WorkflowNode): string | undefined {
   switch (node.type) {
     case "tool": return node.account ? `${node.tool} · ${node.account}` : node.tool;
     case "for": return node.path ? `Recorre ${node.path}` : "Pasa cada elemento de la lista.";
+    case "return": return `Salida ${node.name}${node.base ? " · Base" : ""}`;
     case "if": return node.op === "older-than-days"
       ? `${node.path ?? "Fecha"} · al menos ${asText(node.value)} días`
       : [node.path, node.op, asText(node.value)].filter(Boolean).join(" ");

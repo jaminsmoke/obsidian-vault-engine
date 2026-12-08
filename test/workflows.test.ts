@@ -32,7 +32,7 @@ function recorded() {
 
 describe("workflows del Canvas nativo", () => {
   test("el Canvas de la bóveda ejecuta el listado paginado y devuelve las dos ramas ordenadas", async () => {
-    const path = resolve(import.meta.dir, "../ComposioPluginVault/Paneles/Workflows/Repositorios sin actividad.canvas");
+    const path = resolve(import.meta.dir, "../ComposioPluginVault/Workflows/GitHub/Repositorios sin actividad/Flujo.canvas");
     const graph = readWorkflowGraph(JSON.parse(readFileSync(path, "utf8")) as unknown, Bun.YAML.parse);
     const state = recorded();
     const cutoff = "2026-10-31T12:00:00Z";
@@ -42,7 +42,7 @@ describe("workflows del Canvas nativo", () => {
     const missing = { full_name: "sin fecha", pushed_at: null };
     const filler = Array.from({ length: 97 }, (_, index) => ({ ...recent, id: index }));
     const calls: unknown[] = [];
-    await runWorkflow(graph, "inicio", {
+    const outputs = await runWorkflow(graph, "inicio", {
       now: () => Date.parse("2026-11-30T12:00:00Z"),
       update: state.update,
       execute: async (node, args) => {
@@ -54,6 +54,7 @@ describe("workflows del Canvas nativo", () => {
     });
     expect(calls).toEqual([{ page: 1, per_page: 100 }, { page: 2, per_page: 100 }]);
     expect(state.payload("antiguos")).toEqual([oldest, exact]);
+    expect(outputs.get("repositorios")?.data).toEqual([exact, oldest]);
     expect(state.payload("otros")).toEqual([recent, missing, ...filler]);
   });
 

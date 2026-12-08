@@ -10,7 +10,7 @@ export type WorkflowGraph = {
   outgoing: Map<string, WorkflowEdge[]>;
 };
 
-function workflowSource(text: string): string | undefined {
+export function workflowSource(text: string): string | undefined {
   const found = [...text.matchAll(/^ {0,3}```composio-workflow[ \t]*\r?\n([\s\S]*?)^ {0,3}```[ \t]*\r?$/gm)];
   if (found.length > 1) throw new Error("Cada tarjeta de Canvas admite un solo nodo de workflow.");
   return found[0]?.[1];
@@ -45,12 +45,17 @@ export function readWorkflowGraph(canvas: unknown, parseYaml: (source: string) =
   if (!isRecord(canvas) || !Array.isArray(canvas.nodes)) throw new Error("El Canvas no contiene tarjetas.");
   const nodes = new Map<string, WorkflowNode>();
   const byCard = new Map<string, WorkflowNode>();
+  const outputNames = new Set<string>();
   for (const card of canvas.nodes as unknown[]) {
     if (!isRecord(card) || card.type !== "text" || typeof card.id !== "string" || typeof card.text !== "string") continue;
     const source = workflowSource(card.text);
     if (source === undefined) continue;
     const node = parseWorkflowNode(parseYaml(source));
     if (nodes.has(node.id) || byCard.has(card.id)) throw new Error(`Nodo duplicado: ${node.id}.`);
+    if (node.type === "return") {
+      if (outputNames.has(node.name)) throw new Error(`La salida ${node.name} está definida más de una vez.`);
+      outputNames.add(node.name);
+    }
     nodes.set(node.id, node);
     byCard.set(card.id, node);
   }

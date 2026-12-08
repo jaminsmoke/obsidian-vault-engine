@@ -2,7 +2,7 @@ import type { ComposioColumn } from "../../blocks/types";
 
 type NamedNode = { id: string; label?: string };
 
-export type StartNode = NamedNode & { type: "start"; value?: unknown };
+export type StartNode = NamedNode & { type: "start"; value?: unknown; workflow?: string };
 export type ToolNode = NamedNode & {
   type: "tool";
   tool: string;
@@ -25,4 +25,5 @@ export type PrintNode = NamedNode & {
   columns: ComposioColumn[];
   sort?: { path: string; direction: "asc" | "desc"; as: "text" | "number" | "date" };
 };
-export type WorkflowNode = StartNode | ToolNode | ForNode | IfNode | PrintNode;
+export type ReturnNode = NamedNode & { type: "return"; name: string; base?: Record<string, string> };
+export type WorkflowNode = StartNode | ToolNode | ForNode | IfNode | PrintNode | ReturnNode;

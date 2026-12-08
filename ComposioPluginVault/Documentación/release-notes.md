@@ -2,6 +2,12 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.2
+
+- **Workflows en carpetas propias**. El ejemplo de GitHub reúne `Flujo.canvas` y `Resultados.base` dentro de `Workflows/`, con su panel en `Paneles/`.
+- **Salidas con nombre** mediante el nodo `return`. El panel puede referenciar un workflow por su identificador y mostrar una salida o la Base del paquete.
+- **Resultados persistentes en Bases**. El flujo de repositorios genera las filas locales con las columnas elegidas. La vista del panel se actualiza al publicar y conserva la última ejecución correcta si falla una nueva.
+
 ## 0.5.1
 
 - **Añadir nodo de workflow** desde el menú contextual del Canvas o la paleta de comandos. El selector agrupa los cinco tipos de nodo y ofrece las herramientas de lectura del catálogo.

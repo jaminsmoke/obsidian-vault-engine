@@ -1,0 +1,39 @@
+filters:
+  and:
+    - 'note.composio_workflow == "github.repositorios-sin-actividad"'
+    - 'note.composio_salida == "repositorios"'
+    - 'note.composio_registro == "fila"'
+    - 'file.folder.endsWith("/_datos/repositorios/actual")'
+formulas:
+  repositorio_link: link(note.enlace, note.repositorio)
+properties:
+  formula.repositorio_link:
+    displayName: Repositorio
+  note.ultimo_push:
+    displayName: Último push
+  note.archivado:
+    displayName: Archivado
+  note.composio_actualizado:
+    displayName: Publicado
+views:
+  - type: table
+    name: Repositorios
+    order:
+      - formula.repositorio_link
+      - ultimo_push
+      - archivado
+      - composio_actualizado
+    sort:
+      - property: ultimo_push
+        direction: ASC
+  - type: table
+    name: Archivados
+    filters:
+      and:
+        - 'note.archivado == true'
+    order:
+      - formula.repositorio_link
+      - ultimo_push
+    sort:
+      - property: ultimo_push
+        direction: ASC
