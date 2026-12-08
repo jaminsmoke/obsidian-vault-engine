@@ -91,7 +91,7 @@ cssclasses:
 > [!success] Antes de cerrar
 > - [x] Tests pasan
 > - [x] Build OK
-> - [ ] Probado en Obsidian
+> - [x] Probado en Obsidian
 > - [x] Docs / changelog actualizados
 > - [ ] Revisión de seguridad (si aplica)
 
@@ -121,8 +121,10 @@ cssclasses:
 > - `with` admite solo literales, sin variables de nota.
 > - El nodo `start` sigue emitiendo su `value`: los parámetros llegan por `{{input.x}}` y no cambian los datos que viajan por las flechas.
 >
+> ### Verificación real (2026-12-08)
+> Build 0.5.6 instalado en la bóveda. El panel de 90 días devolvió 18 resultados y la Base siguió con sus 33 filas y la misma marca de tiempo; el de 30 días terminó y actualizó la publicación. Sin errores en la consola de Obsidian.
+>
 > ### Pendiente / seguimiento
-> - Probar en Obsidian con el build instalado: el panel de 30 días publica la Base y el de 90 días muestra su resultado sin pisarla.
 > - [[Llamar a un workflow desde otro Canvas]] ya puede apoyarse en `inputs` y `with`.
 >
 > ### Fecha de cierre y versión
