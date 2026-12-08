@@ -2,6 +2,13 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.27
+
+- **Interfaz en español e inglés.** Los textos del plugin siguen el idioma de Obsidian (`es` / `en`).
+- **Payload y marcos.** El sobre de `execute` y las utilidades de datos viven en `src/payload/`; la UI del fence `composio` en `src/frames/` (docs: Marcos). El fence y las clases CSS `composio-block-*` no cambian.
+- **Código más manejable.** `base.ts` y el panel partidos bajo el tope de líneas; higiene de `src/` (guards, límites, cachés, restos legado).
+- **Documentación.** Vault alineado con Workspaces y Repositories List; revisión masiva de fichas y rutas.
+
 ## 0.5.26
 
 - **Ejemplo GitHub Repositories List.** Sustituye `Workspaces/Ejemplo/` por `Workspaces/GitHub/Repositories List/` (workflow de listado + work page). La página consume la salida nombrada `repositorios` del nodo `return`; el `print` no es el puente a la página.
