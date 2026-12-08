@@ -16,7 +16,7 @@ cssclasses:
 # Parametrizar workflows desde las notas
 
 > [!note] Estado en vault (2026-12-08)
-> El demo con umbral `dias` ya no está bajo `Workspaces/`; vive en `test/fixtures/workflows/repositorios-sin-actividad.workflow`. El ejemplo canónico del vault es [[Workspaces/GitHub/Repositories List/Repositories List.workpage|Repositories List]]. El [[Paneles/Repositorios sin actividad|panel legado]] solo ilustra `type: view`.
+> El demo con umbral `dias` ya no está bajo `Workspaces/`; vive en `src/workflows/fixtures/workflows/repositorios-sin-actividad.workflow`. El ejemplo canónico del vault es [[Workspaces/GitHub/Repositories List/Repositories List.workpage|Repositories List]]. El [[Paneles/Repositorios sin actividad|panel legado]] solo ilustra `type: view`.
 
 ## Contexto / Problema
 
@@ -102,7 +102,7 @@ cssclasses:
 
 > [!note] Enlaces
 > - [[Workflows en Canvas]]
-> - [[Paneles/Repositorios sin actividad|Panel legado `view`]] · fixture `test/fixtures/workflows/repositorios-sin-actividad.workflow`
+> - [[Paneles/Repositorios sin actividad|Panel legado `view`]] · fixture `src/workflows/fixtures/workflows/repositorios-sin-actividad.workflow`
 > - [[Workspaces/GitHub/Repositories List/Repositories List.workpage|Repositories List]] (ejemplo canónico del vault)
 > - [[Variables]] (variables de bloque)
 > - Relacionada: [[Llamar a un workflow desde otro Canvas]] e [[Inspeccionar nodos y ejecuciones]]

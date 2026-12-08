@@ -116,7 +116,7 @@ args:
 
 - [[Issues de GitHub]] — ver y crear issues del repositorio.
 - [[Workspaces/GitHub/Repositories List/Repositories List.workpage|Repositories List]] — ejemplo canónico: listar repos (workflow + work page).
-- [[Paneles/Repositorios sin actividad|Panel legado `view`]] — solo referencia del bloque; el flujo con umbral está en fixtures de test.
+- [[Paneles/Repositorios sin actividad|Panel legado `view`]] — solo referencia del bloque; el flujo con umbral está en `src/workflows/fixtures/workflows/`.
 
 ## Documentación
 
@@ -128,5 +128,6 @@ args:
 - [[Escritura]] — estado y roadmap de las tools de escritura.
 - [[Panel y uso]] — panel, conexiones y ejecución.
 - [[Desarrollo]] — arquitectura y publicación.
+- [[Documentación/Desarrollo/Arquitectura/Arquitectura|Arquitectura]] — capas y política de tests.
 - [[Seguridad]] — API key, permisos y escritura.
 - [[Agents]] — cómo trabajan los agentes con la bóveda.

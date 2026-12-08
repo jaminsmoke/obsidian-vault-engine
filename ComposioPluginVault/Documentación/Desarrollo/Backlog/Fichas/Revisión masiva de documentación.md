@@ -46,7 +46,7 @@ cssclasses:
 ## Decisiones
 
 > [!note] Abiertas → cerradas
-> - **Panel legado:** pointer (no archivo, no borrado). El flujo con umbral vive en `test/fixtures/workflows/`.
+> - **Panel legado:** pointer (no archivo, no borrado). El flujo con umbral vive en `src/workflows/fixtures/workflows/`.
 > - **Help strings en código:** no en este ítem.
 
 ## Criterios de aceptación

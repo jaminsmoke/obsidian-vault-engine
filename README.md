@@ -115,6 +115,8 @@ bun test
 bun run lint
 ```
 
+Tests live beside the module they cover (`src/**/*.test.ts`), not in a separate `test/` folder.
+
 Copy `main.js`, `manifest.json`, `styles.css` and `versions.json` to
 `<vault>/.obsidian/plugins/composio-tools/` and enable the plugin.
 

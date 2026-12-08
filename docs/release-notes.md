@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.36
+
+- **Tests SourceSide y SourceMirror (P38).** Los 34 tests viven junto al módulo que cubren (`src/**/*.test.ts`), con fixtures en `src/workflows/fixtures/`; desaparece la carpeta `test/`. La política y el mapa de cobertura quedan documentados en el vault. Sin cambios de comportamiento del plugin; el build ahora typechequea también los tests.
+
 ## 0.5.35
 
 - **Vista solo Conexiones (P36).** El leaf lateral ya no ejecuta ni inserta: muestra apps, cuentas y un listado informativo de tools. Ejecutar/insertar viven en la nota y en la document bar.

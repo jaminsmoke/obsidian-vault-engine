@@ -22,7 +22,6 @@ export default defineConfig([
             "esbuild.config.mjs",
             "scripts/*.mjs",
             "scripts/*.ts",
-            "test/*.ts",
           ],
         },
       },

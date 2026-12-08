@@ -16,6 +16,7 @@ tags:
 src/
   main.ts                 # ciclo de vida del plugin
   styles.css              # reexporta estilos; el build empaqueta styles.css
+  **/*.test.ts            # test hermano del módulo que cubre (SourceSide)
   api/                    # cliente REST Composio
   payload/                # sobre execute + path/colección/formato (compartido)
   frames/                 # marcos de documento (fence composio)
@@ -23,10 +24,10 @@ src/
   lib/                    # utilidades compartidas (cifrado, caché, grupos…)
   plugin/                 # ajustes, inline, imágenes, cachés
   ui/
-    panel/ styles/
+    view/ settings/ styles/
   workflows/
     canvas/ engine/ nodes/ storage/ ui/ workpage/ workspace/
-  i18n/                   # es.ts + en.ts + t(); idioma de Obsidian, respaldo en
+  i18n/                   # es.ts + en.ts + t(); idioma de Obsidian, respaldo en inglés
 ```
 
 ### Naming y tamaño
@@ -36,6 +37,15 @@ src/
 - Tope duro: **800 líneas** por archivo (`eslint` `max-lines`, en *error*; ver [[Documentación/Desarrollo/Backlog/Fichas/Partir los monolitos base.ts y panel.ts e internacionalizar|partir monolitos]]). Cuentan sin líneas en blanco ni comentarios.
 - Exclusiones solo si son inevitables y quedan anotadas en ese ítem.
 - **Excepción de plural:** en `frames/` los entrypoints públicos son `values.ts` / `collections.ts` (tipos de marco), mientras `load/` y `render/` usan singular (`value.ts`, `collection.ts`) porque cargan o pintan **una** instancia. No unificar nombres sin un commit dedicado.
+- **Tests junto al módulo:** `src/lib/errors.test.ts` cubre `src/lib/errors.ts`. No hay carpeta raíz `test/`.
+
+### Tests (SourceSide + SourceMirror)
+
+- **SourceSide:** el test vive al lado del archivo que representa, con el mismo nombre y `.test.ts`.
+- **SourceMirror:** el test representa la versión actual del archivo. Si el módulo cambia, su test se actualiza en el mismo commit; no se conserva una expectativa de una versión anterior.
+- Los fixtures van junto al test o en el ancestro común (`src/workflows/fixtures/`), nunca en una carpeta raíz de tests.
+- El mapa de cobertura y los huecos pendientes están en [[Documentación/Desarrollo/Arquitectura/Tests/Cobertura actual|Cobertura actual]].
+- Política completa: [[Documentación/Desarrollo/Arquitectura/Tests/Tests|Tests]].
 
 ### Patrón `this: Host` (módulos extraídos)
 
@@ -94,6 +104,9 @@ El plugin está instalado en las dos. La key cifrada se copió con la bóveda; f
 
 ## Documentación de desarrollo
 
+- [[Documentación/Desarrollo/Arquitectura/Arquitectura|Arquitectura]] — capas, dependencias y decisiones estructurales.
+- [[Documentación/Desarrollo/Arquitectura/Tests/Tests|Tests]] — política SourceSide + SourceMirror, fixtures y herramientas.
+- [[Documentación/Desarrollo/Arquitectura/Tests/Cobertura actual|Cobertura actual]] — mapa de tests y módulos sin test hermano.
 - [[Documentación/Desarrollo/Backlog/Backlog.base|Backlog]] — tablero único de trabajo. Cada ítem tiene una nota en `Backlog/Fichas/`; al mover la tarjeta se actualiza su estado.
 - `Documentación/Desarrollo/Marcos/` — tipos de marco (alias histórico: Bloques), variables y revisión.
 - `Documentación/Desarrollo/Conexiones/` — apps conectadas; cada una guarda su catálogo por familias. La carpeta Notion `Catálogo/Bloques/` es la familia de tools de Notion, no los marcos del plugin.

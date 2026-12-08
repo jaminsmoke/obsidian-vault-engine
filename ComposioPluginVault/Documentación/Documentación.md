@@ -19,6 +19,7 @@ tags:
 ## Proyecto
 
 - [[Desarrollo]] — estructura del código, API y bóvedas.
+- [[Documentación/Desarrollo/Arquitectura/Arquitectura|Arquitectura]] — capas, dependencias y política de tests.
 - [[Seguridad]] — stub → [`docs/security.md`](https://github.com/jaminsmoke/obsidian-composio-tools/blob/main/docs/security.md).
 - [[Agents]] — CLI primero y MCP como alternativa.
 
@@ -26,7 +27,7 @@ tags:
 
 - [[Issues de GitHub]] — panel de trabajo con issues de un repositorio.
 - [[Workspaces/GitHub/Repositories List/Repositories List.workpage|Repositories List]] — ejemplo canónico GitHub (workflow + work page).
-- [[Paneles/Repositorios sin actividad|Panel legado `view`]] — referencia del bloque `composio-workflow` (el demo con umbral vive en fixtures de test).
+- [[Paneles/Repositorios sin actividad|Panel legado `view`]] — referencia del bloque `composio-workflow` (el demo con umbral vive en `src/workflows/fixtures/workflows/`).
 - [[Documentación/Desarrollo/Workflows en Canvas|Workflows en Canvas]] — nodos, Workspaces y paneles.
 
 ## Repositorio

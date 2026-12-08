@@ -17,7 +17,7 @@ cssclasses:
 # Llamar a un workflow desde otro Canvas
 
 > [!note] Estado en vault (2026-12-08)
-> El Canvas de ejemplo «Archivados» (llamada con `dias: 60`) ya no está en el vault; vive en `test/fixtures/workflows/repositorios-archivados.workflow`. El paquete llamado también es fixture. Ejemplo canónico del vault: [[Workspaces/GitHub/Repositories List/Repositories List.workpage|Repositories List]].
+> El Canvas de ejemplo «Archivados» (llamada con `dias: 60`) ya no está en el vault; vive en `src/workflows/fixtures/workflows/repositorios-archivados.workflow`. El paquete llamado también es fixture. Ejemplo canónico del vault: [[Workspaces/GitHub/Repositories List/Repositories List.workpage|Repositories List]].
 
 ## Contexto / Problema
 
@@ -65,7 +65,7 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [x] Probar un Canvas que llame a repositorios sin actividad y cuente los archivados (hoy en `test/fixtures/workflows/repositorios-archivados.workflow`).
+> - [x] Probar un Canvas que llame a repositorios sin actividad y cuente los archivados (hoy en `src/workflows/fixtures/workflows/repositorios-archivados.workflow`).
 > - [x] Señalar las llamadas circulares, por ejemplo A → B → A, antes de repetir la ejecución.
 > - [x] Compartir el límite de consultas entre el flujo principal y los llamados. Si falla un subworkflow, mostrar en qué nodo ocurrió el fallo.
 > - [x] El nodo `call` aparece en la paleta «Añadir nodo de workflow», se crea con un id único y el motor lo reconoce (`test/workflow-nodes.test.ts`, caso de la paleta).

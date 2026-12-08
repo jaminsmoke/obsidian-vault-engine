@@ -1,0 +1,257 @@
+import { afterEach, expect, mock, test } from "bun:test";
+import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { dirname, join, relative, resolve } from "node:path";
+import type { App, RequestUrlParam } from "obsidian";
+import type { ComposioSettings, ComposioTool } from "./composio";
+import { withLocale } from "../i18n";
+import { buildCatalogIndex, isVerified, lookupEntry } from "../lib/catalog";
+import { buildBlockSnippet } from "../lib/snippet";
+
+const requestUrl = mock(async (_request: RequestUrlParam) => ({ status: 200, json: {} }));
+void mock.module("obsidian", () => ({ requestUrl }));
+const { ComposioClient } = await import("./composio");
+
+const roots: string[] = [];
+afterEach(async () => {
+  await Promise.all(roots.splice(0).map((root) => rm(root, { recursive: true, force: true })));
+  requestUrl.mockReset();
+});
+
+test("una bóveda nueva conecta, resuelve el catálogo, inserta y ejecuta con la cuenta elegida", async () => {
+  const root = await mkdtemp(join(tmpdir(), "composio-vault-"));
+  roots.push(root);
+  const documentation = "Documentación/Desarrollo/Conexiones";
+  const indexPath = `${documentation}/Conexiones.md`;
+  const fixture = `${documentation}/Gmail/Catálogo/Perfil/GMAIL_GET_PROFILE.md`;
+  const vaultSource = resolve(import.meta.dir, "../../ComposioPluginVault");
+  await mkdir(join(root, dirname(fixture)), { recursive: true });
+  await copyFile(join(vaultSource, indexPath), join(root, indexPath));
+  const indexNote = await readFile(join(root, indexPath), "utf8");
+  const links = [...indexNote.matchAll(/\[\[([^|\]]+\/Catálogo\.base)\|/g)].map((match) => match[1]);
+  expect(new Set(links).size).toBe(10);
+  for (const link of links) {
+    await mkdir(join(root, dirname(link)), { recursive: true });
+    await copyFile(join(vaultSource, link), join(root, link));
+    const base = Bun.YAML.parse(await readFile(join(root, link), "utf8"));
+    expect(base).toHaveProperty("views");
+  }
+  const card = (await readFile(join(vaultSource, fixture), "utf8")).replace(/\r?\n/g, "\r\n");
+  const cardLocation = join(root, fixture);
+  await writeFile(cardLocation, card);
+  const app = {
+    vault: {
+      getMarkdownFiles: () => [{ path: relative(root, cardLocation).replace(/\\/g, "/") }],
+      cachedRead: (file: { path: string }) => readFile(join(root, file.path), "utf8"),
+    },
+    metadataCache: { getFileCache: () => null },
+  } as unknown as App;
+
+  const settings: ComposioSettings = {
+    baseUrl: "https://composio.example.test/api/v3.1", projectApiKey: "test-key",
+    projectApiKeyEncrypted: "test-key-encrypted", orgApiKey: "", orgApiKeyEncrypted: "",
+    orgApiKeySecretId: "", projectApiKeySecretId: "", keyRevision: 1,
+    projectId: "", projectName: "", userId: "usuario-pruebas", toolkits: "", sessionId: "",
+    executionSessionId: "", executionPolicyHash: "",
+    sessionVersion: 2, allowWriteActions: false, blockCacheTtl: 60,
+    modoSeguro: false, carpetasConfiables: [], permitirConfirmFalse: false,
+    dominiosImagenPermitidos: [],
+    workspacesEnabled: true,
+    gruposPlegados: {},
+    onboardingDone: false,
+    onboardingSkipped: false,
+  };
+  const client = new ComposioClient(() => settings, async () => {});
+  const requests: { path: string; args: Record<string, unknown> | null; query: URLSearchParams }[] = [];
+  const account = (id: string, user_id = settings.userId, status = "ACTIVE") => ({
+    id, user_id, status, toolkit: { slug: "gmail" },
+  });
+  requestUrl.mockImplementation(async ({ url, body }) => {
+    const { pathname, searchParams } = new URL(url);
+    const path = pathname.replace("/api/v3.1", "");
+    const args = typeof body === "string" ? JSON.parse(body) as Record<string, unknown> : null;
+    requests.push({ path, args, query: searchParams });
+    if (path === "/tool_router/session") return { status: 200, json: { session_id: "sesion-prueba" } };
+    if (path.endsWith("/link")) return {
+      status: 200, json: { redirect_url: "https://auth.example.test", connected_account_id: "trabajo" },
+    };
+    if (path.startsWith("/connected_accounts/")) return { status: 200, json: account("trabajo") };
+    if (path === "/connected_accounts") return {
+      status: 200,
+      json: { items: [account("personal"), account("trabajo"), account("ajena", "otro"), account("anterior", settings.userId, "EXPIRED")] },
+    };
+    if (path.endsWith("/execute")) return { status: 200, json: { data: { account: args?.account } } };
+    throw new Error(`Petición inesperada: ${path}`);
+  });
+  const link = await client.connectToolkit("gmail");
+  expect(link.connected_account_id).toBe("trabajo");
+  expect(await client.getConnectedAccount("trabajo")).toMatchObject({ status: "ACTIVE" });
+  const accounts = await client.listConnectedAccounts();
+  expect(accounts.map((item) => item.id)).toEqual(["personal", "trabajo"]);
+  const list = requests.find((item) => item.path === "/connected_accounts");
+  expect(list?.query.getAll("user_ids")).toEqual(["usuario-pruebas"]);
+  expect(list?.query.getAll("statuses")).toEqual(["ACTIVE"]);
+  expect(requests[0].args).toMatchObject({
+    user_id: "usuario-pruebas",
+    multi_account: { enable: true, require_explicit_selection: true },
+  });
+
+  const tool: ComposioTool = {
+    slug: "GMAIL_GET_PROFILE", name: "Perfil", description: "", tags: ["readOnlyHint"],
+    toolkit: { slug: "gmail", name: "Gmail" },
+  };
+  const entry = lookupEntry(await buildCatalogIndex(app), tool);
+  expect(isVerified(entry)).toBe(true);
+  const snippet = buildBlockSnippet(tool, "form", entry, card, accounts[1].id);
+  await writeFile(join(root, "Panel.md"), snippet);
+  const yaml = (await readFile(join(root, "Panel.md"), "utf8")).split("\n").slice(1, -2).join("\n");
+  const block = Bun.YAML.parse(yaml) as { account: string; tool: string; args?: Record<string, unknown>; fields: unknown[] };
+  expect(block.fields.length).toBeGreaterThan(0);
+  expect(block.account).toBe("trabajo");
+  expect(await client.execute(block.tool, block.args ?? {}, block.account)).toEqual({ data: { account: "trabajo" } });
+  expect(requests.at(-1)?.args).toEqual({ tool_slug: "GMAIL_GET_PROFILE", arguments: {}, account: "trabajo" });
+});
+
+test("una URL base inválida no envía la clave a la red", async () => {
+  const settings: ComposioSettings = {
+    baseUrl: "http://composio.example.test/api/v3.1",
+    projectApiKey: "test-key",
+    projectApiKeyEncrypted: "test-key-encrypted",
+    orgApiKey: "",
+    orgApiKeyEncrypted: "",
+    orgApiKeySecretId: "",
+    projectApiKeySecretId: "",
+    keyRevision: 1,
+    projectId: "",
+    projectName: "",
+    userId: "usuario-pruebas",
+    toolkits: "",
+    sessionId: "",
+    executionSessionId: "",
+    executionPolicyHash: "",
+    sessionVersion: 2,
+    allowWriteActions: false,
+    blockCacheTtl: 60,
+    modoSeguro: false,
+    carpetasConfiables: [],
+    permitirConfirmFalse: false,
+    dominiosImagenPermitidos: [],
+    workspacesEnabled: true,
+    gruposPlegados: {},
+    onboardingDone: false,
+    onboardingSkipped: false,
+  };
+  const client = new ComposioClient(() => settings, async () => {});
+
+  const error = await client.execute("GMAIL_GET_PROFILE", {}).catch((value: unknown) => value);
+  expect(error).toBeInstanceOf(Error);
+  expect((error as Error).message).toMatch(/https/);
+  expect(requestUrl).not.toHaveBeenCalled();
+});
+
+test("la sesión de ejecución lleva la política y rechaza tools fuera de ella", async () => {
+  const settings: ComposioSettings = {
+    baseUrl: "https://composio.example.test/api/v3.1",
+    projectApiKey: "test-key",
+    projectApiKeyEncrypted: "test-key-encrypted",
+    orgApiKey: "",
+    orgApiKeyEncrypted: "",
+    orgApiKeySecretId: "",
+    projectApiKeySecretId: "",
+    keyRevision: 1,
+    projectId: "",
+    projectName: "",
+    userId: "usuario-pruebas",
+    toolkits: "GitHub, gmail",
+    sessionId: "",
+    executionSessionId: "",
+    executionPolicyHash: "",
+    sessionVersion: 2,
+    allowWriteActions: false,
+    blockCacheTtl: 60,
+    modoSeguro: false,
+    carpetasConfiables: [],
+    permitirConfirmFalse: false,
+    dominiosImagenPermitidos: [],
+    workspacesEnabled: true,
+    gruposPlegados: {},
+    onboardingDone: false,
+    onboardingSkipped: false,
+  };
+  const bodies: Record<string, unknown>[] = [];
+  requestUrl.mockImplementation(async ({ url, body }) => {
+    bodies.push(typeof body === "string" ? (JSON.parse(body) as Record<string, unknown>) : {});
+    if (url.endsWith("/execute")) return { status: 200, json: { data: { ok: true } } };
+    return { status: 200, json: { session_id: `sesion-${bodies.length}` } };
+  });
+  const client = new ComposioClient(() => settings, async () => {});
+
+  // Una tool de Gmail está permitida: la barrera del cliente no la bloquea.
+  const result = await client.execute("GMAIL_GET_PROFILE", {});
+  expect(result).toEqual({ data: { ok: true } });
+  expect(bodies[0]).toMatchObject({
+    user_id: "usuario-pruebas",
+    toolkits: { enable: ["github", "gmail"] },
+    tags: { disable: ["createHint", "updateHint", "destructiveHint"] },
+  });
+  expect(settings.executionSessionId).toBe("sesion-1");
+
+  const called = requestUrl.mock.calls.length;
+  // La política rechaza antes del primer await, así que el idioma se resuelve dentro de withLocale.
+  const error = await withLocale("es", () =>
+    client.execute("SLACK_SEND_MESSAGE", {}).catch((value: unknown) => value),
+  );
+  expect(error).toBeInstanceOf(Error);
+  expect((error as Error).message).toMatch(/toolkits permitidos/i);
+  expect(requestUrl.mock.calls.length).toBe(called);
+});
+
+test("cambiar la política renueva la sesión de ejecución y conserva la de conexiones", async () => {
+  const settings: ComposioSettings = {
+    baseUrl: "https://composio.example.test/api/v3.1",
+    projectApiKey: "test-key",
+    projectApiKeyEncrypted: "test-key-encrypted",
+    orgApiKey: "",
+    orgApiKeyEncrypted: "",
+    orgApiKeySecretId: "",
+    projectApiKeySecretId: "",
+    keyRevision: 1,
+    projectId: "",
+    projectName: "",
+    userId: "usuario-pruebas",
+    toolkits: "github",
+    sessionId: "",
+    executionSessionId: "",
+    executionPolicyHash: "",
+    sessionVersion: 2,
+    allowWriteActions: false,
+    blockCacheTtl: 60,
+    modoSeguro: false,
+    carpetasConfiables: [],
+    permitirConfirmFalse: false,
+    dominiosImagenPermitidos: [],
+    workspacesEnabled: true,
+    gruposPlegados: {},
+    onboardingDone: false,
+    onboardingSkipped: false,
+  };
+  const sessionBodies: Record<string, unknown>[] = [];
+  requestUrl.mockImplementation(async ({ body }) => {
+    sessionBodies.push(typeof body === "string" ? (JSON.parse(body) as Record<string, unknown>) : {});
+    return { status: 200, json: { session_id: `s${sessionBodies.length}` } };
+  });
+  const client = new ComposioClient(() => settings, async () => {});
+
+  expect(await client.createSession()).toBe("s1");
+  expect(await client.createSession(false, "execution")).toBe("s2");
+  expect(await client.createSession(false, "execution")).toBe("s2");
+
+  settings.toolkits = "gmail";
+  settings.allowWriteActions = true;
+  expect(await client.createSession(false, "execution")).toBe("s3");
+  expect(await client.createSession()).toBe("s1");
+
+  expect(sessionBodies).toHaveLength(3);
+  expect(sessionBodies[2]).toMatchObject({ toolkits: { enable: ["gmail"] } });
+  expect(sessionBodies[2].tags).toBeUndefined();
+});

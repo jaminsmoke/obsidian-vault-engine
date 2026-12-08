@@ -7,7 +7,7 @@ tags:
 
 # Repositorios sin actividad (panel legado)
 
-El demo actual del vault es [[Workspaces/GitHub/Repositories List/Repositories List.workpage|Repositories List]] (listado simple + salida `repositorios`). El flujo «sin actividad» con umbral sigue en fixtures de test (`github.repositorios-sin-actividad`).
+El demo actual del vault es [[Workspaces/GitHub/Repositories List/Repositories List.workpage|Repositories List]] (listado simple + salida `repositorios`). El flujo «sin actividad» con umbral sigue en fixtures del código (`src/workflows/fixtures/workflows/`).
 
 Este panel queda como referencia del bloque `type: view`:
 

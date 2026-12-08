@@ -116,6 +116,8 @@ bun test
 bun run lint
 ```
 
+Los tests viven junto al módulo que cubren (`src/**/*.test.ts`), no en una carpeta `test/` aparte.
+
 Copia `main.js`, `manifest.json`, `styles.css` y `versions.json` a
 `<bóveda>/.obsidian/plugins/composio-tools/` y activa el plugin.
 
