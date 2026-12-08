@@ -19,6 +19,9 @@ export class WorkflowBaseEmbed extends Component {
     const folder = canvas.slice(0, canvas.lastIndexOf("/") + 1);
     const reference = this.base.startsWith("Workflows/") ? this.base : folder + this.base;
     if (this.reference === reference && (!publishedAt || this.revision === publishedAt)) return;
+    // Obsidian mantiene viva la copia oculta del otro modo (editor o lectura). Esa copia no
+    // puede cargar una Base y se quedaría en «cargando» para siempre, así que se omite.
+    if (!this.host.isConnected || this.host.offsetParent === null) return;
     this.reference = reference;
     this.revision = publishedAt;
     if (this.rendered) this.removeChild(this.rendered);
