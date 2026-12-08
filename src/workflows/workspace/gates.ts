@@ -43,3 +43,15 @@ export function workflowIdForFile(
   if (isPrimary) return manifestId;
   return `${manifestId}.${slug}`;
 }
+
+/** Nombre de archivo `.workpage` a partir del título del modal. */
+export function workpageFileFromTitle(title: string): string {
+  let name = title.trim();
+  if (!name) throw new Error("Indica un nombre para la work page.");
+  if (name.toLowerCase().endsWith(".workpage")) {
+    name = name.slice(0, -".workpage".length).trim();
+  }
+  const slug = slugifyWorkspaceName(name);
+  if (!slug) throw new Error("El nombre de la work page no es válido.");
+  return `${slug}.workpage`;
+}

@@ -1,9 +1,9 @@
 import { setIcon, type Plugin } from "obsidian";
 import type ComposioToolsPlugin from "../../main";
 import {
-  openCreateWorkflowModal,
   openCreateWorkspaceModal,
   openRootCreateChooser,
+  openWorkspaceContentChooser,
 } from "./commands";
 import { canUseWorkspaces } from "./create";
 import {
@@ -63,7 +63,7 @@ function paintExplorer(plugin: ComposioToolsPlugin): void {
         ? "Añadir family o workspace"
         : role === "family"
           ? "Añadir workspace"
-          : "Añadir workflow";
+          : "Añadir workflow o work page";
 
       let add = existingAddEl;
       if (!add) {
@@ -88,7 +88,7 @@ function paintExplorer(plugin: ComposioToolsPlugin): void {
               : currentPath;
             openCreateWorkspaceModal(plugin, name);
           } else if (currentRole === "workspace") {
-            openCreateWorkflowModal(plugin, currentPath);
+            openWorkspaceContentChooser(plugin, currentPath);
           }
         });
       } else {

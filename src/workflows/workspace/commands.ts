@@ -4,8 +4,10 @@ import {
   canUseWorkspaces,
   createWorkspaceFamily,
   createWorkspacePackage,
+  createWorkspaceWorkpage,
   createWorkspaceWorkflow,
   ensureWorkspacesRoot,
+  openCreatedFile,
   openCreatedWorkflow,
 } from "./create";
 import { workspaceFolderForFile } from "./format";
@@ -158,13 +160,19 @@ class ChooseRootCreateModal extends Modal {
   }
 }
 
-class CreateWorkflowModal extends Modal {
+class CreateNamedFileModal extends Modal {
   private nameValue = "";
   private busy = false;
 
   constructor(
     app: App,
-    private readonly onCreate: (name: string) => Promise<void>,
+    private readonly options: {
+      heading: string;
+      hint: string;
+      placeholder: string;
+      nameDesc: string;
+      onCreate: (name: string) => Promise<void>;
+    },
   ) {
     super(app);
   }
@@ -172,16 +180,16 @@ class CreateWorkflowModal extends Modal {
   onOpen(): void {
     const { contentEl } = this;
     contentEl.empty();
-    contentEl.createEl("h2", { text: "Crear workflow" });
+    contentEl.createEl("h2", { text: this.options.heading });
     contentEl.createEl("p", {
-      text: "Se crea un .workflow mínimo (nodo de inicio). No añade Base ni work page.",
+      text: this.options.hint,
       cls: "composio-modal-hint",
     });
     new Setting(contentEl)
       .setName("Nombre")
-      .setDesc("Nombre del archivo (sin ruta). Ejemplo: Segundo flujo → segundo-flujo.workflow")
+      .setDesc(this.options.nameDesc)
       .addText((text) => {
-        text.setPlaceholder("Segundo flujo");
+        text.setPlaceholder(this.options.placeholder);
         text.onChange((value) => { this.nameValue = value; });
         text.inputEl.addEventListener("keydown", (event) => {
           if (event.key === "Enter") void this.submit();
@@ -196,12 +204,43 @@ class CreateWorkflowModal extends Modal {
     if (this.busy) return;
     this.busy = true;
     try {
-      await this.onCreate(this.nameValue);
+      await this.options.onCreate(this.nameValue);
       this.close();
     } catch (error) {
       new Notice(`Composio: ${error instanceof Error ? error.message : String(error)}`);
       this.busy = false;
     }
+  }
+}
+
+class ChooseWorkspaceContentModal extends Modal {
+  constructor(
+    app: App,
+    private readonly onPick: (kind: "workflow" | "workpage") => void,
+  ) {
+    super(app);
+  }
+
+  onOpen(): void {
+    const { contentEl } = this;
+    contentEl.empty();
+    contentEl.createEl("h2", { text: "Añadir al workspace" });
+    contentEl.createEl("p", {
+      text: "¿Qué quieres crear en este paquete?",
+      cls: "composio-modal-hint",
+    });
+    new Setting(contentEl).addButton((button) => {
+      button.setButtonText("Workflow").setCta().onClick(() => {
+        this.close();
+        this.onPick("workflow");
+      });
+    });
+    new Setting(contentEl).addButton((button) => {
+      button.setButtonText("Work page").onClick(() => {
+        this.close();
+        this.onPick("workpage");
+      });
+    });
   }
 }
 
@@ -255,14 +294,55 @@ export function openCreateWorkflowModal(
   workspaceFolder: string,
 ): void {
   if (!requireActive(plugin)) return;
-  new CreateWorkflowModal(plugin.app, async (name) => {
-    const created = await createWorkspaceWorkflow(plugin.app, workspaceFolder, name);
-    new Notice(
-      created.updatedManifest
-        ? `Composio: workflow creado y marcado como primario en ${created.workflowPath}.`
-        : `Composio: workflow creado en ${created.workflowPath}.`,
-    );
-    await openCreatedWorkflow(plugin.app, created.workflowPath);
+  new CreateNamedFileModal(plugin.app, {
+    heading: "Crear workflow",
+    hint: "Se crea un .workflow mínimo (nodo de inicio). No añade Base ni work page.",
+    placeholder: "Segundo flujo",
+    nameDesc: "Nombre del archivo (sin ruta). Ejemplo: Segundo flujo → segundo-flujo.workflow",
+    onCreate: async (name) => {
+      const created = await createWorkspaceWorkflow(plugin.app, workspaceFolder, name);
+      new Notice(
+        created.updatedManifest
+          ? `Composio: workflow creado y marcado como primario en ${created.workflowPath}.`
+          : `Composio: workflow creado en ${created.workflowPath}.`,
+      );
+      await openCreatedWorkflow(plugin.app, created.workflowPath);
+    },
+  }).open();
+}
+
+/** Abre el modal para añadir un `.workpage` mínimo dentro del workspace. */
+export function openCreateWorkpageModal(
+  plugin: ComposioToolsPlugin,
+  workspaceFolder: string,
+): void {
+  if (!requireActive(plugin)) return;
+  new CreateNamedFileModal(plugin.app, {
+    heading: "Crear work page",
+    hint: "Se crea un .workpage JSON mínimo (título, sin workflows). No añade Base ni flujos.",
+    placeholder: "Herramienta",
+    nameDesc: "Nombre del archivo (sin ruta). Ejemplo: Herramienta → herramienta.workpage",
+    onCreate: async (name) => {
+      const created = await createWorkspaceWorkpage(plugin.app, workspaceFolder, name);
+      new Notice(
+        created.updatedManifest
+          ? `Composio: work page creada y marcada como primaria en ${created.workpagePath}.`
+          : `Composio: work page creada en ${created.workpagePath}.`,
+      );
+      await openCreatedFile(plugin.app, created.workpagePath);
+    },
+  }).open();
+}
+
+/** Chooser Workflow / Work page desde el «+» del workspace. */
+export function openWorkspaceContentChooser(
+  plugin: ComposioToolsPlugin,
+  workspaceFolder: string,
+): void {
+  if (!requireActive(plugin)) return;
+  new ChooseWorkspaceContentModal(plugin.app, (kind) => {
+    if (kind === "workflow") openCreateWorkflowModal(plugin, workspaceFolder);
+    else openCreateWorkpageModal(plugin, workspaceFolder);
   }).open();
 }
 
@@ -303,6 +383,18 @@ export function registerWorkspaceCommands(plugin: ComposioToolsPlugin): void {
       const folder = workspaceFolderFromActiveFile(plugin);
       if (!folder) return false;
       if (!checking) openCreateWorkflowModal(plugin, folder);
+      return true;
+    },
+  });
+
+  plugin.addCommand({
+    id: "create-workspace-workpage",
+    name: "Crear work page en el workspace activo…",
+    checkCallback: (checking) => {
+      if (!canUseWorkspaces(plugin.settings)) return false;
+      const folder = workspaceFolderFromActiveFile(plugin);
+      if (!folder) return false;
+      if (!checking) openCreateWorkpageModal(plugin, folder);
       return true;
     },
   });

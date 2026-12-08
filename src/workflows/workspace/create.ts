@@ -1,6 +1,10 @@
 import { TFile, normalizePath, type App } from "obsidian";
 import { WORKFLOW_FORMAT_VERSION, serializeWorkflowDocument } from "../canvas/format";
 import {
+  WORKPAGE_FORMAT_VERSION,
+  serializeWorkpageDocument,
+} from "../workpage/format";
+import {
   WORKSPACE_FORMAT_VERSION,
   WORKSPACE_MANIFEST_NAME,
   WORKSPACES_ROOT,
@@ -10,6 +14,7 @@ import {
 import {
   canUseWorkspaces,
   slugifyWorkspaceName,
+  workpageFileFromTitle,
   workflowFileFromTitle,
   workflowIdForFile,
 } from "./gates";
@@ -17,6 +22,7 @@ import {
 export {
   canUseWorkspaces,
   slugifyWorkspaceName,
+  workpageFileFromTitle,
   workflowFileFromTitle,
   workflowIdForFile,
 };
@@ -52,6 +58,14 @@ function minimalWorkflow(id: string): string {
       },
     ],
     edges: [],
+  });
+}
+
+function minimalWorkpage(title: string): string {
+  return serializeWorkpageDocument({
+    composioWorkpageVersion: WORKPAGE_FORMAT_VERSION,
+    title: title.trim(),
+    workflows: [],
   });
 }
 
@@ -117,7 +131,11 @@ export async function createWorkspacePackage(
 }
 
 export async function openCreatedWorkflow(app: App, workflowPath: string): Promise<void> {
-  const file = app.vault.getAbstractFileByPath(workflowPath);
+  await openCreatedFile(app, workflowPath);
+}
+
+export async function openCreatedFile(app: App, path: string): Promise<void> {
+  const file = app.vault.getAbstractFileByPath(path);
   if (file instanceof TFile) await app.workspace.getLeaf(true).openFile(file);
 }
 
@@ -164,4 +182,53 @@ export async function createWorkspaceWorkflow(
   }
 
   return { workflowPath, updatedManifest };
+}
+
+/**
+ * Añade un `.workpage` JSON mínimo dentro de un workspace existente.
+ * Solo reescribe `workspace.json` → `workpage` si no hay primario o el archivo falta.
+ */
+export async function createWorkspaceWorkpage(
+  app: App,
+  workspaceFolder: string,
+  title: string,
+): Promise<{ workpagePath: string; updatedManifest: boolean }> {
+  const folder = normalizePath(workspaceFolder.trim());
+  if (!folder.startsWith(`${WORKSPACES_ROOT}/`)) {
+    throw new Error("La work page debe crearse dentro de Workspaces/.");
+  }
+  const manifestPath = normalizePath(`${folder}/${WORKSPACE_MANIFEST_NAME}`);
+  const manifestFile = app.vault.getAbstractFileByPath(manifestPath);
+  if (!(manifestFile instanceof TFile)) {
+    throw new Error(`No hay ${WORKSPACE_MANIFEST_NAME} en ${folder}.`);
+  }
+
+  const pageTitle = title.trim();
+  if (!pageTitle) throw new Error("Indica un nombre para la work page.");
+
+  const manifest = parseWorkspaceManifest(await app.vault.read(manifestFile));
+  const workpageFile = workpageFileFromTitle(pageTitle);
+  const workpagePath = normalizePath(`${folder}/${workpageFile}`);
+  if (app.vault.getAbstractFileByPath(workpagePath)) {
+    throw new Error(`Ya existe ${workpagePath}.`);
+  }
+
+  const primary = manifest.workpage?.trim();
+  const primaryExists = primary
+    ? Boolean(app.vault.getAbstractFileByPath(normalizePath(`${folder}/${primary}`)))
+    : false;
+  const isPrimary = !primaryExists;
+
+  await app.vault.create(workpagePath, minimalWorkpage(pageTitle));
+
+  let updatedManifest = false;
+  if (isPrimary) {
+    await app.vault.modify(
+      manifestFile,
+      serializeWorkspaceManifest({ ...manifest, workpage: workpageFile }),
+    );
+    updatedManifest = true;
+  }
+
+  return { workpagePath, updatedManifest };
 }

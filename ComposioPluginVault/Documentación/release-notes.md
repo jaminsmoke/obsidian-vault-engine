@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.25
+
+- **Work page desde el árbol.** El «+» del workspace ofrece Workflow o Work page. La work page nace como JSON mínimo (título, sin refs); el manifiesto solo fija `workpage` si falta el primario. Comando *Crear work page en el workspace activo…*.
+
 ## 0.5.24
 
 - **«+» en el workspace.** Desde el explorador (y el comando *Crear workflow en el workspace activo…*) se añade un `.workflow` mínimo al paquete. No crea Base ni work page; el manifiesto solo cambia el primario si el archivo apuntado no existe. Los datos siguen en `.base` nativo cuando haga falta publicar.
