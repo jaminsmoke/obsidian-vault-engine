@@ -1,11 +1,12 @@
 ---
-estado: Por hacer
+estado: Hecho
 prioridad: Media
 area: Documentación
 tipo: Investigación
 esfuerzo: S
 orden: 310
 creado: 2026-12-08
+cerrado: 2026-12-08
 depende_de: []
 propuesta: P33
 origen: Mezcla vault interno / docs públicas en GitHub tras 0.5.30
@@ -14,6 +15,9 @@ cssclasses:
 ---
 
 # Inventario y frontera de docs públicas vs internas
+
+> [!success] Hecho 2026-12-08
+> Inventario por zona, destino `docs/`, alcance de P34 cerrado. El catálogo Conexiones (~1796) y el backlog se quedan internos y trackeados por ahora.
 
 ## Contexto / Problema
 
@@ -29,40 +33,33 @@ cssclasses:
 
 > [!tip] Qué haremos
 > Inventario por zona del vault (y README / comunidad / release-notes) con etiqueta **público** / **interno** / **privado**. Decidir el destino canónico de lo público (propuesta de partida: carpeta `docs/` en la raíz del repo, no bajo `src/`). Dejar por escrito la frontera y las preguntas abiertas que alimentan [[Extraer documentación pública fuera del vault]].
->
-> **Clasificación orientativa (a validar en el inventario)**
-> - **Público:** README(es), textos community.obsidian.md, guía corta de usuario, seguridad de usuario (sin entorno local), changelog/release-notes, capturas del plugin.
-> - **Interno:** backlog/fichas, Desarrollo, Agents, catálogo Conexiones/GitHub, marcos de revisión, Workspaces de ejemplo como sandbox.
-> - **Privado (ya gitignored o a confirmar):** `Privado/`, secretos, entornos locales.
->
-> **Pregunta abierta:** ¿el vault sigue en git solo como sandbox del plugin, o se deja de trackear casi toda `Documentación/` interna?
 
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Hay una tabla o nota de inventario: ruta → público / interno / privado, con destino propuesto.
-> - [ ] Queda decidido el nombre/ruta de la carpeta pública en el repo (`docs/` u otra) y qué idiomas (es/en) cubre en v1.
-> - [ ] Lista explícita de lo que **no** se mueve en P34 (p. ej. catálogo de tools, backlog).
-> - [ ] Preguntas abiertas resueltas o aparcadas con dueño (vault en git, sync automático, i18n de docs).
-> - [ ] La ficha [[Extraer documentación pública fuera del vault]] se puede implementar sin reabrir el “qué”.
+> - [x] Hay una tabla o nota de inventario: ruta → público / interno / privado, con destino propuesto.
+> - [x] Queda decidido el nombre/ruta de la carpeta pública en el repo (`docs/` u otra) y qué idiomas (es/en) cubre en v1.
+> - [x] Lista explícita de lo que **no** se mueve en P34 (p. ej. catálogo de tools, backlog).
+> - [x] Preguntas abiertas resueltas o aparcadas con dueño (vault en git, sync automático, i18n de docs).
+> - [x] La ficha [[Extraer documentación pública fuera del vault]] se puede implementar sin reabrir el “qué”.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
 >
-> - [ ] Listar carpetas top de `ComposioPluginVault/Documentación/` y raíces del repo (`README*`, `comunidad.md`, scripts de release-notes).
-> - [ ] Etiquetar cada bloque público / interno / privado; anotar dependencias (README → vault, imágenes, release workflow).
-> - [ ] Proponer árbol `docs/` (o equivalente) y qué queda solo en vault.
-> - [ ] Anotar decisiones en esta ficha (Implementación) y enlazar P34.
-> - [ ] Revisar con Jorge antes de migrar archivos.
+> - [x] Listar carpetas top de `ComposioPluginVault/Documentación/` y raíces del repo (`README*`, `comunidad.md`, scripts de release-notes).
+> - [x] Etiquetar cada bloque público / interno / privado; anotar dependencias (README → vault, imágenes, release workflow).
+> - [x] Proponer árbol `docs/` (o equivalente) y qué queda solo en vault.
+> - [x] Anotar decisiones en esta ficha (Implementación) y enlazar P34.
+> - [x] Revisar con Jorge antes de migrar archivos.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Inventario revisado (no hace falta build/tests de código)
-> - [ ] P34 actualizada con el alcance cerrado por este ítem
-> - [ ] Docs / changelog: no (solo investigación)
-> - [ ] Revisión de seguridad: marcar si alguna nota pública arrastra datos sensibles
+> - [x] Inventario revisado (no hace falta build/tests de código)
+> - [x] P34 actualizada con el alcance cerrado por este ítem
+> - [x] Docs / changelog: no (solo investigación)
+> - [x] Revisión de seguridad: ninguna zona pública propuesta arrastra `Privado/` ni entorno local
 
 ## Documentación / Enlaces
 
@@ -74,14 +71,61 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Rellenar al terminar
+> [!example]- Cierre 2026-12-08
 >
 > ### Resumen de lo implementado
+> Inventario + frontera acordada para P34. Destino público: `docs/` en la raíz. Idiomas v1: EN canónico en GitHub/community + ES donde ya existe (README.es, textos comunidad).
 >
-> ### Archivos / commits / PR
+> ### Inventario (ruta → etiqueta → destino P34)
+>
+> | Ruta | Archivos trackeados (aprox.) | Etiqueta | Destino P34 |
+> | --- | ---: | --- | --- |
+> | `README.md` / `README.es.md` | 2 | Público | Se quedan en raíz; enlazan a `docs/` |
+> | `ComposioPluginVault/Documentación/Panel y uso.md` | 1 | Público | → `docs/` (guía de usuario) |
+> | `ComposioPluginVault/Documentación/Seguridad.md` | 1 | Público | → `docs/` (ya sin entorno local) |
+> | `ComposioPluginVault/Documentación/comunidad.md` | 1 | Público | → `docs/` (ficha community.obsidian.md) |
+> | `ComposioPluginVault/Documentación/release-notes.md` | 1 | Público | → `docs/release-notes.md` (+ actualizar `scripts/release-notes.ts`) |
+> | `ComposioPluginVault/Documentación/Desarrollo/images/*.png` | 5 | Público | → `docs/images/` |
+> | `ComposioPluginVault/Documentación/Documentación.md` | 1 | Mixto | Índice vault: interno; opcional `docs/README.md` público corto |
+> | `ComposioPluginVault/Documentación/Desarrollo.md` | 1 | Interno | Vault only |
+> | `…/Desarrollo/Backlog/**` | ~41 | Interno | Vault only; **no** se mueve |
+> | `…/Desarrollo/Conexiones/**` | ~1796 | Interno | Vault only; **no** se mueve |
+> | `…/Desarrollo/Marcos/**` | ~15 | Interno | Vault only (referencia de diseño; no guía de usuario) |
+> | `ComposioPluginVault/Agents.md` | 1 | Interno | Vault only |
+> | `ComposioPluginVault/Paneles/**` | 2 | Interno | Vault / sandbox |
+> | `ComposioPluginVault/Workspaces/**` | 3 | Interno | Sandbox de ejemplo |
+> | `ComposioPluginVault/Privado/**` | 0 (gitignored) | Privado | Sigue fuera de git |
+> | `ComposioPluginVault/.obsidian/**` | config | Interno | Vault config |
+>
+> **Dependencias detectadas**
+> - README(es) enlazan `ComposioPluginVault/Documentación/…` y rutas de imagen `Documentación/images/…` que **no existen** (las PNG reales están en `Documentación/Desarrollo/images/`). P34 debe corregir eso al migrar.
+> - `scripts/release-notes.ts` lee `ComposioPluginVault/Documentación/release-notes.md`.
+>
+> ### Árbol público propuesto (`docs/`)
+> ```text
+> docs/
+>   README.md          # índice corto EN (opcional ES mirror o sección)
+>   usage.md           # desde Panel y uso
+>   security.md        # desde Seguridad
+>   community.md       # desde comunidad.md
+>   release-notes.md
+>   images/
+>     panel.png …
+> ```
+> Nombres EN en rutas públicas; el contenido puede seguir bilingüe o con pareja `.es.md` si hace falta (v1: EN + textos ES de comunidad/README ya existentes).
+>
+> ### Lo que P34 no mueve
+> Backlog, Conexiones/catálogo, Marcos de revisión, Desarrollo.md, Agents, Paneles, Workspaces, `.obsidian`, Privado.
 >
 > ### Decisiones y desviaciones
+> - **Carpeta pública:** `docs/` (no bajo `src/`).
+> - **Vault en git:** se mantiene trackeado como sandbox + docs internas. **No** se hace `git rm --cached` masivo en P34.
+> - **Untrack del catálogo Conexiones:** aparcado (posible ítem futuro); no bloquea P34.
+> - **Sync automático vault→docs:** fuera de alcance.
+> - **i18n completa de guías:** fuera de alcance v1.
 >
 > ### Pendiente / seguimiento
+> Ejecutar [[Extraer documentación pública fuera del vault]] (P34). Ítem futuro opcional: dejar de trackear `Desarrollo/Conexiones/`.
 >
 > ### Fecha de cierre y versión
+> 2026-12-08 · sin bump (solo investigación)

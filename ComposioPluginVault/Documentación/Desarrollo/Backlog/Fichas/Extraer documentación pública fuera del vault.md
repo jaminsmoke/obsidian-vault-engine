@@ -29,15 +29,22 @@ cssclasses:
 ## Propuesta
 
 > [!tip] Qué haremos
-> Crear la carpeta pública acordada en P33; mover o copiar ahí los canónicos públicos (guía de usuario, seguridad de usuario, comunidad, changelog si aplica, imágenes). Actualizar README(es), script/flujo de release-notes si hace falta, y el índice del vault para que lo público apunte al repo. Ajustar `.gitignore` / tracking según la decisión de P33 sobre docs internas.
+> Crear `docs/` en la raíz del repo con el alcance cerrado por [[Inventario y frontera de docs públicas vs internas|P33]]:
+> - `usage` ← Panel y uso
+> - `security` ← Seguridad
+> - `community` ← comunidad.md
+> - `release-notes.md` (+ actualizar `scripts/release-notes.ts`)
+> - `images/` ← las 5 PNG de `Desarrollo/images/`
+> - índice corto `docs/README.md` (opcional)
 >
-> **Fuera de alcance (salvo que P33 lo meta)**
-> - Sacar el vault entero de git.
+> Actualizar README(es) para enlazar `docs/` (y corregir las rutas rotas a `Documentación/images/`). En el vault, el índice apunta a `docs/` para lo público o deja stubs. **No** se deja de trackear el vault ni el catálogo Conexiones en este ítem.
+>
+> **Fuera de alcance (cerrado en P33)**
+> - Sacar el vault entero de git / `git rm --cached` masivo.
 > - Sync automático vault → `docs/`.
-> - Reescribir el catálogo de Conexiones/GitHub.
-> - i18n completa de todas las guías (solo lo que P33 marque para v1).
->
-> **Pregunta abierta (la cierra P33):** ¿el vault deja de trackear `Documentación/Desarrollo/` y backlog, o solo deja de ser la fuente pública?
+> - Reescribir o mover el catálogo `Desarrollo/Conexiones/` (~1796 fichas).
+> - Mover backlog, Marcos de revisión, Agents, Paneles, Workspaces.
+> - i18n completa de todas las guías (v1: EN en rutas `docs/` + textos ES ya existentes en README/comunidad).
 
 ## Criterios de aceptación
 
@@ -54,12 +61,12 @@ cssclasses:
 
 > [!abstract] Pasos
 >
-> - [ ] Esperar el inventario y decisiones de [[Inventario y frontera de docs públicas vs internas]].
-> - [ ] Crear árbol público y migrar archivos/canónicos.
-> - [ ] Actualizar README(es), índice del vault y rutas de imágenes.
-> - [ ] Ajustar release-notes / scripts si la ruta canónica cambia.
-> - [ ] Aplicar `.gitignore` o `git rm --cached` según P33 (sin borrar el vault local).
-> - [ ] Comprobar enlaces en GitHub y que el plugin en la bóveda de desarrollo sigue usable.
+> - [x] Esperar el inventario y decisiones de [[Inventario y frontera de docs públicas vs internas]].
+> - [ ] Crear `docs/` y migrar usage / security / community / release-notes / images.
+> - [ ] Actualizar README(es) (enlaces + capturas) e índice del vault.
+> - [ ] Actualizar `scripts/release-notes.ts` a `docs/release-notes.md`.
+> - [ ] No tocar tracking masivo del vault (decisión P33).
+> - [ ] Comprobar enlaces en el repo y que la bóveda de desarrollo sigue usable.
 
 ## Verificación
 
