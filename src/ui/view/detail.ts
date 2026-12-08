@@ -1,4 +1,4 @@
-import { MarkdownView, Notice, setIcon, TFile } from "obsidian";
+import { MarkdownView, Notice, setIcon } from "obsidian";
 import type {
   ComposioConnectedAccount,
   ComposioExecutionResult,
@@ -12,7 +12,8 @@ import { t } from "../../i18n";
 import { isSupported, isVerified, lookupEntry, type CatalogEntry } from "../../lib/catalog";
 import { errorMessage } from "../../lib/errors";
 import { prettyJson } from "../../lib/json";
-import { blockOptions, buildBlockSnippet } from "../../lib/snippet";
+import { insertFrameIntoNote } from "../../lib/insert-frame";
+import { blockOptions } from "../../lib/snippet";
 import { ConfirmActionModal } from "../modals";
 import type { ComposioView } from "./tab";
 import type { FieldInput } from "./helpers";
@@ -346,22 +347,7 @@ export async function insertBlock(
   entry: CatalogEntry | undefined,
   type: string,
 ): Promise<void> {
-  const workspace = this.app.workspace;
-  const view = workspace.getActiveViewOfType(MarkdownView) ?? workspace.getMostRecentLeaf()?.view;
-  if (!(view instanceof MarkdownView) || !view.file || view.getMode() !== "source") {
-    new Notice(t("detail.openNoteForBlock"));
-    return;
-  }
-  if (!blockOptions(entry, tool).includes(type)) return;
   const scope = this.plugin.client.accountScope;
-  const target = view.file;
-  let fichaText: string | undefined;
-  try {
-    const file = entry && this.app.vault.getAbstractFileByPath(entry.path);
-    if (file instanceof TFile) fichaText = await this.app.vault.read(file);
-  } catch {
-    fichaText = undefined;
-  }
   let account: ComposioConnectedAccount | undefined;
   try {
     account = await this.selectedAccount(tool, true);
@@ -369,20 +355,15 @@ export async function insertBlock(
     new Notice(errorMessage(error));
     return;
   }
-  if (view.file !== target || scope !== this.plugin.client.accountScope) {
-    new Notice(t("detail.noteChanged"));
-    return;
-  }
-  const snippet = buildBlockSnippet(tool, type, entry, fichaText, account?.id);
-  const editor = view.editor;
-  const from = editor.getCursor("from");
-  const to = editor.getCursor("to");
-  const before = from.ch > 0 ? "\n" : "";
-  const after = to.ch < editor.getLine(to.line).length ? "\n" : "";
-  editor.transaction({
-    changes: [{ from, to, text: before + snippet + after }],
+  await insertFrameIntoNote({
+    app: this.app,
+    tool,
+    type,
+    entry,
+    accountId: account?.id,
+    scopeAtStart: scope,
+    scopeNow: () => this.plugin.client.accountScope,
   });
-  new Notice(t("detail.blockInserted", { type }));
 }
 
 export function paintConnectionBanner(this: ComposioView, tool: ComposioTool): void {

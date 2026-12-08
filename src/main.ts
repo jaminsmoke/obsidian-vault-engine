@@ -1,4 +1,4 @@
-import { getLanguage, Notice, Plugin, WorkspaceLeaf } from "obsidian";
+import { getLanguage, MarkdownView, Notice, Plugin, WorkspaceLeaf } from "obsidian";
 import { ComposioClient } from "./api/composio";
 import type {
   ComposioConnectedAccount,
@@ -11,6 +11,7 @@ import { createComposioFrame } from "./frames/factory";
 import { setLanguageProvider, t } from "./i18n";
 import { createInlineEditorExtension } from "./frames/inline-editor";
 import { ConnectModal } from "./ui/modals";
+import { isDocumentBarTarget } from "./lib/document-bar-target";
 import { errorMessage } from "./lib/errors";
 import {
   CONNECTION_POLL_INTERVAL_MS,
@@ -48,6 +49,8 @@ import {
 } from "./workflows/workpage/view";
 import { registerWorkspaceCommands } from "./workflows/workspace/commands";
 import { registerWorkspaceExplorer } from "./workflows/workspace/explorer";
+import { registerDocumentBar } from "./ui/document-bar";
+import { promptInsertFrame } from "./ui/insert-frame-picker";
 import { ComposioView, VIEW_TYPE } from "./ui/view/tab";
 import { ComposioSettingTab } from "./ui/settings/tab";
 
@@ -120,6 +123,7 @@ export default class ComposioToolsPlugin extends Plugin {
 
     this.registerEditorExtension(createInlineEditorExtension(this));
     registerInlinePostProcessor(this);
+    registerDocumentBar(this);
 
     this.addRibbonIcon("puzzle", "Composio Tools", () => {
       void this.activateView();
@@ -137,6 +141,24 @@ export default class ComposioToolsPlugin extends Plugin {
       name: t("cmd.openView"),
       callback: () => {
         void this.activateView();
+      },
+    });
+
+    this.addCommand({
+      id: "insert-frame",
+      name: t("cmd.insertFrame"),
+      checkCallback: (checking) => {
+        const view = this.app.workspace.getActiveViewOfType(MarkdownView);
+        const ok =
+          !!view?.file &&
+          isDocumentBarTarget({
+            viewType: view.getViewType(),
+            fileExtension: view.file.extension,
+            mode: view.getMode(),
+          });
+        if (!ok) return false;
+        if (!checking) void promptInsertFrame(this);
+        return true;
       },
     });
 
