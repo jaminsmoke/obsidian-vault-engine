@@ -2,6 +2,13 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.9
+
+- **Claves de proyecto acotadas.** Ajustes recomienda una scoped Project API key con los cuatro permisos mínimos del plugin (Session management R/W, Session tool execution Write, Connected accounts Read, Tools Read) y abre Composio con «Crear clave acotada».
+- **403 con permiso faltante**: si Composio indica el área (nombre o slug), el mensaje nombra qué permiso falta.
+- **Alcance desconocido** en la tarjeta de estado cuando no hay forma de saber si la clave es total o acotada.
+- Documentado en `Seguridad`: misma lista de permisos e IPs opcionales. Las claves con acceso total siguen admitidas.
+
 ## 0.5.8
 
 - **Inspector de workflows**. El botón «Inspeccionar» de cada tarjeta (o el comando «Inspeccionar el workflow del Canvas activo») abre un panel con los ajustes del nodo, su última ejecución y el error si lo hubo.

@@ -26,6 +26,14 @@ describe("explainComposioError", () => {
     expect(explainComposioError(withStatus(403))).toMatch(/permiso/);
   });
 
+  test("403 nombra el área si el cuerpo la incluye", () => {
+    const error = Object.assign(
+      new Error("Forbidden: missing Session tool execution for this key"),
+      { status: 403 },
+    );
+    expect(explainComposioError(error)).toContain("Session tool execution");
+  });
+
   test("429 pide esperar", () => {
     expect(explainComposioError(withStatus(429))).toMatch(/espera|limita/i);
   });

@@ -10,6 +10,12 @@ import type { ComposioProject } from "../api/composio";
 import { asText } from "../blocks/helpers";
 import { errorMessage, explainComposioError, httpStatus } from "../lib/errors";
 import { checkKeyShape } from "../lib/key-shape";
+import { openInBrowser } from "../lib/open-external";
+import {
+  SCOPED_KEY_DASHBOARD_URL,
+  SCOPED_KEY_DOCS_URL,
+  scopedKeySettingsHint,
+} from "../lib/scoped-key";
 import { isEncryptionAvailable } from "../lib/secure";
 import {
   applyBaseUrl,
@@ -150,8 +156,8 @@ export class ComposioSettingTab extends PluginSettingTab {
             name: "Project API key",
             desc: keyDesc(
               hasProjectKey
-                ? "Guardada y cifrada. Escribe otra para reemplazarla; pulsa Enter para guardar."
-                : "Obligatoria. Cópiala en Composio → Project Settings → API keys.",
+                ? `Guardada y cifrada. Escribe otra para reemplazarla; pulsa Enter para guardar. ${scopedKeySettingsHint()}`
+                : `Obligatoria. Cópiala en Composio → Project Settings → API keys. ${scopedKeySettingsHint()}`,
               projectFeedback,
             ),
             render: (setting) => this.renderKeyRow(setting, "project", hasProjectKey),
@@ -333,6 +339,10 @@ export class ComposioSettingTab extends PluginSettingTab {
     if (configured && settings.sessionId) {
       head.createSpan({ cls: "composio-badge is-blue", text: "Sesión activa" });
     }
+    // Composio no expone si la clave es total o acotada; solo se sabrá por un 403.
+    if (configured) {
+      head.createSpan({ cls: "composio-badge", text: "Alcance desconocido" });
+    }
 
     const summary: string[] = [];
     if (configured) {
@@ -351,7 +361,7 @@ export class ComposioSettingTab extends PluginSettingTab {
       text: urlInvalid
         ? `${urlCheck.motivo} Corrígela en Avanzado; mientras tanto el plugin no enviará ninguna petición.`
         : configured
-          ? summary.join(" · ")
+          ? `${summary.join(" · ")}. Se recomienda una clave acotada; el alcance exacto no se puede leer desde la API.`
           : "Añade tu Project API key para cargar el catálogo y ejecutar acciones.",
     });
 
@@ -455,6 +465,21 @@ export class ComposioSettingTab extends PluginSettingTab {
     setting.addButton((button) =>
       button.setButtonText("Guardar").setCta().onClick(() => void save()),
     );
+
+    if (isProject) {
+      setting.addButton((button) =>
+        button
+          .setButtonText("Crear clave acotada")
+          .setTooltip(`Abre Composio para crear la clave. Guía: ${SCOPED_KEY_DOCS_URL}`)
+          .onClick(() => {
+            openInBrowser(SCOPED_KEY_DASHBOARD_URL);
+            new Notice(
+              "Composio: Platform → proyecto → Settings → API Keys. Elige solo los permisos listados en la descripción de esta fila.",
+              9000,
+            );
+          }),
+      );
+    }
 
     if (saved) {
       setting.addExtraButton((button) =>

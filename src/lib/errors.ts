@@ -1,3 +1,5 @@
+import { missingPermissionFromDetail } from "./scoped-key";
+
 export function errorMessage(error: unknown): string {
   if (error instanceof Error) return error.message;
   return String(error);
@@ -17,7 +19,11 @@ export function explainComposioError(error: unknown): string {
     return "La clave es inválida o fue rotada; pega una Project API key nueva.";
   }
   if (status === 403) {
-    return "La clave no tiene permiso para esta operación; revisa sus permisos en Composio.";
+    const missing = missingPermissionFromDetail(errorMessage(error));
+    if (missing) {
+      return `La clave no tiene el permiso «${missing}»; crea una clave acotada con ese área en Composio o amplía la actual creando otra.`;
+    }
+    return "La clave no tiene permiso para esta operación; revisa los permisos de la clave acotada en Composio.";
   }
   if (status === 429) {
     return "Composio está limitando las peticiones; espera unos minutos y vuelve a probar.";

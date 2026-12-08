@@ -10,6 +10,17 @@ tags:
 
 El cifrado y qué ocurre al mover la bóveda están en la sección [Privacy and network del README](https://github.com/jaminsmoke/obsidian-composio-tools#privacy-and-network). Aquí solo: `data.json` guarda `projectApiKeyEncrypted` y la key no se escribe en notas ni se pasa por el chat.
 
+### Clave acotada (recomendada)
+
+No hace falta una Project API key con acceso total. Crea una [scoped project API key](https://docs.composio.dev/reference/authenticating-to-composio/project-api-key-permissions) con solo estos permisos (los que usa el plugin):
+
+- **Session management** — lectura y escritura (crear sesión, listar toolkits de la sesión, Connect Link)
+- **Session tool execution** — solo escritura (ejecutar tools)
+- **Connected accounts** — solo lectura (listar cuentas)
+- **Tools** — solo lectura (catálogo)
+
+Los permisos se eligen al crear la clave y no se pueden editar después. Si falta alguno, Composio responde 403 y Ajustes intenta nombrar el área. Opcional: restringe la clave a IPs concretas en el panel de Composio si tu red es fija. El plugin no rechaza las claves totales: solo recomienda acotarlas.
+
 ## data.json
 
 - Ruta: `<vault>/.obsidian/plugins/composio-tools/data.json`.
