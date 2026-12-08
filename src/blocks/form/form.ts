@@ -1,0 +1,326 @@
+import type { ComposioTool } from "../../api/composio";
+import { errorMessage } from "../../lib/errors";
+import { ConfirmActionModal } from "../../ui/modals";
+import { asText, formOptions, isWriteTool, templateKeys } from "../helpers";
+import {
+  executionErrorMessage,
+  isExecutionFailed,
+  type ComposioFormField,
+} from "../types";
+import type { BaseComposioBlock } from "../base";
+
+export type DynamicFormField = {
+  field: ComposioFormField;
+  select: HTMLSelectElement;
+  status: HTMLElement;
+};
+
+export async function renderForm(this: BaseComposioBlock, root: HTMLElement): Promise<void> {
+  if (this.config.description) {
+    root.createDiv({ text: this.config.description, cls: "composio-block-desc" });
+  }
+
+  let tool: ComposioTool;
+  try {
+    tool = await this.getTool();
+  } catch (error) {
+    root.createDiv({ text: errorMessage(error), cls: "composio-block-error" });
+    return;
+  }
+
+  const write = isWriteTool(tool);
+  if (write && !this.plugin.settings.allowWriteActions) {
+    root.createDiv({
+      text: "Acciones de escritura desactivadas en Ajustes → Composio Tools.",
+      cls: "composio-hint",
+    });
+    return;
+  }
+
+  const fields = Array.isArray(this.config.fields) ? this.config.fields : [];
+  if (fields.length === 0) {
+    root.createDiv({
+      text: "El bloque `form` necesita una lista `fields`.",
+      cls: "composio-block-error",
+    });
+    return;
+  }
+
+  const form = root.createDiv({ cls: "composio-block-form" });
+  const inputs: Record<
+    string,
+    HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+  > = {};
+  const dynamicFields: DynamicFormField[] = [];
+
+  for (const field of fields) {
+    if (!field?.key) continue;
+    const wrapper = form.createDiv({ cls: "composio-field" });
+    wrapper.createEl("label", { text: field.label || field.key });
+    const type = field.type ?? "text";
+    let input: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
+
+    if (type === "select") {
+      const select = wrapper.createEl("select");
+      select.createEl("option", { text: "—", value: "" });
+      for (const option of field.options ?? []) {
+        select.createEl("option", { text: asText(option), value: asText(option) });
+      }
+      if (field.default !== undefined) select.value = asText(field.default);
+      if (field.optionsFrom?.tool) {
+        const status = wrapper.createSpan({
+          text: "Cargando opciones…",
+          cls: "composio-field-status",
+        });
+        dynamicFields.push({ field, select, status });
+      }
+      input = select;
+    } else if (type === "textarea" || type === "json") {
+      const textarea = wrapper.createEl("textarea");
+      textarea.rows = 3;
+      if (field.placeholder || type === "json") textarea.placeholder = field.placeholder || "JSON";
+      if (field.default !== undefined) textarea.value = asText(field.default);
+      input = textarea;
+    } else if (type === "number") {
+      const number = wrapper.createEl("input", { type: "number" });
+      if (field.placeholder) number.placeholder = field.placeholder;
+      if (field.default !== undefined) number.value = asText(field.default);
+      input = number;
+    } else if (type === "date") {
+      const date = wrapper.createEl("input", { type: "date" });
+      if (field.default !== undefined) date.value = asText(field.default);
+      input = date;
+    } else if (type === "checkbox") {
+      const checkbox = wrapper.createEl("input", { type: "checkbox" });
+      checkbox.checked = field.default === true;
+      input = checkbox;
+    } else {
+      const text = wrapper.createEl("input", { type: "text" });
+      if (field.placeholder) text.placeholder = field.placeholder;
+      if (field.default !== undefined) text.value = asText(field.default);
+      input = text;
+    }
+    input.addClass("composio-form-input");
+    inputs[field.key] = input;
+  }
+
+  for (const item of dynamicFields) {
+    this.bindDynamicOptions(item, inputs);
+    void this.loadDynamicOptions(item, inputs);
+  }
+
+  const actions = root.createDiv({ cls: "composio-block-actions" });
+  const submit = actions.createEl("button", {
+    text: this.config.submit || "Ejecutar",
+    cls: "mod-cta",
+  });
+  const resultEl = this.createResultArea(root);
+
+  submit.onclick = () => {
+    void this.runForm(tool, write, fields, inputs, submit, resultEl);
+  };
+}
+
+export function collectForm(
+  this: BaseComposioBlock,
+  fields: ComposioFormField[],
+  inputs: Record<string, HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
+): Record<string, unknown> {
+  const values: Record<string, unknown> = {};
+  for (const field of fields) {
+    const input = inputs[field.key];
+    if (!input) continue;
+    if (input instanceof HTMLInputElement && input.type === "checkbox") {
+      values[field.key] = input.checked;
+      continue;
+    }
+    const raw = input.value.trim();
+    if (!raw) {
+      if (field.required) {
+        throw new Error(`Falta el campo obligatorio: ${field.label || field.key}`);
+      }
+      continue;
+    }
+    if (field.type === "json") {
+      try {
+        values[field.key] = JSON.parse(raw);
+      } catch {
+        throw new Error(`JSON no válido en ${field.label || field.key}.`);
+      }
+    } else {
+      values[field.key] = field.type === "number" ? Number(raw) : raw;
+    }
+  }
+  return values;
+}
+
+export function bindDynamicOptions(
+  this: BaseComposioBlock,
+  item: DynamicFormField,
+  inputs: Record<string, HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
+): void {
+  const source = item.field.optionsFrom;
+  if (!source) return;
+  for (const key of templateKeys(source.args ?? {})) {
+    const dependency = inputs[key];
+    if (!dependency) continue;
+    dependency.addEventListener("change", () => {
+      item.select.value = "";
+      void this.loadDynamicOptions(item, inputs, false);
+    });
+  }
+}
+
+export async function formContext(
+  this: BaseComposioBlock,
+  inputs: Record<string, HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
+): Promise<Record<string, unknown>> {
+  const fixed = (await this.resolveValue(this.config.args ?? {})) as Record<
+    string,
+    unknown
+  >;
+  const values: Record<string, unknown> = {};
+  for (const [key, input] of Object.entries(inputs)) {
+    if (input instanceof HTMLInputElement && input.type === "checkbox") {
+      values[key] = input.checked;
+      continue;
+    }
+    const raw = input.value.trim();
+    if (!raw) continue;
+    values[key] =
+      input instanceof HTMLInputElement && input.type === "number" ? Number(raw) : raw;
+  }
+  return { ...fixed, ...values };
+}
+
+export async function loadDynamicOptions(
+  this: BaseComposioBlock,
+  item: DynamicFormField,
+  inputs: Record<string, HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
+  preserve = true,
+): Promise<void> {
+  const source = item.field.optionsFrom;
+  if (!source?.tool) return;
+  const request = ++this.dynamicOptionsRequest;
+  item.select.dataset.optionsRequest = String(request);
+  const previous = preserve ? item.select.value : "";
+  item.select.disabled = true;
+  item.status.removeClass("is-error");
+  item.status.setText("Cargando opciones…");
+  try {
+    const tool = await this.getTool(source.tool);
+    if (isWriteTool(tool)) {
+      throw new Error("`optionsFrom` solo admite tools de lectura.");
+    }
+    const formTool = await this.getTool();
+    const account = source.account ?? (tool.toolkit?.slug && tool.toolkit.slug === formTool.toolkit?.slug
+      ? this.config.account
+      : undefined);
+    const context = await this.formContext(inputs);
+    const baseArgs = (await this.resolveValueWithContext(
+      source.args ?? {},
+      context,
+    )) as Record<string, unknown>;
+    const pages = Math.min(
+      Math.max(Math.trunc(Number(source.pages ?? 1)) || 1, 1),
+      20,
+    );
+    const pageParam = source.pageParam || "page";
+    const perPage = Number(baseArgs.per_page);
+    const ttl = this.config.ttl ?? this.plugin.settings.blockCacheTtl;
+    const options: ReturnType<typeof formOptions> = [];
+    const seen = new Set<string>();
+    let loadedPages = 0;
+
+    for (let page = 1; page <= pages; page += 1) {
+      const args =
+        pages > 1 ? { ...baseArgs, [pageParam]: page } : baseArgs;
+      try {
+        const cacheKey = this.plugin.blockCacheKey(tool.slug, args, account);
+        let result = this.plugin.getCachedBlock(cacheKey, ttl)?.result;
+        if (!result) {
+          result = await this.plugin.client.execute(tool.slug, args, account);
+          this.plugin.setCachedBlock(cacheKey, result);
+        }
+        if (item.select.dataset.optionsRequest !== String(request)) return;
+        if (isExecutionFailed(result)) {
+          throw new Error(executionErrorMessage(result));
+        }
+        const batch = formOptions(result.data ?? result, source);
+        for (const option of batch) {
+          if (seen.has(option.value)) continue;
+          seen.add(option.value);
+          options.push(option);
+        }
+        if (batch.length === 0) break;
+        loadedPages += 1;
+        if (!(perPage > 0) || batch.length < perPage) break;
+      } catch (error) {
+        if (page > 1) break;
+        throw error;
+      }
+    }
+
+    if (item.select.dataset.optionsRequest !== String(request)) return;
+    if (options.length === 0) throw new Error("La tool no devolvió opciones.");
+    item.select.empty();
+    item.select.createEl("option", { text: "—", value: "" });
+    for (const option of options) {
+      item.select.createEl("option", { text: option.label, value: option.value });
+    }
+    item.select.value = options.some((option) => option.value === previous)
+      ? previous
+      : "";
+    item.status.setText(
+      `${options.length} opciones${loadedPages > 1 ? ` · ${loadedPages} páginas` : ""}`,
+    );
+  } catch (error) {
+    if (item.select.dataset.optionsRequest === String(request)) {
+      item.status.setText(errorMessage(error));
+      item.status.addClass("is-error");
+    }
+  } finally {
+    if (item.select.dataset.optionsRequest === String(request)) {
+      item.select.disabled = false;
+    }
+  }
+}
+
+export async function runForm(
+  this: BaseComposioBlock,
+  tool: ComposioTool,
+  write: boolean,
+  fields: ComposioFormField[],
+  inputs: Record<string, HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
+  button: HTMLButtonElement,
+  resultEl: HTMLElement,
+): Promise<void> {
+  const scope = this.plugin.client.accountScope;
+  let args: Record<string, unknown>;
+  try {
+    const values = this.collectForm(fields, inputs);
+    args = {
+      ...((await this.resolveValue(this.config.args ?? {})) as Record<string, unknown>),
+      ...values,
+    };
+  } catch (error) {
+    resultEl.setText(errorMessage(error));
+    resultEl.addClass("composio-block-error");
+    return;
+  }
+
+  if (write) {
+    new ConfirmActionModal(
+      this.plugin.app,
+      this.config.label || tool.name || tool.slug,
+      args,
+      () => {
+        void this.executeAction(tool, args, this.config, button, resultEl, scope);
+      },
+      this.config.account,
+    ).open();
+    return;
+  }
+
+  await this.executeAction(tool, args, this.config, button, resultEl, scope);
+}

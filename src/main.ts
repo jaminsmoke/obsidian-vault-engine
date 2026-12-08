@@ -53,32 +53,7 @@ import { registerWorkspaceCommands } from "./workflows/workspace/commands";
 import { registerWorkspaceExplorer } from "./workflows/workspace/explorer";
 import { ComposioView, VIEW_TYPE } from "./ui/panel";
 import { ComposioSettingTab } from "./ui/settings";
-
-const DEFAULT_SETTINGS: ComposioSettings = {
-  baseUrl: "https://backend.composio.dev/api/v3.1",
-  orgApiKey: "",
-  projectApiKey: "",
-  orgApiKeyEncrypted: "",
-  projectApiKeyEncrypted: "",
-  orgApiKeySecretId: "",
-  projectApiKeySecretId: "",
-  keyRevision: 0,
-  projectId: "",
-  projectName: "",
-  userId: "obsidian-user",
-  toolkits: "",
-  sessionId: "",
-  executionSessionId: "",
-  executionPolicyHash: "",
-  sessionVersion: 1,
-  allowWriteActions: false,
-  blockCacheTtl: 60,
-  modoSeguro: false,
-  carpetasConfiables: [],
-  permitirConfirmFalse: false,
-  dominiosImagenPermitidos: [],
-  workspacesEnabled: true,
-};
+import { DEFAULT_SETTINGS } from "./lib/default-settings";
 
 function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => window.setTimeout(resolve, ms));

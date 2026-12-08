@@ -40,9 +40,9 @@ src/
 
 - `src/main.ts` — ciclo de vida, comandos y cachés.
 - `src/api/composio.ts` — cliente REST v3.1.
-- `src/ui/` — panel, ajustes y modales (panel se partirá en `ui/panel/`).
-- `src/blocks/` — renderizador de bloques y helpers (`base.ts` se partirá en fase 1).
-- `src/lib/` — cifrado, caché comprimida, grupos y utilidades.
+- `src/ui/` — panel (`ui/panel/` + `panel.ts`), ajustes y modales.
+- `src/blocks/` — base delgada + `load/`, `render/`, `form/`, `resolve.ts`, helpers.
+- `src/lib/` — cifrado, caché comprimida, grupos, `default-settings` y utilidades.
 - `main.js` — build que carga Obsidian.
 - `src/workflows/` — motor, nodos, Canvas, work pages y workspaces.
 - `src/styles.css` — entradas de estilos de cada sección. El build agrupa los estilos en `styles.css`.

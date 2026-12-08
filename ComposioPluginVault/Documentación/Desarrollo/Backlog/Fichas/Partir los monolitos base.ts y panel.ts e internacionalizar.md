@@ -17,36 +17,30 @@ cssclasses:
 # Partir los monolitos base.ts y panel.ts e internacionalizar
 
 > [!note] En curso 2026-12-08
-> **Fase 0 cerrada** (convención + `max-lines` en aviso). Siguiente: fase 1 — extraer de `base.ts` / `panel.ts` sin cambiar comportamiento. i18n = fase 2.
+> **Fases 0 y 1 cerradas** (convención + reparto sin cambiar comportamiento). Queda fase 2 — i18n — y pasar `max-lines` a error en CI.
 
 ## Contexto / Problema
 
 > [!info] Situación actual
-> `src/blocks/base.ts` (~1.4k líneas) y `src/ui/panel.ts` (~1.3k) concentran gran parte de la lógica. También pesan `main.ts` (~840) y `settings.ts` (~680). La interfaz está solo en español. El árbol de `src/` ha crecido (workflows/workspace, workpage, …) y ya tiene convención documentada en [[Documentación/Desarrollo|Desarrollo]].
->
-> **Excedentes del tope (800, sin blancos/comentarios):** `blocks/base.ts`, `ui/panel.ts`, `main.ts`. El resto de `src/` está por debajo.
+> Los monolitos de bloques y panel ya están partidos. `src/` respeta el tope de 800 (`max-lines` en *warn* sin avisos). La interfaz sigue solo en español (fase 2).
 
 ## Por qué importa
 
 > [!warning] Impacto
-> Cada feature choca en los mismos archivos; las reviews son pesadas. Sin estructura y naming claros, Workspaces/work pages seguirán amontonando deuda. Sin i18n, el directorio de la comunidad no puede ofrecer inglés.
+> Cada feature choca en los mismos archivos; las reviews son pesadas. Sin i18n, el directorio de la comunidad no puede ofrecer inglés.
 
 ## Propuesta
 
 > [!tip] Qué haremos
 >
 > ### Fase 0 — Convención ✅
-> Documentada en [[Documentación/Desarrollo|Desarrollo]] (§ Código). Decisiones cerradas:
-> - **Tope:** 800 líneas (`max-lines`, `skipBlankLines` + `skipComments`). Hoy **warn**; **error** al cerrar el ítem.
-> - **Naming:** kebab-case en archivos/carpetas; PascalCase clases; camelCase funciones/vars.
-> - **Árbol objetivo:** `api/`, `blocks/{render,form}/`, `lib/`, `ui/panel/`, `workflows/…`, `i18n/` (fase 2).
-> - **Idioma (fase 2):** default = locale de Obsidian (`getLanguage()`), respaldo `en`.
+> Documentada en [[Documentación/Desarrollo|Desarrollo]] (§ Código).
 >
-> ### Fase 1 — Reparto sin cambiar comportamiento
-> - Extraer de `base.ts`: `blocks/render/*`, `blocks/form/*`, `blocks/values.ts`.
-> - Extraer de `panel.ts`: `ui/panel/tools.ts`, `detail.ts`, `connections.ts` (o equivalente kebab).
-> - Si siguen por encima del tope: recortar `main.ts` / `settings.ts` en módulos claros (sin feature creep).
-> - Tests en verde en cada extracción; commits pequeños.
+> ### Fase 1 — Reparto sin cambiar comportamiento ✅
+> - `blocks/base.ts` (~200) + `load/`, `render/`, `form/`, `resolve.ts`.
+> - `ui/panel.ts` (~310) + `panel/{helpers,tools,detail,connections}.ts`.
+> - `main.ts` bajo el tope vía `lib/default-settings.ts`.
+> - Convención: funciones con `this: Host` asignadas como campos de clase.
 >
 > ### Fase 2 — i18n
 > - `src/i18n/es.ts` + `en.ts`, `t(clave)`, idioma vía `getLanguage()` de Obsidian (respaldo `en`).
@@ -55,12 +49,12 @@ cssclasses:
 
 > [!todo] Hecho cuando…
 > - [x] Convención de carpetas/naming documentada (fase 0)
-> - [ ] Convención aplicada en lo tocado (fase 1+)
-> - [ ] Ningún archivo de `src` supera el límite acordado (salvo exclusiones explícitas y mínimas)
-> - [ ] Tests del repo en verde
+> - [x] Convención aplicada en lo tocado (fase 1)
+> - [x] Ningún archivo de `src` supera el límite acordado
+> - [x] Tests del repo en verde (fase 1)
 > - [ ] Interfaz puede mostrarse en inglés (fase 2)
 > - [ ] ESLint `max-lines` en error en CI
-> - [ ] Comportamiento panel/bloques sin regresiones (tests + humo en Obsidian)
+> - [ ] Comportamiento panel/bloques sin regresiones (humo en Obsidian)
 
 ## Plan / Tareas
 
@@ -68,18 +62,18 @@ cssclasses:
 >
 > - [x] Cerrar fase 0 (límite + árbol + naming)
 > - [x] `max-lines` en aviso (`eslint.config.mjs`)
-> - [ ] Extraer renders/valores de `base.ts`
-> - [ ] Extraer formularios/acciones de `base.ts`
-> - [ ] Partir `panel.ts`
-> - [ ] Ajustar `main` / `settings` si siguen por encima del tope
+> - [x] Extraer renders/valores de `base.ts`
+> - [x] Extraer formularios/acciones de `base.ts`
+> - [x] Partir `panel.ts`
+> - [x] Ajustar `main` si sigue por encima del tope
 > - [ ] i18n es/en
 > - [ ] `max-lines` a error + CI
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Tests pasan
-> - [ ] Build OK
+> - [x] Tests pasan
+> - [x] Build OK
 > - [ ] Probado en Obsidian
 > - [ ] Docs / changelog
 > - [ ] Revisión de seguridad (si aplica)
@@ -98,21 +92,25 @@ cssclasses:
 
 > [!example]- Fase 0 (2026-12-08)
 >
+> Convención documentada; `max-lines` 800 en *warn*.
+
+> [!example]- Fase 1 (2026-12-08)
+>
 > ### Resumen de lo implementado
-> Convención documentada; `max-lines` 800 en *warn*. Sin extracciones aún.
+> Partidos `base.ts` y `panel.ts` sin cambiar comportamiento; `main.ts` bajo el tope.
 >
 > ### Archivos / commits / PR
-> - `eslint.config.mjs` — regla `max-lines`
-> - `Documentación/Desarrollo.md` — árbol / naming / tope
-> - Esta ficha — decisiones cerradas
+> - `src/blocks/{base,resolve,load/*,render/*,form/*}.ts`
+> - `src/ui/panel.ts` + `src/ui/panel/{helpers,tools,detail,connections}.ts`
+> - `src/lib/default-settings.ts`
 >
 > ### Decisiones y desviaciones
-> - 800 líneas; skip blancos y comentarios.
-> - i18n: locale Obsidian → `en`.
-> - Naming: kebab-case (alineado a `settings-mapping.ts`, `safe-mode.ts`).
+> - No se usó `blocks/values.ts` para loaders (ya existe `ValuesBlock`); loaders en `blocks/load/`.
+> - Helpers de cuentas del panel en `connections.ts` (compartidos con detail/tools).
+> - Campos `private` → `protected` donde hacen falta los módulos con `this: Host`.
 >
 > ### Pendiente / seguimiento
-> Fase 1: partir `base.ts` y `panel.ts`.
+> Fase 2 i18n; `max-lines` → error; humo en Obsidian.
 >
 > ### Fecha de cierre y versión
-> Fase 0: 2026-12-08 (sin bump de versión; solo docs + lint).
+> Fase 1: 2026-12-08 (sin bump; refactor interno).
