@@ -19,6 +19,8 @@ cssclasses:
 
 > [!note] Cierre 2026-12-08
 > Entregado en **0.5.23**: interruptor en Ajustes (exige Project API key), «+» en raíz/family del explorador, modales family/workspace, mínimo `workspace.json` + `Flujo.workflow`. Desactivar no borra `Workspaces/`.
+>
+> Seguimiento (contenido del paquete desde el árbol): [[Workspace - contenido progresivo desde el árbol]].
 
 ## Contexto / Problema
 
@@ -81,9 +83,9 @@ cssclasses:
 ## Documentación / Enlaces
 
 > [!note] Enlaces
-> [[Workspace - paquete de herramienta]] · [[Documentación/Desarrollo/Workflows en Canvas|Workflows en Canvas]]
+> [[Workspace - paquete de herramienta]] · [[Workspace - contenido progresivo desde el árbol]] · [[Documentación/Desarrollo/Workflows en Canvas|Workflows en Canvas]]
 >
-> Ejemplo actual: `Workspaces/Ejemplo/`
+> Ejemplo actual: `Workspaces/Ejemplo/` · family vacía de prueba: `Workspaces/GitHub/`
 
 ## Implementación
 
