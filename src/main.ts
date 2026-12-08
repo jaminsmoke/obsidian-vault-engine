@@ -49,7 +49,7 @@ import {
 import { registerWorkspaceCommands } from "./workflows/workspace/commands";
 import { registerWorkspaceExplorer } from "./workflows/workspace/explorer";
 import { ComposioView, VIEW_TYPE } from "./ui/panel";
-import { ComposioSettingTab } from "./ui/settings";
+import { ComposioSettingTab } from "./ui/settings/tab";
 
 export default class ComposioToolsPlugin extends Plugin {
   settings: ComposioSettings;

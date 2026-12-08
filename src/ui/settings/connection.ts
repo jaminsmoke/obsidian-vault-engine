@@ -7,7 +7,7 @@ import {
   SCOPED_KEY_DASHBOARD_URL,
   SCOPED_KEY_DOCS_URL,
 } from "../../lib/scoped-key";
-import type { ComposioSettingTab } from "../settings";
+import type { ComposioSettingTab } from "./tab";
 
 export function renderKeyRow(
   this: ComposioSettingTab,

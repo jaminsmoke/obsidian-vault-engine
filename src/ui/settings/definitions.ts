@@ -5,7 +5,7 @@ import { t } from "../../i18n";
 import { scopedKeySettingsHint } from "../../lib/scoped-key";
 import { encryptionBackend } from "../../lib/secure";
 import { validateBaseUrl } from "../../lib/settings-mapping";
-import type { ComposioSettingTab } from "../settings";
+import type { ComposioSettingTab } from "./tab";
 import { formatBytes, keyDesc, storeHintText } from "./helpers";
 
 export function getSettingDefinitions(this: ComposioSettingTab): SettingDefinitionItem[] {

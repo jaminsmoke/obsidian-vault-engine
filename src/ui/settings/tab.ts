@@ -3,20 +3,20 @@ import {
   Notice,
   PluginSettingTab,
 } from "obsidian";
-import { asText } from "../payload";
-import { t } from "../i18n";
+import { asText } from "../../payload";
+import { t } from "../../i18n";
 import {
   applyBaseUrl,
   applyControlValue,
   readControlValue,
-} from "../lib/settings-mapping";
-import { applyWorkspacesEnabled } from "../workflows/workspace/commands";
-import { refreshWorkspaceExplorer } from "../workflows/workspace/explorer";
-import { ConfirmHostModal } from "./modals";
-import type ComposioToolsPlugin from "../main";
-import { commitUserId, renderKeyRow, renderUserRow } from "./settings/connection";
-import { getSettingDefinitions } from "./settings/definitions";
-import { copyDiagnostic, renderStatusCard, testConnection } from "./settings/status";
+} from "../../lib/settings-mapping";
+import { applyWorkspacesEnabled } from "../../workflows/workspace/commands";
+import { refreshWorkspaceExplorer } from "../../workflows/workspace/explorer";
+import { ConfirmHostModal } from "../modals";
+import type ComposioToolsPlugin from "../../main";
+import { commitUserId, renderKeyRow, renderUserRow } from "./connection";
+import { getSettingDefinitions } from "./definitions";
+import { copyDiagnostic, renderStatusCard, testConnection } from "./status";
 
 export class ComposioSettingTab extends PluginSettingTab {
   plugin: ComposioToolsPlugin;
@@ -91,7 +91,7 @@ export class ComposioSettingTab extends PluginSettingTab {
     ).open();
   }
 
-  // Métodos delegados a `ui/settings/` (`this` se preserva por asignación de campo).
+  // Métodos delegados a módulos hermanos (`this` se preserva por asignación de campo).
   getSettingDefinitions = getSettingDefinitions;
   renderStatusCard = renderStatusCard;
   renderKeyRow = renderKeyRow;

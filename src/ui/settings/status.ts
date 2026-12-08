@@ -6,7 +6,7 @@ import {
   encryptionBackendLabel,
 } from "../../lib/secure";
 import { validateBaseUrl } from "../../lib/settings-mapping";
-import type { ComposioSettingTab } from "../settings";
+import type { ComposioSettingTab } from "./tab";
 import { storeBadge } from "./helpers";
 
 export function renderStatusCard(this: ComposioSettingTab, setting: Setting): void {

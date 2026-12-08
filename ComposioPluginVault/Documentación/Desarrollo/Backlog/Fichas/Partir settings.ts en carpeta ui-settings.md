@@ -18,39 +18,45 @@ cssclasses:
 # Partir settings.ts en carpeta ui/settings
 
 > [!success] Hecho 2026-12-08
-> Misma forma que el panel: clase fina + módulos con `this: ComposioSettingTab`. Import público `./ui/settings` intacto.
+> Fase 1: módulos bajo `ui/settings/`. Fase 2: **sin barrel** — clase en `ui/settings/tab.ts`; no existe `ui/settings.ts` ni `index` que acumule código. El mismo patrón para el panel queda en ficha aparte (no reabrir esta).
 
 ## Contexto / Problema
 
 > [!info] Situación
-> `src/ui/settings.ts` (~724 líneas) concentraba definiciones, tarjeta de estado, clave, user id y diagnóstico.
+> `src/ui/settings.ts` (~724 líneas) concentraba definiciones, tarjeta de estado, clave, user id y diagnóstico. Tras la fase 1 quedó un `settings.ts` fino junto a la carpeta: barrel/clase hermanada con riesgo de volver a engordar.
 
 ## Por qué importa
 
 > [!warning] Impacto
-> Archivos navegables; facilita [[Ajustes con colores del tema y secciones colapsables]] y fichas que añaden filas a Ajustes.
+> Archivos navegables; facilita [[Ajustes con colores del tema y secciones colapsables]] y fichas que añaden filas a Ajustes. Sin archivo hermano fuera de la carpeta, el entrypoint no vuelve a ser monolito por inercia.
 
 ## Propuesta
 
 > [!tip] Qué haremos
-> Extraer `src/ui/settings/` con barrel en `ui/settings.ts`.
+>
+> ### Fase 1 — extracción
+> Módulos `helpers` / `definitions` / `status` / `connection` con `this: ComposioSettingTab`.
+>
+> ### Fase 2 — sin barrel
+> Clase en `ui/settings/tab.ts`. Imports: `./ui/settings/tab`. **Prohibido** `ui/settings.ts` o `settings/index.ts` de reexport. Panel (`panel.ts` + `panel/`) se trata en otro ítem.
 
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [x] Ningún archivo de `ui/settings/` supera 800 líneas (máx. ~237)
-> - [x] Import `ComposioSettingTab` desde `./ui/settings` sin cambio en `main.ts`
+> - [x] Ningún archivo de `ui/settings/` supera 800 líneas
+> - [x] No existe `src/ui/settings.ts` ni barrel `index` en la carpeta
+> - [x] `main.ts` importa `./ui/settings/tab`
 > - [x] Tests, lint y build en verde
-> - [x] [[Documentación/Desarrollo|Desarrollo]] menciona `ui/settings/`
-> - [x] Hallazgos anotados abajo
+> - [x] [[Documentación/Desarrollo|Desarrollo]] describe solo `ui/settings/`
+> - [x] Hallazgos de i18n del diagnóstico aplicados (fase 1+)
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
 >
-> - [x] Inventario y extracción `helpers` / `definitions` / `status` / `connection`
-> - [x] Clase fina + asignaciones de campo
-> - [x] Docs + verificación
+> - [x] Fase 1 — extracción a carpeta
+> - [x] Fase 2 — `tab.ts`, borrar `settings.ts`, actualizar imports y docs
+> - [x] Nota: panel sin barrel → ítem futuro, no esta ficha
 
 ## Verificación
 
@@ -58,7 +64,6 @@ cssclasses:
 > - [x] Tests pasan
 > - [x] Build OK
 > - [x] Lint OK
-> - [x] Build desplegado en la bóveda del plugin (post-P30 + i18n de hallazgos)
 > - [x] Docs actualizados
 
 ## Documentación / Enlaces
@@ -71,22 +76,17 @@ cssclasses:
 > [!example]- Cierre · 2026-12-08
 >
 > ### Resumen
-> `ui/settings.ts` (~102) + `helpers` / `definitions` / `status` / `connection`.
+> `ui/settings/{tab,helpers,definitions,status,connection}.ts`. Entry: `./ui/settings/tab`.
 >
 > ### Archivos
-> `src/ui/settings.ts`, `src/ui/settings/{helpers,definitions,status,connection}.ts`, Desarrollo, esta ficha.
+> Eliminado `src/ui/settings.ts`. Actualizados `main.ts`, módulos internos, Desarrollo.
 >
 > ### Decisiones
-> Barrel en `ui/settings.ts` (como `panel.ts`), no `settings/tab.ts`.
+> Fase 1 usó barrel temporal (como panel). Fase 2 lo elimina a propósito. **Panel** (`ui/panel.ts` + `ui/panel/`): mismo criterio en ficha nueva cuando toque; no mezclar aquí.
 >
-> ### Hallazgos al partir
-> - ~~Nombre de fila "Project API key" hardcodeado~~ → `settings.projectKeyName`.
-> - ~~Diagnóstico mezclado EN/`diag.*`~~ → todas las líneas pasan por `diag.*`.
-> - Default `obsidian-user` y badge `basic_text` son literales conscientes; candidatos a constantes si se tocan otra vez.
-> - Validación al guardar y «Probar conexión» duplican `validateProjectKey` — seguimiento / [[Asistente de primera vez y tarjeta de seguridad]].
->
-> ### Pendiente
-> Recargar Obsidian (`app:reload`) y abrir Ajustes → Composio Tools. P12 y fichas de Ajustes siguen aparte.
+> ### Hallazgos (fase 1, ya aplicados / seguimiento)
+> - Fila clave y diagnóstico vía `t()` / `diag.*`.
+> - Doble `validateProjectKey` (guardar vs probar) → [[Asistente de primera vez y tarjeta de seguridad]].
 >
 > ### Versión
-> Tras 0.5.27 (cambio de estructura; sin release dedicado aún).
+> Post-0.5.27 (estructura; sin release dedicado).
