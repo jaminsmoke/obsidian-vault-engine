@@ -26,6 +26,8 @@ export type WorkpageSection = {
 /** Referencia a un workflow embebido en la página (como un panel `type: view`). */
 export type WorkpageWorkflowRef = {
   workflow: string;
+  /** Identificador del nodo event; `start` se acepta como alias legado. */
+  event?: string;
   start?: string;
   label?: string;
   output?: string;
@@ -130,6 +132,7 @@ function parseWorkflowRef(raw: unknown, index: number): WorkpageWorkflowRef {
   }
   return {
     workflow,
+    event: optionalText(raw.event) ?? optionalText(raw.start),
     start: optionalText(raw.start),
     label: optionalText(raw.label),
     output: optionalText(raw.output),
@@ -188,7 +191,8 @@ export function serializeWorkpageDocument(data: WorkpageDocument): string {
 /** YAML de un bloque `composio-workflow` tipo view, para reutilizar WorkflowCard. */
 export function workpageRefToPanelSource(ref: WorkpageWorkflowRef): string {
   const lines = ["type: view", `workflow: ${ref.workflow}`];
-  if (ref.start) lines.push(`start: ${ref.start}`);
+  const event = ref.event ?? ref.start;
+  if (event) lines.push(`event: ${event}`);
   if (ref.label) lines.push(`label: ${JSON.stringify(ref.label)}`);
   if (ref.output) lines.push(`output: ${ref.output}`);
   if (ref.base) lines.push(`base: ${JSON.stringify(ref.base)}`);

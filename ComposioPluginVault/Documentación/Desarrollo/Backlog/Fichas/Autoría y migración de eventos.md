@@ -1,11 +1,12 @@
 ---
-estado: Por hacer
+estado: Hecho
 prioridad: Alta
 area: Workflows
 tipo: Mejora
 esfuerzo: M
 orden: 525
 creado: 2026-12-09
+cerrado: 2026-12-09
 depende_de:
   - "[[Familia event y evento manual]]"
 propuesta: P73
@@ -45,30 +46,30 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] El selector crea un evento manual con YAML válido.
-> - [ ] El inspector edita los campos del evento y guarda en la tarjeta.
-> - [ ] Una tarjeta `start` se muestra como manual y se puede migrar.
-> - [ ] Los workflows con `start` no muestran errores ni pierden ajustes.
-> - [ ] Hay tests de `createNodeText`, parser y migración.
-> - [ ] `docs/workflows.md` explica la familia y la migración.
-> - [ ] `bun test`, `bun run build` y `bun run lint` pasan.
+> - [x] El selector crea un evento manual con YAML válido.
+> - [x] El inspector edita los campos del evento y guarda en la tarjeta.
+> - [x] Una tarjeta `start` se muestra como manual y se puede migrar.
+> - [x] Los workflows con `start` no muestran errores ni pierden ajustes.
+> - [x] Hay tests de `createNodeText`, parser y migración.
+> - [x] `docs/workflows.md` explica la familia y la migración.
+> - [x] `bun test`, `bun run build` y `bun run lint` pasan.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [ ] Añadir el selector de subtipo al crear un evento.
-> - [ ] Actualizar `createNodeText` y la librería.
-> - [ ] Añadir formulario de evento al inspector.
-> - [ ] Implementar la migración `start` → `event: manual`.
-> - [ ] Tests y documentación.
+> - [x] Añadir el selector de subtipo al crear un evento.
+> - [x] Actualizar `createNodeText` y la librería.
+> - [x] Añadir formulario de evento al inspector.
+> - [x] Implementar la migración `start` → `event: manual`.
+> - [x] Tests y documentación.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Un evento manual nuevo se ejecuta desde la tarjeta.
-> - [ ] La migración conserva value/workflow/inputs.
-> - [ ] Build, lint y tests en verde.
-> - [ ] Release 0.6.0 publicada.
+> - [x] Un evento manual nuevo se ejecuta desde la tarjeta.
+> - [x] La migración conserva value/workflow/inputs.
+> - [x] Build, lint y tests en verde.
+> - [x] Release 0.6.0 publicada.
 
 ## Documentación / Enlaces
 
@@ -79,5 +80,11 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Rellenar al terminar
-> <!-- Rellenar al terminar. Dejar vacío mientras esté pendiente. -->
+> [!example]- Cierre 2026-12-09 — 0.6.0
+> **Librería.** El picker ofrece **Evento manual**; `createNodeText("event", …)` escribe `type: event` + `event: manual`. Ya no se crean `start` nuevos, pero se siguen leyendo.
+>
+> **Inspector.** Formulario con `event`, `workflow` y `value` (YAML/JSON); `inputs` se editan en el YAML. Las tarjetas `start` muestran **Formato antiguo** y un botón **Migrar a evento**.
+>
+> **Prueba real.** Un workflow con `type: start` se ejecutó; el inspector mostró el formulario y el botón de migración; tras migrar, el YAML quedó como `type: event` + `event: manual` conservando `label` y `value`; volvió a ejecutarse en `done`.
+>
+> **Verificación global.** 653 pass, 0 fail, 2 271 expectativas, 79 archivos. Build y lint en verde. `main.js` 499.7 kb.

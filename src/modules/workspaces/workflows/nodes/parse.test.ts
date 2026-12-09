@@ -129,10 +129,27 @@ describe("parseWorkflowNode", () => {
     ).toEqual({
       id: "inicio",
       label: "Inicio",
-      type: "start",
+      type: "event",
+      event: "manual",
+      legacyStart: true,
       value: undefined,
       workflow: "github.repos",
       inputs: { dias: { type: "number", default: 30, min: undefined, max: undefined } },
+    });
+  });
+
+  test("parsea un evento manual nuevo y rechaza subtipos sin soporte", () => {
+    expect(parseWorkflowNode({ id: "e", type: "event", event: "manual" })).toMatchObject({
+      type: "event",
+      event: "manual",
+      legacyStart: false,
+    });
+    withLocale("es", () => {
+      expect(() => parseWorkflowNode({ id: "e", type: "event" })).toThrow(
+        "Falta event en e.",
+      );
+      expect(() => parseWorkflowNode({ id: "e", type: "event", event: "page-open" }))
+        .toThrow("El evento «page-open» no está soportado en e.");
     });
   });
 

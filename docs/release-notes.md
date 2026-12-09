@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.6.0
+
+- **Familia `event` y evento manual (P72, P73).** El nodo `start` pasa a ser un evento `manual`; el parser sigue aceptando `type: start` y el inspector ofrece migrarlo. El motor, el controlador y el locator trabajan con el evento elegido, y el snapshot incluye `path#event`. La creación de nodos ya no ofrece `start`; el selector muestra **Evento manual**.
+
 ## 0.5.56
 
 - **Editing Toolbar como dependencia (P70).** Editing Toolbar (`PKM-er/obsidian-editing-toolbar`) aparece en Integraciones como dependencia y se instala/habilita con el consentimiento. Se retira la barra propia de Composio, su ajuste y los comandos de formato; el target de inserción y los comandos `insert-frame*` se conservan. Composio inyecta un submenú **Composio** en la barra de Editing Toolbar con el comando genérico y los 9 tipos, y lo retira al desactivar el plugin o el consentimiento.

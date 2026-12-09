@@ -11,6 +11,8 @@ export type Panel = {
   type: "view";
   canvas?: string;
   workflow?: string;
+  /** Identificador del nodo event; `start` se acepta como alias legado. */
+  event?: string;
   start?: string;
   output?: string;
   base?: string;
@@ -25,7 +27,8 @@ export function parseCard(source: string): WorkflowNode | Panel {
   const workflow = workflowId(data.workflow);
   const canvas = optionalText(data.canvas);
   const start = optionalText(data.start);
-  if (!workflow && (!canvas || !isWorkflowSourcePath(canvas) || !start)) {
+  const event = optionalText(data.event) ?? start;
+  if (!workflow && (!canvas || !isWorkflowSourcePath(canvas) || !event)) {
     throw new Error(t("wfe.viewNeedsId"));
   }
   if (workflow && canvas) throw new Error(t("wfe.viewWorkflowOrCanvas"));
@@ -40,7 +43,7 @@ export function parseCard(source: string): WorkflowNode | Panel {
     throw new Error(t("wfe.viewPublish"));
   }
   return {
-    type: "view", canvas, workflow, start, base, output: optionalText(data.output), label: optionalText(data.label),
+    type: "view", canvas, workflow, event, start, base, output: optionalText(data.output), label: optionalText(data.label),
     with: isRecord(data.with) ? data.with : undefined,
     publish: data.publish === true ? true : undefined,
   };

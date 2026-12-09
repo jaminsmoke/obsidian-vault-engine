@@ -1,11 +1,12 @@
 ---
-estado: Por hacer
+estado: Hecho
 prioridad: Alta
 area: Workflows
 tipo: Mejora
 esfuerzo: L
 orden: 520
 creado: 2026-12-09
+cerrado: 2026-12-09
 depende_de:
   - "[[Revisar eventos y triggers de workflows]]"
 propuesta: P72
@@ -53,31 +54,31 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Un workflow con `type: start` sigue ejecutándose igual.
-> - [ ] Un workflow nuevo con `type: event` + `event: manual` ejecuta y muestra el botón.
-> - [ ] El motor y el controlador aceptan el evento elegido, no un `start` fijo.
-> - [ ] El snapshot distingue eventos del mismo workflow.
-> - [ ] El locator encuentra eventos manuales y legados.
-> - [ ] Hay tests de parser, motor, controlador/locator y migración.
-> - [ ] `bun test`, `bun run build` y `bun run lint` pasan.
+> - [x] Un workflow con `type: start` sigue ejecutándose igual.
+> - [x] Un workflow nuevo con `type: event` + `event: manual` ejecuta y muestra el botón.
+> - [x] El motor y el controlador aceptan el evento elegido, no un `start` fijo.
+> - [x] El snapshot distingue eventos del mismo workflow.
+> - [x] El locator encuentra eventos manuales y legados.
+> - [x] Hay tests de parser, motor, controlador/locator y migración.
+> - [x] `bun test`, `bun run build` y `bun run lint` pasan.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [ ] Añadir `EventNode` y el subtipo `manual` a los tipos.
-> - [ ] Parsear `event` y normalizar `start` a manual.
-> - [ ] Cambiar el motor a `runEvent` y el caso `event`.
-> - [ ] Cambiar controlador, snapshot y locator.
-> - [ ] Ajustar Base/publicación al evento elegido.
-> - [ ] Tests de compatibilidad y múltiples eventos.
+> - [x] Añadir `EventNode` y el subtipo `manual` a los tipos.
+> - [x] Parsear `event` y normalizar `start` a manual.
+> - [x] Cambiar el motor a `runEvent` y el caso `event`.
+> - [x] Cambiar controlador, snapshot y locator.
+> - [x] Ajustar Base/publicación al evento elegido.
+> - [x] Tests de compatibilidad y múltiples eventos.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] El workflow antiguo de GitHub sigue funcionando.
-> - [ ] Un workflow con dos eventos manuales no se pisa.
-> - [ ] Build, lint y tests en verde.
-> - [ ] Release 0.6.0 publicada.
+> - [x] El workflow antiguo de GitHub sigue funcionando.
+> - [x] Un workflow con dos eventos manuales no se pisa.
+> - [x] Build, lint y tests en verde.
+> - [x] Release 0.6.0 publicada.
 
 ## Documentación / Enlaces
 
@@ -89,5 +90,11 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Rellenar al terminar
-> <!-- Rellenar al terminar. Dejar vacío mientras esté pendiente. -->
+> [!example]- Cierre 2026-12-09 — 0.6.0
+> **Núcleo.** `EventNode` (`type: event`, `event: manual`) sustituye a `StartNode`. El parser acepta `type: start` y lo normaliza a evento manual con `legacyStart`. Motor y controlador usan `runEvent`; `runKey` incluye `path#event` y el snapshot guarda el último por ruta para el inspector.
+>
+> **Locator y work pages.** `WorkflowTarget` usa `event`; `WorkpageWorkflowRef` y `Panel` aceptan `event` con alias `start`.
+>
+> **Prueba real.** Workflow temporal con `type: start` ejecutado correctamente; migrado desde el inspector a `type: event` + `event: manual` conservando label/value; segunda ejecución `done`.
+>
+> **Verificación global.** 653 pass, 0 fail, 2 271 expectativas, 79 archivos. Build y lint en verde. `main.js` 499.7 kb.

@@ -54,12 +54,12 @@ function items(data: unknown[]): Value {
 }
 
 export async function runWorkflow(
-  graph: WorkflowGraph, startId: string, runtime: WorkflowRuntime,
+  graph: WorkflowGraph, eventId: string, runtime: WorkflowRuntime,
   params?: Record<string, unknown>,
 ): Promise<Map<string, WorkflowResult>> {
-  const start = graph.nodes.get(startId);
-  if (start?.type !== "start") throw new Error(t("wfe.noStartNode", { id: startId }));
-  const inputs = resolveInputs(start, params);
+  const event = graph.nodes.get(eventId);
+  if (event?.type !== "event") throw new Error(t("wfe.noEventNode", { id: eventId }));
+  const inputs = resolveInputs(event, params);
   const ran = new Set<string>();
   const results = new Map<string, WorkflowResult>();
   const clock = runtime.now ?? Date.now;
@@ -145,7 +145,7 @@ export async function runWorkflow(
     };
     try {
       switch (node.type) {
-        case "start":
+        case "event":
           outputs.next = value(node.value);
           break;
         case "tool": {
@@ -243,7 +243,7 @@ export async function runWorkflow(
     }
   }
 
-  await visit(startId, value(undefined));
+  await visit(eventId, value(undefined));
   for (const id of graph.nodes.keys()) {
     if (!ran.has(id)) runtime.update(id, { status: "skipped" });
   }

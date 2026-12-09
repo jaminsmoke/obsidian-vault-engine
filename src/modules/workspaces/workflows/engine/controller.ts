@@ -52,13 +52,22 @@ type Snapshot = {
 
 export class WorkflowController {
   private readonly snapshots = new Map<string, Snapshot>();
+  private readonly latest = new Map<string, Snapshot>();
   private readonly listeners = new Set<() => void>();
   private readonly activePaths = new Set<string>();
 
   constructor(private readonly plugin: ComposioToolsPlugin) {}
 
-  snapshot(path: string | undefined, params?: Record<string, unknown>): Snapshot | undefined {
-    const snapshot = path ? this.snapshots.get(runKey(path, params)) : undefined;
+  snapshot(
+    path: string | undefined,
+    event?: string,
+    params?: Record<string, unknown>,
+  ): Snapshot | undefined {
+    const snapshot = path
+      ? event
+        ? this.snapshots.get(runKey(path, event, params))
+        : this.latest.get(path)
+      : undefined;
     return snapshot?.scope === this.plugin.client.accountScope ? snapshot : undefined;
   }
 
@@ -67,9 +76,9 @@ export class WorkflowController {
     return () => this.listeners.delete(listener);
   }
 
-  locate(workflow: string, start?: string): Promise<WorkflowTarget> {
+  locate(workflow: string, event?: string): Promise<WorkflowTarget> {
     return locateWorkflow(
-      this.plugin.app.vault, workflow, start, canUseWorkspaces(this.plugin.settings),
+      this.plugin.app.vault, workflow, event, canUseWorkspaces(this.plugin.settings),
     );
   }
 
@@ -77,11 +86,14 @@ export class WorkflowController {
     for (const [path, snapshot] of this.snapshots) {
       if (snapshot.scope !== this.plugin.client.accountScope) this.snapshots.delete(path);
     }
+    for (const [path, snapshot] of this.latest) {
+      if (snapshot.scope !== this.plugin.client.accountScope) this.latest.delete(path);
+    }
     this.notify();
   }
 
-  async run(path: string, startId: string, options: RunOptions = {}): Promise<void> {
-    const key = runKey(path, options.params);
+  async run(path: string, eventId: string, options: RunOptions = {}): Promise<void> {
+    const key = runKey(path, eventId, options.params);
     if (this.activePaths.has(key)) return;
     this.activePaths.add(key);
     const client = this.plugin.client;
@@ -89,6 +101,7 @@ export class WorkflowController {
       scope: client.accountScope, status: "running", nodes: new Map(), outputs: new Map(),
     };
     this.snapshots.set(key, snapshot);
+    this.latest.set(path, snapshot);
     this.notify();
     const assertScope = () => {
       if (snapshot.scope !== client.accountScope) throw new Error(t("wfe.accountChanged"));
@@ -107,23 +120,23 @@ export class WorkflowController {
     };
     try {
       const graph = await this.readGraph(path, options.view);
-      const start = graph.nodes.get(startId);
-      if (start?.type !== "start") throw new Error(t("wfe.noStartNode", { id: startId }));
-      execution.stack = [{ key: `${path}#${startId}`, name: start.workflow ?? path }];
-      const results = await this.runGraph(graph, startId, options.params, execution);
+      const event = graph.nodes.get(eventId);
+      if (event?.type !== "event") throw new Error(t("wfe.noEventNode", { id: eventId }));
+      execution.stack = [{ key: `${path}#${eventId}`, name: event.workflow ?? path }];
+      const results = await this.runGraph(graph, eventId, options.params, execution);
       assertScope();
       const bases = [...results.values()].filter((result) => result.node.base);
       if (bases.length > 1) throw new Error(t("wfe.oneBase"));
-      const publish = options.publish === true || usesOnlyDefaults(start, options.params);
+      const publish = options.publish === true || usesOnlyDefaults(event, options.params);
       if (bases.length === 1 && publish) {
         if (!canUseWorkspaces(this.plugin.settings)) {
           throw new Error(t("wfe.workspacesOff"));
         }
         const file = this.plugin.app.vault.getFileByPath(path);
         if (!file) throw new Error(t("wfe.canvasNotFound"));
-        if (!start.workflow) throw new Error(t("wfe.needWorkflowId"));
+        if (!event.workflow) throw new Error(t("wfe.needWorkflowId"));
         const publishedAt = new Date().toISOString();
-        await publishBaseRows(this.plugin.app, file, projectBaseRows(start.workflow, bases[0], publishedAt), assertScope);
+        await publishBaseRows(this.plugin.app, file, projectBaseRows(event.workflow, bases[0], publishedAt), assertScope);
         snapshot.publishedAt = publishedAt;
       }
       snapshot.outputs = results;
@@ -204,7 +217,7 @@ export class WorkflowController {
     const target = await locateWorkflow(
       this.plugin.app.vault, workflow, undefined, canUseWorkspaces(this.plugin.settings),
     );
-    const stack = enterCall(execution.stack, { key: `${target.path}#${target.start}`, name: workflow });
+    const stack = enterCall(execution.stack, { key: `${target.path}#${target.event}`, name: workflow });
     const graph = await this.readGraph(target.path);
     execution.assertScope();
     // Un flujo llamado no publica Base; su traza sí se guarda para el inspector.
@@ -224,7 +237,7 @@ export class WorkflowController {
       }),
     });
     try {
-      const results = await this.runGraph(graph, target.start, params, {
+      const results = await this.runGraph(graph, target.event, params, {
         ...execution, stack, update: (id, state) => { states.set(id, state); },
       });
       return { results, trace: describe() };

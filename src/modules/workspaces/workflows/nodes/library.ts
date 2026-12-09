@@ -21,9 +21,9 @@ export const nodeFamilies: Record<NodeFamily, { label: string; color: string }> 
 };
 
 export const nodeLibrary: Record<NodeKind, NodeDefinition> = {
-  start: {
-    type: "start", get title() { return t("wf.node.start.title"); }, family: "event", icon: "zap", prefix: "inicio",
-    get help() { return t("wf.node.start.help"); }, size: { width: 280, height: 190 },
+  event: {
+    type: "event", get title() { return t("wf.node.event.title"); }, family: "event", icon: "zap", prefix: "evento",
+    get help() { return t("wf.node.event.help"); }, size: { width: 280, height: 190 },
   },
   tool: {
     type: "tool", get title() { return t("wf.node.tool.title"); }, family: "tool", icon: "plug", prefix: "herramienta",
@@ -71,6 +71,7 @@ export function createNodeText(
   type: NodeKind, id: string, tool?: { slug: string; name: string }, workflow?: string,
 ): string {
   const body = [`type: ${type}`, `id: ${id}`];
+  if (type === "event") body.push("event: manual");
   if (type === "call") {
     if (!workflow) throw new Error(t("wf.chooseWorkflow"));
     body.push(`workflow: ${workflow}`, "with: {}");

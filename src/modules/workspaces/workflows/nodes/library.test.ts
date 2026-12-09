@@ -16,7 +16,8 @@ test("cada opción del catálogo crea una tarjeta que el motor reconoce", () => 
   });
   const graph = readWorkflowGraph({ nodes, edges: [] }, Bun.YAML.parse);
   expect([...graph.nodes.values()].map((node) => node.type))
-    .toEqual(["start", "tool", "dataview", "templater", "for", "if", "call", "print", "return"]);
+    .toEqual(["event", "tool", "dataview", "templater", "for", "if", "call", "print", "return"]);
+  expect(graph.nodes.get("evento")).toMatchObject({ event: "manual" });
   expect(graph.nodes.get("herramienta")).toMatchObject({ label: "Leer: perfil", tool: "GITHUB_GET_PROFILE", args: {} });
   expect(graph.nodes.get("consulta")).toMatchObject({ query: "LIST" });
   expect(graph.nodes.get("plantilla")).toMatchObject({ template: "Plantillas/Nota.md" });
@@ -32,13 +33,13 @@ test("cada opción del catálogo crea una tarjeta que el motor reconoce", () => 
 
 test("añadir nodos evita IDs existentes incluso cuando el Canvas tiene borradores", () => {
   const nodes = [
-    { type: "text", text: createNodeText("start", "inicio") },
+    { type: "text", text: createNodeText("event", "inicio") },
     { type: "text", text: "\n```composio-workflow\nid: \"inicio-2\"\ntype: start\n```" },
     { type: "text", text: "```composio-workflow\nid: [\n```" },
     { type: "text", text: "Nota con la palabra inicio-3" },
   ];
   const taken = existingNodeIds({ nodes }, Bun.YAML.parse);
-  expect(nextNodeId("start", taken)).toBe("inicio-3");
+  expect(nextNodeId("event", taken)).toBe("evento");
   expect(nextNodeId("print", taken)).toBe("resultado");
   expect(nextNodeId("call", taken)).toBe("llamar");
 });

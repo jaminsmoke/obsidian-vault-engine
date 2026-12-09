@@ -70,7 +70,7 @@ export function readWorkflowGraph(canvas: unknown, parseYaml: (source: string) =
     const to = byCard.get(edge.toNode);
     if (!from && !to) continue;
     if (!from || !to) throw new Error(t("wfe.edgeNoNode"));
-    if (from.type === "print" || to.type === "start") {
+    if (from.type === "print" || to.type === "event") {
       throw new Error(t("wfe.invalidConnection", { from: from.id, to: to.id }));
     }
     if (incoming.has(to.id)) throw new Error(t("wfe.nodeHasInput", { id: to.id }));

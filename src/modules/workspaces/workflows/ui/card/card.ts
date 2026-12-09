@@ -64,10 +64,13 @@ export class WorkflowCard extends MarkdownRenderChild {
     this.panelError = undefined;
     this.render();
     try {
-      if (panel.workflow) this.panelTarget = await this.plugin.workflows.locate(panel.workflow, panel.start);
-      else if (panel.canvas && panel.start) this.panelTarget = { path: panel.canvas, start: panel.start };
+      if (panel.workflow) this.panelTarget = await this.plugin.workflows.locate(panel.workflow, panel.event ?? panel.start);
+      else {
+        const event = panel.event ?? panel.start;
+        if (panel.canvas && event) this.panelTarget = { path: panel.canvas, event };
+      }
       if (execute && this.panelTarget) {
-        await this.plugin.workflows.run(this.panelTarget.path, this.panelTarget.start, {
+        await this.plugin.workflows.run(this.panelTarget.path, this.panelTarget.event, {
           params: panel.with, publish: panel.publish, origin: this.ctx.sourcePath,
         });
       }
@@ -85,10 +88,14 @@ export class WorkflowCard extends MarkdownRenderChild {
     if (!config) return;
     const store = this.plugin.workflows;
     const path = this.path();
-    const snapshot = store.snapshot(path, config.type === "view" ? config.with : undefined);
+    const panel = config.type === "view";
+    const snapshot = store.snapshot(
+      path,
+      config.type === "view" ? (config.event ?? config.start) : config.id,
+      config.type === "view" ? config.with : undefined,
+    );
     const controls = this.controls ?? this.containerEl;
     controls.empty();
-    const panel = config.type === "view";
     const root = controls.createDiv({
       cls: "composio-workflow-card",
       attr: { "data-kind": config.type, "data-family": panel ? "output" : nodeLibrary[config.type].family },
@@ -99,7 +106,7 @@ export class WorkflowCard extends MarkdownRenderChild {
       renderNodeHeading(root, config);
       renderNodePorts(root, config);
     }
-    if (config.type === "start" || panel) {
+    if (config.type === "event" || panel) {
       const button = root.createEl("button", {
         text: snapshot?.status === "running" ? t("detail.running") : t("wf.card.run"),
         cls: "mod-cta",

@@ -6,11 +6,15 @@ export type WorkflowInput =
   | { type: "text"; default?: string; options?: string[] }
   | { type: "number"; default?: number; min?: number; max?: number }
   | { type: "boolean"; default?: boolean };
-export type StartNode = NamedNode & {
-  type: "start";
+export type EventKind = "manual";
+export type EventNode = NamedNode & {
+  type: "event";
+  event: EventKind;
   value?: unknown;
   workflow?: string;
   inputs?: Record<string, WorkflowInput>;
+  /** El YAML venía de `type: start`; la tarjeta puede ofrecer migración. */
+  legacyStart?: boolean;
 };
 export type ToolNode = NamedNode & {
   type: "tool";
@@ -55,7 +59,7 @@ export type CallNode = NamedNode & {
   output?: string;
 };
 export type WorkflowNode =
-  | StartNode
+  | EventNode
   | ToolNode
   | DataviewNode
   | TemplaterNode

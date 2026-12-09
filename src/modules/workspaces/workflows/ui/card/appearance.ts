@@ -17,7 +17,7 @@ export function renderNodeHeading(root: HTMLElement, node: WorkflowNode): void {
 
 export function renderNodePorts(root: HTMLElement, node: WorkflowNode): void {
   const ports = root.createDiv({ cls: "composio-workflow-ports", attr: { role: "group", "aria-label": t("wf.portsLabel") } });
-  if (node.type !== "start") ports.createSpan({ cls: "composio-workflow-port", text: t("wf.portIn") });
+  if (node.type !== "event") ports.createSpan({ cls: "composio-workflow-port", text: t("wf.portIn") });
   if (node.type === "if") {
     ports.createSpan({ cls: "composio-workflow-port is-yes", text: t("block.yes"), attr: { "aria-label": t("wf.portYesLabel") } });
     ports.createSpan({ cls: "composio-workflow-port is-no", text: t("block.no"), attr: { "aria-label": t("wf.portNoLabel") } });
@@ -28,6 +28,10 @@ export function renderNodePorts(root: HTMLElement, node: WorkflowNode): void {
 
 export function nodeDetail(node: WorkflowNode): string | undefined {
   switch (node.type) {
+    case "event": {
+      if (node.legacyStart) return t("wf.event.legacy");
+      return node.workflow ?? (asText(node.value) || undefined);
+    }
     case "tool": return node.account ? `${node.tool} · ${node.account}` : node.tool;
     case "call": return node.output ? `${node.workflow} · ${node.output}` : node.workflow;
     case "dataview": {

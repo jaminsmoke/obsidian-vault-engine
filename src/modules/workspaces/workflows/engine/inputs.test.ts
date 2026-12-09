@@ -142,7 +142,7 @@ describe("parámetros de workflow", () => {
       const start = parseWorkflowNode(Bun.YAML.parse(
         ["type: start", "id: inicio", "inputs:", "  dias:", "    type: number", "    min: 0"].join("\n"),
       ));
-      if (start.type !== "start") throw new Error("Expected a start node.");
+      if (start.type !== "event") throw new Error("Expected an event node.");
       expect(() => resolveInputs(start, { dias: "60" })).toThrow("Parameter `dias` must be a number.");
       expect(() => resolveInputs(start, { dias: -1 })).toThrow("greater than or equal to 0");
     });
@@ -150,13 +150,13 @@ describe("parámetros de workflow", () => {
 
   test("las claves de ejecución separan paneles y los valores predeterminados publican", () => {
     const start = parseWorkflowNode(Bun.YAML.parse(["type: start", "id: inicio", ...dias].join("\n")));
-    if (start.type !== "start") throw new Error("Se esperaba un nodo de inicio.");
+    if (start.type !== "event") throw new Error("Se esperaba un nodo de evento.");
     expect(resolveInputs(start)).toEqual({ dias: 30 });
     expect(usesOnlyDefaults(start)).toBe(true);
     expect(usesOnlyDefaults(start, { dias: 30 })).toBe(true);
     expect(usesOnlyDefaults(start, { dias: 60 })).toBe(false);
-    expect(runKey("a.canvas")).toBe("a.canvas");
-    expect(runKey("a.canvas", { b: 2, a: 1 })).toBe('a.canvas?[["a",1],["b",2]]');
+    expect(runKey("a.canvas", "inicio")).toBe("a.canvas#inicio");
+    expect(runKey("a.canvas", "inicio", { b: 2, a: 1 })).toBe('a.canvas#inicio?[["a",1],["b",2]]');
   });
 
   test("el Canvas de repositorios acepta un umbral distinto al predeterminado", async () => {

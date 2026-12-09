@@ -8,7 +8,7 @@ Cada familia se distingue por su color, icono y nombre. Las tarjetas muestran **
 
 | Nodo | Qué hace |
 | --- | --- |
-| `start` | Muestra el botón de ejecución manual. Admite un `value` inicial opcional y `inputs` con los parámetros del workflow. |
+| `event` | Inicia el workflow. `event: manual` muestra el botón de ejecución; admite `value` inicial e `inputs`. El antiguo `type: start` se lee como evento manual. |
 | `tool` | Ejecuta una herramienta con una etiqueta explícita de lectura. Usa `tool`, `args` y, si hay varias cuentas, `account` con el alias o ID de la elegida. |
 | `dataview` | Consulta notas de la bóveda con una consulta DQL `LIST`, `TABLE` o `TASK`. Usa `query` y un `limit` opcional (100 por defecto, hasta 2000). |
 | `templater` | Crea una nota desde una plantilla de Templater. Usa `template`, `folder` y `name` opcionales; `open` abre la nota (false por defecto). |
@@ -18,15 +18,28 @@ Cada familia se distingue por su color, icono y nombre. Las tarjetas muestran **
 | `print` | Muestra la salida. `format: auto` elige texto, JSON o lista según el dato. También admite `text`, `json`, `list` y `table`. |
 | `return` | Declara una salida con `name` y pasa los mismos datos al siguiente nodo. Con `base`, publica una lista de filas y asigna cada propiedad de la Base a un campo de la lista. |
 
-Un workflow puede declarar `inputs` en el nodo de inicio, con `type` (`text`, `number` o `boolean`), `default` y, según el tipo, `min`/`max` u `options`. Escribe `{{input.dias}}` como valor completo de un argumento o en el `value` de un `if`; el motor valida nombres, tipos, rangos y opciones antes de la primera consulta, con un mensaje que nombra el parámetro. Sin `inputs`, el workflow se ejecuta igual que antes.
+El nodo `event` inicia el workflow y es el único que muestra el botón de ejecución. En esta versión el subtipo es `manual`:
+
+```yaml
+type: event
+id: inicio
+event: manual
+workflow: mi.workflow
+value: ...
+inputs: ...
+```
+
+El `type: start` antiguo se sigue leyendo como evento manual. El inspector lo marca como **Formato antiguo** y ofrece **Migrar a evento**, que reescribe solo la tarjeta. `page-open` y `custom` llegarán en las siguientes fichas.
+
+Un workflow puede declarar `inputs` en el nodo de evento, con `type` (`text`, `number` o `boolean`), `default` y, según el tipo, `min`/`max` u `options`. Escribe `{{input.dias}}` como valor completo de un argumento o en el `value` de un `if`; el motor valida nombres, tipos, rangos y opciones antes de la primera consulta, con un mensaje que nombra el parámetro. Sin `inputs`, el workflow se ejecuta igual que antes.
 
 En un nodo `tool`, escribe `"{{item.id}}"` como valor completo de un argumento para tomar el ID del elemento actual. Para APIs con `page` y `per_page`, `paginate` acepta `path`, `pageSize` (hasta 100) y `maxPages` (hasta 20). Si se llega al límite con una página llena, se muestra un error para evitar un resultado incompleto.
 
 El nodo `dataview` usa el plugin **Dataview** para leer la bóveda: `query` es una consulta DQL (`LIST FROM #libro`, `TABLE file.mtime FROM "Notas"`, `TASK FROM "Diario"`, etc.) y `limit` recorta las filas (100 por defecto, máximo 2000). Una consulta `TABLE` produce filas con las cabeceras como claves (incluida la columna de archivo); una `LIST`, filas `{ value }`; una `TASK`, filas con `text`, `completed`, `path`, `line`, `tags`, `due` y `link` (las subtareas no se expanden: cada fila es una tarea de primer nivel). Los enlaces y fechas se entregan como texto para que `print`, `if` y `return` los usen sin conversiones. Antes hay que permitir Dataview en Ajustes → Integraciones; sin permiso o sin el plugin, solo falla ese nodo con un mensaje claro.
 
-`query` acepta `{{input.nombre}}` dentro del texto; los parámetros se validan en el nodo de inicio antes de ejecutar. Por ejemplo, con `inputs: { carpeta: { type: text } }`, `TABLE file.mtime FROM "{{input.carpeta}}"` consulta la carpeta recibida. `origin` es opcional y fija la nota que Dataview usa para `this` y las rutas relativas: acepta una ruta, un wikilink o `{{input.nombre}}`. Sin `origin`, se usa la nota que lanza el panel y, si no hay, el propio `.workflow`. No se admite `{{item.*}}` en `query`: una consulta devuelve varias filas y el significado no sería único.
+`query` acepta `{{input.nombre}}` dentro del texto; los parámetros se validan en el nodo de evento antes de ejecutar. Por ejemplo, con `inputs: { carpeta: { type: text } }`, `TABLE file.mtime FROM "{{input.carpeta}}"` consulta la carpeta recibida. `origin` es opcional y fija la nota que Dataview usa para `this` y las rutas relativas: acepta una ruta, un wikilink o `{{input.nombre}}`. Sin `origin`, se usa la nota que lanza el panel y, si no hay, el propio `.workflow`. No se admite `{{item.*}}` en `query`: una consulta devuelve varias filas y el significado no sería único.
 
-El inspector del nodo deja editar `query`, `limit` y `origin` y guarda el cambio en la tarjeta, con la misma validación que usa el motor al leer el Canvas. El botón **Probar consulta** ejecuta la DQL actual con los valores predeterminados del nodo de inicio y muestra una vista previa sin lanzar el workflow.
+El inspector del nodo deja editar `query`, `limit` y `origin` y guarda el cambio en la tarjeta, con la misma validación que usa el motor al leer el Canvas. El botón **Probar consulta** ejecuta la DQL actual con los valores predeterminados del nodo de evento y muestra una vista previa sin lanzar el workflow.
 
 Ejemplo real: [Cobertura de herramientas](../ComposioPluginVault/Workspaces/Dataview/Cobertura%20de%20herramientas/Cobertura%20de%20herramientas.workpage) agrupa las fichas del catálogo por toolkit con `GROUP BY` y muestra el resultado en una work page. Las salidas con varias filas de registros se pintan como tabla; los arrays de escalares, como lista.
 
@@ -57,9 +70,9 @@ En un nodo `if`, el panel deja editar `path`, `op` y `value` y guardar el cambio
 
 Los paquetes viven bajo `Workspaces/`: cada **workspace** es una carpeta con `workspace.json` (plano o dentro de una *family*). En Ajustes, *Usar Workspaces* (con Project API key) activa la raíz; al desactivar se deja la carpeta intacta y deja de usarse. En el explorador verás las etiquetas `workspaces` / `family` / `workspace` y un «+» en la raíz (family o workspace), en cada family y en cada workspace (chooser: workflow o work page mínima; sin Base automática). El mínimo de un paquete es el manifiesto más un `.workflow`. Ejemplo canónico: [Repositories List](../ComposioPluginVault/Workspaces/GitHub/Repositories%20List/Flujo.workflow) (lista repos de GitHub y los muestra en su work page). Ahí pueden ir también work page y una Base `.base` nativa cuando haga falta persistir resultados.
 
-La **work page** pide datos por **salida nombrada** del workflow (nodo `return`, p. ej. `repositorios`). El nodo `print` solo sirve para inspeccionar en el Canvas; no es el puente hacia la página. Declara un identificador estable con `workflow` en el nodo de inicio. El plugin genera las filas técnicas en `_datos/` y las excluye de Git en esta bóveda. Sin `workspace.json`, el plugin no trata la carpeta como workspace. Comandos: **Crear workspace…**, **Crear family de workspace…**, **Crear workflow…** / **Crear work page en el workspace activo…**.
+La **work page** pide datos por **salida nombrada** del workflow (nodo `return`, p. ej. `repositorios`). El nodo `print` solo sirve para inspeccionar en el Canvas; no es el puente hacia la página. Declara un identificador estable con `workflow` en el nodo de evento. El plugin genera las filas técnicas en `_datos/` y las excluye de Git en esta bóveda. Sin `workspace.json`, el plugin no trata la carpeta como workspace. Comandos: **Crear workspace…**, **Crear family de workspace…**, **Crear workflow…** / **Crear work page en el workspace activo…**.
 
-Los paneles viven en `Paneles/`. Un bloque `type: view` usa el identificador `workflow` para ejecutar desde cualquier nota y puede mostrar una salida nombrada con `output`. También acepta `with: { dias: 60 }` para pasar parámetros, y cada conjunto de valores guarda su propia ejecución en memoria. La Base solo la publica la ejecución que usa los valores predeterminados; añade `publish: true` al bloque para publicar desde un panel con parámetros. Si quieres filtros y vistas nativas, indica por ejemplo `base: "Resultados.base#Repositorios"`. El bloque incrusta la Base del paquete y actualiza la vista al publicar. Las referencias antiguas por `canvas` y `start` siguen disponibles. Las salidas estructuradas de la ejecución viven en memoria y la proyección tabular queda guardada en la bóveda.
+Los paneles viven en `Paneles/`. Un bloque `type: view` usa el identificador `workflow` para ejecutar desde cualquier nota y puede mostrar una salida nombrada con `output`. También acepta `with: { dias: 60 }` para pasar parámetros, y cada conjunto de valores guarda su propia ejecución en memoria. La Base solo la publica la ejecución que usa los valores predeterminados; añade `publish: true` al bloque para publicar desde un panel con parámetros. Si quieres filtros y vistas nativas, indica por ejemplo `base: "Resultados.base#Repositorios"`. El bloque incrusta la Base del paquete y actualiza la vista al publicar. Las referencias antiguas por `canvas` y `start` siguen disponibles; el campo nuevo es `event`. Las salidas estructuradas de la ejecución viven en memoria y la proyección tabular queda guardada en la bóveda.
 
 Esta primera versión admite una entrada por nodo, varias salidas y hasta 50 consultas por ejecución, contando las de los workflows llamados. Una llamada encadena hasta 3 workflows y las llamadas circulares se rechazan antes de la primera consulta, con el camino completo en el mensaje («Llamada circular: a → b → a»). Usa `for` para recorrer datos y conserva el grafo sin ciclos.
 

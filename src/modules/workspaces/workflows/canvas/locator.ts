@@ -6,7 +6,7 @@ import { workflowSource } from "./graph";
 import { WORKSPACES_ROOT, workspaceFolderForFile } from "../../packages/manifest/format";
 import { workspaceCheck } from "../../packages/manifest/package";
 
-export type WorkflowTarget = { path: string; start: string };
+export type WorkflowTarget = { path: string; event: string };
 export type WorkflowEntry = WorkflowTarget & { workflow: string };
 
 async function scan(vault: Vault, enabled: boolean): Promise<WorkflowEntry[]> {
@@ -34,9 +34,10 @@ async function scan(vault: Vault, enabled: boolean): Promise<WorkflowEntry[]> {
       try {
         const source = workflowSource(card.text);
         const config: unknown = source === undefined ? undefined : parseYaml(source);
-        if (isRecord(config) && config.type === "start" && typeof config.workflow === "string"
-          && config.workflow.trim() && typeof config.id === "string" && config.id.trim()) {
-          entries.push({ workflow: config.workflow.trim(), start: config.id.trim(), path: file.path });
+        if (isRecord(config) && (config.type === "event" || config.type === "start")
+          && typeof config.workflow === "string" && config.workflow.trim()
+          && typeof config.id === "string" && config.id.trim()) {
+          entries.push({ workflow: config.workflow.trim(), event: config.id.trim(), path: file.path });
         }
       } catch {
         // El motor valida la definición completa del Canvas al ejecutarlo.
@@ -55,17 +56,17 @@ export async function listWorkflows(vault: Vault, enabled = true): Promise<Workf
 }
 
 export async function locateWorkflow(
-  vault: Vault, id: string, start?: string, enabled = true,
+  vault: Vault, id: string, event?: string, enabled = true,
 ): Promise<WorkflowTarget> {
   const matches = (await scan(vault, enabled)).filter((entry) => entry.workflow === id);
   const paths = new Set(matches.map((item) => item.path));
   if (paths.size > 1) throw new Error(t("wfe.manyFiles", { id }));
-  const candidates = start ? matches.filter((item) => item.start === start) : matches;
-  if (candidates.length > 1) throw new Error(t("wfe.chooseStart", { id }));
+  const candidates = event ? matches.filter((item) => item.event === event) : matches;
+  if (candidates.length > 1) throw new Error(t("wfe.chooseEvent", { id }));
   if (!candidates.length) throw new Error(
-      start
-        ? t("wfe.workflowNotFoundStart", { id, start })
+      event
+        ? t("wfe.workflowNotFoundEvent", { id, event })
         : t("wfe.workflowNotFound", { id }),
     );
-  return { path: candidates[0].path, start: candidates[0].start };
+  return { path: candidates[0].path, event: candidates[0].event };
 }

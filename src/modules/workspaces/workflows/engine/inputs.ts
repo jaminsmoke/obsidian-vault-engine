@@ -1,5 +1,5 @@
 import { t } from "../../../../core/i18n";
-import type { StartNode, WorkflowInput } from "../nodes/types";
+import type { EventNode, WorkflowInput } from "../nodes/types";
 
 export type WorkflowInputs = Record<string, string | number | boolean>;
 
@@ -35,8 +35,8 @@ function check(name: string, spec: WorkflowInput, value: unknown): string | numb
   return value;
 }
 
-export function resolveInputs(start: StartNode, params: Record<string, unknown> = {}): WorkflowInputs {
-  const declared = start.inputs ?? {};
+export function resolveInputs(event: EventNode, params: Record<string, unknown> = {}): WorkflowInputs {
+  const declared = event.inputs ?? {};
   for (const name of Object.keys(params)) {
     if (params[name] === undefined) continue;
     if (!declared[name]) throw new Error(t("wfe.paramUndeclared", { name }));
@@ -51,19 +51,24 @@ export function resolveInputs(start: StartNode, params: Record<string, unknown> 
 }
 
 /** Verdadero cuando la ejecución no cambia ningún valor predeterminado. */
-export function usesOnlyDefaults(start: StartNode, params: Record<string, unknown> = {}): boolean {
+export function usesOnlyDefaults(event: EventNode, params: Record<string, unknown> = {}): boolean {
   try {
-    const inputs = resolveInputs(start, params);
-    return Object.entries(start.inputs ?? {}).every(([name, spec]) => inputs[name] === spec.default);
+    const inputs = resolveInputs(event, params);
+    return Object.entries(event.inputs ?? {}).every(([name, spec]) => inputs[name] === spec.default);
   } catch {
     return false;
   }
 }
 
-/** Clave estable de una ejecución: la misma ruta con los mismos parámetros. */
-export function runKey(path: string, params?: Record<string, unknown>): string {
+/** Clave estable de una ejecución: ruta, evento y parámetros. */
+export function runKey(
+  path: string,
+  event?: string,
+  params?: Record<string, unknown>,
+): string {
+  const base = event ? `${path}#${event}` : path;
   const entries = Object.entries(params ?? {})
     .filter(([, value]) => value !== undefined)
     .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
-  return entries.length ? `${path}?${JSON.stringify(entries)}` : path;
+  return entries.length ? `${base}?${JSON.stringify(entries)}` : base;
 }

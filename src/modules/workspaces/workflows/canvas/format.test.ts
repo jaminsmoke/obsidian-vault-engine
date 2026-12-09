@@ -193,7 +193,7 @@ describe("parse/serialize .workflow", () => {
     const github = load("GitHub/Repositories List/Flujo.workflow");
     const githubStart = github.nodes.get("inicio");
     const githubReturn = github.nodes.get("salida");
-    expect(githubStart?.type === "start" ? githubStart.workflow : undefined)
+    expect(githubStart?.type === "event" ? githubStart.workflow : undefined)
       .toBe("github.repositories-list");
     expect(githubReturn?.type === "return" ? githubReturn.name : undefined)
       .toBe("repositorios");
@@ -201,7 +201,7 @@ describe("parse/serialize .workflow", () => {
     const dataview = load("Dataview/Cobertura de herramientas/Flujo.workflow");
     const dataviewStart = dataview.nodes.get("inicio");
     const dataviewReturn = dataview.nodes.get("salida");
-    expect(dataviewStart?.type === "start" ? dataviewStart.workflow : undefined)
+    expect(dataviewStart?.type === "event" ? dataviewStart.workflow : undefined)
       .toBe("dataview.cobertura-herramientas");
     expect(dataviewReturn?.type === "return" ? dataviewReturn.name : undefined)
       .toBe("cobertura");
@@ -209,7 +209,7 @@ describe("parse/serialize .workflow", () => {
     const templater = load("Templater/Acta de reunión/Flujo.workflow");
     const templaterStart = templater.nodes.get("inicio");
     const templaterReturn = templater.nodes.get("salida");
-    expect(templaterStart?.type === "start" ? templaterStart.workflow : undefined)
+    expect(templaterStart?.type === "event" ? templaterStart.workflow : undefined)
       .toBe("templater.acta-reunion");
     expect(templaterReturn?.type === "return" ? templaterReturn.name : undefined)
       .toBe("acta");

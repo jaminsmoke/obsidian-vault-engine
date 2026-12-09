@@ -18,7 +18,8 @@ import { interpolateInputs } from "../../engine/values";
 import { runDataviewQuery } from "../../../../../integrations/dataview";
 import { nodeLibrary } from "../../nodes/library";
 import {
-  ifOperatorLabels, ifOperators, ifValueFromText, parseDataviewSettings, parseIfSettings, type IfOperator,
+  ifOperatorLabels, ifOperators, ifValueFromText, parseDataviewSettings, parseIfSettings, parseWorkflowNode,
+  type IfOperator,
 } from "../../nodes/parse";
 import type { WorkflowNode } from "../../nodes/types";
 import { describeNodeState, nodeDetail } from "../card/appearance";
@@ -225,10 +226,12 @@ export class WorkflowInspectorView extends ItemView {
         rows.push(["name", node.name]);
         if (node.base) rows.push(["base", Object.keys(node.base).join(", ")]);
         break;
-      case "start":
-        rows.push(["value", asText(node.value)]);
+      case "event":
+        rows.push(["event", node.event]);
         if (node.workflow) rows.push(["workflow", node.workflow]);
+        rows.push(["value", asText(node.value)]);
         if (node.inputs) rows.push(["inputs", Object.keys(node.inputs).join(", ")]);
+        if (node.legacyStart) rows.push(["formato", t("wf.event.legacy")]);
         break;
     }
     const table = box.createEl("table", { cls: "composio-workflow-inspector-table" });
@@ -239,6 +242,103 @@ export class WorkflowInspectorView extends ItemView {
     }
     if (node.type === "if") this.renderIfForm(box, node);
     if (node.type === "dataview") this.renderDataviewForm(box, node);
+    if (node.type === "event") this.renderEventForm(box, node);
+  }
+
+  private renderEventForm(parent: HTMLElement, node: WorkflowNode & { type: "event" }): void {
+    const form = parent.createDiv({ cls: "composio-workflow-inspector-form" });
+    const line = (title: string) => {
+      const row = form.createDiv({ cls: "composio-workflow-inspector-row" });
+      const name = row.createDiv({ cls: "composio-workflow-inspector-label", text: title });
+      return { row, name };
+    };
+
+    const event = line("event").row.createEl("select");
+    const manual = event.createEl("option", { text: "manual", value: "manual" });
+    manual.selected = true;
+
+    const workflow = line("workflow").row.createEl("input", {
+      type: "text",
+      placeholder: "mi.workflow",
+    });
+    workflow.value = node.workflow ?? "";
+
+    const value = line("value").row.createEl("textarea");
+    value.value = asText(node.value);
+    value.placeholder = t("wf.event.valuePlaceholder");
+    value.rows = 3;
+
+    if (node.inputs) {
+      form.createEl("p", { text: t("wf.event.inputsReadOnly"), cls: "composio-hint" });
+    }
+
+    const actions = form.createDiv({ cls: "composio-workflow-inspector-actions" });
+    if (node.legacyStart) {
+      const migrate = actions.createEl("button", { text: t("wf.event.migrate") });
+      migrate.onclick = () => {
+        void this.migrateEvent(node, migrate);
+      };
+    }
+    const save = actions.createEl("button", { text: t("wf.insp.save"), cls: "mod-cta" });
+    const status = form.createDiv({ cls: "composio-workflow-status" });
+    if (this.path && this.plugin.workflows.snapshot(this.path)?.status === "running") {
+      save.disabled = true;
+      status.setText(t("wf.insp.waitRun"));
+    }
+    save.onclick = () => {
+      void this.saveEventSettings(node, {
+        event: event.value,
+        workflow: workflow.value,
+        value: value.value,
+      }, status, save);
+    };
+  }
+
+  private async saveEventSettings(
+    node: WorkflowNode & { type: "event" },
+    fields: { event: string; workflow: string; value: string },
+    status: HTMLElement,
+    button: HTMLButtonElement,
+  ): Promise<void> {
+    const path = this.path;
+    if (!path) return;
+    button.disabled = true;
+    status.setText(t("wf.insp.saving"));
+    try {
+      const raw = fields.value.trim();
+      const patch: Record<string, unknown> = {
+        type: "event",
+        event: fields.event,
+        workflow: fields.workflow.trim() || undefined,
+        value: raw ? parseYaml(raw) : undefined,
+      };
+      parseWorkflowNode({ id: node.id, ...patch });
+      await updateCanvasNode(this.app, path, node.id, patch);
+      await this.loadGraph(path);
+      new Notice(t("wf.insp.nodeUpdated", { id: node.id }));
+      this.render();
+    } catch (error) {
+      status.setText(errorMessage(error));
+      button.disabled = false;
+    }
+  }
+
+  private async migrateEvent(
+    node: WorkflowNode & { type: "event" },
+    button: HTMLButtonElement,
+  ): Promise<void> {
+    const path = this.path;
+    if (!path) return;
+    button.disabled = true;
+    try {
+      await updateCanvasNode(this.app, path, node.id, { type: "event", event: "manual" });
+      await this.loadGraph(path);
+      new Notice(t("wf.event.migrated"));
+      this.render();
+    } catch (error) {
+      new Notice(errorMessage(error));
+      button.disabled = false;
+    }
   }
 
   private renderIfForm(parent: HTMLElement, node: WorkflowNode & { type: "if" }): void {
@@ -379,9 +479,9 @@ export class WorkflowInspectorView extends ItemView {
         origin: fields.origin.trim() || undefined,
       }, node.id);
       const start = this.graph
-        ? [...this.graph.nodes.values()].find((item) => item.type === "start")
+        ? [...this.graph.nodes.values()].find((item) => item.type === "event")
         : undefined;
-      const inputs = start?.type === "start" ? resolveInputs(start, {}) : {};
+      const inputs = start?.type === "event" ? resolveInputs(start, {}) : {};
       const query = interpolateInputs(settings.query, inputs);
       const origin = settings.origin ? interpolateInputs(settings.origin, inputs) : this.path;
       const rows = await runDataviewQuery(
