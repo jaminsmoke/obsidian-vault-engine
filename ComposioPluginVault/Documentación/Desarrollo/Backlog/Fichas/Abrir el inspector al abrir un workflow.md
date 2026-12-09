@@ -110,3 +110,5 @@ cssclasses:
 >
 > ### Fecha de cierre y versión
 > 2026-12-09 · 0.6.13
+>
+> Release: <https://github.com/jaminsmoke/obsidian-composio-tools/releases/tag/0.6.13> · workflow Release en `success`, con `main.js` (552 826 bytes), `manifest.json`, `styles.css` y `versions.json`.
