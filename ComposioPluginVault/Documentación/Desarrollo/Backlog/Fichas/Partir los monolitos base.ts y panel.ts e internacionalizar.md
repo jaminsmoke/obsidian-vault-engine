@@ -42,7 +42,7 @@ cssclasses:
 > - `main.ts` bajo el tope vía `lib/default-settings.ts`.
 >
 > ### Fase 2 — i18n ✅
-> - `src/i18n/es.ts` + `en.ts`, `t(clave, vars)`, idioma vía `getLanguage()` (respaldo `en`).
+> - `src/core/i18n/es.ts` + `en.ts`, `t(clave, vars)`, idioma vía `getLanguage()` (respaldo `en`).
 > - UI + validación del motor (`wfe.*`, `wsm.*`, `wpe.*`).
 
 ## Criterios de aceptación

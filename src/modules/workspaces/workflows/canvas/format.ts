@@ -1,5 +1,5 @@
-import { isRecord } from "../../../../lib/guards";
-import { t } from "../../../../i18n";
+import { isRecord } from "../../../../core/lib/guards";
+import { t } from "../../../../core/i18n";
 import {
   CANVAS_FILE_EXTENSION,
   WORKFLOW_FILE_EXTENSION,

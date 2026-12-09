@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { withLocale } from "../../../../i18n";
+import { withLocale } from "../../../../core/i18n";
 import { existingNodeIds, readWorkflowGraph } from "../canvas/graph";
 import { placeInCanvas } from "../canvas/placement";
 import { createNodeText, nextNodeId, nodeLibrary } from "./library";

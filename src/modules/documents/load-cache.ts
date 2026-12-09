@@ -1,5 +1,5 @@
-import type { ComposioExecutionResult, ComposioTool } from "../../api/composio";
-import type { ExecutionOrigin } from "../../lib/execution-log";
+import type { ComposioExecutionResult, ComposioTool } from "../../core/api/composio";
+import type { ExecutionOrigin } from "../../core/lib/execution-log";
 
 export type BlockCacheHost = {
   settings: { blockCacheTtl: number };

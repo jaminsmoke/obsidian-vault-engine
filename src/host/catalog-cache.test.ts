@@ -1,7 +1,7 @@
 import { describe, expect, mock, test } from "bun:test";
-import type { ComposioTool, ComposioToolkitStatus } from "../api/composio";
-import type { DiskAdapter } from "../lib/disk-cache";
-import { DISK_CACHE_TTL_MS } from "../lib/limits";
+import type { ComposioTool, ComposioToolkitStatus } from "../core/api/composio";
+import type { DiskAdapter } from "../core/lib/disk-cache";
+import { DISK_CACHE_TTL_MS } from "../core/lib/limits";
 import type ComposioToolsPlugin from "../main";
 import {
   clearCaches,

@@ -1,4 +1,4 @@
-import { clamp } from "../../../../lib/limits";
+import { clamp } from "../../../../core/lib/limits";
 
 /** Elementos visibles de una lista o timeline: límite entre 1 y 200. */
 export function collectionWindow<T>(items: T[], limit?: number): T[] {

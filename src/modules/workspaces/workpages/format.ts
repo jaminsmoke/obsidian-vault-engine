@@ -1,5 +1,5 @@
-import { isRecord, optionalText } from "../../../lib/guards";
-import { t } from "../../../i18n";
+import { isRecord, optionalText } from "../../../core/lib/guards";
+import { t } from "../../../core/i18n";
 import { isValidBaseRef } from "../workflows/shared/base-ref";
 import {
   WORKPAGE_FILE_EXTENSION,

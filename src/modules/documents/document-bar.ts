@@ -1,6 +1,6 @@
 import { MarkdownView, setIcon, type App, type WorkspaceLeaf } from "obsidian";
 import { isDocumentBarTarget } from "./document-bar-target";
-import { t, type MessageKey } from "../../i18n";
+import { t, type MessageKey } from "../../core/i18n";
 import type ComposioToolsPlugin from "../../main";
 import { promptInsertFrame } from "./insert-frame-picker";
 

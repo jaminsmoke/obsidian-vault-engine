@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { t } from "../../../../i18n";
+import { t } from "../../../../core/i18n";
 import type { ComposioFormField } from "../types";
 import { formFieldValue } from "./values";
 

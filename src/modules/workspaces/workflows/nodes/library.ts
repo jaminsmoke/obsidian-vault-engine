@@ -1,4 +1,4 @@
-import { t } from "../../../../i18n";
+import { t } from "../../../../core/i18n";
 import type { WorkflowNode } from "./types";
 
 export type NodeKind = WorkflowNode["type"];

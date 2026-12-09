@@ -1,13 +1,13 @@
 import { MarkdownView, Modal, Notice, Setting } from "obsidian";
 import type ComposioToolsPlugin from "../main";
-import { t } from "../i18n";
-import { errorMessage } from "../lib/errors";
-import { checkKeyShape } from "../lib/key-shape";
+import { t } from "../core/i18n";
+import { errorMessage } from "../core/lib/errors";
+import { checkKeyShape } from "../core/lib/key-shape";
 import {
   SCOPED_KEY_DASHBOARD_URL,
   SCOPED_KEY_DOCS_URL,
   scopedKeySettingsHint,
-} from "../lib/scoped-key";
+} from "../core/lib/scoped-key";
 
 const EXAMPLE_BLOCK = `\`\`\`composio
 type: fields

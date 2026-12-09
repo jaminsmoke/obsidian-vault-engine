@@ -1,4 +1,4 @@
-import { t } from "../../../i18n";
+import { t } from "../../../core/i18n";
 import { BaseComposioFrame } from "./base";
 
 /** Bloques de interacción `button`, `actions` y `form`. */

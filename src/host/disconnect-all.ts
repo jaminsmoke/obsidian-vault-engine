@@ -1,4 +1,4 @@
-import { DEFAULT_SETTINGS } from "../lib/default-settings";
+import { DEFAULT_SETTINGS } from "../core/lib/default-settings";
 import type ComposioToolsPlugin from "../main";
 
 /**

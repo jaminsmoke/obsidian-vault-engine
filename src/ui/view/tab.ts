@@ -3,9 +3,9 @@ import type {
   ComposioConnectedAccount,
   ComposioTool,
   ComposioToolkitStatus,
-} from "../../api/composio";
-import { t } from "../../i18n";
-import { buildCatalogIndex, type CatalogEntry } from "../../lib/catalog";
+} from "../../core/api/composio";
+import { t } from "../../core/i18n";
+import { buildCatalogIndex, type CatalogEntry } from "../../core/lib/catalog";
 import type ComposioToolsPlugin from "../../main";
 import {
   accountLabel,

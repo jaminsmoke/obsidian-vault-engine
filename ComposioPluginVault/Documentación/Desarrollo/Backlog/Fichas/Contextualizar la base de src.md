@@ -98,33 +98,33 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Existe `src/core/` con `api/`, `payload/`, `lib/` e `i18n/`.
-> - [ ] `src/plugin/` ya no existe; sus servicios viven en `src/host/`.
-> - [ ] `src/modules/` y `src/ui/` no cambian de nivel.
-> - [ ] `main.ts` y todos los imports apuntan a `core/` y `host/`.
-> - [ ] Los 72 tests y sus fixtures siguen junto a su módulo.
-> - [ ] `bun test`, `bun run build` y `bun run lint` pasan.
-> - [ ] Arquitectura, Desarrollo y Cobertura reflejan `core/` y `host/`.
-> - [ ] Sin cambios de comportamiento.
+> - [x] Existe `src/core/` con `api/`, `payload/`, `lib/` e `i18n/`.
+> - [x] `src/plugin/` ya no existe; sus servicios viven en `src/host/`.
+> - [x] `src/modules/` y `src/ui/` no cambian de nivel.
+> - [x] `main.ts` y todos los imports apuntan a `core/` y `host/`.
+> - [x] Los 72 tests y sus fixtures siguen junto a su módulo.
+> - [x] `bun test`, `bun run build` y `bun run lint` pasan.
+> - [x] Arquitectura, Desarrollo y Cobertura reflejan `core/` y `host/`.
+> - [x] Sin cambios de comportamiento.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [ ] Crear `src/core/` y mover `api`, `payload`, `lib` e `i18n`.
-> - [ ] Renombrar `plugin/` a `host/`.
-> - [ ] Recalcular imports internos y de `main.ts`.
-> - [ ] Mover tests con su módulo.
-> - [ ] Actualizar `Arquitectura.md`, `Desarrollo.md` y `Cobertura actual.md`.
-> - [ ] Verificar tests, build y lint.
-> - [ ] Abrir fase 2 solo si `core/lib` sigue sin leerse claro.
+> - [x] Crear `src/core/` y mover `api`, `payload`, `lib` e `i18n`.
+> - [x] Renombrar `plugin/` a `host/`.
+> - [x] Recalcular imports internos y de `main.ts`.
+> - [x] Mover tests con su módulo.
+> - [x] Actualizar `Arquitectura.md`, `Desarrollo.md` y `Cobertura actual.md`.
+> - [x] Verificar tests, build y lint.
+> - [x] Abrir fase 2 solo si `core/lib` sigue sin leerse claro. → Queda como ficha futura.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] `bun test` con los 582 casos actuales.
-> - [ ] Build y lint en verde.
-> - [ ] Sin imports rotos ni rutas antiguas.
-> - [ ] Cobertura y arquitectura actualizadas.
+> - [x] `bun test` con los 582 casos actuales.
+> - [x] Build y lint en verde.
+> - [x] Sin imports rotos ni rutas antiguas.
+> - [x] Cobertura y arquitectura actualizadas.
 > - [ ] Release publicada.
 
 ## Documentación / Enlaces
@@ -138,5 +138,36 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Implementación
-> <!-- Rellenar al terminar. Dejar vacío mientras esté pendiente. -->
+> [!example]- Implementación 2026-12-09 (pendiente de release)
+>
+> ### Resumen
+> La base sale de la raíz: `api`, `payload`, `lib` e `i18n` viven en `core/`; `plugin/` pasa a `host/`. Sin cambios de comportamiento.
+>
+> ### Estructura final
+>
+> ```text
+> src/
+>   core/
+>     api/ payload/ lib/ i18n/
+>   host/
+>   modules/
+>     documents/ workspaces/
+>   ui/
+>   main.ts styles.css
+> ```
+>
+> ### Movimientos
+> - `src/api`, `src/payload`, `src/lib`, `src/i18n` → `src/core/...`.
+> - `src/plugin` → `src/host`.
+> - Sin cambios en `modules/`, `ui/` ni estilos.
+>
+> ### Imports
+> - 106 archivos reescritos.
+> - `core/` conserva rutas relativas entre sus carpetas y gana un `../` solo al salir a `main`, `modules` o `ui`.
+> - El resto inserta `core/` antes de `api`, `payload`, `lib` o `i18n`.
+> - `main.ts` pasa de `./plugin/` a `./host/`.
+>
+> ### Resultado
+> - 72 archivos de test, 582 casos, 2 041 expectativas.
+> - 130 módulos; 72 con test hermano, 4 indirectos y 54 con decisión anotada.
+> - `main.js` 451.4 kb; sin cambios funcionales.

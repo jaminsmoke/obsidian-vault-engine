@@ -1,7 +1,7 @@
-import { isRecord } from "../../../../lib/guards";
-import { MAX_BASE_ROWS } from "../../../../lib/limits";
-import { getByPath } from "../../../../payload";
-import { t } from "../../../../i18n";
+import { isRecord } from "../../../../core/lib/guards";
+import { MAX_BASE_ROWS } from "../../../../core/lib/limits";
+import { getByPath } from "../../../../core/payload";
+import { t } from "../../../../core/i18n";
 import type { WorkflowResult } from "../engine/run";
 
 type Property = string | number | boolean | null;

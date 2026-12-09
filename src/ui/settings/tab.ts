@@ -3,13 +3,13 @@ import {
   Notice,
   PluginSettingTab,
 } from "obsidian";
-import { asText } from "../../payload";
-import { t } from "../../i18n";
+import { asText } from "../../core/payload";
+import { t } from "../../core/i18n";
 import {
   applyBaseUrl,
   applyControlValue,
   readControlValue,
-} from "../../lib/settings-mapping";
+} from "../../core/lib/settings-mapping";
 import { applyWorkspacesEnabled } from "../../modules/workspaces/packages/commands";
 import { refreshWorkspaceExplorer } from "../../modules/workspaces/packages/explorer";
 import { ConfirmHostModal } from "../modals";

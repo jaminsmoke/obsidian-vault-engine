@@ -1,10 +1,10 @@
 import { MarkdownView, Notice, TFile } from "obsidian";
-import type { ComposioTool } from "../../../../api/composio";
-import { t } from "../../../../i18n";
-import { errorMessage } from "../../../../lib/errors";
-import { shouldConfirmWriteAction } from "../../../../lib/safe-mode";
+import type { ComposioTool } from "../../../../core/api/composio";
+import { t } from "../../../../core/i18n";
+import { errorMessage } from "../../../../core/lib/errors";
+import { shouldConfirmWriteAction } from "../../../../core/lib/safe-mode";
 import { ConfirmActionModal } from "../../../../ui/modals";
-import { isWriteTool } from "../../../../lib/tool-kind";
+import { isWriteTool } from "../../../../core/lib/tool-kind";
 import { actionResultValue } from "../helpers";
 import {
   executionErrorMessage,

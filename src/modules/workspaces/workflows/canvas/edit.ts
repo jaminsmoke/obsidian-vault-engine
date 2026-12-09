@@ -1,5 +1,5 @@
 import { parseYaml, stringifyYaml, TextFileView, type App } from "obsidian";
-import { t } from "../../../../i18n";
+import { t } from "../../../../core/i18n";
 import { rewriteCardInJson, type Yaml } from "./rewrite";
 import { getCanvasSurface } from "./native";
 

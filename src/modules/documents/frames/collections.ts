@@ -1,5 +1,5 @@
 import { BaseComposioFrame } from "./base";
-import { t } from "../../../i18n";
+import { t } from "../../../core/i18n";
 
 /** Bloques de lectura `list` y `table`. */
 export class CollectionsFrame extends BaseComposioFrame {

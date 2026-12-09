@@ -17,7 +17,7 @@ aliases:
 
 ### SourceSide
 
-- El test de `src/lib/disk-cache.ts` es `src/lib/disk-cache.test.ts`.
+- El test de `src/core/lib/disk-cache.ts` es `src/core/lib/disk-cache.test.ts`.
 - El test de `src/modules/workspaces/workflows/engine/run.ts` es `src/modules/workspaces/workflows/engine/run.test.ts`.
 - Mismo nombre, misma carpeta, extensión `.test.ts`.
 - El test importa el módulo que representa de forma directa (`./disk-cache`, `./run`), no un barrel ni una ruta centralizada.
@@ -46,7 +46,7 @@ aliases:
 > [!warning] Exentos por ahora
 > - `src/main.ts`: ciclo de vida; se cubre con pruebas de humo en Obsidian y con los módulos extraídos.
 > - `types.ts`, barrels `index.ts`, CSS y assets: no tienen comportamiento propio.
-> - `src/ui/**`, `src/plugin/**`, `src/modules/documents/frames/render/**`, `src/modules/documents/frames/load/**`, `src/modules/documents/frames/form/**` y la mayor parte de `src/modules/documents/frames/*`: dependen de DOM u Obsidian. Se prueban a mano o se extrae la lógica pura a `lib/`/`payload/` y entonces se le añade test hermano.
+> - `src/ui/**`, `src/host/**`, `src/modules/documents/frames/render/**`, `src/modules/documents/frames/load/**`, `src/modules/documents/frames/form/**` y la mayor parte de `src/modules/documents/frames/*`: dependen de DOM u Obsidian. Se prueban a mano o se extrae la lógica pura a `lib/`/`payload/` y entonces se le añade test hermano.
 > - La lista exacta de módulos sin test hermano está en [[Documentación/Desarrollo/Arquitectura/Tests/Cobertura actual|Cobertura actual]]. Estar en esa lista no siempre es un fallo: puede ser un exento justificado.
 
 ## Fixtures

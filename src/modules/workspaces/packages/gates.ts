@@ -1,4 +1,4 @@
-import { t, type MessageKey } from "../../../i18n";
+import { t, type MessageKey } from "../../../core/i18n";
 import {
   WORKFLOW_FILE_EXTENSION,
   WORKPAGE_FILE_EXTENSION,

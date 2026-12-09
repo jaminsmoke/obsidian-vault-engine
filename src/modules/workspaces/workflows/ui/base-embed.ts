@@ -1,5 +1,5 @@
 import { Component, MarkdownRenderer, type App } from "obsidian";
-import { errorMessage } from "../../../../lib/errors";
+import { errorMessage } from "../../../../core/lib/errors";
 import { WORKSPACES_ROOT } from "../../packages/format";
 
 /** Reabre la vista nativa cuando se publica una generación de archivos nueva. */

@@ -44,7 +44,7 @@ cssclasses:
 > 1. **Formato único:** añadir a `formatScalar` lo que falte (por ejemplo `datetime`) y hacer que `render/value.ts` lo consuma; conservar el resultado visible actual.
 > 2. **Caché de bloques:** extraer en `modules/documents/` un helper `loadCachedResult(host, tool, args, { force, ttl, account, origin, notePath })` que devuelva `{ result, at, cached }`, y usarlo en `frames/load`, `frames/form` e `inline-render`.
 > 3. **Caché de catálogo:** generalizar los pares de `catalog-cache.ts` con un descriptor por caché (nombre, gzip, huella, validador) sin cambiar archivos ni formato en disco.
-> 4. **Predicados compartidos:** mover `isWriteTool` a `src/lib/tool-kind.ts` con su test; actualizar `snippet`, `ui/view`, `documents` y `maybe` `workspaces`.
+> 4. **Predicados compartidos:** mover `isWriteTool` a `src/core/lib/tool-kind.ts` con su test; actualizar `snippet`, `ui/view`, `documents` y `maybe` `workspaces`.
 > 5. **Topes:** extraer `clamp(value, min, max)` a `lib/limits.ts` solo si se usa en tres o más sitios; si no, dejar los dos actuales.
 
 ## Criterios de aceptación

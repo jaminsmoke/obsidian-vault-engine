@@ -22,7 +22,7 @@ tags:
 
 | Módulo | Test hermano |
 | --- | --- |
-| `src/api/composio.ts` | `src/api/composio.test.ts` |
+| `src/core/api/composio.ts` | `src/core/api/composio.test.ts` |
 | `src/modules/documents/frames/helpers.ts` | `src/modules/documents/frames/helpers.test.ts` |
 | `src/modules/documents/frames/form/values.ts` | `src/modules/documents/frames/form/values.test.ts` |
 | `src/modules/documents/frames/load/collection.ts` | `src/modules/documents/frames/load/collection.test.ts` |
@@ -33,42 +33,42 @@ tags:
 | `src/modules/documents/frames/render/fields.ts` | `src/modules/documents/frames/render/fields.test.ts` |
 | `src/modules/documents/frames/render/table.ts` | `src/modules/documents/frames/render/table.test.ts` |
 | `src/modules/documents/frames/render/window.ts` | `src/modules/documents/frames/render/window.test.ts` |
-| `src/i18n/index.ts` | `src/i18n/index.test.ts` |
-| `src/lib/catalog.ts` | `src/lib/catalog.test.ts` |
-| `src/lib/default-settings.ts` | `src/lib/default-settings.test.ts` |
-| `src/lib/disk-cache.ts` | `src/lib/disk-cache.test.ts` |
+| `src/core/i18n/index.ts` | `src/core/i18n/index.test.ts` |
+| `src/core/lib/catalog.ts` | `src/core/lib/catalog.test.ts` |
+| `src/core/lib/default-settings.ts` | `src/core/lib/default-settings.test.ts` |
+| `src/core/lib/disk-cache.ts` | `src/core/lib/disk-cache.test.ts` |
 | `src/modules/documents/document-bar-target.ts` | `src/modules/documents/document-bar-target.test.ts` |
 | `src/modules/documents/load-cache.ts` | `src/modules/documents/load-cache.test.ts` |
-| `src/lib/errors.ts` | `src/lib/errors.test.ts` |
-| `src/lib/execution-log.ts` | `src/lib/execution-log.test.ts` |
-| `src/lib/execution-policy.ts` | `src/lib/execution-policy.test.ts` |
-| `src/lib/guards.ts` | `src/lib/guards.test.ts` |
-| `src/lib/json.ts` | `src/lib/json.test.ts` |
-| `src/lib/key-shape.ts` | `src/lib/key-shape.test.ts` |
-| `src/lib/limits.ts` | `src/lib/limits.test.ts` |
-| `src/lib/open-external.ts` | `src/lib/open-external.test.ts` |
-| `src/lib/posix.ts` | `src/lib/posix.test.ts` |
-| `src/lib/release-notes.ts` | `src/lib/release-notes.test.ts` |
-| `src/lib/safe-mode.ts` | `src/lib/safe-mode.test.ts` |
-| `src/lib/scoped-key.ts` | `src/lib/scoped-key.test.ts` |
-| `src/lib/secrets.ts` | `src/lib/secrets.test.ts` |
-| `src/lib/secure.ts` | `src/lib/secure.test.ts` |
-| `src/lib/security-card.ts` | `src/lib/security-card.test.ts` |
-| `src/lib/settings-mapping.ts` | `src/lib/settings-mapping.test.ts` |
-| `src/lib/snippet.ts` | `src/lib/snippet.test.ts` |
-| `src/lib/tool-cache.ts` | `src/lib/tool-cache.test.ts` |
-| `src/lib/tool-groups.ts` | `src/lib/tool-groups.test.ts` |
-| `src/lib/tool-kind.ts` | `src/lib/tool-kind.test.ts` |
-| `src/lib/user-ids.ts` | `src/lib/user-ids.test.ts` |
+| `src/core/lib/errors.ts` | `src/core/lib/errors.test.ts` |
+| `src/core/lib/execution-log.ts` | `src/core/lib/execution-log.test.ts` |
+| `src/core/lib/execution-policy.ts` | `src/core/lib/execution-policy.test.ts` |
+| `src/core/lib/guards.ts` | `src/core/lib/guards.test.ts` |
+| `src/core/lib/json.ts` | `src/core/lib/json.test.ts` |
+| `src/core/lib/key-shape.ts` | `src/core/lib/key-shape.test.ts` |
+| `src/core/lib/limits.ts` | `src/core/lib/limits.test.ts` |
+| `src/core/lib/open-external.ts` | `src/core/lib/open-external.test.ts` |
+| `src/core/lib/posix.ts` | `src/core/lib/posix.test.ts` |
+| `src/core/lib/release-notes.ts` | `src/core/lib/release-notes.test.ts` |
+| `src/core/lib/safe-mode.ts` | `src/core/lib/safe-mode.test.ts` |
+| `src/core/lib/scoped-key.ts` | `src/core/lib/scoped-key.test.ts` |
+| `src/core/lib/secrets.ts` | `src/core/lib/secrets.test.ts` |
+| `src/core/lib/secure.ts` | `src/core/lib/secure.test.ts` |
+| `src/core/lib/security-card.ts` | `src/core/lib/security-card.test.ts` |
+| `src/core/lib/settings-mapping.ts` | `src/core/lib/settings-mapping.test.ts` |
+| `src/core/lib/snippet.ts` | `src/core/lib/snippet.test.ts` |
+| `src/core/lib/tool-cache.ts` | `src/core/lib/tool-cache.test.ts` |
+| `src/core/lib/tool-groups.ts` | `src/core/lib/tool-groups.test.ts` |
+| `src/core/lib/tool-kind.ts` | `src/core/lib/tool-kind.test.ts` |
+| `src/core/lib/user-ids.ts` | `src/core/lib/user-ids.test.ts` |
 | `src/ui/settings/helpers.ts` | `src/ui/settings/helpers.test.ts` |
-| `src/payload/action-value.ts` | `src/payload/action-value.test.ts` |
-| `src/payload/collection.ts` | `src/payload/collection.test.ts` |
-| `src/payload/execution.ts` | `src/payload/execution.test.ts` |
-| `src/payload/format.ts` | `src/payload/format.test.ts` |
-| `src/payload/table.ts` | `src/payload/table.test.ts` |
-| `src/plugin/catalog-cache.ts` | `src/plugin/catalog-cache.test.ts` |
-| `src/plugin/disconnect-all.ts` | `src/plugin/disconnect-all.test.ts` |
-| `src/plugin/external-images.ts` | `src/plugin/external-images.test.ts` |
+| `src/core/payload/action-value.ts` | `src/core/payload/action-value.test.ts` |
+| `src/core/payload/collection.ts` | `src/core/payload/collection.test.ts` |
+| `src/core/payload/execution.ts` | `src/core/payload/execution.test.ts` |
+| `src/core/payload/format.ts` | `src/core/payload/format.test.ts` |
+| `src/core/payload/table.ts` | `src/core/payload/table.test.ts` |
+| `src/host/catalog-cache.ts` | `src/host/catalog-cache.test.ts` |
+| `src/host/disconnect-all.ts` | `src/host/disconnect-all.test.ts` |
+| `src/host/external-images.ts` | `src/host/external-images.test.ts` |
 | `src/modules/documents/inline-render.ts` | `src/modules/documents/inline-render.test.ts` |
 | `src/modules/workspaces/workflows/canvas/format.ts` | `src/modules/workspaces/workflows/canvas/format.test.ts` |
 | `src/modules/workspaces/workflows/canvas/graph.ts` | `src/modules/workspaces/workflows/canvas/graph.test.ts` |
@@ -99,9 +99,9 @@ tags:
 
 | Módulo | Lo ejerce |
 | --- | --- |
-| `src/i18n/en.ts` | `src/i18n/index.test.ts` (paridad de claves) |
-| `src/i18n/es.ts` | `src/i18n/index.test.ts` (paridad de claves) |
-| `src/payload/path.ts` | `src/payload/collection.test.ts` y tests de `payload/` |
+| `src/core/i18n/en.ts` | `src/core/i18n/index.test.ts` (paridad de claves) |
+| `src/core/i18n/es.ts` | `src/core/i18n/index.test.ts` (paridad de claves) |
+| `src/core/payload/path.ts` | `src/core/payload/collection.test.ts` y tests de `payload/` |
 | `src/modules/workspaces/paths.ts` | tests de `families/format` y `packages/format` |
 
 ## Sin test hermano
@@ -140,16 +140,16 @@ tags:
 - `insert-frame-picker.ts` — selector y DOM de Obsidian.
 - `insert-frame.ts` — inserción en la nota; usa `App` y `MarkdownView`.
 
-**`src/lib/`**
+**`src/core/lib/`**
 - `gzip.ts`
 - `timing.ts`
 - `vault-path.ts` — adaptador de Obsidian; revisar en [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de UI y frames|P42]].
 
-**`src/payload/`**
+**`src/core/payload/`**
 - `column.ts` — exento: solo define el tipo `ComposioColumn`.
 - `index.ts` — exento: barrel de reexportaciones.
 
-**`src/plugin/`**
+**`src/host/`**
 - `settings-io.ts`
 
 **`src/ui/`**
@@ -256,7 +256,7 @@ tags:
 > - [[Documentación/Desarrollo/Backlog/Fichas/Reorganizar src en torno a Workspaces|P45]] — reestructuración de `src/` en torno a Workspaces · Hecho.
 > - [[Documentación/Desarrollo/Backlog/Fichas/Módulos Documents y Workspaces|P46]] — `src/modules` con Documents y Workspaces · Hecho.
 > - [[Documentación/Desarrollo/Backlog/Fichas/Limpieza de duplicaciones en src|P47]] — duplicaciones y capas tras `modules/` · Hecho (0.5.41).
-> - [[Documentación/Desarrollo/Backlog/Fichas/Contextualizar la base de src|P48]] — `core/` y `host/` para la base · **En curso** (fase 1 definida).
+> - [[Documentación/Desarrollo/Backlog/Fichas/Contextualizar la base de src|P48]] — `core/` y `host/` para la base · **En curso** (fase 1 hecha, pendiente de release).
 
 ## Mantenimiento
 

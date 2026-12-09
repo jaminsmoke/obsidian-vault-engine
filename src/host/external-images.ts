@@ -1,9 +1,9 @@
-import { t } from "../i18n";
+import { t } from "../core/i18n";
 import {
   canLoadExternalImage,
   imageHostFromUrl,
   parseImageHosts,
-} from "../lib/safe-mode";
+} from "../core/lib/safe-mode";
 import type ComposioToolsPlugin from "../main";
 
 /** Añade un host a la lista blanca de imágenes externas. */

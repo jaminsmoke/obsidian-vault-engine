@@ -1,7 +1,7 @@
-import type { ComposioTool, ComposioToolkitStatus } from "../api/composio";
-import { DiskCache, loadCacheItems } from "../lib/disk-cache";
-import { DISK_CACHE_TTL_MS } from "../lib/limits";
-import { TOOL_CACHE_SHAPE, compactTool } from "../lib/tool-cache";
+import type { ComposioTool, ComposioToolkitStatus } from "../core/api/composio";
+import { DiskCache, loadCacheItems } from "../core/lib/disk-cache";
+import { DISK_CACHE_TTL_MS } from "../core/lib/limits";
+import { TOOL_CACHE_SHAPE, compactTool } from "../core/lib/tool-cache";
 import type ComposioToolsPlugin from "../main";
 
 type ToolsMeta = { shape?: number; at?: number; key?: string; items?: ComposioTool[] };

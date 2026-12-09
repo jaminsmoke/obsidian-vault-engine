@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { withLocale } from "../../../../i18n";
+import { withLocale } from "../../../../core/i18n";
 import type { IfNode, PrintNode } from "../nodes/types";
 import { bindings, matches, printData } from "./values";
 

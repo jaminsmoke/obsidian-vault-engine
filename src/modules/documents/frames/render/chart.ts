@@ -1,5 +1,5 @@
-import type { ComposioExecutionResult, ComposioTool } from "../../../../api/composio";
-import { t } from "../../../../i18n";
+import type { ComposioExecutionResult, ComposioTool } from "../../../../core/api/composio";
+import { t } from "../../../../core/i18n";
 import { chartSeries, formatScalar } from "../helpers";
 import { executionErrorMessage, isExecutionFailed } from "../types";
 import type { BaseComposioFrame } from "../base";

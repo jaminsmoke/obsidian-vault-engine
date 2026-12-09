@@ -1,6 +1,6 @@
-import { isRecord, optionalText } from "../../../lib/guards";
-import { posix } from "../../../lib/posix";
-import { t } from "../../../i18n";
+import { isRecord, optionalText } from "../../../core/lib/guards";
+import { posix } from "../../../core/lib/posix";
+import { t } from "../../../core/i18n";
 import {
   BASE_FILE_EXTENSION,
   WORKFLOW_FILE_EXTENSION,

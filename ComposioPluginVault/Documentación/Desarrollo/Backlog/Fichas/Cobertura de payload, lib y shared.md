@@ -21,15 +21,15 @@ cssclasses:
 > [!info] Situación actual
 > La política [[Documentación/Desarrollo/Arquitectura/Tests/Tests|SourceSide + SourceMirror]] ya está cerrada y los 34 tests existentes viven junto a su módulo. Sin embargo, estos 11 módulos puros siguen sin `*.test.ts` hermano:
 >
-> - `src/payload/action-value.ts`
-> - `src/payload/execution.ts`
-> - `src/payload/format.ts`
-> - `src/payload/table.ts`
-> - `src/lib/default-settings.ts`
-> - `src/lib/guards.ts`
-> - `src/lib/json.ts`
-> - `src/lib/limits.ts`
-> - `src/lib/posix.ts`
+> - `src/core/payload/action-value.ts`
+> - `src/core/payload/execution.ts`
+> - `src/core/payload/format.ts`
+> - `src/core/payload/table.ts`
+> - `src/core/lib/default-settings.ts`
+> - `src/core/lib/guards.ts`
+> - `src/core/lib/json.ts`
+> - `src/core/lib/limits.ts`
+> - `src/core/lib/posix.ts`
 > - `src/modules/workspaces/workflows/shared/base-ref.ts`
 > - `src/modules/workspaces/workflows/shared/extensions.ts`
 >
@@ -70,8 +70,8 @@ cssclasses:
 
 > [!abstract] Pasos
 > - [x] Revisar exports y contratos reales de `payload/`.
-> - [x] Escribir `src/payload/action-value.test.ts`, `execution.test.ts`, `format.test.ts` y `table.test.ts`.
-> - [x] Revisar y escribir los tests de `src/lib/`: `guards`, `json`, `limits`, `posix` y `default-settings`.
+> - [x] Escribir `src/core/payload/action-value.test.ts`, `execution.test.ts`, `format.test.ts` y `table.test.ts`.
+> - [x] Revisar y escribir los tests de `src/core/lib/`: `guards`, `json`, `limits`, `posix` y `default-settings`.
 > - [x] Escribir `src/modules/workspaces/workflows/shared/base-ref.test.ts` y `extensions.test.ts`.
 > - [x] Trasladar `lib/vault-path.ts` a P42 y anotarlo en la cobertura.
 > - [x] Decidir y anotar las exenciones de tipos/barrel.

@@ -2,11 +2,11 @@ import { Notice, SearchComponent, setIcon } from "obsidian";
 import type {
   ComposioConnectedAccount,
   ComposioToolkitStatus,
-} from "../../api/composio";
-import { isWriteTool } from "../../lib/tool-kind";
-import { t } from "../../i18n";
-import { isSupported, lookupEntry } from "../../lib/catalog";
-import { errorMessage } from "../../lib/errors";
+} from "../../core/api/composio";
+import { isWriteTool } from "../../core/lib/tool-kind";
+import { t } from "../../core/i18n";
+import { isSupported, lookupEntry } from "../../core/lib/catalog";
+import { errorMessage } from "../../core/lib/errors";
 import type { ComposioView } from "./tab";
 import { formatCatalogTime } from "./helpers";
 

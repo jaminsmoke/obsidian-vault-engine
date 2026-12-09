@@ -1,13 +1,13 @@
 import { Notice, SecretComponent, Setting, TextComponent } from "obsidian";
-import { t } from "../../i18n";
-import { errorMessage, explainComposioError, httpStatus } from "../../lib/errors";
-import { checkKeyShape } from "../../lib/key-shape";
-import { openInBrowser } from "../../lib/open-external";
+import { t } from "../../core/i18n";
+import { errorMessage, explainComposioError, httpStatus } from "../../core/lib/errors";
+import { checkKeyShape } from "../../core/lib/key-shape";
+import { openInBrowser } from "../../core/lib/open-external";
 import {
   SCOPED_KEY_DASHBOARD_URL,
   SCOPED_KEY_DOCS_URL,
-} from "../../lib/scoped-key";
-import { groupUserIds } from "../../lib/user-ids";
+} from "../../core/lib/scoped-key";
+import { groupUserIds } from "../../core/lib/user-ids";
 import { ConfirmMessageModal, UserIdPickerModal } from "../modals";
 import type { ComposioSettingTab } from "./tab";
 

@@ -1,9 +1,9 @@
 import { App, Modal, Notice } from "obsidian";
 import type ComposioToolsPlugin from "../main";
-import { t } from "../i18n";
-import { errorMessage } from "../lib/errors";
-import { prettyJson } from "../lib/json";
-import { type UserIdGroup } from "../lib/user-ids";
+import { t } from "../core/i18n";
+import { errorMessage } from "../core/lib/errors";
+import { prettyJson } from "../core/lib/json";
+import { type UserIdGroup } from "../core/lib/user-ids";
 
 export class ConnectModal extends Modal {
   plugin: ComposioToolsPlugin;

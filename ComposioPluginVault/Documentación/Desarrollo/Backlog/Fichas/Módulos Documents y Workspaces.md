@@ -20,7 +20,7 @@ cssclasses:
 ## Contexto / Problema
 
 > [!info] Situación actual
-> Tras [[Documentación/Desarrollo/Backlog/Fichas/Reorganizar src en torno a Workspaces|P45]], `src/workspaces/` ya representa el dominio de paquetes. Pero la otra capacidad del plugin —insertar y renderizar marcos dentro de notas— sigue repartida entre `src/frames/`, `src/ui/document-bar.ts`, `src/ui/insert-frame-picker.ts`, `src/lib/insert-frame.ts`, `src/lib/document-bar-target.ts` y `src/plugin/inline-render.ts`.
+> Tras [[Documentación/Desarrollo/Backlog/Fichas/Reorganizar src en torno a Workspaces|P45]], `src/workspaces/` ya representa el dominio de paquetes. Pero la otra capacidad del plugin —insertar y renderizar marcos dentro de notas— sigue repartida entre `src/frames/`, `src/ui/document-bar.ts`, `src/ui/insert-frame-picker.ts`, `src/core/lib/insert-frame.ts`, `src/core/lib/document-bar-target.ts` y `src/host/inline-render.ts`.
 >
 > A nivel raíz conviven capacidades de producto (`workspaces`, documentos) con infraestructura compartida (`api`, `payload`, `lib`, `i18n`) y pegamento (`plugin`, `ui`, `main.ts`). No se distingue de un vistazo qué es módulo y qué es base.
 

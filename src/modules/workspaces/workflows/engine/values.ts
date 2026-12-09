@@ -1,6 +1,6 @@
-import { isRecord } from "../../../../lib/guards";
-import { getByPath } from "../../../../payload";
-import { t } from "../../../../i18n";
+import { isRecord } from "../../../../core/lib/guards";
+import { getByPath } from "../../../../core/payload";
+import { t } from "../../../../core/i18n";
 import { inputName } from "../nodes/inputs";
 import type { IfNode, PrintNode } from "../nodes/types";
 import type { WorkflowInputs } from "./inputs";

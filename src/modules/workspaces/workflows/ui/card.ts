@@ -1,6 +1,6 @@
 import { MarkdownRenderChild, TextFileView, type MarkdownPostProcessorContext } from "obsidian";
-import { t } from "../../../../i18n";
-import { errorMessage } from "../../../../lib/errors";
+import { t } from "../../../../core/i18n";
+import { errorMessage } from "../../../../core/lib/errors";
 import type ComposioToolsPlugin from "../../../../main";
 import { isWorkflowSourcePath } from "../canvas/format";
 import type { WorkflowTarget } from "../canvas/locator";

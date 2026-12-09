@@ -6,7 +6,7 @@ import {
   openWorkspaceContentChooser,
 } from "./commands";
 import { canUseWorkspaces } from "./create";
-import { t } from "../../../i18n";
+import { t } from "../../../core/i18n";
 import {
   classifyWorkspaceFolder,
   workspaceTreeLabel,

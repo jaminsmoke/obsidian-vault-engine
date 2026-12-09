@@ -5,8 +5,8 @@ import {
   type MarkdownPostProcessorContext,
   type WorkspaceLeaf,
 } from "obsidian";
-import { t } from "../../../i18n";
-import { errorMessage } from "../../../lib/errors";
+import { t } from "../../../core/i18n";
+import { errorMessage } from "../../../core/lib/errors";
 import type ComposioToolsPlugin from "../../../main";
 import { WorkflowCard } from "../workflows/ui/card";
 import {

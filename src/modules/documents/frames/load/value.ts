@@ -1,6 +1,6 @@
-import { errorMessage } from "../../../../lib/errors";
-import { t } from "../../../../i18n";
-import { isWriteTool } from "../../../../lib/tool-kind";
+import { errorMessage } from "../../../../core/lib/errors";
+import { t } from "../../../../core/i18n";
+import { isWriteTool } from "../../../../core/lib/tool-kind";
 import { loadCachedResult } from "../../load-cache";
 import type { BaseComposioFrame } from "../base";
 

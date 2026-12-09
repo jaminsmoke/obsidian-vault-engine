@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { withLocale } from "../../../../i18n";
+import { withLocale } from "../../../../core/i18n";
 import { readWorkflowGraph } from "./graph";
 import { canvasText, patchCanvas, patchCardText, rewriteCardInJson, type Yaml } from "./rewrite";
 import { ifValueFromText, parseIfSettings, parseWorkflowNode } from "../nodes/parse";

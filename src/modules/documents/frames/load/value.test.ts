@@ -1,6 +1,6 @@
 import { describe, expect, mock, test } from "bun:test";
-import type { ComposioExecutionResult, ComposioTool } from "../../../../api/composio";
-import { t } from "../../../../i18n";
+import type { ComposioExecutionResult, ComposioTool } from "../../../../core/api/composio";
+import { t } from "../../../../core/i18n";
 import type { BaseComposioFrame } from "../base";
 import { loadValue, loadValueInner } from "./value";
 

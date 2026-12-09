@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { withLocale } from "../../../../i18n";
+import { withLocale } from "../../../../core/i18n";
 import type { WorkflowResult } from "../engine/run";
 import { isProjectionManifest, projectBaseRows, rowFilePattern } from "./rows";
 

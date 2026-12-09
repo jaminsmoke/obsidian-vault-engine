@@ -1,6 +1,6 @@
 import { parseYaml, type Vault } from "obsidian";
-import { isRecord } from "../../../../lib/guards";
-import { t } from "../../../../i18n";
+import { isRecord } from "../../../../core/lib/guards";
+import { t } from "../../../../core/i18n";
 import { isInvalidWorkflowGraphError, isWorkflowSourceExtension, parseWorkflowDocument } from "./format";
 import { workflowSource } from "./graph";
 import { WORKSPACES_ROOT, workspaceFolderForFile } from "../../packages/format";

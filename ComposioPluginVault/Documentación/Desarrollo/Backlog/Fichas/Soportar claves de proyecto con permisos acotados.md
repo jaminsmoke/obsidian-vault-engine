@@ -18,11 +18,11 @@ cssclasses:
 ## Contexto / Problema
 
 > [!info] Situación actual
-> El plugin usa la Project API key tal cual (`src/api/composio.ts:182-186`). Por defecto, esa clave tiene **acceso total al proyecto**: ejecutar cualquier tool de cualquier cuenta conectada, listar, crear o borrar cuentas conectadas y leer logs.
+> El plugin usa la Project API key tal cual (`src/core/api/composio.ts:182-186`). Por defecto, esa clave tiene **acceso total al proyecto**: ejecutar cualquier tool de cualquier cuenta conectada, listar, crear o borrar cuentas conectadas y leer logs.
 >
 > **Hoy en el código**
 > Estas son las llamadas que hace el plugin con la clave, que fijan los permisos mínimos que debe cubrir una clave acotada:
-> - Sesión: `POST /tool_router/session` (`src/api/composio.ts:226-243`).
+> - Sesión: `POST /tool_router/session` (`src/core/api/composio.ts:226-243`).
 > - Catálogo: `GET /tools` y `GET /tools/{slug}` (`:245-268`, `:298-302`) y `GET /tool_router/session/{id}/toolkits` (`:270-296`).
 > - Ejecución: `POST /tool_router/session/{id}/execute` (`:304-320`).
 > - Conexiones: `POST /tool_router/session/{id}/link` (`:322-332`) y `GET /connected_accounts` (`:334-372`).
@@ -95,7 +95,7 @@ cssclasses:
 > Se recomienda (no se exige) una Project API key acotada con cuatro permisos mínimos: Session management (R/W), Session tool execution (Write), Connected accounts (Read) y Tools (Read). Ajustes muestra la lista, el botón «Crear clave acotada» y el badge «Alcance desconocido». Un 403 nombra el área si el cuerpo trae el nombre o el slug (`auth_configs`, …). `Seguridad.md` documenta la misma lista e IPs opcionales.
 >
 > ### Archivos / commits / PR
-> - `src/lib/scoped-key.ts` (nuevo), `src/lib/errors.ts`, `src/ui/settings.ts`.
+> - `src/core/lib/scoped-key.ts` (nuevo), `src/core/lib/errors.ts`, `src/ui/settings.ts`.
 > - Tests: `test/scoped-key.test.ts` (nuevo) y `test/errors.test.ts`.
 > - `Seguridad.md` y `release-notes.md`.
 >

@@ -1,6 +1,6 @@
 import { setIcon } from "obsidian";
-import { asText } from "../../../../payload";
-import { t } from "../../../../i18n";
+import { asText } from "../../../../core/payload";
+import { t } from "../../../../core/i18n";
 import type { WorkflowNodeState } from "../engine/run";
 import { nodeFamilies, nodeLibrary } from "../nodes/library";
 import type { WorkflowNode } from "../nodes/types";

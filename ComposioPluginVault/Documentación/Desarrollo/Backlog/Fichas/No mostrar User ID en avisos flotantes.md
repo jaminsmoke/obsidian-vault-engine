@@ -36,7 +36,7 @@ cssclasses:
 > `groupUserIds` + `UserIdPickerModal`; Ajustes deja de usar Notice con IDs/nombres.
 >
 > ### Archivos
-> `src/lib/user-ids.ts`, `src/ui/modals.ts`, `src/ui/settings/connection.ts`, i18n, test.
+> `src/core/lib/user-ids.ts`, `src/ui/modals.ts`, `src/ui/settings/connection.ts`, i18n, test.
 >
 > ### Versión
 > 0.5.29

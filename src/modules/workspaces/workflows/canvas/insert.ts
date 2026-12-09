@@ -1,5 +1,5 @@
 import { parseYaml } from "obsidian";
-import { t } from "../../../../i18n";
+import { t } from "../../../../core/i18n";
 import { createNodeText, nextNodeId, nodeFamilies, type NodeDefinition } from "../nodes/library";
 import { existingNodeIds } from "./graph";
 import { getCanvasSurface, type CanvasSurface } from "./native";

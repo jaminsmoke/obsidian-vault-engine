@@ -1,5 +1,5 @@
 import { setIcon, type ExtraButtonComponent, type IconName } from "obsidian";
-import { t } from "../../i18n";
+import { t } from "../../core/i18n";
 import type { ComposioSettingTab } from "./tab";
 
 /** Ids de grupo en Ajustes (claves de `gruposPlegados`). */

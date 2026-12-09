@@ -19,7 +19,7 @@ cssclasses:
 ## Contexto / Problema
 
 > [!info] Situación actual
-> Las API keys se cifran con la API **síncrona** de Electron `safeStorage`, obtenida con `window.require("@electron/remote")` (`src/lib/secure.ts`), y el texto cifrado se guarda en `data.json`.
+> Las API keys se cifran con la API **síncrona** de Electron `safeStorage`, obtenida con `window.require("@electron/remote")` (`src/core/lib/secure.ts`), y el texto cifrado se guarda en `data.json`.
 
 ## Por qué importa
 
@@ -48,7 +48,7 @@ cssclasses:
 
 > [!abstract] Pasos
 > - [x] API de Obsidian (`SecretStorage` / `SecretComponent`).
-> - [x] `src/lib/secrets.ts` + tests.
+> - [x] `src/core/lib/secrets.ts` + tests.
 > - [x] `keyRevision` en `accountScope`.
 > - [x] Migración en `loadSettings`.
 > - [x] `setProjectApiKey` / `setOrgApiKey` con SecretStorage.
@@ -79,7 +79,7 @@ cssclasses:
 > Las claves viven en SecretStorage; `data.json` solo guarda `projectApiKeySecretId` / `orgApiKeySecretId`. Al cargar se migra el cifrado legado y se borra. Ajustes usa `SecretComponent` (badge «SecretStorage»). `accountScope` usa `keyRevision`.
 >
 > ### Archivos / commits / PR
-> - `src/lib/secrets.ts`, `src/main.ts`, `src/api/composio.ts`, `src/ui/settings.ts`
+> - `src/core/lib/secrets.ts`, `src/main.ts`, `src/core/api/composio.ts`, `src/ui/settings.ts`
 > - Tests: `test/secrets.test.ts`, `test/composio-flow.test.ts`
 > - `Seguridad.md`, `release-notes.md`
 >

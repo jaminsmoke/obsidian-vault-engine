@@ -1,4 +1,4 @@
-import { t } from "../../../../i18n";
+import { t } from "../../../../core/i18n";
 import type { StartNode, WorkflowInput } from "../nodes/types";
 
 export type WorkflowInputs = Record<string, string | number | boolean>;

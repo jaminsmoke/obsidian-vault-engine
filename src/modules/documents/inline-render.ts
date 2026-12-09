@@ -1,5 +1,5 @@
-import { t } from "../../i18n";
-import { isWriteTool } from "../../lib/tool-kind";
+import { t } from "../../core/i18n";
+import { isWriteTool } from "../../core/lib/tool-kind";
 import { loadCachedResult } from "./load-cache";
 import { parseInlineArgs } from "./frames/helpers";
 import {
@@ -8,10 +8,10 @@ import {
   getByPath,
   isExecutionFailed,
   safeHref,
-} from "../../payload";
-import { errorMessage } from "../../lib/errors";
-import { INLINE_RERENDER_DELAY_MS } from "../../lib/limits";
-import { isTrustedNotePath } from "../../lib/safe-mode";
+} from "../../core/payload";
+import { errorMessage } from "../../core/lib/errors";
+import { INLINE_RERENDER_DELAY_MS } from "../../core/lib/limits";
+import { isTrustedNotePath } from "../../core/lib/safe-mode";
 import type ComposioToolsPlugin from "../../main";
 
 export function parseInlineConfig(source: string): Record<string, string> {

@@ -1,7 +1,7 @@
-import type { ComposioColumn } from "../../../payload";
+import type { ComposioColumn } from "../../../core/payload";
 
-export type { ComposioColumn } from "../../../payload";
-export { executionErrorMessage, isExecutionFailed } from "../../../payload";
+export type { ComposioColumn } from "../../../core/payload";
+export { executionErrorMessage, isExecutionFailed } from "../../../core/payload";
 
 export type ComposioFormOptionsSource = {
   tool: string;

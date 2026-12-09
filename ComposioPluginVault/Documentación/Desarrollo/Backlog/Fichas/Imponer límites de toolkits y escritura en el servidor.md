@@ -19,10 +19,10 @@ cssclasses:
 ## Contexto / Problema
 
 > [!info] Situación actual
-> La lista **Toolkits permitidos** de Ajustes solo limita lo que muestra el panel. La sesión de Tool Router se crea sin allowlist a propósito (`src/api/composio.ts:213-231`, comentario en `:213-214`, `SESSION_VERSION = 3`) y `execute()` (`src/api/composio.ts:304-320`) acepta cualquier `tool_slug`. `listTools()` (`src/api/composio.ts:245-268`) solo filtra la lista de la interfaz.
+> La lista **Toolkits permitidos** de Ajustes solo limita lo que muestra el panel. La sesión de Tool Router se crea sin allowlist a propósito (`src/core/api/composio.ts:213-231`, comentario en `:213-214`, `SESSION_VERSION = 3`) y `execute()` (`src/core/api/composio.ts:304-320`) acepta cualquier `tool_slug`. `listTools()` (`src/core/api/composio.ts:245-268`) solo filtra la lista de la interfaz.
 >
 > **Hoy en el código**
-> - El ajuste «Toolkits permitidos» es un texto separado por comas (`settings.toolkits`, `src/api/composio.ts:6-20`) que solo se usa como filtro `toolkit_slug` en `GET /tools` (`:245-268`).
+> - El ajuste «Toolkits permitidos» es un texto separado por comas (`settings.toolkits`, `src/core/api/composio.ts:6-20`) que solo se usa como filtro `toolkit_slug` en `GET /tools` (`:245-268`).
 > - La sesión se crea con `user_id`, `manage_connections: { enable: false }` y `multi_account`, sin `toolkits` ni `tags` (`composio.ts:226-235`).
 > - `execute()` llama a `POST /tool_router/session/{id}/execute` con cualquier `tool_slug` (`:304-320`).
 > - La protección de escritura es del lado del plugin: `allowWriteActions` se comprueba en los bloques y en el panel (`src/blocks/base.ts:953`, `:1279`, `:1325`), no en `ComposioClient.execute`. Otro plugin que use el cliente se la salta.
@@ -44,7 +44,7 @@ cssclasses:
 > - Separar la sesión de **Conexiones** (catálogo completo) de la de **ejecución** (limitada). Subir `SESSION_VERSION` para renovar sesiones guardadas.
 >
 > **Diseño propuesto**
-> - Función pura `executionPolicy(settings)` en `src/lib/` que devuelve el trozo de cuerpo para la sesión de ejecución: `toolkits: { enable: [...] }` si «Toolkits permitidos» no está vacío, y `tags: { disable: ["createHint", "updateHint", "destructiveHint"] }` si `allowWriteActions` es falso. Los nombres de las etiquetas vienen de la documentación de Composio sobre acceso a tools.
+> - Función pura `executionPolicy(settings)` en `src/core/lib/` que devuelve el trozo de cuerpo para la sesión de ejecución: `toolkits: { enable: [...] }` si «Toolkits permitidos» no está vacío, y `tags: { disable: ["createHint", "updateHint", "destructiveHint"] }` si `allowWriteActions` es falso. Los nombres de las etiquetas vienen de la documentación de Composio sobre acceso a tools.
 > - Dos sesiones: la de **conexiones** (catálogo completo, como hoy) y la de **ejecución** (con política). `execute()` usa la segunda. La política se guarda en la sesión (`executionSessionId` + un hash de la política en `data.json`); cambiar «Toolkits permitidos» o `allowWriteActions` invalida solo la sesión de ejecución. `SESSION_VERSION` sube a 4 para renovar las guardadas.
 > - Una tool sin etiqueta de tipo no se bloquea en servidor, así que `isWriteTool` (`src/blocks/helpers.ts:12-20`) sigue siendo la segunda barrera.
 > - Defensa en profundidad en `ComposioClient.execute`: rechazar antes de enviar un `tool_slug` cuyo toolkit esté fuera de la lista.
@@ -104,7 +104,7 @@ cssclasses:
 > `executionPolicy()` genera `toolkits.enable` y `tags.disable`, y `ComposioClient` crea dos sesiones: conexiones sin límites y ejecución con la política. `SESSION_VERSION` sube a 4 y la política se guarda con su huella: cambiarla renueva solo la sesión de ejecución. `execute()` rechaza antes de la red una tool fuera de la lista y traduce los 400 de Session Restriction a un mensaje accionable.
 >
 > ### Archivos / commits / PR
-> - `src/lib/execution-policy.ts` (nuevo), `src/api/composio.ts`, `src/lib/errors.ts`, `src/ui/settings.ts`, `src/main.ts`.
+> - `src/core/lib/execution-policy.ts` (nuevo), `src/core/api/composio.ts`, `src/core/lib/errors.ts`, `src/ui/settings.ts`, `src/main.ts`.
 > - Tests: `test/execution-policy.test.ts` (nuevo), `test/composio-flow.test.ts` y `test/errors.test.ts`.
 > - `Seguridad.md` y `release-notes.md`.
 >

@@ -1,10 +1,10 @@
 import { Notice } from "obsidian";
-import type { ComposioSettings } from "../api/composio";
-import { t } from "../i18n";
-import { DEFAULT_SETTINGS } from "../lib/default-settings";
-import { isRecord } from "../lib/guards";
-import { decryptSecret, encryptSecret } from "../lib/secure";
-import { hasLegacyOrgKey, resolveSecretOnLoad, writeSecret } from "../lib/secrets";
+import type { ComposioSettings } from "../core/api/composio";
+import { t } from "../core/i18n";
+import { DEFAULT_SETTINGS } from "../core/lib/default-settings";
+import { isRecord } from "../core/lib/guards";
+import { decryptSecret, encryptSecret } from "../core/lib/secure";
+import { hasLegacyOrgKey, resolveSecretOnLoad, writeSecret } from "../core/lib/secrets";
 import type ComposioToolsPlugin from "../main";
 
 function normalizeGruposPlegados(value: unknown): Record<string, boolean> {

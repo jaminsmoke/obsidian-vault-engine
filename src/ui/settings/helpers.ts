@@ -1,8 +1,8 @@
-import { t } from "../../i18n";
+import { t } from "../../core/i18n";
 import {
   encryptionBackendLabel,
   type EncryptionStrength,
-} from "../../lib/secure";
+} from "../../core/lib/secure";
 
 export type KeyFeedback = { text: string; ok: boolean };
 

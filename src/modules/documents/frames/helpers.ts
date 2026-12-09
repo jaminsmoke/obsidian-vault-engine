@@ -1,4 +1,4 @@
-import { isRecord } from "../../../lib/guards";
+import { isRecord } from "../../../core/lib/guards";
 
 export { isRecord };
 
@@ -20,7 +20,7 @@ export {
   type CollectionPick,
   type FormOption,
   type ScalarOptions,
-} from "../../../payload";
+} from "../../../core/payload";
 
 /** Convierte el YAML del marco en configuración; cualquier error devuelve un objeto vacío. */
 export function parseFrameConfig<T extends object>(

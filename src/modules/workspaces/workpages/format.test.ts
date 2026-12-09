@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { withLocale } from "../../../i18n";
+import { withLocale } from "../../../core/i18n";
 import {
   WORKPAGE_FILE_EXTENSION,
   WORKPAGE_FORMAT_VERSION,

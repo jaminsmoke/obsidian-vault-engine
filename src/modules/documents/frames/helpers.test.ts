@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { YAML } from "bun";
-import { withLocale } from "../../../i18n";
+import { withLocale } from "../../../core/i18n";
 import { parseFrameConfig, parseInlineArgs } from "./helpers";
 import {
   actionResultValue,
@@ -15,7 +15,7 @@ import {
   safeHref,
   templateKeys,
   type ScalarOptions,
-} from "../../../payload";
+} from "../../../core/payload";
 
 const parse = (text: string): unknown => YAML.parse(text);
 

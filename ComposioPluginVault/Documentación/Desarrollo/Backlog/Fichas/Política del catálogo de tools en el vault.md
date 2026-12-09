@@ -22,7 +22,7 @@ cssclasses:
 ## Contexto / Problema
 
 > [!info] Situación actual
-> Bajo `Documentación/Desarrollo/Conexiones/` hay ~1796 fichas por tool (estado, verificado, ejemplos de bloques). El plugin las indexa (`src/lib/catalog.ts`) para enriquecer snippets y badges. **Ejecutar e insertar ya funcionan sin ficha**: `blockOptions` / `synthesizeBlock` caen al schema de la API (`src/lib/snippet.ts`).
+> Bajo `Documentación/Desarrollo/Conexiones/` hay ~1796 fichas por tool (estado, verificado, ejemplos de bloques). El plugin las indexa (`src/core/lib/catalog.ts`) para enriquecer snippets y badges. **Ejecutar e insertar ya funcionan sin ficha**: `blockOptions` / `synthesizeBlock` caen al schema de la API (`src/core/lib/snippet.ts`).
 
 ## Por qué importa
 
@@ -63,7 +63,7 @@ cssclasses:
 
 > [!note] Enlaces
 > - Relacionadas: [[Inventario y frontera de docs públicas vs internas]], [[Vista lateral solo Conexiones]], [[Conexiones]]
-> - Código: `src/lib/catalog.ts`, `src/lib/snippet.ts`, `src/ui/view/tools.ts`
+> - Código: `src/core/lib/catalog.ts`, `src/core/lib/snippet.ts`, `src/ui/view/tools.ts`
 
 ## Implementación
 
@@ -81,7 +81,7 @@ cssclasses:
 > Ficha cerrada + copy/agrupado UI + nota en Conexiones + `docs/usage.md`.
 >
 > ### Archivos / commits / PR
-> `src/ui/view/tools.ts`, `src/ui/view/detail.ts`, `src/i18n/{es,en}.ts`, `docs/usage.md`, `Conexiones.md`, esta ficha.
+> `src/ui/view/tools.ts`, `src/ui/view/detail.ts`, `src/core/i18n/{es,en}.ts`, `docs/usage.md`, `Conexiones.md`, esta ficha.
 >
 > ### Decisiones y desviaciones
 > - No se borran ni dejan de trackear las ~1796 fichas en este ítem.

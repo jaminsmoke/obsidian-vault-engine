@@ -14,7 +14,7 @@ import {
   workflowFileExtensions,
   type WorkflowDocument,
 } from "./format";
-import { withLocale } from "../../../../i18n";
+import { withLocale } from "../../../../core/i18n";
 import { readWorkflowGraph, type WorkflowGraph } from "./graph";
 
 const workflowPath = resolve(

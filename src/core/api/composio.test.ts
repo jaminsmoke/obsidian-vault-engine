@@ -24,7 +24,7 @@ test("una bóveda nueva conecta, resuelve el catálogo, inserta y ejecuta con la
   const documentation = "Documentación/Desarrollo/Conexiones";
   const indexPath = `${documentation}/Conexiones.md`;
   const fixture = `${documentation}/Gmail/Catálogo/Perfil/GMAIL_GET_PROFILE.md`;
-  const vaultSource = resolve(import.meta.dir, "../../ComposioPluginVault");
+  const vaultSource = resolve(import.meta.dir, "../../../ComposioPluginVault");
   await mkdir(join(root, dirname(fixture)), { recursive: true });
   await copyFile(join(vaultSource, indexPath), join(root, indexPath));
   const indexNote = await readFile(join(root, indexPath), "utf8");

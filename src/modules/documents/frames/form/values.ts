@@ -1,4 +1,4 @@
-import { t } from "../../../../i18n";
+import { t } from "../../../../core/i18n";
 import type { ComposioFormField } from "../types";
 
 /** Valor de un campo no-checkbox; `undefined` si está vacío y no es obligatorio. */

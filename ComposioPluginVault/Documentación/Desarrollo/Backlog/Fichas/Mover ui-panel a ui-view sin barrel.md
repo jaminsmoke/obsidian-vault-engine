@@ -84,7 +84,7 @@ cssclasses:
 > ### Archivos / commits
 > - `src/ui/view/{tab,helpers,tools,detail,connections}.ts`
 > - `src/ui/styles/view.css`, `src/styles.css`, `src/main.ts`
-> - `src/i18n/{en,es}.ts`, usos en settings/view
+> - `src/core/i18n/{en,es}.ts`, usos en settings/view
 > - `ComposioPluginVault/Documentación/Desarrollo.md` + esta ficha
 >
 > ### Decisiones

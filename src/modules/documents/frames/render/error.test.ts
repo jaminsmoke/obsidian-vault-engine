@@ -1,5 +1,5 @@
 import { describe, expect, mock, test } from "bun:test";
-import { t, withLocale } from "../../../../i18n";
+import { t, withLocale } from "../../../../core/i18n";
 import type { BaseComposioFrame } from "../base";
 import { renderError } from "./error";
 

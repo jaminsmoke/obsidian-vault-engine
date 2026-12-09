@@ -1,6 +1,6 @@
 import { TFile, normalizePath, type App } from "obsidian";
-import { t } from "../../../i18n";
-import { ensureFolderTree } from "../../../lib/vault-path";
+import { t } from "../../../core/i18n";
+import { ensureFolderTree } from "../../../core/lib/vault-path";
 import { WORKFLOW_FORMAT_VERSION, serializeWorkflowDocument } from "../workflows/canvas/format";
 import {
   WORKPAGE_FORMAT_VERSION,

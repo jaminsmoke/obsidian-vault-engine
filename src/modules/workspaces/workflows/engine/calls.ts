@@ -1,4 +1,4 @@
-import { t } from "../../../../i18n";
+import { t } from "../../../../core/i18n";
 
 /** Un workflow en la pila de llamadas: su Canvas + nodo de inicio, y el nombre que se muestra. */
 export type CallFrame = { key: string; name: string };

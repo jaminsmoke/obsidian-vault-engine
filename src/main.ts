@@ -1,29 +1,29 @@
 import { getLanguage, MarkdownView, Notice, Plugin, WorkspaceLeaf } from "obsidian";
-import { ComposioClient } from "./api/composio";
+import { ComposioClient } from "./core/api/composio";
 import type {
   ComposioConnectedAccount,
   ComposioExecutionResult,
   ComposioSettings,
   ComposioTool,
   ComposioToolkitStatus,
-} from "./api/composio";
+} from "./core/api/composio";
 import { createComposioFrame } from "./modules/documents/frames/factory";
-import { setLanguageProvider, t } from "./i18n";
+import { setLanguageProvider, t } from "./core/i18n";
 import { createInlineEditorExtension } from "./modules/documents/frames/inline-editor";
 import { ConnectModal } from "./ui/modals";
 import { OnboardingModal } from "./ui/onboarding";
 import { ExecutionLogModal } from "./ui/execution-log-modal";
-import { ExecutionLog } from "./lib/execution-log";
+import { ExecutionLog } from "./core/lib/execution-log";
 import { isDocumentBarTarget } from "./modules/documents/document-bar-target";
-import { errorMessage } from "./lib/errors";
+import { errorMessage } from "./core/lib/errors";
 import {
   CONNECTION_POLL_INTERVAL_MS,
   CONNECTION_WAIT_TIMEOUT_MS,
   MEMORY_CACHE_TTL_MS,
-} from "./lib/limits";
-import { isComposioLink, openInBrowser } from "./lib/open-external";
-import { getAppSecretStore, type SecretStore } from "./lib/secrets";
-import { sleep } from "./lib/timing";
+} from "./core/lib/limits";
+import { isComposioLink, openInBrowser } from "./core/lib/open-external";
+import { getAppSecretStore, type SecretStore } from "./core/lib/secrets";
+import { sleep } from "./core/lib/timing";
 import {
   clearCaches,
   getCacheInfo,
@@ -33,11 +33,11 @@ import {
   loadToolsCache,
   persistToolkits,
   persistTools,
-} from "./plugin/catalog-cache";
-import { allowImageHost, mountExternalImage } from "./plugin/external-images";
+} from "./host/catalog-cache";
+import { allowImageHost, mountExternalImage } from "./host/external-images";
 import { registerInlinePostProcessor, renderInline } from "./modules/documents/inline-render";
-import { disconnectAllLocal } from "./plugin/disconnect-all";
-import { loadSettings, saveSettings, setProjectApiKey } from "./plugin/settings-io";
+import { disconnectAllLocal } from "./host/disconnect-all";
+import { loadSettings, saveSettings, setProjectApiKey } from "./host/settings-io";
 import { registerWorkflowCommands } from "./modules/workspaces/workflows/canvas/commands";
 import { WorkflowController } from "./modules/workspaces/workflows/engine/controller";
 import { WorkflowCard } from "./modules/workspaces/workflows/ui/card";

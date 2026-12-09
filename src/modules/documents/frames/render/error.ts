@@ -1,4 +1,4 @@
-import { t } from "../../../../i18n";
+import { t } from "../../../../core/i18n";
 import type { BaseComposioFrame } from "../base";
 
 export function renderError(this: BaseComposioFrame, message: string): void {

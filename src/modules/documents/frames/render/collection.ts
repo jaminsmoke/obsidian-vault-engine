@@ -1,4 +1,4 @@
-import type { ComposioExecutionResult, ComposioTool } from "../../../../api/composio";
+import type { ComposioExecutionResult, ComposioTool } from "../../../../core/api/composio";
 import type { BaseComposioFrame } from "../base";
 
 export function renderCollection(

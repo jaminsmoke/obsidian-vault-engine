@@ -24,8 +24,8 @@ cssclasses:
 >
 > - `src/ui/**` (vista, ajustes, modales, document bar, onboarding).
 > - `src/modules/documents/frames/render/**`, `src/modules/documents/frames/load/**`, `src/modules/documents/frames/form/**` y la mayoría de `src/modules/documents/frames/*`.
-> - `src/plugin/**` (caché de catálogo, imágenes externas, ajustes, inline render).
-> - `src/lib/vault-path.ts` (adaptador de `normalizePath` y `Vault`).
+> - `src/host/**` (caché de catálogo, imágenes externas, ajustes, inline render).
+> - `src/core/lib/vault-path.ts` (adaptador de `normalizePath` y `Vault`).
 > - `src/modules/workspaces/workflows/ui/**`, `workpage/view.ts` y `storage/vault.ts`.
 > - `src/main.ts`.
 >

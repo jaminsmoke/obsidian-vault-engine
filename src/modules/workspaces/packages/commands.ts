@@ -1,5 +1,5 @@
 import { Modal, Notice, Setting, type App } from "obsidian";
-import { t } from "../../../i18n";
+import { t } from "../../../core/i18n";
 import type ComposioToolsPlugin from "../../../main";
 import {
   canUseWorkspaces,
