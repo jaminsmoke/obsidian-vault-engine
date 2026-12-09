@@ -30,6 +30,10 @@ export function nodeDetail(node: WorkflowNode): string | undefined {
   switch (node.type) {
     case "tool": return node.account ? `${node.tool} · ${node.account}` : node.tool;
     case "call": return node.output ? `${node.workflow} · ${node.output}` : node.workflow;
+    case "dataview": {
+      const query = node.query.replace(/\s+/g, " ").trim();
+      return query.length > 80 ? `${query.slice(0, 77)}…` : query;
+    }
     case "for": return node.path ? t("wf.forPath", { path: node.path }) : t("wf.forDefault");
     case "return": return `${t("wf.returnDetail", { name: node.name })}${node.base ? t("wf.returnBaseSuffix") : ""}`;
     case "if": return node.op === "older-than-days"

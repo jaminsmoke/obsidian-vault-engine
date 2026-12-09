@@ -1,6 +1,7 @@
 import { isRecord } from "../../../../core/data/guards";
 import type { ComposioColumn } from "../../../../core/data";
 import { t } from "../../../../core/i18n";
+import { MAX_WORKFLOW_ITEMS, DEFAULT_DATAVIEW_LIMIT } from "../../../../core/runtime/time/limits";
 import type { WorkflowNode } from "./types";
 import { inputName, parseInputs } from "./inputs";
 import { parseReturn, workflowId } from "./outputs";
@@ -113,6 +114,14 @@ export function parseWorkflowNode(data: unknown): WorkflowNode {
     }
     case "for":
       return { id, label, type: data.type, path: string(data.path) };
+    case "dataview": {
+      const query = string(data.query);
+      if (!query) throw new Error(t("wfe.dataviewNoQuery", { id }));
+      return {
+        id, label, type: data.type, query,
+        limit: positiveInt(data.limit, DEFAULT_DATAVIEW_LIMIT, MAX_WORKFLOW_ITEMS, "limit"),
+      };
+    }
     case "if": {
       return { id, label, type: data.type, ...parseIfSettings(data, id) };
     }

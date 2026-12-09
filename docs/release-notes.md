@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.49
+
+- **Nodo `dataview` para workflows (P53).** Consulta notas de la bóveda con DQL (`LIST` o `TABLE`), devuelve filas normalizadas y aplica un límite (100 por defecto, hasta 2000). Enlaces y fechas se entregan como texto; los errores de plugin, permiso o consulta se quedan en ese nodo. Requiere Dataview habilitado y su opt-in en Ajustes → Integraciones. Templater sigue aparcado; no se clona.
+
 ## 0.5.48
 
 - **Instalación automática tras consentimiento (P54).** El modal de integraciones marca los plugins recomendados que faltan; al guardar, Composio los instala y habilita. `assistedInstall` queda activo por defecto y se puede desactivar para volver al flujo manual. La API interna se probó con Dataview 0.5.68 (instalado, habilitado y API disponible).

@@ -14,6 +14,7 @@ import { isWorkflowReadTool } from "../nodes/read-tools";
 import { projectBaseRows } from "../storage/rows";
 import { publishBaseRows } from "../storage/vault";
 import { canUseWorkspaces } from "../../packages/lifecycle/create";
+import { runDataviewQuery } from "../../../../integrations/dataview";
 import { enterCall, type CallFrame } from "./calls";
 import { runKey, usesOnlyDefaults } from "./inputs";
 import {
@@ -170,6 +171,13 @@ export class WorkflowController {
         return response.data ?? response;
       },
       call: (workflow, inputs) => this.callWorkflow(workflow, inputs, execution),
+      dataview: async (query, limit) => {
+        execution.assertScope();
+        return runDataviewQuery(this.plugin.app, this.plugin.settings, query, {
+          limit,
+          origin: execution.path,
+        });
+      },
     }, params);
   }
 

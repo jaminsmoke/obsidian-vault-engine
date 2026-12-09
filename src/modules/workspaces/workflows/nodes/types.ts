@@ -19,6 +19,11 @@ export type ToolNode = NamedNode & {
   args: Record<string, unknown>;
   paginate?: { path: string; pageSize: number; maxPages: number };
 };
+export type DataviewNode = NamedNode & {
+  type: "dataview";
+  query: string;
+  limit?: number;
+};
 export type ForNode = NamedNode & { type: "for"; path?: string };
 export type IfNode = NamedNode & {
   type: "if";
@@ -41,4 +46,12 @@ export type CallNode = NamedNode & {
   with?: Record<string, unknown>;
   output?: string;
 };
-export type WorkflowNode = StartNode | ToolNode | ForNode | IfNode | CallNode | PrintNode | ReturnNode;
+export type WorkflowNode =
+  | StartNode
+  | ToolNode
+  | DataviewNode
+  | ForNode
+  | IfNode
+  | CallNode
+  | PrintNode
+  | ReturnNode;

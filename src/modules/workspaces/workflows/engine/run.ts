@@ -1,7 +1,7 @@
 import { getByPath, resolveCollection } from "../../../../core/data";
 import { t } from "../../../../core/i18n";
 import { errorMessage } from "../../../../core/runtime/errors";
-import { MAX_WORKFLOW_ITEMS } from "../../../../core/runtime/time/limits";
+import { MAX_WORKFLOW_ITEMS, DEFAULT_DATAVIEW_LIMIT } from "../../../../core/runtime/time/limits";
 import type { WorkflowGraph, WorkflowPort } from "../canvas/graph";
 import type { CallNode, PrintNode, ReturnNode, ToolNode } from "../nodes/types";
 import { resolveInputs } from "./inputs";
@@ -38,6 +38,7 @@ export type WorkflowRuntime = {
   execute: (node: ToolNode, args: Record<string, unknown>) => Promise<unknown>;
   update: (id: string, state: WorkflowNodeState) => void;
   call?: (workflow: string, params: Record<string, unknown>) => Promise<CallOutcome>;
+  dataview?: (query: string, limit: number) => Promise<unknown[]>;
   budget?: RequestBudget;
   now?: () => number;
 };
@@ -155,6 +156,13 @@ export async function runWorkflow(
             outputs.next = value(await toolValue(node, input.data));
           }
           if (Array.isArray(outputs.next.data)) count = outputs.next.data.length;
+          break;
+        }
+        case "dataview": {
+          if (!runtime.dataview) throw new Error(t("wfe.dataviewMissing"));
+          const rows = await runtime.dataview(node.query, node.limit ?? DEFAULT_DATAVIEW_LIMIT);
+          outputs.next = items(rows);
+          count = rows.length;
           break;
         }
         case "call": {

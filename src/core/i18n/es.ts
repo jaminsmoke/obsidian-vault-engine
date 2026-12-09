@@ -1,3 +1,4 @@
+/* eslint-disable max-lines -- catálogo de mensajes; crece con cada texto nuevo */
 import type { MessageKey } from "./en";
 
 /** Spanish UI copy (complete catalog). */
@@ -586,6 +587,8 @@ export const es: Record<MessageKey, string> = {
   "wf.node.start.help": "Dispara el workflow con un botón.",
   "wf.node.tool.title": "Herramienta de lectura",
   "wf.node.tool.help": "Consulta datos de una aplicación conectada.",
+  "wf.node.dataview.title": "Consulta de Dataview",
+  "wf.node.dataview.help": "Lee notas de la bóveda con una consulta DQL (LIST o TABLE).",
   "wf.node.for.title": "Por cada elemento",
   "wf.node.for.help": "Pasa cada elemento de una lista al siguiente nodo.",
   "wf.node.if.title": "Condición",
@@ -722,6 +725,8 @@ export const es: Record<MessageKey, string> = {
   "wfe.sortPath": "Falta sort.path en {id}.",
   "wfe.sortInvalid": "Orden inválido en {id}.",
   "wfe.unknownNodeType": "Tipo de nodo desconocido en {id}.",
+  "wfe.dataviewNoQuery": "Falta la consulta de Dataview en {id}.",
+  "wfe.dataviewEmptyQuery": "La consulta de Dataview está vacía.",
   "wfe.inNumber": "El {field} de {name} en {id} debe ser un número.",
   "wfe.inputsObject": "inputs debe ser un objeto en {id}.",
   "wfe.inputsEmpty": "Define al menos un parámetro en {id} o quita inputs.",
@@ -756,6 +761,11 @@ export const es: Record<MessageKey, string> = {
   "wfe.maxItems": "Un nodo admite hasta {max} elementos por ejecución.",
   "wfe.maxRequests": "La ejecución alcanzó el máximo de {max} consultas.",
   "wfe.notList": "La respuesta de {tool} no trae una lista en {path}.",
+  "wfe.dataviewNoConsent": "Dataview no está autorizado. Actívalo en Ajustes → Integraciones.",
+  "wfe.dataviewMissing": "Dataview no está instalado o habilitado.",
+  "wfe.dataviewQuery": "Dataview no pudo ejecutar la consulta: {message}",
+  "wfe.dataviewUnsupported": "El nodo dataview solo admite LIST y TABLE (resultado: {type}).",
+  "wfe.dataviewBadResult": "Dataview devolvió un resultado que no se puede leer.",
   "wfe.maxPages": "Se alcanzó el máximo de páginas en {node}.",
   "wfe.noCalls": "Este contexto no puede llamar a otros workflows.",
   "wfe.outputMissing": "{workflow} no devuelve «{output}». Salidas disponibles: {names}.",
@@ -833,3 +843,4 @@ export const es: Record<MessageKey, string> = {
   "integrations.resolving": "Buscando la última versión…",
   "integrations.resolveFailed": "No se pudo resolver la última versión de {name}.",
 };
+/* eslint-enable max-lines -- fin del catálogo */

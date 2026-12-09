@@ -1,5 +1,6 @@
 [
   "composio-tools",
   "obsidian-local-rest-api",
-  "dataview"
+  "dataview",
+  "templater-obsidian"
 ]

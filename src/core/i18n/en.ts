@@ -1,3 +1,4 @@
+/* eslint-disable max-lines -- catálogo de mensajes; crece con cada texto nuevo */
 /** English UI copy. Keys are the source of truth for `t()`. */
 export const en = {
   "common.cancel": "Cancel",
@@ -582,6 +583,8 @@ export const en = {
   "wf.node.start.help": "Triggers the workflow with a button.",
   "wf.node.tool.title": "Read tool",
   "wf.node.tool.help": "Queries data from a connected app.",
+  "wf.node.dataview.title": "Dataview query",
+  "wf.node.dataview.help": "Reads vault notes with a DQL query (LIST or TABLE).",
   "wf.node.for.title": "For each item",
   "wf.node.for.help": "Passes each item in a list to the next node.",
   "wf.node.if.title": "Condition",
@@ -718,6 +721,8 @@ export const en = {
   "wfe.sortPath": "Missing sort.path in {id}.",
   "wfe.sortInvalid": "Invalid sort in {id}.",
   "wfe.unknownNodeType": "Unknown node type in {id}.",
+  "wfe.dataviewNoQuery": "Missing the Dataview query in {id}.",
+  "wfe.dataviewEmptyQuery": "The Dataview query is empty.",
   "wfe.inNumber": "The {field} of {name} in {id} must be a number.",
   "wfe.inputsObject": "inputs must be an object in {id}.",
   "wfe.inputsEmpty": "Define at least one parameter in {id} or remove inputs.",
@@ -752,6 +757,11 @@ export const en = {
   "wfe.maxItems": "A node supports up to {max} items per run.",
   "wfe.maxRequests": "The run reached the maximum of {max} requests.",
   "wfe.notList": "The response of {tool} does not contain a list at {path}.",
+  "wfe.dataviewNoConsent": "Dataview is not authorized. Enable it in Settings → Integrations.",
+  "wfe.dataviewMissing": "Dataview is not installed or enabled.",
+  "wfe.dataviewQuery": "Dataview could not run the query: {message}",
+  "wfe.dataviewUnsupported": "The dataview node only supports LIST and TABLE (result: {type}).",
+  "wfe.dataviewBadResult": "Dataview returned a result that cannot be read.",
   "wfe.maxPages": "The maximum number of pages was reached in {node}.",
   "wfe.noCalls": "This context cannot call other workflows.",
   "wfe.outputMissing": "{workflow} does not return “{output}”. Available outputs: {names}.",
@@ -831,3 +841,4 @@ export const en = {
 } as const;
 
 export type MessageKey = keyof typeof en;
+/* eslint-enable max-lines -- fin del catálogo */

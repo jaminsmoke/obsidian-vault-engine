@@ -194,6 +194,31 @@ describe("parseWorkflowNode", () => {
     });
   });
 
+  test("parsea dataview con consulta y límite", () => {
+    expect(
+      parseWorkflowNode({ id: "d", type: "dataview", query: "LIST FROM #libro", limit: 10 }),
+    ).toEqual({
+      id: "d",
+      label: undefined,
+      type: "dataview",
+      query: "LIST FROM #libro",
+      limit: 10,
+    });
+    expect(parseWorkflowNode({ id: "d", type: "dataview", query: "LIST" }))
+      .toMatchObject({ limit: 100 });
+  });
+
+  test("dataview exige consulta y un límite válido", () => {
+    withLocale("es", () => {
+      expect(() => parseWorkflowNode({ id: "d", type: "dataview" })).toThrow(
+        "Falta la consulta de Dataview en d.",
+      );
+      expect(() =>
+        parseWorkflowNode({ id: "d", type: "dataview", query: "LIST", limit: 0 }),
+      ).toThrow("limit debe ser un entero entre 1 y 2000.");
+    });
+  });
+
   test("parsea el nodo if", () => {
     expect(
       parseWorkflowNode({ id: "i", type: "if", path: "x", op: "eq", value: 1 }),

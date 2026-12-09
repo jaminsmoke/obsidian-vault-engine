@@ -14,6 +14,9 @@ export const INLINE_RERENDER_DELAY_MS = 50;
 /** Elementos por nodo y ejecución del motor de workflows. */
 export const MAX_WORKFLOW_ITEMS = 2000;
 
+/** Filas que devuelve un nodo dataview si no fija un límite. */
+export const DEFAULT_DATAVIEW_LIMIT = 100;
+
 /** Filas que se publican en una Base. */
 export const MAX_BASE_ROWS = 2000;
 

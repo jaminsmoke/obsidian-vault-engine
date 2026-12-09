@@ -70,6 +70,8 @@ En Ajustes, **Usar Workspaces** (con Project API key) activa la raíz `Workspace
 
 Composio puede trabajar con **Dataview** y **Templater** si los tienes instalados y habilitados. Son opcionales: en Ajustes → **Integraciones** (o con el comando *Revisar integraciones opcionales*) ves su estado y decides qué permisos das. Al guardar el consentimiento, **Instalación automática (experimental)** instala y habilita los plugins marcados; puedes desactivar ese ajuste para usar el flujo manual de Complementos. Usa una API interna de Obsidian y puede cambiar entre versiones. Sin esos plugins, todo lo demás funciona igual.
 
+Con Dataview permitido, los workflows tienen un nodo **Consulta de Dataview**: `query` acepta DQL `LIST` o `TABLE` y `limit` recorta las filas. Sirve para usar notas de la bóveda como entrada de un flujo; el detalle está en [[Documentación/Desarrollo/Workflows en Canvas|Workflows en Canvas]].
+
 ## Estado actual
 
 - El [[Conexiones|catálogo de la bóveda]] tiene 1.769 fichas de herramientas. Los estados de partida son 383 verificadas, 1.075 con un ejemplo documentado y 311 sin verificar.

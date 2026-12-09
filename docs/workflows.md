@@ -10,6 +10,7 @@ Cada familia se distingue por su color, icono y nombre. Las tarjetas muestran **
 | --- | --- |
 | `start` | Muestra el botón de ejecución manual. Admite un `value` inicial opcional y `inputs` con los parámetros del workflow. |
 | `tool` | Ejecuta una herramienta con una etiqueta explícita de lectura. Usa `tool`, `args` y, si hay varias cuentas, `account` con el alias o ID de la elegida. |
+| `dataview` | Consulta notas de la bóveda con una consulta DQL `LIST` o `TABLE`. Usa `query` y un `limit` opcional (100 por defecto, hasta 2000). |
 | `for` | Recorre una lista. Usa `path` si la lista está dentro de un objeto. Una herramienta situada después recibe cada elemento por separado. |
 | `if` | Evalúa `path`, `op` y `value`. Las flechas salientes se etiquetan `sí` o `no`. Después de un `for`, cada elemento va a la rama que le corresponde. |
 | `call` | Ejecuta otro workflow por su identificador. Usa `with` para pasar sus entradas y `output` para elegir la salida que sigue; después de un `for`, llama una vez por elemento. |
@@ -19,6 +20,8 @@ Cada familia se distingue por su color, icono y nombre. Las tarjetas muestran **
 Un workflow puede declarar `inputs` en el nodo de inicio, con `type` (`text`, `number` o `boolean`), `default` y, según el tipo, `min`/`max` u `options`. Escribe `{{input.dias}}` como valor completo de un argumento o en el `value` de un `if`; el motor valida nombres, tipos, rangos y opciones antes de la primera consulta, con un mensaje que nombra el parámetro. Sin `inputs`, el workflow se ejecuta igual que antes.
 
 En un nodo `tool`, escribe `"{{item.id}}"` como valor completo de un argumento para tomar el ID del elemento actual. Para APIs con `page` y `per_page`, `paginate` acepta `path`, `pageSize` (hasta 100) y `maxPages` (hasta 20). Si se llega al límite con una página llena, se muestra un error para evitar un resultado incompleto.
+
+El nodo `dataview` usa el plugin **Dataview** para leer la bóveda: `query` es una consulta DQL (`LIST FROM #libro`, `TABLE file.mtime FROM "Notas"`, etc.) y `limit` recorta las filas (100 por defecto, máximo 2000). Una consulta `TABLE` produce filas con las cabeceras como claves (incluida la columna de archivo); una `LIST`, filas `{ value }`. Los enlaces y fechas se entregan como texto para que `print`, `if` y `return` los usen sin conversiones. Antes hay que permitir Dataview en Ajustes → Integraciones; sin permiso o sin el plugin, solo falla ese nodo con un mensaje claro.
 
 El nodo `if` admite `eq`, `neq`, `gt`, `gte`, `lt`, `lte`, `exists` y `older-than-days`. En este último, `value` es un número de días y `path` apunta a una fecha.
 

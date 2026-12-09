@@ -199,6 +199,10 @@ export class WorkflowInspectorView extends ItemView {
       case "for":
         rows.push(["path", node.path ?? "—"]);
         break;
+      case "dataview":
+        rows.push(["query", node.query]);
+        rows.push(["limit", String(node.limit)]);
+        break;
       case "print":
         rows.push(["format", node.format]);
         if (node.columns.length) {

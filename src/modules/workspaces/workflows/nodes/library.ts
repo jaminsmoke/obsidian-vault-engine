@@ -29,6 +29,10 @@ export const nodeLibrary: Record<NodeKind, NodeDefinition> = {
     type: "tool", get title() { return t("wf.node.tool.title"); }, family: "tool", icon: "plug", prefix: "herramienta",
     get help() { return t("wf.node.tool.help"); }, size: { width: 350, height: 195 },
   },
+  dataview: {
+    type: "dataview", get title() { return t("wf.node.dataview.title"); }, family: "tool", icon: "database", prefix: "consulta",
+    get help() { return t("wf.node.dataview.help"); }, size: { width: 400, height: 210 },
+  },
   for: {
     type: "for", get title() { return t("wf.node.for.title"); }, family: "logic", icon: "repeat", prefix: "recorrer",
     get help() { return t("wf.node.for.help"); }, size: { width: 300, height: 195 },
@@ -72,6 +76,7 @@ export function createNodeText(
     body.push(`tool: ${tool.slug}`, `label: ${JSON.stringify(tool.name || tool.slug)}`, "args: {}");
   }
   if (type === "if") body.push("op: exists");
+  if (type === "dataview") body.push("query: LIST");
   if (type === "print") body.push("format: auto");
   if (type === "return") body.push(`name: ${id}`);
   return ["```composio-workflow", ...body, "```"].join("\n");

@@ -113,6 +113,45 @@ describe("workflows del Canvas nativo", () => {
     expect(state.get("salida")).toBeUndefined();
   });
 
+  test("dataview entrega filas normalizadas y respeta el límite del nodo", async () => {
+    const graph = read([
+      card("inicio", ["type: start"]),
+      card("consulta", ["type: dataview", "query: LIST FROM \"\"", "limit: 2"]),
+      card("salida", ["type: print"]),
+    ], [edge("inicio", "consulta"), edge("consulta", "salida")]);
+    const state = recorded();
+    const calls: [string, number][] = [];
+    await runWorkflow(graph, "inicio", {
+      update: state.update,
+      execute: () => Promise.reject(new Error("sin herramienta")),
+      dataview: (query, limit) => {
+        calls.push([query, limit]);
+        return Promise.resolve([{ File: "a.md" }, { File: "b.md" }]);
+      },
+    });
+    expect(calls).toEqual([["LIST FROM \"\"", 2]]);
+    expect(state.get("consulta")).toMatchObject({ status: "done", count: 2 });
+    expect(state.payload("salida")).toEqual([{ File: "a.md" }, { File: "b.md" }]);
+  });
+
+  test("un fallo de dataview se queda en su nodo y no imprime resultados", async () => {
+    const graph = read([
+      card("inicio", ["type: start"]),
+      card("consulta", ["type: dataview", "query: LIST"]),
+      card("salida", ["type: print"]),
+    ], [edge("inicio", "consulta"), edge("consulta", "salida")]);
+    const state = recorded();
+    const failure = await runWorkflow(graph, "inicio", {
+      update: state.update,
+      execute: () => Promise.reject(new Error("sin herramienta")),
+      dataview: () => Promise.reject(new Error("Dataview no está instalado o habilitado.")),
+    }).then(() => undefined, (error: unknown) => error);
+    if (!(failure instanceof Error)) throw new Error("Se esperaba un error de Dataview.");
+    expect(failure.message).toBe("Dataview no está instalado o habilitado.");
+    expect(state.get("consulta")?.status).toBe("error");
+    expect(state.get("salida")).toBeUndefined();
+  });
+
   test("valida las etiquetas de salida y rechaza ciclos antes de ejecutar", () => {
     expect(() => read([
       card("condicion", ["type: if", "op: exists"]),
