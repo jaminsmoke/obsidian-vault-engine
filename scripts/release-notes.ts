@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { extractReleaseNotes } from "../src/lib/release-notes";
+import { extractReleaseNotes } from "../src/core/lib/release-notes";
 
 const args = process.argv.slice(2);
 const version = args.find((arg) => !arg.startsWith("--"));

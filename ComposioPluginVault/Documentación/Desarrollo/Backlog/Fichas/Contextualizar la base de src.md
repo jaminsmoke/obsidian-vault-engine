@@ -1,11 +1,12 @@
 ---
-estado: En curso
+estado: Hecho
 prioridad: Media
 area: Desarrollo
 tipo: Deuda técnica
 esfuerzo: L
 orden: 400
 creado: 2026-12-09
+cerrado: 2026-12-09
 depende_de:
   - "[[Limpieza de duplicaciones en src]]"
 propuesta: P48
@@ -125,7 +126,7 @@ cssclasses:
 > - [x] Build y lint en verde.
 > - [x] Sin imports rotos ni rutas antiguas.
 > - [x] Cobertura y arquitectura actualizadas.
-> - [ ] Release publicada.
+> - [x] Release 0.5.42 publicada.
 
 ## Documentación / Enlaces
 
@@ -138,7 +139,7 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Implementación 2026-12-09 (pendiente de release)
+> [!example]- Implementación 2026-12-09 (cierre 0.5.42)
 >
 > ### Resumen
 > La base sale de la raíz: `api`, `payload`, `lib` e `i18n` viven en `core/`; `plugin/` pasa a `host/`. Sin cambios de comportamiento.

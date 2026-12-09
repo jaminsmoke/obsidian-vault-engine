@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.42
+
+- **Base contextualizada (P48).** `api`, `payload`, `lib` e `i18n` pasan a `src/core/`; `plugin/` pasa a `src/host/`. La raíz de `src` queda con `core`, `host`, `modules`, `ui` y `main.ts`. Sin cambios de comportamiento; 582 tests, build y lint en verde.
+
 ## 0.5.41
 
 - **Limpieza de duplicaciones (P47).** `isWriteTool` pasa a `lib/tool-kind`; la carga de bloques usa un único `loadCachedResult`; la caché de catálogo comparte mecánica para tools y toolkits; `formatScalar` gana `datetime` y `render/value` lo consume; los topes usan `clamp`. Sin cambios visibles; 582 tests, build y lint en verde.
