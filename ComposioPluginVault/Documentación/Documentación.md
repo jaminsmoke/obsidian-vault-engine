@@ -28,7 +28,7 @@ tags:
 - [[Issues de GitHub]] — panel de trabajo con issues de un repositorio.
 - [[Workspaces/GitHub/Repositories List/Repositories List.workpage|Repositories List]] — ejemplo canónico GitHub (workflow + work page).
 - [[Paneles/Repositorios sin actividad|Panel legado `view`]] — referencia del bloque `composio-workflow` (el demo con umbral vive en `src/modules/workspaces/workflows/fixtures/workflows/`).
-- [[Documentación/Desarrollo/Workflows en Canvas|Workflows en Canvas]] — nodos, Workspaces y paneles.
+- [[Documentación/Desarrollo/Workflows en Canvas|Workflows en Canvas]] — stub → [`docs/workflows.md`](https://github.com/jaminsmoke/obsidian-composio-tools/blob/main/docs/workflows.md).
 
 ## Repositorio
 
