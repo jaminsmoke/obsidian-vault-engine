@@ -8,7 +8,7 @@ tags:
 # Gmail
 
 > [!summary] Correo, hilos, borradores, etiquetas y ajustes de la cuenta
-> Cada ficha es un ejemplo completo con una tool real de Gmail. La implementación de los bloques vive en [[Bloques]].
+> Cada ficha es un ejemplo completo con una tool real de Gmail. La implementación de los bloques vive en [[Documentación/Desarrollo/Marcos/Marcos|Bloques]].
 
 ## Catálogo
 

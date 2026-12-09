@@ -6,7 +6,7 @@ tags:
 
 # Gráficos
 
-Parte de [[Bloques]].
+Parte de [[Documentación/Desarrollo/Marcos/Marcos|Bloques]].
 
 > [!summary] Un array numérico en barras o línea
 > Para estrellas, tamaños, cuotas o cualquier serie de números que devuelva una tool de lectura.
@@ -55,4 +55,4 @@ refresh: manual
 > Si necesitas las etiquetas y los enlaces de cada elemento, usa [[Listas]]; si necesitas varias columnas, [[Tablas]]. El gráfico es para ver la forma de los números de un vistazo.
 
 ---
-← [[Tablas]] · [[Bloques]] · [[Botones]] →
+← [[Tablas]] · [[Documentación/Desarrollo/Marcos/Marcos|Bloques]] · [[Botones]] →

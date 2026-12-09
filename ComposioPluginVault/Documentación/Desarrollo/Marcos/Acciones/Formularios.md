@@ -6,7 +6,7 @@ tags:
 
 # Formularios
 
-Parte de [[Bloques]].
+Parte de [[Documentación/Desarrollo/Marcos/Marcos|Bloques]].
 
 > [!summary] Campos + botón
 > Ejecuta una tool con argumentos que se escriben en la propia nota.
@@ -130,4 +130,4 @@ En tools de escritura el formulario siempre pide confirmación, igual que [[Boto
 
 ---
 
-← [[Acciones]] · [[Bloques]] · [[Variables]] →
+← [[Acciones]] · [[Documentación/Desarrollo/Marcos/Marcos|Bloques]] · [[Variables]] →

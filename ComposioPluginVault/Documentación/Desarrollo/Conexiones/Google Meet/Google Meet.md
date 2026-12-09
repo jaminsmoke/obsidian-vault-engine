@@ -8,7 +8,7 @@ tags:
 # Google Meet
 
 > [!summary] Espacios, miembros y artefactos de las reuniones
-> Cada ficha es un ejemplo con una tool real de Google Meet. La implementación de los bloques vive en [[Bloques]].
+> Cada ficha es un ejemplo con una tool real de Google Meet. La implementación de los bloques vive en [[Documentación/Desarrollo/Marcos/Marcos|Bloques]].
 
 ## Catálogo
 

@@ -6,7 +6,7 @@ tags:
 
 # Valores
 
-Parte de [[Bloques]].
+Parte de [[Documentación/Desarrollo/Marcos/Marcos|Bloques]].
 
 > [!summary] Un dato de un GET
 > Ejecuta una tool de lectura y muestra un campo con formato y refresco.
@@ -155,4 +155,4 @@ Solo admite tools de lectura.
 
 ---
 
-← [[Valores]] · [[Bloques]] · [[Campos]] →
+← [[Valores]] · [[Documentación/Desarrollo/Marcos/Marcos|Bloques]] · [[Campos]] →

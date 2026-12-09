@@ -81,6 +81,16 @@ Si no hace falta abrir otra nota, `dev:screenshot` captura la vista actual y no 
 
 ## Recetas
 
+### Revisar los enlaces de la documentación activa
+
+Esta consulta usa el índice de Obsidian para comprobar los destinos de las notas activas. El catálogo y el historial de fichas se revisan aparte.
+
+```powershell
+obsidian vault=ComposioPluginVault eval 'code=Object.entries(app.metadataCache.unresolvedLinks).filter(([path, links]) => path.startsWith("Documentaci\u00f3n/") && path.endsWith(".md") && !path.includes("/Cat\u00e1logo/") && !path.includes("/Backlog/") && Object.keys(links).length)'
+```
+
+El índice puede marcar como pendientes referencias de archivos `.canvas` que sí abren. Comprueba los nodos `file` directamente con `app.vault.getFileByPath(node.file)` y los wikilinks del Canvas con `app.metadataCache.getFirstLinkpathDest(link, canvas.path)`.
+
 ```bash
 # leer, buscar, contar
 obsidian vault=ComposioPluginVault read file=Agents

@@ -6,7 +6,7 @@ tags:
 
 # Variables
 
-Parte de [[Bloques]].
+Parte de [[Documentación/Desarrollo/Marcos/Marcos|Bloques]].
 
 > [!summary] Datos de la nota en el momento de ejecutar
 > Las variables se resuelven al refrescar un valor o al pulsar un botón, y solo dentro de `args`.
@@ -73,4 +73,4 @@ Con `idPath` guardas un solo campo (por ejemplo, el `id` de un comentario) y evi
 
 ---
 
-← [[Formularios]] · [[Bloques]] · [[Refresco y caché]] →
+← [[Formularios]] · [[Documentación/Desarrollo/Marcos/Marcos|Bloques]] · [[Refresco y caché]] →

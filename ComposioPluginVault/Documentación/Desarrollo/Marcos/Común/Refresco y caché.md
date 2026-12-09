@@ -6,7 +6,7 @@ tags:
 
 # Refresco y caché
 
-Parte de [[Bloques]].
+Parte de [[Documentación/Desarrollo/Marcos/Marcos|Bloques]].
 
 > [!summary] No llamar a la API en cada render
 > Los bloques guardan el resultado por `tool + args` y lo reutilizan durante un TTL.
@@ -56,4 +56,4 @@ ttl: 60
 - Para paneles, `manual` o `ttl` de 60–300 s suele ser suficiente.
 
 ---
-← [[Variables]] · [[Bloques]] →
+← [[Variables]] · [[Documentación/Desarrollo/Marcos/Marcos|Bloques]] →

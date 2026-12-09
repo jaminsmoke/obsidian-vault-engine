@@ -8,7 +8,7 @@ tags:
 # Notion
 
 > [!summary] Páginas, bloques, bases de datos, vistas y archivos del workspace
-> Cada ficha es un ejemplo con una tool real de Notion. La implementación de los bloques vive en [[Bloques]].
+> Cada ficha es un ejemplo con una tool real de Notion. La implementación de los bloques vive en [[Documentación/Desarrollo/Marcos/Marcos|Bloques]].
 
 ## Catálogo
 

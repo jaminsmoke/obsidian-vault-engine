@@ -8,7 +8,7 @@ tags:
 # Google Drive
 
 > [!summary] Archivos, carpetas, permisos, comentarios, revisiones, cambios y unidades compartidas
-> Cada ficha es un ejemplo con una tool real de Google Drive. La implementación de los bloques vive en [[Bloques]].
+> Cada ficha es un ejemplo con una tool real de Google Drive. La implementación de los bloques vive en [[Documentación/Desarrollo/Marcos/Marcos|Bloques]].
 
 ## Catálogo
 

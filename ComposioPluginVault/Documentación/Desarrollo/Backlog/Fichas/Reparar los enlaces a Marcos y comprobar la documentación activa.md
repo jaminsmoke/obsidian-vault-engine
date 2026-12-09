@@ -1,11 +1,12 @@
 ---
-estado: Por hacer
+estado: Hecho
 prioridad: Media
 area: Documentación
 tipo: Deuda técnica
 esfuerzo: S
 orden: 580
 creado: 2026-12-09
+cerrado: 2026-12-09
 depende_de:
   - "[[Revisión masiva de documentación]]"
 propuesta: P84
@@ -34,19 +35,19 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Los enlaces activos a Marcos resuelven desde las guías de GitHub, Gmail, Google y Notion.
-> - [ ] El Canvas de revisión abre sus referencias. Las fichas históricas preservan el texto y sus enlaces siguen siendo navegables.
-> - [ ] La comprobación distingue los enlaces activos rotos de ejemplos de sintaxis o referencias históricas intencionadas.
+> - [x] Los enlaces activos a Marcos resuelven desde las guías de GitHub, Gmail, Google y Notion.
+> - [x] El Canvas de revisión abre sus referencias. Las fichas históricas preservan el texto y sus enlaces siguen siendo navegables.
+> - [x] La comprobación distingue los enlaces activos rotos de ejemplos de sintaxis o referencias históricas intencionadas.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [ ] Agrupar destinos repetidos, corregir las referencias y repetir el inventario de enlaces de Obsidian.
+> - [x] Agrupar destinos repetidos, corregir las referencias y repetir el inventario de enlaces de Obsidian.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Pruebas y comprobaciones del cambio registradas.
+> - [x] Pruebas y comprobaciones del cambio registradas.
 
 ## Documentación / Enlaces
 
@@ -56,4 +57,5 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Rellenar al terminar
+> [!example]- Implementación en 0.6.10
+> Se actualizaron 35 enlaces en 23 notas y se hizo explícito el destino del título en el Canvas de revisión. Obsidian devolvió cero enlaces sin resolver en la documentación activa y confirmó los dos nodos de archivo del Canvas. Comprobación reproducible en Agents.md. 668 pruebas, build y lint en verde.

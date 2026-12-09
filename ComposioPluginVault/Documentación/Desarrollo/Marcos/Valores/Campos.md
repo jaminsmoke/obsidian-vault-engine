@@ -6,7 +6,7 @@ tags:
 
 # Campos
 
-Parte de [[Bloques]].
+Parte de [[Documentación/Desarrollo/Marcos/Marcos|Bloques]].
 
 > [!summary] Varios datos de una sola llamada
 > Ejecuta una tool de lectura **una vez** y muestra varios campos con etiqueta, formato y enlace.
@@ -90,4 +90,4 @@ args:
 
 ---
 
-← [[Valores]] · [[Bloques]] · [[Listas]] →
+← [[Valores]] · [[Documentación/Desarrollo/Marcos/Marcos|Bloques]] · [[Listas]] →

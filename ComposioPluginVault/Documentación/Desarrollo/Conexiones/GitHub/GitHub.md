@@ -8,7 +8,7 @@ tags:
 # GitHub
 
 > [!summary] Usuario, repositorios, revisión, acciones y actividad
-> Cada ficha es un ejemplo completo con una tool real de GitHub. La implementación de los bloques vive en [[Bloques]].
+> Cada ficha es un ejemplo completo con una tool real de GitHub. La implementación de los bloques vive en [[Documentación/Desarrollo/Marcos/Marcos|Bloques]].
 
 ## Catálogo
 

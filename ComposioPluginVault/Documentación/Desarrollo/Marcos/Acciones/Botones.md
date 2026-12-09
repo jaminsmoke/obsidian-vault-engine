@@ -6,7 +6,7 @@ tags:
 
 # Botones
 
-Parte de [[Bloques]].
+Parte de [[Documentación/Desarrollo/Marcos/Marcos|Bloques]].
 
 > [!summary] Una acción con argumentos
 > Ejecuta cualquier tool, de lectura o de escritura, con variables resueltas al pulsar. El resultado se puede copiar con el botón **Copiar**.
@@ -98,4 +98,4 @@ Las tools con `createHint`, `updateHint` o `destructiveHint` están bloqueadas h
 
 ---
 
-← [[Tablas]] · [[Bloques]] · [[Acciones]] →
+← [[Tablas]] · [[Documentación/Desarrollo/Marcos/Marcos|Bloques]] · [[Acciones]] →

@@ -6,7 +6,7 @@ tags:
 
 # Cronologías
 
-Parte de [[Bloques]].
+Parte de [[Documentación/Desarrollo/Marcos/Marcos|Bloques]].
 
 > [!summary] Actividad ordenada con fechas
 > Como `list`, pero con una línea de tiempo: en el detalle de cada elemento se ve su fecha relativa («hace 2 días», «ayer») junto al subtítulo.
@@ -52,4 +52,4 @@ El bloque no reordena: pinta la lista en el orden en que la devuelve la tool. Si
 > Para commits, releases, issues recientes o cualquier actividad con fecha. Si la fecha no aporta, [[Listas]] es más compacta.
 
 ---
-← [[Gráficos]] · [[Bloques]] · [[Botones]] →
+← [[Gráficos]] · [[Documentación/Desarrollo/Marcos/Marcos|Bloques]] · [[Botones]] →

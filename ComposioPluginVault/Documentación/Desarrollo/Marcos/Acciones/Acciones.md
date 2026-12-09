@@ -6,7 +6,7 @@ tags:
 
 # Acciones
 
-Parte de [[Bloques]].
+Parte de [[Documentación/Desarrollo/Marcos/Marcos|Bloques]].
 
 > [!summary] Varios botones en una fila
 > Para paneles: agrupa acciones relacionadas y comparte el área de resultado.
@@ -48,4 +48,4 @@ Todos comparten el mismo `<pre>` de resultado, con su botón **Copiar**, así qu
 
 ---
 
-← [[Botones]] · [[Bloques]] · [[Formularios]] →
+← [[Botones]] · [[Documentación/Desarrollo/Marcos/Marcos|Bloques]] · [[Formularios]] →

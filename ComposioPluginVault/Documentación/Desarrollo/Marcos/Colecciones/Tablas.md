@@ -6,7 +6,7 @@ tags:
 
 # Tablas
 
-Parte de [[Bloques]].
+Parte de [[Documentación/Desarrollo/Marcos/Marcos|Bloques]].
 
 > [!summary] Un array en columnas
 > Como `list`, pero cada elemento se pinta en una tabla con las columnas que definas.
@@ -142,4 +142,4 @@ Ejemplos reales: [[GITHUB_LIST_PULL_REQUESTS|Pull requests]], [[GITHUB_LIST_COMM
 
 ---
 
-← [[Listas]] · [[Bloques]] · [[Botones]] →
+← [[Listas]] · [[Documentación/Desarrollo/Marcos/Marcos|Bloques]] · [[Botones]] →

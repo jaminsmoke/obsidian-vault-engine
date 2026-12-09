@@ -6,7 +6,7 @@ tags:
 
 # En línea con el texto (`composio:`)
 
-Parte de [[Bloques]] · [[Valores]].
+Parte de [[Documentación/Desarrollo/Marcos/Marcos|Bloques]] · [[Valores]].
 
 > [!summary] Un dato dentro de una frase
 > Usa código inline con el prefijo `composio:` cuando un valor tiene que vivir en la misma línea que el texto, en vez de en un bloque cercado.
@@ -35,4 +35,4 @@ Este repo tiene `composio: tool=GITHUB_GET_A_REPOSITORY args.owner=jaminsmoke ar
 ```
 
 ---
-← [[Valores]] · [[Bloques]] · [[Campos]] →
+← [[Valores]] · [[Documentación/Desarrollo/Marcos/Marcos|Bloques]] · [[Campos]] →

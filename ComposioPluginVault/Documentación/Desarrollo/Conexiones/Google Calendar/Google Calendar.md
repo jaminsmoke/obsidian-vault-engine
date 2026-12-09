@@ -8,7 +8,7 @@ tags:
 # Google Calendar
 
 > [!summary] Eventos, calendarios, disponibilidad, ACL, ajustes y recursos
-> Cada ficha es un ejemplo con una tool real de Google Calendar. La implementación de los bloques vive en [[Bloques]].
+> Cada ficha es un ejemplo con una tool real de Google Calendar. La implementación de los bloques vive en [[Documentación/Desarrollo/Marcos/Marcos|Bloques]].
 
 ## Catálogo
 

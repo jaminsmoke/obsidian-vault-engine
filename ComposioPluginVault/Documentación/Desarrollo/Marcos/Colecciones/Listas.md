@@ -6,7 +6,7 @@ tags:
 
 # Listas
 
-Parte de [[Bloques]].
+Parte de [[Documentación/Desarrollo/Marcos/Marcos|Bloques]].
 
 > [!summary] Un array con plantilla por elemento
 > Lista repositorios, issues, correos o cualquier array que devuelva una tool.
@@ -85,4 +85,4 @@ Cada página se cachea por `tool + args`; si falla una página posterior se cons
 
 ---
 
-← [[Campos]] · [[Bloques]] · [[Tablas]] →
+← [[Campos]] · [[Documentación/Desarrollo/Marcos/Marcos|Bloques]] · [[Tablas]] →

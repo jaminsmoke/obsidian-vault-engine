@@ -8,7 +8,7 @@ tags:
 # Google Docs
 
 > [!summary] Documentos, texto, tablas, imágenes, encabezados, pestañas y archivos de Drive
-> Cada ficha es un ejemplo con una tool real de Google Docs. La implementación de los bloques vive en [[Bloques]].
+> Cada ficha es un ejemplo con una tool real de Google Docs. La implementación de los bloques vive en [[Documentación/Desarrollo/Marcos/Marcos|Bloques]].
 
 ## Catálogo
 
