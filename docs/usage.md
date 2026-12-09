@@ -72,6 +72,8 @@ Composio puede trabajar con **Dataview** y **Templater** si los tienes instalado
 
 Con Dataview permitido, los workflows tienen un nodo **Consulta de Dataview**: `query` acepta DQL `LIST` o `TABLE` y `limit` recorta las filas. Sirve para usar notas de la bóveda como entrada de un flujo; el detalle está en [[Documentación/Desarrollo/Workflows en Canvas|Workflows en Canvas]].
 
+Con Templater permitido, el nodo **Crear nota con Templater** genera notas desde una plantilla con los datos del workflow. Solo crea notas; no añade ni sobrescribe. Detalle y placeholders en la misma guía.
+
 En un bloque `form`, un `select` puede llenar sus opciones con Dataview en vez de una tool:
 
 ```composio

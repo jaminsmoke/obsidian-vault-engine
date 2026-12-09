@@ -170,8 +170,7 @@ describe("workflows del Canvas nativo", () => {
     expect(state.payload("salida")).toEqual([{ File: "a.md" }]);
   });
 
-  test("dataview falla antes de consultar si falta un parámetro", async () => {
-    const graph = read([
+  test("dataview falla antes de consultar si falta un parámetro", async () => {    const graph = read([
       card("inicio", ["type: start"]),
       card("consulta", ["type: dataview", 'query: LIST FROM "{{input.carpeta}}"']),
     ], [edge("inicio", "consulta")]);
@@ -189,6 +188,57 @@ describe("workflows del Canvas nativo", () => {
     expect(failure.message).toContain("El parámetro carpeta no está declarado");
     expect(called).toBe(false);
     expect(state.get("consulta")?.status).toBe("error");
+  });
+
+  test("templater crea una nota por elemento y devuelve las rutas", async () => {
+    const graph = read([
+      card("inicio", [
+        "type: start",
+        'value: [{titulo: "Alfa"}, {titulo: "Beta"}]',
+        "inputs:",
+        "  dias: { type: number, default: 7 }",
+      ]),
+      card("crear", [
+        "type: templater",
+        'template: "Plantillas/Nota.md"',
+        'name: "{{item.titulo}}"',
+      ]),
+      card("salida", ["type: return", "name: notas"]),
+    ], [edge("inicio", "crear"), edge("crear", "salida")]);
+    const state = recorded();
+    const calls: { template: string; item: unknown; inputs: unknown }[] = [];
+    const outputs = await runWorkflow(graph, "inicio", {
+      update: state.update,
+      execute: () => Promise.reject(new Error("sin herramienta")),
+      templater: (node, item, inputs) => {
+        calls.push({ template: node.template, item, inputs });
+        return Promise.resolve(`Notas/${(item as { titulo: string }).titulo}.md`);
+      },
+    });
+    expect(calls).toHaveLength(2);
+    expect(calls[0]).toEqual({
+      template: "Plantillas/Nota.md",
+      item: { titulo: "Alfa" },
+      inputs: { dias: 7 },
+    });
+    expect(state.get("crear")).toMatchObject({ status: "done", count: 2 });
+    expect(outputs.get("notas")?.data).toEqual(["Notas/Alfa.md", "Notas/Beta.md"]);
+  });
+
+  test("templater con un objeto crea una sola nota", async () => {
+    const graph = read([
+      card("inicio", ["type: start", 'value: {titulo: "Alfa"}']),
+      card("crear", ["type: templater", 'template: "Plantillas/Nota.md"']),
+      card("salida", ["type: return", "name: nota"]),
+    ], [edge("inicio", "crear"), edge("crear", "salida")]);
+    const state = recorded();
+    const outputs = await runWorkflow(graph, "inicio", {
+      update: state.update,
+      execute: () => Promise.reject(new Error("sin herramienta")),
+      templater: () => Promise.resolve("Notas/Alfa.md"),
+    });
+    expect(state.get("crear")).toMatchObject({ status: "done", count: 1 });
+    expect(outputs.get("nota")?.data).toBe("Notas/Alfa.md");
   });
 
   test("un fallo de dataview se queda en su nodo y no imprime resultados", async () => {

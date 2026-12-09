@@ -49,6 +49,14 @@ Los permisos se eligen al crear la clave y no se pueden editar después. Si falt
 - «Toolkits permitidos» limita la sesión de ejecución en el servidor; la pestaña Conexiones sigue usando una sesión sin límites para listar todas las apps.
 - `confirm: false` en un bloque de escritura se ignora salvo que actives «Permitir confirm: false en notas» en Ajustes.
 
+## Integraciones opcionales
+
+- **Dataview** solo lee la bóveda: una consulta puede ver cualquier nota que el plugin pueda indexar. Se activa con opt-in y sus errores se quedan en el nodo o campo que la usa.
+- **Templater** crea notas a partir de plantillas del usuario. Las plantillas pueden ejecutar JavaScript y comandos del sistema: revísalas antes de usarlas y no las descargues de fuentes no confiables.
+- El plugin solo llama a la plantilla indicada en el nodo; nunca usa el contenido de una tool como plantilla.
+- Los valores que se sustituyen en la plantilla escapan `<%` para que una respuesta no se ejecute como código de Templater.
+- Ninguna integración se instala ni se habilita en silencio: primero hay consentimiento explícito.
+
 ## Modo seguro de bloques
 
 - Con **Modo seguro** activo, los bloques `composio` y el código inline fuera de las **carpetas de confianza** no llaman a Composio hasta pulsar «Cargar».

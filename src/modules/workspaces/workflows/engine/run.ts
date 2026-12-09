@@ -3,8 +3,8 @@ import { t } from "../../../../core/i18n";
 import { errorMessage } from "../../../../core/runtime/errors";
 import { MAX_WORKFLOW_ITEMS, DEFAULT_DATAVIEW_LIMIT } from "../../../../core/runtime/time/limits";
 import type { WorkflowGraph, WorkflowPort } from "../canvas/graph";
-import type { CallNode, PrintNode, ReturnNode, ToolNode } from "../nodes/types";
-import { resolveInputs } from "./inputs";
+import type { CallNode, PrintNode, ReturnNode, TemplaterNode, ToolNode } from "../nodes/types";
+import { resolveInputs, type WorkflowInputs } from "./inputs";
 import {
   NestedCallError, preview, type NestedTrace, type TraceOutput, type WorkflowTrace,
 } from "./trace";
@@ -39,6 +39,7 @@ export type WorkflowRuntime = {
   update: (id: string, state: WorkflowNodeState) => void;
   call?: (workflow: string, params: Record<string, unknown>) => Promise<CallOutcome>;
   dataview?: (query: string, limit: number, origin?: string) => Promise<unknown[]>;
+  templater?: (node: TemplaterNode, item: unknown, inputs: WorkflowInputs) => Promise<unknown>;
   budget?: RequestBudget;
   now?: () => number;
 };
@@ -165,6 +166,22 @@ export async function runWorkflow(
           const rows = await runtime.dataview(query, node.limit ?? DEFAULT_DATAVIEW_LIMIT, origin);
           outputs.next = items(rows);
           count = rows.length;
+          break;
+        }
+        case "templater": {
+          if (!runtime.templater) throw new Error(t("wfe.templaterMissing"));
+          const batch = input.kind === "items"
+            ? input.data
+            : Array.isArray(input.data) ? input.data : undefined;
+          if (batch) {
+            const paths: unknown[] = [];
+            for (const entry of batch) paths.push(await runtime.templater(node, entry, inputs));
+            outputs.next = items(paths);
+            count = paths.length;
+          } else {
+            outputs.next = value(await runtime.templater(node, input.data, inputs));
+            count = 1;
+          }
           break;
         }
         case "call": {

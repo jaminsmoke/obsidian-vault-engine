@@ -16,9 +16,10 @@ test("cada opción del catálogo crea una tarjeta que el motor reconoce", () => 
   });
   const graph = readWorkflowGraph({ nodes, edges: [] }, Bun.YAML.parse);
   expect([...graph.nodes.values()].map((node) => node.type))
-    .toEqual(["start", "tool", "dataview", "for", "if", "call", "print", "return"]);
+    .toEqual(["start", "tool", "dataview", "templater", "for", "if", "call", "print", "return"]);
   expect(graph.nodes.get("herramienta")).toMatchObject({ label: "Leer: perfil", tool: "GITHUB_GET_PROFILE", args: {} });
   expect(graph.nodes.get("consulta")).toMatchObject({ query: "LIST" });
+  expect(graph.nodes.get("plantilla")).toMatchObject({ template: "Plantillas/Nota.md" });
   expect(graph.nodes.get("condicion")).toMatchObject({ op: "exists" });
   expect(graph.nodes.get("llamar")).toMatchObject({ workflow: "github.repositorios-sin-actividad", with: {} });
   withLocale("es", () => {

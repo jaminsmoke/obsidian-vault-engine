@@ -209,6 +209,12 @@ export class WorkflowInspectorView extends ItemView {
         rows.push(["limit", String(node.limit)]);
         if (node.origin) rows.push(["origin", node.origin]);
         break;
+      case "templater":
+        rows.push(["template", node.template]);
+        if (node.folder) rows.push(["folder", node.folder]);
+        if (node.name) rows.push(["name", node.name]);
+        if (node.open) rows.push(["open", "true"]);
+        break;
       case "print":
         rows.push(["format", node.format]);
         if (node.columns.length) {

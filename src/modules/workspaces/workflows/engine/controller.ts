@@ -15,6 +15,7 @@ import { projectBaseRows } from "../storage/rows";
 import { publishBaseRows } from "../storage/vault";
 import { canUseWorkspaces } from "../../packages/lifecycle/create";
 import { runDataviewQuery } from "../../../../integrations/dataview";
+import { createNoteFromTemplate } from "../../../../integrations/templater";
 import { enterCall, type CallFrame } from "./calls";
 import { runKey, usesOnlyDefaults } from "./inputs";
 import {
@@ -180,6 +181,17 @@ export class WorkflowController {
         return runDataviewQuery(this.plugin.app, this.plugin.settings, query, {
           limit,
           origin: origin ?? execution.origin,
+        });
+      },
+      templater: async (node, item, inputs) => {
+        execution.assertScope();
+        return createNoteFromTemplate(this.plugin.app, this.plugin.settings, {
+          template: node.template,
+          folder: node.folder,
+          name: node.name,
+          open: node.open,
+          item,
+          vars: inputs,
         });
       },
     }, params);

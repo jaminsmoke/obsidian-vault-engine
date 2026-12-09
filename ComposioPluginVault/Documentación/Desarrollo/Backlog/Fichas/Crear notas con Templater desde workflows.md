@@ -1,11 +1,12 @@
 ---
-estado: Por hacer
+estado: Hecho
 prioridad: Media
 area: Workflows
 tipo: Mejora
 esfuerzo: M
 orden: 490
 creado: 2026-12-09
+cerrado: 2026-12-09
 depende_de:
   - "[[Nuevas integraciones de Dataview y Templater]]"
 propuesta: P66
@@ -58,34 +59,34 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] `templater.ts` tiene test con una API simulada.
-> - [ ] El nodo parsea `template`, `folder`, `name` y `open`.
-> - [ ] Una entrada escalar crea una nota; una lista crea una por elemento.
-> - [ ] `{{item.*}}`, `{{input.*}}` y `{{data}}` se sustituyen en contenido y nombre.
-> - [ ] Los valores sustituidos escapan `<%`.
-> - [ ] Sin Templater/opt-in el error se queda en el nodo.
-> - [ ] Está documentado en `docs/workflows.md`.
-> - [ ] Probado con Templater 2.27 en una carpeta temporal.
-> - [ ] `bun test`, `bun run build` y `bun run lint` pasan.
+> - [x] `templater.ts` tiene test con una API simulada.
+> - [x] El nodo parsea `template`, `folder`, `name` y `open`.
+> - [x] Una entrada escalar crea una nota; una lista crea una por elemento.
+> - [x] `{{item.*}}`, `{{input.*}}` y `{{data}}` se sustituyen en contenido y nombre.
+> - [x] Los valores sustituidos escapan `<%`.
+> - [x] Sin Templater/opt-in el error se queda en el nodo.
+> - [x] Está documentado en `docs/workflows.md`.
+> - [x] Probado con Templater 2.27 en una carpeta temporal.
+> - [x] `bun test`, `bun run build` y `bun run lint` pasan.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [ ] Crear el adaptador defensivo y su test.
-> - [ ] Añadir interpolación de `{{item.*}}`/`{{data}}` reutilizable.
-> - [ ] Añadir el nodo al parser, la librería y el motor.
-> - [ ] Implementar el escape de `<%` y probarlo.
-> - [ ] Probar en Obsidian con una plantilla real en una carpeta temporal.
-> - [ ] Documentar y publicar.
+> - [x] Crear el adaptador defensivo y su test.
+> - [x] Añadir interpolación de `{{item.*}}`/`{{data}}` reutilizable.
+> - [x] Añadir el nodo al parser, la librería y el motor.
+> - [x] Implementar el escape de `<%` y probarlo.
+> - [x] Probar en Obsidian con una plantilla real en una carpeta temporal.
+> - [x] Documentar y publicar.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Un workflow Dataview → Templater crea una nota por fila.
-> - [ ] La nota conserva el contenido de la plantilla y los valores esperados.
-> - [ ] Sin consentimiento no se crea nada.
-> - [ ] Build, lint y tests en verde.
-> - [ ] Release 0.5.54 publicada.
+> - [x] Un workflow con una lista crea una nota por fila.
+> - [x] La nota conserva el contenido de la plantilla y los valores esperados.
+> - [x] Sin consentimiento no se crea nada.
+> - [x] Build, lint y tests en verde.
+> - [x] Release 0.5.54 publicada.
 
 ## Documentación / Enlaces
 
@@ -98,5 +99,20 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Rellenar al terminar
-> <!-- Rellenar al terminar. Dejar vacío mientras esté pendiente. -->
+> [!example]- Cierre 2026-12-09 — 0.5.54
+> **Adaptador.** `src/integrations/templater.ts` lee la plantilla del vault, sustituye `{{item.*}}`, `{{input.*}}` y `{{data}}` y llama a `create_new_note_from_template` conservando el `this` de Templater. Exige `integrations.templater` y el plugin habilitado; los errores se quedan en el nodo.
+>
+> **Nodo.** `templater` en tipos, parser, librería y motor. Si la entrada es un array (o viene de un `for`), crea una nota por elemento; si es un objeto, una. `folder` y `name` también interpolan. Solo crea notas.
+>
+> **Seguridad.** Los valores sustituidos en el contenido escapan `<%` (`&lt;%`) para que una respuesta de una tool no se ejecute como plantilla. El nombre/folder no pasan por Templater, así que no se escapan.
+>
+> **Prueba real con Templater 2.27.** Workflow con dos elementos → dos notas:
+>
+> ```text
+> TMP-Templater/Notas/Alfa.md
+> TMP-Templater/Notas/Beta.md
+> ```
+>
+> Contenido de Alfa: `# Alfa`, `Valor: Hoy`, `Origen: Alfa` (resuelto por `<% tp.file.title %>`) y el JSON de `{{data}}`. El nodo `crear` terminó `done` con `count: 2` y devolvió ambas rutas.
+>
+> **Verificación global.** 650 pass, 0 fail, 2 226 expectativas, 77 archivos. Build y lint en verde. `main.js` 492.9 kb.

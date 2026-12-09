@@ -130,6 +130,18 @@ export function parseWorkflowNode(data: unknown): WorkflowNode {
       return { id, label, type: data.type, path: string(data.path) };
     case "dataview":
       return { id, label, type: data.type, ...parseDataviewSettings(data, id) };
+    case "templater": {
+      const template = string(data.template);
+      if (!template) throw new Error(t("wfe.templaterTemplateMissing", { id }));
+      if (data.open !== undefined && typeof data.open !== "boolean") {
+        throw new Error(t("wfe.templaterOpenBoolean", { id }));
+      }
+      return {
+        id, label, type: data.type, template,
+        folder: string(data.folder), name: string(data.name),
+        open: data.open === true ? true : undefined,
+      };
+    }
     case "if": {
       return { id, label, type: data.type, ...parseIfSettings(data, id) };
     }

@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.54
+
+- **Crear notas con Templater (P66).** Nuevo nodo `templater`: lee una plantilla del vault, sustituye `{{item.*}}`, `{{input.*}}` y `{{data}}`, y crea una nota (o una por elemento) con Templater. `folder`, `name` y `open` son opcionales. Los valores sustituidos escapan `<%` para que una respuesta no se ejecute como plantilla. Requiere Templater habilitado y su opt-in; solo crea notas.
+
 ## 0.5.53
 
 - **Dataview en formularios e inspector (P64, P65).** Un `select` de bloque `form` puede llenar sus opciones con `optionsFrom.dataview` (`query`, `valuePath`, `labelPath`, `limit`). El inspector del nodo `dataview` añade **Probar consulta**: ejecuta la DQL con los valores predeterminados del inicio y muestra una vista previa sin lanzar el workflow.

@@ -34,6 +34,7 @@ export function nodeDetail(node: WorkflowNode): string | undefined {
       const query = node.query.replace(/\s+/g, " ").trim();
       return query.length > 80 ? `${query.slice(0, 77)}…` : query;
     }
+    case "templater": return node.name ? `${node.template} · ${node.name}` : node.template;
     case "for": return node.path ? t("wf.forPath", { path: node.path }) : t("wf.forDefault");
     case "return": return `${t("wf.returnDetail", { name: node.name })}${node.base ? t("wf.returnBaseSuffix") : ""}`;
     case "if": return node.op === "older-than-days"

@@ -25,6 +25,13 @@ export type DataviewNode = NamedNode & {
   limit?: number;
   origin?: string;
 };
+export type TemplaterNode = NamedNode & {
+  type: "templater";
+  template: string;
+  folder?: string;
+  name?: string;
+  open?: boolean;
+};
 export type ForNode = NamedNode & { type: "for"; path?: string };
 export type IfNode = NamedNode & {
   type: "if";
@@ -51,6 +58,7 @@ export type WorkflowNode =
   | StartNode
   | ToolNode
   | DataviewNode
+  | TemplaterNode
   | ForNode
   | IfNode
   | CallNode

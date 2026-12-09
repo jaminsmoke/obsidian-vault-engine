@@ -68,7 +68,7 @@ cssclasses:
 > | Release | Fichas | Tema |
 > | --- | --- | --- |
 > | **0.5.53** ✅ | [[Documentación/Desarrollo/Backlog/Fichas/Opciones de formulario desde Dataview|P64]] + [[Documentación/Desarrollo/Backlog/Fichas/Probar consultas de Dataview desde el inspector|P65]] | Dataview como fuente de datos de formularios y autoría. |
-> | **0.5.54** ⏳ | [[Documentación/Desarrollo/Backlog/Fichas/Crear notas con Templater desde workflows|P66]] | Templater con un nodo de creación de notas, sin clonar su motor. |
+> | **0.5.54** ✅ | [[Documentación/Desarrollo/Backlog/Fichas/Crear notas con Templater desde workflows|P66]] | Templater con un nodo de creación de notas, sin clonar su motor. |
 
 ## Criterios de aceptación
 
@@ -86,7 +86,7 @@ cssclasses:
 > - [x] Revisar la API pública de Templater y probar una plantilla string.
 > - [x] Decidir qué se integra y qué se rechaza.
 > - [x] Crear las fichas hijas.
-> - [x] Implementar P64 y P65; P66 queda pendiente.
+> - [x] Implementar P64, P65 y P66.
 
 ## Verificación
 
@@ -107,5 +107,5 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Cierre parcial 2026-12-09 — 0.5.53
-> P64 y P65 hechas y publicadas. Queda P66 (Templater) para 0.5.54. La integración de Templater se limita a crear notas; añadir/sobrescribir queda fuera del MVP.
+> [!example]- Cierre 2026-12-09
+> P64, P65 y P66 hechas y publicadas en 0.5.53 y 0.5.54. La integración de Templater se limita a crear notas; añadir/sobrescribir queda fuera del MVP.

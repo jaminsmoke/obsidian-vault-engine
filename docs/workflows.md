@@ -10,7 +10,8 @@ Cada familia se distingue por su color, icono y nombre. Las tarjetas muestran **
 | --- | --- |
 | `start` | Muestra el botón de ejecución manual. Admite un `value` inicial opcional y `inputs` con los parámetros del workflow. |
 | `tool` | Ejecuta una herramienta con una etiqueta explícita de lectura. Usa `tool`, `args` y, si hay varias cuentas, `account` con el alias o ID de la elegida. |
-| `dataview` | Consulta notas de la bóveda con una consulta DQL `LIST` o `TABLE`. Usa `query` y un `limit` opcional (100 por defecto, hasta 2000). |
+| `dataview` | Consulta notas de la bóveda con una consulta DQL `LIST`, `TABLE` o `TASK`. Usa `query` y un `limit` opcional (100 por defecto, hasta 2000). |
+| `templater` | Crea una nota desde una plantilla de Templater. Usa `template`, `folder` y `name` opcionales; `open` abre la nota (false por defecto). |
 | `for` | Recorre una lista. Usa `path` si la lista está dentro de un objeto. Una herramienta situada después recibe cada elemento por separado. |
 | `if` | Evalúa `path`, `op` y `value`. Las flechas salientes se etiquetan `sí` o `no`. Después de un `for`, cada elemento va a la rama que le corresponde. |
 | `call` | Ejecuta otro workflow por su identificador. Usa `with` para pasar sus entradas y `output` para elegir la salida que sigue; después de un `for`, llama una vez por elemento. |
@@ -28,6 +29,17 @@ El nodo `dataview` usa el plugin **Dataview** para leer la bóveda: `query` es u
 El inspector del nodo deja editar `query`, `limit` y `origin` y guarda el cambio en la tarjeta, con la misma validación que usa el motor al leer el Canvas. El botón **Probar consulta** ejecuta la DQL actual con los valores predeterminados del nodo de inicio y muestra una vista previa sin lanzar el workflow.
 
 Ejemplo real: [Cobertura de herramientas](../ComposioPluginVault/Workspaces/Dataview/Cobertura%20de%20herramientas/Cobertura%20de%20herramientas.workpage) agrupa las fichas del catálogo por toolkit con `GROUP BY` y muestra el resultado en una work page. Las salidas con varias filas de registros se pintan como tabla; los arrays de escalares, como lista.
+
+El nodo `templater` crea una nota desde una plantilla del vault. Usa `template` (ruta), `folder` y `name` opcionales, y `open` (false por defecto). Si la entrada es una lista, crea una nota por elemento y devuelve las rutas; si es un objeto, crea una. En el contenido y el nombre se sustituyen `{{item.campo}}`, `{{input.nombre}}` y `{{data}}` (JSON); después Templater procesa su propio `<% ... %>`. Los valores sustituidos neutralizan `<%` para que la respuesta de una tool no se ejecute como plantilla. Requiere Templater habilitado y su opt-in en Ajustes → Integraciones; solo crea notas, no añade ni sobrescribe.
+
+```yaml
+type: templater
+id: crear-nota
+template: "Plantillas/Reunión.md"
+folder: "Reuniones"
+name: "{{item.titulo}}"
+open: false
+```
 
 El nodo `if` admite `eq`, `neq`, `gt`, `gte`, `lt`, `lte`, `exists` y `older-than-days`. En este último, `value` es un número de días y `path` apunta a una fecha.
 

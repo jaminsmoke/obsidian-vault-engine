@@ -241,6 +241,34 @@ describe("parseWorkflowNode", () => {
     ).toMatchObject({ origin: "Notas/Hoy.md" });
   });
 
+  test("parsea templater con plantilla y opciones", () => {
+    expect(
+      parseWorkflowNode({
+        id: "t", type: "templater", template: "Plantillas/Reunión.md",
+        folder: "Reuniones", name: "{{item.titulo}}", open: true,
+      }),
+    ).toEqual({
+      id: "t",
+      label: undefined,
+      type: "templater",
+      template: "Plantillas/Reunión.md",
+      folder: "Reuniones",
+      name: "{{item.titulo}}",
+      open: true,
+    });
+  });
+
+  test("templater exige template y open booleano", () => {
+    withLocale("es", () => {
+      expect(() => parseWorkflowNode({ id: "t", type: "templater" })).toThrow(
+        "Falta template en t.",
+      );
+      expect(() =>
+        parseWorkflowNode({ id: "t", type: "templater", template: "x", open: "sí" }),
+      ).toThrow("open debe ser true o false en t.");
+    });
+  });
+
   test("dataview exige consulta y un límite válido", () => {
     withLocale("es", () => {
       expect(() => parseWorkflowNode({ id: "d", type: "dataview" })).toThrow(
