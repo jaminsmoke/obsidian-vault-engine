@@ -3,76 +3,78 @@ estado: Por hacer
 prioridad: Media
 area: Workflows
 tipo: Mejora
-esfuerzo: L
+esfuerzo: M
 orden: 425
 creado: 2026-12-09
 depende_de:
   - "[[Integraciones opcionales con plugins de Obsidian]]"
+  - "[[Evaluar Dataview y Templater frente a hacerlo nosotros]]"
 propuesta: P53
-origen: Fase 2 y 3 de P52; falta usar Dataview y Templater de verdad
+origen: Piloto de Dataview tras la evaluación P55; Templater se aparca
 cssclasses:
   - backlog
 ---
 
-# Adaptadores de Dataview y Templater
+# Adaptador de Dataview (piloto)
 
 ## Contexto / Problema
 
 > [!info] Situación actual
-> [[Documentación/Desarrollo/Backlog/Fichas/Integraciones opcionales con plugins de Obsidian|P52]] dejó la detección, el consentimiento y el acceso a Complementos. Todavía no hay ningún adaptador: Composio detecta Dataview/Templater, pero no los usa.
+> P52 dejó detección, consentimiento y acceso a Complementos; P54, instalación asistida experimental. Falta el primer uso real.
 >
-> Los dos casos que justifican la integración:
->
-> - **Dataview**: consultar notas de la bóveda y entregar filas a un workflow o pintarlas en un marco.
-> - **Templater**: crear una nota con una plantilla del usuario a partir de la salida de un workflow.
+> La evaluación [[Documentación/Desarrollo/Backlog/Fichas/Evaluar Dataview y Templater frente a hacerlo nosotros|P55]] concluyó: **Dataview compensa**, porque reproduce DQL, índice, expresiones y enlaces es mucho más caro; **Templater se aparca**, porque clonar su lenguaje y ejecución de JavaScript no es viable y una plantilla nativa simple cubre lo básico.
 
 ## Por qué importa
 
 > [!warning] Impacto
-> - Hoy hay que copiar datos a mano entre notas y workflows.
-> - Los resultados de un workflow no se guardan con el formato de la bóveda.
-> - Sin adaptadores, el consentimiento de P52 no sirve todavía para nada visible.
+> - Hoy no se pueden usar notas de la bóveda como entrada de un workflow.
+> - Sin un piloto real no sabremos si Dataview se usa o solo añade dependencia.
+> - El consentimiento de P52 no sirve todavía para nada visible.
 
 ## Propuesta
 
 > [!tip] Qué haremos
-> - **Dataview**: adaptador `src/integrations/dataview.ts` sobre `app.plugins.plugins.dataview.api`; nodo de workflow `dataview` que ejecuta una consulta DQL y entrega filas. Si falta o no hay opt-in, error claro solo en ese nodo.
-> - **Templater**: adaptador `src/integrations/templater.ts`; acción «Crear nota con plantilla» en la salida de un workflow o panel, usando la plantilla elegida y las variables de la salida.
-> - Ambos respetan `settings.integrations`: sin permiso explícito, no se usan.
-> - Sin plugins, el resto del plugin sigue igual.
+> - Adaptador `src/integrations/dataview.ts` sobre `app.plugins.plugins.dataview.api`.
+> - Nodo de workflow `dataview` con `query` (LIST/TABLE), `limit` y salida de filas normalizadas.
+> - Solo si el usuario dio opt-in y Dataview está habilitado.
+> - Si falta, la consulta es inválida o no hay permiso: error claro en ese nodo, no en toda la ejecución.
+> - Tests con un `dv` simulado; sin instalar nada real.
+>
+> Templater queda aparcado. Si aparece una necesidad de plantillas, se plantea una plantilla nativa simple antes que un adaptador.
 
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Cada adaptador tiene su test hermano con un host simulado.
-> - [ ] Un nodo/workflow sin Dataview muestra un error local, no rompe la ejecución entera.
-> - [ ] Templater solo crea la nota si hay opt-in y plantilla válida.
-> - [ ] Los ajustes de P52 controlan el uso real.
+> - [ ] `dataview.ts` tiene test hermano con `dv` simulado.
+> - [ ] Un nodo sin Dataview/opt-in muestra un error local.
+> - [ ] Una consulta LIST/TABLE devuelve filas normalizadas y respeta `limit`.
+> - [ ] El nodo se documenta en `docs/workflows.md`.
 > - [ ] `bun test`, `bun run build` y `bun run lint` pasan.
-> - [ ] Documentación pública de ambos flujos.
+> - [ ] Se decide mantener o retirar el piloto tras medir su uso.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [ ] Diseñar el nodo `dataview` (consulta, límite, forma de filas).
-> - [ ] Implementar y probar el adaptador de Dataview.
-> - [ ] Diseñar la acción de Templater (plantilla, destino, variables).
-> - [ ] Implementar y probar el adaptador de Templater.
-> - [ ] Actualizar `docs/workflows.md` y `docs/usage.md`.
+> - [ ] Definir la forma de filas (`dv.query` y `dv.pages`).
+> - [ ] Implementar y probar el adaptador.
+> - [ ] Añadir el nodo `dataview` al parser y a la librería.
+> - [ ] Documentar el nodo y el requisito de opt-in.
+> - [ ] Verificar y decidir continuidad.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Sin Dataview/Templater no hay errores globales.
-> - [ ] Con opt-in y plugin habilitado, ambos flujos funcionan.
+> - [ ] Sin Dataview no hay errores globales.
+> - [ ] Con opt-in y Dataview habilitado, la consulta funciona.
 > - [ ] Build y lint en verde.
 > - [ ] Release publicada.
 
 ## Documentación / Enlaces
 
 > [!note] Enlaces
+> - [[Documentación/Desarrollo/Backlog/Fichas/Evaluar Dataview y Templater frente a hacerlo nosotros|P55]].
 > - [[Documentación/Desarrollo/Backlog/Fichas/Integraciones opcionales con plugins de Obsidian|P52]].
-> - [[Documentación/Desarrollo/Arquitectura/Arquitectura|Arquitectura]].
+> - [[Documentación/Desarrollo/Backlog/Fichas/Instalación asistida de plugins recomendados|P54]].
 
 ## Implementación
 
