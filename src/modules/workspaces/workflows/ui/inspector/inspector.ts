@@ -59,6 +59,10 @@ export class WorkflowInspectorView extends ItemView {
    * Fija el destino del panel. `nodeId` elige un nodo; `null` vuelve a la vista
    * del workflow (sin nodo) cuando el Canvas se queda sin selección.
    */
+  selectedNode(): string | undefined {
+    return this.selected;
+  }
+
   async setTarget(path?: string, nodeId?: string | null): Promise<void> {
     const active = this.app.workspace.getActiveFile();
     const next = path ?? (active && isWorkflowSourceExtension(active.extension) ? active.path : undefined);

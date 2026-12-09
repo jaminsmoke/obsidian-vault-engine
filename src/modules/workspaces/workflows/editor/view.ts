@@ -97,7 +97,11 @@ export class WorkflowFileView extends TextFileView {
           }
         },
       }, scope.signal);
-      if (!scope.signal.aborted) this.surface = surface;
+      if (!scope.signal.aborted) {
+        this.surface = surface;
+        const selected = this.plugin.inspectorSelection(file.path);
+        if (selected) surface.selectNode(selected);
+      }
     } catch (error) {
       if (scope.signal.aborted) return;
       this.contentEl.empty();

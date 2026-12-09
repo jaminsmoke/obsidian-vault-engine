@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.7.9
+
+- **Selección al reabrir (P95).** El editor recupera el nodo seleccionado en el inspector al cerrar y reabrir el lienzo. La selección sigue funcionando en ambos sentidos para `.workflow` y `.canvas`, y el inspector conserva el último resultado.
+
 ## 0.7.8
 
 - **Verificaciones en vivo (P96).** Se comprobó en Obsidian el rechazo de un `if` inválido sin guardar, el asistente de configuración sin clave y la tarjeta de seguridad con sus cinco filas. Los colores de estado se revisaron con el tema comunitario Minimal en modo claro. Sin cambios de código.

@@ -446,6 +446,13 @@ export default class ComposioToolsPlugin extends Plugin {
     return selectWorkflowNodeInCanvas(surface, nodeId, yaml);
   }
 
+  /** Nodo elegido en el inspector, para restaurarlo al reabrir el editor. */
+  inspectorSelection(path: string): string | undefined {
+    if (this.inspectorPath !== path) return undefined;
+    const leaf = this.app.workspace.getLeavesOfType(INSPECTOR_VIEW_TYPE)[0];
+    return leaf?.view instanceof WorkflowInspectorView ? leaf.view.selectedNode() : undefined;
+  }
+
   /** Nodo elegido en el Canvas: el inspector cambia a ese nodo, o al workflow. */
   async followWorkflowSelection(selection: NodeSelection): Promise<void> {
     if (!this.hasInspector() || this.inspectorPath !== selection.path) return;

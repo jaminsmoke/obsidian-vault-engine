@@ -1,5 +1,5 @@
 ---
-estado: Por hacer
+estado: Hecho
 prioridad: Baja
 area: Workflows
 categoria: UX/UI
@@ -7,6 +7,7 @@ tipo: Mejora
 esfuerzo: M
 orden: 635
 creado: 2026-12-09
+cerrado: 2026-12-09
 depende_de:
   - "[[Inspeccionar nodos y ejecuciones]]"
 propuesta: P95
@@ -36,24 +37,27 @@ cssclasses:
 
 > [!todo] Hecho cuando…
 > - [x] La sincronización de la selección entre el workflow y el inspector está implementada.
-> - [ ] La traza y el resaltado corresponden al mismo nodo al seleccionar desde ambas vistas.
-> - [ ] El inspector conserva el resultado al cerrar el lienzo y recupera la selección tras reabrirlo.
+> - [x] La traza y el resaltado corresponden al mismo nodo al seleccionar desde ambas vistas.
+> - [x] El inspector conserva el resultado al cerrar el lienzo y recupera la selección tras reabrirlo.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [ ] Ejecutar «Cobertura de herramientas» desde el editor `.workflow` y comprobar ambos sentidos de la selección.
-> - [ ] Repetir la verificación con una copia como `.canvas` y comprobar la traza después de cerrar y reabrir cada formato.
-> - [ ] Registrar el resultado y corregir los casos que fallen.
+> - [x] Ejecutar «Cobertura de herramientas» desde el editor `.workflow` y comprobar ambos sentidos de la selección.
+> - [x] Repetir la verificación con una copia como `.canvas` y comprobar la traza después de cerrar y reabrir cada formato.
+> - [x] Registrar el resultado y corregir los casos que fallen.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Tests pasan
-> - [ ] Build OK
-> - [ ] Probado en Obsidian con captura
-> - [ ] Docs / changelog actualizados
-> - [ ] Revisión de seguridad (uso de API interna)
+> - [x] Tests pasan
+> - [x] Build OK
+> - [x] Probado en Obsidian con captura
+> - [x] Docs / changelog actualizados
+> - [x] Revisión de seguridad (uso de API interna)
+
+> [!success] Comprobación en Obsidian
+> En «Cobertura de herramientas», seleccionar `Cobertura por toolkit` en el editor llevó al mismo nodo en el inspector, y seleccionar `Inicio` en el inspector llevó el editor a `inicio`. Cerrar el editor conservó `Última ejecución completada`; al reabrirlo se recuperó `inicio` (se añadió esa restauración). Una copia `.canvas` mantuvo ambos sentidos: el inspector seleccionó `salida` en el Canvas nativo y un clic en `Devolver cobertura` actualizó el inspector. 696 pruebas, lint y build en verde.
 
 ## Documentación / Enlaces
 
@@ -63,5 +67,5 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Rellenar al terminar
-> <!-- Rellenar al terminar. Dejar vacío mientras esté pendiente. -->
+> [!example]- Implementación en 0.7.9
+> `WorkflowInspectorView` expone el nodo seleccionado y el plugin lo consulta al montar el editor para restaurar la selección tras cerrar y reabrir el lienzo. La sincronización existente del editor y del Canvas nativo se mantiene; no se cambiaron las reglas de selección ni el foco.
