@@ -26,6 +26,44 @@ export async function createRenderer(canvas: HTMLCanvasElement, signal: AbortSig
     wasm.ccall("lab_" + name, result, args.map((value) => typeof value), args);
   const send = (name: string, ...args: Argument[]) => { call(name, null, args); wake(); };
   const get = (name: string, ...args: Argument[]) => call(name, "number", args);
+
+  const parseColor = (value: string, fallback: [number, number, number]): [number, number, number] => {
+    const text = value.trim();
+    const hex = /^#([0-9a-f]{3,8})$/i.exec(text);
+    if (hex) {
+      const digits = hex[1].length === 3
+        ? hex[1].split("").map((digit) => digit + digit).join("")
+        : hex[1].slice(0, 6);
+      if (digits.length === 6) {
+        return [0, 2, 4].map((index) => parseInt(digits.slice(index, index + 2), 16) / 255) as [number, number, number];
+      }
+    }
+    const rgb = /^rgba?\(([^)]+)\)$/i.exec(text);
+    if (rgb) {
+      const [r, g, b] = rgb[1].split(",").map((part) => Number(part.trim()));
+      if ([r, g, b].every(Number.isFinite)) return [r / 255, g / 255, b / 255];
+    }
+    return fallback;
+  };
+
+  const applyTheme = () => {
+    const body = canvas.ownerDocument.body;
+    const style = view.getComputedStyle(body);
+    const color = (name: string, fallback: [number, number, number]) =>
+      parseColor(style.getPropertyValue(name), fallback);
+    const bg = color("--background-primary", [0.10, 0.09, 0.13]);
+    const node = color("--background-secondary", [0.16, 0.15, 0.20]);
+    const text = color("--text-normal", [0.86, 0.84, 0.90]);
+    const muted = color("--text-muted", [0.65, 0.62, 0.72]);
+    const border = color("--background-modifier-border", [0.30, 0.28, 0.36]);
+    const accent = color("--interactive-accent", [0.75, 0.64, 0.98]);
+    const grid = border;
+    call("theme", null, [
+      ...bg, ...node, ...text, ...muted, ...border, ...accent, ...grid,
+      body.classList.contains("theme-light") ? 1 : 0,
+    ]);
+    wake();
+  };
   let frame = 0;
   let previous = 0;
   let until = 0;
@@ -79,6 +117,7 @@ export async function createRenderer(canvas: HTMLCanvasElement, signal: AbortSig
     call("shutdown", null, []);
     throw new WorkflowGraphicsError();
   }
+  applyTheme();
   const resize = new ResizeObserver(wake);
   resize.observe(canvas);
   signal.addEventListener("abort", () => {
@@ -114,7 +153,7 @@ export async function createRenderer(canvas: HTMLCanvasElement, signal: AbortSig
     send("pointer", x, y, -1, 0);
   }, listen);
   wake();
-  return { send, get };
+  return { send, get, theme: applyTheme };
 }
 
 export type Renderer = Awaited<ReturnType<typeof createRenderer>>;

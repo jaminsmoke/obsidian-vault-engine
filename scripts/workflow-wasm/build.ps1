@@ -37,7 +37,8 @@ try {
         (Get-Content -Raw -LiteralPath "$imgui/LICENSE.txt"),
         (Get-Content -Raw -LiteralPath "$editor/LICENSE"), '*/') -join [Environment]::NewLine
     $glue = Join-Path $binding 'editor.mjs'
-    Set-Content -Encoding utf8NoBOM -LiteralPath $glue -Value ($notice + [Environment]::NewLine + ((Get-Content -Raw -LiteralPath $glue).TrimEnd()))
+    $text = $notice + [Environment]::NewLine + ((Get-Content -Raw -LiteralPath $glue).TrimEnd())
+    [System.IO.File]::WriteAllText($glue, $text, (New-Object System.Text.UTF8Encoding($false)))
 } finally {
     $env:EM_CONFIG = $previousConfig
 }

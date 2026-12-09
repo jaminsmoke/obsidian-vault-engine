@@ -6,7 +6,7 @@ Haz clic derecho en un nodo y elige **Editar nodo** para cambiar su configuraci�
 
 Haz **clic derecho en una zona vacía del workflow → Añadir nodo de workflow** y elige un nodo por nombre o categoría. El nodo aparece en el punto del clic, con un ID único. Desde la paleta de comandos, **Añadir nodo de workflow** busca un hueco cerca del centro. Al elegir una herramienta se abre un selector con las herramientas de lectura del catálogo, y al elegir **Llamar workflow** otro con los workflows que declaran un identificador en un **workspace** bajo `Workspaces/` (carpeta con `workspace.json`).
 
-Cada familia se distingue por su color, icono y nombre. Las tarjetas muestran **Entrada** y **Salida** según su función. En un `if`, usa las conexiones nativas y etiqueta las flechas `sí` y `no` para indicar qué rama debe seguir cada elemento.
+Cada familia se distingue por su color, icono y nombre. Las tarjetas muestran **Entrada** y **Salida** según su función, un resumen de configuración y el estado de la última ejecución (`En curso`, `Completado`, `Sin resultados` o `Error`). El lienzo adapta fondo, tarjetas, rejilla y selección al tema claro u oscuro de Obsidian. En un `if`, usa las conexiones nativas y etiqueta las flechas `sí` y `no` para indicar qué rama debe seguir cada elemento.
 
 | Nodo | Qué hace |
 | --- | --- |

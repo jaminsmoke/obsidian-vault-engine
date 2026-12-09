@@ -527,6 +527,7 @@ export const en = {
   "wf.ifAtLeast": "{path} · at least {value} days",
   "wf.state.pending": "To run",
   "wf.state.skipped": "No data on this branch",
+  "wf.state.empty": "No results",
   "wf.state.done": "Completed",
   "wf.state.ifCount": "{count} meet the condition",
   "wf.state.items": "{count} items",

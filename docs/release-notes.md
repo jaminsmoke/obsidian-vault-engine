@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.7.7
+
+- **Tarjetas de grafo (P102).** Los nodos muestran icono, título, resumen de configuración, puertos y estado. Los estados en curso, completado, vacío y error tienen color y texto propios; los textos largos se recortan con tooltip. El lienzo usa los colores del tema claro u oscuro de Obsidian y se actualiza al cambiarlo. Se corrigió la sincronización de nodos y pines, y el motor WASM se regeneró con Emscripten.
+
 ## 0.7.6
 
 - **Variables del workflow (P104).** Nuevo nodo **Guardar variable** y declaración de variables con nombre, tipo y valor predeterminado en el evento. Los nodos leen `{{vars.nombre}}` en argumentos, condiciones y consultas. La traza muestra las variables asignadas con las claves sensibles ocultas; una variable no declarada o sin valor falla antes de llamar a Composio.

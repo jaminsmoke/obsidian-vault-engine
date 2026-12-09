@@ -20,7 +20,27 @@ Node* findNode(int id) {
     }
     return nullptr;
 }
+
+void applyTheme() {
+    if (!editor) return;
+    ed::SetCurrentEditor(editor);
+    auto& colors = ed::GetStyle().Colors;
+    colors[ed::StyleColor_Bg] = gTheme.bg;
+    colors[ed::StyleColor_Grid] = ImVec4(gTheme.grid.x, gTheme.grid.y, gTheme.grid.z, gTheme.light ? 0.22f : 0.16f);
+    colors[ed::StyleColor_NodeBg] = gTheme.nodeBg;
+    colors[ed::StyleColor_NodeBorder] = gTheme.border;
+    colors[ed::StyleColor_HovNodeBorder] = gTheme.accent;
+    colors[ed::StyleColor_SelNodeBorder] = gTheme.accent;
+    colors[ed::StyleColor_NodeSelRect] = ImVec4(gTheme.accent.x, gTheme.accent.y, gTheme.accent.z, 0.15f);
+    colors[ed::StyleColor_NodeSelRectBorder] = ImVec4(gTheme.accent.x, gTheme.accent.y, gTheme.accent.z, 0.45f);
+    colors[ed::StyleColor_HovLinkBorder] = gTheme.accent;
+    colors[ed::StyleColor_SelLinkBorder] = gTheme.accent;
+    colors[ed::StyleColor_PinRect] = ImVec4(gTheme.accent.x, gTheme.accent.y, gTheme.accent.z, 0.25f);
+    colors[ed::StyleColor_PinRectBorder] = gTheme.accent;
 }
+}
+
+Theme gTheme;
 
 extern "C" {
 EMSCRIPTEN_KEEPALIVE int lab_init(const char* canvasSelector) {
@@ -39,14 +59,34 @@ EMSCRIPTEN_KEEPALIVE int lab_init(const char* canvasSelector) {
     config.SettingsFile = nullptr;
     editor = ed::CreateEditor(&config);
     ed::SetCurrentEditor(editor);
-    ed::GetStyle().Colors[ed::StyleColor_Bg] = ImVec4(0.10f, 0.09f, 0.13f, 1);
-    ed::GetStyle().Colors[ed::StyleColor_NodeBg] = ImVec4(0.16f, 0.15f, 0.20f, 1);
+    applyTheme();
     return 1;
 }
 
-EMSCRIPTEN_KEEPALIVE void lab_node(int id, const char* title, const char* detail, int family, float x, float y) {
-    nodes.push_back({id, title, detail, ImVec2(x, y), family, 0, {}});
+EMSCRIPTEN_KEEPALIVE void lab_node(
+    int id, const char* title, const char* detail, const char* icon, int family, float x, float y) {
+    nodes.push_back({id, title, detail, icon, "", ImVec2(x, y), family, 0, {}});
     ed::SetNodePosition(id, ImVec2(x, y));
+}
+
+EMSCRIPTEN_KEEPALIVE void lab_theme(
+    float bgR, float bgG, float bgB,
+    float nodeR, float nodeG, float nodeB,
+    float textR, float textG, float textB,
+    float mutedR, float mutedG, float mutedB,
+    float borderR, float borderG, float borderB,
+    float accentR, float accentG, float accentB,
+    float gridR, float gridG, float gridB,
+    int light) {
+    gTheme.bg = ImVec4(bgR, bgG, bgB, 1);
+    gTheme.nodeBg = ImVec4(nodeR, nodeG, nodeB, 1);
+    gTheme.text = ImVec4(textR, textG, textB, 1);
+    gTheme.muted = ImVec4(mutedR, mutedG, mutedB, 1);
+    gTheme.border = ImVec4(borderR, borderG, borderB, 1);
+    gTheme.accent = ImVec4(accentR, accentG, accentB, 1);
+    gTheme.grid = ImVec4(gridR, gridG, gridB, 1);
+    gTheme.light = light != 0;
+    applyTheme();
 }
 
 EMSCRIPTEN_KEEPALIVE void lab_pin(int nodeId, int id, int kind, int input, int row, const char* label) {
@@ -102,8 +142,11 @@ EMSCRIPTEN_KEEPALIVE float lab_canvas_y(float x, float y) { return ed::ScreenToC
 EMSCRIPTEN_KEEPALIVE void lab_reveal_node() { ed::NavigateToSelection(false, 0.18f); }
 
 
-EMSCRIPTEN_KEEPALIVE void lab_node_state(int id, int state) {
-    if (auto* node = findNode(id)) node->state = state;
+EMSCRIPTEN_KEEPALIVE void lab_node_state(int id, int state, const char* status) {
+    if (auto* node = findNode(id)) {
+        node->state = state;
+        node->status = status;
+    }
 }
 
 EMSCRIPTEN_KEEPALIVE void lab_link_state(int id, int active) {
@@ -137,7 +180,7 @@ EMSCRIPTEN_KEEPALIVE void lab_frame(float width, float height, float scale, floa
     ImGui::PopStyleVar();
     ImGui::Render();
     glViewport(0, 0, static_cast<int>(width * scale), static_cast<int>(height * scale));
-    glClearColor(0.10f, 0.09f, 0.13f, 1.0f);
+    glClearColor(gTheme.bg.x, gTheme.bg.y, gTheme.bg.z, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT);
     ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 }

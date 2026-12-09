@@ -531,6 +531,7 @@ export const es: Record<MessageKey, string> = {
   "wf.ifAtLeast": "{path} · al menos {value} días",
   "wf.state.pending": "Por ejecutar",
   "wf.state.skipped": "Sin datos en esta rama",
+  "wf.state.empty": "Sin resultados",
   "wf.state.done": "Completado",
   "wf.state.ifCount": "{count} cumplen la condición",
   "wf.state.items": "{count} elementos",

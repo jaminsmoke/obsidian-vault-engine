@@ -1,9 +1,14 @@
 import type { WorkflowEdge, WorkflowPort } from "../document/graph";
 import { inputName } from "../nodes/inputs";
-import { nodeFamilies, nodeLibrary } from "../nodes/library";
+import { nodeLibrary } from "../nodes/library";
+import { nodeSummary } from "../nodes/summary";
 import { t } from "../../../../core/i18n";
 
 const families = { event: 0, tool: 1, logic: 2, output: 3 };
+const glyphs: Record<string, string> = {
+  zap: "!", plug: "T", database: "D", "file-plus": "F", repeat: "R", variable: "=",
+  "git-branch": "?", workflow: ">", "list-tree": "#", "log-out": "<",
+};
 import type { Draft, Point } from "./document";
 import type { Renderer } from "./native";
 
@@ -99,15 +104,17 @@ export function createScene(renderer: Renderer) {
       const current = describe(draft);
       const nextNodes = new Map([...draft.cards.keys()].map((key) => [nodeId(key), key]));
       const nextWires = new Map(current.wires.map((wire) => [linkId(wire.key), wire]));
-      for (const key of wires.keys()) if (!nextWires.has(key)) renderer.send("delete_link", key);
-      for (const key of nodes.keys()) if (!nextNodes.has(key)) renderer.send("delete_node", key);
+      for (const key of wires.keys()) renderer.send("delete_link", key);
+      for (const key of nodes.keys()) renderer.send("delete_node", key);
       nodes = nextNodes;
       wires = nextWires;
       pins = new Map(current.pins.map((pin) => [pinId(pin), pin]));
       renderer.send("clear_graph");
       for (const [key, card] of draft.cards) {
-        const { family, title } = nodeLibrary[card.node.type];
-        renderer.send("node", nodeId(key), card.node.label ?? title, nodeFamilies[family].label, families[family], card.position.x, card.position.y);
+        const { family, title, icon } = nodeLibrary[card.node.type];
+        const glyph = glyphs[icon] ?? "?";
+        renderer.send("node", nodeId(key), card.node.label ?? title, nodeSummary(card.node) ?? "",
+          glyph, families[family], card.position.x, card.position.y);
       }
       for (const [key, pin] of pins) {
         renderer.send("pin", nodeId(pin.node), key, pin.kind, Number(pin.direction === "input"), pin.row, pin.label);
@@ -141,10 +148,11 @@ export function createScene(renderer: Renderer) {
       }]));
     },
     reset() {
-      for (const key of nodes.keys()) renderer.send("node_state", key, 0);
+      for (const key of nodes.keys()) renderer.send("node_state", key, 0, "");
       for (const key of wires.keys()) renderer.send("link_state", key, 0);
     },
-    nodeState: (node: string, state: number) => renderer.send("node_state", nodeId(node), state),
+    nodeState: (node: string, state: number, status = "") =>
+      renderer.send("node_state", nodeId(node), state, status),
     linkState: (edge: WorkflowEdge, state: number) => renderer.send("link_state", linkId(flowKey(edge)), state),
   };
 }

@@ -106,6 +106,9 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
     }),
     contextMenu: showMenu,
   });
+  renderer.theme();
+  const cssChange = actions.plugin.app.workspace.on("css-change", () => renderer.theme());
+  signal.addEventListener("abort", () => actions.plugin.app.workspace.offref(cssChange), { once: true });
   const scene = createScene(renderer);
   sync();
   announceGraph();
@@ -354,8 +357,16 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
             if (!signal.aborted) scene.linkState(step.edge, 0);
           }, 165);
         } else {
-          const state = step.state === "running" ? 1 : step.state === "done" ? 2 : step.state === "error" ? 3 : 0;
-          scene.nodeState(step.node, state);
+          const recorded = snapshot.nodes.get(step.node);
+          const empty = step.state === "done" && recorded?.status === "done" && recorded.count === 0;
+          const state = step.state === "running" ? 1
+            : step.state === "done" ? empty ? 4 : 2
+              : step.state === "error" ? 3 : 0;
+          const label = state === 1 ? t("detail.running")
+            : state === 2 ? t("wf.state.done")
+              : state === 3 ? t("common.error")
+                : state === 4 ? t("wf.state.empty") : t("wf.state.skipped");
+          scene.nodeState(step.node, state, label);
         }
       }
       timeline = snapshot.timeline.length;

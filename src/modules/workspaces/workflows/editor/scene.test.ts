@@ -11,13 +11,14 @@ const card = (fileId: string, config: Record<string, unknown>) => ({
 });
 
 function surface(draft: Draft) {
+  const sends: unknown[][] = [];
   const renderer = {
-    send: () => undefined,
+    send: (...args: unknown[]) => { sends.push(args); },
     get: () => 0,
   } as unknown as Renderer;
   const scene = createScene(renderer);
   scene.sync(draft);
-  return scene;
+  return { scene, sends };
 }
 
 test("la línea de lista conserva la conexión de ejecución que la origina", () => {
@@ -32,9 +33,15 @@ test("la línea de lista conserva la conexión de ejecución que la origina", ()
     { id: "e-t", fromNode: "e", toNode: "t" },
     { id: "t-r", fromNode: "t", toNode: "r" },
   ] }, parse);
-  const scene = surface(draft);
+  const { scene, sends } = surface(draft);
   const list = scene.wires().find((wire) => wire.list);
   expect(list?.flow).toEqual({ from: "consulta", to: "salida", port: "next" });
+  expect(sends.some((args) => args[0] === "node" && args[4] === "!" && args[5] === 0)).toBe(true);
+  expect(sends.some((args) => args[0] === "node" && args[4] === "T" && args[5] === 1)).toBe(true);
+  scene.nodeState("consulta", 2, "Completado");
+  expect(sends.at(-1)).toEqual(["node_state", expect.any(Number), 2, "Completado"]);
+  scene.reset();
+  expect(sends.some((args) => args[0] === "node_state" && args[2] === 0 && args[3] === "")).toBe(true);
 });
 
 test("el vínculo numérico no se confunde con una conexión de ejecución", () => {
@@ -43,7 +50,7 @@ test("el vínculo numérico no se confunde con una conexión de ejecución", () 
     card("i", { type: "if", id: "condicion", op: "older-than-days", value: "{{input.dias}}", path: "pushed_at" }),
   ] }, parse);
   const draft = inspect(connectFlow(base, "inicio", "next", "condicion"), parse);
-  const scene = surface(draft);
+  const { scene } = surface(draft);
   const number = scene.wires().find((wire) => wire.source.parameter === "dias");
   expect(number?.flow).toBeUndefined();
   expect(number?.target.node).toBe("condicion");

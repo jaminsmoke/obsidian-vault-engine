@@ -1,5 +1,5 @@
 ---
-estado: Por hacer
+estado: Hecho
 prioridad: Media
 area: Workflows
 categoria: UX/UI
@@ -7,6 +7,7 @@ tipo: Mejora
 esfuerzo: L
 orden: 675
 creado: 2026-12-09
+cerrado: 2026-12-09
 depende_de:
   - "[[Inspeccionar nodos y ejecuciones]]"
   - "[[Distinguir los tipos de evento en las tarjetas del Canvas]]"
@@ -52,27 +53,30 @@ Los resúmenes priorizan nombres y metadatos de configuración y dejan los valor
 
 > [!todo] Hecho cuando…
 > - [x] [[Evaluar un motor de grafo para los workflows|P103]] está cerrada y el motor elegido está claro.
-> - [ ] Hay una vista de referencia con los nueve tipos. Se reconoce qué hace cada nodo a partir de su cabecera y resumen.
-> - [ ] Las filas se adaptan al contenido. Los títulos y etiquetas largos tienen un truncado legible y se pueden consultar completos.
-> - [ ] Los cables salen y llegan a su pin. Las etiquetas de entrada y salida se leen sin superponerse.
-> - [ ] Selección, en curso, éxito, resultado vacío y error se distinguen mediante texto y forma.
-> - [ ] El fondo, las tarjetas y los pines se leen al 100 % y con el grafo encuadrado, en los temas claro y oscuro de Obsidian.
+> - [x] Hay una vista de referencia con los nueve tipos. Se reconoce qué hace cada nodo a partir de su cabecera y resumen.
+> - [x] Las filas se adaptan al contenido. Los títulos y etiquetas largos tienen un truncado legible y se pueden consultar completos.
+> - [x] Los cables salen y llegan a su pin. Las etiquetas de entrada y salida se leen sin superponerse.
+> - [x] Selección, en curso, éxito, resultado vacío y error se distinguen mediante texto y forma.
+> - [x] El fondo, las tarjetas y los pines se leen al 100 % y con el grafo encuadrado, en los temas claro y oscuro de Obsidian.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [ ] Usar familias e iconos de `nodes/library.ts` y preparar los resúmenes y los colores del tema en la capa del editor.
-> - [ ] Ajustar la cabecera, la tipografía, los tamaños y los anclajes en `editor/wasm/native/graph.cpp`.
-> - [ ] Verificar en Obsidian con «Repositories List», «Cobertura de herramientas» y una muestra que reúna los tipos restantes y nombres largos.
+> - [x] Usar familias e iconos de `nodes/library.ts` y preparar los resúmenes y los colores del tema en la capa del editor.
+> - [x] Ajustar la cabecera, la tipografía, los tamaños y los anclajes en `editor/wasm/native/graph.cpp`.
+> - [x] Verificar en Obsidian con «Repositories List», «Cobertura de herramientas» y una muestra que reúna los tipos restantes y nombres largos.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Tests pasan
-> - [ ] Build OK
-> - [ ] Probado en Obsidian con capturas (claro y oscuro)
-> - [ ] Docs / changelog actualizados
-> - [ ] Revisión de seguridad (sin datos sensibles en la tarjeta)
+> - [x] Tests pasan
+> - [x] Build OK
+> - [x] Probado en Obsidian con capturas (claro y oscuro)
+> - [x] Docs / changelog actualizados
+> - [x] Revisión de seguridad (sin datos sensibles en la tarjeta)
+
+> [!success] Comprobación en Obsidian
+> «Cobertura de herramientas» mostró tarjetas con icono, título, resumen truncado, puertos y estado en claro y oscuro. Una ejecución completada pintó `Completado` y el borde verde; una herramienta inexistente pintó `Error` y el borde rojo, con el mensaje en el inspector. Los cables llegan a sus pines. 696 pruebas, lint y build en verde.
 
 ## Documentación / Enlaces
 
@@ -82,5 +86,5 @@ Los resúmenes priorizan nombres y metadatos de configuración y dejan los valor
 
 ## Implementación
 
-> [!example]- Rellenar al terminar
-> <!-- Rellenar al terminar. Dejar vacío mientras esté pendiente. -->
+> [!example]- Implementación en 0.7.7
+> La tarjeta común de `graph.cpp` usa un icono por tipo, título y resumen de configuración, filas de puertos a izquierda y derecha y una línea de estado con color propio para en curso, éxito, vacío, error y omitido. Los textos largos se recortan con puntos suspensivos y tooltip. El lienzo lee los colores de las variables CSS de Obsidian y se actualiza con `css-change`; el fondo, las tarjetas, la rejilla y la selección siguen el tema claro u oscuro. Se corrigió la sincronización para recrear nodos y pines en cada cambio, y `nodes/summary.ts` comparte los resúmenes con las tarjetas Markdown.
