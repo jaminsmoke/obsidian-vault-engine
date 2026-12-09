@@ -21,7 +21,7 @@ cssclasses:
 > [!info] Situación actual
 > `engine/trace.ts` guarda lo que cada nodo recibió y devolvió, pero en un `tool` no aparecen los `args` finales: las plantillas `{{input.dias}}` y `{{item.id}}` ya se sustituyeron cuando se hizo la llamada, y la traza no las conserva. Al revisar una ejecución no se puede saber con qué argumentos se llamó a Composio.
 >
-> Además, `NestedTrace` limita la profundidad (4) pero no el número de nodos de un flujo llamado, así que un subworkflow con muchos nodos llena el panel.
+> Además, El motor permite hasta tres workflows encadenados contando el raíz (`maxCallDepth`). Falta acotar cuántos nodos de un subworkflow muestra el inspector y avisar cuando se recorte la traza.
 
 ## Por qué importa
 
@@ -48,7 +48,7 @@ cssclasses:
 > [!abstract] Pasos
 > - [ ] Pasar los `args` resueltos al registrador de la traza en `engine/run.ts`.
 > - [ ] Recortarlos con `preview()` y redactar claves sensibles.
-> - [ ] Añadir el tope de nodos en `engine/calls.ts` y su aviso en `ui/inspector/trace.ts`.
+> - [ ] Acotar los nodos al construir la traza anidada y mostrar el recorte en `ui/inspector/trace.ts`.
 > - [ ] Tests y prueba en Obsidian.
 
 ## Verificación

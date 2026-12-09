@@ -7,8 +7,7 @@ esfuerzo: M
 orden: 685
 creado: 2026-12-09
 depende_de:
-  - "[[Reorganizar canvas y nodos como node graph]]"
-  - "[[Dar a los nodos un aspecto de grafo como Unreal]]"
+  - "[[Evaluar un motor de grafo para los workflows]]"
 propuesta: P105
 origen: Revisión del árbol de src con el usuario
 cssclasses:
@@ -20,36 +19,33 @@ cssclasses:
 ## Contexto / Problema
 
 > [!info] Situación actual
-> Las aristas de un workflow se validan por forma: el motor recorre el grafo desde el evento y sigue las conexiones, pero una arista puede unir cualquier tarjeta con cualquier otra. Los puertos del nodo son etiquetas de texto (`renderNodePorts`); no declaran un tipo ni un número de conexiones permitido. Un `print` puede alimentarse de un nodo que no devuelve nada y el fallo aparece al ejecutar.
+> El editor de 0.7.0 ya dibuja pines de ejecución, listas y números. Rechaza direcciones o tipos incompatibles, ciclos y una segunda entrada de ejecución. Las listas muestran el valor que viaja con la ejecución y un evento puede vincular un número al valor de una condición. Faltan reglas para más tipos de datos y un diagnóstico preciso cuando se abre un archivo antiguo con aristas inválidas.
 
 ## Por qué importa
 
 > [!warning] Impacto
-> En un editor de grafos, la conexión incorrecta debe rechazarse al dibujarla. Hoy se descubre al ejecutar, y con workflows llamados el mensaje llega desde otro archivo.
+> Las conexiones nuevas deben poder ampliarse sin introducir una ruta de ejecución ambigua. Si un documento antiguo tiene una conexión inválida, el usuario necesita identificar sus dos extremos para corregirla.
 
 ## Propuesta
 
 > [!tip] Qué haremos
-> - Declarar en cada tipo de nodo sus salidas con nombre y tipo (`datos`, `error`, `vacío`, `evento`) y sus entradas.
-> - Rechazar una arista que una un tipo con otro, con un aviso que diga puerto y motivo.
-> - Mostrar el tipo en el puerto de la tarjeta, con color y forma.
-> - Validar el documento al guardar y avisar de las aristas inválidas que ya existan.
+> Completar el catálogo de puertos según los tipos de datos que conoce el motor. Dar a cada rechazo un diagnóstico con nodo y puerto. Ofrecer un aviso y una ruta de recuperación al abrir documentos con aristas inválidas.
 
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Conectar un puerto incompatible muestra el motivo y no crea la arista.
-> - [ ] Una arista válida da el mismo resultado que hoy.
-> - [ ] Un workflow antiguo con aristas raras se puede abrir, con aviso y sin romperse.
-> - [ ] El tipo del puerto se ve en la tarjeta.
+> - [x] El editor distingue ejecución, listas y números. Rechaza conexiones incompatibles y permite enlazar un número a una condición.
+> - [ ] El catálogo de puertos refleja los tipos y salidas que se pueden conectar en cada nodo.
+> - [ ] Un rechazo indica qué nodo, puerto o regla impidió la conexión.
+> - [ ] Un workflow antiguo con aristas inválidas muestra el diagnóstico y ofrece cómo abrirlo para repararlo.
+> - [ ] Un documento con conexiones válidas conserva el resultado al reabrirse.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [ ] Definir el catálogo de puertos por tipo de nodo.
-> - [ ] Añadir la validación al insertar y al guardar.
-> - [ ] Estilar el puerto con su tipo.
-> - [ ] Tests de conexiones válidas e inválidas.
+> - [ ] Revisar las definiciones de `editor/scene.ts` y las restricciones del grafo.
+> - [ ] Ampliar los tipos que se pueden vincular según las entradas que ejecuta el motor.
+> - [ ] Añadir casos de apertura y guardado con aristas válidas, incompatibles y heredadas.
 
 ## Verificación
 
@@ -62,8 +58,8 @@ cssclasses:
 ## Documentación / Enlaces
 
 > [!note] Enlaces
-> - `src/modules/workspaces/workflows/canvas/graph.ts`, `canvas/insert.ts`, `nodes/outputs.ts`, `ui/card/appearance.ts`.
-> - [[Reorganizar canvas y nodos como node graph]], [[Dar a los nodos un aspecto de grafo como Unreal]].
+> - `src/modules/workspaces/workflows/editor/document.ts`, `editor/scene.ts` y `canvas/graph.ts`.
+> - [[Evaluar un motor de grafo para los workflows]] y [[Dar a los nodos un aspecto de grafo como Unreal]].
 
 ## Implementación
 

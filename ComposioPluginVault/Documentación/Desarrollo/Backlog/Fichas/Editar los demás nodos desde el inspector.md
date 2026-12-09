@@ -21,44 +21,34 @@ cssclasses:
 ## Contexto / Problema
 
 > [!info] Situación actual
-> El inspector solo tiene formulario para el nodo `if` (`ui/inspector/forms/condition.ts`), el `dataview` y el de evento. Para `tool`, `for`, `return` y el evento manual únicamente se ve la tabla de ajustes, sin controles. Cambiar la tool, un argumento o el nombre de una salida obliga a cerrar el panel, abrir el Canvas y editar el bloque `composio-workflow` de la tarjeta a mano.
->
-> `ui/inspector/forms/form.ts` ya resuelve el formulario común y `canvas/rewrite.ts` el guardado en la tarjeta. Falta la parte específica de cada tipo.
+> El inspector tiene formularios para evento, condición y Dataview. Desde 0.7.0 se puede editar el YAML de todos los nodos con **Editar nodo** en el `.workflow`. Configurar una herramienta, el origen de una lista o el nombre de una salida todavía exige conocer el esquema YAML.
 
 ## Por qué importa
 
 > [!warning] Impacto
-> El editor de argumentos es el paso que convierte el inspector en una herramienta de trabajo. Sin él, revisar una ejecución y corregir lo que falló son dos tareas en dos sitios distintos, y el usuario toca YAML dentro de una tarjeta.
+> Un formulario junto al grafo ayudaría a descubrir opciones válidas, corregir los argumentos y ejecutar otra vez manteniendo seleccionado el nodo.
 
 ## Propuesta
 
 > [!tip] Qué haremos
-> Añadir un formulario por tipo de nodo, con la misma validación que `nodes/parse.ts` y guardado en la tarjeta:
->
-> - `tool`: herramienta (selector de lectura del catálogo), argumentos clave/valor con tipo JSON y plantillas `{{input.x}}` / `{{item.y}}`, y `paginate`.
-> - `for`: `path` y alias del elemento.
-> - `return`: `name` y `format`.
-> - Evento manual: `inputs` (nombre, tipo, valor predeterminado, `min`/`max`, `options`).
->
-> Rechazar el guardado si el workflow está en marcha, como ya hace el `if`.
+> Reutilizar los formularios del inspector en el editor del workflow y añadir campos para los tipos que faltan. Empezar por `tool` con su selector de lectura, argumentos y paginación. Continuar con `for` (`path`), `return` (`name` y proyección a Base) y los demás tipos cuando se hayan validado sus campos en el parser. Conservar la edición YAML para configuraciones avanzadas.
 
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Los cuatro tipos de nodo se editan desde el panel sin abrir el Canvas.
-> - [ ] Un valor inválido señala el campo y no guarda; el mensaje coincide con el del motor.
-> - [ ] El guardado funciona con el Canvas abierto y cerrado, y no toca otras tarjetas ni las aristas.
-> - [ ] Los `inputs` editados respetan los `with` de las work pages y los valores predeterminados del inicio.
-> - [ ] Un nodo en marcha no se puede guardar.
+> - [ ] Las herramientas y los demás tipos pendientes se pueden configurar desde el nodo con campos validados.
+> - [ ] Un valor inválido marca el campo y conserva el documento válido.
+> - [ ] El guardado modifica la tarjeta seleccionada y conserva las aristas y los metadatos ajenos.
+> - [ ] Los formularios existentes conservan los parámetros, referencias y valores predeterminados.
+> - [ ] El guardado se bloquea mientras el workflow está en marcha.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [ ] Extraer la definición de campos por tipo de nodo y reutilizar el formulario común.
-> - [ ] Hacer el editor de argumentos: añadir, quitar, ordenar y elegir tipo.
-> - [ ] Conectar el guardado con `updateCanvasNode` y el aviso de workflow en marcha.
-> - [ ] Tests del formulario, la validación y la reescritura de la tarjeta.
-> - [ ] Probar en Obsidian con «Cobertura de herramientas» y «Repositories List».
+> - [ ] Reutilizar el formulario común y una misma validación para el inspector y el editor.
+> - [ ] Empezar por seleccionar la herramienta y editar los argumentos y la paginación.
+> - [ ] Conectar la escritura al documento del editor, incluyendo deshacer y rehacer.
+> - [ ] Probar la validación de los campos, el guardado y la ejecución en «Cobertura de herramientas» y «Repositories List».
 
 ## Verificación
 
@@ -72,11 +62,8 @@ cssclasses:
 ## Documentación / Enlaces
 
 > [!note] Enlaces
-> - `src/modules/workspaces/workflows/ui/inspector/forms/form.ts`, `condition.ts`, `dataview.ts` y `event.ts`.
-> - `src/modules/workspaces/workflows/nodes/parse.ts` (validación y etiquetas).
-> - `src/modules/workspaces/workflows/nodes/inputs.ts` (conversión de entradas).
-> - `src/modules/workspaces/workflows/canvas/rewrite.ts` y `canvas/edit.ts`.
-> - [[Inspeccionar nodos y ejecuciones]], [[Parametrizar workflows desde las notas]].
+> - `src/modules/workspaces/workflows/ui/inspector/forms/`, `editor/inspector.ts`, `editor/document.ts` y `nodes/parse.ts`.
+> - [[Inspeccionar nodos y ejecuciones]], [[Parametrizar workflows desde las notas]] y [[Evaluar un motor de grafo para los workflows]].
 
 ## Implementación
 

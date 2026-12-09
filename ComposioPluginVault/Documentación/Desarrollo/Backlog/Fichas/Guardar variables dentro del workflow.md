@@ -20,9 +20,7 @@ cssclasses:
 ## Contexto / Problema
 
 > [!info] Situación actual
-> Un workflow recibe valores por `inputs` del evento y los usa con `{{input.x}}`. Para pasar un dato de un nodo a otro solo hay `{{item.y}}` dentro de un `for`, y para conservar un resultado intermedio hay que encadenar nodos o llamar a otro workflow.
->
-> No hay forma de guardar en el grafo un valor calculado o una constante con nombre, como las variables de un Blueprint.
+> Un workflow recibe valores por `inputs` del evento y los usa con `{{input.x}}`. El editor de 0.7.0 también permite vincular un parámetro numérico del evento al valor de una condición. Sigue pendiente declarar variables con nombre y asignarles un valor intermedio que otros nodos puedan reutilizar durante la misma ejecución.
 
 ## Por qué importa
 
@@ -53,7 +51,7 @@ cssclasses:
 > - [ ] Extender la resolución de plantillas con `vars`.
 > - [ ] Añadir el declarador de variables al documento y su formulario en el inspector.
 > - [ ] Traza y tests de ámbito.
-> - [ ] Probar en el Canvas de cobertura.
+> - [ ] Probar asignación y lectura en «Cobertura de herramientas» desde el editor integrado.
 
 ## Verificación
 

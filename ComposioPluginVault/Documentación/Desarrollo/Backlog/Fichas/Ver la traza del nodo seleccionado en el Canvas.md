@@ -20,35 +20,31 @@ cssclasses:
 ## Contexto / Problema
 
 > [!info] Situación actual
-> La traza de un nodo solo se ve abriendo el inspector y eligiendo el nodo en su lista. No hay forma de ir de la tarjeta que interesa a su traza, ni de saber qué tarjeta corresponde al nodo que se está mirando en el panel. Para saber qué tarjeta está seleccionada hace falta una API pública y Canvas no la expone; `canvas/native.ts` ya accede a la vista para otras operaciones.
+> [[Abrir el inspector al abrir un workflow|P101]] incorporó la selección en ambos sentidos para Canvas. [[Evaluar un motor de grafo para los workflows|P103]] conectó la vista WASM al mismo inspector y la ejecución resalta el camino recorrido. Queda validar que la traza y el resaltado siguen al nodo en ambos formatos y al reabrir el archivo.
 
 ## Por qué importa
 
 > [!warning] Impacto
-> Con un Canvas de cinco o seis nodos la lista del inspector basta, pero en cuanto el grafo crece se buscan los nodos por su identificador, que es el dato menos visible de la tarjeta.
+> En un workflow grande, seleccionar un nodo desde el grafo o desde la traza tiene que llevar al mismo punto. Al cerrar el lienzo, el inspector debe poder seguir mostrando el último resultado.
 
 ## Propuesta
 
 > [!tip] Qué haremos
-> - Si la vista del Canvas permite leer la selección, abrir el inspector en ese nodo al seleccionarlo.
-> - Resaltar la tarjeta del nodo que se inspecciona.
-> - Si no hay API utilizable, ofrecer el enlace inverso: «ver en el Canvas» desde el inspector, que abre el archivo y centra la tarjeta.
-> - Todo el acceso a la vista interna, protegido y con respaldo si la API cambia.
+> Verificar en Obsidian la selección en los dos sentidos, el resaltado del nodo y la recuperación de la traza al reabrir. Diferenciar cualquier fallo del editor integrado de los casos de compatibilidad con Canvas.
 
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Seleccionar una tarjeta en el Canvas con el inspector abierto muestra la traza de su nodo, o el botón que la abre.
-> - [ ] El nodo inspeccionado se distingue en el Canvas.
-> - [ ] Sin Canvas abierto o sin API disponible, el inspector sigue funcionando igual y sin errores.
+> - [x] La sincronización de la selección entre el workflow y el inspector está implementada.
+> - [ ] La traza y el resaltado corresponden al mismo nodo al seleccionar desde ambas vistas.
+> - [ ] El inspector conserva el resultado al cerrar el lienzo y recupera la selección tras reabrirlo.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [ ] Comprobar qué expone la vista del Canvas sobre la selección y anotarlo.
-> - [ ] Conectar la selección con el inspector y el resaltado.
-> - [ ] Añadir el enlace «ver en el Canvas» como respaldo.
-> - [ ] Probar con el Canvas de «Cobertura de herramientas».
+> - [ ] Ejecutar «Cobertura de herramientas» desde el editor `.workflow` y comprobar ambos sentidos de la selección.
+> - [ ] Repetir la verificación con una copia como `.canvas` y comprobar la traza después de cerrar y reabrir cada formato.
+> - [ ] Registrar el resultado y corregir los casos que fallen.
 
 ## Verificación
 
@@ -62,10 +58,8 @@ cssclasses:
 ## Documentación / Enlaces
 
 > [!note] Enlaces
-> - `src/modules/workspaces/workflows/canvas/native.ts`, `canvas/edit.ts`.
-> - `src/modules/workspaces/workflows/ui/inspector/inspector.ts`.
-> - [[Inspeccionar nodos y ejecuciones]], [[Editar los demás nodos desde el inspector]].
-> - Esta ficha cubre también el cambio automático del inspector al seleccionar otro nodo, junto con [[Abrir el inspector al abrir un workflow]] (P101).
+> - `src/modules/workspaces/workflows/editor/surface.ts`, `canvas/selection.ts` y `ui/inspector/inspector.ts`.
+> - [[Inspeccionar nodos y ejecuciones]], [[Abrir el inspector al abrir un workflow]] y [[Evaluar un motor de grafo para los workflows]].
 
 ## Implementación
 

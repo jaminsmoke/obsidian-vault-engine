@@ -52,6 +52,6 @@ El piloto web anterior midió el coste de dibujo durante el paneo en 0,8 ms de m
 | React Flow y X6 | Dibujaron el mismo workflow y pasaron las pruebas de navegación. El montaje y el peso fueron mayores en la comparación web de 63 nodos. |
 | Dear ImGui e imgui-node-editor en WASM | Permitieron implementar pines tipados, trazas visuales y edición del `.workflow` directamente en una vista propia de Obsidian. |
 
-La prueba y la decisión quedan registradas en `codex/p103-cpp-wasm`. La revisión visual y el merge a `main` se gestionan después de validar la rama.
+Integrado en `main` y publicado en [Composio Tools 0.7.0](https://github.com/jaminsmoke/obsidian-composio-tools/releases/tag/0.7.0). La versión publicada se instaló en la bóveda de trabajo y abrió «Repositories List» en el editor integrado con sus tres nodos y dos conexiones.
 
 Relacionado con [[Extensión .workflow para workflows]] y [[Dar a los nodos un aspecto de grafo como Unreal]].

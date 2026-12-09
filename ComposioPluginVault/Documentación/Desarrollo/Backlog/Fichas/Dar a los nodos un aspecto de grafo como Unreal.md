@@ -22,46 +22,32 @@ cssclasses:
 ## Contexto / Problema
 
 > [!info] Situación actual
-> Cada nodo es una tarjeta de texto de Canvas con un bloque `composio-workflow`. Su cuerpo lo pinta el plugin (`ui/card/card.ts` con `WorkflowCard`), y la cabecera y los puertos salen de `ui/card/appearance.ts` (`renderNodeHeading`, `renderNodePorts`, `describeNodeState`). Hoy es una línea de título, el estado y las etiquetas de entrada y salida.
->
-> El contenido cabe, pero se lee como una nota con formato, no como un nodo de un editor de grafos.
+> Desde 0.7.0, el `.workflow` abre el lienzo WASM de [[Evaluar un motor de grafo para los workflows|P103]]. Los nodos ya tienen categoría, título y pines que distinguen ejecución, listas y números. La información visible se limita al título y a la familia, y el error necesita un tratamiento visual propio.
 
 ## Por qué importa
 
 > [!warning] Impacto
-> En un grafo, el nodo es la unidad de lectura: cabecera, categoría, puertos y estado deben entenderse de un vistazo. Ahora hay que abrir el inspector para saber qué herramienta usa un nodo.
+> En el grafo debe verse qué hace cada nodo y cómo terminó la ejecución. El aspecto actual obliga a abrir la configuración para distinguir acciones, consultas y condiciones parecidas.
 
 ## Propuesta
 
 > [!tip] Qué haremos
-> Esta ficha va **después** de [[Evaluar un motor de grafo para los workflows]] (P103): el motor decide dónde se pinta el nodo. Si se queda el Canvas, el rediseño se hace sobre `appearance.ts`; si se cambia el motor, la estructura y las variables de tema se escriben una sola vez en el motor nuevo. No se empieza antes.
->
-> Rediseñar el cuerpo de la tarjeta con una estructura fija:
->
-> - **Cabecera** con color por categoría, icono y título; el identificador en pequeño.
-> - **Puertos** en filas: etiqueta y color por tipo, a izquierda y derecha, alineados con los lados que usa el Canvas para las aristas.
-> - **Cuerpo corto** con el dato que define el nodo: la herramienta y su acción, la consulta, la condición o el nombre de la salida.
-> - **Estado** como insignia: en marcha, correcto, vacío o error, con su tiempo.
->
-> Todo con variables del tema, para claro y oscuro, y sin perder información que hoy se ve.
+> Mejorar las tarjetas del editor existente. Dar a cada familia una cabecera con icono y mostrar la herramienta, consulta, condición o salida en el cuerpo. Distinguir ejecución, éxito, resultado vacío y error mediante texto y forma. Ajustar contraste y tipografía en claro y oscuro. La ampliación de tipos y reglas de conexión queda en [[Puertos tipados y conexiones validadas|P105]].
 
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] [[Evaluar un motor de grafo para los workflows|P103]] está cerrada y el motor elegido está claro.
-> - [ ] Cada tipo de nodo tiene cabecera con su color e icono, y puertos con etiqueta.
-> - [ ] El dato principal del nodo se lee sin abrir el inspector.
-> - [ ] Los cuatro estados se distinguen por forma y texto, no solo por color.
-> - [ ] Un nodo de 280 × 140 px sigue siendo legible al 100 % de zoom.
-> - [ ] Los colores salen del tema; en claro y oscuro se ven bien.
+> - [x] [[Evaluar un motor de grafo para los workflows|P103]] está cerrada y el motor elegido está claro.
+> - [ ] Cada familia tiene cabecera e icono. El propósito del nodo y sus puertos se leen desde el grafo.
+> - [ ] Los estados de ejecución se distinguen mediante texto y forma.
+> - [ ] Los nodos se leen con zoom del 100 % y con el grafo encuadrado, en claro y oscuro.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [ ] Definir la estructura y los estilos en `ui/styles.css` con variables del tema.
-> - [ ] Reescribir `appearance.ts` para cabecera, cuerpo y puertos.
-> - [ ] Ajustar el tamaño mínimo de la tarjeta al insertar un nodo (`canvas/placement.ts`).
-> - [ ] Revisar los seis nodos reales y los dos Canvas de ejemplo en claro y oscuro.
+> - [ ] Pasar resúmenes de nodo y colores del tema desde `editor/scene.ts` al renderizador.
+> - [ ] Afinar cabecera, tipografía, filas de puertos y estados en `editor/wasm/native/graph.cpp`.
+> - [ ] Revisar el listado de GitHub y «Cobertura de herramientas» en Obsidian, en claro y oscuro.
 
 ## Verificación
 
@@ -75,10 +61,8 @@ cssclasses:
 ## Documentación / Enlaces
 
 > [!note] Enlaces
-> - `src/modules/workspaces/workflows/ui/card/appearance.ts`, `card.ts`, `ui/styles.css`.
-> - `src/modules/workspaces/workflows/canvas/placement.ts`.
-> - [[Distinguir los tipos de evento en las tarjetas del Canvas]], [[Dar prioridad al contenido y al estado en las work pages]].
-> - [[Evaluar un motor de grafo para los workflows]].
+> - `src/modules/workspaces/workflows/editor/scene.ts`, `editor/styles.css` y `editor/wasm/native/graph.cpp`.
+> - [[Evaluar un motor de grafo para los workflows]] y [[Distinguir los tipos de evento en las tarjetas del Canvas]].
 
 ## Implementación
 

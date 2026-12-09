@@ -19,43 +19,32 @@ cssclasses:
 ## Contexto / Problema
 
 > [!info] Situación actual
-> En `src/modules/workspaces/workflows/` la carpeta `canvas/` mezcla dos cosas: el acceso a la vista nativa de Obsidian (`native.ts`, `commands.ts`, `insert.ts`, `placement.ts`) y el modelo del grafo (`graph.ts`, `format.ts`, `rewrite.ts`, `edit.ts`). Los nodos viven aparte, en `nodes/` (`parse.ts`, `types.ts`, `library.ts`, `inputs.ts`, `outputs.ts`, `read-tools.ts`), aunque pertenecen al grafo.
->
-> Quien importa estas carpetas: `src/main.ts` y `src/modules/workspaces/packages/lifecycle/create.ts`, además de `ui/card/` y `ui/inspector/`.
+> P103 separó la vista WASM en `workflows/editor/`. El adaptador de Canvas sigue en `workflows/canvas/`, donde también viven la lectura del formato, la validación del grafo y la reescritura de tarjetas. El editor, el ejecutor y el inspector importan esos procesos compartidos.
 
 ## Por qué importa
 
 > [!warning] Impacto
-> El editor de grafos va a crecer. Con la estructura actual, «canvas» nombra a la vez el archivo y el contenedor, y los nodos quedan fuera del sitio donde se dibujan. Cada ficha nueva de grafo tiene que elegir entre dos carpetas.
+> Las reglas del documento sirven a las dos vistas y al ejecutor. Separarlas del adaptador de Canvas permite modificar una vista con menos dependencias y localizar la validación del archivo con facilidad.
 
 ## Propuesta
 
 > [!tip] Qué haremos
-> Renombrar `workflows/canvas/` a `workflows/node-graph/` y colocar los nodos dentro:
->
-> ```
-> node-graph/
->   graph/     format, graph, rewrite, edit
->   native/    native, commands, insert, placement
->   nodes/     parse, types, library, inputs, outputs, read-tools
-> ```
->
-> Sin cambios de comportamiento: solo mover, ajustar rutas de import y actualizar la documentación.
+> Mover el formato, la lectura del grafo y la reescritura de tarjetas a un módulo compartido del documento. Mantener el código ligado a la vista nativa en `canvas/` y el adaptador WASM en `editor/`. Ajustar las importaciones y las referencias de la documentación.
 
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] `workflows/canvas/` ya no existe y todo el grafo vive bajo `node-graph/`.
-> - [ ] Los nodos están en `node-graph/nodes/`.
-> - [ ] Tests, typecheck y build en verde sin cambios funcionales.
-> - [ ] Las rutas citadas en el vault y en `docs/` apuntan al sitio nuevo.
+> - [x] El editor WASM y el adaptador de Canvas tienen módulos separados.
+> - [ ] El editor, el ejecutor y el inspector usan el mismo módulo para leer y validar el documento.
+> - [ ] Los cambios de carpeta dejan en verde las pruebas, el typecheck y el build.
+> - [ ] Las rutas citadas en el vault y en `docs/` apuntan a su ubicación actual.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [ ] Mover las carpetas con `git mv` para conservar el historial.
-> - [ ] Corregir importaciones (relativas y las dos absolutas de `main.ts` y `lifecycle/create.ts`).
-> - [ ] Pasar tests, typecheck y build.
+> - [ ] Separar los módulos de documento del código acoplado a ambas vistas.
+> - [ ] Mover con `git mv` y ajustar las importaciones desde `editor/`, `engine/`, `ui/` y `packages/`.
+> - [ ] Verificar en Obsidian la apertura y ejecución de un `.workflow` y de un `.canvas` existente.
 > - [ ] Actualizar [[Documentación/Desarrollo/Workflows en Canvas|Workflows en Canvas]] y las fichas que citan las rutas.
 
 ## Verificación

@@ -19,7 +19,7 @@ cssclasses:
 ## Contexto / Problema
 
 > [!info] Situación actual
-> Hay 668 tests en 85 archivos, con el motor, los nodos, el Canvas y las workspaces bien cubiertos. Los módulos de interfaz acoplados a Obsidian quedaron exentos o con huecos: inspector, tarjetas de work page, formularios y algunos helpers de vista. La política de la ficha P38 pide decidir para cada uno entre test, hueco anotado o exención.
+> Hay pruebas del motor, del documento del editor y de la traza. Quedan por inventariar los huecos de los módulos de interfaz acoplados a Obsidian, como el inspector, los formularios, las tarjetas de work page y los controles del editor integrado. La política de la ficha P38 pide decidir para cada uno entre test, hueco anotado o exención.
 
 ## Por qué importa
 
@@ -34,7 +34,7 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Cada módulo de `ui/` tiene test, hueco anotado o exención con motivo.
+> - [ ] Cada módulo de interfaz revisado en `ui/` y `editor/` tiene un test, un hueco anotado o una exención con motivo.
 > - [ ] Los módulos con lógica extraíble tienen su test hermano.
 > - [ ] El inventario de cobertura del vault está actualizado.
 > - [ ] Sin cambios de comportamiento y con la suite en verde.
@@ -59,7 +59,7 @@ cssclasses:
 
 > [!note] Enlaces
 > - [[Política de tests SourceSide y Source Mirror]], [[Cobertura de UI y frames]].
-> - `src/modules/workspaces/workflows/ui/`, `src/modules/documents/`.
+> - `src/modules/workspaces/workflows/ui/`, `src/modules/workspaces/workflows/editor/` y `src/modules/documents/`.
 
 ## Implementación
 

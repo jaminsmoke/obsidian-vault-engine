@@ -20,55 +20,44 @@ cssclasses:
 ## Contexto / Problema
 
 > [!info] Situación actual
-> Un `.workflow` se abre con la vista Canvas nativa y el «+» del workspace crea un archivo mínimo vacío. Para tener un workflow que haga algo hay que añadir tarjetas, escribir el bloque `composio-workflow` de cada una y conectarlas a mano. No hay plantillas, ni un formulario que genere el grafo, ni ayuda para saber qué nodo falta.
->
-> El selector de nodos de la paleta ya agrupa los tipos y las herramientas de lectura.
+> El «+» del workspace crea un documento mínimo que desde 0.7.0 abre el editor visual integrado. Se pueden añadir y conectar nodos desde el propio archivo. Para empezar con un patrón recurrente, todavía hay que construirlo desde el grafo vacío o copiar un ejemplo existente.
 
 ## Por qué importa
 
 > [!warning] Impacto
-> Crear el primer workflow es la parte más difícil del producto y no tiene ayuda. Cada ejemplo de la bóveda se escribió a mano, y un nodo mal escrito se descubre al ejecutar.
+> Una plantilla daría un punto de partida reproducible para los primeros workflows y dejaría visibles los parámetros y conexiones que todavía deben configurarse.
 
 ## Propuesta
 
 > [!tip] Qué haremos
-> Estudiar el camino más barato antes de construir un editor:
->
-> - Plantillas de workflow (listado, evento, archivado) que generen tarjetas ya conectadas y con identificadores únicos.
-> - Validación visible en el Canvas: marcar el nodo incompleto o desconectado.
-> - Editor propio solo si el Canvas nativo no alcanza.
->
-> No se implementa nada en esta ficha: sale una decisión y, si toca, fichas nuevas.
+> Evaluar plantillas compatibles con el editor de P103. Definir dos o tres grafos pequeños, como un listado de lectura, una condición con dos ramas y un evento con una salida. Precisar qué se genera en el workspace y cómo se eligen identificadores sin colisiones.
 
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Hay una comparativa entre Canvas nativo, plantillas y editor propio, con coste y riesgo.
-> - [ ] Se decide el siguiente paso y su orden.
-> - [ ] Las fichas nuevas están creadas si se aprueban.
-> - [ ] Sin cambios de código.
+> - [x] El editor de los archivos `.workflow` ya está integrado (P103).
+> - [ ] Hay dos o tres plantillas candidatas con entradas, salidas y pasos predefinidos.
+> - [ ] Queda decidido dónde se ofrecen, cómo se editan después y cómo validarlas con documentos existentes.
+> - [ ] Se crean fichas de implementación para las plantillas aprobadas.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [ ] Revisar qué ofrece ya la vista Canvas (selección, creación, validación).
-> - [ ] Definir dos o tres plantillas útiles y su contenido.
-> - [ ] Estimar el editor propio y descartarlo o aprobarlo.
-> - [ ] Registrar la decisión.
+> - [ ] Extraer patrones de los workflows de ejemplo del vault.
+> - [ ] Probar los documentos candidatos con el parser y el editor.
+> - [ ] Estimar el selector de plantillas y registrar la decisión.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Comparativa escrita
-> - [ ] Decisión registrada
-> - [ ] Sin cambios de código
+> - [ ] Ejemplos y flujo de creación definidos.
+> - [ ] Decisión registrada en esta ficha.
 
 ## Documentación / Enlaces
 
 > [!note] Enlaces
-> - [[Extensión .workflow para workflows]], [[Workspace - contenido progresivo desde el árbol]].
-> - `src/modules/workspaces/workflows/canvas/insert.ts`, `canvas/placement.ts`, `nodes/library.ts`.
-> - [[Documentación/Desarrollo/Workflows en Canvas|Workflows en Canvas]].
+> - [[Extensión .workflow para workflows]], [[Workspace - contenido progresivo desde el árbol]] y [[Evaluar un motor de grafo para los workflows]].
+> - `src/modules/workspaces/packages/lifecycle/create.ts`, `workflows/nodes/library.ts` y `workflows/editor/`.
 
 ## Implementación
 
