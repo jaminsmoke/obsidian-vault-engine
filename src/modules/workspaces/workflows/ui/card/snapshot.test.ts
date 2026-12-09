@@ -12,10 +12,11 @@ test("selects the Canvas run, the event run or the exact panel run", () => {
   snapshotForCard(store, { type: "event", event: "manual", id: "inicio-a" }, path);
   snapshotForCard(store, { type: "view", workflow: "flujo-b" }, path);
   snapshotForCard(store, { type: "view", workflow: "flujo-b", with: { dias: 30 } }, path,
-    { path, event: "inicio-b", kind: "manual" });
+    { path, event: "inicio-b", kind: "manual" }, "Panel.md");
   snapshotForCard(store, { type: "view", canvas: path, start: "inicio-legado" }, path);
   expect(calls).toEqual([
     ["snapshot", path], ["event", path, "inicio-a"],
-    ["snapshot", path, "inicio-b", { dias: 30 }], ["snapshot", path, "inicio-legado", undefined],
+    ["snapshot", path, "inicio-b", { dias: 30 }, "Panel.md"],
+    ["snapshot", path, "inicio-legado", undefined, undefined],
   ]);
 });

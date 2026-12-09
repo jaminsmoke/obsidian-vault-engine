@@ -60,15 +60,15 @@ export function usesOnlyDefaults(event: EventNode, params: Record<string, unknow
   }
 }
 
-/** Clave estable de una ejecución: ruta, evento y parámetros. */
+/** Clave estable de una ejecución, incluida la nota que aporta el contexto. */
 export function runKey(
   path: string,
   event?: string,
   params?: Record<string, unknown>,
+  origin?: string,
 ): string {
-  const base = event ? `${path}#${event}` : path;
   const entries = Object.entries(params ?? {})
     .filter(([, value]) => value !== undefined)
     .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
-  return entries.length ? `${base}?${JSON.stringify(entries)}` : base;
+  return JSON.stringify([path, event, origin ?? path, entries]);
 }

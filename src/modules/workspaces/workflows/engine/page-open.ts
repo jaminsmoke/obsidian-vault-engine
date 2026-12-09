@@ -1,23 +1,18 @@
-/** Evita que un page-open se dispare varias veces en la misma vista. */
+import type { WorkpageOpening } from "../../workpages/open-context";
+
+/** Evita repetir un disparo durante la misma apertura, aunque el DOM se reconstruya. */
 export class PageOpenGuard {
-  private readonly keys = new Set<string>();
+  private readonly keys = new WeakMap<WorkpageOpening, Set<string>>();
 
-  /** true la primera vez para esa clave; false si ya se reclamó. */
-  claim(key: string): boolean {
-    if (this.keys.has(key)) return false;
-    this.keys.add(key);
-    return true;
-  }
-
-  /** Libera las claves de una página para que vuelva a dispararse al reabrirla. */
-  release(origin: string): void {
-    const prefix = `${origin}#`;
-    for (const key of [...this.keys]) {
-      if (key.startsWith(prefix)) this.keys.delete(key);
+  claim(opening: WorkpageOpening, key: string): boolean {
+    if (!opening.isCurrent()) return false;
+    let keys = this.keys.get(opening);
+    if (!keys) {
+      keys = new Set();
+      this.keys.set(opening, keys);
     }
-  }
-
-  clear(): void {
-    this.keys.clear();
+    if (keys.has(key)) return false;
+    keys.add(key);
+    return true;
   }
 }

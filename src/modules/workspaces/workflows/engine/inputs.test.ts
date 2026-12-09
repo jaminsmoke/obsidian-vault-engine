@@ -155,8 +155,9 @@ describe("parámetros de workflow", () => {
     expect(usesOnlyDefaults(start)).toBe(true);
     expect(usesOnlyDefaults(start, { dias: 30 })).toBe(true);
     expect(usesOnlyDefaults(start, { dias: 60 })).toBe(false);
-    expect(runKey("a.canvas", "inicio")).toBe("a.canvas#inicio");
-    expect(runKey("a.canvas", "inicio", { b: 2, a: 1 })).toBe('a.canvas#inicio?[["a",1],["b",2]]');
+    expect(runKey("a.canvas", "inicio", { b: 2, a: 1 })).toBe(runKey("a.canvas", "inicio", { a: 1, b: 2 }));
+    expect(runKey("a.canvas", "inicio", {}, "A.md")).not.toBe(runKey("a.canvas", "inicio", {}, "B.md"));
+    expect(runKey("a#b", "c")).not.toBe(runKey("a", "b#c"));
   });
 
   test("el Canvas de repositorios acepta un umbral distinto al predeterminado", async () => {

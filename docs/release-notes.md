@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.6.5
+
+- **Aislamiento de ejecuciones (P79).** Los lanzamientos equivalentes esperan el mismo resultado final. Los paneles distinguen la nota origen y `page-open` recuerda cada apertura por separado.
+
 ## 0.6.4
 
 - **Resultados de workflows en Canvas (P78).** Las tarjetas de los nodos muestran el estado y la salida de la ejecución del Canvas. Cada evento conserva su estado y los paneles usan el evento que resolvieron, incluidos los paneles con parámetros.

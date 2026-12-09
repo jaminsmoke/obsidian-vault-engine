@@ -1,11 +1,12 @@
 ---
-estado: Por hacer
+estado: Hecho
 prioridad: Alta
 area: Workflows
 tipo: Bug
 esfuerzo: M
 orden: 555
 creado: 2026-12-09
+cerrado: 2026-12-09
 depende_de:
   - "[[Evento page-open en work pages]]"
   - "[[Eventos custom y comando de disparo]]"
@@ -35,20 +36,20 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Dos disparos equivalentes comparten una ejecución y ambos esperan su estado final. `composio:event` solo se emite con el resultado terminal de esa ejecución.
-> - [ ] Dos notas con el mismo evento y parámetros, pero distinto contexto Dataview, conservan sus resultados separados.
-> - [ ] Re-renderizar no dispara un workflow de nuevo. Abrir la misma work page en dos pestañas, cerrar una y reabrirla no cambia el guard de la otra.
+> - [x] Dos disparos equivalentes comparten una ejecución y ambos esperan su estado final. `composio:event` solo se emite con el resultado terminal de esa ejecución.
+> - [x] Dos notas con el mismo evento y parámetros, pero distinto contexto Dataview, conservan sus resultados separados.
+> - [x] Re-renderizar no dispara un workflow de nuevo. Abrir la misma work page en dos pestañas, cerrar una y reabrirla no cambia el guard de la otra.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [ ] Definir la clave estructurada y separar las ejecuciones activas de las aperturas.
-> - [ ] Probar disparos concurrentes, Dataview con dos orígenes y el ciclo de vida de dos pestañas.
+> - [x] Definir la clave estructurada y separar las ejecuciones activas de las aperturas.
+> - [x] Probar disparos concurrentes, Dataview con dos orígenes y el ciclo de vida de dos pestañas.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Pruebas y comprobaciones del cambio registradas.
+> - [x] Pruebas y comprobaciones del cambio registradas.
 
 ## Documentación / Enlaces
 
@@ -58,4 +59,5 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Rellenar al terminar
+> [!example]- Implementación en 0.6.5
+> En Obsidian, dos disparos custom compartieron un resultado terminal y emitieron una sola vez. Dos contextos Dataview simulados devolvieron sus propios datos. Las pruebas cubren aperturas independientes, reintento y clave estructurada. 661 pruebas, build y lint en verde.

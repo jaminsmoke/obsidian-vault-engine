@@ -38,7 +38,7 @@ event: page-open
 workflow: mi.workflow
 ```
 
-`page-open` se ejecuta **una vez por apertura de la work page** que lo referencia. Con Modo seguro activo, tanto la work page como los workflows que ejecuta deben estar en carpetas de confianza. Los bloques de una nota Markdown normal se ejecutan con el botón **Ejecutar**. La apertura automática puede usar tools de lectura, consultar Dataview y publicar las filas de una Base según las reglas normales de publicación. Para un paso de Templater, pulsa **Ejecutar**. El requisito se aplica también si el paso está en un workflow llamado.
+`page-open` se ejecuta **una vez por apertura de la work page** que lo referencia. Dos pestañas de la misma página tienen aperturas independientes. Con Modo seguro activo, tanto la work page como los workflows que ejecuta deben estar en carpetas de confianza. Los bloques de una nota Markdown normal se ejecutan con el botón **Ejecutar**. La apertura automática puede usar tools de lectura, consultar Dataview y publicar las filas de una Base según las reglas normales de publicación. Para un paso de Templater, pulsa **Ejecutar**. El requisito se aplica también si el paso está en un workflow llamado.
 
 El subtipo `custom` se lanza por nombre desde el comando **Lanzar evento Composio** o desde la API:
 
@@ -53,7 +53,7 @@ inputs:
 ```
 
 - El comando muestra un picker de eventos y, si el evento declara `inputs`, un formulario de parámetros.
-- La API pública es `app.plugins.plugins["composio-tools"].triggerEvent("revision-semanal", { dias: 9 })`; también se emite `composio:event` en el workspace con `{ name, params, snapshot }`.
+- La API pública es `app.plugins.plugins["composio-tools"].triggerEvent("revision-semanal", { dias: 9 })`. Las invocaciones equivalentes simultáneas esperan el mismo resultado final. Al terminar se emite una vez `composio:event` en el workspace con `{ name, params, snapshot }`.
 - Los nombres custom son únicos en la bóveda; si se repiten, el registro da error.
 - Un evento custom sin `workflow` no entra en el registro.
 

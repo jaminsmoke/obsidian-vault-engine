@@ -19,6 +19,7 @@ import { createNoteFromTemplate } from "../../../../integrations/templater";
 import { enterCall, type CallFrame } from "./calls";
 import type { WorkflowInput } from "../nodes/types";
 import { PageOpenGuard } from "./page-open";
+import { PendingRuns } from "./pending";
 import { allowsPageOpen, assertExplicitTemplateRun } from "./trigger-policy";
 import type { WorkpageOpening } from "../../workpages/open-context";
 import { runKey, usesOnlyDefaults } from "./inputs";
@@ -61,7 +62,9 @@ export class WorkflowController {
   private readonly latest = new Map<string, Snapshot>();
   private readonly latestByEvent = new Map<string, Snapshot>();
   private readonly listeners = new Set<() => void>();
-  private readonly activePaths = new Set<string>();
+  private readonly manualRuns = new PendingRuns<Snapshot>();
+  private readonly automaticRuns = new WeakMap<WorkpageOpening, PendingRuns<Snapshot>>();
+  private readonly customEvents = new PendingRuns<Snapshot>();
   private readonly pageOpen = new PageOpenGuard();
 
   constructor(private readonly plugin: ComposioToolsPlugin) {}
@@ -70,10 +73,11 @@ export class WorkflowController {
     path: string | undefined,
     event?: string,
     params?: Record<string, unknown>,
+    origin?: string,
   ): Snapshot | undefined {
     const snapshot = path
       ? event
-        ? this.snapshots.get(runKey(path, event, params))
+        ? this.snapshots.get(runKey(path, event, params, origin))
         : this.latest.get(path)
       : undefined;
     return snapshot?.scope === this.plugin.client.accountScope ? snapshot : undefined;
@@ -90,13 +94,8 @@ export class WorkflowController {
   }
 
   /** Reclama una ejecución page-open; false si ya se lanzó en esta vista. */
-  claimPageOpen(key: string): boolean {
-    return this.pageOpen.claim(key);
-  }
-
-  /** Permite que una work page vuelva a disparar sus eventos al reabrirse. */
-  releasePageOpen(origin: string): void {
-    this.pageOpen.release(origin);
+  claimPageOpen(opening: WorkpageOpening, path: string, event: string, params?: Record<string, unknown>): boolean {
+    return this.pageOpen.claim(opening, runKey(path, event, params, opening.path));
   }
 
   locate(workflow: string, event?: string): Promise<WorkflowTarget> {
@@ -114,15 +113,19 @@ export class WorkflowController {
   }
 
   /** Lanza un evento custom por nombre y deja el resultado en el snapshot. */
-  async triggerEvent(
+  triggerEvent(
     name: string, params: Record<string, unknown> = {},
   ): Promise<Snapshot> {
-    const target = await locateCustomEvent(
-      this.plugin.app.vault, name, canUseWorkspaces(this.plugin.settings),
-    );
-    const snapshot = await this.run(target.path, target.event, { params });
-    this.plugin.app.workspace.trigger("composio:event", { name, params, snapshot });
-    return snapshot;
+    const scope = this.plugin.client.accountScope;
+    return this.customEvents.share(runKey(name, scope, params), async () => {
+      const target = await locateCustomEvent(
+        this.plugin.app.vault, name, canUseWorkspaces(this.plugin.settings),
+      );
+      if (scope !== this.plugin.client.accountScope) throw new Error(t("wfe.accountChanged"));
+      const snapshot = await this.run(target.path, target.event, { params });
+      this.plugin.app.workspace.trigger("composio:event", { name, params, snapshot });
+      return snapshot;
+    });
   }
 
   refreshContext(): void {
@@ -135,21 +138,33 @@ export class WorkflowController {
     for (const [key, snapshot] of this.latestByEvent) {
       if (snapshot.scope !== this.plugin.client.accountScope) this.latestByEvent.delete(key);
     }
-    this.pageOpen.clear();
     this.notify();
   }
 
-  async run(path: string, eventId: string, options: RunOptions = {}): Promise<Snapshot> {
-    const key = runKey(path, eventId, options.params);
-    if (this.activePaths.has(key)) {
-      const current = this.snapshots.get(key) ?? this.latest.get(path);
-      if (current) return current;
+  run(path: string, eventId: string, options: RunOptions = {}): Promise<Snapshot> {
+    const key = runKey(path, eventId, options.params, options.opening?.path ?? options.origin);
+    const scope = this.plugin.client.accountScope;
+    let pending = this.manualRuns;
+    if (options.opening) {
+      pending = this.automaticRuns.get(options.opening) ?? new PendingRuns<Snapshot>();
+      this.automaticRuns.set(options.opening, pending);
     }
-    this.activePaths.add(key);
+    return pending.share(JSON.stringify([scope, key, options.publish === true]),
+      () => this.execute(path, eventId, options, key, scope));
+  }
+
+  private async execute(
+    path: string, eventId: string, options: RunOptions, key: string, scope: string,
+  ): Promise<Snapshot> {
     const client = this.plugin.client;
     const snapshot: Snapshot = {
-      scope: client.accountScope, status: "running", nodes: new Map(), outputs: new Map(),
+      scope, status: "running", nodes: new Map(), outputs: new Map(),
     };
+    if (scope !== client.accountScope) {
+      snapshot.status = "error";
+      snapshot.message = t("wfe.accountChanged");
+      return snapshot;
+    }
     this.snapshots.set(key, snapshot);
     this.latest.set(path, snapshot);
     this.latestByEvent.set(runKey(path, eventId), snapshot);
@@ -159,7 +174,7 @@ export class WorkflowController {
     };
     const execution: Execution = {
       path,
-      origin: options.origin ?? path,
+      origin: options.opening?.path ?? options.origin ?? path,
       opening: options.opening,
       assertScope,
       budget: { used: 0, max: requestLimit },
@@ -201,7 +216,6 @@ export class WorkflowController {
       snapshot.status = "error";
       snapshot.message = errorMessage(error);
     } finally {
-      this.activePaths.delete(key);
       this.notify();
     }
     return snapshot;

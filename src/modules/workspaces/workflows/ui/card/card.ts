@@ -22,6 +22,7 @@ export class WorkflowCard extends MarkdownRenderChild {
   private locating = false;
   private controls?: HTMLElement;
   private baseEmbed?: WorkflowBaseEmbed;
+  private mounted = false;
 
   constructor(
     el: HTMLElement,
@@ -33,6 +34,7 @@ export class WorkflowCard extends MarkdownRenderChild {
   }
 
   onload(): void {
+    this.mounted = true;
     try {
       this.config = parseCard(this.source);
     } catch (error) {
@@ -47,6 +49,10 @@ export class WorkflowCard extends MarkdownRenderChild {
     this.register(this.plugin.workflows.subscribe(() => this.render()));
     this.render();
     if (this.config.type === "view" && this.config.workflow) void this.resolvePanel(this.config, false, true);
+  }
+
+  onunload(): void {
+    this.mounted = false;
   }
 
   private nativeView(): TextFileView | undefined {
@@ -74,10 +80,9 @@ export class WorkflowCard extends MarkdownRenderChild {
         if (panel.canvas && event) this.panelTarget = { path: panel.canvas, event, kind: "manual" };
       }
       let shouldRun = execute;
-      if (!shouldRun && opening && this.panelTarget?.kind === "page-open"
+      if (!shouldRun && this.mounted && opening && this.panelTarget?.kind === "page-open"
         && allowsPageOpen(opening, this.panelTarget.path, this.plugin.settings)) {
-        const key = `${this.ctx.sourcePath}#${this.panelTarget.path}#${this.panelTarget.event}`;
-        shouldRun = this.plugin.workflows.claimPageOpen(key);
+        shouldRun = this.plugin.workflows.claimPageOpen(opening, this.panelTarget.path, this.panelTarget.event, panel.with);
       }
       if (shouldRun && this.panelTarget) {
         await this.plugin.workflows.run(this.panelTarget.path, this.panelTarget.event, {
@@ -89,7 +94,7 @@ export class WorkflowCard extends MarkdownRenderChild {
       this.panelError = errorMessage(error);
     } finally {
       this.locating = false;
-      this.render();
+      if (this.mounted) this.render();
     }
   }
 
@@ -99,7 +104,7 @@ export class WorkflowCard extends MarkdownRenderChild {
     const store = this.plugin.workflows;
     const path = this.path();
     const panel = config.type === "view";
-    const snapshot = snapshotForCard(store, config, path, this.panelTarget);
+    const snapshot = snapshotForCard(store, config, path, this.panelTarget, this.ctx.sourcePath);
     const controls = this.controls ?? this.containerEl;
     controls.empty();
     const root = controls.createDiv({

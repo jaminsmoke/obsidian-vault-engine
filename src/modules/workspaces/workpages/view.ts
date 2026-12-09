@@ -9,7 +9,7 @@ import { t } from "../../../core/i18n";
 import { errorMessage } from "../../../core/runtime/errors";
 import type ComposioToolsPlugin from "../../../main";
 import { WorkflowCard } from "../workflows/ui/card/card";
-import { registerWorkpageOpening } from "./open-context";
+import { registerWorkpageOpening, type WorkpageOpening } from "./open-context";
 import {
   detectWorkpageKind,
   parseWorkpageDocument,
@@ -31,6 +31,7 @@ export class WorkpageView extends TextFileView {
   private rootEl: HTMLElement | null = null;
   private cards: MarkdownRenderChild[] = [];
   private renderToken = 0;
+  private opening?: WorkpageOpening;
 
   constructor(
     leaf: WorkspaceLeaf,
@@ -59,9 +60,9 @@ export class WorkpageView extends TextFileView {
   }
 
   async onClose(): Promise<void> {
+    this.opening = undefined;
     this.clearCards();
     this.rootEl = null;
-    this.plugin.workflows.releasePageOpen(this.file?.path ?? "");
   }
 
   setViewData(data: string, _clear: boolean): void {
@@ -75,6 +76,7 @@ export class WorkpageView extends TextFileView {
 
   clear(): void {
     this.data = "";
+    this.opening = undefined;
     this.clearCards();
     this.rootEl?.empty();
   }
@@ -107,10 +109,11 @@ export class WorkpageView extends TextFileView {
     if (!this.rootEl) return;
     const token = ++this.renderToken;
     const path = this.file?.path;
-    if (path) registerWorkpageOpening(this.rootEl, {
-      path,
-      isCurrent: () => this.rootEl !== null && this.renderToken === token && this.file?.path === path,
-    });
+    if (path && this.opening?.path !== path) {
+      const opening = { path, isCurrent: () => this.opening === opening && this.file?.path === path };
+      this.opening = opening;
+      registerWorkpageOpening(this.rootEl, opening);
+    }
     this.clearCards();
     this.rootEl.empty();
 
