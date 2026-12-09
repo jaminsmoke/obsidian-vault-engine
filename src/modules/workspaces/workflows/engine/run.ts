@@ -2,7 +2,7 @@ import { getByPath, resolveCollection } from "../../../../core/data";
 import { t } from "../../../../core/i18n";
 import { errorMessage } from "../../../../core/runtime/errors";
 import { MAX_WORKFLOW_ITEMS, DEFAULT_DATAVIEW_LIMIT } from "../../../../core/runtime/time/limits";
-import type { WorkflowGraph, WorkflowPort } from "../canvas/graph";
+import type { WorkflowEdge, WorkflowGraph, WorkflowPort } from "../canvas/graph";
 import type { CallNode, PrintNode, ReturnNode, TemplaterNode, ToolNode } from "../nodes/types";
 import { resolveInputs, type WorkflowInputs } from "./inputs";
 import {
@@ -37,6 +37,7 @@ export type WorkflowNodeState =
 export type WorkflowRuntime = {
   execute: (node: ToolNode, args: Record<string, unknown>) => Promise<unknown>;
   update: (id: string, state: WorkflowNodeState) => void;
+  transition?: (edge: WorkflowEdge) => void;
   call?: (workflow: string, params: Record<string, unknown>) => Promise<CallOutcome>;
   dataview?: (query: string, limit: number, origin?: string) => Promise<unknown[]>;
   templater?: (node: TemplaterNode, item: unknown, inputs: WorkflowInputs) => Promise<unknown>;
@@ -239,7 +240,9 @@ export async function runWorkflow(
     runtime.update(id, { status: "done", count, result, trace: trace() });
     for (const edge of graph.outgoing.get(id) ?? []) {
       const output = outputs[edge.port];
-      if (output) await visit(edge.to, output);
+      if (!output) continue;
+      runtime.transition?.(edge);
+      await visit(edge.to, output);
     }
   }
 

@@ -9,6 +9,7 @@ export default defineConfig([
       "ComposioPluginVault/**",
       // Sondas Node/bun (p. ej. OAuth); no son código del plugin.
       "scripts/**",
+      "prototipos/p103-cpp-wasm/**",
     ],
   },
   ...obsidianmd.configs.recommended,

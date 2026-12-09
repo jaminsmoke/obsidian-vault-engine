@@ -91,9 +91,18 @@ describe("workflows del Canvas nativo", () => {
     for (const [yes, no] of [["primero", "segundo"], ["segundo", "primero"]]) {
       const graph = read(nodes, [edge("inicio", "condicion"), edge("condicion", yes, "sí"), edge("condicion", no, "no")]);
       const state = recorded();
-      await runWorkflow(graph, "inicio", { update: state.update, execute: () => Promise.reject(new Error("sin herramienta")) });
+      const visits: string[] = [];
+      await runWorkflow(graph, "inicio", {
+        update: (id, value) => {
+          state.update(id, value);
+          if (value.status === "running") visits.push(id);
+        },
+        transition: ({ from, port, to }) => { visits.push(`${from}:${port}:${to}`); },
+        execute: () => Promise.reject(new Error("sin herramienta")),
+      });
       expect(state.payload(yes)).toBe("listo");
       expect(state.get(no)?.status).toBe("skipped");
+      expect(visits).toEqual(["inicio", "inicio:next:condicion", "condicion", `condicion:true:${yes}`, yes]);
     }
   });
 

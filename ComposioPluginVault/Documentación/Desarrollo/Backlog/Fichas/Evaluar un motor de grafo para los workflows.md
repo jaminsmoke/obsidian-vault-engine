@@ -1,5 +1,5 @@
 ---
-estado: Por hacer
+estado: En curso
 prioridad: Media
 area: Workflows
 tipo: Investigación
@@ -16,6 +16,17 @@ cssclasses:
 ---
 
 # Evaluar un motor de grafo para los workflows
+
+## Prueba de C++ y WebAssembly
+
+Rama local `codex/p103-cpp-wasm`, creada desde `main` en `1e39145`. El piloto usa Dear ImGui e `imgui-node-editor`, con «Repositorios sin actividad» como workflow de referencia. El ejecutor de Composio Tools aporta la semántica y la traza.
+
+- [x] Abrir una rama y una copia de trabajo independientes.
+- [x] Abrir el piloto compilado a WASM en una vista experimental de Obsidian 1.15.1. Se comprobó el render, la simulación y la reapertura del archivo de prueba.
+- [ ] Verificar edición de conexiones tipadas, parámetros, deshacer y guardado reversible del `.workflow`.
+- [ ] Comparar la apertura, la latencia de interacción, la CPU en reposo, la memoria y el tamaño distribuible frente al laboratorio de referencia.
+
+Primera prueba en Obsidian 1.15.1: siete nodos y seis conexiones de ejecución. Arrastrar y volver a abrir conservó la posición y el contenido de las tarjetas. La ejecución con dos repositorios ficticios devolvió uno sin actividad. El archivo experimental `main.js` con WASM incluido ocupa 1 059 223 bytes (330 415 con gzip).
 
 ## Contexto / Problema
 
@@ -44,7 +55,7 @@ cssclasses:
 >
 > Criterios: licencia MIT, tamaño del paquete, integración con el tema de Obsidian, puertos tipados, deshacer, serialización compatible con `.workflow`, móvil y mantenimiento.
 >
-> No se implementa nada: sale una decisión y, si toca, fichas nuevas.
+> La decisión se apoya en prototipos locales y queda registrada en esta ficha.
 >
 > Esta ficha va **antes** de [[Dar a los nodos un aspecto de grafo como Unreal]] (P102). El resultado decide dónde se pinta el nodo y evita rediseñarlo dos veces.
 
@@ -55,7 +66,7 @@ cssclasses:
 > - [ ] Está medido el coste de añadir un framework al paquete actual.
 > - [ ] Se decide si se sigue con Canvas nativo o se abre un editor propio.
 > - [ ] Queda anotado que P102 (aspecto de los nodos) empieza después de esta ficha.
-> - [ ] Sin cambios de código.
+> - [x] Prototipo aislado en la bóveda de pruebas.
 
 ## Plan / Tareas
 
@@ -70,7 +81,7 @@ cssclasses:
 > [!success] Antes de cerrar
 > - [ ] Comparativa escrita
 > - [ ] Decisión registrada
-> - [ ] Sin cambios de código
+> - [x] Vista de pruebas comprobada en Obsidian
 
 ## Documentación / Enlaces
 
