@@ -269,6 +269,7 @@ tags:
 > - [[Documentación/Desarrollo/Backlog/Fichas/Separar core por dominio|P49]] — `composio`, `data`, `security`, `runtime` · Hecho (0.5.43).
 > - [[Documentación/Desarrollo/Backlog/Fichas/Subdividir carpetas planas|P50]] — subniveles en core y modules · Hecho (0.5.44).
 > - [[Documentación/Desarrollo/Backlog/Fichas/Extraer la guía de Workflows a docs|P51]] — guía pública de Workflows a `docs/` · Hecho (0.5.45).
+> - [[Documentación/Desarrollo/Backlog/Fichas/Integraciones opcionales con plugins de Obsidian|P52]] — detección y consentimiento de Dataview/Templater · **En curso** (fase 1 definida).
 
 ## Mantenimiento
 
