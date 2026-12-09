@@ -1,11 +1,12 @@
 ---
-estado: En curso
+estado: Hecho
 prioridad: Media
 area: Desarrollo
 tipo: Mejora
 esfuerzo: L
 orden: 420
 creado: 2026-12-09
+cerrado: 2026-12-09
 depende_de: []
 propuesta: P52
 origen: Dataview y Templater aportarían base para consultas y creación de notas; falta consentimiento y detección
@@ -97,7 +98,7 @@ cssclasses:
 > - [x] Con el plugin habilitado, el estado se refresca al abrir Ajustes o el comando.
 > - [x] «Ahora no» no se repite al reiniciar.
 > - [x] Build y lint en verde.
-> - [ ] Release publicada.
+> - [x] Release 0.5.46 publicada.
 
 ## Documentación / Enlaces
 
@@ -105,10 +106,11 @@ cssclasses:
 > - [[Documentación/Desarrollo/Arquitectura/Arquitectura|Arquitectura]].
 > - [[Documentación/Desarrollo/Backlog/Fichas/Asistente de primera vez y tarjeta de seguridad|P8]] — onboarding actual.
 > - [[Documentación/Desarrollo/Backlog/Fichas/Política del catálogo de tools en el vault|P37]] — independencia de datos.
+> - Siguiente: [[Documentación/Desarrollo/Backlog/Fichas/Adaptadores de Dataview y Templater|P53]].
 
 ## Implementación
 
-> [!example]- Implementación 2026-12-09 (fase 1, pendiente de release)
+> [!example]- Implementación 2026-12-09 (fase 1, cierre 0.5.46)
 >
 > ### Resumen
 > Detección defensiva, consentimiento y acceso a Complementos. No hay adaptadores todavía; el plugin sigue funcionando sin Dataview/Templater.
@@ -124,7 +126,7 @@ cssclasses:
 >
 > ### Decisión
 > - **No se escribe `app.plugins`**: solo lectura defensiva para detectar. Instalar/habilitar es siempre del usuario.
-> - **Sin plugins, cero dependencia**: los adaptadores de las fases 2 y 3 quedan pendientes.
+> - **Sin plugins, cero dependencia**: los adaptadores de las fases 2 y 3 quedan en [[Documentación/Desarrollo/Backlog/Fichas/Adaptadores de Dataview y Templater|P53]].
 >
 > ### Resultado
 > - 73 archivos de test, 588 casos, 2 072 expectativas.

@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.46
+
+- **Consentimiento de plugins opcionales (P52).** El plugin detecta Dataview y Templater, explica para qué los usaría y enlaza a su ficha de Complementos. El usuario decide; no se instala ni habilita nada automáticamente. Ajustes → **Integraciones**, comando *Revisar integraciones opcionales* y modal tras el onboarding. Los adaptadores reales quedan en P53.
+
 ## 0.5.45
 
 - **Guía de Workflows en `docs/` (P51).** La guía de Canvas, workspaces y paneles sale del vault a `docs/workflows.md`; el vault conserva un stub para wikilinks. El catálogo de tools y `Marcos` siguen como referencia interna. Sin cambios de código.
