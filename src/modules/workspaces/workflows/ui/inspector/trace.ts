@@ -24,6 +24,10 @@ export function renderTrace(parent: HTMLElement, trace: WorkflowTrace, depth: nu
     parent.createDiv({ cls: "composio-workflow-detail", text: t("wf.insp.args") });
     renderPreview(parent, trace.args);
   }
+  if (trace.vars !== undefined) {
+    parent.createDiv({ cls: "composio-workflow-detail", text: t("wf.insp.vars") });
+    renderPreview(parent, trace.vars);
+  }
   for (const output of trace.outputs) {
     parent.createDiv({
       cls: "composio-workflow-detail",

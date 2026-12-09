@@ -162,6 +162,23 @@ describe("parseWorkflowNode", () => {
     });
   });
 
+  test("parsea variables del evento y el nodo set", () => {
+    expect(parseWorkflowNode({
+      id: "e", type: "event", event: "manual",
+      vars: { total: { type: "number", default: 3 } },
+    })).toMatchObject({
+      vars: { total: { type: "number", default: 3, min: undefined, max: undefined } },
+    });
+    expect(parseWorkflowNode({ id: "v", type: "set", name: "total", value: "{{input.x}}" }))
+      .toEqual({ id: "v", label: undefined, type: "set", name: "total", value: "{{input.x}}" });
+    withLocale("es", () => {
+      expect(() => parseWorkflowNode({ id: "v", type: "set", name: "-x", value: 1 }))
+        .toThrow("El nodo v necesita un nombre de variable válido.");
+      expect(() => parseWorkflowNode({ id: "v", type: "set", name: "total" }))
+        .toThrow("El nodo v necesita un valor.");
+    });
+  });
+
   test("parsea el nodo de salida", () => {
     expect(
       parseWorkflowNode({ id: "fin", type: "return", name: "repos" }),

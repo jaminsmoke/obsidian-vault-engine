@@ -3,28 +3,40 @@ import { getByPath } from "../../../../core/data";
 import { t } from "../../../../core/i18n";
 import { inputName } from "../nodes/inputs";
 import type { IfNode, PrintNode } from "../nodes/types";
-import type { WorkflowInputs } from "./inputs";
+import type { WorkflowInputs, WorkflowVars } from "./inputs";
 
-function substitute(value: unknown, inputs: WorkflowInputs): unknown {
+function substitute(value: unknown, inputs: WorkflowInputs, vars: WorkflowVars): unknown {
   const name = inputName(value);
-  if (!name) return value;
-  if (!(name in inputs)) throw new Error(t("wfe.paramNotInStart", { name }));
-  return inputs[name];
+  if (name) {
+    if (!(name in inputs)) throw new Error(t("wfe.paramNotInStart", { name }));
+    return inputs[name];
+  }
+  const variable = typeof value === "string"
+    ? /^\{\{\s*vars\.([a-z][a-z0-9_]*)\s*\}\}$/.exec(value)?.[1]
+    : undefined;
+  if (!variable) return value;
+  if (!(variable in vars)) throw new Error(t("wfe.varNotAssigned", { name: variable }));
+  return vars[variable];
 }
 
-export function bindings(template: unknown, item: unknown, inputs: WorkflowInputs = {}, depth = 0): unknown {
+export function bindings(
+  template: unknown, item: unknown, inputs: WorkflowInputs = {}, vars: WorkflowVars = {}, depth = 0,
+): unknown {
   if (depth > 20) throw new Error(t("wfe.argsTooDeep"));
   if (typeof template === "string") {
-    if (inputName(template)) return substitute(template, inputs);
+    if (inputName(template) || /^\{\{\s*vars\./.test(template)) return substitute(template, inputs, vars);
     const ref = /^\{\{\s*item(?:\.([^}]+?))?\s*\}\}$/.exec(template);
     if (!ref) return template;
     const bound = getByPath(item, ref[1]?.trim());
     if (bound === undefined) throw new Error(t("wfe.itemMissing", { path: ref[1] ?? t("wfe.itemData") }));
     return bound;
   }
-  if (Array.isArray(template)) return template.map((entry: unknown) => bindings(entry, item, inputs, depth + 1));
+  if (Array.isArray(template)) {
+    return template.map((entry: unknown) => bindings(entry, item, inputs, vars, depth + 1));
+  }
   if (isRecord(template)) {
-    return Object.fromEntries(Object.entries(template).map(([key, data]) => [key, bindings(data, item, inputs, depth + 1)]));
+    return Object.fromEntries(Object.entries(template)
+      .map(([key, data]) => [key, bindings(data, item, inputs, vars, depth + 1)]));
   }
   return template;
 }
@@ -35,10 +47,16 @@ export function bindings(template: unknown, item: unknown, inputs: WorkflowInput
  * `bindings` solo sustituye cuando el marcador ocupa todo el valor; aquí hace
  * falta reemplazo parcial. Los valores ya vienen validados por `resolveInputs`.
  */
-export function interpolateInputs(text: string, inputs: WorkflowInputs = {}): string {
-  return text.replace(/\{\{\s*input\.([^}\s]+)\s*\}\}/g, (_match, name: string) => {
-    if (!(name in inputs)) throw new Error(t("wfe.paramNotInStart", { name }));
-    return String(inputs[name]);
+export function interpolateInputs(
+  text: string, inputs: WorkflowInputs = {}, vars: WorkflowVars = {},
+): string {
+  return text.replace(/\{\{\s*(input|vars)\.([^}\s]+)\s*\}\}/g, (_match, scope: string, name: string) => {
+    if (scope === "input") {
+      if (!(name in inputs)) throw new Error(t("wfe.paramNotInStart", { name }));
+      return String(inputs[name]);
+    }
+    if (!(name in vars)) throw new Error(t("wfe.varNotAssigned", { name }));
+    return String(vars[name]);
   });
 }
 
@@ -48,10 +66,12 @@ function comparable(a: unknown, b: unknown): number | undefined {
   return undefined;
 }
 
-export function matches(node: IfNode, item: unknown, now: number, inputs: WorkflowInputs = {}): boolean {
+export function matches(
+  node: IfNode, item: unknown, now: number, inputs: WorkflowInputs = {}, vars: WorkflowVars = {},
+): boolean {
   const actual = getByPath(item, node.path);
   if (node.op === "exists") return actual !== null && actual !== undefined;
-  const expected = substitute(node.value, inputs);
+  const expected = substitute(node.value, inputs, vars);
   if (node.op === "eq") return actual === expected;
   if (node.op === "neq") return actual !== expected;
   if (node.op === "older-than-days") {

@@ -2,6 +2,7 @@ import { t } from "../../../../core/i18n";
 import type { EventNode, WorkflowInput } from "../nodes/types";
 
 export type WorkflowInputs = Record<string, string | number | boolean>;
+export type WorkflowVars = Record<string, unknown>;
 
 function expected(spec: WorkflowInput): string {
   if (spec.type === "text") return t("wfe.typeText");
@@ -39,6 +40,13 @@ export function resolveWorkflowInput(name: string, spec: WorkflowInput, value: u
   const resolved = value ?? spec.default;
   if (resolved === undefined) throw new Error(t("wfe.paramMissing", { name }));
   return check(name, spec, resolved);
+}
+
+/** Valida un valor contra la declaración sin aplicar el valor predeterminado. */
+export function validateWorkflowInput(
+  name: string, spec: WorkflowInput, value: unknown,
+): string | number | boolean {
+  return check(name, spec, value);
 }
 
 export function resolveInputs(event: EventNode, params: Record<string, unknown> = {}): WorkflowInputs {

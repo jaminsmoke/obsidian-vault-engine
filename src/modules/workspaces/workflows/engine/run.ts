@@ -4,7 +4,9 @@ import { errorMessage } from "../../../../core/runtime/errors";
 import { MAX_WORKFLOW_ITEMS, DEFAULT_DATAVIEW_LIMIT } from "../../../../core/runtime/time/limits";
 import type { WorkflowEdge, WorkflowGraph, WorkflowPort } from "../document/graph";
 import type { CallNode, PrintNode, ReturnNode, TemplaterNode, ToolNode } from "../nodes/types";
-import { resolveInputs, type WorkflowInputs } from "./inputs";
+import {
+  resolveInputs, validateWorkflowInput, type WorkflowInputs, type WorkflowVars,
+} from "./inputs";
 import {
   NestedCallError, preview, type NestedTrace, type TraceOutput, type WorkflowTrace,
 } from "./trace";
@@ -61,6 +63,11 @@ export async function runWorkflow(
   const event = graph.nodes.get(eventId);
   if (event?.type !== "event") throw new Error(t("wfe.noEventNode", { id: eventId }));
   const inputs = resolveInputs(event, params);
+  const declaredVars = event.vars ?? {};
+  const vars: WorkflowVars = {};
+  for (const [name, spec] of Object.entries(declaredVars)) {
+    if (spec.default !== undefined) vars[name] = spec.default;
+  }
   const ran = new Set<string>();
   const results = new Map<string, WorkflowResult>();
   const clock = runtime.now ?? Date.now;
@@ -77,7 +84,7 @@ export async function runWorkflow(
   async function toolValue(
     node: ToolNode, input: unknown, record: (args: Record<string, unknown>) => void,
   ): Promise<unknown> {
-    const args = bindings(node.args, input, inputs) as Record<string, unknown>;
+    const args = bindings(node.args, input, inputs, vars) as Record<string, unknown>;
     if (!node.paginate) {
       record(args);
       return request(node, args);
@@ -98,7 +105,7 @@ export async function runWorkflow(
 
   async function callValue(node: CallNode, item: unknown, nested: NestedTrace[]): Promise<unknown> {
     if (!runtime.call) throw new Error(t("wfe.noCalls"));
-    const args = bindings(node.with ?? {}, item, inputs) as Record<string, unknown>;
+    const args = bindings(node.with ?? {}, item, inputs, vars) as Record<string, unknown>;
     let called: CallOutcome;
     try {
       called = await runtime.call(node.workflow, args);
@@ -140,6 +147,8 @@ export async function runWorkflow(
         ? preview(toolArgs.length === 1 ? toolArgs[0] : toolArgs)
         : undefined;
       if (shownArgs) truncated = truncated || shownArgs.truncated;
+      const shownVars = node.type === "set" ? preview(vars) : undefined;
+      if (shownVars) truncated = truncated || shownVars.truncated;
       for (const port of Object.keys(outputs) as WorkflowPort[]) {
         const output = outputs[port];
         if (!output) continue;
@@ -152,8 +161,8 @@ export async function runWorkflow(
         });
       }
       return {
-        input: shownInput.value, args: shownArgs?.value, outputs: list, ms: clock() - started,
-        truncated, nested: nested.length ? nested : undefined,
+        input: shownInput.value, args: shownArgs?.value, vars: shownVars?.value, outputs: list,
+        ms: clock() - started, truncated, nested: nested.length ? nested : undefined,
       };
     };
     try {
@@ -175,8 +184,8 @@ export async function runWorkflow(
         }
         case "dataview": {
           if (!runtime.dataview) throw new Error(t("wfe.dataviewMissing"));
-          const query = interpolateInputs(node.query, inputs);
-          const origin = node.origin ? interpolateInputs(node.origin, inputs) : undefined;
+          const query = interpolateInputs(node.query, inputs, vars);
+          const origin = node.origin ? interpolateInputs(node.origin, inputs, vars) : undefined;
           const rows = await runtime.dataview(query, node.limit ?? DEFAULT_DATAVIEW_LIMIT, origin);
           outputs.next = items(rows);
           count = rows.length;
@@ -221,16 +230,25 @@ export async function runWorkflow(
           count = batch.length;
           break;
         }
+        case "set": {
+          const spec = declaredVars[node.name];
+          if (!spec) throw new Error(t("wfe.varUndeclared", { name: node.name }));
+          const assigned = bindings(node.value, input.data, inputs, vars);
+          vars[node.name] = validateWorkflowInput(node.name, spec, assigned);
+          outputs.next = value(vars[node.name]);
+          count = 1;
+          break;
+        }
         case "if": {
           if (input.kind === "items") {
             const yes: unknown[] = [];
             const no: unknown[] = [];
-            for (const entry of input.data) (matches(node, entry, now, inputs) ? yes : no).push(entry);
+            for (const entry of input.data) (matches(node, entry, now, inputs, vars) ? yes : no).push(entry);
             outputs.true = items(yes);
             outputs.false = items(no);
             count = yes.length;
           } else {
-            const yes = matches(node, input.data, now, inputs);
+            const yes = matches(node, input.data, now, inputs, vars);
             outputs[yes ? "true" : "false"] = input;
             count = yes ? 1 : 0;
           }

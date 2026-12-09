@@ -249,6 +249,20 @@
   align-items: center;
 }
 
+.composio-workflow-var-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6.5rem minmax(0, 1fr) auto;
+  gap: var(--size-4-1);
+  align-items: center;
+}
+
+.composio-workflow-var-row input,
+.composio-workflow-var-row select { width: 100%; }
+
+@container (max-width: 32rem) {
+  .composio-workflow-var-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+
 .composio-workflow-inspector-label {
   color: var(--text-muted);
   font-size: var(--font-ui-small);

@@ -34,6 +34,10 @@ export function renderSettings(parent: HTMLElement, node: WorkflowNode): HTMLEle
     case "for":
       rows.push(["path", node.path ?? "—"]);
       break;
+    case "set":
+      rows.push(["variable", node.name]);
+      rows.push(["value", prettyJson(node.value)]);
+      break;
     case "templater":
       rows.push(["template", node.template]);
       if (node.folder) rows.push(["folder", node.folder]);

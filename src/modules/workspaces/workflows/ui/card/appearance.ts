@@ -60,6 +60,7 @@ export function nodeDetail(node: WorkflowNode): string | undefined {
     }
     case "templater": return node.name ? `${node.template} · ${node.name}` : node.template;
     case "for": return node.path ? t("wf.forPath", { path: node.path }) : t("wf.forDefault");
+    case "set": return `${node.name} = ${asText(node.value)}`;
     case "return": return `${t("wf.returnDetail", { name: node.name })}${node.base ? t("wf.returnBaseSuffix") : ""}`;
     case "if": return node.op === "older-than-days"
       ? t("wf.ifAtLeast", { path: node.path ?? t("wf.ifDate"), value: asText(node.value) })

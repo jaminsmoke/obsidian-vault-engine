@@ -13,6 +13,8 @@ export type EventNode = NamedNode & {
   value?: unknown;
   workflow?: string;
   inputs?: Record<string, WorkflowInput>;
+  /** Variables declaradas del workflow, con tipo y valor predeterminado. */
+  vars?: Record<string, WorkflowInput>;
   /** Nombre global del evento custom. */
   name?: string;
   /** El YAML venía de `type: start`; la tarjeta puede ofrecer migración. */
@@ -60,6 +62,11 @@ export type CallNode = NamedNode & {
   with?: Record<string, unknown>;
   output?: string;
 };
+export type SetNode = NamedNode & {
+  type: "set";
+  name: string;
+  value: unknown;
+};
 export type WorkflowNode =
   | EventNode
   | ToolNode
@@ -69,4 +76,5 @@ export type WorkflowNode =
   | IfNode
   | CallNode
   | PrintNode
-  | ReturnNode;
+  | ReturnNode
+  | SetNode;

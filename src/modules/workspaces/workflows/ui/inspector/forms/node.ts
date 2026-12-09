@@ -8,6 +8,7 @@ import { renderForForm } from "./for";
 import type { RenderedEditor, SaveNode } from "./form";
 import { renderPrintForm } from "./print";
 import { renderReturnForm } from "./return";
+import { renderSetForm } from "./set";
 import { renderTemplaterForm } from "./templater";
 import { renderToolForm } from "./tool";
 
@@ -42,5 +43,7 @@ export function renderNodeForm(
       return renderTemplaterForm(parent, node, context.save);
     case "print":
       return renderPrintForm(parent, node, context.save);
+    case "set":
+      return renderSetForm(parent, node, context.save, context.start?.vars);
   }
 }

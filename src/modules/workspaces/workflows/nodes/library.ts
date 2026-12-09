@@ -41,6 +41,10 @@ export const nodeLibrary: Record<NodeKind, NodeDefinition> = {
     type: "for", get title() { return t("wf.node.for.title"); }, family: "logic", icon: "repeat", prefix: "recorrer",
     get help() { return t("wf.node.for.help"); }, size: { width: 300, height: 195 },
   },
+  set: {
+    type: "set", get title() { return t("wf.node.set.title"); }, family: "logic", icon: "variable", prefix: "variable",
+    get help() { return t("wf.node.set.help"); }, size: { width: 300, height: 190 },
+  },
   if: {
     type: "if", get title() { return t("wf.node.if.title"); }, family: "logic", icon: "git-branch", prefix: "condicion",
     get help() { return t("wf.node.if.help"); }, size: { width: 300, height: 195 },
@@ -85,6 +89,7 @@ export function createNodeText(
     body.push(`tool: ${tool.slug}`, `label: ${JSON.stringify(tool.name || tool.slug)}`, "args: {}");
   }
   if (type === "if") body.push("op: exists");
+  if (type === "set") body.push("name: valor", "value: null");
   if (type === "dataview") body.push("query: LIST");
   if (type === "templater") body.push('template: "Plantillas/Nota.md"');
   if (type === "print") body.push("format: auto");

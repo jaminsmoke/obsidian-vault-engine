@@ -103,6 +103,7 @@ export function parseWorkflowNode(data: unknown): WorkflowNode {
         value: data.value,
         workflow: workflowId(data.workflow),
         inputs: parseInputs(data.inputs, id),
+        vars: parseInputs(data.vars, id),
         name: kind === "custom" ? name : undefined,
       };
     }
@@ -143,6 +144,14 @@ export function parseWorkflowNode(data: unknown): WorkflowNode {
     }
     case "for":
       return { id, label, type: data.type, path: string(data.path) };
+    case "set": {
+      const name = string(data.name);
+      if (!name || !/^[a-z][a-z0-9_]*$/.test(name) || name.length > 64) {
+        throw new Error(t("wfe.setName", { id }));
+      }
+      if (data.value === undefined) throw new Error(t("wfe.setValue", { id }));
+      return { id, label, type: data.type, name, value: data.value };
+    }
     case "dataview":
       return { id, label, type: data.type, ...parseDataviewSettings(data, id) };
     case "templater": {

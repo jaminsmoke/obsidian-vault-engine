@@ -15,6 +15,8 @@ export type WorkflowTrace = {
   input: unknown;
   /** Argumentos resueltos con los que se llamó a una herramienta. */
   args?: unknown;
+  /** Variables asignadas tras un nodo `set`, con las claves sensibles ocultas. */
+  vars?: unknown;
   outputs: TraceOutput[];
   ms: number;
   truncated: boolean;
