@@ -106,11 +106,11 @@ export class WorkflowInspectorView extends ItemView {
     if (this.loadError) wrap.createDiv({ cls: "composio-workflow-inspector-error", text: this.loadError });
     if (!graph) return;
     const status = wrap.createDiv({ cls: "composio-workflow-status" });
-    const list = wrap.createDiv({ cls: "composio-workflow-inspector-list", attr: { role: "list" } });
+    const list = wrap.createDiv({ cls: "composio-workflow-inspector-list" });
     const rows: RunParts["rows"] = new Map();
     for (const [id, node] of graph.nodes) {
       const button = list.createEl("button", {
-        cls: "composio-workflow-inspector-node", attr: { role: "listitem" },
+        cls: "composio-workflow-inspector-node", attr: { "aria-pressed": String(id === this.selected) },
       });
       button.toggleClass("is-active", id === this.selected);
       button.createSpan({ cls: "composio-workflow-inspector-node-name", text: node.label ?? nodeLibrary[node.type].title });
@@ -119,6 +119,7 @@ export class WorkflowInspectorView extends ItemView {
         if (this.selected === id) return;
         this.selected = id;
         this.render();
+        this.runParts?.rows.get(id)?.button.focus({ preventScroll: true });
       };
     }
     let editor: RenderedEditor | undefined;

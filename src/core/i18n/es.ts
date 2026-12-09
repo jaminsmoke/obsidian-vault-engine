@@ -233,6 +233,7 @@ export const es: Record<MessageKey, string> = {
   "conn.tabConnected": "Conectadas",
   "conn.tabConnectedCount": "Conectadas {count}",
   "conn.searchPlaceholder": "Buscar app…",
+  "conn.searchLabel": "Buscar aplicaciones",
   "conn.retry": "Reintentar",
   "conn.checkingConnected": "Consultando apps conectadas…",
   "conn.loadingApps": "Cargando apps…",

@@ -1,5 +1,5 @@
 ---
-estado: Por hacer
+estado: En curso
 prioridad: Alta
 area: Bloques
 categoria: UX/UI
@@ -56,4 +56,5 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Rellenar al terminar
+> [!example]- Implementación
+> Los controles tienen nombres accesibles. Los marcos anuncian qué campos son obligatorios y enfocan el campo que necesita corregirse. El inspector anuncia qué nodo está seleccionado.

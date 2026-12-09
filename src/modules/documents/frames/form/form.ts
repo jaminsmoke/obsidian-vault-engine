@@ -5,7 +5,8 @@ import { ConfirmActionModal } from "../../../../ui/modals";
 import { isWriteTool } from "../../../../core/composio/tools/tool-kind";
 import { asText, formOptions, templateKeys } from "../shared/helpers";
 import type { FormOption } from "../shared/helpers";
-import { loadCachedResult } from "../../load-cache";import {
+import { loadCachedResult } from "../../load-cache";
+import {
   executionErrorMessage,
   isExecutionFailed,
   type ComposioFormField,
@@ -13,7 +14,7 @@ import { loadCachedResult } from "../../load-cache";import {
 import type { BaseComposioFrame } from "../base/base";
 import { runDataviewQuery } from "../../../../integrations/dataview";
 import { dataviewFormOptions } from "./options";
-import { formFieldValue } from "./values";
+import { FormFieldError, formFieldValue } from "./values";
 
 export type DynamicFormField = {
   field: ComposioFormField;
@@ -62,8 +63,10 @@ export async function renderForm(this: BaseComposioFrame, root: HTMLElement): Pr
   for (const field of fields) {
     if (!field?.key) continue;
     const wrapper = form.createDiv({ cls: "composio-field" });
-    wrapper.createEl("label", { text: field.label || field.key });
+    const id = `composio-form-${crypto.randomUUID()}`;
+    const label = wrapper.createEl("label", { text: field.label || field.key, attr: { for: id } });
     const type = field.type ?? "text";
+    const description = [`${id}-error`];
     let input: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
 
     if (type === "select") {
@@ -77,7 +80,9 @@ export async function renderForm(this: BaseComposioFrame, root: HTMLElement): Pr
         const status = wrapper.createSpan({
           text: t("block.loadingOptions"),
           cls: "composio-field-status",
+          attr: { id: `${id}-options`, role: "status" },
         });
+        description.push(status.id);
         dynamicFields.push({ field, select, status });
       }
       input = select;
@@ -107,6 +112,15 @@ export async function renderForm(this: BaseComposioFrame, root: HTMLElement): Pr
       input = text;
     }
     input.addClass("composio-form-input");
+    input.id = id;
+    input.required = type !== "checkbox" && field.required === true;
+    if (input.required) label.createSpan({ text: " *", attr: { "aria-hidden": "true" } });
+    const error = wrapper.createSpan({ cls: "composio-field-error", attr: { id: `${id}-error`, role: "status" } });
+    input.setAttribute("aria-describedby", description.join(" "));
+    input.addEventListener("input", () => {
+      input.removeAttribute("aria-invalid");
+      error.empty();
+    });
     inputs[field.key] = input;
   }
 
@@ -321,6 +335,17 @@ export async function runForm(
       ...values,
     };
   } catch (error) {
+    if (error instanceof FormFieldError) {
+      const input = inputs[error.key];
+      const fieldError = input?.parentElement?.querySelector(".composio-field-error");
+      if (fieldError) {
+        resultEl.empty();
+        input.setAttribute("aria-invalid", "true");
+        fieldError.setText(error.message);
+        input.focus();
+        return;
+      }
+    }
     resultEl.setText(errorMessage(error));
     resultEl.addClass("composio-block-error");
     return;

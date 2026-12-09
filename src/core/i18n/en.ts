@@ -229,6 +229,7 @@ export const en = {
   "conn.tabConnected": "Connected",
   "conn.tabConnectedCount": "Connected {count}",
   "conn.searchPlaceholder": "Search app…",
+  "conn.searchLabel": "Search applications",
   "conn.retry": "Retry",
   "conn.checkingConnected": "Checking connected apps…",
   "conn.loadingApps": "Loading apps…",

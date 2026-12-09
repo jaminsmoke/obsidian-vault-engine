@@ -5,8 +5,8 @@ export type SaveNode = (patch: Record<string, unknown>, notice?: string) => Prom
 export type RenderedEditor = { setRunning: (running: boolean) => void };
 
 export function formRow(form: HTMLElement, title: string) {
-  const row = form.createDiv({ cls: "composio-workflow-inspector-row" });
-  const name = row.createDiv({ cls: "composio-workflow-inspector-label", text: title });
+  const row = form.createEl("label", { cls: "composio-workflow-inspector-row" });
+  const name = row.createSpan({ cls: "composio-workflow-inspector-label", text: title });
   return { row, name };
 }
 

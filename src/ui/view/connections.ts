@@ -55,6 +55,7 @@ export function renderConnections(this: ComposioView, root: HTMLElement): void {
   const searchWrap = root.createDiv({ cls: "composio-search-wrap" });
   const search = new SearchComponent(searchWrap);
   search.setPlaceholder(t("conn.searchPlaceholder"));
+  search.inputEl.setAttribute("aria-label", t("conn.searchLabel"));
   search.setValue(this.toolkitSearch);
   search.onChange((value) => {
     this.toolkitSearch = value;
