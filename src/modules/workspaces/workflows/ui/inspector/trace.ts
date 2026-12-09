@@ -20,6 +20,10 @@ export function renderTrace(parent: HTMLElement, trace: WorkflowTrace, depth: nu
   if (trace.truncated) meta.createSpan({ text: t("wf.insp.truncated") });
   parent.createDiv({ cls: "composio-workflow-detail", text: t("wf.insp.input") });
   renderPreview(parent, trace.input);
+  if (trace.args !== undefined) {
+    parent.createDiv({ cls: "composio-workflow-detail", text: t("wf.insp.args") });
+    renderPreview(parent, trace.args);
+  }
   for (const output of trace.outputs) {
     parent.createDiv({
       cls: "composio-workflow-detail",
@@ -49,5 +53,11 @@ function renderNested(parent: HTMLElement, nested: NestedTrace, depth: number): 
     if (node.trace && depth < 3) {
       renderTrace(row.createDiv({ cls: "composio-workflow-inspector-nested-run" }), node.trace, depth + 1);
     }
+  }
+  if (nested.totalNodes !== undefined) {
+    card.createDiv({
+      cls: "composio-workflow-detail",
+      text: t("wf.insp.nestedCapped", { shown: nested.nodes.length, total: nested.totalNodes }),
+    });
   }
 }

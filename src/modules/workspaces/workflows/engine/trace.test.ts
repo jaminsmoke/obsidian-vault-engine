@@ -1,7 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import { readWorkflowGraph } from "../canvas/graph";
 import { runWorkflow, type WorkflowNodeState, type WorkflowResult } from "./run";
-import { NestedCallError, preview, type NestedTrace } from "./trace";
+import {
+  maxNestedNodes, NestedCallError, preview, trimNestedNodes, type NestedTrace,
+} from "./trace";
 
 type Edge = { fromNode: string; toNode: string; label?: string };
 
@@ -66,6 +68,39 @@ describe("traza de la ejecución", () => {
     expect(done.trace?.outputs[0]).toMatchObject({ port: "next", size: 2 });
     expect(done.trace?.ms).toBe(0);
     expect(done.trace?.truncated).toBe(false);
+  });
+
+  test("un tool guarda sus argumentos resueltos y oculta credenciales", async () => {
+    const graph = read([
+      card("inicio", ["type: start", "value: [{id: 1}, {id: 2}]"]),
+      card("recorrer", ["type: for"]),
+      card("consulta", [
+        "type: tool", "tool: EXAMPLE_LIST",
+        "args:", '  id: "{{item.id}}"', '  api_key: "secreta"',
+      ]),
+      card("salida", ["type: return", "name: datos"]),
+    ], [edge("inicio", "recorrer"), edge("recorrer", "consulta"), edge("consulta", "salida")]);
+    const state = records();
+    await runWorkflow(graph, "inicio", {
+      update: state.update,
+      execute: (_node, args) => Promise.resolve(args),
+      now: () => 5000,
+    });
+    const done = state.states.get("consulta");
+    if (done?.status !== "done") throw new Error("Se esperaba un nodo completado.");
+    expect(done.trace?.args).toEqual([
+      { id: 1, api_key: "••••" },
+      { id: 2, api_key: "••••" },
+    ]);
+  });
+
+  test("recorta los nodos de una traza anidada y conserva el total", () => {
+    const nodes = Array.from({ length: maxNestedNodes + 5 }, (_, index) => index);
+    expect(trimNestedNodes(nodes)).toEqual({
+      nodes: nodes.slice(0, maxNestedNodes),
+      totalNodes: maxNestedNodes + 5,
+    });
+    expect(trimNestedNodes([1, 2])).toEqual({ nodes: [1, 2] });
   });
 
   test("la tarjeta de un flujo llamado recibe su traza", async () => {

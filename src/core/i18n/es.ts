@@ -593,6 +593,8 @@ export const es: Record<MessageKey, string> = {
   "wf.insp.saving": "Guardando…",
   "wf.insp.nodeUpdated": "Nodo {id} actualizado en el workflow.",
   "wf.insp.truncated": "Recortado",
+  "wf.insp.args": "Argumentos",
+  "wf.insp.nestedCapped": "Se muestran {shown} de {total} nodos.",
   "wf.insp.input": "Entrada",
   "wf.insp.outputPort": "Salida · {port}",
   "wf.insp.outputSized": "Salida · {port} · {size} elementos",

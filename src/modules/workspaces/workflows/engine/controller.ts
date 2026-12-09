@@ -27,7 +27,7 @@ import { runKey, usesOnlyDefaults } from "./inputs";
 import {
   requestLimit, runWorkflow, type CallOutcome, type RequestBudget, type WorkflowNodeState, type WorkflowResult,
 } from "./run";
-import { NestedCallError, preview, type NestedTrace } from "./trace";
+import { NestedCallError, preview, trimNestedNodes, type NestedTrace } from "./trace";
 
 type RunOptions = {
   view?: TextFileView;
@@ -319,11 +319,8 @@ export class WorkflowController {
     execution.assertScope();
     // Un flujo llamado no publica Base; su traza sí se guarda para el inspector.
     const states = new Map<string, WorkflowNodeState>();
-    const describe = (error?: string): NestedTrace => ({
-      workflow,
-      params: preview(params).value,
-      error,
-      nodes: [...states].flatMap(([id, state]) => {
+    const describe = (error?: string): NestedTrace => {
+      const nodes = [...states].flatMap(([id, state]) => {
         const node = graph.nodes.get(id);
         if (!node) return [];
         return [{
@@ -331,8 +328,16 @@ export class WorkflowController {
           error: state.status === "error" ? state.message : undefined,
           trace: state.status === "done" || state.status === "error" ? state.trace : undefined,
         }];
-      }),
-    });
+      });
+      const visible = trimNestedNodes(nodes);
+      return {
+        workflow,
+        params: preview(params).value,
+        error,
+        nodes: visible.nodes,
+        totalNodes: visible.totalNodes,
+      };
+    };
     try {
       const results = await this.runGraph(graph, target.event, params, {
         ...execution, stack, transition: undefined, update: (id, state) => { states.set(id, state); },

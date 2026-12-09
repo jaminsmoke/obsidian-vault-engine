@@ -2,6 +2,11 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.7.1
+
+- **Traza de herramientas (P94).** La última ejecución guarda los argumentos resueltos de cada `tool`, incluidas las páginas, con las claves sensibles ocultas y los valores largos recortados. El inspector los muestra bajo `Argumentos`.
+- **Trazas anidadas acotadas.** Un flujo llamado con más de 40 nodos muestra los primeros 40 y avisa `Se muestran N de M nodos.` sin cortar la ejecución.
+
 ## 0.7.0
 
 - **Editor integrado en el `.workflow` (P103).** Abre el archivo en Obsidian para editar su grafo. Con el clic derecho puedes añadir, editar o eliminar nodos. Las conexiones de ejecución y de datos se distinguen en el lienzo, y el editor valida los puertos, los ciclos y las entradas de cada nodo.

@@ -1,11 +1,12 @@
 ---
-estado: Por hacer
+estado: Hecho
 prioridad: Media
 area: Workflows
 tipo: Mejora
 esfuerzo: S
 orden: 630
 creado: 2026-12-09
+cerrado: 2026-12-09
 depende_de:
   - "[[Inspeccionar nodos y ejecuciones]]"
 propuesta: P94
@@ -38,27 +39,30 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] La traza de un `tool` muestra los argumentos con los que se llamó, ya resueltos.
-> - [ ] Los valores sensibles siguen ocultos y los datos largos se recortan con el mismo criterio.
-> - [ ] Un flujo llamado con más nodos que el tope lo dice en el panel y la ejecución termina igual.
-> - [ ] Sin cambios en el resultado de la ejecución.
+> - [x] La traza de un `tool` muestra los argumentos con los que se llamó, ya resueltos.
+> - [x] Los valores sensibles siguen ocultos y los datos largos se recortan con el mismo criterio.
+> - [x] Un flujo llamado con más nodos que el tope lo dice en el panel y la ejecución termina igual.
+> - [x] Sin cambios en el resultado de la ejecución.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [ ] Pasar los `args` resueltos al registrador de la traza en `engine/run.ts`.
-> - [ ] Recortarlos con `preview()` y redactar claves sensibles.
-> - [ ] Acotar los nodos al construir la traza anidada y mostrar el recorte en `ui/inspector/trace.ts`.
-> - [ ] Tests y prueba en Obsidian.
+> - [x] Pasar los `args` resueltos al registrador de la traza en `engine/run.ts`.
+> - [x] Recortarlos con `preview()` y redactar claves sensibles.
+> - [x] Acotar los nodos al construir la traza anidada y mostrar el recorte en `ui/inspector/trace.ts`.
+> - [x] Tests y prueba en Obsidian.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Tests pasan
-> - [ ] Build OK
-> - [ ] Probado en Obsidian
-> - [ ] Docs / changelog actualizados
-> - [ ] Revisión de seguridad (ninguna clave ni secreto visible)
+> - [x] Tests pasan
+> - [x] Build OK
+> - [x] Probado en Obsidian
+> - [x] Docs / changelog actualizados
+> - [x] Revisión de seguridad (ninguna clave ni secreto visible)
+
+> [!success] Comprobación en Obsidian
+> La traza de `Listar repositorios` mostró `Argumentos` con `page: 1` y `per_page: 100`. Una llamada de prueba con `token` y un `body` largo mostró `token: ••••` y el texto recortado con el aviso `Recortado`. Un flujo llamado con 41 nodos mostró 40 filas y `Se muestran 40 de 41 nodos.`; la ejecución terminó completada. 687 pruebas, build y lint en verde.
 
 ## Documentación / Enlaces
 
@@ -69,5 +73,5 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Rellenar al terminar
-> <!-- Rellenar al terminar. Dejar vacío mientras esté pendiente. -->
+> [!example]- Implementación en 0.7.1
+> `WorkflowTrace` incorpora `args`: el motor guarda cada llamada resuelta a un `tool` (incluidas las páginas) y la pasa por `preview()` con los mismos topes y la redacción de claves sensibles. El inspector muestra `Argumentos` entre la entrada y las salidas. Las trazas anidadas recortan la lista a 40 nodos, conservan el total y avisan con `Se muestran N de M nodos.` sin alterar la ejecución.

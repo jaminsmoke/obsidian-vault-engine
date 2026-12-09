@@ -13,6 +13,8 @@ export type TraceOutput = { port: WorkflowPort; size?: number; preview: unknown 
 
 export type WorkflowTrace = {
   input: unknown;
+  /** Argumentos resueltos con los que se llamó a una herramienta. */
+  args?: unknown;
   outputs: TraceOutput[];
   ms: number;
   truncated: boolean;
@@ -32,7 +34,18 @@ export type NestedTrace = {
   params: unknown;
   error?: string;
   nodes: NestedNode[];
+  /** Nodos totales cuando la lista visible se recorta. */
+  totalNodes?: number;
 };
+
+/** Nodos que muestra el inspector por cada flujo llamado. */
+export const maxNestedNodes = 40;
+
+/** Recorta los nodos visibles de una traza anidada y conserva el total para avisar. */
+export function trimNestedNodes<T>(nodes: T[]): { nodes: T[]; totalNodes?: number } {
+  if (nodes.length <= maxNestedNodes) return { nodes };
+  return { nodes: nodes.slice(0, maxNestedNodes), totalNodes: nodes.length };
+}
 
 /** Fallo de un flujo llamado que conserva lo que alcanzó a ejecutar. */
 export class NestedCallError extends Error {

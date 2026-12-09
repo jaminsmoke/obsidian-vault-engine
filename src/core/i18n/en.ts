@@ -589,6 +589,8 @@ export const en = {
   "wf.insp.saving": "Saving…",
   "wf.insp.nodeUpdated": "Node {id} updated in the workflow.",
   "wf.insp.truncated": "Truncated",
+  "wf.insp.args": "Arguments",
+  "wf.insp.nestedCapped": "Showing {shown} of {total} nodes.",
   "wf.insp.input": "Input",
   "wf.insp.outputPort": "Output · {port}",
   "wf.insp.outputSized": "Output · {port} · {size} items",

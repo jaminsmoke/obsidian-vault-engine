@@ -74,13 +74,20 @@ export async function runWorkflow(
     return runtime.execute(node, args);
   }
 
-  async function toolValue(node: ToolNode, input: unknown): Promise<unknown> {
+  async function toolValue(
+    node: ToolNode, input: unknown, record: (args: Record<string, unknown>) => void,
+  ): Promise<unknown> {
     const args = bindings(node.args, input, inputs) as Record<string, unknown>;
-    if (!node.paginate) return request(node, args);
+    if (!node.paginate) {
+      record(args);
+      return request(node, args);
+    }
     const { path, pageSize, maxPages } = node.paginate;
     const combined: unknown[] = [];
     for (let page = 1; page <= maxPages; page++) {
-      const result = await request(node, { ...args, page, per_page: pageSize });
+      const pageArgs = { ...args, page, per_page: pageSize };
+      record(pageArgs);
+      const result = await request(node, pageArgs);
       const rows = getByPath(result, path);
       if (!Array.isArray(rows)) throw new Error(t("wfe.notList", { tool: node.tool, path }));
       combined.push(...rows as unknown[]);
@@ -123,11 +130,16 @@ export async function runWorkflow(
     const shownInput = preview(input.data);
     const nested: NestedTrace[] = [];
     const outputs: Outputs = {};
+    const toolArgs: Record<string, unknown>[] = [];
     let count: number | undefined;
     let result: { node: PrintNode; data: unknown } | undefined;
     const trace = (): WorkflowTrace => {
       const list: TraceOutput[] = [];
       let truncated = shownInput.truncated;
+      const shownArgs = toolArgs.length
+        ? preview(toolArgs.length === 1 ? toolArgs[0] : toolArgs)
+        : undefined;
+      if (shownArgs) truncated = truncated || shownArgs.truncated;
       for (const port of Object.keys(outputs) as WorkflowPort[]) {
         const output = outputs[port];
         if (!output) continue;
@@ -140,7 +152,7 @@ export async function runWorkflow(
         });
       }
       return {
-        input: shownInput.value, outputs: list, ms: clock() - started,
+        input: shownInput.value, args: shownArgs?.value, outputs: list, ms: clock() - started,
         truncated, nested: nested.length ? nested : undefined,
       };
     };
@@ -150,12 +162,13 @@ export async function runWorkflow(
           outputs.next = value(node.value);
           break;
         case "tool": {
+          const record = (args: Record<string, unknown>): void => { toolArgs.push(args); };
           if (input.kind === "items") {
             const batch: unknown[] = [];
-            for (const entry of input.data) batch.push(await toolValue(node, entry));
+            for (const entry of input.data) batch.push(await toolValue(node, entry, record));
             outputs.next = items(batch);
           } else {
-            outputs.next = value(await toolValue(node, input.data));
+            outputs.next = value(await toolValue(node, input.data, record));
           }
           if (Array.isArray(outputs.next.data)) count = outputs.next.data.length;
           break;
