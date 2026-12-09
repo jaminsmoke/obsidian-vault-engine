@@ -1,11 +1,12 @@
 ---
-estado: Por hacer
+estado: Hecho
 prioridad: Media
 area: Documentación
 tipo: Deuda técnica
 esfuerzo: M
 orden: 645
 creado: 2026-12-09
+cerrado: 2026-12-09
 depende_de:
   - "[[Política del catálogo de tools en el vault]]"
   - "[[Extraer documentación pública fuera del vault]]"
@@ -40,28 +41,31 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] `git ls-files` no devuelve ningún archivo de `Desarrollo/Conexiones/`.
-> - [ ] Los archivos siguen en disco y el plugin los lee.
-> - [ ] CI, lint, tests y build en verde sin esa carpeta.
-> - [ ] `docs/` explica que el catálogo es local y cómo regenerarlo.
-> - [ ] Release notes lo mencionan.
+> - [x] `git ls-files` no devuelve ningún archivo de `Desarrollo/Conexiones/`.
+> - [x] Los archivos siguen en disco y el plugin los lee.
+> - [x] CI, lint, tests y build en verde sin esa carpeta.
+> - [x] `docs/` explica que el catálogo es local y cómo regenerarlo.
+> - [x] Release notes lo mencionan.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [ ] Revisar qué lee CI de esa ruta y qué enlaces del vault apuntan allí.
-> - [ ] Sacar la carpeta del índice y actualizar `.gitignore`.
-> - [ ] Verificar el plugin con el catálogo local.
-> - [ ] Documentar y anotar en release notes.
+> - [x] Revisar qué lee CI de esa ruta y qué enlaces del vault apuntan allí.
+> - [x] Sacar la carpeta del índice y actualizar `.gitignore`.
+> - [x] Verificar el plugin con el catálogo local.
+> - [x] Documentar y anotar en release notes.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Tests pasan
-> - [ ] Build OK
-> - [ ] Probado en Obsidian con el catálogo local
-> - [ ] Docs / changelog actualizados
-> - [ ] Revisión de seguridad (ningún dato de cuenta en el repositorio)
+> - [x] Tests pasan
+> - [x] Build OK
+> - [x] Probado en Obsidian con el catálogo local
+> - [x] Docs / changelog actualizados
+> - [x] Revisión de seguridad (ningún dato de cuenta en el repositorio)
+
+> [!success] Comprobación en Obsidian
+> `git ls-files` devolvió 0 archivos de `Desarrollo/Conexiones/` y las 1.797 fichas siguen en disco ignoradas. La suite completa pasó con la carpeta apartada (691 pruebas). La work page «Cobertura de herramientas» siguió leyendo el catálogo local y devolvió 9 resultados. `docs/README.md` explica que es datos locales y cómo recrearlo.
 
 ## Documentación / Enlaces
 
@@ -71,5 +75,5 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Rellenar al terminar
-> <!-- Rellenar al terminar. Dejar vacío mientras esté pendiente. -->
+> [!example]- Implementación en 0.7.4
+> La carpeta `Desarrollo/Conexiones/` quedó fuera del índice con `git rm --cached` y se añadió a `.gitignore`; los archivos siguen en disco. El test de catálogo de `client.test.ts` genera ahora su índice, sus Bases y su ficha sintética, así que la suite no depende del catálogo versionado. `docs/README.md` documenta que el catálogo es local, que no hay generador y que un clon nuevo puede recrearlo a mano.

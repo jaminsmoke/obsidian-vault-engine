@@ -1,7 +1,7 @@
 import { afterEach, expect, mock, test } from "bun:test";
-import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { dirname, join, relative, resolve } from "node:path";
+import { dirname, join, relative } from "node:path";
 import type { App, RequestUrlParam } from "obsidian";
 import type { ComposioSettings, ComposioTool } from "./client";
 import { withLocale } from "../i18n";
@@ -40,20 +40,44 @@ test("una bóveda nueva conecta, resuelve el catálogo, inserta y ejecuta con la
   const documentation = "Documentación/Desarrollo/Conexiones";
   const indexPath = `${documentation}/Conexiones.md`;
   const fixture = `${documentation}/Gmail/Catálogo/Perfil/GMAIL_GET_PROFILE.md`;
-  const vaultSource = resolve(import.meta.dir, "../../../ComposioPluginVault");
-  await mkdir(join(root, dirname(fixture)), { recursive: true });
-  await copyFile(join(vaultSource, indexPath), join(root, indexPath));
-  const indexNote = await readFile(join(root, indexPath), "utf8");
+  const indexNote = Array.from({ length: 10 }, (_, index) => {
+    const link = `${documentation}/App${index}/Catálogo.base`;
+    return `- [[${link}|Catálogo de App${index}]]`;
+  }).join("\n");
+  await mkdir(join(root, dirname(indexPath)), { recursive: true });
+  await writeFile(join(root, indexPath), indexNote);
   const links = [...indexNote.matchAll(/\[\[([^|\]]+\/Catálogo\.base)\|/g)].map((match) => match[1]);
   expect(new Set(links).size).toBe(10);
   for (const link of links) {
     await mkdir(join(root, dirname(link)), { recursive: true });
-    await copyFile(join(vaultSource, link), join(root, link));
+    await writeFile(join(root, link), "views: []\n");
     const base = Bun.YAML.parse(await readFile(join(root, link), "utf8"));
     expect(base).toHaveProperty("views");
   }
-  const card = (await readFile(join(vaultSource, fixture), "utf8")).replace(/\r?\n/g, "\r\n");
+  const card = [
+    "---",
+    "slug: GMAIL_GET_PROFILE",
+    "toolkit: gmail",
+    "nombre: Perfil",
+    "familia: Perfil",
+    "estado: completado",
+    "verificado: true",
+    "tipo: lectura",
+    "---",
+    "",
+    "```composio",
+    "type: form",
+    "tool: GMAIL_GET_PROFILE",
+    "submit: Ejecutar",
+    "fields:",
+    "  - key: user_id",
+    "    label: Usuario",
+    "    required: true",
+    "```",
+    "",
+  ].join("\r\n");
   const cardLocation = join(root, fixture);
+  await mkdir(join(root, dirname(fixture)), { recursive: true });
   await writeFile(cardLocation, card);
   const app = {
     vault: {

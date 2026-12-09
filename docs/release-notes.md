@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.7.4
+
+- **Catálogo local (P97).** Las fichas de `Documentación/Desarrollo/Conexiones/` dejan de versionarse y quedan como datos locales del vault; el plugin sigue leyéndolas en disco. Un clon nuevo arranca sin catálogo y puede recrearlo a mano; `docs/README.md` lo explica. Los tests generan sus propias fichas sintéticas.
+
 ## 0.7.3
 
 - **Formularios para todos los nodos (P93).** El inspector del editor y el lateral comparten formularios para herramienta, `for`, `return`, `call`, Templater y `print`, además de evento, condición y Dataview. La herramienta permite elegir entre las tools de lectura y editar cuenta, argumentos y paginación. Cada campo se valida con el parser antes de guardar y la edición YAML sigue disponible para configuraciones avanzadas.
