@@ -1,0 +1,12 @@
+{
+	"composioWorkpageVersion": 1,
+	"title": "Acta de reunión",
+	"description": "Crea un acta desde una plantilla de Templater con los datos del workflow. La página pide la salida nombrada `acta` (nodo return).",
+	"workflows": [
+		{
+			"workflow": "templater.acta-reunion",
+			"output": "acta",
+			"label": "Crear acta"
+		}
+	]
+}

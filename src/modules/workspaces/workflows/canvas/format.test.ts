@@ -182,6 +182,7 @@ describe("parse/serialize .workflow", () => {
     expect(workflowFiles.map(toPosix).sort()).toEqual([
       toPosix(resolve(workflowsRoot, "Dataview/Cobertura de herramientas/Flujo.workflow")),
       toPosix(resolve(workflowsRoot, "GitHub/Repositories List/Flujo.workflow")),
+      toPosix(resolve(workflowsRoot, "Templater/Acta de reunión/Flujo.workflow")),
     ].sort());
 
     const load = (relative: string) =>
@@ -204,5 +205,14 @@ describe("parse/serialize .workflow", () => {
       .toBe("dataview.cobertura-herramientas");
     expect(dataviewReturn?.type === "return" ? dataviewReturn.name : undefined)
       .toBe("cobertura");
+
+    const templater = load("Templater/Acta de reunión/Flujo.workflow");
+    const templaterStart = templater.nodes.get("inicio");
+    const templaterReturn = templater.nodes.get("salida");
+    expect(templaterStart?.type === "start" ? templaterStart.workflow : undefined)
+      .toBe("templater.acta-reunion");
+    expect(templaterReturn?.type === "return" ? templaterReturn.name : undefined)
+      .toBe("acta");
+    expect(templater.nodes.get("acta")?.type).toBe("templater");
   });
 });

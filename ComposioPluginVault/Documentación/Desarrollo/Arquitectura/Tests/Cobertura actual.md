@@ -13,7 +13,7 @@ tags:
 ## Resumen
 
 - 132 módulos TypeScript en `src/` (sin contar tests).
-- 77 tests hermanos, 650 casos y 2 226 expectativas.
+- 77 tests hermanos, 650 casos y 2 229 expectativas.
 - 74 módulos con cobertura directa.
 - 4 módulos con cobertura indirecta conocida.
 - 54 módulos sin test hermano; cada uno tiene una decisión anotada (exento o hueco pendiente).
@@ -286,6 +286,7 @@ tags:
 > - [[Documentación/Desarrollo/Backlog/Fichas/Opciones de formulario desde Dataview|P64]] — selects desde DQL · Hecho (0.5.53).
 > - [[Documentación/Desarrollo/Backlog/Fichas/Probar consultas de Dataview desde el inspector|P65]] — vista previa de la consulta · Hecho (0.5.53).
 > - [[Documentación/Desarrollo/Backlog/Fichas/Crear notas con Templater desde workflows|P66]] — nodo Templater para crear notas · Hecho (0.5.54).
+> - [[Documentación/Desarrollo/Backlog/Fichas/Piloto real de Templater en un workflow|P67]] — paquete real de acta con Templater · Hecho (mantener).
 
 ## Mantenimiento
 

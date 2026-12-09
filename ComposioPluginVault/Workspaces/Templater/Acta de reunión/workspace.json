@@ -1,0 +1,8 @@
+{
+	"composioWorkspaceVersion": 1,
+	"id": "templater.acta-reunion",
+	"title": "Acta de reunión",
+	"family": "Templater",
+	"workflow": "Flujo.workflow",
+	"workpage": "Acta de reunión.workpage"
+}

@@ -41,6 +41,8 @@ name: "{{item.titulo}}"
 open: false
 ```
 
+Ejemplo real: [Acta de reunión](../ComposioPluginVault/Workspaces/Templater/Acta%20de%20reuni%C3%B3n/Acta%20de%20reuni%C3%B3n.workpage) crea un acta desde su `Plantilla.md` y muestra la ruta creada.
+
 El nodo `if` admite `eq`, `neq`, `gt`, `gte`, `lt`, `lte`, `exists` y `older-than-days`. En este último, `value` es un número de días y `path` apunta a una fecha.
 
 En un nodo `call`, `workflow` es el identificador del flujo que se ejecuta y `with` sus entradas, con literales o `"{{item.campo}}"`. `output` elige la salida que sigue al nodo; sin `output`, entrega todas las salidas por su nombre. El flujo llamado usa sus propias cuentas y solo herramientas de lectura, no publica Base y comparte el presupuesto de consultas con el flujo que lo llama.
