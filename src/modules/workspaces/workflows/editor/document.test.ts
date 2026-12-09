@@ -1,6 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import { nodeLibrary } from "../nodes/library";
-import { addNode, bindNumber, connectFlow, deleteNode, inspect, move, read, serialize, unbindNumber } from "./document";
+import {
+  addNode, bindNumber, connectFlow, deleteNode, disconnectFlow, inspect, move, read, serialize, unbindNumber,
+} from "./document";
+import { history } from "./history";
 
 const parse = Bun.YAML.parse;
 const stringify = (config: Record<string, unknown>) => JSON.stringify(config, null, 2);
@@ -26,6 +29,30 @@ describe("edición directa del documento workflow", () => {
     expect(saved.cards.get("inicio")?.position).toEqual({ x: 13, y: 8 });
     const removed = deleteNode(saved, "inicio");
     expect(removed.edges).toEqual([]);
+  });
+
+  test("desconecta solo la rama elegida y conserva los nodos y la otra rama", () => {
+    const base = inspect({ nodes: [
+      card("e", { type: "start", id: "inicio" }),
+      card("i", { type: "if", id: "condicion", op: "exists" }),
+      card("s", { type: "print", id: "si" }),
+      card("n", { type: "print", id: "no" }),
+    ] }, parse);
+    const routed = inspect(connectFlow(base, "inicio", "next", "condicion"), parse);
+    const yes = inspect(connectFlow(routed, "condicion", "true", "si"), parse);
+    const full = inspect(connectFlow(yes, "condicion", "false", "no"), parse);
+    const log = history(full, parse);
+    log.commit(disconnectFlow(log.value, { from: "condicion", to: "si", port: "true" }));
+    expect(log.value.graph.outgoing.get("condicion")).toEqual([
+      { from: "condicion", to: "no", port: "false" },
+    ]);
+    expect([...log.value.cards.keys()].sort()).toEqual(["condicion", "inicio", "no", "si"]);
+    const saved = read(serialize(log.value), parse);
+    expect(saved.document.edges).toHaveLength(2);
+    log.undo();
+    expect(log.value.graph.outgoing.get("condicion")).toHaveLength(2);
+    log.redo();
+    expect(log.value.graph.outgoing.get("condicion")).toHaveLength(1);
   });
 
   test("vincula un número del evento por la ruta de ejecución y lo restaura al desvincularlo", () => {

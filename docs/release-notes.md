@@ -2,6 +2,11 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.7.2
+
+- **Desconectar nodos (P106).** El editor permite quitar una conexión desde el cable, el menú del nodo o la lista Conexiones del inspector. La línea de lista remite a su conexión de ejecución, las ramas de un `if` se eliminan por separado y los vínculos numéricos vuelven a su valor local. Deshacer y rehacer conservan el cambio.
+- **Avance real en el grafo (P107).** El nodo que está esperando se resalta durante la ejecución, las aristas se iluminan al recorrerlas y el resultado aparece al terminar. Ya no hay una reproducción con pausas fijas y los controles se liberan en cuanto el motor acaba.
+
 ## 0.7.1
 
 - **Traza de herramientas (P94).** La última ejecución guarda los argumentos resueltos de cada `tool`, incluidas las páginas, con las claves sensibles ocultas y los valores largos recortados. El inspector los muestra bajo `Argumentos`.

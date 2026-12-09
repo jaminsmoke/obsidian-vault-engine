@@ -3,6 +3,7 @@ import { t } from "../../../../core/i18n";
 import { errorMessage } from "../../../../core/runtime/errors";
 import type ComposioToolsPlugin from "../../../../main";
 import { isWorkflowExtension, workflowFileExtensions } from "../canvas/format";
+import type { WorkflowSnapshot } from "../engine/controller";
 import type { WorkflowInputs } from "../engine/inputs";
 import { mountWorkflowSurface, type WorkflowSurface } from "./surface";
 
@@ -75,9 +76,24 @@ export class WorkflowFileView extends TextFileView {
         selected: (nodeId) => {
           if (!scope.signal.aborted) void this.plugin.followWorkflowSelection({ path: file.path, nodeId });
         },
-        run: async (event: string, params?: WorkflowInputs) => {
+        run: async (
+          event: string,
+          params?: WorkflowInputs,
+          progress?: (snapshot: WorkflowSnapshot) => void,
+        ) => {
           scope.signal.throwIfAborted();
-          return this.plugin.workflows.run(file.path, event, { view: this, params });
+          const unsubscribe = progress
+            ? this.plugin.workflows.subscribe((path) => {
+              if (path !== file.path || scope.signal.aborted) return;
+              const snapshot = this.plugin.workflows.snapshot(file.path, event, params);
+              if (snapshot) progress(snapshot);
+            })
+            : undefined;
+          try {
+            return await this.plugin.workflows.run(file.path, event, { view: this, params });
+          } finally {
+            unsubscribe?.();
+          }
         },
       }, scope.signal);
       if (!scope.signal.aborted) this.surface = surface;

@@ -46,5 +46,8 @@
 .composio-workflow-editor-inspector select, .composio-workflow-editor-inspector textarea { width: 100%; }
 .composio-workflow-editor-inspector textarea { resize: vertical; font: 12px/1.5 monospace; }
 .composio-workflow-editor pre { max-height: 165px; overflow: auto; padding: 8px; background: var(--background-secondary, #272330); border-radius: 5px; }
+.composio-workflow-editor-connections { display: grid; gap: 6px; }
+.composio-workflow-editor-connections button { text-align: start; overflow-wrap: anywhere; }
+.composio-workflow-editor-connection-empty { font-size: .88em; color: var(--text-muted, #c0b8cc); }
 .composio-workflow-editor-result { min-width: 0; }
 .composio-workflow-editor-result > div { min-width: 0; }

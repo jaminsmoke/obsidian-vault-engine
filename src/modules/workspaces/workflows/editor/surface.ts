@@ -3,6 +3,7 @@ import { t } from "../../../../core/i18n";
 import { errorMessage } from "../../../../core/runtime/errors";
 import type ComposioToolsPlugin from "../../../../main";
 import type { WorkflowDocument } from "../canvas/format";
+import type { WorkflowEdge } from "../canvas/graph";
 import type { WorkflowSnapshot } from "../engine/controller";
 import type { WorkflowInputs } from "../engine/inputs";
 import { pickWorkflowNode } from "../ui/node-picker";
@@ -14,14 +15,18 @@ import { history } from "./history";
 import { createInspector } from "./inspector";
 import { createRenderer } from "./native";
 import { createScene, type Selection } from "./scene";
-import { paintResults, playRun } from "./runs";
+import { paintResults } from "./runs";
 
 type Host = {
   plugin: ComposioToolsPlugin;
   source: string;
   changed: (source: string) => void;
   selected: (node?: string) => void;
-  run: (event: string, params?: WorkflowInputs) => Promise<WorkflowSnapshot>;
+  run: (
+    event: string,
+    params?: WorkflowInputs,
+    progress?: (snapshot: WorkflowSnapshot) => void,
+  ) => Promise<WorkflowSnapshot>;
 };
 
 let canvasId = 0;
@@ -64,6 +69,7 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
     select: (id) => select(id ? { node: id } : undefined, true),
     apply: (node, source) => act(() => commit(editNode(log.value, node, source, parse), t("wf.editor.updated"))),
     connect: connectPins,
+    disconnect: removeEdge,
     remove: () => { if (picked) removeSelection(picked); },
   });
   inspector.panel.prepend(result);
@@ -190,20 +196,67 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
     });
   }
 
+  function display(id: string) {
+    return log.value.cards.get(id)?.node.label ?? id;
+  }
+
+  function removeEdge(edge: WorkflowEdge) {
+    act(() => {
+      if (!inspector.applyPending()) return;
+      commit(disconnectFlow(log.value, edge), t("wf.editor.removed"));
+      picked = undefined;
+      actions.selected();
+    });
+  }
+
   function showMenu(event: MouseEvent, x: number, y: number) {
     if (signal.aborted) return;
     const selection = scene.hovered();
     const menu = new Menu();
     if (selection && "node" in selection) {
-      const node = log.value.cards.get(selection.node)?.node;
+      const id = selection.node;
+      const node = log.value.cards.get(id)?.node;
       if (node?.type === "event") {
         menu.addItem((item) => item.setTitle(t("wf.editor.run")).setIcon("play").setDisabled(busy).onClick(() => offerRun(node.id)));
       }
       menu.addItem((item) => item.setTitle(t("wf.editor.edit")).setIcon("pencil").setDisabled(busy).onClick(() => select(selection, true)));
+      const edges = [...log.value.graph.outgoing.values()].flat();
+      const outgoing = edges.filter((edge) => edge.from === id);
+      const incoming = edges.filter((edge) => edge.to === id);
+      const numbers = scene.wires().filter((wire) => wire.source.parameter
+        && (wire.source.node === id || wire.target.node === id));
+      if (outgoing.length || incoming.length || numbers.length) menu.addSeparator();
+      for (const edge of outgoing) {
+        const port = edge.port === "next" ? t("wf.editor.output")
+          : edge.port === "true" ? t("wf.editor.yes") : t("wf.editor.no");
+        menu.addItem((item) => item
+          .setTitle(t("wf.editor.disconnectOut", { port, target: display(edge.to) }))
+          .setIcon("unlink").setDisabled(busy).onClick(() => removeEdge(edge)));
+      }
+      for (const edge of incoming) {
+        menu.addItem((item) => item
+          .setTitle(t("wf.editor.disconnectIn", { source: display(edge.from) }))
+          .setIcon("unlink").setDisabled(busy).onClick(() => removeEdge(edge)));
+      }
+      for (const wire of numbers) {
+        menu.addItem((item) => item
+          .setTitle(t("wf.editor.unbindNumber", { source: display(wire.source.node), target: display(wire.target.node) }))
+          .setIcon("unlink").setDisabled(busy).onClick(() => removeSelection({ wire })));
+      }
+      menu.addSeparator();
       menu.addItem((item) => item.setTitle(t("wf.editor.deleteNode")).setIcon("trash-2").setDisabled(busy).onClick(() => removeSelection(selection)));
     }
-    if (selection && "wire" in selection && (selection.wire.flow || selection.wire.source.parameter)) {
-      menu.addItem((item) => item.setTitle(t("wf.editor.deleteLink")).setIcon("unlink").setDisabled(busy).onClick(() => removeSelection(selection)));
+    if (selection && "wire" in selection) {
+      const wire = selection.wire;
+      if (wire.flow) {
+        menu.addItem((item) => item
+          .setTitle(wire.list ? t("wf.editor.deleteFlowLink") : t("wf.editor.deleteLink"))
+          .setIcon("unlink").setDisabled(busy).onClick(() => removeSelection(selection)));
+      } else if (wire.source.parameter) {
+        menu.addItem((item) => item
+          .setTitle(t("wf.editor.unbindNumber", { source: display(wire.source.node), target: display(wire.target.node) }))
+          .setIcon("unlink").setDisabled(busy).onClick(() => removeSelection(selection)));
+      }
     }
     menu.addItem((item) => item.setTitle(t("wf.cmdAddNode")).setIcon("git-fork").setDisabled(busy).onClick(() => addAt({ x, y })));
     menu.addSeparator();
@@ -275,12 +328,29 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
     busy = true;
     result.hidden = true;
     status.textContent = t("detail.running");
+    scene.reset();
+    let timeline = 0;
+    const apply = (snapshot: WorkflowSnapshot): void => {
+      if (signal.aborted) return;
+      for (let index = timeline; index < snapshot.timeline.length; index++) {
+        const step = snapshot.timeline[index];
+        if ("edge" in step) {
+          scene.linkState(step.edge, 1);
+          window.setTimeout(() => {
+            if (!signal.aborted) scene.linkState(step.edge, 0);
+          }, 165);
+        } else {
+          const state = step.state === "running" ? 1 : step.state === "done" ? 2 : step.state === "error" ? 3 : 0;
+          scene.nodeState(step.node, state);
+        }
+      }
+      timeline = snapshot.timeline.length;
+    };
     refresh();
     try {
-      const snapshot = await actions.run(id, params);
+      const snapshot = await actions.run(id, params, apply);
       signal.throwIfAborted();
-      await playRun(scene, snapshot, signal);
-      signal.throwIfAborted();
+      apply(snapshot);
       paintResults(result, snapshot);
       status.textContent = snapshot.status === "done"
         ? t("wf.insp.lastDone")

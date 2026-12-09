@@ -1,5 +1,5 @@
 ---
-estado: Por hacer
+estado: Hecho
 prioridad: Alta
 area: Workflows
 categoria: UX/UI
@@ -7,6 +7,7 @@ tipo: Bug
 esfuerzo: M
 orden: 620
 creado: 2026-12-09
+cerrado: 2026-12-09
 depende_de:
   - "[[Evaluar un motor de grafo para los workflows]]"
 propuesta: P106
@@ -30,22 +31,25 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Se puede quitar una conexión de ejecución o numérica desde el menú del cable y desde el nodo, incluso con un grafo alejado o dos líneas cercanas.
-> - [ ] Si se selecciona una línea de lista, se identifica su relación con el cable de ejecución y queda accesible la acción sobre ese cable.
-> - [ ] Eliminar una conexión de una condición conserva ambos nodos y la otra rama. Desvincular un número deja un valor local visible.
-> - [ ] Deshacer y rehacer restauran el vínculo exacto. Al reabrir el archivo persiste la desconexión y los nodos siguen disponibles para reconectar.
+> - [x] Se puede quitar una conexión de ejecución o numérica desde el menú del cable y desde el nodo, incluso con un grafo alejado o dos líneas cercanas.
+> - [x] Si se selecciona una línea de lista, se identifica su relación con el cable de ejecución y queda accesible la acción sobre ese cable.
+> - [x] Eliminar una conexión de una condición conserva ambos nodos y la otra rama. Desvincular un número deja un valor local visible.
+> - [x] Deshacer y rehacer restauran el vínculo exacto. Al reabrir el archivo persiste la desconexión y los nodos siguen disponibles para reconectar.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [ ] Reproducir el caso en una copia de «Repositories List» en Obsidian. Comparar clic derecho y `Supr` en los cables de ejecución y lista.
-> - [ ] Probar también un `if` con dos ramas y un parámetro numérico conectado.
-> - [ ] Revisar el área de interacción, la selección y el menú en `editor/native.ts`, `editor/scene.ts` y `editor/surface.ts`. Reutilizar la lógica de eliminación de `editor/document.ts`.
+> - [x] Reproducir el caso en una copia de «Repositories List» en Obsidian. Comparar clic derecho y `Supr` en los cables de ejecución y lista.
+> - [x] Probar también un `if` con dos ramas y un parámetro numérico conectado.
+> - [x] Revisar el área de interacción, la selección y el menú en `editor/native.ts`, `editor/scene.ts` y `editor/surface.ts`. Reutilizar la lógica de eliminación de `editor/document.ts`.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Prueba del documento que verifica qué se guardó y prueba en Obsidian de selección, desconexión, reconexión y deshacer.
+> - [x] Prueba del documento que verifica qué se guardó y prueba en Obsidian de selección, desconexión, reconexión y deshacer.
+
+> [!success] Comprobación en Obsidian
+> La sección Conexiones del nodo mostró la entrada y las dos ramas del `if`. Al desconectar la rama Sí quedaron los cuatro nodos y la rama No, y el archivo guardó solo la arista restante. Deshacer restauró ambas ramas y rehacer volvió al estado desconectado. La línea de lista conserva su conexión de ejecución y el vínculo numérico se desvincula con su valor local. 690 pruebas, build y lint en verde.
 
 ## Documentación / Enlaces
 
@@ -54,5 +58,5 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Rellenar al terminar
-> <!-- Rellenar al terminar. Dejar vacío mientras esté pendiente. -->
+> [!example]- Implementación en 0.7.2
+> El editor identifica el cable de lista con la arista de ejecución que lo origina y ofrece la acción sobre esa conexión. El menú del nodo lista las conexiones de entrada, salida y los vínculos numéricos, y el inspector añade la sección Conexiones. `disconnectFlow` elimina solo la arista y el puerto elegidos, conserva los nodos y la otra rama, y el historial rehace el cambio exacto. La desconexión numérica deja el valor local del parámetro.

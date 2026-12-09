@@ -11,7 +11,7 @@ type Pin = {
   node: string; key: string; label: string; direction: "input" | "output"; kind: 0 | 1 | 2; row: number;
   port?: WorkflowPort; parameter?: string;
 };
-type Wire = { key: string; source: Pin; target: Pin; flow?: WorkflowEdge };
+type Wire = { key: string; source: Pin; target: Pin; flow?: WorkflowEdge; list?: boolean };
 type Selection = { node: string } | { wire: Wire };
 
 export function flowKey(edge: WorkflowEdge) { return edge.from + ":" + edge.port + ":" + edge.to; }
@@ -62,7 +62,7 @@ function describe(draft: Draft) {
     const output = findPin(edge.from, listKey) ?? pin({ node: edge.from, key: listKey,
       label: t("wf.editor.list"), direction: "output", kind: 1, row: edge.port === "false" ? 3 : 1 });
     const input = pin({ node: edge.to, key: "list-in", label: t("wf.editor.list"), direction: "input", kind: 1, row: 1 });
-    wires.push({ key: flowKey(edge) + ":list", source: output, target: input });
+    wires.push({ key: flowKey(edge) + ":list", source: output, target: input, flow: edge, list: true });
   }
   for (const [id, { node }] of draft.cards) {
     if (node.type !== "if") continue;
@@ -117,6 +117,7 @@ export function createScene(renderer: Renderer) {
       }
     },
     pins: () => pins,
+    wires: () => [...wires.values()],
     select(value?: Selection) {
       if (!value) renderer.send("select", 0, 0);
       else if ("node" in value) renderer.send("select", nodeId(value.node), 0);

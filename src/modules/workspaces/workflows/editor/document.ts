@@ -136,7 +136,16 @@ export function deleteNode(draft: Draft, id: string): WorkflowDocument {
 export function disconnectFlow(draft: Draft, edge: WorkflowEdge): WorkflowDocument {
   const from = draft.cards.get(edge.from)?.fileId;
   const to = draft.cards.get(edge.to)?.fileId;
-  const edges = draft.document.edges?.filter((raw) => !isRecord(raw) || raw.fromNode !== from || raw.toNode !== to);
+  if (!from || !to) return draft.document;
+  const labels = edge.port === "next"
+    ? undefined
+    : edge.port === "true" ? new Set(["true", "sí", "si"]) : new Set(["false", "no"]);
+  const edges = draft.document.edges?.filter((raw) => {
+    if (!isRecord(raw) || raw.fromNode !== from || raw.toNode !== to) return true;
+    if (!labels) return false;
+    const label = typeof raw.label === "string" ? raw.label.trim().toLowerCase() : "";
+    return !labels.has(label);
+  });
   return { ...draft.document, edges };
 }
 

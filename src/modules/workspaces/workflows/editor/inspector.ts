@@ -1,4 +1,5 @@
 import { t } from "../../../../core/i18n";
+import type { WorkflowEdge } from "../canvas/graph";
 import type { Draft } from "./document";
 import type { Pin, Selection } from "./scene";
 import { controls } from "./controls";
@@ -7,6 +8,7 @@ type Actions = {
   select: (id?: string) => void;
   apply: (node: string, source: string) => boolean;
   connect: (from: number, to: number) => void;
+  disconnect: (edge: WorkflowEdge) => void;
   remove: () => void;
 };
 
@@ -33,6 +35,13 @@ export function createInspector(doc: Document, actions: Actions) {
   const selectedWire = ui.element("p");
   const remove = ui.button(t("wf.editor.deleteSelection"), actions.remove);
   panel.append(selectedWire, remove);
+
+  const connections = ui.element("details");
+  connections.append(ui.element("summary", t("wf.editor.connections")));
+  const connectionList = ui.element("div");
+  connectionList.className = "composio-workflow-editor-connections";
+  connections.append(connectionList);
+  panel.append(connections);
 
   const connection = ui.element("details");
   connection.append(ui.element("summary", t("wf.editor.connectByName")));
@@ -71,11 +80,45 @@ export function createInspector(doc: Document, actions: Actions) {
         yaml.value = source;
       }
       const wire = selection && "wire" in selection ? selection.wire : undefined;
-      selectedWire.textContent = wire ? display(wire.source.node) + " → " + display(wire.target.node) : "";
+      selectedWire.textContent = wire
+        ? display(wire.source.node) + " → " + display(wire.target.node)
+          + (wire.list ? " · " + t("wf.editor.listWire") : "")
+        : "";
       selectedWire.hidden = !wire;
       config.hidden = !card;
+      remove.setText(wire
+        ? wire.list ? t("wf.editor.deleteFlowLink") : t("wf.editor.deleteSelection")
+        : t("wf.editor.deleteNode"));
       remove.disabled = busy || (!card && !wire?.flow && !wire?.source.parameter);
       remove.hidden = !card && !wire;
+      connections.hidden = !card;
+      connectionList.empty();
+      if (card) {
+        const edges = [...draft.graph.outgoing.values()].flat();
+        const incoming = edges.filter((edge) => edge.to === card.node.id);
+        const outgoing = edges.filter((edge) => edge.from === card.node.id);
+        if (!incoming.length && !outgoing.length) {
+          connectionList.createDiv({ cls: "composio-workflow-editor-connection-empty", text: t("wf.editor.noConnections") });
+        }
+        for (const edge of incoming) {
+          const button = connectionList.createEl("button", {
+            text: t("wf.editor.disconnectIn", { source: display(edge.from) }),
+            attr: { type: "button" },
+          });
+          button.disabled = busy;
+          button.onclick = () => actions.disconnect(edge);
+        }
+        for (const edge of outgoing) {
+          const port = edge.port === "next" ? t("wf.editor.output")
+            : edge.port === "true" ? t("wf.editor.yes") : t("wf.editor.no");
+          const button = connectionList.createEl("button", {
+            text: t("wf.editor.disconnectOut", { port, target: display(edge.to) }),
+            attr: { type: "button" },
+          });
+          button.disabled = busy;
+          button.onclick = () => actions.disconnect(edge);
+        }
+      }
       locked = busy;
       yaml.disabled = busy;
       nodeChoice.disabled = busy;
