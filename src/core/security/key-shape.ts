@@ -1,4 +1,4 @@
-import { asText } from "../payload";
+import { asText } from "../data";
 import { t } from "../i18n";
 
 export type KeyKind = "project";

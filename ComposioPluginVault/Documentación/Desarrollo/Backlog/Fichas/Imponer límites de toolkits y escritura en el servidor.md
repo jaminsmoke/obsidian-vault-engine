@@ -19,10 +19,10 @@ cssclasses:
 ## Contexto / Problema
 
 > [!info] Situación actual
-> La lista **Toolkits permitidos** de Ajustes solo limita lo que muestra el panel. La sesión de Tool Router se crea sin allowlist a propósito (`src/core/api/composio.ts:213-231`, comentario en `:213-214`, `SESSION_VERSION = 3`) y `execute()` (`src/core/api/composio.ts:304-320`) acepta cualquier `tool_slug`. `listTools()` (`src/core/api/composio.ts:245-268`) solo filtra la lista de la interfaz.
+> La lista **Toolkits permitidos** de Ajustes solo limita lo que muestra el panel. La sesión de Tool Router se crea sin allowlist a propósito (`src/core/composio/client.ts:213-231`, comentario en `:213-214`, `SESSION_VERSION = 3`) y `execute()` (`src/core/composio/client.ts:304-320`) acepta cualquier `tool_slug`. `listTools()` (`src/core/composio/client.ts:245-268`) solo filtra la lista de la interfaz.
 >
 > **Hoy en el código**
-> - El ajuste «Toolkits permitidos» es un texto separado por comas (`settings.toolkits`, `src/core/api/composio.ts:6-20`) que solo se usa como filtro `toolkit_slug` en `GET /tools` (`:245-268`).
+> - El ajuste «Toolkits permitidos» es un texto separado por comas (`settings.toolkits`, `src/core/composio/client.ts:6-20`) que solo se usa como filtro `toolkit_slug` en `GET /tools` (`:245-268`).
 > - La sesión se crea con `user_id`, `manage_connections: { enable: false }` y `multi_account`, sin `toolkits` ni `tags` (`composio.ts:226-235`).
 > - `execute()` llama a `POST /tool_router/session/{id}/execute` con cualquier `tool_slug` (`:304-320`).
 > - La protección de escritura es del lado del plugin: `allowWriteActions` se comprueba en los bloques y en el panel (`src/blocks/base.ts:953`, `:1279`, `:1325`), no en `ComposioClient.execute`. Otro plugin que use el cliente se la salta.
@@ -104,7 +104,7 @@ cssclasses:
 > `executionPolicy()` genera `toolkits.enable` y `tags.disable`, y `ComposioClient` crea dos sesiones: conexiones sin límites y ejecución con la política. `SESSION_VERSION` sube a 4 y la política se guarda con su huella: cambiarla renueva solo la sesión de ejecución. `execute()` rechaza antes de la red una tool fuera de la lista y traduce los 400 de Session Restriction a un mensaje accionable.
 >
 > ### Archivos / commits / PR
-> - `src/core/lib/execution-policy.ts` (nuevo), `src/core/api/composio.ts`, `src/core/lib/errors.ts`, `src/ui/settings.ts`, `src/main.ts`.
+> - `src/core/composio/execution-policy.ts` (nuevo), `src/core/composio/client.ts`, `src/core/runtime/errors.ts`, `src/ui/settings.ts`, `src/main.ts`.
 > - Tests: `test/execution-policy.test.ts` (nuevo), `test/composio-flow.test.ts` y `test/errors.test.ts`.
 > - `Seguridad.md` y `release-notes.md`.
 >

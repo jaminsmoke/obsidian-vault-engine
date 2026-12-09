@@ -3,10 +3,10 @@ import {
   asText,
   renderTemplate,
   summarizeItem,
-} from "../../../../core/payload";
+} from "../../../../core/data";
 import { t } from "../../../../core/i18n";
-import { isRecord } from "../../../../core/lib/guards";
-import { prettyJson } from "../../../../core/lib/json";
+import { isRecord } from "../../../../core/data/guards";
+import { prettyJson } from "../../../../core/data/json";
 import type { WorkflowNodeState } from "../engine/run";
 import type { PrintNode } from "../nodes/types";
 

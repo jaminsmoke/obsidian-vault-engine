@@ -1,5 +1,5 @@
 import { normalizePath, type TAbstractFile, type Vault } from "obsidian";
-import { posix } from "./posix";
+import { posix } from "../data/posix";
 
 export { posix };
 

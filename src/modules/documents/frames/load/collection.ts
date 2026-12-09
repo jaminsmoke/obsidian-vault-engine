@@ -1,7 +1,7 @@
-import type { ComposioExecutionResult, ComposioTool } from "../../../../core/api/composio";
+import type { ComposioExecutionResult, ComposioTool } from "../../../../core/composio/client";
 import { t } from "../../../../core/i18n";
-import { errorMessage } from "../../../../core/lib/errors";
-import { isWriteTool } from "../../../../core/lib/tool-kind";
+import { errorMessage } from "../../../../core/runtime/errors";
+import { isWriteTool } from "../../../../core/composio/tool-kind";
 import { getByPath } from "../helpers";
 import { isExecutionFailed } from "../types";
 import { loadCachedResult } from "../../load-cache";

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import type { ComposioConnectedAccount } from "../api/composio";
+import type { ComposioConnectedAccount } from "./client";
 import { groupAccountsByUser, groupUserIds } from "./user-ids";
 
 function account(

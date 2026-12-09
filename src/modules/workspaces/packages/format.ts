@@ -1,5 +1,5 @@
-import { isRecord, optionalText } from "../../../core/lib/guards";
-import { posix } from "../../../core/lib/posix";
+import { isRecord, optionalText } from "../../../core/data/guards";
+import { posix } from "../../../core/data/posix";
 import { t } from "../../../core/i18n";
 import {
   BASE_FILE_EXTENSION,

@@ -1,4 +1,4 @@
-import type { ComposioTool, JsonSchema, JsonSchemaProperty } from "../api/composio";
+import type { ComposioTool, JsonSchema, JsonSchemaProperty } from "./client";
 
 /** Sube cuando cambia la forma del fichero para invalidar copias antiguas. */
 export const TOOL_CACHE_SHAPE = 2;

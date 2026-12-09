@@ -1,6 +1,6 @@
 import { Notice } from "obsidian";
 import { t } from "../../../../core/i18n";
-import { errorMessage } from "../../../../core/lib/errors";
+import { errorMessage } from "../../../../core/runtime/errors";
 import type ComposioToolsPlugin from "../../../../main";
 import { nodeFamilies, nodeLibrary, type NodeDefinition } from "../nodes/library";
 import { isWorkflowReadTool } from "../nodes/read-tools";

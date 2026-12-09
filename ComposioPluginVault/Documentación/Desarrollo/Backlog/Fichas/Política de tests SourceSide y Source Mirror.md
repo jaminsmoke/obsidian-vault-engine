@@ -41,7 +41,7 @@ cssclasses:
 > [!tip] Qué hicimos
 > Adoptar **SourceSide** + **SourceMirror** y hacerlo visible en la documentación de desarrollo:
 >
-> - **SourceSide:** test hermano, mismo nombre y carpeta que el módulo (`src/core/lib/errors.ts` → `src/core/lib/errors.test.ts`).
+> - **SourceSide:** test hermano, mismo nombre y carpeta que el módulo (`src/core/runtime/errors.ts` → `src/core/runtime/errors.test.ts`).
 > - **SourceMirror:** el test representa la versión actual del módulo; cualquier cambio de comportamiento actualiza su test en el mismo commit.
 > - **Fixtures:** junto al test que los usa o en el ancestro común (`src/modules/workspaces/workflows/fixtures/`), nunca en una carpeta raíz de tests.
 > - **Cobertura visible:** un inventario con cobertura directa, indirecta y huecos, para ver exactamente qué falta.

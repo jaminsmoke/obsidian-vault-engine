@@ -1,10 +1,10 @@
 import { Notice, type SettingDefinitionItem } from "obsidian";
-import { asText } from "../../core/payload";
-import { errorMessage } from "../../core/lib/errors";
+import { asText } from "../../core/data";
+import { errorMessage } from "../../core/runtime/errors";
 import { t } from "../../core/i18n";
-import { scopedKeySettingsHint } from "../../core/lib/scoped-key";
-import { encryptionBackend } from "../../core/lib/secure";
-import { validateBaseUrl } from "../../core/lib/settings-mapping";
+import { scopedKeySettingsHint } from "../../core/security/scoped-key";
+import { encryptionBackend } from "../../core/security/secure";
+import { validateBaseUrl } from "../../core/composio/settings";
 import type { ComposioSettingTab } from "./tab";
 import {
   decorateSettingIcons,

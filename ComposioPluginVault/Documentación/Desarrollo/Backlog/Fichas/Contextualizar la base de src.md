@@ -65,10 +65,10 @@ cssclasses:
 > - **`host/`** sustituye a `plugin/`: son servicios que necesitan la instancia del plugin.
 > - `ui/` y `modules/` se quedan igual.
 >
-> **Fase 2 (ficha aparte, si sigue haciendo falta)**
+> **Fase 2 (ejecutada en [[Documentación/Desarrollo/Backlog/Fichas/Separar core por dominio|P49]])**
 > - Partir `core/lib` por dominio: `core/security/`, `core/runtime/`, `core/data/` y lo de Composio junto al cliente.
 > - Partir `core/payload`: `execution`/`action-value` al lado de Composio; `path`/`collection`/`format`/`table` a `core/data`.
-> - Decidir si `api/` pasa a `core/composio/`.
+> - `api/` pasa a `core/composio/client.ts`.
 
 ## Inventario de movimientos (fase 1)
 

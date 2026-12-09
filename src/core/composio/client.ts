@@ -1,14 +1,14 @@
 import { requestUrl } from "obsidian";
 import { t } from "../i18n";
-import { explainComposioError, httpStatus } from "../lib/errors";
+import { explainComposioError, httpStatus } from "../runtime/errors";
 import {
   executionPolicy,
   isToolkitAllowed,
   policyFingerprint,
   type ExecutionPolicy,
-} from "../lib/execution-policy";
-import type { ExecutionLog, ExecutionOrigin } from "../lib/execution-log";
-import { validateBaseUrl } from "../lib/settings-mapping";
+} from "./execution-policy";
+import type { ExecutionLog, ExecutionOrigin } from "./execution-log";
+import { validateBaseUrl } from "./settings";
 
 /** Sube cuando cambia la forma de crear la sesión y hay que renovarla. */
 export const SESSION_VERSION = 4;

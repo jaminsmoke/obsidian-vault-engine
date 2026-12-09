@@ -66,4 +66,4 @@ El código se divide por familias en `src/modules/documents/frames/`: `values.ts
 
 ## Capas
 
-El **payload** de `execute` (path, colecciones, errores del sobre) vive en `src/core/payload/` y lo comparten marcos, workflows y panel. El fence `` ```composio `` no cambia. Seguimiento cerrado: [[Separar payload de tools y frames de documento]].
+El **payload** de `execute` (path, colecciones, errores del sobre) vive en `src/core/data/` y lo comparten marcos, workflows y panel. El fence `` ```composio `` no cambia. Seguimiento cerrado: [[Separar payload de tools y frames de documento]].

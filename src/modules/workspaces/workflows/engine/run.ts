@@ -1,7 +1,7 @@
-import { getByPath, resolveCollection } from "../../../../core/payload";
+import { getByPath, resolveCollection } from "../../../../core/data";
 import { t } from "../../../../core/i18n";
-import { errorMessage } from "../../../../core/lib/errors";
-import { MAX_WORKFLOW_ITEMS } from "../../../../core/lib/limits";
+import { errorMessage } from "../../../../core/runtime/errors";
+import { MAX_WORKFLOW_ITEMS } from "../../../../core/runtime/limits";
 import type { WorkflowGraph, WorkflowPort } from "../canvas/graph";
 import type { CallNode, PrintNode, ReturnNode, ToolNode } from "../nodes/types";
 import { resolveInputs } from "./inputs";

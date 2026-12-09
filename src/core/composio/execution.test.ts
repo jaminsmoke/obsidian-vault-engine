@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import type { ComposioExecutionResult } from "../api/composio";
+import type { ComposioExecutionResult } from "./client";
 import { withLocale } from "../i18n";
 import {
   executionErrorMessage,

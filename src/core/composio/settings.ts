@@ -1,6 +1,6 @@
-import { asText } from "../payload";
+import { asText } from "../data";
 import { t } from "../i18n";
-import { parseImageHosts, parseTrustedFolders } from "./safe-mode";
+import { parseImageHosts, parseTrustedFolders } from "../security/safe-mode";
 
 export type SettingsLike = {
   baseUrl: string;

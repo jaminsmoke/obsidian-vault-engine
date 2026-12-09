@@ -1,4 +1,4 @@
-import { posix } from "../../../core/lib/posix";
+import { posix } from "../../../core/data/posix";
 import {
   WORKSPACES_ROOT,
   enclosingFolder,

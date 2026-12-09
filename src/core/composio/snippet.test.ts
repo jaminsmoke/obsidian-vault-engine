@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { blockOptions, buildBlockSnippet, extractBlock, synthesizeBlock } from "./snippet";
-import type { ComposioTool } from "../api/composio";
+import type { ComposioTool } from "./client";
 import type { CatalogEntry } from "./catalog";
 
 const tool = (over: Partial<ComposioTool> = {}): ComposioTool =>

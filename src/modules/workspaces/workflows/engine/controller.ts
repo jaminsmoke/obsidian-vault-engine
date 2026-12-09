@@ -1,8 +1,8 @@
 import { parseYaml, type TextFileView } from "obsidian";
-import type { ComposioTool } from "../../../../core/api/composio";
-import { executionErrorMessage, isExecutionFailed } from "../../../../core/payload";
+import type { ComposioTool } from "../../../../core/composio/client";
+import { executionErrorMessage, isExecutionFailed } from "../../../../core/composio/execution";
 import { t } from "../../../../core/i18n";
-import { errorMessage } from "../../../../core/lib/errors";
+import { errorMessage } from "../../../../core/runtime/errors";
 import type ComposioToolsPlugin from "../../../../main";
 import {
   isWorkflowSourceExtension,

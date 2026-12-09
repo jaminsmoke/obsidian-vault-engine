@@ -3,19 +3,21 @@ import { YAML } from "bun";
 import { withLocale } from "../../../core/i18n";
 import { parseFrameConfig, parseInlineArgs } from "./helpers";
 import {
-  actionResultValue,
   asText,
   chartSeries,
-  executionErrorMessage,
   formOptions,
   formatScalar,
   getByPath,
-  isExecutionFailed,
   renderTemplate,
   safeHref,
   templateKeys,
   type ScalarOptions,
-} from "../../../core/payload";
+} from "../../../core/data";
+import {
+  executionErrorMessage,
+  isExecutionFailed,
+} from "../../../core/composio/execution";
+import { actionResultValue } from "../../../core/composio/action-value";
 
 const parse = (text: string): unknown => YAML.parse(text);
 

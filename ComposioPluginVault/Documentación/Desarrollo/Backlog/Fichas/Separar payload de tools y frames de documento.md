@@ -35,7 +35,7 @@ cssclasses:
 | --- | --- | --- |
 | Sobre HTTP/API | `ComposioExecutionResult` + `ComposioResultType` | Respuesta de `execute` |
 | Cuerpo útil | **payload** (`data`) | JSON de la tool; sin tipado de contenido por Composio |
-| Utilidades | `src/core/payload/` | path, colección, formato, tabla, errores de ejecución |
+| Utilidades | `src/core/data/` | path, colección, formato, tabla, errores de ejecución |
 | UI en notas | **document frames** (`src/modules/documents/frames/`; docs [[Marcos]]) | fence `composio` |
 | Fence YAML | `` ```composio `` | sin cambiar |
 | CSS | `composio-block-*` | selectores estables a propósito |
@@ -97,7 +97,7 @@ cssclasses:
 
 > [!example]- Inventario blocks (0b)
 >
-> ### Payload (movido a `src/core/payload/`)
+> ### Payload (movido a `src/core/data/`)
 > path, colección, formato escalar, columnas, tabla DOM, `isExecutionFailed` / `executionErrorMessage` / `executionPayload`, `actionResultValue`.
 >
 > ### Frame (`src/modules/documents/frames/`)
@@ -109,7 +109,7 @@ cssclasses:
 > [!example]- Extracción payload (1)
 >
 > ### Archivos
-> `src/core/payload/{index,execution,path,collection,format,column,table,action-value}.ts`
+> `src/core/data/{index,execution,path,collection,format,column,table,action-value}.ts`
 > Workflows, `lib/key-shape`, `lib/settings-mapping`, panel detail, settings → importan `payload/`.
 > `ComposioResultType` en `api/composio.ts`.
 

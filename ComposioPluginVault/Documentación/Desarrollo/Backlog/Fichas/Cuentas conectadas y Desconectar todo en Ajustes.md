@@ -22,7 +22,7 @@ cssclasses:
 > Las cuentas conectadas solo se ven en el panel. El `user_id` es un texto libre (`src/ui/settings.ts:363-427`) y cambiarlo crea una sesión nueva y deja de mostrar las cuentas del anterior. No hay una acción única para borrar clave, sesión y cachés.
 >
 > **Hoy en el código**
-> - `listConnectedAccounts` ya admite `projectWide` y pagina hasta 10 veces (`src/core/api/composio.ts:346-372`). La pestaña Conexiones del panel muestra las cuentas del `user_id` actual (`src/ui/panel.ts:974-1210`).
+> - `listConnectedAccounts` ya admite `projectWide` y pagina hasta 10 veces (`src/core/composio/client.ts:346-372`). La pestaña Conexiones del panel muestra las cuentas del `user_id` actual (`src/ui/panel.ts:974-1210`).
 > - `renderUserRow` pide un texto libre y avisa de que se creará una sesión nueva al cambiarlo (`src/ui/settings.ts:363-427`).
 > - Cada pieza de «Desconectar todo» existe por separado: borrar clave (`settings.ts:340-347`), borrar sesión (`settings.ts:208`, `composio.ts:382-384`), limpiar y vaciar cachés (`settings.ts:150-180`) y refrescar el contexto (`main.ts:736`).
 
@@ -92,7 +92,7 @@ cssclasses:
 > Sección «Cuentas conectadas» en Ajustes (lista del User ID actual, nombres ocultos, reconectar / enlace a Composio). Confirmación modal al cambiar User ID. «Desconectar todo» solo local (`disconnectAllLocal`). `groupAccountsByUser` + tests. Sin borrado remoto de cuentas.
 >
 > ### Archivos / commits / PR
-> `src/core/lib/user-ids.ts`, `src/ui/settings/accounts.ts`, `connection.ts`, `definitions.ts`, `plugin/disconnect-all.ts`, `ui/modals.ts` (`ConfirmMessageModal`).
+> `src/core/composio/user-ids.ts`, `src/ui/settings/accounts.ts`, `connection.ts`, `definitions.ts`, `plugin/disconnect-all.ts`, `ui/modals.ts` (`ConfirmMessageModal`).
 >
 > ### Decisiones y desviaciones
 > Solo borrado local (como proponía la ficha). User ID sigue con texto + picker (P13), no un `<select>`; la confirmación es el modal nuevo.

@@ -3,14 +3,14 @@ import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promi
 import { tmpdir } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
 import type { App, RequestUrlParam } from "obsidian";
-import type { ComposioSettings, ComposioTool } from "./composio";
+import type { ComposioSettings, ComposioTool } from "./client";
 import { withLocale } from "../i18n";
-import { buildCatalogIndex, isVerified, lookupEntry } from "../lib/catalog";
-import { buildBlockSnippet } from "../lib/snippet";
+import { buildCatalogIndex, isVerified, lookupEntry } from "./catalog";
+import { buildBlockSnippet } from "./snippet";
 
 const requestUrl = mock(async (_request: RequestUrlParam) => ({ status: 200, json: {} }));
 void mock.module("obsidian", () => ({ requestUrl }));
-const { ComposioClient } = await import("./composio");
+const { ComposioClient } = await import("./client");
 
 const roots: string[] = [];
 afterEach(async () => {

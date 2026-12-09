@@ -1,14 +1,14 @@
 import { Notice, Setting } from "obsidian";
 import { t } from "../../core/i18n";
-import { SCOPED_KEY_DOCS_URL } from "../../core/lib/scoped-key";
-import { errorMessage } from "../../core/lib/errors";
-import { encryptionBackend, encryptionBackendLabel } from "../../core/lib/secure";
+import { SCOPED_KEY_DOCS_URL } from "../../core/security/scoped-key";
+import { errorMessage } from "../../core/runtime/errors";
+import { encryptionBackend, encryptionBackendLabel } from "../../core/security/secure";
 import {
   buildSecurityRows,
   overallSecurityLevel,
   securityLevelClass,
-} from "../../core/lib/security-card";
-import { validateBaseUrl } from "../../core/lib/settings-mapping";
+} from "../../core/security/security-card";
+import { validateBaseUrl } from "../../core/composio/settings";
 import type { ComposioSettingTab } from "./tab";
 import { storeBadge } from "./helpers";
 

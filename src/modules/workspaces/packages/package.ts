@@ -1,6 +1,6 @@
 import type { Vault } from "obsidian";
-import { isRecord } from "../../../core/lib/guards";
-import { posix } from "../../../core/lib/posix";
+import { isRecord } from "../../../core/data/guards";
+import { posix } from "../../../core/data/posix";
 import {
   WORKSPACE_MANIFEST_NAME,
   WORKSPACES_ROOT,

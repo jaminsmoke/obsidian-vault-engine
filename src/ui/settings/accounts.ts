@@ -1,12 +1,12 @@
 import { Notice, Setting } from "obsidian";
 import { t } from "../../core/i18n";
-import { errorMessage } from "../../core/lib/errors";
-import { openInBrowser } from "../../core/lib/open-external";
-import { SCOPED_KEY_DASHBOARD_URL } from "../../core/lib/scoped-key";
+import { errorMessage } from "../../core/runtime/errors";
+import { openInBrowser } from "../../core/runtime/open-external";
+import { SCOPED_KEY_DASHBOARD_URL } from "../../core/security/scoped-key";
 import {
   groupAccountsByUser,
   type AccountSummary,
-} from "../../core/lib/user-ids";
+} from "../../core/composio/user-ids";
 import { ConfirmMessageModal } from "../modals";
 import type { ComposioSettingTab } from "./tab";
 

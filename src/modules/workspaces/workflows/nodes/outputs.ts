@@ -1,4 +1,4 @@
-import { isRecord } from "../../../../core/lib/guards";
+import { isRecord } from "../../../../core/data/guards";
 import { t } from "../../../../core/i18n";
 import type { ReturnNode } from "./types";
 

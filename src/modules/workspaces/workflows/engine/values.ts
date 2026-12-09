@@ -1,5 +1,5 @@
-import { isRecord } from "../../../../core/lib/guards";
-import { getByPath } from "../../../../core/payload";
+import { isRecord } from "../../../../core/data/guards";
+import { getByPath } from "../../../../core/data";
 import { t } from "../../../../core/i18n";
 import { inputName } from "../nodes/inputs";
 import type { IfNode, PrintNode } from "../nodes/types";

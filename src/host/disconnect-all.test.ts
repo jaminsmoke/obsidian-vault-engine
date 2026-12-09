@@ -1,5 +1,5 @@
 import { describe, expect, mock, test } from "bun:test";
-import { DEFAULT_SETTINGS } from "../core/lib/default-settings";
+import { DEFAULT_SETTINGS } from "../core/composio/default-settings";
 import type ComposioToolsPlugin from "../main";
 import { disconnectAllLocal } from "./disconnect-all";
 

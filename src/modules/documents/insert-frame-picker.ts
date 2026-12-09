@@ -1,10 +1,10 @@
 import { Notice } from "obsidian";
-import type { ComposioConnectedAccount, ComposioTool } from "../../core/api/composio";
+import type { ComposioConnectedAccount, ComposioTool } from "../../core/composio/client";
 import { t } from "../../core/i18n";
-import { buildCatalogIndex, lookupEntry } from "../../core/lib/catalog";
-import { errorMessage } from "../../core/lib/errors";
+import { buildCatalogIndex, lookupEntry } from "../../core/composio/catalog";
+import { errorMessage } from "../../core/runtime/errors";
 import { insertFrameIntoNote } from "./insert-frame";
-import { blockOptions } from "../../core/lib/snippet";
+import { blockOptions } from "../../core/composio/snippet";
 import type ComposioToolsPlugin from "../../main";
 import { WorkflowPicker, type WorkflowChoice } from "../workspaces/workflows/ui/picker";
 

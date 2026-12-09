@@ -6,7 +6,7 @@ import {
   readControlValue,
   validateBaseUrl,
   type SettingsLike,
-} from "./settings-mapping";
+} from "./settings";
 
 const baseSettings = (): SettingsLike => ({
   baseUrl: "https://backend.composio.dev/api/v3.1",

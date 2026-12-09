@@ -72,7 +72,7 @@ cssclasses:
 > Organization API key retirada por completo; limpieza al cargar; solo Project API key en Ajustes.
 >
 > ### Archivos / commits / PR
-> `src/core/api/composio.ts`, `src/main.ts`, `src/ui/settings.ts`, `src/core/lib/settings-mapping.ts`, `src/core/lib/secrets.ts`, `src/core/lib/key-shape.ts`, tests, README, Seguridad, release-notes.
+> `src/core/composio/client.ts`, `src/main.ts`, `src/ui/settings.ts`, `src/core/composio/settings.ts`, `src/core/security/secrets.ts`, `src/core/security/key-shape.ts`, tests, README, Seguridad, release-notes.
 >
 > ### Decisiones y desviaciones
 > Paso 0 no ejecutado (no había org key en el entorno); Option A por recomendación de la ficha.

@@ -1,5 +1,5 @@
 import { t } from "../i18n";
-import { missingPermissionFromDetail } from "./scoped-key";
+import { missingPermissionFromDetail } from "../security/scoped-key";
 
 export function errorMessage(error: unknown): string {
   if (error instanceof Error) return error.message;

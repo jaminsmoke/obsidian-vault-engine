@@ -1,29 +1,29 @@
 import { getLanguage, MarkdownView, Notice, Plugin, WorkspaceLeaf } from "obsidian";
-import { ComposioClient } from "./core/api/composio";
+import { ComposioClient } from "./core/composio/client";
 import type {
   ComposioConnectedAccount,
   ComposioExecutionResult,
   ComposioSettings,
   ComposioTool,
   ComposioToolkitStatus,
-} from "./core/api/composio";
+} from "./core/composio/client";
 import { createComposioFrame } from "./modules/documents/frames/factory";
 import { setLanguageProvider, t } from "./core/i18n";
 import { createInlineEditorExtension } from "./modules/documents/frames/inline-editor";
 import { ConnectModal } from "./ui/modals";
 import { OnboardingModal } from "./ui/onboarding";
 import { ExecutionLogModal } from "./ui/execution-log-modal";
-import { ExecutionLog } from "./core/lib/execution-log";
+import { ExecutionLog } from "./core/composio/execution-log";
 import { isDocumentBarTarget } from "./modules/documents/document-bar-target";
-import { errorMessage } from "./core/lib/errors";
+import { errorMessage } from "./core/runtime/errors";
 import {
   CONNECTION_POLL_INTERVAL_MS,
   CONNECTION_WAIT_TIMEOUT_MS,
   MEMORY_CACHE_TTL_MS,
-} from "./core/lib/limits";
-import { isComposioLink, openInBrowser } from "./core/lib/open-external";
-import { getAppSecretStore, type SecretStore } from "./core/lib/secrets";
-import { sleep } from "./core/lib/timing";
+} from "./core/runtime/limits";
+import { isComposioLink, openInBrowser } from "./core/runtime/open-external";
+import { getAppSecretStore, type SecretStore } from "./core/security/secrets";
+import { sleep } from "./core/runtime/timing";
 import {
   clearCaches,
   getCacheInfo,

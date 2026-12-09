@@ -1,4 +1,4 @@
-import type { ComposioTool } from "../api/composio";
+import type { ComposioTool } from "./client";
 
 /** Orden de presentación de los grupos funcionales; «Otras» siempre al final. */
 export const FUNCTIONAL_GROUP_ORDER = [

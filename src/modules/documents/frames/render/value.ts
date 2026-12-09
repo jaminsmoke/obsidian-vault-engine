@@ -1,4 +1,4 @@
-import type { ComposioExecutionResult, ComposioTool } from "../../../../core/api/composio";
+import type { ComposioExecutionResult, ComposioTool } from "../../../../core/composio/client";
 import { t } from "../../../../core/i18n";
 import { asText, formatScalar, getByPath, renderTemplate, safeHref } from "../helpers";
 import { executionErrorMessage, isExecutionFailed } from "../types";

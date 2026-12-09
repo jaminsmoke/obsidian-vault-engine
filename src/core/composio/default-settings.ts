@@ -1,4 +1,4 @@
-import type { ComposioSettings } from "../api/composio";
+import type { ComposioSettings } from "./client";
 
 export const DEFAULT_SETTINGS: ComposioSettings = {
   baseUrl: "https://backend.composio.dev/api/v3.1",

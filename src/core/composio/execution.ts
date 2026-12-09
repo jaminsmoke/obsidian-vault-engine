@@ -1,6 +1,6 @@
-import type { ComposioExecutionResult } from "../api/composio";
+import type { ComposioExecutionResult } from "./client";
 import { t } from "../i18n";
-import { isRecord } from "../lib/guards";
+import { isRecord } from "../data/guards";
 
 /**
  * True si la ejecución no debe tratarse como éxito.

@@ -1,5 +1,5 @@
 import { describe, expect, mock, test } from "bun:test";
-import type { ComposioExecutionResult, ComposioTool } from "../../../../core/api/composio";
+import type { ComposioExecutionResult, ComposioTool } from "../../../../core/composio/client";
 import type { BaseComposioFrame } from "../base";
 import { renderCollection } from "./collection";
 

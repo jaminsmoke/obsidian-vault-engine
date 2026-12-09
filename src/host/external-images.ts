@@ -3,7 +3,7 @@ import {
   canLoadExternalImage,
   imageHostFromUrl,
   parseImageHosts,
-} from "../core/lib/safe-mode";
+} from "../core/security/safe-mode";
 import type ComposioToolsPlugin from "../main";
 
 /** Añade un host a la lista blanca de imágenes externas. */

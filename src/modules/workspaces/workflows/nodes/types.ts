@@ -1,4 +1,4 @@
-import type { ComposioColumn } from "../../../../core/payload";
+import type { ComposioColumn } from "../../../../core/data";
 
 type NamedNode = { id: string; label?: string };
 

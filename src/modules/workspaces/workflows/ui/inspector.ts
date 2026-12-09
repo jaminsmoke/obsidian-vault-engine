@@ -1,8 +1,8 @@
 import { ItemView, Notice, parseYaml, type WorkspaceLeaf } from "obsidian";
-import { asText } from "../../../../core/payload";
+import { asText } from "../../../../core/data";
 import { t } from "../../../../core/i18n";
-import { errorMessage } from "../../../../core/lib/errors";
-import { prettyJson } from "../../../../core/lib/json";
+import { errorMessage } from "../../../../core/runtime/errors";
+import { prettyJson } from "../../../../core/data/json";
 import type ComposioToolsPlugin from "../../../../main";
 import { updateCanvasNode } from "../canvas/edit";
 import {

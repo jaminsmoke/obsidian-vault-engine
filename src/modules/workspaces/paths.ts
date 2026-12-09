@@ -1,4 +1,4 @@
-import { posix } from "../../core/lib/posix";
+import { posix } from "../../core/data/posix";
 
 /** Carpeta raíz de workspaces en el vault. */
 export const WORKSPACES_ROOT = "Workspaces";

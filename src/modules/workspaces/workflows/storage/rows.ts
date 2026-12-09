@@ -1,6 +1,6 @@
-import { isRecord } from "../../../../core/lib/guards";
-import { MAX_BASE_ROWS } from "../../../../core/lib/limits";
-import { getByPath } from "../../../../core/payload";
+import { isRecord } from "../../../../core/data/guards";
+import { MAX_BASE_ROWS } from "../../../../core/runtime/limits";
+import { getByPath } from "../../../../core/data";
 import { t } from "../../../../core/i18n";
 import type { WorkflowResult } from "../engine/run";
 

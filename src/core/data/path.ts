@@ -1,4 +1,4 @@
-import { isRecord } from "../lib/guards";
+import { isRecord } from "./guards";
 
 export function getByPath(value: unknown, path?: string): unknown {
   if (!path) return value;

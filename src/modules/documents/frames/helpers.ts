@@ -1,10 +1,9 @@
-import { isRecord } from "../../../core/lib/guards";
+import { isRecord } from "../../../core/data/guards";
 
 export { isRecord };
 
-/** Reexport de la capa payload (compat temporal para imports locales de frames). */
+/** Reexport de la capa de datos (compat temporal para imports locales de frames). */
 export {
-  actionResultValue,
   asText,
   chartSeries,
   formOptions,
@@ -20,7 +19,9 @@ export {
   type CollectionPick,
   type FormOption,
   type ScalarOptions,
-} from "../../../core/payload";
+} from "../../../core/data";
+
+export { actionResultValue } from "../../../core/composio/action-value";
 
 /** Convierte el YAML del marco en configuración; cualquier error devuelve un objeto vacío. */
 export function parseFrameConfig<T extends object>(

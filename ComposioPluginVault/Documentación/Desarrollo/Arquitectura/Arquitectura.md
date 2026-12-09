@@ -15,9 +15,10 @@ tags:
 src/
   main.ts                 # ciclo de vida del plugin; entrada pública
   core/                   # base compartida por módulos y UI
-    api/                  # cliente REST de Composio
-    payload/              # sobre de execute, path, colecciones y formato
-    lib/                  # utilidades compartidas
+    composio/             # cliente, catálogo, tools, ejecución y ajustes
+    data/                 # path, colección, formato, tabla, guards, json, posix
+    security/             # cifrado, secretos, claves y modo seguro
+    runtime/              # caché, límites, tiempos, errores, vault y release notes
     i18n/                 # es.ts, en.ts y t()
   host/                   # servicios del ciclo de vida del plugin
   modules/                # capacidades de producto
@@ -38,10 +39,10 @@ La descripción de cada punto de entrada y el patrón `this: Host` viven en [[Do
 
 ## Dependencias
 
-- `core/lib/` y `core/payload/` son la base y no importan `obsidian`; así sus tests corren con `bun test` sin bóveda.
-- `modules/documents/` consume `core/payload/`, `core/lib/` y `core/i18n/`. No debe depender de `modules/workspaces/`.
-- `modules/workspaces/` consume `core/payload/`, `core/lib/` y sus propios módulos. Dentro, `families/` y `packages/` describen el paquete del vault; `workflows/` y `workpages/` son el runtime y los artefactos. No debe depender de `ui/` ni de `host/`.
-- `ui/` y `host/` son la capa de Obsidian: pueden usar `obsidian`, `main.ts` y los servicios del plugin. La lógica pura que aparezca ahí se extrae a `core/lib/`, `core/payload/` o al módulo de dominio correspondiente.
+- `core/` es la base compartida. `data` y `composio` no dependen de módulos; solo los adaptadores (`composio/client`, `security/secrets`, `runtime/vault-path`) importan `obsidian`.
+- `modules/documents/` consume `core/composio/`, `core/data/`, `core/security/`, `core/runtime/` y `core/i18n/`. No debe depender de `modules/workspaces/`.
+- `modules/workspaces/` consume la misma base y sus propios módulos. Dentro, `families/` y `packages/` describen el paquete del vault; `workflows/` y `workpages/` son el runtime y los artefactos. No debe depender de `ui/` ni de `host/`.
+- `ui/` y `host/` son la capa de Obsidian: pueden usar `obsidian`, `main.ts` y los servicios del plugin. La lógica pura que aparezca ahí se extrae a `core/` o al módulo de dominio correspondiente.
 - `core/i18n/` no importa capas de producto; recibe el idioma de Obsidian desde `main.ts`.
 - `main.ts` compone todo. Si crece, se extrae a `host/` con el patrón `this: Host`.
 
@@ -49,11 +50,12 @@ La descripción de cada punto de entrada y el patrón `this: Host` viven en [[Do
 
 | Necesidad | Carpeta |
 | --- | --- |
-| Llamada HTTP o normalización de la API | `core/api/` |
-| Sobre de `execute`, path, colecciones, tablas | `core/payload/` |
+| Cliente HTTP, catálogo, tools y ejecución | `core/composio/` |
+| Path, colecciones, formato y tablas | `core/data/` |
+| Cifrado, secretos, claves y modo seguro | `core/security/` |
+| Caché, límites, tiempos, errores y vault | `core/runtime/` |
 | Tipo de marco de documento y su render | `modules/documents/frames/` |
 | Barra, inserción y render inline de documentos | `modules/documents/` |
-| Utilidad sin dependencia de Obsidian | `core/lib/` |
 | Lógica del ciclo de vida del plugin | `host/` |
 | Vista, ajustes y modales | `ui/` |
 | Familia de workspaces | `modules/workspaces/families/` |

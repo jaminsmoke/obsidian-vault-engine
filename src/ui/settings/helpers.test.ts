@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { t, withLocale } from "../../core/i18n";
-import { encryptionBackendLabel } from "../../core/lib/secure";
+import { encryptionBackendLabel } from "../../core/security/secure";
 import { formatBytes, storeBadge, storeHintText } from "./helpers";
 
 describe("formatBytes", () => {

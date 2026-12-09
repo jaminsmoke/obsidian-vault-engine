@@ -1,4 +1,4 @@
-import type { ComposioTool, JsonSchemaProperty } from "../api/composio";
+import type { ComposioTool, JsonSchemaProperty } from "./client";
 import { isWriteTool } from "./tool-kind";
 import type { CatalogEntry } from "./catalog";
 

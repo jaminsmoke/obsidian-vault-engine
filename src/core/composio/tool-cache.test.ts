@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import type { ComposioTool } from "../api/composio";
+import type { ComposioTool } from "./client";
 import { TOOL_CACHE_SHAPE, compactTool } from "./tool-cache";
 
 const tool = {

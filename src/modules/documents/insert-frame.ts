@@ -1,8 +1,8 @@
 import { MarkdownView, Notice, TFile, type App } from "obsidian";
-import type { ComposioTool } from "../../core/api/composio";
+import type { ComposioTool } from "../../core/composio/client";
 import { t } from "../../core/i18n";
-import { type CatalogEntry } from "../../core/lib/catalog";
-import { blockOptions, buildBlockSnippet } from "../../core/lib/snippet";
+import { type CatalogEntry } from "../../core/composio/catalog";
+import { blockOptions, buildBlockSnippet } from "../../core/composio/snippet";
 
 export type InsertFrameArgs = {
   app: App;

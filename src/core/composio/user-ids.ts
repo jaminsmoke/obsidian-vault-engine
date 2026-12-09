@@ -1,4 +1,4 @@
-import type { ComposioConnectedAccount } from "../api/composio";
+import type { ComposioConnectedAccount } from "./client";
 
 export type UserIdGroup = {
   userId: string;

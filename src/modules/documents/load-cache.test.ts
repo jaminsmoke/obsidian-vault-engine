@@ -1,5 +1,5 @@
 import { describe, expect, mock, test } from "bun:test";
-import type { ComposioExecutionResult, ComposioTool } from "../../core/api/composio";
+import type { ComposioExecutionResult, ComposioTool } from "../../core/composio/client";
 import { loadCachedResult } from "./load-cache";
 
 const tool: ComposioTool = {

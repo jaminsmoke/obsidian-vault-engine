@@ -1,6 +1,6 @@
-import type { ComposioExecutionResult, ComposioTool } from "../../../../core/api/composio";
+import type { ComposioExecutionResult, ComposioTool } from "../../../../core/composio/client";
 import { t } from "../../../../core/i18n";
-import { clamp } from "../../../../core/lib/limits";
+import { clamp } from "../../../../core/runtime/limits";
 import { resolveCollection } from "../helpers";
 import { appendDataTable } from "../table";
 import { executionErrorMessage, isExecutionFailed } from "../types";

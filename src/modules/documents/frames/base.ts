@@ -3,11 +3,11 @@ import {
   MarkdownRenderChild,
   parseYaml,
 } from "obsidian";
-import type { ComposioTool } from "../../../core/api/composio";
+import type { ComposioTool } from "../../../core/composio/client";
 import { t } from "../../../core/i18n";
 import { parseFrameConfig } from "./helpers";
 import type { ComposioFrameConfig } from "./types";
-import { isTrustedNotePath } from "../../../core/lib/safe-mode";
+import { isTrustedNotePath } from "../../../core/security/safe-mode";
 import type ComposioToolsPlugin from "../../../main";
 import {
   bindDynamicOptions,
