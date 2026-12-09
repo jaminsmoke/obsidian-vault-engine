@@ -795,6 +795,8 @@ export const en = {
   "wfe.dataviewUnsupported": "The dataview node only supports LIST, TABLE and TASK (result: {type}).",
   "wfe.dataviewBadResult": "Dataview returned a result that cannot be read.",
   "wfe.templaterNoConsent": "Templater is not authorized. Enable it in Settings → Integrations.",
+  "wfe.templaterManual": "Click Run to execute this workflow with Templater.",
+  "wfe.pageOpenDenied": "This workflow cannot run automatically from this work page.",
   "wfe.templaterMissing": "Templater is not installed or enabled.",
   "wfe.templaterTemplateMissing": "Missing template in {id}.",
   "wfe.templaterNoTemplate": "Template {template} not found.",

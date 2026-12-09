@@ -9,6 +9,7 @@ import { t } from "../../../core/i18n";
 import { errorMessage } from "../../../core/runtime/errors";
 import type ComposioToolsPlugin from "../../../main";
 import { WorkflowCard } from "../workflows/ui/card/card";
+import { registerWorkpageOpening } from "./open-context";
 import {
   detectWorkpageKind,
   parseWorkpageDocument,
@@ -105,6 +106,11 @@ export class WorkpageView extends TextFileView {
   private async render(): Promise<void> {
     if (!this.rootEl) return;
     const token = ++this.renderToken;
+    const path = this.file?.path;
+    if (path) registerWorkpageOpening(this.rootEl, {
+      path,
+      isCurrent: () => this.rootEl !== null && this.renderToken === token && this.file?.path === path,
+    });
     this.clearCards();
     this.rootEl.empty();
 

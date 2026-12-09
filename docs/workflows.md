@@ -38,7 +38,7 @@ event: page-open
 workflow: mi.workflow
 ```
 
-`page-open` se ejecuta **una vez por apertura de la work page** que lo referencia, no en cada re-render. Si cierras y reabres la página, vuelve a ejecutarse. Si ya hay una ejecución activa, no se lanza otra; si falla, no reintenta en bucle y queda el botón manual. Solo usa tools de lectura, como cualquier workflow.
+`page-open` se ejecuta **una vez por apertura de la work page** que lo referencia. Con Modo seguro activo, tanto la work page como los workflows que ejecuta deben estar en carpetas de confianza. Los bloques de una nota Markdown normal se ejecutan con el botón **Ejecutar**. La apertura automática puede usar tools de lectura, consultar Dataview y publicar las filas de una Base según las reglas normales de publicación. Para un paso de Templater, pulsa **Ejecutar**. El requisito se aplica también si el paso está en un workflow llamado.
 
 El subtipo `custom` se lanza por nombre desde el comando **Lanzar evento Composio** o desde la API:
 

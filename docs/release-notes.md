@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.6.3
+
+- **Modo seguro para `page-open` (P77).** La ejecución automática se limita a work pages. Con Modo seguro, la página y los workflows que ejecuta deben estar en carpetas de confianza. Los pasos de Templater requieren ejecutar el workflow desde el botón.
+
 ## 0.6.2
 
 - **Eventos custom y comando de disparo (P75).** Un evento `custom` declara un `name` único y se lanza desde **Lanzar evento Composio**, con formulario de `inputs` (texto, número, booleano/opciones). También se puede invocar con `plugin.triggerEvent(name, params)`; tras ejecutar se emite `composio:event`. Un nombre duplicado o un evento sin `workflow` no entra en el registro.

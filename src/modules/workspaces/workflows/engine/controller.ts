@@ -19,6 +19,8 @@ import { createNoteFromTemplate } from "../../../../integrations/templater";
 import { enterCall, type CallFrame } from "./calls";
 import type { WorkflowInput } from "../nodes/types";
 import { PageOpenGuard } from "./page-open";
+import { allowsPageOpen, assertExplicitTemplateRun } from "./trigger-policy";
+import type { WorkpageOpening } from "../../workpages/open-context";
 import { runKey, usesOnlyDefaults } from "./inputs";
 import {
   requestLimit, runWorkflow, type CallOutcome, type RequestBudget, type WorkflowNodeState, type WorkflowResult,
@@ -31,11 +33,13 @@ type RunOptions = {
   publish?: boolean;
   /** Nota desde la que se lanza; Dataview la usa como `this` y para rutas relativas. */
   origin?: string;
+  opening?: WorkpageOpening;
 };
 
 type Execution = {
   path: string;
   origin: string;
+  opening?: WorkpageOpening;
   assertScope: () => void;
   budget: RequestBudget;
   stack: CallFrame[];
@@ -146,6 +150,7 @@ export class WorkflowController {
     const execution: Execution = {
       path,
       origin: options.origin ?? path,
+      opening: options.opening,
       assertScope,
       budget: { used: 0, max: requestLimit },
       stack: [],
@@ -159,6 +164,10 @@ export class WorkflowController {
       const graph = await this.readGraph(path, options.view);
       const event = graph.nodes.get(eventId);
       if (event?.type !== "event") throw new Error(t("wfe.noEventNode", { id: eventId }));
+      if (options.opening && (event.event !== "page-open"
+        || !allowsPageOpen(options.opening, path, this.plugin.settings))) {
+        throw new Error(t("wfe.pageOpenDenied"));
+      }
       execution.stack = [{ key: `${path}#${eventId}`, name: event.workflow ?? path }];
       const results = await this.runGraph(graph, eventId, options.params, execution);
       assertScope();
@@ -236,6 +245,7 @@ export class WorkflowController {
       },
       templater: async (node, item, inputs) => {
         execution.assertScope();
+        assertExplicitTemplateRun(execution.opening);
         return createNoteFromTemplate(this.plugin.app, this.plugin.settings, {
           template: node.template,
           folder: node.folder,
@@ -255,6 +265,9 @@ export class WorkflowController {
     const target = await locateWorkflow(
       this.plugin.app.vault, workflow, undefined, canUseWorkspaces(this.plugin.settings),
     );
+    if (execution.opening && !allowsPageOpen(execution.opening, target.path, this.plugin.settings)) {
+      throw new Error(t("wfe.pageOpenDenied"));
+    }
     const stack = enterCall(execution.stack, { key: `${target.path}#${target.event}`, name: workflow });
     const graph = await this.readGraph(target.path);
     execution.assertScope();

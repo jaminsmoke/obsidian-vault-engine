@@ -799,6 +799,8 @@ export const es: Record<MessageKey, string> = {
   "wfe.dataviewUnsupported": "El nodo dataview solo admite LIST, TABLE y TASK (resultado: {type}).",
   "wfe.dataviewBadResult": "Dataview devolvió un resultado que no se puede leer.",
   "wfe.templaterNoConsent": "Templater no está autorizado. Actívalo en Ajustes → Integraciones.",
+  "wfe.templaterManual": "Pulsa Ejecutar para lanzar este workflow con Templater.",
+  "wfe.pageOpenDenied": "Este workflow no puede ejecutarse automáticamente desde esta work page.",
   "wfe.templaterMissing": "Templater no está instalado o habilitado.",
   "wfe.templaterTemplateMissing": "Falta template en {id}.",
   "wfe.templaterNoTemplate": "No se encontró la plantilla {template}.",

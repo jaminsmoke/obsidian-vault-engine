@@ -10,6 +10,8 @@ import { describeNodeState, nodeDetail, renderNodeHeading, renderNodePorts } fro
 import { parseCard, type Panel } from "../inspector/config";
 import { WorkflowOutput } from "./output";
 import { WorkflowBaseEmbed } from "./base-embed";
+import { workpageOpeningFor } from "../../../workpages/open-context";
+import { allowsPageOpen } from "../../engine/trigger-policy";
 
 export class WorkflowCard extends MarkdownRenderChild {
   private config?: WorkflowNode | Panel;
@@ -60,6 +62,7 @@ export class WorkflowCard extends MarkdownRenderChild {
 
   private async resolvePanel(panel: Panel, execute: boolean, auto = false): Promise<void> {
     if (this.locating) return;
+    const opening = auto ? workpageOpeningFor(this.containerEl, this.ctx.sourcePath) : undefined;
     this.locating = true;
     this.panelError = undefined;
     this.render();
@@ -70,13 +73,14 @@ export class WorkflowCard extends MarkdownRenderChild {
         if (panel.canvas && event) this.panelTarget = { path: panel.canvas, event, kind: "manual" };
       }
       let shouldRun = execute;
-      if (!shouldRun && auto && this.panelTarget?.kind === "page-open") {
+      if (!shouldRun && opening && this.panelTarget?.kind === "page-open"
+        && allowsPageOpen(opening, this.panelTarget.path, this.plugin.settings)) {
         const key = `${this.ctx.sourcePath}#${this.panelTarget.path}#${this.panelTarget.event}`;
         shouldRun = this.plugin.workflows.claimPageOpen(key);
       }
       if (shouldRun && this.panelTarget) {
         await this.plugin.workflows.run(this.panelTarget.path, this.panelTarget.event, {
-          params: panel.with, publish: panel.publish, origin: this.ctx.sourcePath,
+          params: panel.with, publish: panel.publish, origin: this.ctx.sourcePath, opening,
         });
       }
     } catch (error) {

@@ -64,7 +64,8 @@ Los permisos se eligen al crear la clave y no se pueden editar después. Si falt
 - Las carpetas de confianza solo se configuran en Ajustes (rutas desde la raíz del vault); el YAML de una nota no puede ampliarlas.
 - Las instalaciones nuevas activan el modo seguro; al actualizar un vault existente se deja desactivado para no romper paneles actuales.
 - Con el modo seguro, `format: image` no carga hosts externos hasta permitirlos en Ajustes o desde el marcador del bloque.
-- Los paneles `composio-workflow` siguen siendo solo manuales (botón Ejecutar).
+- Los paneles `composio-workflow` de notas normales usan el botón **Ejecutar**. `page-open` se activa en una work page abierta y, con Modo seguro, exige que la página y todos los workflows alcanzados estén en carpetas de confianza.
+- `page-open` puede publicar las filas de una Base del paquete. Templater requiere pulsar **Ejecutar**, incluso a través de un nodo `call`.
 
 ## Registro de ejecuciones
 
