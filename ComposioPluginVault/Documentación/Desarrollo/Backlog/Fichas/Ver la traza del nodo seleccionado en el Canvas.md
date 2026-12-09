@@ -65,6 +65,7 @@ cssclasses:
 > - `src/modules/workspaces/workflows/canvas/native.ts`, `canvas/edit.ts`.
 > - `src/modules/workspaces/workflows/ui/inspector/inspector.ts`.
 > - [[Inspeccionar nodos y ejecuciones]], [[Editar los demás nodos desde el inspector]].
+> - Esta ficha cubre también el cambio automático del inspector al seleccionar otro nodo, junto con [[Abrir el inspector al abrir un workflow]] (P101).
 
 ## Implementación
 
