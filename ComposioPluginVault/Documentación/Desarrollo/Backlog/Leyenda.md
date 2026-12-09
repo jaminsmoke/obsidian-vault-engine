@@ -12,6 +12,10 @@ Guía rápida de los colores, emojis y callouts que usan las fichas. Los valores
 > - Se filtra, agrupa y ordena por los valores planos (`estado`, `prioridad`, ...). Las columnas de chips son solo visuales.
 > - Para mover una tarjeta de columna basta con arrastrarla en el Kanban: cambia `estado`.
 
+## Categoría UX/UI
+
+Usa `categoria: UX/UI` para fallos y mejoras de presentación, interacción, navegación o accesibilidad. Conserva el `area` de la ficha para identificar la pantalla o el módulo afectado. La vista **UX/UI** de [[Backlog.base|Backlog]] reúne estas fichas y las ordena por prioridad.
+
 ## Chips de las vistas
 
 | Campo | Valor | Chip |

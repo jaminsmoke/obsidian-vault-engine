@@ -3,16 +3,29 @@ import { asText } from "../../../../../core/data";
 import { t } from "../../../../../core/i18n";
 import type { WorkflowNodeState } from "../../engine/run";
 import { nodeFamilies, nodeLibrary } from "../../nodes/library";
-import type { WorkflowNode } from "../../nodes/types";
+import type { EventKind, WorkflowNode } from "../../nodes/types";
+
+const eventIcons = { manual: "zap", "page-open": "file-clock", custom: "radio" } as const;
+
+function eventLabel(kind: EventKind): string {
+  if (kind === "page-open") return t("wf.event.pageOpen");
+  return kind === "custom" ? t("wf.event.custom") : t("wf.event.manual");
+}
 
 export function renderNodeHeading(root: HTMLElement, node: WorkflowNode): void {
   const definition = nodeLibrary[node.type];
   const header = root.createDiv({ cls: "composio-workflow-node-heading" });
   const icon = header.createSpan({ cls: "composio-workflow-icon", attr: { "aria-hidden": "true" } });
-  setIcon(icon, definition.icon);
+  const event = node.type === "event" ? node : undefined;
+  setIcon(icon, event ? eventIcons[event.event] : definition.icon);
   const title = header.createDiv();
-  title.createDiv({ cls: "composio-workflow-family", text: nodeFamilies[definition.family].label });
-  title.createEl("h3", { text: node.label ?? definition.title });
+  const family = nodeFamilies[definition.family].label;
+  const trigger = event && eventLabel(event.event);
+  const heading = node.label ?? event?.name ?? trigger ?? definition.title;
+  title.createDiv({ cls: "composio-workflow-family", text: trigger && heading !== trigger ? `${family} · ${trigger}` : family });
+  title.createEl("h3", { text: heading });
+  const detail = event?.legacyStart ? t("wf.event.legacy") : event?.name;
+  if (detail && detail !== heading) title.createDiv({ cls: "composio-workflow-detail", text: detail });
 }
 
 export function renderNodePorts(root: HTMLElement, node: WorkflowNode): void {

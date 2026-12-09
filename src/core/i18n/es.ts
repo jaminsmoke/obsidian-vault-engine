@@ -587,7 +587,7 @@ export const es: Record<MessageKey, string> = {
   "wf.family.output": "Resultado",
   "wf.node.start.title": "Inicio manual",
   "wf.node.start.help": "Dispara el workflow con un botón.",
-  "wf.node.event.title": "Evento manual",
+  "wf.node.event.title": "Evento",
   "wf.node.event.help": "Dispara el workflow con un botón.",
   "wf.event.legacy": "Formato antiguo (start)",
   "wf.event.manual": "Manual",

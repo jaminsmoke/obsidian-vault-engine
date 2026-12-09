@@ -2,6 +2,7 @@
 estado: Por hacer
 prioridad:
 area:
+categoria:
 tipo:
 esfuerzo:
 orden:

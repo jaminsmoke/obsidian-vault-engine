@@ -583,7 +583,7 @@ export const en = {
   "wf.family.output": "Result",
   "wf.node.start.title": "Manual start",
   "wf.node.start.help": "Triggers the workflow with a button.",
-  "wf.node.event.title": "Manual event",
+  "wf.node.event.title": "Event",
   "wf.node.event.help": "Triggers the workflow with a button.",
   "wf.event.legacy": "Legacy format (start)",
   "wf.event.manual": "Manual",
