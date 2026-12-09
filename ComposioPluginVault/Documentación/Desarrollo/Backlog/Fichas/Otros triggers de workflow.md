@@ -40,6 +40,7 @@ cssclasses:
 >   - `schedule`: hora concreta; solo con Obsidian abierto.
 > - Reutilizar el registro de eventos y el guard de ejecución de P72–P75.
 > - Cada trigger debe declarar su política de repetición y si puede ejecutar sin clic.
+> - Cada disparador aprobado debe declarar su nombre visible, icono, configuración inicial, datos que aporta y cómo se verá junto a los disparadores existentes. Usar [[Distinguir los disparadores en el editor de workflows|P109]] como referencia visual.
 
 ## Criterios de aceptación
 
