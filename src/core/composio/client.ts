@@ -63,6 +63,12 @@ export interface ComposioSettings {
   onboardingDone: boolean;
   /** El usuario saltó el asistente; no se vuelve a abrir solo. */
   onboardingSkipped: boolean;
+  /** Ya se mostró el consentimiento de plugins recomendados. */
+  pluginsPrompted: boolean;
+  /** Plugins recomendados que el usuario rechazó explícitamente. */
+  pluginsSkipped: string[];
+  /** Opt-in por integración; sin `true`, no se usa el plugin aunque esté habilitado. */
+  integrations: Record<string, boolean>;
 }
 
 /**

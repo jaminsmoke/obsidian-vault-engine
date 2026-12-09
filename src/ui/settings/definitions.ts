@@ -1,4 +1,4 @@
-import { Notice, type SettingDefinitionItem } from "obsidian";
+import { Notice, type Setting, type SettingDefinitionItem } from "obsidian";
 import { asText } from "../../core/data";
 import { errorMessage } from "../../core/runtime/errors";
 import { t } from "../../core/i18n";
@@ -13,6 +13,19 @@ import {
   syncGroupCollapsedClasses,
 } from "./appearance";
 import { formatBytes, keyDesc, storeHintText } from "./helpers";
+import {
+  RECOMMENDED_PLUGINS,
+  pluginSettingsUri,
+  pluginState,
+  type PluginState,
+} from "../../integrations/plugins";
+import { RecommendedPluginsModal } from "../recommended-plugins";
+
+function integrationStatus(state: PluginState): string {
+  if (state === "enabled") return t("integrations.statusEnabled");
+  if (state === "disabled") return t("integrations.statusDisabled");
+  return t("integrations.statusMissing");
+}
 
 export function getSettingDefinitions(this: ComposioSettingTab): SettingDefinitionItem[] {
   const settings = this.plugin.settings;
@@ -215,6 +228,55 @@ export function getSettingDefinitions(this: ComposioSettingTab): SettingDefiniti
                 new Notice(t("settings.catalogCacheCleared"));
                 await refreshDesc();
                 button.setDisabled(false);
+              }),
+            );
+          },
+        },
+      ],
+    },
+    {
+      type: "group",
+      id: "integrations",
+      heading: t("integrations.group"),
+      cls: groupCollapseClass(this, "integrations"),
+      extraButtons: [groupCollapseButton(this, "integrations")],
+      items: [
+        ...RECOMMENDED_PLUGINS.map((recommended) => {
+          const state = pluginState(this.app, recommended.id);
+          return {
+            id: `integration-${recommended.id}`,
+            name: t(recommended.nameKey),
+            desc: `${t(recommended.descKey)} · ${integrationStatus(state)}`,
+            render: (setting: Setting) => {
+              if (state === "enabled") {
+                setting.addToggle((toggle) =>
+                  toggle
+                    .setValue(Boolean(settings.integrations[recommended.id]))
+                    .onChange(async (value) => {
+                      settings.integrations[recommended.id] = value;
+                      await this.plugin.saveSettings();
+                    }),
+                );
+                return;
+              }
+              setting.addButton((button) =>
+                button
+                  .setButtonText(t("integrations.open"))
+                  .onClick(() => {
+                    window.open(pluginSettingsUri(recommended.id), "_blank");
+                  }),
+              );
+            },
+          };
+        }),
+        {
+          id: "integrations-review",
+          name: t("integrations.review"),
+          desc: t("integrations.reviewDesc"),
+          render: (setting) => {
+            setting.addButton((button) =>
+              button.setButtonText(t("integrations.review")).onClick(() => {
+                new RecommendedPluginsModal(this.plugin).open();
               }),
             );
           },

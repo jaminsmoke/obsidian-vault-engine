@@ -70,33 +70,33 @@ cssclasses:
 ## Criterios de aceptación (fase 1)
 
 > [!todo] Hecho cuando…
-> - [ ] El modal detecta Dataview/Templater sin romper si `app.plugins` no está disponible.
-> - [ ] Cada integración explica qué hace y qué datos leería.
-> - [ ] «Abrir en Complementos» usa `obsidian://show-plugin?id=...`.
-> - [ ] «Ahora no» se recuerda y no vuelve a aparecer solo.
-> - [ ] Ajustes permite activar/desactivar la integración y re comprobar.
-> - [ ] Sin plugins, Composio Tools funciona exactamente igual.
-> - [ ] `bun test`, `bun run build` y `bun run lint` pasan.
-> - [ ] Sin instalación silenciosa ni descarga de terceros.
+> - [x] El modal detecta Dataview/Templater sin romper si `app.plugins` no está disponible.
+> - [x] Cada integración explica qué hace y qué datos leería.
+> - [x] «Abrir en Complementos» usa `obsidian://show-plugin?id=...`.
+> - [x] «Ahora no» se recuerda y no vuelve a aparecer solo.
+> - [x] Ajustes permite activar/desactivar la integración y re comprobar.
+> - [x] Sin plugins, Composio Tools funciona exactamente igual.
+> - [x] `bun test`, `bun run build` y `bun run lint` pasan.
+> - [x] Sin instalación silenciosa ni descarga de terceros.
 
 ## Plan / Tareas (fase 1)
 
 > [!abstract] Pasos
-> - [ ] Revisar el onboarding actual y decidir si el modal va después o como paso 5.
-> - [ ] Añadir ajustes de consentimiento e integraciones.
-> - [ ] Implementar detección defensiva y deep link.
-> - [ ] Crear el modal y el comando de revisión.
-> - [ ] Añadir i18n `es`/`en`.
-> - [ ] Tests de detección/decisiones sin Obsidian.
-> - [ ] Verificar y documentar.
+> - [x] Revisar el onboarding actual y decidir si el modal va después o como paso 5. → Después del onboarding.
+> - [x] Añadir ajustes de consentimiento e integraciones.
+> - [x] Implementar detección defensiva y deep link.
+> - [x] Crear el modal y el comando de revisión.
+> - [x] Añadir i18n `es`/`en`.
+> - [x] Tests de detección/decisiones sin Obsidian.
+> - [x] Verificar y documentar.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] En una bóveda sin Dataview/Templater no hay errores ni avisos repetidos.
-> - [ ] Con el plugin habilitado, el estado se refresca.
-> - [ ] «Ahora no» no se repite al reiniciar.
-> - [ ] Build y lint en verde.
+> - [x] En una bóveda sin Dataview/Templater no hay errores ni avisos repetidos.
+> - [x] Con el plugin habilitado, el estado se refresca al abrir Ajustes o el comando.
+> - [x] «Ahora no» no se repite al reiniciar.
+> - [x] Build y lint en verde.
 > - [ ] Release publicada.
 
 ## Documentación / Enlaces
@@ -108,5 +108,25 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Implementación
-> <!-- Rellenar al terminar. Dejar vacío mientras esté pendiente. -->
+> [!example]- Implementación 2026-12-09 (fase 1, pendiente de release)
+>
+> ### Resumen
+> Detección defensiva, consentimiento y acceso a Complementos. No hay adaptadores todavía; el plugin sigue funcionando sin Dataview/Templater.
+>
+> ### Cambios
+> - `src/integrations/plugins.ts`: estado (`enabled`/`disabled`/`missing`) y URI `obsidian://show-plugin`.
+> - `RecommendedPluginsModal`: filas con estado, deep link y opt-in por integración.
+> - Ajustes → **Integraciones** con estado, toggle si está habilitado y botón de revisión.
+> - Comando *Revisar integraciones opcionales*.
+> - Ajustes nuevos: `pluginsPrompted`, `pluginsSkipped`, `integrations`.
+> - El modal aparece tras el onboarding o en el primer arranque si no se había mostrado.
+> - `docs/usage.md` explica que no se instala nada automáticamente.
+>
+> ### Decisión
+> - **No se escribe `app.plugins`**: solo lectura defensiva para detectar. Instalar/habilitar es siempre del usuario.
+> - **Sin plugins, cero dependencia**: los adaptadores de las fases 2 y 3 quedan pendientes.
+>
+> ### Resultado
+> - 73 archivos de test, 588 casos, 2 072 expectativas.
+> - 131 módulos; 73 con test hermano, 4 indirectos y 54 con decisión anotada.
+> - `bun test`, `bun run build` y `bun run lint` en verde.

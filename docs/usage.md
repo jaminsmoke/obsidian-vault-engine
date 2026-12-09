@@ -66,6 +66,10 @@ El bloque insertado puede incluir la cuenta en `account`. Al compartir, quita es
 
 En Ajustes, **Usar Workspaces** (con Project API key) activa la raíz `Workspaces/`: paquetes con `workspace.json`, workflows `.workflow` y work pages. El explorador muestra etiquetas y un «+» para crear family, workspace, workflow o work page. Detalle y nodos en [[Documentación/Desarrollo/Workflows en Canvas|Workflows en Canvas]]. Ejemplo canónico: [[Workspaces/GitHub/Repositories List/Repositories List.workpage|Repositories List]].
 
+## Integraciones opcionales
+
+Composio puede trabajar con **Dataview** y **Templater** si los tienes instalados y habilitados. Son opcionales y el plugin no los instala por su cuenta: en Ajustes → **Integraciones** (o con el comando *Revisar integraciones opcionales*) ves su estado, abres su ficha de Complementos y decides si permites que Composio los use. Sin ellos, todo lo demás funciona igual.
+
 ## Estado actual
 
 - El [[Conexiones|catálogo de la bóveda]] tiene 1.769 fichas de herramientas. Los estados de partida son 383 verificadas, 1.075 con un ejemplo documentado y 311 sin verificar.

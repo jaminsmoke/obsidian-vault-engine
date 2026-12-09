@@ -12,9 +12,9 @@ tags:
 
 ## Resumen
 
-- 130 módulos TypeScript en `src/` (sin contar tests).
-- 72 tests hermanos, 582 casos y 2 041 expectativas.
-- 72 módulos con cobertura directa.
+- 131 módulos TypeScript en `src/` (sin contar tests).
+- 73 tests hermanos, 588 casos y 2 072 expectativas.
+- 73 módulos con cobertura directa.
 - 4 módulos con cobertura indirecta conocida.
 - 54 módulos sin test hermano; cada uno tiene una decisión anotada (exento o hueco pendiente).
 
@@ -34,6 +34,7 @@ tags:
 | `src/modules/documents/frames/render/table.ts` | `src/modules/documents/frames/render/table.test.ts` |
 | `src/modules/documents/frames/render/window.ts` | `src/modules/documents/frames/render/window.test.ts` |
 | `src/core/i18n/index.ts` | `src/core/i18n/index.test.ts` |
+| `src/integrations/plugins.ts` | `src/integrations/plugins.test.ts` |
 | `src/core/composio/catalog.ts` | `src/core/composio/catalog.test.ts` |
 | `src/core/composio/settings/settings/default-settings.ts` | `src/core/composio/settings/settings/default-settings.test.ts` |
 | `src/core/runtime/cache/disk-cache.ts` | `src/core/runtime/cache/disk-cache.test.ts` |
@@ -269,7 +270,7 @@ tags:
 > - [[Documentación/Desarrollo/Backlog/Fichas/Separar core por dominio|P49]] — `composio`, `data`, `security`, `runtime` · Hecho (0.5.43).
 > - [[Documentación/Desarrollo/Backlog/Fichas/Subdividir carpetas planas|P50]] — subniveles en core y modules · Hecho (0.5.44).
 > - [[Documentación/Desarrollo/Backlog/Fichas/Extraer la guía de Workflows a docs|P51]] — guía pública de Workflows a `docs/` · Hecho (0.5.45).
-> - [[Documentación/Desarrollo/Backlog/Fichas/Integraciones opcionales con plugins de Obsidian|P52]] — detección y consentimiento de Dataview/Templater · **En curso** (fase 1 definida).
+> - [[Documentación/Desarrollo/Backlog/Fichas/Integraciones opcionales con plugins de Obsidian|P52]] — detección y consentimiento de Dataview/Templater · **En curso** (fase 1 hecha, pendiente de release).
 
 ## Mantenimiento
 

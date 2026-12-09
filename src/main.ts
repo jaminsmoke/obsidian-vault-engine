@@ -12,6 +12,7 @@ import { setLanguageProvider, t } from "./core/i18n";
 import { createInlineEditorExtension } from "./modules/documents/frames/inline-editor";
 import { ConnectModal } from "./ui/modals";
 import { OnboardingModal } from "./ui/onboarding";
+import { RecommendedPluginsModal } from "./ui/recommended-plugins";
 import { ExecutionLogModal } from "./ui/execution-log-modal";
 import { ExecutionLog } from "./core/composio/execution/execution-log";
 import { isDocumentBarTarget } from "./modules/documents/insertion/document-bar-target";
@@ -198,6 +199,12 @@ export default class ComposioToolsPlugin extends Plugin {
     });
 
     this.addCommand({
+      id: "review-integrations",
+      name: t("integrations.command"),
+      callback: () => this.promptRecommendedPlugins(true),
+    });
+
+    this.addCommand({
       id: "open-execution-log",
       name: t("cmd.openExecutionLog"),
       callback: () => this.openExecutionLog(),
@@ -221,6 +228,9 @@ export default class ComposioToolsPlugin extends Plugin {
       if (showOnboarding) {
         this.openOnboarding();
         return;
+      }
+      if (!this.settings.pluginsPrompted) {
+        this.promptRecommendedPlugins();
       }
       if (!hasKey) {
         new Notice(t("main.configureKey"), 6000);
@@ -438,6 +448,12 @@ export default class ComposioToolsPlugin extends Plugin {
 
   openOnboarding(): void {
     new OnboardingModal(this).open();
+  }
+
+  /** Abre el consentimiento de plugins recomendados; con `force` desde el comando. */
+  promptRecommendedPlugins(force = false): void {
+    if (!force && this.settings.pluginsPrompted) return;
+    new RecommendedPluginsModal(this).open();
   }
 
   openExecutionLog(): void {

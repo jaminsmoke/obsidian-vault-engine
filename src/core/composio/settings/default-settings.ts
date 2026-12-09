@@ -28,4 +28,7 @@ export const DEFAULT_SETTINGS: ComposioSettings = {
   gruposPlegados: { advanced: true },
   onboardingDone: false,
   onboardingSkipped: false,
+  pluginsPrompted: false,
+  pluginsSkipped: [],
+  integrations: {},
 };

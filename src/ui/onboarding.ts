@@ -272,6 +272,7 @@ export class OnboardingModal extends Modal {
     this.plugin.settings.onboardingSkipped = true;
     await this.plugin.saveSettings();
     this.close();
+    this.plugin.promptRecommendedPlugins();
   }
 
   private async complete(): Promise<void> {
@@ -280,5 +281,6 @@ export class OnboardingModal extends Modal {
     await this.plugin.saveSettings();
     new Notice(t("onboarding.done"));
     this.close();
+    this.plugin.promptRecommendedPlugins();
   }
 }

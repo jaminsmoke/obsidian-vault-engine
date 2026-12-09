@@ -8,6 +8,7 @@ export type SettingsGroupId =
   | "connection"
   | "accounts"
   | "workspaces"
+  | "integrations"
   | "view"
   | "advanced";
 
@@ -57,6 +58,7 @@ export function syncGroupCollapsedClasses(tab: ComposioSettingTab): void {
     "connection",
     "accounts",
     "workspaces",
+    "integrations",
     "view",
     "advanced",
   ];

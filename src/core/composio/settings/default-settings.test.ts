@@ -23,6 +23,9 @@ describe("DEFAULT_SETTINGS", () => {
     expect(DEFAULT_SETTINGS.permitirConfirmFalse).toBe(false);
     expect(DEFAULT_SETTINGS.onboardingDone).toBe(false);
     expect(DEFAULT_SETTINGS.onboardingSkipped).toBe(false);
+    expect(DEFAULT_SETTINGS.pluginsPrompted).toBe(false);
+    expect(DEFAULT_SETTINGS.pluginsSkipped).toEqual([]);
+    expect(DEFAULT_SETTINGS.integrations).toEqual({});
   });
 
   test("activa workspaces y solo pliega avanzado", () => {
