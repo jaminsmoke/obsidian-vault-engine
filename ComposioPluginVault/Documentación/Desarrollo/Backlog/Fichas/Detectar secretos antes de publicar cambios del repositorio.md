@@ -1,11 +1,12 @@
 ---
-estado: Por hacer
+estado: Hecho
 prioridad: Media
 area: Seguridad
 tipo: Seguridad
 esfuerzo: S
 orden: 585
 creado: 2026-12-09
+cerrado: 2026-12-09
 depende_de:
   - "[[Migrar el almacén de claves a SecretStorage de Obsidian]]"
 propuesta: P85
@@ -34,18 +35,18 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Una credencial simulada en una nota o fixture de un cambio de prueba hace fallar la comprobación sin revelar su valor en logs.
-> - [ ] Los ejemplos legítimos tienen excepciones puntuales y documentadas. La comprobación cubre archivos nuevos y ejecuta en pull requests.
+> - [x] Una credencial simulada en una nota o fixture de un cambio de prueba hace fallar la comprobación sin revelar su valor en logs.
+> - [x] Los ejemplos legítimos tienen excepciones puntuales y documentadas. La comprobación cubre archivos nuevos y ejecuta en pull requests.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [ ] Elegir un detector con redacción y probarlo con datos sintéticos en CI.
+> - [x] Elegir un detector con redacción y probarlo con datos sintéticos en CI.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Pruebas y comprobaciones del cambio registradas.
+> - [x] Pruebas y comprobaciones del cambio registradas.
 
 ## Documentación / Enlaces
 
@@ -55,4 +56,5 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Rellenar al terminar
+> [!example]- Implementación en 0.6.11
+> CI y release comparten una detección Gitleaks fijada por SHA-256, con salida redactada y comprobación de datos locales versionados. El árbol revisado pasó el detector. Una nota y un fixture con tokens sintéticos fallaron con el valor redactado en ambos casos. 668 pruebas, build y lint en verde.

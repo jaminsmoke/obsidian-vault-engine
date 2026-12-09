@@ -33,6 +33,10 @@ Los permisos se eligen al crear la clave y no se pueden editar después. Si falt
 - `data.json` y las cachés están ignorados por el `.gitignore` del repo.
 - Si publicas la bóveda, no subas `data.json`.
 
+## Comprobación antes de publicar
+
+CI y el workflow de release revisan los archivos versionados de la revisión con Gitleaks y ocultan los valores detectados en el log. La comprobación también bloquea los `data.json` de plugins y las filas generadas en `_datos/` si se añaden a Git. Si un ejemplo genera un falso positivo, ajusta el ejemplo o documenta una excepción limitada a ese caso.
+
 ## URL base de la API
 
 - Solo se aceptan direcciones `https://`, sin usuario, contraseña, consulta ni fragmento.

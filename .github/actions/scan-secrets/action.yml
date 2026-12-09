@@ -1,0 +1,29 @@
+name: Detectar secretos
+description: Revisa los archivos versionados y redacta los hallazgos antes de publicarlos en el log.
+runs:
+  using: composite
+  steps:
+    - name: Comprobar archivos locales versionados
+      shell: bash
+      run: |
+        local_files=$(git ls-files -- \
+          ':(glob)ComposioPluginVault/.obsidian/plugins/*/data.json*' \
+          ':(glob)ComposioPluginVault/**/_datos/**')
+        if [[ -n "$local_files" ]]; then
+          echo '::error::Hay datos locales de Obsidian o resultados generados versionados.'
+          exit 1
+        fi
+    - name: Ejecutar Gitleaks
+      shell: bash
+      run: |
+        SCAN_DIR=$(mktemp -d "$RUNNER_TEMP/composio-secrets.XXXXXX")
+        ARCHIVE=gitleaks_8.30.1_linux_x64.tar.gz
+        URL="https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/$ARCHIVE"
+        SHA256=551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        curl --fail --silent --show-error --location --retry 3 "$URL" --output "$SCAN_DIR/$ARCHIVE"
+        printf '%s  %s\n' "$SHA256" "$SCAN_DIR/$ARCHIVE" | sha256sum --check --status
+        tar -xzf "$SCAN_DIR/$ARCHIVE" -C "$SCAN_DIR" gitleaks
+
+        mkdir "$SCAN_DIR/tree"
+        git archive --format=tar HEAD | tar -xf - -C "$SCAN_DIR/tree"
+        "$SCAN_DIR/gitleaks" dir --redact=100 --verbose --no-banner --no-color "$SCAN_DIR/tree"

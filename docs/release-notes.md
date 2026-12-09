@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.6.11
+
+- **Detección de secretos (P85).** CI y la publicación revisan los archivos versionados con Gitleaks, redactan los valores detectados y bloquean la inclusión de datos locales de Obsidian y resultados de workflows.
+
 ## 0.6.10
 
 - **Enlaces de la documentación de desarrollo (P84).** Las guías de integraciones y marcos enlazan al índice actual. La bóveda incluye una consulta reproducible para comprobar los enlaces.
