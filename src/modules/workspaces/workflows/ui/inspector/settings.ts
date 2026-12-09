@@ -1,9 +1,7 @@
-import { asText } from "../../../../../core/data";
 import { prettyJson } from "../../../../../core/data/json";
 import { t } from "../../../../../core/i18n";
 import { nodeLibrary } from "../../nodes/library";
 import type { WorkflowNode } from "../../nodes/types";
-import { nodeDetail } from "../card/appearance";
 
 export function section(parent: HTMLElement, title: string): HTMLElement {
   const box = parent.createDiv({ cls: "composio-workflow-inspector-section" });
@@ -18,8 +16,6 @@ export function renderSettings(parent: HTMLElement, node: WorkflowNode): HTMLEle
     ["id", node.id],
   ];
   if (node.label) rows.push(["label", node.label]);
-  const detail = nodeDetail(node);
-  if (detail) rows.push([t("wf.insp.detail"), detail]);
   switch (node.type) {
     case "tool":
       rows.push([t("wf.insp.tool"), node.tool]);
@@ -33,14 +29,10 @@ export function renderSettings(parent: HTMLElement, node: WorkflowNode): HTMLEle
       rows.push(["with", prettyJson(node.with ?? {})]);
       break;
     case "if":
+    case "dataview":
       break;
     case "for":
       rows.push(["path", node.path ?? "—"]);
-      break;
-    case "dataview":
-      rows.push(["query", node.query]);
-      rows.push(["limit", String(node.limit)]);
-      if (node.origin) rows.push(["origin", node.origin]);
       break;
     case "templater":
       rows.push(["template", node.template]);
@@ -59,10 +51,6 @@ export function renderSettings(parent: HTMLElement, node: WorkflowNode): HTMLEle
       if (node.base) rows.push(["base", Object.keys(node.base).join(", ")]);
       break;
     case "event":
-      rows.push(["event", node.event]);
-      if (node.name) rows.push(["name", node.name]);
-      if (node.workflow) rows.push(["workflow", node.workflow]);
-      rows.push(["value", asText(node.value)]);
       if (node.inputs) rows.push(["inputs", Object.keys(node.inputs).join(", ")]);
       if (node.legacyStart) rows.push(["formato", t("wf.event.legacy")]);
       break;
@@ -70,7 +58,7 @@ export function renderSettings(parent: HTMLElement, node: WorkflowNode): HTMLEle
   const table = box.createEl("table", { cls: "composio-workflow-inspector-table" });
   for (const [key, text] of rows) {
     const row = table.createEl("tr");
-    row.createEl("th", { text: key });
+    row.createEl("th", { text: key, attr: { scope: "row" } });
     row.createEl("td", { text });
   }
   return box;

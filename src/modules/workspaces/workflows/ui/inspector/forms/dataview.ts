@@ -14,13 +14,14 @@ type Context = { plugin: ComposioToolsPlugin; start?: EventNode; path: string; s
 
 export function renderDataviewForm(parent: HTMLElement, node: Extract<WorkflowNode, { type: "dataview" }>, context: Context) {
   const form = parent.createDiv({ cls: "composio-workflow-inspector-form" });
-  const query = formRow(form, "query").row.createEl("textarea");
+  const query = formRow(form, t("wf.insp.query")).row.createEl("textarea", { cls: "composio-workflow-query" });
   query.value = node.query;
   query.placeholder = t("wf.insp.queryPlaceholder");
-  query.rows = 4;
-  const limit = formRow(form, "limit").row.createEl("input", { type: "number", attr: { min: "1", max: "2000" } });
+  query.rows = 6;
+  query.wrap = "soft";
+  const limit = formRow(form, t("wf.insp.limit")).row.createEl("input", { type: "number", attr: { min: "1", max: "2000" } });
   limit.value = String(node.limit ?? DEFAULT_DATAVIEW_LIMIT);
-  const origin = formRow(form, "origin").row.createEl("input", { type: "text", placeholder: t("wf.insp.originPlaceholder") });
+  const origin = formRow(form, t("wf.insp.origin")).row.createEl("input", { type: "text", placeholder: t("wf.insp.originPlaceholder") });
   origin.value = node.origin ?? "";
   const read = () => parseDataviewSettings({
     query: query.value.trim(), limit: Number(limit.value), origin: origin.value.trim() || undefined,

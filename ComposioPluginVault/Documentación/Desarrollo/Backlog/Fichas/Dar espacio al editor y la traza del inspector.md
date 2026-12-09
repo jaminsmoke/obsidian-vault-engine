@@ -1,5 +1,5 @@
 ---
-estado: Por hacer
+estado: En curso
 prioridad: Media
 area: Workflows
 categoria: UX/UI
@@ -57,4 +57,5 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Rellenar al terminar
+> [!example]- Implementación
+> El inspector muestra cada dato editable una sola vez. En el lateral, las etiquetas quedan encima de los campos y la consulta tiene seis líneas disponibles. La traza sigue debajo del editor.
