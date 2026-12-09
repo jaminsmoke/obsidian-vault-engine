@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.7.11
+
+- **Cabeceras por tipo de nodo (P108).** Los diez tipos del editor de workflows tienen una cabecera a todo el ancho, con color e icono propios y un degradado adaptado al tema. Los títulos personalizados conservan una indicación del tipo. Los títulos y resúmenes largos se recortan según el espacio disponible y se pueden consultar completos al pasar el puntero.
+
 ## 0.7.10
 
 - **Cobertura de la interfaz (P98).** El resumen y el estado de los nodos se extrajeron a módulos puros con tests; se añadieron pruebas para el historial y la escena del editor. El inventario de cobertura documenta los tests nuevos y las exenciones DOM/WASM. Sin cambios de comportamiento.

@@ -4,11 +4,6 @@ import { nodeLibrary } from "../nodes/library";
 import { nodeSummary } from "../nodes/summary";
 import { t } from "../../../../core/i18n";
 
-const families = { event: 0, tool: 1, logic: 2, output: 3 };
-const glyphs: Record<string, string> = {
-  zap: "!", plug: "T", database: "D", "file-plus": "F", repeat: "R", variable: "=",
-  "git-branch": "?", workflow: ">", "list-tree": "#", "log-out": "<",
-};
 import type { Draft, Point } from "./document";
 import type { Renderer } from "./native";
 
@@ -111,10 +106,12 @@ export function createScene(renderer: Renderer) {
       pins = new Map(current.pins.map((pin) => [pinId(pin), pin]));
       renderer.send("clear_graph");
       for (const [key, card] of draft.cards) {
-        const { family, title, icon } = nodeLibrary[card.node.type];
-        const glyph = glyphs[icon] ?? "?";
-        renderer.send("node", nodeId(key), card.node.label ?? title, nodeSummary(card.node) ?? "",
-          glyph, families[family], card.position.x, card.position.y);
+        const { type } = card.node;
+        const { title } = nodeLibrary[type];
+        const label = card.node.label?.replace(/\s+/g, " ").trim();
+        const summary = nodeSummary(card.node)?.replace(/\s+/g, " ").replace(/ → /g, " > ").trim();
+        const detail = label && label !== title ? [title, summary].filter(Boolean).join(" · ") : summary;
+        renderer.send("node", nodeId(key), label || title, detail ?? "", type, card.position.x, card.position.y);
       }
       for (const [key, pin] of pins) {
         renderer.send("pin", nodeId(pin.node), key, pin.kind, Number(pin.direction === "input"), pin.row, pin.label);

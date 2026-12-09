@@ -25,7 +25,7 @@ test("la línea de lista conserva la conexión de ejecución que la origina", ()
   const draft = inspect({ nodes: [
     card("e", { type: "start", id: "inicio" }),
     card("t", {
-      type: "tool", id: "consulta", tool: "EXAMPLE_LIST",
+      type: "tool", id: "consulta", label: "Repositorios", tool: "EXAMPLE_LIST",
       paginate: { path: "rows", pageSize: 10, maxPages: 2 },
     }),
     card("r", { type: "return", id: "salida", name: "datos" }),
@@ -36,12 +36,24 @@ test("la línea de lista conserva la conexión de ejecución que la origina", ()
   const { scene, sends } = surface(draft);
   const list = scene.wires().find((wire) => wire.list);
   expect(list?.flow).toEqual({ from: "consulta", to: "salida", port: "next" });
-  expect(sends.some((args) => args[0] === "node" && args[4] === "!" && args[5] === 0)).toBe(true);
-  expect(sends.some((args) => args[0] === "node" && args[4] === "T" && args[5] === 1)).toBe(true);
   scene.nodeState("consulta", 2, "Completado");
   expect(sends.at(-1)).toEqual(["node_state", expect.any(Number), 2, "Completado"]);
   scene.reset();
   expect(sends.some((args) => args[0] === "node_state" && args[2] === 0 && args[3] === "")).toBe(true);
+});
+
+test("la cabecera conserva el tipo y el resumen cuando el nodo tiene título propio", () => {
+  const draft = inspect({ nodes: [
+    card("e", { type: "event", event: "manual", id: "inicio" }),
+    card("t", { type: "tool", id: "consulta", label: "Repositorios", tool: "EXAMPLE_LIST" }),
+  ], edges: [] }, parse);
+  const { sends } = surface(draft);
+  const headers = sends.filter(([command]) => command === "node");
+  expect(headers).toEqual([
+    ["node", expect.any(Number), expect.any(String), "", "event", 0, 0],
+    ["node", expect.any(Number), "Repositorios", expect.stringContaining("EXAMPLE_LIST"), "tool", 0, 0],
+  ]);
+  expect(headers[1]?.[3]).toMatch(/.+ · EXAMPLE_LIST/);
 });
 
 test("el vínculo numérico no se confunde con una conexión de ejecución", () => {

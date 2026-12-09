@@ -12,14 +12,15 @@ struct Pin {
     std::string label;
 };
 
+struct HeaderStyle;
+
 struct Node {
     int id;
     std::string title;
     std::string detail;
-    std::string icon;
+    const HeaderStyle* header;
     std::string status;
     ImVec2 position;
-    int family;
     int state = 0;
     std::vector<Pin> pins;
 };

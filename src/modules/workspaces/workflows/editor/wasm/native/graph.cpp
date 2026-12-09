@@ -1,4 +1,5 @@
 #include "graph.hpp"
+#include "header.hpp"
 #include <imgui_node_editor.h>
 #include <algorithm>
 #include <cmath>
@@ -12,8 +13,6 @@ EM_JS(void, submit_link, (int first, int second), { Module['submitLink'](first, 
 namespace {
 constexpr float kNodeWidth = 250.0f;
 constexpr float kRowHeight = 24.0f;
-constexpr float kIconSize = 22.0f;
-constexpr float kTextWidth = 205.0f;
 
 ImVec4 pinColor(int kind) {
     ImVec4 color;
@@ -28,22 +27,6 @@ ImVec4 pinColor(int kind) {
         color.x *= 0.68f;
         color.y *= 0.68f;
         color.z *= 0.68f;
-    }
-    return color;
-}
-
-ImVec4 familyColor(int family) {
-    ImVec4 color;
-    switch (family) {
-        case 1: color = ImVec4(0.42f, 0.73f, 0.88f, 1); break;
-        case 2: color = ImVec4(0.88f, 0.62f, 0.38f, 1); break;
-        case 3: color = ImVec4(0.43f, 0.77f, 0.58f, 1); break;
-        default: color = ImVec4(0.72f, 0.55f, 0.95f, 1); break;
-    }
-    if (gTheme.light) {
-        color.x *= 0.62f;
-        color.y *= 0.62f;
-        color.z *= 0.62f;
     }
     return color;
 }
@@ -72,19 +55,6 @@ std::string shorten(const std::string& text, size_t maxChars) {
         index += length;
     }
     return text;
-}
-
-void drawIcon(const Node& node, ImVec2 position) {
-    auto* ink = ImGui::GetWindowDrawList();
-    const ImVec4 color = familyColor(node.family);
-    const ImU32 fill = ImColor(color.x, color.y, color.z, 0.20f);
-    const ImU32 line = ImColor(color.x, color.y, color.z, 1.0f);
-    ink->AddRectFilled(position, ImVec2(position.x + kIconSize, position.y + kIconSize), fill, 4.0f);
-    ink->AddRect(position, ImVec2(position.x + kIconSize, position.y + kIconSize), line, 4.0f);
-    const std::string glyph = node.icon.empty() ? "?" : node.icon;
-    const ImVec2 size = ImGui::CalcTextSize(glyph.c_str());
-    ink->AddText(ImVec2(position.x + (kIconSize - size.x) * 0.5f,
-        position.y + (kIconSize - size.y) * 0.5f), line, glyph.c_str());
 }
 
 void drawPin(const Pin& pin, ImVec2 center) {
@@ -118,26 +88,16 @@ void drawNode(const Node& node) {
     ed::BeginNode(node.id);
     ImGui::BeginGroup();
 
-    const ImVec2 iconPosition = ImGui::GetCursorScreenPos();
-    ImGui::Dummy(ImVec2(kIconSize, kIconSize));
-    drawIcon(node, ImVec2(iconPosition.x, iconPosition.y + 1));
-    ImGui::SameLine();
-    ImGui::BeginGroup();
-    ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + kTextWidth);
-    const std::string title = shorten(node.title, 26);
-    ImGui::TextColored(gTheme.text, "%s", title.c_str());
-    if (ImGui::IsItemHovered() && title != node.title) ImGui::SetTooltip("%s", node.title.c_str());
-    if (!node.detail.empty()) {
-        const std::string detail = shorten(node.detail, 30);
-        ImGui::TextColored(gTheme.muted, "%s", detail.c_str());
-        if (ImGui::IsItemHovered() && detail != node.detail) ImGui::SetTooltip("%s", node.detail.c_str());
-    }
-    ImGui::PopTextWrapPos();
-    ImGui::EndGroup();
+    drawHeader(node, kNodeWidth);
 
     if (!node.status.empty()) {
         const std::string status = shorten(node.status, 26);
-        const ImVec4 color = node.state == 0 ? gTheme.muted : stateColor(node.state);
+        ImVec4 color = node.state == 0 ? gTheme.muted : stateColor(node.state);
+        if (node.state != 0 && gTheme.light) {
+            color.x *= 0.56f;
+            color.y *= 0.56f;
+            color.z *= 0.56f;
+        }
         ImGui::TextColored(color, "%s", status.c_str());
         if (ImGui::IsItemHovered() && status != node.status) ImGui::SetTooltip("%s", node.status.c_str());
     }
