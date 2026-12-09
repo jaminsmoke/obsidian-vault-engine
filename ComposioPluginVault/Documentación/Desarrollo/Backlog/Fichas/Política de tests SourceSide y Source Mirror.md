@@ -127,8 +127,8 @@ cssclasses:
 > | `tool-cache.test.ts` | `lib/tool-cache.test.ts` |
 > | `tool-groups.test.ts` | `lib/tool-groups.test.ts` |
 > | `user-ids.test.ts` | `lib/user-ids.test.ts` |
-> | `workflow-edit.test.ts` | `workflows/canvas/rewrite.test.ts` |
-> | `workflow-format.test.ts` | `workflows/canvas/format.test.ts` |
+> | `workflow-edit.test.ts` | `workflows/document/rewrite.test.ts` |
+> | `workflow-format.test.ts` | `workflows/document/format.test.ts` |
 > | `workflow-inputs.test.ts` | `workflows/engine/inputs.test.ts` |
 > | `workflow-nodes.test.ts` | `workflows/nodes/library.test.ts` |
 > | `workflow-output.test.ts` | `workflows/ui/output.test.ts` |
@@ -152,7 +152,7 @@ cssclasses:
 > - **Typecheck destapado:** `composio.test.ts` no incluía los campos nuevos de `ComposioSettings`; `tool-cache.test.ts` accedía a un `payload` posiblemente indefinido. Ambos corregidos.
 >
 > ### Pendiente / seguimiento
-> - Crear tests hermanos para los huecos puros prioritarios del inventario (`payload/`, `workflows/shared/`, `engine/`, `nodes/`, `canvas/graph`, `canvas/placement`, `storage/rows`, `workspace/package`, `lib/`).
+> - Crear tests hermanos para los huecos puros prioritarios del inventario (`payload/`, `workflows/shared/`, `engine/`, `nodes/`, `document/graph`, `canvas/placement`, `storage/rows`, `workspace/package`, `lib/`).
 > - Revisar los módulos de UI/Obsidian y decidir si se extrae lógica pura o se mantienen exentos.
 > - Actualizar el inventario cada vez que se añada, mueva o borre un módulo.
 >

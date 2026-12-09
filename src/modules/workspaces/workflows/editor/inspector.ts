@@ -1,5 +1,5 @@
 import { t } from "../../../../core/i18n";
-import type { WorkflowEdge } from "../canvas/graph";
+import type { WorkflowEdge } from "../document/graph";
 import type { WorkflowNode } from "../nodes/types";
 import type { RenderedEditor } from "../ui/inspector/forms/form";
 import type { Draft } from "./document";

@@ -1,4 +1,4 @@
-import { isWorkflowSourceExtension } from "../canvas/format";
+import { isWorkflowSourceExtension } from "../document/format";
 import { enclosingFolder, isWorkspaceManifestPath, WORKSPACES_ROOT, workspaceFolderForFile } from "../../packages/manifest/format";
 import { extractWorkflowEntries, type WorkflowEntry } from "./entries";
 import { WorkflowLookup } from "./lookup";

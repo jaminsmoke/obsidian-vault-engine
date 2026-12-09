@@ -58,7 +58,7 @@ cssclasses:
 ## Documentación / Enlaces
 
 > [!note] Enlaces
-> - `src/modules/workspaces/workflows/editor/document.ts`, `editor/scene.ts` y `canvas/graph.ts`.
+> - `src/modules/workspaces/workflows/editor/document.ts`, `editor/scene.ts` y `document/graph.ts`.
 > - [[Evaluar un motor de grafo para los workflows]] y [[Dar a los nodos un aspecto de grafo como Unreal]].
 
 ## Implementación

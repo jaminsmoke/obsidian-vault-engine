@@ -2,7 +2,7 @@ import { parseYaml } from "obsidian";
 import { t } from "../../../../core/i18n";
 import { createNodeText, nextNodeId, nodeFamilies, type NodeDefinition } from "../nodes/library";
 import type { EventKind } from "../nodes/types";
-import { existingNodeIds } from "./graph";
+import { existingNodeIds } from "../document/graph";
 import { getCanvasSurface, type CanvasSurface } from "./native";
 import { placeInCanvas, type NodePlacement } from "./placement";
 

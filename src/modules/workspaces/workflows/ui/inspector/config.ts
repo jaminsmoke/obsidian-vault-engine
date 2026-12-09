@@ -1,7 +1,7 @@
 import { parseYaml } from "obsidian";
 import { isRecord, optionalText } from "../../../../../core/data/guards";
 import { t } from "../../../../../core/i18n";
-import { isWorkflowSourcePath } from "../../canvas/format";
+import { isWorkflowSourcePath } from "../../document/format";
 import { workflowId } from "../../nodes/outputs";
 import { parseWorkflowNode } from "../../nodes/parse";
 import type { WorkflowNode } from "../../nodes/types";

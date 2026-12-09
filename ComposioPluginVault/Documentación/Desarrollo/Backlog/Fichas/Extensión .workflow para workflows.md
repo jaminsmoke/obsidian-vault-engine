@@ -49,7 +49,7 @@ cssclasses:
 > - Registrar la extensión en el plugin, adaptar lectura/escritura/localización/comandos, y migrar los workflows actuales de `Workflows/`.
 >
 > **Diseño propuesto**
-> - Estudiar `canvas/graph.ts`, `locator.ts`, `edit.ts`, `insert.ts`, `rewrite.ts` y el contrato JSON de Canvas que ya entiende el motor.
+> - Estudiar `document/graph.ts`, `locator.ts`, `edit.ts`, `insert.ts`, `rewrite.ts` y el contrato JSON de Canvas que ya entiende el motor.
 > - Definir `.workflow` como el mismo grafo (o un subconjunto estable) con metadatos mínimos del plugin si hacen falta (`workflow` id, versión de formato).
 > - Registrar la extensión (view o manejador de archivo) para abrir/editar sin usar la vista Canvas nativa como dueña del archivo — o embeber Canvas solo como editor temporal si hace falta en una primera fase.
 > - Migración: convertir `Workflows/**/*.canvas` de flujo a `.workflow`, actualizar paneles `composio-workflow` y nodos `call` que referencian rutas/ids.
@@ -115,7 +115,7 @@ cssclasses:
 > - No tocado: `Documentación/Desarrollo/Marcos/Revisión de marcos.canvas`
 >
 > ### Archivos / commits / PR
-> - `src/modules/workspaces/workflows/canvas/format.ts`
+> - `src/modules/workspaces/workflows/document/format.ts`
 > - `locator.ts`, `controller.ts`, `inspector.ts`, `card.ts`, `config.ts`, `main.ts`
 > - Tests `test/workflow-format.test.ts` (+ rutas en `workflows` / `workflow-inputs`)
 > - Release 0.5.14 (formato/migración) · 0.5.15 (render Canvas nativo)

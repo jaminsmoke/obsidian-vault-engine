@@ -72,10 +72,10 @@ tags:
 | `src/host/disconnect-all.ts` | `src/host/disconnect-all.test.ts` |
 | `src/host/external-images.ts` | `src/host/external-images.test.ts` |
 | `src/modules/documents/inline-render.ts` | `src/modules/documents/inline-render.test.ts` |
-| `src/modules/workspaces/workflows/canvas/format.ts` | `src/modules/workspaces/workflows/canvas/format.test.ts` |
-| `src/modules/workspaces/workflows/canvas/graph.ts` | `src/modules/workspaces/workflows/canvas/graph.test.ts` |
+| `src/modules/workspaces/workflows/document/format.ts` | `src/modules/workspaces/workflows/document/format.test.ts` |
+| `src/modules/workspaces/workflows/document/graph.ts` | `src/modules/workspaces/workflows/document/graph.test.ts` |
 | `src/modules/workspaces/workflows/canvas/placement.ts` | `src/modules/workspaces/workflows/canvas/placement.test.ts` |
-| `src/modules/workspaces/workflows/canvas/rewrite.ts` | `src/modules/workspaces/workflows/canvas/rewrite.test.ts` |
+| `src/modules/workspaces/workflows/document/rewrite.ts` | `src/modules/workspaces/workflows/document/rewrite.test.ts` |
 | `src/modules/workspaces/workflows/engine/inputs.ts` | `src/modules/workspaces/workflows/engine/inputs.test.ts` |
 | `src/modules/workspaces/workflows/engine/calls.ts` | `src/modules/workspaces/workflows/engine/calls.test.ts` |
 | `src/modules/workspaces/workflows/engine/run.ts` | `src/modules/workspaces/workflows/engine/run.test.ts` |
@@ -260,7 +260,7 @@ tags:
 >
 > - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de payload, lib y shared|P39]] — `payload/`, `lib/` y `workflows/shared/` · Hecho.
 > - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura del motor y los nodos|P40]] — `engine/`, `nodes/` y `storage/rows` · Hecho.
-> - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de Canvas y workspaces|P41]] — `canvas/graph`, `canvas/placement` y `workspace/package` · Hecho.
+> - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de Canvas y workspaces|P41]] — `document/graph`, `canvas/placement` y `workspace/package` · Hecho.
 > - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de UI y frames|P42]] — auditoría de `ui/`, `frames/`, `plugin/` y `workflows/ui/` · Hecho.
 > - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de carga y caché|P43]] — `frames/load/*`, `plugin/catalog-cache` y `plugin/inline-render` · Hecho.
 > - [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de render y formularios|P44]] — `frames/render/*` y `frames/form/form` · Hecho.

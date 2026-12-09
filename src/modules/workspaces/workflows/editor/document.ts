@@ -1,7 +1,7 @@
 import { t } from "../../../../core/i18n";
 import { isRecord } from "../../../../core/data/guards";
-import { readWorkflowGraph, workflowSource, type WorkflowEdge, type WorkflowGraph, type WorkflowPort } from "../canvas/graph";
-import { parseWorkflowDocument, serializeWorkflowDocument, type WorkflowDocument } from "../canvas/format";
+import { readWorkflowGraph, workflowSource, type WorkflowEdge, type WorkflowGraph, type WorkflowPort } from "../document/graph";
+import { parseWorkflowDocument, serializeWorkflowDocument, type WorkflowDocument } from "../document/format";
 import type { WorkflowNode } from "../nodes/types";
 import { createNodeText, nextNodeId, nodeFamilies } from "../nodes/library";
 import type { NodeChoice } from "../ui/node-picker";

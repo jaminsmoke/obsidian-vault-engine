@@ -20,9 +20,9 @@ cssclasses:
 ## Contexto / Problema
 
 > [!info] Situación actual
-> El formato de Canvas y de workspace ya tiene buenos tests (`canvas/format`, `canvas/rewrite`, `workspace/format`, `workspace/gates`), pero quedan módulos de la misma área sin test hermano:
+> El formato de Canvas y de workspace ya tiene buenos tests (`document/format`, `document/rewrite`, `workspace/format`, `workspace/gates`), pero quedan módulos de la misma área sin test hermano:
 >
-> - `src/modules/workspaces/workflows/canvas/graph.ts`
+> - `src/modules/workspaces/workflows/document/graph.ts`
 > - `src/modules/workspaces/workflows/canvas/placement.ts`
 > - `src/modules/workspaces/packages/manifest/package.ts`
 >
@@ -31,7 +31,7 @@ cssclasses:
 ## Por qué importa
 
 > [!warning] Impacto
-> - `canvas/graph` interpreta el documento y construye el grafo que ejecuta el motor; un borde o nodo mal leído cambia el resultado de un workflow.
+> - `document/graph` interpreta el documento y construye el grafo que ejecuta el motor; un borde o nodo mal leído cambia el resultado de un workflow.
 > - `canvas/placement` decide dónde se insertan nodos y aristas; sus errores se ven como layouts raros o Canvas corruptos.
 > - `workspace/package` conecta la carpeta del workspace con su manifiesto; un fallo deja workspaces que no se abren o se duplican.
 > - Estos módulos están en el camino de edición del usuario y son más baratos de probar que la UI.
@@ -49,7 +49,7 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [x] `src/modules/workspaces/workflows/canvas/graph.test.ts`, `placement.test.ts` y `src/modules/workspaces/packages/manifest/package.test.ts` existen.
+> - [x] `src/modules/workspaces/workflows/document/graph.test.ts`, `placement.test.ts` y `src/modules/workspaces/packages/manifest/package.test.ts` existen.
 > - [x] Los casos cubren datos inválidos y grafos/carpetas incompletos.
 > - [x] Los fixtures usados viven en `src/modules/workspaces/workflows/fixtures/`, no en una carpeta raíz. → No hicieron falta fixtures nuevos.
 > - [x] [[Documentación/Desarrollo/Arquitectura/Tests/Cobertura actual|Cobertura actual]] refleja la nueva cobertura directa.
@@ -59,7 +59,7 @@ cssclasses:
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [x] Revisar exports y dependencias de `canvas/graph` y `canvas/placement`.
+> - [x] Revisar exports y dependencias de `document/graph` y `canvas/placement`.
 > - [x] Escribir `graph.test.ts` y `placement.test.ts`.
 > - [x] Revisar `workspace/package` y separar la lógica pura: `manifestFoldersInTree` ya no usa `instanceof` de Obsidian.
 > - [x] Escribir `package.test.ts`.
@@ -96,7 +96,7 @@ cssclasses:
 >
 > | Módulo | Test | Qué fija |
 > | --- | --- | --- |
-> | `canvas/graph` | `graph.test.ts` | bloque de tarjeta, ids duplicados, salidas repetidas, tope de 64, aristas, etiquetas de `if`, ciclos |
+> | `document/graph` | `graph.test.ts` | bloque de tarjeta, ids duplicados, salidas repetidas, tope de 64, aristas, etiquetas de `if`, ciclos |
 > | `canvas/placement` | `placement.test.ts` | posición libre, hueco ocupado, grupos ignorados y respaldo |
 > | `workspace/package` | `package.test.ts` | árbol de manifiestos, respaldo por `getFiles`, `workspaceCheck` y ruta válida |
 >

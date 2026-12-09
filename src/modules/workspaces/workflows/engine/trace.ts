@@ -1,4 +1,4 @@
-import type { WorkflowPort } from "../canvas/graph";
+import type { WorkflowPort } from "../document/graph";
 import type { WorkflowNode } from "../nodes/types";
 
 /** Límites de lo que se guarda de una ejecución en memoria. */

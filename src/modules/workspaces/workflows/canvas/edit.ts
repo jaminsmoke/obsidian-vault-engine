@@ -1,6 +1,6 @@
 import { parseYaml, stringifyYaml, TextFileView, type App } from "obsidian";
 import { t } from "../../../../core/i18n";
-import { rewriteCardInJson, type Yaml } from "./rewrite";
+import { rewriteCardInJson, type Yaml } from "../document/rewrite";
 import { getCanvasSurface } from "./native";
 
 const nativeYaml: Yaml = {

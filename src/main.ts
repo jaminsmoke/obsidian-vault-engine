@@ -60,7 +60,7 @@ import {
   watchCanvasSelection,
   type NodeSelection,
 } from "./modules/workspaces/workflows/canvas/selection";
-import { isWorkflowSourceExtension } from "./modules/workspaces/workflows/canvas/format";
+import { isWorkflowSourceExtension } from "./modules/workspaces/workflows/document/format";
 import {
   WORKPAGE_VIEW_TYPE,
   WorkpageView,

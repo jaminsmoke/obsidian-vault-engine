@@ -2,7 +2,7 @@ import { TextFileView, type WorkspaceLeaf } from "obsidian";
 import { t } from "../../../../core/i18n";
 import { errorMessage } from "../../../../core/runtime/errors";
 import type ComposioToolsPlugin from "../../../../main";
-import { isWorkflowExtension, workflowFileExtensions } from "../canvas/format";
+import { isWorkflowExtension, workflowFileExtensions } from "../document/format";
 import type { WorkflowSnapshot } from "../engine/controller";
 import type { WorkflowInputs } from "../engine/inputs";
 import { mountWorkflowSurface, type WorkflowSurface } from "./surface";

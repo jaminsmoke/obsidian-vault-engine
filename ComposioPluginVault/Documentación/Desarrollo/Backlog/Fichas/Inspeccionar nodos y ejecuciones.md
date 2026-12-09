@@ -94,10 +94,10 @@ cssclasses:
 > - **Flujos llamados**: `WorkflowRuntime.call` devuelve `CallOutcome { results, trace }`; el nodo `call` acumula `trace.nested` (uno por elemento si viene de un `for`) y un subflujo fallido lanza `NestedCallError` con su traza parcial.
 > - **Inspector** (`ui/inspector.ts`, comando «Inspeccionar el workflow del Canvas activo» y botón en cada tarjeta): lista de nodos con su estado y bloques **Ajustes**, **Última ejecución** y **Error**; en un `call`, «Flujos llamados» con los parámetros y cada nodo, con tope de profundidad. Se refresca al ejecutar y cuando cambia el Canvas.
 > - **Formulario del `if`**: `path`, `op` (etiquetas en español) y `value`, con «Guardar en el Canvas». La conversión (`true`/`false`, números, texto y `{{input.nombre}}`) y la validación son `parseIfSettings`/`ifValueFromText` en `nodes/parse.ts`, compartidas con la lectura del Canvas.
-> - **Escritura** (`canvas/rewrite.ts`, `canvas/edit.ts`): sustituye solo el literal de texto de la tarjeta dentro del JSON sin reformatear el resto; con el Canvas abierto usa `setViewData` + `requestSave` y con el Canvas cerrado `Vault.process`.
+> - **Escritura** (`document/rewrite.ts`, `canvas/edit.ts`): sustituye solo el literal de texto de la tarjeta dentro del JSON sin reformatear el resto; con el Canvas abierto usa `setViewData` + `requestSave` y con el Canvas cerrado `Vault.process`.
 >
 > ### Archivos / commits / PR
-> - Código: `src/modules/workspaces/workflows/engine/trace.ts`, `engine/run.ts`, `engine/controller.ts`, `nodes/parse.ts`, `canvas/rewrite.ts`, `canvas/edit.ts`, `ui/inspector.ts`, `ui/card.ts`, `ui/styles.css`, `main.ts`.
+> - Código: `src/modules/workspaces/workflows/engine/trace.ts`, `engine/run.ts`, `engine/controller.ts`, `nodes/parse.ts`, `document/rewrite.ts`, `canvas/edit.ts`, `ui/inspector.ts`, `ui/card.ts`, `ui/styles.css`, `main.ts`.
 > - Pruebas: `test/workflow-trace.test.ts` (5 casos) y `test/workflow-edit.test.ts` (8 casos); ajustados los helpers de `test/workflows.test.ts`. 198 tests en total.
 >
 > ### Decisiones y desviaciones

@@ -2,7 +2,7 @@ import { getByPath, resolveCollection } from "../../../../core/data";
 import { t } from "../../../../core/i18n";
 import { errorMessage } from "../../../../core/runtime/errors";
 import { MAX_WORKFLOW_ITEMS, DEFAULT_DATAVIEW_LIMIT } from "../../../../core/runtime/time/limits";
-import type { WorkflowEdge, WorkflowGraph, WorkflowPort } from "../canvas/graph";
+import type { WorkflowEdge, WorkflowGraph, WorkflowPort } from "../document/graph";
 import type { CallNode, PrintNode, ReturnNode, TemplaterNode, ToolNode } from "../nodes/types";
 import { resolveInputs, type WorkflowInputs } from "./inputs";
 import {

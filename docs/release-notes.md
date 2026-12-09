@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.7.5
+
+- **Documento compartido (P100).** El formato, la lectura del grafo y la reescritura de tarjetas viven en `workflows/document/`, separados del adaptador de Canvas y del editor WASM. El ejecutor, el registro, el inspector, las tarjetas y los paquetes usan ese módulo común. Sin cambios de comportamiento.
+
 ## 0.7.4
 
 - **Catálogo local (P97).** Las fichas de `Documentación/Desarrollo/Conexiones/` dejan de versionarse y quedan como datos locales del vault; el plugin sigue leyéndolas en disco. Un clon nuevo arranca sin catálogo y puede recrearlo a mano; `docs/README.md` lo explica. Los tests generan sus propias fichas sintéticas.

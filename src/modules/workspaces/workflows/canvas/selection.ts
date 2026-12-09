@@ -1,6 +1,6 @@
 import { isRecord } from "../../../../core/data/guards";
 import type { CanvasSurface } from "./native";
-import { cardNodeId, type Yaml } from "./rewrite";
+import { cardNodeId, type Yaml } from "../document/rewrite";
 
 export type NodeSelection = { path: string; nodeId?: string };
 

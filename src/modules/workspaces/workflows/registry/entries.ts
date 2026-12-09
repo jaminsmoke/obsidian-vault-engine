@@ -1,6 +1,6 @@
 import { isRecord } from "../../../../core/data/guards";
-import { isInvalidWorkflowGraphError, parseWorkflowDocument } from "../canvas/format";
-import { workflowSource } from "../canvas/graph";
+import { isInvalidWorkflowGraphError, parseWorkflowDocument } from "../document/format";
+import { workflowSource } from "../document/graph";
 import { parseWorkflowNode } from "../nodes/parse";
 import type { EventKind } from "../nodes/types";
 

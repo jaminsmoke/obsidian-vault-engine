@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { setLocaleOverride, withLocale } from "../../../../core/i18n";
-import { readWorkflowGraph } from "../canvas/graph";
+import { readWorkflowGraph } from "../document/graph";
 import { resolveInputs, runKey, usesOnlyDefaults } from "./inputs";
 import { runWorkflow, type WorkflowNodeState } from "./run";
 import { parseWorkflowNode } from "../nodes/parse";

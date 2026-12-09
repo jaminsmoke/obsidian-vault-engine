@@ -83,7 +83,7 @@ cssclasses:
 
 > [!warning] Qué se toca
 > - **Imports internos:** los módulos bajo `workspaces/workflows/` ganan un `../` para llegar a `lib/`, `i18n/` y `payload/`.
-> - **Fronteras del paquete:** `packages/` importa `../workflows/canvas/format` y `../workpages/format`; `workflows/canvas/locator` importa `../../packages/format` y `../../packages/registry`.
+> - **Fronteras del paquete:** `packages/` importa `../workflows/document/format` y `../workpages/format`; `workflows/canvas/locator` importa `../../packages/format` y `../../packages/registry`.
 > - **`main.ts`:** 8 imports de `./workflows/...` pasan a `./workspaces/...`.
 > - **Tests:** las rutas de fixtures y los imports cambian con el módulo; no se reescriben casos.
 > - **Documentación:** `Arquitectura.md`, `Desarrollo.md`, `Tests/Cobertura actual.md` y las fichas que citan `src/modules/workspaces/workflows/...`.

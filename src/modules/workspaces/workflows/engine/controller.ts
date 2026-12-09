@@ -7,8 +7,8 @@ import type ComposioToolsPlugin from "../../../../main";
 import {
   isWorkflowSourceExtension,
   parseWorkflowDocument,
-} from "../canvas/format";
-import { readWorkflowGraph, type WorkflowEdge, type WorkflowGraph } from "../canvas/graph";
+} from "../document/format";
+import { readWorkflowGraph, type WorkflowEdge, type WorkflowGraph } from "../document/graph";
 import { createWorkflowRegistry } from "../registry/obsidian";
 import type { WorkflowTarget } from "../registry/entries";
 import { isWorkflowReadTool } from "../nodes/read-tools";

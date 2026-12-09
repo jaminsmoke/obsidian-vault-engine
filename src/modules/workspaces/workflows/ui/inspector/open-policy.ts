@@ -1,4 +1,4 @@
-import { isCanvasPath, isWorkflowPath } from "../../canvas/format";
+import { isCanvasPath, isWorkflowPath } from "../../document/format";
 
 /** Un `.workflow` siempre; un `.canvas` solo dentro de las carpetas de workflows. */
 const GRAPH_ROOTS = ["Workflows/", "Workspaces/"];

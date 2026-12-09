@@ -26,7 +26,7 @@ cssclasses:
 >
 > **Hoy en el código** (líneas de entonces; la feature ya está entregada)
 > - No existe un nodo de llamada: los tipos son `start`, `tool`, `for`, `if`, `print` y `return` (`src/modules/workspaces/workflows/nodes/types.ts:29`, `nodes/library.ts:22-47`, `nodes/parse.ts:32-94`).
-> - `readWorkflowGraph` lee un solo Canvas, rechaza más de 64 nodos y comprueba ciclos dentro de ese Canvas (`canvas/graph.ts:44-92`). Los ciclos entre Canvas no se contemplan.
+> - `readWorkflowGraph` lee un solo Canvas, rechaza más de 64 nodos y comprueba ciclos dentro de ese Canvas (`document/graph.ts:44-92`). Los ciclos entre Canvas no se contemplan.
 > - `locateWorkflow(vault, id, start)` ya encuentra un Canvas por el `workflow` de su nodo `start`, entonces acotado a `Workflows/` (`canvas/locator.ts:7-40`), pero hoy solo lo usan los paneles (`ui/card.ts:65`).
 > - El límite de 50 consultas es una variable local de cada `runWorkflow` (`engine/run.ts:38-43`), así que un workflow llamado tendría su propio límite.
 > - Las salidas con nombre salen de los nodos `return` (`run.ts:115-119`) y `runWorkflow` devuelve el mapa `results`. El controlador publica la Base de la salida que la declare y exige que haya una sola (`engine/controller.ts:94-101`).

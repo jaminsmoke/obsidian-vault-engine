@@ -1,4 +1,4 @@
-import type { WorkflowEdge, WorkflowPort } from "../canvas/graph";
+import type { WorkflowEdge, WorkflowPort } from "../document/graph";
 import { inputName } from "../nodes/inputs";
 import { nodeFamilies, nodeLibrary } from "../nodes/library";
 import { t } from "../../../../core/i18n";

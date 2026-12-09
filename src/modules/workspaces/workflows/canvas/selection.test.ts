@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { selectedWorkflowNodeId, selectWorkflowNode } from "./selection";
 import type { CanvasSurface } from "./native";
-import type { Yaml } from "./rewrite";
+import type { Yaml } from "../document/rewrite";
 
 /** Parser mínimo: devuelve solo el `id` del bloque del nodo. */
 const yaml: Yaml = {
