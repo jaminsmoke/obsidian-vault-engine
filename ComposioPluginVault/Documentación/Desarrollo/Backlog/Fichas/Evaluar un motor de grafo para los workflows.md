@@ -23,10 +23,16 @@ Rama local `codex/p103-cpp-wasm`, creada desde `main` en `1e39145`. El piloto us
 
 - [x] Abrir una rama y una copia de trabajo independientes.
 - [x] Abrir el piloto compilado a WASM en una vista experimental de Obsidian 1.15.1. Se comprobó el render, la simulación y la reapertura del archivo de prueba.
-- [ ] Verificar edición de conexiones tipadas, parámetros, deshacer y guardado reversible del `.workflow`.
+- [x] Verificar creación desde cero, conexiones tipadas, parámetros, deshacer y guardado reversible del `.workflow`.
 - [ ] Comparar la apertura, la latencia de interacción, la CPU en reposo, la memoria y el tamaño distribuible frente al laboratorio de referencia.
 
 Primera prueba en Obsidian 1.15.1: siete nodos y seis conexiones de ejecución. Arrastrar y volver a abrir conservó la posición y el contenido de las tarjetas. La ejecución con dos repositorios ficticios devolvió uno sin actividad. El archivo experimental `main.js` con WASM incluido ocupa 1 059 223 bytes (330 415 con gzip).
+
+### Workflows Editor 0.2.0
+
+En la bóveda de pruebas de Obsidian 1.15.1 se creó desde cero un workflow, se editó el evento, se conectó la salida, se deshizo y rehízo la conexión, y se guardó y ejecutó tras reabrir el documento. La prueba web también recorrió las ramas Sí y No con una condición y verificó el enlace numérico al evento, el rechazo de puertos incompatibles y el arrastre de pines.
+
+La vista ofrece comandos para crear y editar archivos `.workflow`, guarda en el formato que usa Canvas y ejecuta la simulación con el motor existente. El lienzo deja de solicitar frames cuando termina la interacción. La selección de un editor para producción y las mediciones comparables en Obsidian siguen abiertas.
 
 ## Contexto / Problema
 

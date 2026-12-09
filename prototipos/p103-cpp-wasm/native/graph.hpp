@@ -8,6 +8,7 @@ struct Pin {
     int id;
     int kind;
     bool input;
+    int row;
     std::string label;
 };
 
@@ -29,4 +30,4 @@ struct Link {
     bool active = false;
 };
 
-void drawGraph(std::vector<Node>& nodes, const std::vector<Link>& links, bool fit);
+void drawGraph(const std::vector<Node>& nodes, const std::vector<Link>& links, bool fit);

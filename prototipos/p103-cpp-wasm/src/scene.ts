@@ -1,0 +1,142 @@
+import type { WorkflowEdge, WorkflowPort } from "../../../src/modules/workspaces/workflows/canvas/graph";
+import { inputName } from "../../../src/modules/workspaces/workflows/nodes/inputs";
+import { catalog } from "./catalog";
+import type { Draft, Point } from "./document";
+import type { Renderer } from "./native";
+
+type Pin = {
+  node: string; key: string; label: string; direction: "input" | "output"; kind: 0 | 1 | 2; row: number;
+  port?: WorkflowPort; parameter?: string;
+};
+type Wire = { key: string; source: Pin; target: Pin; flow?: WorkflowEdge };
+type Selection = { node: string } | { wire: Wire };
+
+export function flowKey(edge: WorkflowEdge) { return edge.from + ":" + edge.port + ":" + edge.to; }
+const pinKey = (pin: Pin) => pin.node + ":" + pin.key;
+
+function describe(draft: Draft) {
+  const pins: Pin[] = [];
+  const wires: Wire[] = [];
+  const flow = [...draft.graph.outgoing.values()].flat();
+  const incoming = new Map(flow.map((edge) => [edge.to, edge.from]));
+
+  function listOutput(id: string): boolean {
+    const node = draft.graph.nodes.get(id);
+    if (node?.type === "event") return Array.isArray(node.value);
+    if (node?.type === "for" || node?.type === "dataview" || (node?.type === "tool" && node.paginate)) return true;
+    const upstream = incoming.get(id);
+    return Boolean(upstream && (node?.type === "if" || node?.type === "return") && listOutput(upstream));
+  }
+
+  function pin(config: Pin) {
+    pins.push(config);
+    return config;
+  }
+  for (const [id, { node }] of draft.cards) {
+    if (node.type !== "event") pin({ node: id, key: "in", label: "Entrada", direction: "input", kind: 0, row: 0 });
+    if (node.type === "if") {
+      pin({ node: id, key: "true", label: "Sí", direction: "output", kind: 0, row: 0, port: "true" });
+      pin({ node: id, key: "false", label: "No", direction: "output", kind: 0, row: 2, port: "false" });
+      if (node.op !== "exists") pin({ node: id, key: "threshold", label: "Valor", direction: "input", kind: 2, row: 3 });
+    } else if (node.type !== "print") {
+      pin({ node: id, key: "next", label: "Salida", direction: "output", kind: 0, row: 0, port: "next" });
+    }
+    if (node.type === "event") {
+      let row = 1;
+      for (const [key, input] of Object.entries(node.inputs ?? {})) {
+        if (input.type === "number") pin({ node: id, key: "arg-" + key, label: key, direction: "output", kind: 2, row: row++, parameter: key });
+      }
+    }
+  }
+
+  const findPin = (node: string, key: string) => pins.find((candidate) => candidate.node === node && candidate.key === key);
+  for (const edge of flow) {
+    const source = findPin(edge.from, edge.port);
+    const target = findPin(edge.to, "in");
+    if (source && target) wires.push({ key: flowKey(edge), source, target, flow: edge });
+    if (!listOutput(edge.from)) continue;
+    const listKey = "list-" + edge.port;
+    const output = findPin(edge.from, listKey) ?? pin({ node: edge.from, key: listKey,
+      label: "Lista", direction: "output", kind: 1, row: edge.port === "false" ? 3 : 1 });
+    const input = pin({ node: edge.to, key: "list-in", label: "Lista", direction: "input", kind: 1, row: 1 });
+    wires.push({ key: flowKey(edge) + ":list", source: output, target: input });
+  }
+  for (const [id, { node }] of draft.cards) {
+    if (node.type !== "if") continue;
+    const parameter = inputName(node.value);
+    const target = findPin(id, "threshold");
+    if (!parameter || !target) continue;
+    let parent = incoming.get(id);
+    while (parent && incoming.has(parent)) parent = incoming.get(parent);
+    const source = parent ? findPin(parent, "arg-" + parameter) : undefined;
+    if (source) wires.push({ key: parent + ":parameter:" + id, source, target });
+  }
+  return { pins, wires };
+}
+
+export function createScene(renderer: Renderer) {
+  const keys = new Map<string, number>();
+  let next = 1;
+  let nodes = new Map<number, string>();
+  let pins = new Map<number, Pin>();
+  let wires = new Map<number, Wire>();
+  const id = (key: string) => {
+    const existing = keys.get(key);
+    if (existing !== undefined) return existing;
+    const value = next++;
+    keys.set(key, value);
+    return value;
+  };
+  const nodeId = (node: string) => id("node:" + node);
+  const pinId = (pin: Pin) => id("pin:" + pinKey(pin));
+  const linkId = (wire: string) => id("wire:" + wire);
+
+  return {
+    sync(draft: Draft) {
+      const current = describe(draft);
+      const nextNodes = new Map([...draft.cards.keys()].map((key) => [nodeId(key), key]));
+      const nextWires = new Map(current.wires.map((wire) => [linkId(wire.key), wire]));
+      for (const key of wires.keys()) if (!nextWires.has(key)) renderer.send("delete_link", key);
+      for (const key of nodes.keys()) if (!nextNodes.has(key)) renderer.send("delete_node", key);
+      nodes = nextNodes;
+      wires = nextWires;
+      pins = new Map(current.pins.map((pin) => [pinId(pin), pin]));
+      renderer.send("clear_graph");
+      for (const [key, card] of draft.cards) {
+        const { detail, family, label } = catalog[card.node.type];
+        renderer.send("node", nodeId(key), card.node.label ?? label, detail, family, card.position.x, card.position.y);
+      }
+      for (const [key, pin] of pins) {
+        renderer.send("pin", nodeId(pin.node), key, pin.kind, Number(pin.direction === "input"), pin.row, pin.label);
+      }
+      for (const [key, wire] of wires) {
+        renderer.send("link", key, pinId(wire.source), pinId(wire.target), wire.source.kind);
+      }
+    },
+    pins: () => pins,
+    select(value?: Selection) {
+      if (!value) renderer.send("select", 0, 0);
+      else if ("node" in value) renderer.send("select", nodeId(value.node), 0);
+      else renderer.send("select", linkId(value.wire.key), 1);
+    },
+    selection(): Selection | undefined {
+      const node = nodes.get(renderer.get("selected_node"));
+      if (node) return { node };
+      const wire = wires.get(renderer.get("selected_link"));
+      return wire ? { wire } : undefined;
+    },
+    positions(): Map<string, Point> {
+      return new Map([...nodes].map(([key, node]) => [node, {
+        x: Math.round(renderer.get("node_x", key)), y: Math.round(renderer.get("node_y", key)),
+      }]));
+    },
+    reset() {
+      for (const key of nodes.keys()) renderer.send("node_state", key, 0);
+      for (const key of wires.keys()) renderer.send("link_state", key, 0);
+    },
+    nodeState: (node: string, state: number) => renderer.send("node_state", nodeId(node), state),
+    linkState: (edge: WorkflowEdge, state: number) => renderer.send("link_state", linkId(flowKey(edge)), state),
+  };
+}
+export type Scene = ReturnType<typeof createScene>;
+export type { Pin, Selection };

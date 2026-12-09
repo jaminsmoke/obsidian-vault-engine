@@ -1,6 +1,5 @@
 import { build } from "esbuild";
 import { copyFile, mkdir, readFile } from "node:fs/promises";
-import { workflowSource } from "../../src/modules/workspaces/workflows/canvas/graph";
 
 const root = new URL("./", import.meta.url);
 const dist = new URL("dist/", root);
@@ -16,19 +15,11 @@ const base = {
   loader: { ".workflow": "text" },
   banner: { js: license.join("\n") },
 };
-const pilot = JSON.parse(await readFile(new URL(
-  "../../src/modules/workspaces/fixtures/workflows/repositorios-sin-actividad.workflow", root,
-), "utf8"));
-const blocks = Object.fromEntries(pilot.nodes.flatMap(({ text }) => {
-  const block = workflowSource(text);
-  return block ? [[block, Bun.YAML.parse(block)]] : [];
-}));
 await mkdir(preview, { recursive: true });
 await Promise.all([
   build({ ...base, entryPoints: ["src/plugin.ts"], external: ["obsidian"], format: "cjs",
     define: { "import.meta.url": '""' }, outfile: "dist/main.js" }),
-  build({ ...base, entryPoints: ["src/preview.ts"], format: "esm",
-    define: { __PILOT_BLOCKS__: JSON.stringify(blocks) }, outfile: "dist/preview/main.js" }),
+  build({ ...base, entryPoints: ["src/preview.ts"], format: "esm", outfile: "dist/preview/main.js" }),
   copyFile(new URL("manifest.json", root), new URL("manifest.json", dist)),
   copyFile(new URL("index.html", root), new URL("index.html", preview)),
   copyFile(new URL("src/styles.css", root), new URL("styles.css", dist)),

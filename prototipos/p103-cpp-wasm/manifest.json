@@ -1,9 +1,9 @@
 {
   "id": "composio-workflow-wasm-lab",
-  "name": "P103 · Editor C++/WASM",
-  "version": "0.1.0",
+  "name": "Workflows Editor",
+  "version": "0.2.0",
   "minAppVersion": "1.15.1",
-  "description": "Vista local experimental para el piloto de workflows.",
+  "description": "Editor local experimental para workflows de Composio Tools.",
   "author": "JaminSmoke",
   "isDesktopOnly": true
 }

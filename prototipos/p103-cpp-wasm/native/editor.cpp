@@ -49,9 +49,35 @@ EMSCRIPTEN_KEEPALIVE void lab_node(int id, const char* title, const char* detail
     ed::SetNodePosition(id, ImVec2(x, y));
 }
 
-EMSCRIPTEN_KEEPALIVE void lab_pin(int nodeId, int id, int kind, int input, const char* label) {
-    if (auto* node = findNode(nodeId)) node->pins.push_back({id, kind, input != 0, label});
+EMSCRIPTEN_KEEPALIVE void lab_pin(int nodeId, int id, int kind, int input, int row, const char* label) {
+    if (auto* node = findNode(nodeId)) node->pins.push_back({id, kind, input != 0, row, label});
 }
+
+EMSCRIPTEN_KEEPALIVE void lab_clear_graph() {
+    nodes.clear();
+    links.clear();
+}
+
+EMSCRIPTEN_KEEPALIVE void lab_select(int id, int link) {
+    ed::ClearSelection();
+    if (id > 0) {
+        if (link) ed::SelectLink(id);
+        else ed::SelectNode(id);
+    }
+}
+
+EMSCRIPTEN_KEEPALIVE int lab_selected_node() {
+    ed::NodeId selected;
+    return ed::GetSelectedNodes(&selected, 1) ? static_cast<int>(selected.Get()) : 0;
+}
+
+EMSCRIPTEN_KEEPALIVE int lab_selected_link() {
+    ed::LinkId selected;
+    return ed::GetSelectedLinks(&selected, 1) ? static_cast<int>(selected.Get()) : 0;
+}
+
+EMSCRIPTEN_KEEPALIVE void lab_delete_node(int id) { ed::DeleteNode(id); }
+EMSCRIPTEN_KEEPALIVE void lab_delete_link(int id) { ed::DeleteLink(id); }
 
 EMSCRIPTEN_KEEPALIVE void lab_link(int id, int source, int target, int kind) {
     links.push_back({id, source, target, kind});
@@ -110,6 +136,7 @@ EMSCRIPTEN_KEEPALIVE void lab_frame(float width, float height, float scale, floa
 }
 
 EMSCRIPTEN_KEEPALIVE void lab_shutdown() {
+    if (webgl > 0) emscripten_webgl_make_context_current(webgl);
     if (editor) {
         ed::SetCurrentEditor(nullptr);
         ed::DestroyEditor(editor);
