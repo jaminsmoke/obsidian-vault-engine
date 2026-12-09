@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.43
+
+- **Core por dominio (P49).** `core/api`, `core/payload` y `core/lib` desaparecen: quedan `core/composio`, `core/data`, `core/security`, `core/runtime` y `core/i18n`. La ejecución y el cliente viven juntos; datos, seguridad y runtime tienen carpeta propia. Sin cambios de comportamiento; 582 tests, build y lint en verde.
+
 ## 0.5.42
 
 - **Base contextualizada (P48).** `api`, `payload`, `lib` e `i18n` pasan a `src/core/`; `plugin/` pasa a `src/host/`. La raíz de `src` queda con `core`, `host`, `modules`, `ui` y `main.ts`. Sin cambios de comportamiento; 582 tests, build y lint en verde.
