@@ -5,9 +5,10 @@ import {
   pluginSettingsUri,
   pluginState,
   type PluginState,
+  type RecommendedPluginId,
 } from "../integrations/plugins";
 import { assistedHost } from "../integrations/installer";
-import { promptAssistedInstall } from "./assisted-install";
+import { installRecommendedPlugin } from "./assisted-install";
 import type ComposioToolsPlugin from "../main";
 
 function statusLabel(state: PluginState): string {
@@ -16,14 +17,27 @@ function statusLabel(state: PluginState): string {
   return t("integrations.statusMissing");
 }
 
-/** Consentimiento de plugins recomendados; no instala nada por su cuenta. */
+/** Consentimiento de plugins recomendados; instala al guardar si se marca. */
 export class RecommendedPluginsModal extends Modal {
+  private readonly pending = new Set<RecommendedPluginId>();
+  private canInstall = false;
+
   constructor(private readonly plugin: ComposioToolsPlugin) {
     super(plugin.app);
   }
 
   onOpen(): void {
     this.titleEl.setText(t("integrations.group"));
+    this.canInstall =
+      this.plugin.settings.assistedInstall && assistedHost(this.plugin.app) !== null;
+    this.pending.clear();
+    if (this.canInstall) {
+      for (const recommended of RECOMMENDED_PLUGINS) {
+        if (pluginState(this.plugin.app, recommended.id) !== "enabled") {
+          this.pending.add(recommended.id);
+        }
+      }
+    }
     this.render();
   }
 
@@ -46,19 +60,21 @@ export class RecommendedPluginsModal extends Modal {
         row.addToggle((toggle) =>
           toggle
             .setValue(Boolean(this.plugin.settings.integrations[recommended.id]))
+            .setTooltip(t("integrations.accept"))
             .onChange(async (value) => {
               this.plugin.settings.integrations[recommended.id] = value;
               await this.plugin.saveSettings();
             }),
         );
       } else {
-        if (this.plugin.settings.assistedInstall && assistedHost(this.plugin.app)) {
-          row.addButton((button) =>
-            button
-              .setButtonText(t("integrations.install"))
-              .setCta()
-              .onClick(() => {
-                void promptAssistedInstall(this.plugin, recommended);
+        if (this.canInstall) {
+          row.addToggle((toggle) =>
+            toggle
+              .setValue(this.pending.has(recommended.id))
+              .setTooltip(t("integrations.install"))
+              .onChange((value) => {
+                if (value) this.pending.add(recommended.id);
+                else this.pending.delete(recommended.id);
               }),
           );
         }
@@ -72,6 +88,12 @@ export class RecommendedPluginsModal extends Modal {
       }
     }
 
+    if (this.pending.size > 0) {
+      contentEl.createEl("p", {
+        text: t("integrations.installWarning"),
+        cls: "composio-hint",
+      });
+    }
     contentEl.createEl("p", {
       text: t("integrations.consentNote"),
       cls: "composio-hint",
@@ -98,9 +120,21 @@ export class RecommendedPluginsModal extends Modal {
           this.plugin.settings.pluginsSkipped.push(recommended.id);
         }
       }
+      await this.plugin.saveSettings();
+      this.close();
+      return;
+    }
+
+    const toInstall = [...this.pending];
+    this.close();
+    for (const id of toInstall) {
+      const recommended = RECOMMENDED_PLUGINS.find((item) => item.id === id);
+      if (!recommended) continue;
+      if (await installRecommendedPlugin(this.plugin, recommended)) {
+        this.plugin.settings.integrations[id] = true;
+      }
     }
     await this.plugin.saveSettings();
-    if (save) new Notice(t("integrations.saved"));
-    this.close();
+    new Notice(t("integrations.saved"));
   }
 }

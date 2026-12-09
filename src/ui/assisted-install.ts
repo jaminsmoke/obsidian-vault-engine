@@ -33,6 +33,30 @@ export async function promptAssistedInstall(
   new AssistedInstallModal(plugin, recommended, manifest).open();
 }
 
+/** Instala y habilita sin segunda confirmación; el consentimiento ya se dio. */
+export async function installRecommendedPlugin(
+  plugin: ComposioToolsPlugin,
+  recommended: RecommendedPlugin,
+): Promise<boolean> {
+  new Notice(t("integrations.resolving"));
+  const manifest = await resolveLatestManifest(
+    (url) => requestUrl({ url }).json as Promise<unknown>,
+    recommended,
+  );
+  if (!manifest) {
+    new Notice(t("integrations.resolveFailed", { name: t(recommended.nameKey) }), 6000);
+    return false;
+  }
+  new Notice(t("integrations.installing"));
+  const result = await installAssisted(plugin.app, recommended, manifest);
+  if (result.ok) {
+    new Notice(t("integrations.installOk", { name: t(recommended.nameKey) }), 6000);
+    return true;
+  }
+  new Notice(t("integrations.installFailed", { name: t(recommended.nameKey) }), 8000);
+  return false;
+}
+
 class AssistedInstallModal extends Modal {
   constructor(
     private readonly plugin: ComposioToolsPlugin,

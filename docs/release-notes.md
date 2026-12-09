@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.48
+
+- **Instalación automática tras consentimiento (P54).** El modal de integraciones marca los plugins recomendados que faltan; al guardar, Composio los instala y habilita. `assistedInstall` queda activo por defecto y se puede desactivar para volver al flujo manual. La API interna se probó con Dataview 0.5.68 (instalado, habilitado y API disponible).
+
 ## 0.5.47
 
 - **Instalación asistida experimental (P54).** Con el ajuste apagado por defecto, Ajustes → Integraciones puede instalar y habilitar Dataview/Templater tras una confirmación con repo y versión. Usa la API interna de Obsidian, valida el manifest y cae al enlace de Complementos si falla. No se instala nada automáticamente ni desde repos fuera de la allowlist.

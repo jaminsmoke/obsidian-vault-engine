@@ -26,7 +26,7 @@ describe("DEFAULT_SETTINGS", () => {
     expect(DEFAULT_SETTINGS.pluginsPrompted).toBe(false);
     expect(DEFAULT_SETTINGS.pluginsSkipped).toEqual([]);
     expect(DEFAULT_SETTINGS.integrations).toEqual({});
-    expect(DEFAULT_SETTINGS.assistedInstall).toBe(false);
+    expect(DEFAULT_SETTINGS.assistedInstall).toBe(true);
   });
 
   test("activa workspaces y solo pliega avanzado", () => {

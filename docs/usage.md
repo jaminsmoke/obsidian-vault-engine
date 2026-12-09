@@ -68,7 +68,7 @@ En Ajustes, **Usar Workspaces** (con Project API key) activa la raíz `Workspace
 
 ## Integraciones opcionales
 
-Composio puede trabajar con **Dataview** y **Templater** si los tienes instalados y habilitados. Son opcionales y el plugin no los instala por su cuenta: en Ajustes → **Integraciones** (o con el comando *Revisar integraciones opcionales*) ves su estado, abres su ficha de Complementos y decides si permites que Composio los use. Si activas **Instalación asistida (experimental)**, puedes instalar y habilitar desde el propio aviso; usa una API interna de Obsidian y puede cambiar entre versiones. Sin esos plugins, todo lo demás funciona igual.
+Composio puede trabajar con **Dataview** y **Templater** si los tienes instalados y habilitados. Son opcionales: en Ajustes → **Integraciones** (o con el comando *Revisar integraciones opcionales*) ves su estado y decides qué permisos das. Al guardar el consentimiento, **Instalación automática (experimental)** instala y habilita los plugins marcados; puedes desactivar ese ajuste para usar el flujo manual de Complementos. Usa una API interna de Obsidian y puede cambiar entre versiones. Sin esos plugins, todo lo demás funciona igual.
 
 ## Estado actual
 

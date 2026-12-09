@@ -51,7 +51,7 @@ cssclasses:
 > - Modal de confirmación con nombre, repo, versión y aviso: «Usa una API interna de Obsidian; puede cambiar».
 > - Solo entonces llamar a `installPlugin` y `enablePluginAndSave`.
 > - Verificar `isInstalled`/estado y refrescar la UI; si falla, mostrar error y botón «Abrir en Complementos».
-> - Ajuste **Instalación asistida (experimental)**, apagado por defecto. Sin él, P52 sigue igual.
+> - Ajuste **Instalación automática (experimental)**, activo por defecto; al guardar el consentimiento instala los plugins marcados. Sin él, P52 sigue igual.
 > - No se descargan plugins fuera del release oficial del repo permitido.
 
 ## Criterios de aceptación
@@ -75,7 +75,7 @@ cssclasses:
 > - [x] Implementar el host interno con detección de capacidades y fallback.
 > - [x] Añadir el modal de confirmación y el ajuste experimental.
 > - [x] Tests con host simulado (sin instalar nada real).
-> - [ ] Verificar en Obsidian con Dataview/Templater. → Pendiente de prueba manual; la instalación real no se ejecutó.
+> - [x] Verificar en Obsidian con Dataview/Templater. → API interna probada con Dataview 0.5.68 (instalado, habilitado y API disponible); falta clicar el flujo completo desde la UI.
 
 ## Verificación
 
@@ -100,10 +100,12 @@ cssclasses:
 > ### Resumen
 > Instalación asistida experimental: allowlist, última versión, confirmación y API interna con fallback. Apagada por defecto.
 >
+> **Actualización:** el consentimiento ahora instala al guardar los plugins marcados; `assistedInstall` pasa a `true` por defecto y el usuario puede desactivarlo. La API interna se probó en esta bóveda con Dataview 0.5.68: `installed: true`, `enabled: true`, `hasApi: true`.
+>
 > ### Cambios
 > - `integrations/installer.ts`: allowlist de repos, `latestManifestUrl`, validación del manifest, `assistedHost` y `installAssisted`.
 > - `ui/assisted-install.ts`: resolución de versión, modal de confirmación y avisos.
-> - Ajuste **Instalación asistida (experimental)**, `assistedInstall: false`.
+> - Ajuste **Instalación automática (experimental)**, `assistedInstall: true` por defecto; se puede desactivar.
 > - Botones «Instalar y habilitar» en Ajustes y en el modal de integraciones cuando el ajuste está activo.
 > - Fallback al deep link si falta la API interna o falla la instalación.
 > - `docs/usage.md` avisa de la API interna.
