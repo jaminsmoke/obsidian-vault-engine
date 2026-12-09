@@ -57,6 +57,7 @@ import { registerWorkspaceExplorer } from "./modules/workspaces/packages/ui/expl
 import { promptInsertFrame } from "./modules/documents/insertion/insert-frame-picker";
 import { FRAME_COMMANDS } from "./modules/documents/insertion/frame-commands";
 import { removeEditingToolbarMenu, syncEditingToolbar } from "./integrations/editing-toolbar";
+import { promptCustomEvent } from "./modules/workspaces/workflows/ui/custom-event";
 import { ComposioView, VIEW_TYPE } from "./ui/view/tab";
 import { ComposioSettingTab } from "./ui/settings/tab";
 
@@ -182,6 +183,14 @@ export default class ComposioToolsPlugin extends Plugin {
     }
 
     this.addCommand({
+      id: "trigger-event",
+      name: t("cmd.triggerEvent"),
+      callback: () => {
+        void promptCustomEvent(this);
+      },
+    });
+
+    this.addCommand({
       id: "refresh-tools",
       name: t("cmd.refreshTools"),
       callback: () => {
@@ -254,6 +263,11 @@ export default class ComposioToolsPlugin extends Plugin {
 
   onunload(): void {
     void removeEditingToolbarMenu(this.app);
+  }
+
+  /** API pública para lanzar un evento custom desde otro plugin o script. */
+  triggerEvent(name: string, params: Record<string, unknown> = {}) {
+    return this.workflows.triggerEvent(name, params);
   }
 
   async activateView(): Promise<void> {

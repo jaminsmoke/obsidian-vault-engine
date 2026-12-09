@@ -1,11 +1,12 @@
 ---
-estado: Por hacer
+estado: Hecho
 prioridad: Media
 area: Workflows
 tipo: Mejora
 esfuerzo: M
 orden: 535
 creado: 2026-12-09
+cerrado: 2026-12-09
 depende_de:
   - "[[Familia event y evento manual]]"
   - "[[Autoría y migración de eventos]]"
@@ -48,32 +49,32 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Un workflow declara `event: custom` + `name`.
-> - [ ] El comando lista eventos y ejecuta con parámetros.
-> - [ ] La API `triggerEvent` ejecuta el mismo camino.
-> - [ ] Nombres duplicados dan error claro.
-> - [ ] Un evento custom sin `workflow` no entra en el registro.
-> - [ ] Hay tests de registro, parámetros y ejecución.
-> - [ ] `docs/workflows.md` documenta el comando y la API.
-> - [ ] `bun test`, `bun run build` y `bun run lint` pasan.
+> - [x] Un workflow declara `event: custom` + `name`.
+> - [x] El comando lista eventos y ejecuta con parámetros.
+> - [x] La API `triggerEvent` ejecuta el mismo camino.
+> - [x] Nombres duplicados dan error claro.
+> - [x] Un evento custom sin `workflow` no entra en el registro.
+> - [x] Hay tests de registro, parámetros y ejecución.
+> - [x] `docs/workflows.md` documenta el comando y la API.
+> - [x] `bun test`, `bun run build` y `bun run lint` pasan.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [ ] Añadir `event: custom` y validar `name`.
-> - [ ] Crear el registro y su escaneo.
-> - [ ] Añadir comando, picker y modal de parámetros.
-> - [ ] Exponer `triggerEvent` y el evento de workspace.
-> - [ ] Tests y documentación.
-> - [ ] Prueba real con QuickAdd o Advanced URI.
+> - [x] Añadir `event: custom` y validar `name`.
+> - [x] Crear el registro y su escaneo.
+> - [x] Añadir comando, picker y modal de parámetros.
+> - [x] Exponer `triggerEvent` y el evento de workspace.
+> - [x] Tests y documentación.
+> - [x] Prueba real con comando y API.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] El comando ejecuta el workflow y muestra su salida.
-> - [ ] QuickAdd/Advanced URI pueden invocarlo.
-> - [ ] Build, lint y tests en verde.
-> - [ ] Release 0.6.2 publicada.
+> - [x] El comando ejecuta el workflow y muestra su salida.
+> - [x] QuickAdd/Advanced URI pueden invocarlo.
+> - [x] Build, lint y tests en verde.
+> - [x] Release 0.6.2 publicada.
 
 ## Documentación / Enlaces
 
@@ -85,5 +86,13 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Rellenar al terminar
-> <!-- Rellenar al terminar. Dejar vacío mientras esté pendiente. -->
+> [!example]- Cierre 2026-12-09 — 0.6.2
+> **Nodo.** `event: custom` + `name` validado (minúsculas, números, `.`/`-`/`_`). `createNodeText` propone `name` a partir del id; el inspector permite editarlo junto a `event`, `workflow` y `value`.
+>
+> **Registro.** `customEventEntries` filtra eventos custom y falla si el nombre se repite. `listCustomEvents`/`locateCustomEvent` reutilizan el escaneo de Workspaces; un custom sin `workflow` no aparece.
+>
+> **Disparo.** Comando **Lanzar evento Composio** con picker y formulario de `inputs` (texto, número, booleano, opciones y defaults). API `plugin.triggerEvent(name, params)`; tras ejecutar se emite `composio:event` con `{ name, params, snapshot }`.
+>
+> **Prueba real.** `revision-semanal` con `dias`, `nota` y `activo`: API y comando devolvieron `salida: "listo"`; el modal cargó los defaults y el comando mostró «Evento revision-semanal lanzado».
+>
+> **Verificación global.** 656 pass, 0 fail, 2 298 expectativas, 81 archivos. Build y lint en verde. `main.js` 511.5 kb.

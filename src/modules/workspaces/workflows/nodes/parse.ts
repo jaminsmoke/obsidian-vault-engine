@@ -90,8 +90,12 @@ export function parseWorkflowNode(data: unknown): WorkflowNode {
     case "event": {
       const kind = string(data.event) ?? (data.type === "start" ? "manual" : undefined);
       if (!kind) throw new Error(t("wfe.eventMissing", { id }));
-      if (kind !== "manual" && kind !== "page-open") {
+      if (kind !== "manual" && kind !== "page-open" && kind !== "custom") {
         throw new Error(t("wfe.eventUnsupported", { id, event: kind }));
+      }
+      const name = string(data.name);
+      if (kind === "custom" && (!name || !/^[a-z][a-z0-9._-]*$/.test(name) || name.length > 64)) {
+        throw new Error(t("wfe.eventName", { id }));
       }
       return {
         id, label, type: "event", event: kind,
@@ -99,6 +103,7 @@ export function parseWorkflowNode(data: unknown): WorkflowNode {
         value: data.value,
         workflow: workflowId(data.workflow),
         inputs: parseInputs(data.inputs, id),
+        name: kind === "custom" ? name : undefined,
       };
     }
     case "return":

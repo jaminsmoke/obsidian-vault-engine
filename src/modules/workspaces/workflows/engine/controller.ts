@@ -9,7 +9,7 @@ import {
   parseWorkflowDocument,
 } from "../canvas/format";
 import { readWorkflowGraph, type WorkflowGraph } from "../canvas/graph";
-import { locateWorkflow, type WorkflowTarget } from "../canvas/locator";
+import { locateCustomEvent, locateWorkflow, type WorkflowTarget } from "../canvas/locator";
 import { isWorkflowReadTool } from "../nodes/read-tools";
 import { projectBaseRows } from "../storage/rows";
 import { publishBaseRows } from "../storage/vault";
@@ -17,6 +17,7 @@ import { canUseWorkspaces } from "../../packages/lifecycle/create";
 import { runDataviewQuery } from "../../../../integrations/dataview";
 import { createNoteFromTemplate } from "../../../../integrations/templater";
 import { enterCall, type CallFrame } from "./calls";
+import type { WorkflowInput } from "../nodes/types";
 import { PageOpenGuard } from "./page-open";
 import { runKey, usesOnlyDefaults } from "./inputs";
 import {
@@ -94,6 +95,26 @@ export class WorkflowController {
     );
   }
 
+  async eventInputs(
+    path: string, eventId: string,
+  ): Promise<Record<string, WorkflowInput> | undefined> {
+    const graph = await this.readGraph(path);
+    const node = graph.nodes.get(eventId);
+    return node?.type === "event" ? node.inputs : undefined;
+  }
+
+  /** Lanza un evento custom por nombre y deja el resultado en el snapshot. */
+  async triggerEvent(
+    name: string, params: Record<string, unknown> = {},
+  ): Promise<Snapshot> {
+    const target = await locateCustomEvent(
+      this.plugin.app.vault, name, canUseWorkspaces(this.plugin.settings),
+    );
+    const snapshot = await this.run(target.path, target.event, { params });
+    this.plugin.app.workspace.trigger("composio:event", { name, params, snapshot });
+    return snapshot;
+  }
+
   refreshContext(): void {
     for (const [path, snapshot] of this.snapshots) {
       if (snapshot.scope !== this.plugin.client.accountScope) this.snapshots.delete(path);
@@ -105,9 +126,12 @@ export class WorkflowController {
     this.notify();
   }
 
-  async run(path: string, eventId: string, options: RunOptions = {}): Promise<void> {
+  async run(path: string, eventId: string, options: RunOptions = {}): Promise<Snapshot> {
     const key = runKey(path, eventId, options.params);
-    if (this.activePaths.has(key)) return;
+    if (this.activePaths.has(key)) {
+      const current = this.snapshots.get(key) ?? this.latest.get(path);
+      if (current) return current;
+    }
     this.activePaths.add(key);
     const client = this.plugin.client;
     const snapshot: Snapshot = {
@@ -161,6 +185,7 @@ export class WorkflowController {
       this.activePaths.delete(key);
       this.notify();
     }
+    return snapshot;
   }
 
   private async readGraph(path: string, view?: TextFileView): Promise<WorkflowGraph> {

@@ -5,9 +5,10 @@ import { isInvalidWorkflowGraphError, isWorkflowSourceExtension, parseWorkflowDo
 import { workflowSource } from "./graph";
 import { WORKSPACES_ROOT, workspaceFolderForFile } from "../../packages/manifest/format";
 import { workspaceCheck } from "../../packages/manifest/package";
+import { customEventEntries } from "./custom-events";
 
 export type WorkflowTarget = { path: string; event: string; kind: string };
-export type WorkflowEntry = WorkflowTarget & { workflow: string };
+export type WorkflowEntry = WorkflowTarget & { workflow: string; name?: string };
 
 async function scan(vault: Vault, enabled: boolean): Promise<WorkflowEntry[]> {
   if (!enabled) return [];
@@ -40,11 +41,13 @@ async function scan(vault: Vault, enabled: boolean): Promise<WorkflowEntry[]> {
           const kind = config.type === "start"
             ? "manual"
             : typeof config.event === "string" ? config.event : "manual";
+          const name = typeof config.name === "string" ? config.name.trim() : undefined;
           entries.push({
             workflow: config.workflow.trim(),
             event: config.id.trim(),
             path: file.path,
             kind,
+            name,
           });
         }
       } catch {
@@ -61,6 +64,22 @@ export async function listWorkflows(vault: Vault, enabled = true): Promise<Workf
   return entries
     .filter((entry, index) => entries.findIndex((item) => item.workflow === entry.workflow) === index)
     .sort((a, b) => a.workflow.localeCompare(b.workflow));
+}
+
+/** Filtra y valida los eventos custom; lanza si un nombre está repetido. */
+export { customEventEntries };
+
+/** Eventos custom declarados en los workflows de Workspaces. */
+export async function listCustomEvents(vault: Vault, enabled = true): Promise<WorkflowEntry[]> {
+  return customEventEntries(await scan(vault, enabled));
+}
+
+export async function locateCustomEvent(
+  vault: Vault, name: string, enabled = true,
+): Promise<WorkflowTarget> {
+  const match = (await listCustomEvents(vault, enabled)).find((entry) => entry.name === name);
+  if (!match) throw new Error(t("wfe.customNotFound", { name }));
+  return { path: match.path, event: match.event, kind: match.kind };
 }
 
 export async function locateWorkflow(

@@ -40,6 +40,23 @@ workflow: mi.workflow
 
 `page-open` se ejecuta **una vez por apertura de la work page** que lo referencia, no en cada re-render. Si cierras y reabres la página, vuelve a ejecutarse. Si ya hay una ejecución activa, no se lanza otra; si falla, no reintenta en bucle y queda el botón manual. Solo usa tools de lectura, como cualquier workflow.
 
+El subtipo `custom` se lanza por nombre desde el comando **Lanzar evento Composio** o desde la API:
+
+```yaml
+type: event
+id: lanzar
+event: custom
+name: revision-semanal
+workflow: mi.workflow
+inputs:
+  dias: { type: number, default: 7 }
+```
+
+- El comando muestra un picker de eventos y, si el evento declara `inputs`, un formulario de parámetros.
+- La API pública es `app.plugins.plugins["composio-tools"].triggerEvent("revision-semanal", { dias: 9 })`; también se emite `composio:event` en el workspace con `{ name, params, snapshot }`.
+- Los nombres custom son únicos en la bóveda; si se repiten, el registro da error.
+- Un evento custom sin `workflow` no entra en el registro.
+
 Un workflow puede declarar `inputs` en el nodo de evento, con `type` (`text`, `number` o `boolean`), `default` y, según el tipo, `min`/`max` u `options`. Escribe `{{input.dias}}` como valor completo de un argumento o en el `value` de un `if`; el motor valida nombres, tipos, rangos y opciones antes de la primera consulta, con un mensaje que nombra el parámetro. Sin `inputs`, el workflow se ejecuta igual que antes.
 
 En un nodo `tool`, escribe `"{{item.id}}"` como valor completo de un argumento para tomar el ID del elemento actual. Para APIs con `page` y `per_page`, `paginate` acepta `path`, `pageSize` (hasta 100) y `maxPages` (hasta 20). Si se llega al límite con una página llena, se muestra un error para evitar un resultado incompleto.

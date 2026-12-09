@@ -96,7 +96,7 @@ cssclasses:
 > | --- | --- | --- |
 > | **0.6.0** ✅ | [[Documentación/Desarrollo/Backlog/Fichas/Familia event y evento manual|P72]] + [[Documentación/Desarrollo/Backlog/Fichas/Autoría y migración de eventos|P73]] | Núcleo `event` + manual, UI y compatibilidad con `start`. |
 > | **0.6.1** ✅ | [[Documentación/Desarrollo/Backlog/Fichas/Evento page-open en work pages|P74]] | Auto-ejecución al abrir una work page, una vez por leaf. |
-> | **0.6.2** ⏳ | [[Documentación/Desarrollo/Backlog/Fichas/Eventos custom y comando de disparo|P75]] | Eventos con nombre, comando/API y parámetros. |
+> | **0.6.2** ✅ | [[Documentación/Desarrollo/Backlog/Fichas/Eventos custom y comando de disparo|P75]] | Eventos con nombre, comando/API y parámetros. |
 > | Sin fecha | [[Documentación/Desarrollo/Backlog/Fichas/Otros triggers de workflow|P76]] | `file-open`, `interval`, `schedule`; estudiar después. |
 
 ## Criterios de aceptación
@@ -135,4 +135,4 @@ cssclasses:
 ## Implementación
 
 > [!example]- Cierre 2026-12-09
-> Revisión hecha sin cambios de código. Se aprueban P72–P76 con el reparto 0.6.0 / 0.6.1 / 0.6.2 y el resto sin fecha. **P72, P73 y P74 implementadas y publicadas en 0.6.0/0.6.1.**
+> Revisión hecha sin cambios de código. Se aprueban P72–P76 con el reparto 0.6.0 / 0.6.1 / 0.6.2 y el resto sin fecha. **P72–P75 implementadas y publicadas en 0.6.0–0.6.2.** P76 queda sin fecha.

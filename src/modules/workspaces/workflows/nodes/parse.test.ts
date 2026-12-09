@@ -138,7 +138,7 @@ describe("parseWorkflowNode", () => {
     });
   });
 
-  test("parsea un evento manual y page-open; rechaza subtipos sin soporte", () => {
+  test("parsea un evento manual, page-open y custom; rechaza otros", () => {
     expect(parseWorkflowNode({ id: "e", type: "event", event: "manual" })).toMatchObject({
       type: "event",
       event: "manual",
@@ -148,12 +148,17 @@ describe("parseWorkflowNode", () => {
       type: "event",
       event: "page-open",
     });
+    expect(parseWorkflowNode({
+      id: "e", type: "event", event: "custom", name: "revision-semanal",
+    })).toMatchObject({ type: "event", event: "custom", name: "revision-semanal" });
     withLocale("es", () => {
       expect(() => parseWorkflowNode({ id: "e", type: "event" })).toThrow(
         "Falta event en e.",
       );
       expect(() => parseWorkflowNode({ id: "e", type: "event", event: "custom" }))
-        .toThrow("El evento «custom» no está soportado en e.");
+        .toThrow("El evento custom e necesita un name válido.");
+      expect(() => parseWorkflowNode({ id: "e", type: "event", event: "schedule" }))
+        .toThrow("El evento «schedule» no está soportado en e.");
     });
   });
 

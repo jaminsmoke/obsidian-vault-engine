@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.6.2
+
+- **Eventos custom y comando de disparo (P75).** Un evento `custom` declara un `name` único y se lanza desde **Lanzar evento Composio**, con formulario de `inputs` (texto, número, booleano/opciones). También se puede invocar con `plugin.triggerEvent(name, params)`; tras ejecutar se emite `composio:event`. Un nombre duplicado o un evento sin `workflow` no entra en el registro.
+
 ## 0.6.1
 
 - **Evento `page-open` (P74).** Una work page puede declarar un evento `page-open` y ejecutarlo una vez al abrirse, sin dobles disparos al re-renderizar. Al cerrar y reabrir la página vuelve a ejecutarse; si ya hay una ejecución activa no se lanza otra. El selector y el inspector ofrecen `manual` y `page-open`.

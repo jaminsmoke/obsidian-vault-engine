@@ -72,7 +72,10 @@ export function createNodeText(
   eventKind: EventKind = "manual",
 ): string {
   const body = [`type: ${type}`, `id: ${id}`];
-  if (type === "event") body.push(`event: ${eventKind}`);
+  if (type === "event") {
+    body.push(`event: ${eventKind}`);
+    if (eventKind === "custom") body.push(`name: ${id.toLowerCase()}`);
+  }
   if (type === "call") {
     if (!workflow) throw new Error(t("wf.chooseWorkflow"));
     body.push(`workflow: ${workflow}`, "with: {}");

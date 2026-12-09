@@ -13,7 +13,7 @@ tags:
 ## Resumen
 
 - 132 módulos TypeScript en `src/` (sin contar tests).
-- 80 tests hermanos, 654 casos y 2 282 expectativas.
+- 81 tests hermanos, 656 casos y 2 298 expectativas.
 - 74 módulos con cobertura directa.
 - 4 módulos con cobertura indirecta conocida.
 - 54 módulos sin test hermano; cada uno tiene una decisión anotada (exento o hueco pendiente).
@@ -294,7 +294,7 @@ tags:
 > - [[Documentación/Desarrollo/Backlog/Fichas/Familia event y evento manual|P72]] — núcleo `event` + manual · Hecho (0.6.0).
 > - [[Documentación/Desarrollo/Backlog/Fichas/Autoría y migración de eventos|P73]] — selector, inspector y migración de `start` · Hecho (0.6.0).
 > - [[Documentación/Desarrollo/Backlog/Fichas/Evento page-open en work pages|P74]] — auto-run una vez al abrir · Hecho (0.6.1).
-> - [[Documentación/Desarrollo/Backlog/Fichas/Eventos custom y comando de disparo|P75]] — evento con nombre y API · Por hacer (0.6.2).
+> - [[Documentación/Desarrollo/Backlog/Fichas/Eventos custom y comando de disparo|P75]] — evento con nombre y API · Hecho (0.6.2).
 > - [[Documentación/Desarrollo/Backlog/Fichas/Otros triggers de workflow|P76]] — file-open, interval, schedule · Por hacer (sin fecha).
 
 ## Mantenimiento

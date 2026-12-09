@@ -31,9 +31,13 @@ export function nodeDetail(node: WorkflowNode): string | undefined {
     case "event": {
       if (node.legacyStart) return t("wf.event.legacy");
       const detail = node.workflow ?? (asText(node.value) || undefined);
-      return node.event === "page-open"
-        ? [t("wf.event.pageOpen"), detail].filter(Boolean).join(" · ")
-        : detail;
+      if (node.event === "page-open") {
+        return [t("wf.event.pageOpen"), detail].filter(Boolean).join(" · ");
+      }
+      if (node.event === "custom") {
+        return [node.name, detail].filter(Boolean).join(" · ");
+      }
+      return detail;
     }
     case "tool": return node.account ? `${node.tool} · ${node.account}` : node.tool;
     case "call": return node.output ? `${node.workflow} · ${node.output}` : node.workflow;

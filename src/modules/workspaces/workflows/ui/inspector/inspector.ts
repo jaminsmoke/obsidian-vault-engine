@@ -228,6 +228,7 @@ export class WorkflowInspectorView extends ItemView {
         break;
       case "event":
         rows.push(["event", node.event]);
+        if (node.name) rows.push(["name", node.name]);
         if (node.workflow) rows.push(["workflow", node.workflow]);
         rows.push(["value", asText(node.value)]);
         if (node.inputs) rows.push(["inputs", Object.keys(node.inputs).join(", ")]);
@@ -254,13 +255,21 @@ export class WorkflowInspectorView extends ItemView {
     };
 
     const event = line("event").row.createEl("select");
-    for (const kind of ["manual", "page-open"] as const) {
+    for (const kind of ["manual", "page-open", "custom"] as const) {
       const option = event.createEl("option", {
-        text: kind === "manual" ? t("wf.event.manual") : t("wf.event.pageOpen"),
+        text: kind === "manual"
+          ? t("wf.event.manual")
+          : kind === "page-open" ? t("wf.event.pageOpen") : t("wf.event.custom"),
         value: kind,
       });
       option.selected = node.event === kind;
     }
+
+    const name = line("name").row.createEl("input", {
+      type: "text",
+      placeholder: "mi-evento",
+    });
+    name.value = node.name ?? "";
 
     const workflow = line("workflow").row.createEl("input", {
       type: "text",
@@ -295,13 +304,14 @@ export class WorkflowInspectorView extends ItemView {
         event: event.value,
         workflow: workflow.value,
         value: value.value,
+        name: name.value,
       }, status, save);
     };
   }
 
   private async saveEventSettings(
     node: WorkflowNode & { type: "event" },
-    fields: { event: string; workflow: string; value: string },
+    fields: { event: string; workflow: string; value: string; name: string },
     status: HTMLElement,
     button: HTMLButtonElement,
   ): Promise<void> {
@@ -316,6 +326,7 @@ export class WorkflowInspectorView extends ItemView {
         event: fields.event,
         workflow: fields.workflow.trim() || undefined,
         value: raw ? parseYaml(raw) : undefined,
+        name: fields.name.trim() || undefined,
       };
       parseWorkflowNode({ id: node.id, ...patch });
       await updateCanvasNode(this.app, path, node.id, patch);

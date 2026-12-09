@@ -77,7 +77,8 @@ function chooseEvent(
   new WorkflowPicker(plugin.app, t("wf.pickEvent"), [
     { value: "manual", title: t("wf.event.manual"), detail: t("wf.event.manualHelp"), icon: "zap" },
     { value: "page-open", title: t("wf.event.pageOpen"), detail: t("wf.event.pageOpenHelp"), icon: "file-clock" },
-  ], (kind) => insert(target, placement, definition, undefined, undefined, kind as "manual" | "page-open")).open();
+    { value: "custom", title: t("wf.event.custom"), detail: t("wf.event.customHelp"), icon: "radio" },
+  ], (kind) => insert(target, placement, definition, undefined, undefined, kind as "manual" | "page-open" | "custom")).open();
 }
 
 async function chooseTool(
@@ -110,7 +111,7 @@ async function chooseWorkflow(
 
 function insert(
   target: CanvasSurface, placement: NodePlacement, definition: NodeDefinition,
-  tool?: { name: string; slug: string }, workflow?: string, eventKind?: "manual" | "page-open",
+  tool?: { name: string; slug: string }, workflow?: string, eventKind?: "manual" | "page-open" | "custom",
 ): void {
   try {
     insertWorkflowNode(target, placement, definition, tool, workflow, eventKind);
