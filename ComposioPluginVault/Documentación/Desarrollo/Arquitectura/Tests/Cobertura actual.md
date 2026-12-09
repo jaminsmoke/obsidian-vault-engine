@@ -282,6 +282,10 @@ tags:
 > - [[Documentación/Desarrollo/Backlog/Fichas/Soporte TASK en el nodo Dataview|P60]] — tareas aplanadas a filas · Hecho (0.5.51).
 > - [[Documentación/Desarrollo/Backlog/Fichas/Piloto real de Dataview en un workflow|P61]] — paquete real de cobertura con Dataview · Hecho (mantener; tabla vía P62).
 > - [[Documentación/Desarrollo/Backlog/Fichas/Tabla automática para salidas de registros|P62]] — tabla automática para arrays de registros en work pages · Hecho (0.5.52).
+> - [[Documentación/Desarrollo/Backlog/Fichas/Nuevas integraciones de Dataview y Templater|P63]] — auditoría de formularios, inspector y Templater · Hecho (revisión).
+> - [[Documentación/Desarrollo/Backlog/Fichas/Opciones de formulario desde Dataview|P64]] — selects desde DQL · Por hacer (0.5.53).
+> - [[Documentación/Desarrollo/Backlog/Fichas/Probar consultas de Dataview desde el inspector|P65]] — vista previa de la consulta · Por hacer (0.5.53).
+> - [[Documentación/Desarrollo/Backlog/Fichas/Crear notas con Templater desde workflows|P66]] — nodo Templater para crear notas · Por hacer (0.5.54).
 
 ## Mantenimiento
 
