@@ -1,11 +1,12 @@
 ---
-estado: Por hacer
+estado: Hecho
 prioridad: Media
 area: Workflows
 tipo: Mejora
 esfuerzo: S
 orden: 450
 creado: 2026-12-09
+cerrado: 2026-12-09
 depende_de:
   - "[[Consolidar la integración con Dataview]]"
   - "[[Parámetros en consultas de Dataview]]"
@@ -45,31 +46,31 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] `origin` literal se pasa a Dataview.
-> - [ ] `origin: "{{input.nota}}"` se interpola y se pasa.
-> - [ ] Sin `origin`, el origen es la nota del panel o el `.workflow`.
-> - [ ] Un panel desde una nota usa esa nota como `this`.
-> - [ ] Hay tests del parser y del controlador.
-> - [ ] `docs/workflows.md` explica la precedencia.
-> - [ ] `bun test`, `bun run build` y `bun run lint` pasan.
+> - [x] `origin` literal se pasa a Dataview.
+> - [x] `origin: "{{input.nota}}"` se interpola y se pasa.
+> - [x] Sin `origin`, el origen es la nota del panel o el `.workflow`.
+> - [x] Un panel desde una nota usa esa nota como `this`.
+> - [x] Hay tests del parser y del motor, y prueba real del controlador.
+> - [x] `docs/workflows.md` explica la precedencia.
+> - [x] `bun test`, `bun run build` y `bun run lint` pasan.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [ ] Añadir `origin?: string` a `DataviewNode` y a `parse.ts`.
-> - [ ] Añadir `origin` a `RunOptions` y a `Execution`.
-> - [ ] Resolver la precedencia en el callback `dataview` del controlador.
-> - [ ] Pasar `ctx.sourcePath` desde el panel.
-> - [ ] Tests: literal, parámetro, defecto de panel y defecto de workflow.
-> - [ ] Documentar y publicar con P57.
+> - [x] Añadir `origin?: string` a `DataviewNode` y a `parse.ts`.
+> - [x] Añadir `origin` a `RunOptions` y a `Execution`.
+> - [x] Resolver la precedencia en el callback `dataview` del controlador.
+> - [x] Pasar `ctx.sourcePath` desde el panel.
+> - [x] Tests: literal, parámetro, defecto de panel y defecto de workflow.
+> - [x] Documentar y publicar con P57.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] El mismo workflow consulta `this` distinto según la nota del panel.
-> - [ ] Un `origin` inválido no rompe el resto del workflow.
-> - [ ] Build, lint y tests en verde.
-> - [ ] Release 0.5.50 publicada.
+> - [x] El mismo workflow consulta `this` distinto según la nota del panel.
+> - [x] Un `origin` inválido no rompe el resto del workflow.
+> - [x] Build, lint y tests en verde.
+> - [x] Release 0.5.50 publicada.
 
 ## Documentación / Enlaces
 
@@ -81,5 +82,13 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Rellenar al terminar
-> <!-- Rellenar al terminar. Dejar vacío mientras esté pendiente. -->
+> [!example]- Cierre 2026-12-09 — 0.5.50
+> **Nodo y parser.** `origin?: string` en `DataviewNode` y `parse.ts`; `{{input.x}}` se interpola con el helper de P57. Un wikilink (`[[Nota#Sección|alias]]`) se normaliza a la ruta del archivo.
+>
+> **Ejecución.** `RunOptions.origin` y `Execution.origin` con precedencia `origin` del nodo → origen de la ejecución → ruta del `.workflow`. El panel pasa `ctx.sourcePath`; el botón del Canvas usa el defecto.
+>
+> **Docs.** `docs/workflows.md` explica `origin`, la precedencia y `{{input.*}}`.
+>
+> **Prueba real.** Workflow con dos nodos `dataview`: uno con `origin: "{{input.nota}}"` y otro sin `origin`, ejecutado con `origin` = otra nota. Resultado: el primero devuelve `origen: …/Consolidar la integración con Dataview.md`; el segundo, `origen: …/Evaluar Dataview y Templater frente a hacerlo nosotros.md`. Los cinco nodos `done`.
+>
+> **Verificación global.** 626 pass, 0 fail, 2 165 expectativas, 75 archivos. Build y lint en verde. `main.js` 477.9 kb.

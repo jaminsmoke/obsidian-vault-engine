@@ -29,6 +29,19 @@ export function bindings(template: unknown, item: unknown, inputs: WorkflowInput
   return template;
 }
 
+/**
+ * Sustituye `{{input.x}}` dentro de un texto, como una consulta DQL.
+ *
+ * `bindings` solo sustituye cuando el marcador ocupa todo el valor; aquí hace
+ * falta reemplazo parcial. Los valores ya vienen validados por `resolveInputs`.
+ */
+export function interpolateInputs(text: string, inputs: WorkflowInputs = {}): string {
+  return text.replace(/\{\{\s*input\.([^}\s]+)\s*\}\}/g, (_match, name: string) => {
+    if (!(name in inputs)) throw new Error(t("wfe.paramNotInStart", { name }));
+    return String(inputs[name]);
+  });
+}
+
 function comparable(a: unknown, b: unknown): number | undefined {
   if (typeof a === "number" && typeof b === "number" && Number.isFinite(a) && Number.isFinite(b)) return a - b;
   if (typeof a === "string" && typeof b === "string") return a < b ? -1 : a > b ? 1 : 0;

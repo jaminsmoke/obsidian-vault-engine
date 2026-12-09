@@ -26,10 +26,13 @@ type RunOptions = {
   view?: TextFileView;
   params?: Record<string, unknown>;
   publish?: boolean;
+  /** Nota desde la que se lanza; Dataview la usa como `this` y para rutas relativas. */
+  origin?: string;
 };
 
 type Execution = {
   path: string;
+  origin: string;
   assertScope: () => void;
   budget: RequestBudget;
   stack: CallFrame[];
@@ -91,6 +94,7 @@ export class WorkflowController {
     };
     const execution: Execution = {
       path,
+      origin: options.origin ?? path,
       assertScope,
       budget: { used: 0, max: requestLimit },
       stack: [],
@@ -171,11 +175,11 @@ export class WorkflowController {
         return response.data ?? response;
       },
       call: (workflow, inputs) => this.callWorkflow(workflow, inputs, execution),
-      dataview: async (query, limit) => {
+      dataview: async (query, limit, origin) => {
         execution.assertScope();
         return runDataviewQuery(this.plugin.app, this.plugin.settings, query, {
           limit,
-          origin: execution.path,
+          origin: origin ?? execution.origin,
         });
       },
     }, params);

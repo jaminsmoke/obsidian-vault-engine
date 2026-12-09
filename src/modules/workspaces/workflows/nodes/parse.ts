@@ -118,7 +118,7 @@ export function parseWorkflowNode(data: unknown): WorkflowNode {
       const query = string(data.query);
       if (!query) throw new Error(t("wfe.dataviewNoQuery", { id }));
       return {
-        id, label, type: data.type, query,
+        id, label, type: data.type, query, origin: string(data.origin),
         limit: positiveInt(data.limit, DEFAULT_DATAVIEW_LIMIT, MAX_WORKFLOW_ITEMS, "limit"),
       };
     }

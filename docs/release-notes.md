@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.50
+
+- **Consultas de Dataview reutilizables (P57, P58).** `query` admite `{{input.*}}` dentro del texto, con los parámetros validados en el nodo de inicio. `origin` fija la nota que Dataview usa para `this` y las rutas relativas (`ruta`, wikilink o `{{input.*}}`); sin él se usa la nota del panel y, si no, el `.workflow`. Probado en la bóveda con dos orígenes distintos.
+
 ## 0.5.49
 
 - **Nodo `dataview` para workflows (P53).** Consulta notas de la bóveda con DQL (`LIST` o `TABLE`), devuelve filas normalizadas y aplica un límite (100 por defecto, hasta 2000). Enlaces y fechas se entregan como texto; los errores de plugin, permiso o consulta se quedan en ese nodo. Requiere Dataview habilitado y su opt-in en Ajustes → Integraciones. Templater sigue aparcado; no se clona.

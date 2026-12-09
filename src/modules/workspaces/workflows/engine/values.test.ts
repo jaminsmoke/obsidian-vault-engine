@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { withLocale } from "../../../../core/i18n";
 import type { IfNode, PrintNode } from "../nodes/types";
-import { bindings, matches, printData } from "./values";
+import { bindings, interpolateInputs, matches, printData } from "./values";
 
 const ifNode = (op: IfNode["op"], path = "value", value?: unknown): IfNode => ({
   id: "if",
@@ -72,6 +72,39 @@ describe("bindings", () => {
     withLocale("es", () => {
       expect(() => bindings(template, { a: 1 })).toThrow(
         "demasiados niveles",
+      );
+    });
+  });
+});
+
+describe("interpolateInputs", () => {
+  test("sustituye parámetros dentro de un texto", () => {
+    expect(
+      interpolateInputs('LIST FROM "{{input.carpeta}}" LIMIT {{input.limite}}', {
+        carpeta: "Notas",
+        limite: 10,
+      }),
+    ).toBe('LIST FROM "Notas" LIMIT 10');
+  });
+
+  test("convierte booleanos y respeta espacios internos", () => {
+    expect(interpolateInputs("WHERE archived = {{ input.archivado }}", { archivado: false }))
+      .toBe("WHERE archived = false");
+  });
+
+  test("sustituye todas las apariciones", () => {
+    expect(interpolateInputs("{{input.x}}/{{input.x}}", { x: "a" })).toBe("a/a");
+  });
+
+  test("deja intactos los textos sin marcadores y los {{item.*}}", () => {
+    expect(interpolateInputs('LIST FROM "Notas"', {})).toBe('LIST FROM "Notas"');
+    expect(interpolateInputs("{{item.name}}", {})).toBe("{{item.name}}");
+  });
+
+  test("falla si el parámetro no está declarado", () => {
+    withLocale("es", () => {
+      expect(() => interpolateInputs("{{input.carpeta}}", {})).toThrow(
+        "El parámetro carpeta no está declarado en el nodo de inicio.",
       );
     });
   });

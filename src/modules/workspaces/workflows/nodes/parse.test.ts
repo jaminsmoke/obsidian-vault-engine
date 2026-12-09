@@ -202,10 +202,19 @@ describe("parseWorkflowNode", () => {
       label: undefined,
       type: "dataview",
       query: "LIST FROM #libro",
+      origin: undefined,
       limit: 10,
     });
     expect(parseWorkflowNode({ id: "d", type: "dataview", query: "LIST" }))
       .toMatchObject({ limit: 100 });
+  });
+
+  test("parsea el origen opcional de dataview", () => {
+    expect(
+      parseWorkflowNode({
+        id: "d", type: "dataview", query: "LIST", origin: " Notas/Hoy.md ",
+      }),
+    ).toMatchObject({ origin: "Notas/Hoy.md" });
   });
 
   test("dataview exige consulta y un límite válido", () => {

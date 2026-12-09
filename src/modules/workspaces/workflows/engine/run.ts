@@ -8,7 +8,7 @@ import { resolveInputs } from "./inputs";
 import {
   NestedCallError, preview, type NestedTrace, type TraceOutput, type WorkflowTrace,
 } from "./trace";
-import { bindings, matches, printData } from "./values";
+import { bindings, interpolateInputs, matches, printData } from "./values";
 
 type Value = { kind: "value"; data: unknown } | { kind: "items"; data: unknown[] };
 type Outputs = Partial<Record<WorkflowPort, Value>>;
@@ -38,7 +38,7 @@ export type WorkflowRuntime = {
   execute: (node: ToolNode, args: Record<string, unknown>) => Promise<unknown>;
   update: (id: string, state: WorkflowNodeState) => void;
   call?: (workflow: string, params: Record<string, unknown>) => Promise<CallOutcome>;
-  dataview?: (query: string, limit: number) => Promise<unknown[]>;
+  dataview?: (query: string, limit: number, origin?: string) => Promise<unknown[]>;
   budget?: RequestBudget;
   now?: () => number;
 };
@@ -160,7 +160,9 @@ export async function runWorkflow(
         }
         case "dataview": {
           if (!runtime.dataview) throw new Error(t("wfe.dataviewMissing"));
-          const rows = await runtime.dataview(node.query, node.limit ?? DEFAULT_DATAVIEW_LIMIT);
+          const query = interpolateInputs(node.query, inputs);
+          const origin = node.origin ? interpolateInputs(node.origin, inputs) : undefined;
+          const rows = await runtime.dataview(query, node.limit ?? DEFAULT_DATAVIEW_LIMIT, origin);
           outputs.next = items(rows);
           count = rows.length;
           break;

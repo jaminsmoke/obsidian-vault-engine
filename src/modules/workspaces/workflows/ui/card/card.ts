@@ -68,7 +68,7 @@ export class WorkflowCard extends MarkdownRenderChild {
       else if (panel.canvas && panel.start) this.panelTarget = { path: panel.canvas, start: panel.start };
       if (execute && this.panelTarget) {
         await this.plugin.workflows.run(this.panelTarget.path, this.panelTarget.start, {
-          params: panel.with, publish: panel.publish,
+          params: panel.with, publish: panel.publish, origin: this.ctx.sourcePath,
         });
       }
     } catch (error) {

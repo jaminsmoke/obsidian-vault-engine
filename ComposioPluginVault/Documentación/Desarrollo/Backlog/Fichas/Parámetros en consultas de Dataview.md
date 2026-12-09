@@ -1,11 +1,12 @@
 ---
-estado: Por hacer
+estado: Hecho
 prioridad: Alta
 area: Workflows
 tipo: Mejora
 esfuerzo: S
 orden: 445
 creado: 2026-12-09
+cerrado: 2026-12-09
 depende_de:
   - "[[Consolidar la integración con Dataview]]"
 propuesta: P57
@@ -54,30 +55,30 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] `{{input.x}}` se sustituye en cualquier posición de `query`.
-> - [ ] Números y booleanos se serializan como texto.
-> - [ ] Un parámetro no declarado produce un error local del nodo con su nombre.
-> - [ ] Sin marcadores, la consulta se comporta igual que antes.
-> - [ ] Hay tests del helper y del caso `dataview` del motor.
-> - [ ] `docs/workflows.md` incluye el ejemplo.
-> - [ ] `bun test`, `bun run build` y `bun run lint` pasan.
+> - [x] `{{input.x}}` se sustituye en cualquier posición de `query`.
+> - [x] Números y booleanos se serializan como texto.
+> - [x] Un parámetro no declarado produce un error local del nodo con su nombre.
+> - [x] Sin marcadores, la consulta se comporta igual que antes.
+> - [x] Hay tests del helper y del caso `dataview` del motor.
+> - [x] `docs/workflows.md` incluye el ejemplo.
+> - [x] `bun test`, `bun run build` y `bun run lint` pasan.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [ ] Añadir `interpolateInputs(text, inputs)` en `engine/values.ts`.
-> - [ ] Aplicarlo a `node.query` antes de llamar a `runtime.dataview`.
-> - [ ] Tests: texto, número, booleano, parámetro ausente y consulta sin marcadores.
-> - [ ] Documentar el ejemplo y el límite de `{{item.*}}`.
-> - [ ] Verificar y publicar.
+> - [x] Añadir `interpolateInputs(text, inputs)` en `engine/values.ts`.
+> - [x] Aplicarlo a `node.query` antes de llamar a `runtime.dataview`.
+> - [x] Tests: texto, número, booleano, parámetro ausente y consulta sin marcadores.
+> - [x] Documentar el ejemplo y el límite de `{{item.*}}`.
+> - [x] Verificar y publicar.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Un workflow con `{{input.carpeta}}` genera la consulta esperada.
-> - [ ] Sin Dataview/opt-in el error sigue siendo local.
-> - [ ] Build, lint y tests en verde.
-> - [ ] Release 0.5.50 publicada.
+> - [x] Un workflow con `{{input.carpeta}}` genera la consulta esperada.
+> - [x] Sin Dataview/opt-in el error sigue siendo local.
+> - [x] Build, lint y tests en verde.
+> - [x] Release 0.5.50 publicada.
 
 ## Documentación / Enlaces
 
@@ -89,5 +90,13 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Rellenar al terminar
-> <!-- Rellenar al terminar. Dejar vacío mientras esté pendiente. -->
+> [!example]- Cierre 2026-12-09 — 0.5.50
+> **Helper.** `interpolateInputs(text, inputs)` en `engine/values.ts`: reemplazo parcial de `{{input.x}}`, usa `WorkflowInputs` ya validados y falla con `wfe.paramNotInStart` si el nombre no existe. `{{item.*}}` queda intacto.
+>
+> **Motor.** El caso `dataview` de `engine/run.ts` interpola `node.query` antes de llamar a `runtime.dataview`.
+>
+> **Docs.** `docs/workflows.md` documenta parámetros y el límite de `{{item.*}}`.
+>
+> **Pruebas.** Tests en `values.test.ts` (texto, número, booleano, repetidos, sin marcadores, ausente) y en `run.test.ts` (consulta interpolada). Prueba real con Dataview 0.5.68: consulta con carpeta y límite desde `inputs`, 1 fila y nodo `done`.
+>
+> **Verificación global.** 626 pass, 0 fail, 2 165 expectativas, 75 archivos. Build y lint en verde. `main.js` 477.9 kb.

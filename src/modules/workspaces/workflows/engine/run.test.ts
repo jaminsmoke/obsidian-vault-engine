@@ -134,6 +134,63 @@ describe("workflows del Canvas nativo", () => {
     expect(state.payload("salida")).toEqual([{ File: "a.md" }, { File: "b.md" }]);
   });
 
+  test("dataview interpola parámetros y pasa el origen del nodo", async () => {
+    const graph = read([
+      card("inicio", [
+        "type: start",
+        "inputs:",
+        "  carpeta: { type: text, default: Notas }",
+        "  limite: { type: number, default: 2 }",
+      ]),
+      card("consulta", [
+        "type: dataview",
+        "limit: 2",
+        "query: |-",
+        '  LIST FROM "{{input.carpeta}}"',
+        "  LIMIT {{input.limite}}",
+        'origin: "{{input.carpeta}}/index.md"',
+      ]),
+      card("salida", ["type: print"]),
+    ], [edge("inicio", "consulta"), edge("consulta", "salida")]);
+    const state = recorded();
+    const calls: [string, number, string | undefined][] = [];
+    await runWorkflow(graph, "inicio", {
+      update: state.update,
+      execute: () => Promise.reject(new Error("sin herramienta")),
+      dataview: (query, limit, origin) => {
+        calls.push([query, limit, origin]);
+        return Promise.resolve([{ File: "a.md" }]);
+      },
+    });
+    expect(calls).toHaveLength(1);
+    expect(calls[0][0]).toContain('LIST FROM "Notas"');
+    expect(calls[0][0]).toContain("LIMIT 2");
+    expect(calls[0][1]).toBe(2);
+    expect(calls[0][2]).toBe("Notas/index.md");
+    expect(state.payload("salida")).toEqual([{ File: "a.md" }]);
+  });
+
+  test("dataview falla antes de consultar si falta un parámetro", async () => {
+    const graph = read([
+      card("inicio", ["type: start"]),
+      card("consulta", ["type: dataview", 'query: LIST FROM "{{input.carpeta}}"']),
+    ], [edge("inicio", "consulta")]);
+    const state = recorded();
+    let called = false;
+    const failure = await runWorkflow(graph, "inicio", {
+      update: state.update,
+      execute: () => Promise.reject(new Error("sin herramienta")),
+      dataview: () => {
+        called = true;
+        return Promise.resolve([]);
+      },
+    }).then(() => undefined, (error: unknown) => error);
+    if (!(failure instanceof Error)) throw new Error("Se esperaba un error de parámetro.");
+    expect(failure.message).toContain("El parámetro carpeta no está declarado");
+    expect(called).toBe(false);
+    expect(state.get("consulta")?.status).toBe("error");
+  });
+
   test("un fallo de dataview se queda en su nodo y no imprime resultados", async () => {
     const graph = read([
       card("inicio", ["type: start"]),

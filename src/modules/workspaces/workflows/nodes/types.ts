@@ -23,6 +23,7 @@ export type DataviewNode = NamedNode & {
   type: "dataview";
   query: string;
   limit?: number;
+  origin?: string;
 };
 export type ForNode = NamedNode & { type: "for"; path?: string };
 export type IfNode = NamedNode & {

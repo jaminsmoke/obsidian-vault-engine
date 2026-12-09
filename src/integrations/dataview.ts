@@ -115,6 +115,14 @@ function resultOf(value: unknown): unknown {
   throw new Error(detail);
 }
 
+/** Acepta una ruta o un wikilink (`[[Nota#Sección|alias]]`) como origen. */
+function originPath(origin?: string): string | undefined {
+  const text = origin?.trim();
+  if (!text) return undefined;
+  const link = /^\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|[^\]]*)?\]\]$/.exec(text);
+  return link?.[1]?.trim() || text;
+}
+
 /** Normaliza el resultado de `dv.query`/`dv.tryQuery` a filas con claves. */
 export function dataviewRows(result: unknown, limit: number): Record<string, unknown>[] {
   if (!isRecord(result) || typeof result.type !== "string") {
@@ -168,12 +176,13 @@ export async function runDataviewQuery(
 
   const query = source.trim();
   if (!query) throw new Error(t("wfe.dataviewEmptyQuery"));
+  const origin = originPath(options.origin);
 
   let result: unknown;
   try {
     result = api.tryQuery
-      ? await api.tryQuery(query, options.origin)
-      : await api.query?.(query, options.origin);
+      ? await api.tryQuery(query, origin)
+      : await api.query?.(query, origin);
   } catch (error) {
     throw new Error(t("wfe.dataviewQuery", { message: errorMessage(error) }), { cause: error });
   }

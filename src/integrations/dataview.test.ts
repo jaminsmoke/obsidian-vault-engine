@@ -129,6 +129,21 @@ describe("runDataviewQuery", () => {
       .toEqual([{ value: "ok" }]);
   });
 
+  test("normaliza un wikilink como origen", async () => {
+    const api = {
+      tryQuery: async (_query: string, origin?: string) => ({
+        type: "list",
+        values: [origin],
+      }),
+    };
+    expect(await runDataviewQuery(appWith(api), consent, "LIST", {
+      limit: 5, origin: "[[Notas/Hoy#Tareas|Hoy]]",
+    })).toEqual([{ value: "Notas/Hoy" }]);
+    expect(await runDataviewQuery(appWith(api), consent, "LIST", {
+      limit: 5, origin: " Notas/Ayer.md ",
+    })).toEqual([{ value: "Notas/Ayer.md" }]);
+  });
+
   test("sin consentimiento no toca la API", async () => {
     let called = false;
     const api = { tryQuery: async () => { called = true; } };
