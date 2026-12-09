@@ -290,6 +290,12 @@ tags:
 > - [[Documentación/Desarrollo/Backlog/Fichas/Revisar plugins para la barra y otras integraciones|P68]] — auditoría de toolbars y composición por comandos · Hecho (revisión).
 > - [[Documentación/Desarrollo/Backlog/Fichas/Barra de documento opcional y comandos por marco|P69]] — ocultar la barra y comandos por tipo de marco · Hecho (0.5.55; barra sustituida por P70).
 > - [[Documentación/Desarrollo/Backlog/Fichas/Editing Toolbar como dependencia y retirar la barra propia|P70]] — Editing Toolbar obligatorio y submenú Composio · Hecho (0.5.56).
+> - [[Documentación/Desarrollo/Backlog/Fichas/Revisar eventos y triggers de workflows|P71]] — familia event, page-open y custom · Hecho (revisión).
+> - [[Documentación/Desarrollo/Backlog/Fichas/Familia event y evento manual|P72]] — núcleo `event` + manual · Por hacer (0.6.0).
+> - [[Documentación/Desarrollo/Backlog/Fichas/Autoría y migración de eventos|P73]] — selector, inspector y migración de `start` · Por hacer (0.6.0).
+> - [[Documentación/Desarrollo/Backlog/Fichas/Evento page-open en work pages|P74]] — auto-run una vez al abrir · Por hacer (0.6.1).
+> - [[Documentación/Desarrollo/Backlog/Fichas/Eventos custom y comando de disparo|P75]] — evento con nombre y API · Por hacer (0.6.2).
+> - [[Documentación/Desarrollo/Backlog/Fichas/Otros triggers de workflow|P76]] — file-open, interval, schedule · Por hacer (sin fecha).
 
 ## Mantenimiento
 
