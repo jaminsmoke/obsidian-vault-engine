@@ -280,6 +280,7 @@ tags:
 > - [[Documentación/Desarrollo/Backlog/Fichas/Origen configurable para Dataview|P58]] — `origin` y `this` predecibles · Hecho (0.5.50).
 > - [[Documentación/Desarrollo/Backlog/Fichas/Editar consultas de Dataview desde el inspector|P59]] — formulario `query`/`limit`/`origin` · Hecho (0.5.51).
 > - [[Documentación/Desarrollo/Backlog/Fichas/Soporte TASK en el nodo Dataview|P60]] — tareas aplanadas a filas · Hecho (0.5.51).
+> - [[Documentación/Desarrollo/Backlog/Fichas/Piloto real de Dataview en un workflow|P61]] — paquete real de cobertura con Dataview · Por hacer.
 
 ## Mantenimiento
 
