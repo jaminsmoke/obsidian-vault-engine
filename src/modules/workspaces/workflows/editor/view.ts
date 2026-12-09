@@ -1,0 +1,114 @@
+import { TextFileView, type WorkspaceLeaf } from "obsidian";
+import { t } from "../../../../core/i18n";
+import { errorMessage } from "../../../../core/runtime/errors";
+import type ComposioToolsPlugin from "../../../../main";
+import { isWorkflowExtension, workflowFileExtensions } from "../canvas/format";
+import type { WorkflowInputs } from "../engine/inputs";
+import { mountWorkflowSurface, type WorkflowSurface } from "./surface";
+
+export const WORKFLOW_EDITOR_VIEW = "composio-workflow-editor";
+const canvasFallbacks = new WeakSet<WorkspaceLeaf>();
+
+export class WorkflowFileView extends TextFileView {
+  private lifecycle?: AbortController;
+  private surface?: WorkflowSurface;
+  private source?: string;
+  private opened = false;
+
+  constructor(leaf: WorkspaceLeaf, private readonly plugin: ComposioToolsPlugin) { super(leaf); }
+
+  getViewType() { return WORKFLOW_EDITOR_VIEW; }
+  getDisplayText() { return this.file?.basename ?? t("wf.editor.canvas"); }
+  getIcon() { return "workflow"; }
+
+  async onOpen() {
+    this.opened = true;
+    this.contentEl.addClass("composio-workflow-file-view");
+    await this.mount();
+  }
+
+  async onClose() {
+    this.opened = false;
+    this.lifecycle?.abort();
+    this.surface = undefined;
+  }
+
+  setViewData(source: string, clear: boolean) {
+    if (!clear && source === this.source && this.lifecycle) return;
+    this.source = source;
+    void this.mount();
+  }
+
+  getViewData() { return this.source ?? this.data; }
+
+  clear() {
+    this.source = undefined;
+    this.lifecycle?.abort();
+    this.surface = undefined;
+    this.contentEl.empty();
+  }
+
+  chooseNode() {
+    this.surface?.chooseNode();
+    return Boolean(this.surface);
+  }
+
+  selectNode(node: string) { return this.surface?.selectNode(node) ?? false; }
+
+  private async mount() {
+    const file = this.file;
+    if (!this.opened || !file || this.source === undefined) return;
+    this.lifecycle?.abort();
+    const scope = new AbortController();
+    this.lifecycle = scope;
+    this.surface = undefined;
+    this.contentEl.empty();
+    try {
+      const surface = await mountWorkflowSurface(this.contentEl, {
+        plugin: this.plugin,
+        source: this.source,
+        changed: (source) => {
+          if (scope.signal.aborted || this.file !== file) return;
+          this.source = source;
+          this.requestSave();
+        },
+        selected: (nodeId) => {
+          if (!scope.signal.aborted) void this.plugin.followWorkflowSelection({ path: file.path, nodeId });
+        },
+        run: async (event: string, params?: WorkflowInputs) => {
+          scope.signal.throwIfAborted();
+          return this.plugin.workflows.run(file.path, event, { view: this, params });
+        },
+      }, scope.signal);
+      if (!scope.signal.aborted) this.surface = surface;
+    } catch (error) {
+      if (scope.signal.aborted) return;
+      this.contentEl.empty();
+      this.contentEl.createDiv({ cls: "composio-block-error", text: errorMessage(error) });
+      const fallback = this.contentEl.createEl("button", { text: t("wf.editor.openCanvas") });
+      fallback.onclick = () => {
+        canvasFallbacks.add(this.leaf);
+        void this.leaf.setViewState({ type: "canvas", state: { file: file.path }, active: true });
+      };
+    }
+  }
+}
+
+export function registerWorkflowEditor(plugin: ComposioToolsPlugin): void {
+  const { workspace } = plugin.app;
+  plugin.registerView(WORKFLOW_EDITOR_VIEW, (leaf) => new WorkflowFileView(leaf, plugin));
+  plugin.registerExtensions(workflowFileExtensions(), WORKFLOW_EDITOR_VIEW);
+  const restored = async (leaf: WorkspaceLeaf | null) => {
+    if (!leaf || canvasFallbacks.has(leaf) || leaf.getViewState().type !== "canvas") return;
+    const state = leaf.getViewState();
+    const path = state.state?.file;
+    if (typeof path !== "string" || !path.toLowerCase().endsWith(".workflow")) return;
+    const file = plugin.app.vault.getFileByPath(path);
+    if (!file || !isWorkflowExtension(file.extension)) return;
+    await leaf.setViewState({ type: WORKFLOW_EDITOR_VIEW, state: { file: path }, active: state.active });
+  };
+  workspace.onLayoutReady(() => {
+    for (const leaf of workspace.getLeavesOfType("canvas")) void restored(leaf);
+  });
+  plugin.registerEvent(workspace.on("active-leaf-change", (leaf) => { void restored(leaf); }));
+}

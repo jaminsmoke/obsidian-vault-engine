@@ -1,17 +1,25 @@
-import createWasm from "../.generated/editor.mjs";
+import { t } from "../../../../core/i18n";
+import createWasm from "./wasm/editor.mjs";
+import wasmBinary from "./wasm/editor.wasm";
+
+export class WorkflowGraphicsError extends Error {
+  constructor() { super(t("wf.editor.webgl")); }
+}
 
 type Argument = number | string;
 type Callbacks = {
   validate: (source: number, target: number) => boolean;
   submit: (source: number, target: number) => void;
   settled: () => void;
+  contextMenu: (event: MouseEvent, x: number, y: number) => void;
 };
 
 export async function createRenderer(canvas: HTMLCanvasElement, signal: AbortSignal, callbacks: Callbacks) {
   const view = canvas.ownerDocument.defaultView!;
   let pending: [number, number] | undefined;
+  let menu: { event: MouseEvent; x: number; y: number } | undefined;
   const wasm = await createWasm({
-    canvas, validateLink: callbacks.validate,
+    canvas, wasmBinary, locateFile: (file) => file, validateLink: callbacks.validate,
     submitLink: (source, target) => { pending = [source, target]; },
   });
   const call = (name: string, result: "number" | null, args: Argument[]) =>
@@ -26,7 +34,7 @@ export async function createRenderer(canvas: HTMLCanvasElement, signal: AbortSig
   const button = (input: number) => input === 1 ? 2 : input === 2 ? 1 : input;
   const listen = { signal };
 
-  const point = (event: PointerEvent) => {
+  const point = (event: MouseEvent): [number, number] => {
     const rect = canvas.getBoundingClientRect();
     return [event.clientX - rect.x, event.clientY - rect.y];
   };
@@ -57,6 +65,11 @@ export async function createRenderer(canvas: HTMLCanvasElement, signal: AbortSig
       callbacks.submit(...action);
     }
     if (settle > 0 && --settle === 0) callbacks.settled();
+    if (menu) {
+      const { event, x, y } = menu;
+      menu = undefined;
+      callbacks.contextMenu(event, get("canvas_x", x, y), get("canvas_y", x, y));
+    }
     if (!frame && !signal.aborted && now < until) frame = view.requestAnimationFrame(draw);
     else if (!frame) canvas.dataset.renderedFrames = String(renderedFrames);
   }
@@ -64,7 +77,7 @@ export async function createRenderer(canvas: HTMLCanvasElement, signal: AbortSig
   signal.throwIfAborted();
   if (!get("init", "#" + canvas.id)) {
     call("shutdown", null, []);
-    throw new Error("No se pudo iniciar WebGL 2 en esta vista.");
+    throw new WorkflowGraphicsError();
   }
   const resize = new ResizeObserver(wake);
   resize.observe(canvas);
@@ -94,7 +107,12 @@ export async function createRenderer(canvas: HTMLCanvasElement, signal: AbortSig
     const flags = event.deltaMode === 1 ? 3 : 100;
     send("wheel", -event.deltaX / flags, -event.deltaY / flags);
   }, { passive: false, signal });
-  canvas.addEventListener("contextmenu", (event) => event.preventDefault(), listen);
+  canvas.addEventListener("contextmenu", (event) => {
+    event.preventDefault();
+    const [x, y] = point(event);
+    menu = { event, x, y };
+    send("pointer", x, y, -1, 0);
+  }, listen);
   wake();
   return { send, get };
 }

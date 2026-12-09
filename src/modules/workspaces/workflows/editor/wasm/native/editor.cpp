@@ -95,6 +95,13 @@ EMSCRIPTEN_KEEPALIVE void lab_wheel(float x, float y) {
 
 EMSCRIPTEN_KEEPALIVE void lab_fit() { fit = true; }
 
+EMSCRIPTEN_KEEPALIVE int lab_hovered_node() { return static_cast<int>(ed::GetHoveredNode().Get()); }
+EMSCRIPTEN_KEEPALIVE int lab_hovered_link() { return static_cast<int>(ed::GetHoveredLink().Get()); }
+EMSCRIPTEN_KEEPALIVE float lab_canvas_x(float x, float y) { return ed::ScreenToCanvas(ImVec2(x, y)).x; }
+EMSCRIPTEN_KEEPALIVE float lab_canvas_y(float x, float y) { return ed::ScreenToCanvas(ImVec2(x, y)).y; }
+EMSCRIPTEN_KEEPALIVE void lab_reveal_node() { ed::NavigateToSelection(false, 0.18f); }
+
+
 EMSCRIPTEN_KEEPALIVE void lab_node_state(int id, int state) {
     if (auto* node = findNode(id)) node->state = state;
 }

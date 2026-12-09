@@ -1,4 +1,4 @@
-import type { WorkflowDocument } from "../../../src/modules/workspaces/workflows/canvas/format";
+import type { WorkflowDocument } from "../canvas/format";
 import { inspect, type Draft, type Parse } from "./document";
 
 export function history(initial: Draft, parse: Parse) {

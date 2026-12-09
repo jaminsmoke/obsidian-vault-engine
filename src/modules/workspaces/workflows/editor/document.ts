@@ -1,8 +1,10 @@
-import { isRecord } from "../../../src/core/data/guards";
-import { readWorkflowGraph, workflowSource, type WorkflowEdge, type WorkflowGraph, type WorkflowPort } from "../../../src/modules/workspaces/workflows/canvas/graph";
-import { parseWorkflowDocument, serializeWorkflowDocument, type WorkflowDocument } from "../../../src/modules/workspaces/workflows/canvas/format";
-import type { WorkflowNode } from "../../../src/modules/workspaces/workflows/nodes/types";
-import { catalog } from "./catalog";
+import { t } from "../../../../core/i18n";
+import { isRecord } from "../../../../core/data/guards";
+import { readWorkflowGraph, workflowSource, type WorkflowEdge, type WorkflowGraph, type WorkflowPort } from "../canvas/graph";
+import { parseWorkflowDocument, serializeWorkflowDocument, type WorkflowDocument } from "../canvas/format";
+import type { WorkflowNode } from "../nodes/types";
+import { createNodeText, nextNodeId, nodeFamilies } from "../nodes/library";
+import type { NodeChoice } from "../ui/node-picker";
 
 export type Parse = (source: string) => unknown;
 export type Serialize = (config: Record<string, unknown>) => string;
@@ -46,23 +48,31 @@ function fenced(source: string) {
   return ["```composio-workflow", source.trimEnd(), "```"].join("\n");
 }
 
-export function addNode(draft: Draft, type: WorkflowNode["type"], point: Point, stringify: Serialize): WorkflowDocument {
-  const id = identifier(draft, type);
-  const category = catalog[type];
-  const text = fenced(stringify({ id, type, label: category.label, ...category.defaults(id) }));
+export function addNode(draft: Draft, choice: NodeChoice, point: Point): { document: WorkflowDocument; id: string } {
+  const { definition, tool, workflow, event } = choice;
+  const taken = new Set(draft.cards.keys());
+  for (const raw of draft.document.nodes) if (isRecord(raw) && typeof raw.id === "string") taken.add(raw.id);
+  const id = nextNodeId(definition.type, taken);
+  const text = createNodeText(definition.type, id, tool, workflow, event);
   return {
-    ...draft.document,
-    nodes: [...draft.document.nodes, { id, type: "text", x: point.x, y: point.y, width: 244, height: 190, text }],
+    id,
+    document: {
+      ...draft.document,
+      nodes: [...draft.document.nodes, {
+        id, type: "text", x: Math.round(point.x), y: Math.round(point.y), ...definition.size,
+        color: nodeFamilies[definition.family].color, text,
+      }],
+    },
   };
 }
 
 export function editNode(draft: Draft, id: string, source: string, parse: Parse): WorkflowDocument {
   const card = draft.cards.get(id);
-  if (!card) throw new Error("Selecciona un nodo.");
+  if (!card) throw new Error(t("wf.editor.chooseNode"));
   const updated = parse(source);
   const previous = parse(card.settings);
   if (!isRecord(updated) || !isRecord(previous) || updated.id !== previous.id || updated.type !== previous.type) {
-    throw new Error("El identificador y el tipo se fijan al crear el nodo.");
+    throw new Error(t("wf.editor.fixedNode"));
   }
   return { ...draft.document, nodes: draft.document.nodes.map((raw) => (
     isRecord(raw) && raw.id === card.fileId ? { ...raw, text: fenced(source) } : raw
@@ -72,13 +82,13 @@ export function editNode(draft: Draft, id: string, source: string, parse: Parse)
 export function connectFlow(draft: Draft, from: string, port: WorkflowPort, to: string): WorkflowDocument {
   const source = draft.cards.get(from);
   const target = draft.cards.get(to);
-  if (!source || !target || from === to) throw new Error("Elige dos nodos distintos.");
+  if (!source || !target || from === to) throw new Error(t("wf.editor.differentNodes"));
   const conditional = source.node.type === "if";
   if (source.node.type === "print" || target.node.type === "event" || conditional === (port === "next")) {
-    throw new Error("Estos puertos de ejecución son incompatibles.");
+    throw new Error(t("wf.editor.invalidFlow"));
   }
   const duplicates = (draft.graph.outgoing.get(from) ?? []).some((link) => link.to === to && link.port === port);
-  if (duplicates) throw new Error("La conexión ya existe.");
+  if (duplicates) throw new Error(t("wf.editor.duplicate"));
   const label = conditional ? { label: port === "true" ? "Sí" : "No" } : {};
   const edge = {
     id: identifier(draft, "conexion"), fromNode: source.fileId, fromSide: "right",
@@ -104,12 +114,12 @@ export function bindNumber(draft: Draft, from: string, key: string, to: string, 
   const source = draft.cards.get(from)?.node;
   const target = draft.cards.get(to);
   if (source?.type !== "event" || source.inputs?.[key]?.type !== "number" || target?.node.type !== "if") {
-    throw new Error("Conecta un parámetro numérico del evento al umbral de una condición.");
+    throw new Error(t("wf.editor.numberTarget"));
   }
-  if (!connected(draft, from, to)) throw new Error("Conecta antes la ruta de ejecución desde el evento.");
+  if (!connected(draft, from, to)) throw new Error(t("wf.editor.needRoute"));
   const previous = parse(target.settings);
-  if (!isRecord(previous)) throw new Error("La configuración de la condición no es válida.");
-  if (target.node.op === "exists") throw new Error("La operación «existe» no admite un valor.");
+  if (!isRecord(previous)) throw new Error(t("wf.editor.invalidSettings"));
+  if (target.node.op === "exists") throw new Error(t("wf.editor.exists"));
   return editNode(draft, to, stringify({ ...previous, value: "{{input." + key + "}}" }), parse);
 }
 
@@ -135,7 +145,7 @@ export function unbindNumber(draft: Draft, from: string, key: string, to: string
   const condition = draft.cards.get(to);
   const parameter = event?.type === "event" ? event.inputs?.[key] : undefined;
   const config = condition ? parse(condition.settings) : undefined;
-  if (parameter?.type !== "number" || !isRecord(config)) throw new Error("No se encuentra el enlace numérico.");
+  if (parameter?.type !== "number" || !isRecord(config)) throw new Error(t("wf.editor.numberMissing"));
   return editNode(draft, to, stringify({ ...config, value: parameter.default ?? parameter.min ?? 0 }), parse);
 }
 
@@ -154,13 +164,3 @@ export function move(draft: Draft, byNode: Map<string, Point>) {
 }
 
 export const serialize = (draft: Draft) => serializeWorkflowDocument(draft.document);
-
-export function workflowPath(raw: string): string {
-  const cleaned = raw.trim().replace(/\\/g, "/");
-  const segments = cleaned.split("/");
-  if (!cleaned || segments.some((segment) => !segment || segment === "." || segment === ".."
-    || segment.startsWith(".") || /[<>:"|?*#\u0000-\u001f]/.test(segment))) {
-    throw new Error("Indica un nombre de workflow dentro de la bóveda.");
-  }
-  return cleaned.toLowerCase().endsWith(".workflow") ? cleaned : cleaned + ".workflow";
-}

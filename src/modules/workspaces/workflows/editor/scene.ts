@@ -1,6 +1,9 @@
-import type { WorkflowEdge, WorkflowPort } from "../../../src/modules/workspaces/workflows/canvas/graph";
-import { inputName } from "../../../src/modules/workspaces/workflows/nodes/inputs";
-import { catalog } from "./catalog";
+import type { WorkflowEdge, WorkflowPort } from "../canvas/graph";
+import { inputName } from "../nodes/inputs";
+import { nodeFamilies, nodeLibrary } from "../nodes/library";
+import { t } from "../../../../core/i18n";
+
+const families = { event: 0, tool: 1, logic: 2, output: 3 };
 import type { Draft, Point } from "./document";
 import type { Renderer } from "./native";
 
@@ -33,13 +36,13 @@ function describe(draft: Draft) {
     return config;
   }
   for (const [id, { node }] of draft.cards) {
-    if (node.type !== "event") pin({ node: id, key: "in", label: "Entrada", direction: "input", kind: 0, row: 0 });
+    if (node.type !== "event") pin({ node: id, key: "in", label: t("wf.editor.input"), direction: "input", kind: 0, row: 0 });
     if (node.type === "if") {
-      pin({ node: id, key: "true", label: "Sí", direction: "output", kind: 0, row: 0, port: "true" });
-      pin({ node: id, key: "false", label: "No", direction: "output", kind: 0, row: 2, port: "false" });
-      if (node.op !== "exists") pin({ node: id, key: "threshold", label: "Valor", direction: "input", kind: 2, row: 3 });
+      pin({ node: id, key: "true", label: t("wf.editor.yes"), direction: "output", kind: 0, row: 0, port: "true" });
+      pin({ node: id, key: "false", label: t("wf.editor.no"), direction: "output", kind: 0, row: 2, port: "false" });
+      if (node.op !== "exists") pin({ node: id, key: "threshold", label: t("wf.editor.value"), direction: "input", kind: 2, row: 3 });
     } else if (node.type !== "print") {
-      pin({ node: id, key: "next", label: "Salida", direction: "output", kind: 0, row: 0, port: "next" });
+      pin({ node: id, key: "next", label: t("wf.editor.output"), direction: "output", kind: 0, row: 0, port: "next" });
     }
     if (node.type === "event") {
       let row = 1;
@@ -57,8 +60,8 @@ function describe(draft: Draft) {
     if (!listOutput(edge.from)) continue;
     const listKey = "list-" + edge.port;
     const output = findPin(edge.from, listKey) ?? pin({ node: edge.from, key: listKey,
-      label: "Lista", direction: "output", kind: 1, row: edge.port === "false" ? 3 : 1 });
-    const input = pin({ node: edge.to, key: "list-in", label: "Lista", direction: "input", kind: 1, row: 1 });
+      label: t("wf.editor.list"), direction: "output", kind: 1, row: edge.port === "false" ? 3 : 1 });
+    const input = pin({ node: edge.to, key: "list-in", label: t("wf.editor.list"), direction: "input", kind: 1, row: 1 });
     wires.push({ key: flowKey(edge) + ":list", source: output, target: input });
   }
   for (const [id, { node }] of draft.cards) {
@@ -103,8 +106,8 @@ export function createScene(renderer: Renderer) {
       pins = new Map(current.pins.map((pin) => [pinId(pin), pin]));
       renderer.send("clear_graph");
       for (const [key, card] of draft.cards) {
-        const { detail, family, label } = catalog[card.node.type];
-        renderer.send("node", nodeId(key), card.node.label ?? label, detail, family, card.position.x, card.position.y);
+        const { family, title } = nodeLibrary[card.node.type];
+        renderer.send("node", nodeId(key), card.node.label ?? title, nodeFamilies[family].label, families[family], card.position.x, card.position.y);
       }
       for (const [key, pin] of pins) {
         renderer.send("pin", nodeId(pin.node), key, pin.kind, Number(pin.direction === "input"), pin.row, pin.label);
@@ -118,6 +121,12 @@ export function createScene(renderer: Renderer) {
       if (!value) renderer.send("select", 0, 0);
       else if ("node" in value) renderer.send("select", nodeId(value.node), 0);
       else renderer.send("select", linkId(value.wire.key), 1);
+    },
+    hovered(): Selection | undefined {
+      const node = nodes.get(renderer.get("hovered_node"));
+      if (node) return { node };
+      const wire = wires.get(renderer.get("hovered_link"));
+      return wire ? { wire } : undefined;
     },
     selection(): Selection | undefined {
       const node = nodes.get(renderer.get("selected_node"));

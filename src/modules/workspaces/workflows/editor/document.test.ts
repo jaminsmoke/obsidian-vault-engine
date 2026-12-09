@@ -1,0 +1,43 @@
+import { describe, expect, test } from "bun:test";
+import { nodeLibrary } from "../nodes/library";
+import { addNode, bindNumber, connectFlow, deleteNode, inspect, move, read, serialize, unbindNumber } from "./document";
+
+const parse = Bun.YAML.parse;
+const stringify = (config: Record<string, unknown>) => JSON.stringify(config, null, 2);
+const card = (fileId: string, config: Record<string, unknown>) => ({
+  id: fileId, type: "text", x: 0, y: 0, width: 220, height: 110,
+  text: ["```composio-workflow", stringify(config), "```"].join("\n"),
+});
+
+describe("edición directa del documento workflow", () => {
+  test("conserva tarjetas explicativas y metadatos al mover y editar el grafo", () => {
+    const comment = { id: "cabecera", type: "text", text: "# Ayuda", x: 10, y: 10 };
+    const draft = inspect({
+      nodes: [comment, card("inicio-card", { type: "start", id: "inicio" })],
+      edges: [], metadata: { revision: 3 },
+    }, parse);
+    const added = addNode(draft, { definition: nodeLibrary.print }, { x: 240, y: 50 });
+    const connected = connectFlow(inspect(added.document, parse), "inicio", "next", added.id);
+    expect(connected.edges?.[0]).toMatchObject({ fromNode: "inicio-card", toNode: added.id });
+    const moved = move(inspect(connected, parse), new Map([["inicio", { x: 13, y: 8 }]]));
+    const saved = read(serialize(inspect(moved, parse)), parse);
+    expect(saved.document.nodes[0]).toEqual(comment);
+    expect(saved.document.metadata).toEqual({ revision: 3 });
+    expect(saved.cards.get("inicio")?.position).toEqual({ x: 13, y: 8 });
+    const removed = deleteNode(saved, "inicio");
+    expect(removed.edges).toEqual([]);
+  });
+
+  test("vincula un número del evento por la ruta de ejecución y lo restaura al desvincularlo", () => {
+    const draft = inspect({ nodes: [
+      card("e", { type: "event", id: "inicio", event: "manual", inputs: { dias: { type: "number", default: 21 } } }),
+      card("c", { type: "if", id: "condicion", op: "older-than-days", value: 30, path: "pushed_at" }),
+    ] }, parse);
+    expect(() => bindNumber(draft, "inicio", "dias", "condicion", parse, stringify)).toThrow();
+    const connected = inspect(connectFlow(draft, "inicio", "next", "condicion"), parse);
+    const bound = inspect(bindNumber(connected, "inicio", "dias", "condicion", parse, stringify), parse);
+    expect(bound.graph.nodes.get("condicion")).toMatchObject({ value: "{{input.dias}}" });
+    const literal = inspect(unbindNumber(bound, "inicio", "dias", "condicion", parse, stringify), parse);
+    expect(literal.graph.nodes.get("condicion")).toMatchObject({ value: 21 });
+  });
+});

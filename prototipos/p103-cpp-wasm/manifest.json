@@ -1,9 +1,0 @@
-{
-  "id": "composio-workflow-wasm-lab",
-  "name": "Workflows Editor",
-  "version": "0.2.0",
-  "minAppVersion": "1.15.1",
-  "description": "Editor local experimental para workflows de Composio Tools.",
-  "author": "JaminSmoke",
-  "isDesktopOnly": true
-}

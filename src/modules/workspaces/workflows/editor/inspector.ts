@@ -1,3 +1,4 @@
+import { t } from "../../../../core/i18n";
 import type { Draft } from "./document";
 import type { Pin, Selection } from "./scene";
 import { controls } from "./controls";
@@ -12,33 +13,33 @@ type Actions = {
 export function createInspector(doc: Document, actions: Actions) {
   const ui = controls(doc);
   const panel = ui.element("aside");
-  panel.className = "p103-inspector";
-  panel.append(ui.element("h3", "Nodo seleccionado"));
+  panel.className = "composio-workflow-editor-inspector";
+  panel.append(ui.element("h3", t("wf.editor.node")));
   const nodeChoice = ui.element("select");
-  panel.append(ui.field("Nodo", nodeChoice));
+  panel.append(ui.field(t("wf.editor.node"), nodeChoice));
   nodeChoice.onchange = () => actions.select(nodeChoice.value || undefined);
 
   const config = ui.element("section");
   const yaml = ui.element("textarea");
   yaml.spellcheck = false;
   yaml.rows = 7;
-  const apply = ui.button("Aplicar configuración", () => { applyPending(); });
-  const restore = ui.button("Restaurar texto", () => {
+  const apply = ui.button(t("wf.editor.apply"), () => { applyPending(); });
+  const restore = ui.button(t("wf.editor.restore"), () => {
     yaml.value = source;
     updateButtons();
   });
-  config.append(ui.field("Configuración YAML", yaml), apply, restore);
+  config.append(ui.field(t("wf.editor.config"), yaml), apply, restore);
   panel.append(config);
   const selectedWire = ui.element("p");
-  const remove = ui.button("Eliminar selección", actions.remove);
+  const remove = ui.button(t("wf.editor.deleteSelection"), actions.remove);
   panel.append(selectedWire, remove);
 
   const connection = ui.element("details");
-  connection.append(ui.element("summary", "Conectar por nombre"));
+  connection.append(ui.element("summary", t("wf.editor.connectByName")));
   const from = ui.element("select");
   const to = ui.element("select");
-  const connect = ui.button("Conectar", () => actions.connect(Number(from.value), Number(to.value)));
-  connection.append(ui.field("Pin de salida", from), ui.field("Pin de entrada", to), connect);
+  const connect = ui.button(t("wf.editor.connect"), () => actions.connect(Number(from.value), Number(to.value)));
+  connection.append(ui.field(t("wf.editor.from"), from), ui.field(t("wf.editor.into"), to), connect);
   panel.append(connection);
 
   let node: string | undefined;
@@ -62,7 +63,7 @@ export function createInspector(doc: Document, actions: Actions) {
       const next = selection && "node" in selection ? selection.node : undefined;
       const card = next ? draft.cards.get(next) : undefined;
       const display = (id: string) => draft.cards.get(id)?.node.label ?? id;
-      ui.options(nodeChoice, [...draft.cards.keys()].map((id) => [id, display(id)]), "Selecciona un nodo");
+      ui.options(nodeChoice, [...draft.cards.keys()].map((id) => [id, display(id)]), t("wf.editor.chooseNode"));
       nodeChoice.value = next ?? "";
       if (next !== node || (card?.settings ?? "") !== source) {
         node = next;
@@ -81,8 +82,8 @@ export function createInspector(doc: Document, actions: Actions) {
       const items = (direction: Pin["direction"]): Array<[string, string]> => [...pins]
         .filter(([, pin]) => pin.direction === direction && pin.kind !== 1)
         .map(([id, pin]) => [String(id), display(pin.node) + " · " + pin.label]);
-      ui.options(from, items("output"), "Selecciona una salida");
-      ui.options(to, items("input"), "Selecciona una entrada");
+      ui.options(from, items("output"), t("wf.editor.chooseOutput"));
+      ui.options(to, items("input"), t("wf.editor.chooseInput"));
       from.disabled = to.disabled = busy;
       updateButtons();
     },

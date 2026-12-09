@@ -8,7 +8,7 @@ import {
   isWorkflowSourceExtension,
   parseWorkflowDocument,
 } from "../canvas/format";
-import { readWorkflowGraph, type WorkflowGraph } from "../canvas/graph";
+import { readWorkflowGraph, type WorkflowEdge, type WorkflowGraph } from "../canvas/graph";
 import { createWorkflowRegistry } from "../registry/obsidian";
 import type { WorkflowTarget } from "../registry/entries";
 import { isWorkflowReadTool } from "../nodes/read-tools";
@@ -48,12 +48,16 @@ type Execution = {
   tools: Map<string, ComposioTool>;
   graphs: Map<string, WorkflowGraph>;
   update: (id: string, state: WorkflowNodeState) => void;
+  transition?: (edge: WorkflowEdge) => void;
 };
 
-type Snapshot = {
+export type WorkflowRunStep = { node: string; state: WorkflowNodeState["status"] } | { edge: WorkflowEdge };
+
+export type WorkflowSnapshot = {
   scope: string;
   status: "running" | "done" | "error";
   nodes: Map<string, WorkflowNodeState>;
+  timeline: WorkflowRunStep[];
   outputs: Map<string, WorkflowResult>;
   publishedAt?: string;
   message?: string;
@@ -61,13 +65,13 @@ type Snapshot = {
 
 export class WorkflowController {
   private readonly registry = createWorkflowRegistry(this.plugin);
-  private readonly snapshots = new Map<string, Snapshot>();
-  private readonly latest = new Map<string, Snapshot>();
-  private readonly latestByEvent = new Map<string, Snapshot>();
+  private readonly snapshots = new Map<string, WorkflowSnapshot>();
+  private readonly latest = new Map<string, WorkflowSnapshot>();
+  private readonly latestByEvent = new Map<string, WorkflowSnapshot>();
   private readonly listeners = new Set<(path?: string) => void>();
-  private readonly manualRuns = new PendingRuns<Snapshot>();
-  private readonly automaticRuns = new WeakMap<WorkpageOpening, PendingRuns<Snapshot>>();
-  private readonly customEvents = new PendingRuns<Snapshot>();
+  private readonly manualRuns = new PendingRuns<WorkflowSnapshot>();
+  private readonly automaticRuns = new WeakMap<WorkpageOpening, PendingRuns<WorkflowSnapshot>>();
+  private readonly customEvents = new PendingRuns<WorkflowSnapshot>();
   private readonly pageOpen = new PageOpenGuard();
 
   constructor(private readonly plugin: ComposioToolsPlugin) {}
@@ -77,7 +81,7 @@ export class WorkflowController {
     event?: string,
     params?: Record<string, unknown>,
     origin?: string,
-  ): Snapshot | undefined {
+  ): WorkflowSnapshot | undefined {
     const snapshot = path
       ? event
         ? this.snapshots.get(runKey(path, event, params, origin))
@@ -86,7 +90,7 @@ export class WorkflowController {
     return snapshot?.scope === this.plugin.client.accountScope ? snapshot : undefined;
   }
 
-  latestEventSnapshot(path: string | undefined, event: string): Snapshot | undefined {
+  latestEventSnapshot(path: string | undefined, event: string): WorkflowSnapshot | undefined {
     const snapshot = path ? this.latestByEvent.get(runKey(path, event)) : undefined;
     return snapshot?.scope === this.plugin.client.accountScope ? snapshot : undefined;
   }
@@ -128,7 +132,7 @@ export class WorkflowController {
   /** Lanza un evento custom por nombre y deja el resultado en el snapshot. */
   triggerEvent(
     name: string, params: Record<string, unknown> = {},
-  ): Promise<Snapshot> {
+  ): Promise<WorkflowSnapshot> {
     const scope = this.plugin.client.accountScope;
     return this.customEvents.share(runKey(name, scope, params), async () => {
       const target = (await this.workflowLookup()).locateCustomEvent(name);
@@ -152,12 +156,12 @@ export class WorkflowController {
     this.notify();
   }
 
-  run(path: string, eventId: string, options: RunOptions = {}): Promise<Snapshot> {
+  run(path: string, eventId: string, options: RunOptions = {}): Promise<WorkflowSnapshot> {
     const key = runKey(path, eventId, options.params, options.opening?.path ?? options.origin);
     const scope = this.plugin.client.accountScope;
     let pending = this.manualRuns;
     if (options.opening) {
-      pending = this.automaticRuns.get(options.opening) ?? new PendingRuns<Snapshot>();
+      pending = this.automaticRuns.get(options.opening) ?? new PendingRuns<WorkflowSnapshot>();
       this.automaticRuns.set(options.opening, pending);
     }
     return pending.share(JSON.stringify([scope, key, options.publish === true]),
@@ -166,10 +170,10 @@ export class WorkflowController {
 
   private async execute(
     path: string, eventId: string, options: RunOptions, key: string, scope: string,
-  ): Promise<Snapshot> {
+  ): Promise<WorkflowSnapshot> {
     const client = this.plugin.client;
-    const snapshot: Snapshot = {
-      scope, status: "running", nodes: new Map(), outputs: new Map(),
+    const snapshot: WorkflowSnapshot = {
+      scope, status: "running", nodes: new Map(), outputs: new Map(), timeline: [],
     };
     if (scope !== client.accountScope) {
       snapshot.status = "error";
@@ -192,7 +196,9 @@ export class WorkflowController {
       stack: [],
       tools: new Map(),
       graphs: new Map(),
+      transition: (edge) => { snapshot.timeline.push({ edge }); },
       update: (id, state) => {
+        snapshot.timeline.push({ node: id, state: state.status });
         snapshot.nodes.set(id, state);
         this.notify(path);
       },
@@ -252,6 +258,7 @@ export class WorkflowController {
     const client = this.plugin.client;
     return runWorkflow(graph, startId, {
       update: execution.update,
+      transition: execution.transition,
       budget: execution.budget,
       execute: async (node, args) => {
         execution.assertScope();
@@ -328,7 +335,7 @@ export class WorkflowController {
     });
     try {
       const results = await this.runGraph(graph, target.event, params, {
-        ...execution, stack, update: (id, state) => { states.set(id, state); },
+        ...execution, stack, transition: undefined, update: (id, state) => { states.set(id, state); },
       });
       return { results, trace: describe() };
     } catch (error) {

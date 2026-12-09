@@ -49,6 +49,7 @@ import { registerInlinePostProcessor, renderInline } from "./modules/documents/i
 import { disconnectAllLocal } from "./host/disconnect-all";
 import { loadSettings, saveSettings, setProjectApiKey } from "./host/settings-io";
 import { registerWorkflowCommands } from "./modules/workspaces/workflows/canvas/commands";
+import { registerWorkflowEditor, WORKFLOW_EDITOR_VIEW, WorkflowFileView } from "./modules/workspaces/workflows/editor/view";
 import { WorkflowController } from "./modules/workspaces/workflows/engine/controller";
 import { WorkflowCard } from "./modules/workspaces/workflows/ui/card/card";
 import { INSPECTOR_VIEW_TYPE, WorkflowInspectorView } from "./modules/workspaces/workflows/ui/inspector/inspector";
@@ -59,10 +60,7 @@ import {
   watchCanvasSelection,
   type NodeSelection,
 } from "./modules/workspaces/workflows/canvas/selection";
-import {
-  isWorkflowSourceExtension,
-  workflowFileExtensions,
-} from "./modules/workspaces/workflows/canvas/format";
+import { isWorkflowSourceExtension } from "./modules/workspaces/workflows/canvas/format";
 import {
   WORKPAGE_VIEW_TYPE,
   WorkpageView,
@@ -145,9 +143,7 @@ export default class ComposioToolsPlugin extends Plugin {
         this.inspectorDismissed.add(this.inspectorPath);
       }
     }));
-    // Misma estructura JSON que Canvas: la vista nativa pinta nodos/aristas.
-    // Una vista propia (sin textarea) puede sustituir esto más adelante.
-    this.registerExtensions(workflowFileExtensions(), "canvas");
+    registerWorkflowEditor(this);
     this.registerView(WORKPAGE_VIEW_TYPE, (leaf) => new WorkpageView(leaf, this));
     this.registerExtensions(workpageFileExtensions(), WORKPAGE_VIEW_TYPE);
     this.addSettingTab(new ComposioSettingTab(this.app, this));
@@ -419,7 +415,7 @@ export default class ComposioToolsPlugin extends Plugin {
     this.stopCanvasWatch();
     const yaml = { parse: (source: string) => parseYaml(source) as unknown, stringify: () => "" };
     const off = watchCanvasSelection(surface, yaml, (selection) => {
-      void this.followCanvasSelection(selection);
+      void this.followWorkflowSelection(selection);
     });
     this.canvasWatch = off ? { leaf: active, off } : undefined;
   }
@@ -439,6 +435,9 @@ export default class ComposioToolsPlugin extends Plugin {
 
   /** Elige el nodo en el workflow abierto, desde la lista del inspector. */
   selectWorkflowNode(path: string, nodeId: string): boolean {
+    const editor = this.app.workspace.getLeavesOfType(WORKFLOW_EDITOR_VIEW)
+      .map((item) => item.view).find((view) => view instanceof WorkflowFileView && view.file?.path === path);
+    if (editor instanceof WorkflowFileView) return editor.selectNode(nodeId);
     const leaf = this.app.workspace.getLeavesOfType("canvas")
       .find((item) => item.view instanceof TextFileView && item.view.file?.path === path);
     const surface = getCanvasSurface(leaf?.view);
@@ -448,7 +447,7 @@ export default class ComposioToolsPlugin extends Plugin {
   }
 
   /** Nodo elegido en el Canvas: el inspector cambia a ese nodo, o al workflow. */
-  private async followCanvasSelection(selection: NodeSelection): Promise<void> {
+  async followWorkflowSelection(selection: NodeSelection): Promise<void> {
     if (!this.hasInspector() || this.inspectorPath !== selection.path) return;
     const leaf = this.app.workspace.getLeavesOfType(INSPECTOR_VIEW_TYPE)[0];
     if (!leaf) return;
