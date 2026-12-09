@@ -21,6 +21,12 @@ cssclasses:
 > [!info] Situación actual
 > El editor de 0.7.0 ya dibuja pines de ejecución, listas y números. Rechaza direcciones o tipos incompatibles, ciclos y una segunda entrada de ejecución. Las listas muestran el valor que viaja con la ejecución y un evento puede vincular un número al valor de una condición. Faltan reglas para más tipos de datos y un diagnóstico preciso cuando se abre un archivo antiguo con aristas inválidas.
 
+## Casos del catálogo que debe cubrir la validación
+
+- En el fixture «Repositorios archivados», `call` recibe una lista de la salida `repositorios` del subworkflow. La inferencia actual de listas en `editor/scene.ts` no cubre `call`. Distinguir entre una lista confirmada y una salida cuyo tipo depende del destino y de `output`.
+- Templater puede emitir una ruta o un lote de rutas. `set` emite el valor asignado, aun cuando reciba un lote antes. Mostrar lo que llega al siguiente nodo y mantener diferenciados los pines de datos y de ejecución.
+- Mantener diferenciadas la salida de datos de `return`, su continuación por el grafo y la presentación terminal de `print`. Los casos de referencia quedan en [[Revisar el catálogo y el propósito de los nodos de workflow|P110]].
+
 ## Por qué importa
 
 > [!warning] Impacto
