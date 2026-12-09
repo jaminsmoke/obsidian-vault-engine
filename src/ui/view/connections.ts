@@ -1,14 +1,14 @@
 import { Notice, SearchComponent, setIcon } from "obsidian";
 import type {
   ComposioConnectedAccount,
+  ComposioTool,
   ComposioToolkitStatus,
 } from "../../core/composio/client";
-import { isWriteTool } from "../../core/composio/tools/tool-kind";
 import { t } from "../../core/i18n";
-import { isSupported, lookupEntry } from "../../core/composio/catalog";
 import { errorMessage } from "../../core/runtime/errors";
 import type { ComposioView } from "./tab";
 import { formatCatalogTime } from "./helpers";
+import { renderToolkitToolList } from "./toolkit-tools";
 
 export function renderConnections(this: ComposioView, root: HTMLElement): void {
   if (!this.toolkitsLoaded && this.plugin.toolkitsLoaded) {
@@ -139,8 +139,16 @@ export function renderConnections(this: ComposioView, root: HTMLElement): void {
       (a, b) => rank(a) - rank(b) || (a.name || a.slug).localeCompare(b.name || b.slug),
     );
     const visible = sorted.slice(0, this.visibleToolkits);
+    const toolsByToolkit = new Map<string, ComposioTool[]>();
+    for (const tool of this.tools) {
+      const slug = tool.toolkit?.slug;
+      if (!slug) continue;
+      const group = toolsByToolkit.get(slug);
+      if (group) group.push(tool);
+      else toolsByToolkit.set(slug, [tool]);
+    }
     for (const toolkit of visible) {
-      this.renderToolkit(list, toolkit, paint);
+      this.renderToolkit(list, toolkit, paint, toolsByToolkit.get(toolkit.slug) ?? []);
     }
     if (!this.connectionStatusEl) return;
     this.connectionStatusEl.empty();
@@ -239,55 +247,54 @@ export function renderToolkit(
   parent: HTMLElement,
   toolkit: ComposioToolkitStatus,
   repaint: () => void,
+  toolkitTools: ComposioTool[],
 ): void {
-  const details = parent.createEl("details", { cls: "composio-toolkit-details" });
-  details.open = this.expandedToolkits.has(toolkit.slug);
-  details.addEventListener("toggle", () => {
-    if (details.open) this.expandedToolkits.add(toolkit.slug);
-    else this.expandedToolkits.delete(toolkit.slug);
+  const item = parent.createDiv({ cls: "composio-toolkit-item" });
+  const row = item.createDiv({ cls: "composio-toolkit" });
+  const toolkitName = toolkit.name || toolkit.slug;
+  const bodyId = `composio-toolkit-tools-${crypto.randomUUID()}`;
+  const toggle = row.createEl("button", {
+    cls: "composio-toolkit-toggle",
+    attr: { type: "button", "aria-controls": bodyId, "aria-label": t("conn.toolsForApp", { app: toolkitName }) },
   });
-
-  const summary = details.createEl("summary", { cls: "composio-toolkit-summary" });
-  const row = summary.createDiv({ cls: "composio-toolkit" });
+  const caret = toggle.createSpan({ cls: "composio-toolkit-caret", attr: { "aria-hidden": "true" } });
   const logo = toolkit.meta?.logo;
-  const initial = (toolkit.name || toolkit.slug).slice(0, 1).toUpperCase();
-  const placeholder = (): HTMLDivElement => {
-    const box = createDiv();
+  const initial = toolkitName.slice(0, 1).toUpperCase();
+  const placeholder = (): HTMLSpanElement => {
+    const box = toggle.ownerDocument.createElement("span");
     box.className = "composio-toolkit-logo is-placeholder";
     box.setText(initial);
+    box.setAttribute("aria-hidden", "true");
     return box;
   };
   if (logo) {
-    const img = row.createEl("img", { cls: "composio-toolkit-logo" });
+    const img = toggle.createEl("img", { cls: "composio-toolkit-logo" });
     img.src = logo;
     img.alt = "";
     img.loading = "lazy";
     img.referrerPolicy = "no-referrer";
     img.onerror = () => img.replaceWith(placeholder());
   } else {
-    row.appendChild(placeholder());
+    toggle.appendChild(placeholder());
   }
 
-  const info = row.createDiv({ cls: "composio-toolkit-info" });
-  info.createDiv({ text: toolkit.name || toolkit.slug, cls: "composio-toolkit-name" });
+  const info = toggle.createSpan({ cls: "composio-toolkit-info" });
+  info.createSpan({ text: toolkitName, cls: "composio-toolkit-name" });
   const meta = [toolkit.slug];
   if (toolkit.is_no_auth) meta.push(t("conn.noAuthMeta"));
-  const toolkitTools = this.tools.filter((tool) => tool.toolkit?.slug === toolkit.slug);
   if (toolkitTools.length > 0) {
     meta.push(t("conn.toolsCount", { count: toolkitTools.length }));
   }
-  info.createDiv({ text: meta.join(" · "), cls: "composio-tool-meta" });
+  info.createSpan({ text: meta.join(" · "), cls: "composio-tool-meta" });
   const accounts = this.accountsFor(toolkit.slug);
   if (accounts.length > 0) {
-    info.createDiv({
+    info.createSpan({
       text: accounts.map((account) => this.accountLabel(account)).join(" · "),
       cls: "composio-toolkit-accounts",
     });
   }
 
   const action = row.createDiv({ cls: "composio-toolkit-action" });
-  // Evita que Conectar/Añadir pliegue el <details>.
-  action.addEventListener("click", (event) => event.preventDefault());
   if (toolkit.is_no_auth) {
     action.createSpan({ text: t("conn.noAuthBadge"), cls: "composio-badge is-gray" });
   } else if (this.isConnected(toolkit) || accounts.length > 0) {
@@ -314,65 +321,24 @@ export function renderToolkit(
     };
   }
 
-  const body = details.createDiv({ cls: "composio-toolkit-tools" });
-  renderToolkitToolList.call(this, body, toolkitTools);
-}
-
-function renderToolkitToolList(
-  this: ComposioView,
-  parent: HTMLElement,
-  tools: ComposioView["tools"],
-): void {
-  if (!this.plugin.toolsLoaded && !tools.length) {
-    parent.createDiv({ text: t("conn.toolsLoading"), cls: "composio-hint" });
-    const load = parent.createEl("button", { text: t("conn.loadTools"), cls: "mod-cta" });
-    load.onclick = () => {
-      void this.plugin.refreshTools(true).then(() => this.repaintConnections?.());
-    };
-    return;
-  }
-  if (!tools.length) {
-    parent.createDiv({ text: t("conn.noToolsForApp"), cls: "composio-hint" });
-    return;
-  }
-
-  parent.createDiv({
-    text: t("conn.toolsInfoHint"),
-    cls: "composio-hint",
-  });
-
-  const read = tools.filter((tool) => !isWriteTool(tool));
-  const write = tools.filter((tool) => isWriteTool(tool));
-  for (const [label, group] of [
-    [t("view.kindRead"), read],
-    [t("view.kindWrite"), write],
-  ] as const) {
-    if (!group.length) continue;
-    const section = parent.createDiv({ cls: "composio-toolkit-tool-kind" });
-    section.createDiv({
-      text: `${label} (${group.length})`,
-      cls: "composio-toolkit-tool-kind-title",
+  const body = item.createDiv({ cls: "composio-toolkit-tools", attr: { id: bodyId } });
+  const paintOpen = () => {
+    const open = this.expandedToolkits.has(toolkit.slug);
+    toggle.setAttribute("aria-expanded", String(open));
+    item.toggleClass("is-open", open);
+    setIcon(caret, open ? "chevron-down" : "chevron-right");
+    body.hidden = !open;
+    body.empty();
+    if (open) renderToolkitToolList(body, toolkitName, toolkitTools, this.catalog, this.plugin.toolsLoaded, async () => {
+      await this.plugin.refreshTools(true);
+      this.repaintConnections?.();
     });
-    for (const tool of group) {
-      const row = section.createDiv({ cls: "composio-toolkit-tool-row" });
-      const text = row.createDiv({ cls: "composio-tool-text" });
-      const nameRow = text.createDiv({ cls: "composio-tool-name" });
-      nameRow.createSpan({ text: tool.name || tool.slug });
-      if (isSupported(lookupEntry(this.catalog, tool))) {
-        nameRow.createSpan({
-          cls: "composio-badge is-gray",
-          text: t("view.documentedBadge"),
-        });
-      }
-      text.createDiv({ text: tool.slug, cls: "composio-tool-meta" });
-      if (isWriteTool(tool)) {
-        const flag = row.createSpan({ cls: "composio-tool-flag" });
-        setIcon(flag, "pencil");
-        flag.setAttribute("aria-label", t("view.writeAction"));
-        flag.setAttribute("title", t("view.writeAction"));
-      }
-    }
-  }
+  };
+  toggle.onclick = () => {
+    if (!this.expandedToolkits.delete(toolkit.slug)) this.expandedToolkits.add(toolkit.slug);
+    paintOpen();
+  };
+  paintOpen();
 }
 
 export async function connectToolkit(

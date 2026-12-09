@@ -1,5 +1,5 @@
 ---
-estado: Por hacer
+estado: En curso
 prioridad: Media
 area: Panel
 categoria: UX/UI
@@ -57,4 +57,5 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Rellenar al terminar
+> [!example]- Implementación
+> Cada app tiene un control de expansión independiente de las cuentas. El listado se monta al abrir, permite buscar por nombre o slug y presenta 40 resultados por tanda.

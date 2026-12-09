@@ -230,6 +230,9 @@ export const en = {
   "conn.tabConnectedCount": "Connected {count}",
   "conn.searchPlaceholder": "Search app…",
   "conn.searchLabel": "Search applications",
+  "conn.toolsForApp": "Tools for {app}",
+  "conn.searchTools": "Search tools…",
+  "conn.searchToolsInApp": "Search tools for {app}",
   "conn.retry": "Retry",
   "conn.checkingConnected": "Checking connected apps…",
   "conn.loadingApps": "Loading apps…",
@@ -252,8 +255,6 @@ export const en = {
   "conn.toolsLoading": "Tool catalog not loaded yet.",
   "conn.loadTools": "Load tools",
   "conn.noToolsForApp": "No tools for this app in the loaded catalog.",
-  "conn.toolsInfoHint":
-    "Informational list. To run or insert a frame, use the document bar or a block in the note.",
   "conn.opening": "Opening…",
   "conn.notConfirmed":
     "Composio: the connection was not confirmed. Check the browser or the dashboard.",

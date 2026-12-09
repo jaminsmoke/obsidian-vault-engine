@@ -234,6 +234,9 @@ export const es: Record<MessageKey, string> = {
   "conn.tabConnectedCount": "Conectadas {count}",
   "conn.searchPlaceholder": "Buscar app…",
   "conn.searchLabel": "Buscar aplicaciones",
+  "conn.toolsForApp": "Herramientas de {app}",
+  "conn.searchTools": "Buscar herramientas…",
+  "conn.searchToolsInApp": "Buscar herramientas de {app}",
   "conn.retry": "Reintentar",
   "conn.checkingConnected": "Consultando apps conectadas…",
   "conn.loadingApps": "Cargando apps…",
@@ -256,8 +259,6 @@ export const es: Record<MessageKey, string> = {
   "conn.toolsLoading": "Catálogo de herramientas aún no cargado.",
   "conn.loadTools": "Cargar herramientas",
   "conn.noToolsForApp": "No hay tools de esta app en el catálogo cargado.",
-  "conn.toolsInfoHint":
-    "Listado informativo. Para ejecutar o insertar un marco, usa la barra de documento o un bloque en la nota.",
   "conn.opening": "Abriendo…",
   "conn.notConfirmed":
     "Composio: no se confirmó la conexión. Revisa el navegador o el dashboard.",
