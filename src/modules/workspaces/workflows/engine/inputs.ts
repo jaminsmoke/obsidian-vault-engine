@@ -35,6 +35,12 @@ function check(name: string, spec: WorkflowInput, value: unknown): string | numb
   return value;
 }
 
+export function resolveWorkflowInput(name: string, spec: WorkflowInput, value: unknown): string | number | boolean {
+  const resolved = value ?? spec.default;
+  if (resolved === undefined) throw new Error(t("wfe.paramMissing", { name }));
+  return check(name, spec, resolved);
+}
+
 export function resolveInputs(event: EventNode, params: Record<string, unknown> = {}): WorkflowInputs {
   const declared = event.inputs ?? {};
   for (const name of Object.keys(params)) {
@@ -43,9 +49,7 @@ export function resolveInputs(event: EventNode, params: Record<string, unknown> 
   }
   const inputs: WorkflowInputs = {};
   for (const [name, spec] of Object.entries(declared)) {
-    const value = params[name] ?? spec.default;
-    if (value === undefined) throw new Error(t("wfe.paramMissing", { name }));
-    inputs[name] = check(name, spec, value);
+    inputs[name] = resolveWorkflowInput(name, spec, params[name]);
   }
   return inputs;
 }

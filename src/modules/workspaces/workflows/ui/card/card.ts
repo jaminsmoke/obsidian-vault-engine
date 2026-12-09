@@ -13,12 +13,15 @@ import { WorkflowBaseEmbed } from "./base-embed";
 import { snapshotForCard } from "./snapshot";
 import { workpageOpeningFor } from "../../../workpages/open-context";
 import { allowsPageOpen } from "../../engine/trigger-policy";
+import { WorkflowParamsModal } from "../params-modal";
+import type { WorkflowInputs } from "../../engine/inputs";
 
 export class WorkflowCard extends MarkdownRenderChild {
   private config?: WorkflowNode | Panel;
   private readonly output = new WorkflowOutput();
   private panelTarget?: WorkflowTarget;
   private panelError?: string;
+  private manualParams?: WorkflowInputs;
   private locating = false;
   private controls?: HTMLElement;
   private baseEmbed?: WorkflowBaseEmbed;
@@ -82,12 +85,15 @@ export class WorkflowCard extends MarkdownRenderChild {
         const event = panel.event ?? panel.start;
         if (panel.canvas && event) this.panelTarget = { path: panel.canvas, event, kind: "manual" };
       }
+      if (execute && this.panelTarget && workpageOpeningFor(this.containerEl, this.ctx.sourcePath)
+        && await this.offerParameters(panel, this.panelTarget)) return;
       let shouldRun = execute;
       if (!shouldRun && this.mounted && opening && this.panelTarget?.kind === "page-open"
         && allowsPageOpen(opening, this.panelTarget.path, this.plugin.settings)) {
         shouldRun = this.plugin.workflows.claimPageOpen(opening, this.panelTarget.path, this.panelTarget.event, panel.with);
       }
       if (shouldRun && this.panelTarget) {
+        this.manualParams = undefined;
         await this.plugin.workflows.run(this.panelTarget.path, this.panelTarget.event, {
           params: panel.with, publish: panel.publish, origin: this.ctx.sourcePath, opening,
         });
@@ -101,13 +107,41 @@ export class WorkflowCard extends MarkdownRenderChild {
     }
   }
 
+  private async offerParameters(panel: Panel, target: WorkflowTarget): Promise<boolean> {
+    const inputs = await this.plugin.workflows.eventInputs(target.path, target.event);
+    if (!this.mounted) return true;
+    if (!inputs || !Object.keys(inputs).length) return false;
+    new WorkflowParamsModal(this.plugin.app, {
+      title: panel.label ?? panel.workflow ?? t("wf.card.workflow"),
+      action: t("wf.card.run"),
+      inputs,
+      initial: panel.with,
+      submit: (params) => { void this.runWithParams(panel, target, params); },
+    }).open();
+    return true;
+  }
+
+  private async runWithParams(panel: Panel, target: WorkflowTarget, params: WorkflowInputs): Promise<void> {
+    if (!this.mounted) return;
+    this.panelError = undefined;
+    this.manualParams = params;
+    try {
+      await this.plugin.workflows.run(target.path, target.event, {
+        params, publish: panel.publish, origin: this.ctx.sourcePath,
+      });
+    } catch (error) {
+      this.panelError = errorMessage(error);
+      if (this.mounted) this.render();
+    }
+  }
+
   private render(): void {
     const config = this.config;
     if (!config) return;
     const store = this.plugin.workflows;
     const path = this.path();
     const panel = config.type === "view";
-    const snapshot = snapshotForCard(store, config, path, this.panelTarget, this.ctx.sourcePath);
+    const snapshot = snapshotForCard(store, config, path, this.panelTarget, this.ctx.sourcePath, this.manualParams);
     const controls = this.controls ?? this.containerEl;
     controls.empty();
     const root = controls.createDiv({

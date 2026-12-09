@@ -275,3 +275,14 @@
 }
 
 .composio-workflow-dataview-preview:empty { display: none; }
+
+.composio-workflow-params,
+.composio-workflow-param-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.composio-workflow-params { gap: var(--size-4-3); }
+.composio-workflow-param-field { gap: var(--size-4-1); }
+.composio-workflow-param-field input { width: 100%; }
+.composio-workflow-param-field .composio-block-error:empty { display: none; }

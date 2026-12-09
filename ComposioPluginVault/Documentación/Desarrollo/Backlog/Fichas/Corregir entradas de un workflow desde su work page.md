@@ -1,5 +1,5 @@
 ---
-estado: Por hacer
+estado: En curso
 prioridad: Media
 area: Workflows
 categoria: UX/UI
@@ -58,4 +58,5 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Rellenar al terminar
+> [!example]- Implementación
+> Las work pages y los eventos custom comparten el formulario de parámetros. Los errores se anuncian junto al campo. La ejecución manual muestra su resultado sin editar el archivo ni cambiar las entradas del disparo automático.
