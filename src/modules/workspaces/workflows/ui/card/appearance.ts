@@ -1,9 +1,11 @@
 import { setIcon } from "obsidian";
 import { t } from "../../../../../core/i18n";
-import type { WorkflowNodeState } from "../../engine/run";
 import { nodeFamilies, nodeLibrary } from "../../nodes/library";
+import { describeNodeState } from "../../nodes/state";
 import { nodeSummary } from "../../nodes/summary";
 import type { EventKind, WorkflowNode } from "../../nodes/types";
+
+export { describeNodeState };
 
 const eventIcons = { manual: "zap", "page-open": "file-clock", custom: "radio" } as const;
 
@@ -41,15 +43,4 @@ export function renderNodePorts(root: HTMLElement, node: WorkflowNode): void {
 
 export const nodeDetail = nodeSummary;
 
-export function describeNodeState(node: WorkflowNode, state: WorkflowNodeState | undefined): string {
-  if (!state) return t("wf.state.pending");
-  switch (state.status) {
-    case "running": return t("detail.running");
-    case "error": return state.message;
-    case "skipped": return t("wf.state.skipped");
-    case "done":
-      if (state.count === undefined) return t("wf.state.done");
-      if (node.type === "if") return t("wf.state.ifCount", { count: state.count });
-      return t("wf.state.items", { count: state.count });
-  }
-}
+

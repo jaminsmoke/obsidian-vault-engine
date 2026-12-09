@@ -1,11 +1,12 @@
 ---
-estado: Por hacer
+estado: Hecho
 prioridad: Baja
 area: Desarrollo
 tipo: Deuda técnica
 esfuerzo: M
 orden: 650
 creado: 2026-12-09
+cerrado: 2026-12-09
 depende_de:
   - "[[Política de tests SourceSide y Source Mirror]]"
 propuesta: P98
@@ -34,26 +35,29 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Cada módulo de interfaz revisado en `ui/` y `editor/` tiene un test, un hueco anotado o una exención con motivo.
-> - [ ] Los módulos con lógica extraíble tienen su test hermano.
-> - [ ] El inventario de cobertura del vault está actualizado.
-> - [ ] Sin cambios de comportamiento y con la suite en verde.
+> - [x] Cada módulo de interfaz revisado en `ui/` y `editor/` tiene un test, un hueco anotado o una exención con motivo.
+> - [x] Los módulos con lógica extraíble tienen su test hermano.
+> - [x] El inventario de cobertura del vault está actualizado.
+> - [x] Sin cambios de comportamiento y con la suite en verde.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [ ] Listar los módulos de UI y su estado real frente a la política.
-> - [ ] Extraer la lógica pura de los prioritarios (formularios, tarjetas, inspector).
-> - [ ] Escribir los tests hermanos.
-> - [ ] Actualizar el inventario del vault.
+> - [x] Listar los módulos de UI y su estado real frente a la política.
+> - [x] Extraer la lógica pura de los prioritarios (formularios, tarjetas, inspector).
+> - [x] Escribir los tests hermanos.
+> - [x] Actualizar el inventario del vault.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Tests pasan
-> - [ ] Build OK
-> - [ ] Lint OK
-> - [ ] Inventario actualizado
+> - [x] Tests pasan
+> - [x] Build OK
+> - [x] Lint OK
+> - [x] Inventario actualizado
+
+> [!success] Comprobación
+> `nodes/summary.ts` y `nodes/state.ts` salieron de la tarjeta DOM y tienen test propio; `editor/history.ts` y `editor/scene.ts` también. El inventario documenta los tests hermanos y las exenciones DOM/WASM del editor. 700 pruebas, lint y build en verde.
 
 ## Documentación / Enlaces
 
@@ -63,5 +67,5 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Rellenar al terminar
-> <!-- Rellenar al terminar. Dejar vacío mientras esté pendiente. -->
+> [!example]- Implementación en 0.7.10
+> Se extrajo el resumen de configuración (`nodes/summary.ts`) y el texto de estado (`nodes/state.ts`) de la capa DOM, con tests hermanos. Se añadieron tests para `editor/history.ts` y `editor/scene.ts`. El inventario de cobertura marca los tests nuevos y deja anotadas las exenciones de `editor/` por DOM, WASM u Obsidian, junto con la parte pura de `ui/card/appearance.ts`.

@@ -86,6 +86,11 @@ tags:
 | `src/modules/workspaces/workflows/nodes/outputs.ts` | `src/modules/workspaces/workflows/nodes/outputs.test.ts` |
 | `src/modules/workspaces/workflows/nodes/parse.ts` | `src/modules/workspaces/workflows/nodes/parse.test.ts` |
 | `src/modules/workspaces/workflows/nodes/read-tools.ts` | `src/modules/workspaces/workflows/nodes/read-tools.test.ts` |
+| `src/modules/workspaces/workflows/nodes/state.ts` | `src/modules/workspaces/workflows/nodes/state.test.ts` |
+| `src/modules/workspaces/workflows/nodes/summary.ts` | `src/modules/workspaces/workflows/nodes/summary.test.ts` |
+| `src/modules/workspaces/workflows/editor/document.ts` | `src/modules/workspaces/workflows/editor/document.test.ts` |
+| `src/modules/workspaces/workflows/editor/history.ts` | `src/modules/workspaces/workflows/editor/history.test.ts` |
+| `src/modules/workspaces/workflows/editor/scene.ts` | `src/modules/workspaces/workflows/editor/scene.test.ts` |
 | `src/modules/workspaces/workflows/shared/base-ref.ts` | `src/modules/workspaces/workflows/shared/base-ref.test.ts` |
 | `src/modules/workspaces/workflows/shared/extensions.ts` | `src/modules/workspaces/workflows/shared/extensions.test.ts` |
 | `src/modules/workspaces/workflows/storage/rows.ts` | `src/modules/workspaces/workflows/storage/rows.test.ts` |
@@ -232,6 +237,11 @@ tags:
 > - `frames/render/list.ts` y `timeline.ts` — el límite vive en `window.ts`.
 > - `frames/render/value.ts` — el formato escalar vive en `core/data/format`.
 > - `frames/form/form.ts` — la validación vive en `values.ts`.
+> - `ui/card/appearance.ts` — el resumen y el estado viven en `nodes/summary.ts` y `nodes/state.ts`, con test; el pintado de iconos es DOM.
+>
+> **Editor integrado**
+> - `editor/document.ts`, `editor/history.ts` y `editor/scene.ts` tienen test hermano.
+> - `editor/inspector.ts`, `runs.ts`, `controls.ts`, `surface.ts`, `native.ts` y `view.ts` quedan exentos por DOM, WASM u Obsidian.
 >
 > **Huecos reales pendientes**
 > - Ninguno de la capa de frames: el resto es DOM puro (pintado de listas, timeline, value) o integración con Obsidian.

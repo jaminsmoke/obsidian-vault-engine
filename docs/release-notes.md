@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.7.10
+
+- **Cobertura de la interfaz (P98).** El resumen y el estado de los nodos se extrajeron a módulos puros con tests; se añadieron pruebas para el historial y la escena del editor. El inventario de cobertura documenta los tests nuevos y las exenciones DOM/WASM. Sin cambios de comportamiento.
+
 ## 0.7.9
 
 - **Selección al reabrir (P95).** El editor recupera el nodo seleccionado en el inspector al cerrar y reabrir el lienzo. La selección sigue funcionando en ambos sentidos para `.workflow` y `.canvas`, y el inspector conserva el último resultado.
