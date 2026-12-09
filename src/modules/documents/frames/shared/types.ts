@@ -3,8 +3,17 @@ import type { ComposioColumn } from "../../../../core/data";
 export type { ComposioColumn } from "../../../../core/data";
 export { executionErrorMessage, isExecutionFailed } from "../../../../core/composio/execution/execution";
 
+export type ComposioDataviewOptionsSource = {
+  query: string;
+  labelPath?: string;
+  valuePath?: string;
+  /** Filas máximas a consultar; por defecto 50, máximo 200. */
+  limit?: number;
+};
+
 export type ComposioFormOptionsSource = {
-  tool: string;
+  tool?: string;
+  dataview?: ComposioDataviewOptionsSource;
   account?: string;
   args?: Record<string, unknown>;
   path?: string;

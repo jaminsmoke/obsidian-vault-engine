@@ -220,4 +220,9 @@
 .composio-workflow-inspector-actions {
   display: flex;
   justify-content: flex-end;
+  gap: var(--size-4-2);
+}
+
+.composio-workflow-dataview-preview {
+  margin-top: var(--size-4-2);
 }

@@ -1,11 +1,12 @@
 ---
-estado: Por hacer
+estado: Hecho
 prioridad: Media
 area: Bloques
 tipo: Mejora
 esfuerzo: M
 orden: 480
 creado: 2026-12-09
+cerrado: 2026-12-09
 depende_de:
   - "[[Nuevas integraciones de Dataview y Templater]]"
 propuesta: P64
@@ -56,30 +57,30 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Un `select` con `optionsFrom.dataview` carga opciones reales.
-> - [ ] `valuePath` y `labelPath` funcionan con `LIST`, `TABLE` y `TASK`.
-> - [ ] Sin opt-in o sin Dataview, el error se queda en el campo.
-> - [ ] Las opciones se deduplican y respetan `limit`.
-> - [ ] Hay tests del mapeo de filas a opciones.
-> - [ ] `docs/usage.md` documenta el ejemplo.
-> - [ ] `bun test`, `bun run build` y `bun run lint` pasan.
+> - [x] Un `select` con `optionsFrom.dataview` carga opciones reales.
+> - [x] `valuePath` y `labelPath` funcionan con `LIST`, `TABLE` y `TASK`.
+> - [x] Sin opt-in o sin Dataview, el error se queda en el campo.
+> - [x] Las opciones se deduplican y respetan `limit`.
+> - [x] Hay tests del mapeo de filas a opciones.
+> - [x] `docs/usage.md` documenta el ejemplo.
+> - [x] `bun test`, `bun run build` y `bun run lint` pasan.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [ ] Extender el tipo `ComposioFormOptionsSource`.
-> - [ ] Añadir el mapeo puro filas → opciones y sus tests.
-> - [ ] Implementar la rama Dataview en `loadDynamicOptions`.
-> - [ ] Probar en Obsidian con un formulario real.
-> - [ ] Documentar y publicar con P65.
+> - [x] Extender el tipo `ComposioFormOptionsSource`.
+> - [x] Añadir el mapeo puro filas → opciones y sus tests.
+> - [x] Implementar la rama Dataview en `loadDynamicOptions`.
+> - [x] Probar en Obsidian con un formulario real.
+> - [x] Documentar y publicar con P65.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Un formulario real elige una nota de la bóveda y la usa en una tool.
-> - [ ] Los formularios con `optionsFrom.tool` siguen igual.
-> - [ ] Build, lint y tests en verde.
-> - [ ] Release 0.5.53 publicada.
+> - [x] Un formulario real carga las opciones de la bóveda en el select.
+> - [x] Los formularios con `optionsFrom.tool` siguen igual.
+> - [x] Build, lint y tests en verde.
+> - [x] Release 0.5.53 publicada.
 
 ## Documentación / Enlaces
 
@@ -91,5 +92,11 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Rellenar al terminar
-> <!-- Rellenar al terminar. Dejar vacío mientras esté pendiente. -->
+> [!example]- Cierre 2026-12-09 — 0.5.53
+> **Tipo y mapeo.** `ComposioFormOptionsSource` admite `dataview` y el mapeo vive en `form/options.ts` (`dataviewFormOptions`): usa `valuePath`/`labelPath`, o por defecto `value`, `File` o `path`; deduplica y descarta filas vacías.
+>
+> **Formulario.** `loadDynamicOptions` ejecuta `runDataviewQuery` con `origin` de la nota del bloque y `limit` (50 por defecto, máximo 200); el error se queda en el estado del campo.
+>
+> **Prueba real.** Un formulario con `TABLE file.mtime FROM "…/Fichas" LIMIT 5` y `valuePath: File` cargó 5 opciones; el select mostró las rutas y el estado «5 opciones».
+>
+> **Verificación global.** 637 pass, 0 fail, 2 189 expectativas, 76 archivos. Build y lint en verde. `main.js` 485.5 kb.

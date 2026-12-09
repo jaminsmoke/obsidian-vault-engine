@@ -72,6 +72,23 @@ Composio puede trabajar con **Dataview** y **Templater** si los tienes instalado
 
 Con Dataview permitido, los workflows tienen un nodo **Consulta de Dataview**: `query` acepta DQL `LIST` o `TABLE` y `limit` recorta las filas. Sirve para usar notas de la bóveda como entrada de un flujo; el detalle está en [[Documentación/Desarrollo/Workflows en Canvas|Workflows en Canvas]].
 
+En un bloque `form`, un `select` puede llenar sus opciones con Dataview en vez de una tool:
+
+```composio
+type: form
+tool: GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER
+fields:
+  - key: nota
+    type: select
+    optionsFrom:
+      dataview:
+        query: TABLE file.mtime FROM "Notas" LIMIT 50
+        valuePath: File
+        labelPath: File
+```
+
+`valuePath` elige el valor y `labelPath` la etiqueta; si se omiten, se usan `value`, `File` o `path`. Requiere el opt-in de Dataview y falla solo en ese campo si falta.
+
 ## Estado actual
 
 - El [[Conexiones|catálogo de la bóveda]] tiene 1.769 fichas de herramientas. Los estados de partida son 383 verificadas, 1.075 con un ejemplo documentado y 311 sin verificar.

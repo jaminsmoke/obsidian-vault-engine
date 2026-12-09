@@ -4,12 +4,15 @@ import { errorMessage } from "../../../../core/runtime/errors";
 import { ConfirmActionModal } from "../../../../ui/modals";
 import { isWriteTool } from "../../../../core/composio/tools/tool-kind";
 import { asText, formOptions, templateKeys } from "../shared/helpers";
+import type { FormOption } from "../shared/helpers";
 import { loadCachedResult } from "../../load-cache";import {
   executionErrorMessage,
   isExecutionFailed,
   type ComposioFormField,
 } from "../shared/types";
 import type { BaseComposioFrame } from "../base/base";
+import { runDataviewQuery } from "../../../../integrations/dataview";
+import { dataviewFormOptions } from "./options";
 import { formFieldValue } from "./values";
 
 export type DynamicFormField = {
@@ -70,7 +73,7 @@ export async function renderForm(this: BaseComposioFrame, root: HTMLElement): Pr
         select.createEl("option", { text: asText(option), value: asText(option) });
       }
       if (field.default !== undefined) select.value = asText(field.default);
-      if (field.optionsFrom?.tool) {
+      if (field.optionsFrom?.tool || field.optionsFrom?.dataview) {
         const status = wrapper.createSpan({
           text: t("block.loadingOptions"),
           cls: "composio-field-status",
@@ -190,7 +193,7 @@ export async function loadDynamicOptions(
   preserve = true,
 ): Promise<void> {
   const source = item.field.optionsFrom;
-  if (!source?.tool) return;
+  if (!source?.tool && !source?.dataview) return;
   const request = ++this.dynamicOptionsRequest;
   item.select.dataset.optionsRequest = String(request);
   const previous = preserve ? item.select.value : "";
@@ -198,57 +201,78 @@ export async function loadDynamicOptions(
   item.status.removeClass("is-error");
   item.status.setText(t("block.loadingOptions"));
   try {
-    const tool = await this.getTool(source.tool);
-    if (isWriteTool(tool)) {
-      throw new Error(t("block.optionsFromReadOnly"));
-    }
-    const formTool = await this.getTool();
-    const account = source.account ?? (tool.toolkit?.slug && tool.toolkit.slug === formTool.toolkit?.slug
-      ? this.config.account
-      : undefined);
-    const context = await this.formContext(inputs);
-    const baseArgs = (await this.resolveValueWithContext(
-      source.args ?? {},
-      context,
-    )) as Record<string, unknown>;
-    const pages = Math.min(
-      Math.max(Math.trunc(Number(source.pages ?? 1)) || 1, 1),
-      20,
-    );
-    const pageParam = source.pageParam || "page";
-    const perPage = Number(baseArgs.per_page);
-    const ttl = this.config.ttl ?? this.plugin.settings.blockCacheTtl;
-    const options: ReturnType<typeof formOptions> = [];
+    const options: FormOption[] = [];
     const seen = new Set<string>();
     let loadedPages = 0;
 
-    for (let page = 1; page <= pages; page += 1) {
-      const args =
-        pages > 1 ? { ...baseArgs, [pageParam]: page } : baseArgs;
-      try {
-        const loaded = await loadCachedResult(this.plugin, tool, args, {
-          ttl,
-          account,
-          origin: "block",
-          notePath: this.ctx.sourcePath,
-        });
-        const result = loaded.result;
-        if (item.select.dataset.optionsRequest !== String(request)) return;
-        if (isExecutionFailed(result)) {
-          throw new Error(executionErrorMessage(result));
+    if (source.dataview) {
+      const limit = Math.min(
+        Math.max(Math.trunc(Number(source.dataview.limit ?? 50)) || 50, 1),
+        200,
+      );
+      const rows = await runDataviewQuery(
+        this.plugin.app,
+        this.plugin.settings,
+        source.dataview.query,
+        { limit, origin: this.ctx.sourcePath },
+      );
+      if (item.select.dataset.optionsRequest !== String(request)) return;
+      for (const option of dataviewFormOptions(rows, source.dataview)) {
+        if (seen.has(option.value)) continue;
+        seen.add(option.value);
+        options.push(option);
+      }
+      loadedPages = 1;
+    } else if (source.tool) {
+      const tool = await this.getTool(source.tool);
+      if (isWriteTool(tool)) {
+        throw new Error(t("block.optionsFromReadOnly"));
+      }
+      const formTool = await this.getTool();
+      const account = source.account ?? (tool.toolkit?.slug && tool.toolkit.slug === formTool.toolkit?.slug
+        ? this.config.account
+        : undefined);
+      const context = await this.formContext(inputs);
+      const baseArgs = (await this.resolveValueWithContext(
+        source.args ?? {},
+        context,
+      )) as Record<string, unknown>;
+      const pages = Math.min(
+        Math.max(Math.trunc(Number(source.pages ?? 1)) || 1, 1),
+        20,
+      );
+      const pageParam = source.pageParam || "page";
+      const perPage = Number(baseArgs.per_page);
+      const ttl = this.config.ttl ?? this.plugin.settings.blockCacheTtl;
+
+      for (let page = 1; page <= pages; page += 1) {
+        const args =
+          pages > 1 ? { ...baseArgs, [pageParam]: page } : baseArgs;
+        try {
+          const loaded = await loadCachedResult(this.plugin, tool, args, {
+            ttl,
+            account,
+            origin: "block",
+            notePath: this.ctx.sourcePath,
+          });
+          const result = loaded.result;
+          if (item.select.dataset.optionsRequest !== String(request)) return;
+          if (isExecutionFailed(result)) {
+            throw new Error(executionErrorMessage(result));
+          }
+          const batch = formOptions(result.data ?? result, source);
+          for (const option of batch) {
+            if (seen.has(option.value)) continue;
+            seen.add(option.value);
+            options.push(option);
+          }
+          if (batch.length === 0) break;
+          loadedPages += 1;
+          if (!(perPage > 0) || batch.length < perPage) break;
+        } catch (error) {
+          if (page > 1) break;
+          throw error;
         }
-        const batch = formOptions(result.data ?? result, source);
-        for (const option of batch) {
-          if (seen.has(option.value)) continue;
-          seen.add(option.value);
-          options.push(option);
-        }
-        if (batch.length === 0) break;
-        loadedPages += 1;
-        if (!(perPage > 0) || batch.length < perPage) break;
-      } catch (error) {
-        if (page > 1) break;
-        throw error;
       }
     }
 

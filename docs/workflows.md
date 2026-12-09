@@ -25,7 +25,7 @@ El nodo `dataview` usa el plugin **Dataview** para leer la bóveda: `query` es u
 
 `query` acepta `{{input.nombre}}` dentro del texto; los parámetros se validan en el nodo de inicio antes de ejecutar. Por ejemplo, con `inputs: { carpeta: { type: text } }`, `TABLE file.mtime FROM "{{input.carpeta}}"` consulta la carpeta recibida. `origin` es opcional y fija la nota que Dataview usa para `this` y las rutas relativas: acepta una ruta, un wikilink o `{{input.nombre}}`. Sin `origin`, se usa la nota que lanza el panel y, si no hay, el propio `.workflow`. No se admite `{{item.*}}` en `query`: una consulta devuelve varias filas y el significado no sería único.
 
-El inspector del nodo deja editar `query`, `limit` y `origin` y guarda el cambio en la tarjeta, con la misma validación que usa el motor al leer el Canvas.
+El inspector del nodo deja editar `query`, `limit` y `origin` y guarda el cambio en la tarjeta, con la misma validación que usa el motor al leer el Canvas. El botón **Probar consulta** ejecuta la DQL actual con los valores predeterminados del nodo de inicio y muestra una vista previa sin lanzar el workflow.
 
 Ejemplo real: [Cobertura de herramientas](../ComposioPluginVault/Workspaces/Dataview/Cobertura%20de%20herramientas/Cobertura%20de%20herramientas.workpage) agrupa las fichas del catálogo por toolkit con `GROUP BY` y muestra el resultado en una work page. Las salidas con varias filas de registros se pintan como tabla; los arrays de escalares, como lista.
 

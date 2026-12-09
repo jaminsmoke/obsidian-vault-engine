@@ -11,14 +11,18 @@ import {
   parseWorkflowDocument,
 } from "../../canvas/format";
 import { readWorkflowGraph, type WorkflowGraph } from "../../canvas/graph";
+import { resolveInputs } from "../../engine/inputs";
 import type { NestedTrace, WorkflowTrace } from "../../engine/trace";
 import type { WorkflowNodeState } from "../../engine/run";
+import { interpolateInputs } from "../../engine/values";
+import { runDataviewQuery } from "../../../../../integrations/dataview";
 import { nodeLibrary } from "../../nodes/library";
 import {
   ifOperatorLabels, ifOperators, ifValueFromText, parseDataviewSettings, parseIfSettings, type IfOperator,
 } from "../../nodes/parse";
 import type { WorkflowNode } from "../../nodes/types";
 import { describeNodeState, nodeDetail } from "../card/appearance";
+import { WorkflowOutput } from "../card/output";
 
 export const INSPECTOR_VIEW_TYPE = "composio-workflow-inspector";
 
@@ -327,13 +331,22 @@ export class WorkflowInspectorView extends ItemView {
     });
     origin.value = node.origin ?? "";
 
+    const preview = form.createDiv({ cls: "composio-workflow-dataview-preview" });
     const actions = form.createDiv({ cls: "composio-workflow-inspector-actions" });
+    const test = actions.createEl("button", { text: t("wf.insp.testQuery") });
     const save = actions.createEl("button", { text: t("wf.insp.save"), cls: "mod-cta" });
     const status = form.createDiv({ cls: "composio-workflow-status" });
     if (this.path && this.plugin.workflows.snapshot(this.path)?.status === "running") {
       save.disabled = true;
       status.setText(t("wf.insp.waitRun"));
     }
+    test.onclick = () => {
+      void this.testDataviewQuery(node, {
+        query: query.value,
+        limit: limit.value,
+        origin: origin.value,
+      }, status, test, preview);
+    };
     save.onclick = () => {
       void this.saveDataviewSettings(node, {
         query: query.value,
@@ -341,6 +354,48 @@ export class WorkflowInspectorView extends ItemView {
         origin: origin.value,
       }, status, save);
     };
+  }
+
+  private async testDataviewQuery(
+    node: WorkflowNode & { type: "dataview" },
+    fields: { query: string; limit: string; origin: string },
+    status: HTMLElement,
+    button: HTMLButtonElement,
+    preview: HTMLElement,
+  ): Promise<void> {
+    button.disabled = true;
+    status.setText(t("wf.insp.testing"));
+    preview.empty();
+    try {
+      const settings = parseDataviewSettings({
+        query: fields.query.trim(),
+        limit: Number(fields.limit),
+        origin: fields.origin.trim() || undefined,
+      }, node.id);
+      const start = this.graph
+        ? [...this.graph.nodes.values()].find((item) => item.type === "start")
+        : undefined;
+      const inputs = start?.type === "start" ? resolveInputs(start, {}) : {};
+      const query = interpolateInputs(settings.query, inputs);
+      const origin = settings.origin ? interpolateInputs(settings.origin, inputs) : this.path;
+      const rows = await runDataviewQuery(
+        this.plugin.app,
+        this.plugin.settings,
+        query,
+        { limit: settings.limit, origin },
+      );
+      const output = new WorkflowOutput();
+      const paint = (): void => {
+        preview.empty();
+        output.renderValue(preview, rows, paint);
+      };
+      paint();
+      status.setText(t("wf.insp.testOk", { count: rows.length }));
+    } catch (error) {
+      status.setText(errorMessage(error));
+    } finally {
+      button.disabled = false;
+    }
   }
 
   private async saveDataviewSettings(

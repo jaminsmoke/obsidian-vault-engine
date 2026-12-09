@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.53
+
+- **Dataview en formularios e inspector (P64, P65).** Un `select` de bloque `form` puede llenar sus opciones con `optionsFrom.dataview` (`query`, `valuePath`, `labelPath`, `limit`). El inspector del nodo `dataview` añade **Probar consulta**: ejecuta la DQL con los valores predeterminados del inicio y muestra una vista previa sin lanzar el workflow.
+
 ## 0.5.52
 
 - **Tabla automática para salidas de registros (P62).** Las work pages, paneles y prints con `format: auto` pintan como tabla los arrays en los que todas las filas son objetos; los arrays de escalares siguen como lista. Mejora directamente el informe de cobertura de Dataview y la lista de repositorios. `format: table` y `format: list` siguen mandando.
