@@ -272,6 +272,7 @@ tags:
 > - [[Documentación/Desarrollo/Backlog/Fichas/Extraer la guía de Workflows a docs|P51]] — guía pública de Workflows a `docs/` · Hecho (0.5.45).
 > - [[Documentación/Desarrollo/Backlog/Fichas/Integraciones opcionales con plugins de Obsidian|P52]] — detección y consentimiento de Dataview/Templater · Hecho (0.5.46).
 > - [[Documentación/Desarrollo/Backlog/Fichas/Adaptadores de Dataview y Templater|P53]] — usar Dataview/Templater de verdad · Por hacer.
+> - [[Documentación/Desarrollo/Backlog/Fichas/Instalación asistida de plugins recomendados|P54]] — instalar/habilitar con la API interna, con confirmación · **En curso** (diseño).
 
 ## Mantenimiento
 
