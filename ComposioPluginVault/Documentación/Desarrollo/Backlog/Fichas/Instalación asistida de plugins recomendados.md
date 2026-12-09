@@ -116,4 +116,4 @@ cssclasses:
 > ### Resultado
 > - 74 archivos de test, 599 casos, 2 108 expectativas.
 > - 132 módulos; 74 con test hermano, 4 indirectos y 54 con decisión anotada.
-> - `main.js` 467.4 kb.
+> - `main.js` 467.6 kb.

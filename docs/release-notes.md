@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.47
+
+- **Instalación asistida experimental (P54).** Con el ajuste apagado por defecto, Ajustes → Integraciones puede instalar y habilitar Dataview/Templater tras una confirmación con repo y versión. Usa la API interna de Obsidian, valida el manifest y cae al enlace de Complementos si falla. No se instala nada automáticamente ni desde repos fuera de la allowlist.
+
 ## 0.5.46
 
 - **Consentimiento de plugins opcionales (P52).** El plugin detecta Dataview y Templater, explica para qué los usaría y enlaza a su ficha de Complementos. El usuario decide; no se instala ni habilita nada automáticamente. Ajustes → **Integraciones**, comando *Revisar integraciones opcionales* y modal tras el onboarding. Los adaptadores reales quedan en P53.
