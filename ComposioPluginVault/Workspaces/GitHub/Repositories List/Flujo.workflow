@@ -24,8 +24,8 @@
 		{
 			"id": "salida-card",
 			"type": "text",
-			"x": 800,
-			"y": 0,
+			"x": 762,
+			"y": 2,
 			"width": 300,
 			"height": 160,
 			"color": "4",
