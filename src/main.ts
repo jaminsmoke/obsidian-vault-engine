@@ -35,6 +35,7 @@ import {
   persistToolkits,
   persistTools,
 } from "./host/catalog-cache";
+import { loadToolkits, refreshTools, refreshToolsSilently } from "./host/catalog-refresh";
 import { allowImageHost, mountExternalImage } from "./host/external-images";
 import { registerInlinePostProcessor, renderInline } from "./modules/documents/inline-render";
 import { disconnectAllLocal } from "./host/disconnect-all";
@@ -69,12 +70,10 @@ export default class ComposioToolsPlugin extends Plugin {
   tools: ComposioTool[] = [];
   toolsLoaded = false;
   toolsAt = 0;
-  private toolsRefreshing = false;
   private toolListeners = new Set<() => void>();
   toolkits: ComposioToolkitStatus[] = [];
   toolkitsLoaded = false;
   toolkitsAt = 0;
-  private toolkitsRequest?: { scope: string; promise: Promise<ComposioToolkitStatus[]> };
   private toolkitListeners = new Set<() => void>();
   private blockCache = new Map<
     string,
@@ -95,6 +94,9 @@ export default class ComposioToolsPlugin extends Plugin {
   loadToolkitsCache = loadToolkitsCache;
   persistToolkits = persistToolkits;
   invalidateToolkits = invalidateToolkits;
+  refreshTools = refreshTools;
+  refreshToolsSilently = refreshToolsSilently;
+  loadToolkits = loadToolkits;
   getCacheInfo = getCacheInfo;
   clearCaches = clearCaches;
   disconnectAllLocal = disconnectAllLocal;
@@ -296,18 +298,6 @@ export default class ComposioToolsPlugin extends Plugin {
     await this.app.workspace.revealLeaf(leaf);
   }
 
-  async refreshTools(force = false): Promise<ComposioTool[]> {
-    if (force) this.settings.sessionId = "";
-    this.tools = await this.client.listTools();
-    this.toolsLoaded = true;
-    this.toolsAt = Date.now();
-    await this.persistTools();
-    this.notifyToolsChanged();
-    await this.saveSettings();
-    new Notice(t("main.toolsAvailable", { count: this.tools.length }));
-    return this.tools;
-  }
-
   get toolsUpdatedAt(): number {
     return this.toolsAt;
   }
@@ -321,39 +311,8 @@ export default class ComposioToolsPlugin extends Plugin {
     return () => this.toolListeners.delete(listener);
   }
 
-  /** Revalida las herramientas sin avisar ni bloquear la vista. */
-  async refreshToolsSilently(): Promise<void> {
-    if (this.toolsRefreshing) return;
-    this.toolsRefreshing = true;
-    try {
-      this.tools = await this.client.listTools();
-      this.toolsLoaded = true;
-      this.toolsAt = Date.now();
-      await this.persistTools();
-      this.notifyToolsChanged();
-    } catch {
-      // La copia cacheada sigue sirviendo para mostrar.
-    } finally {
-      this.toolsRefreshing = false;
-    }
-  }
-
   notifyToolsChanged(): void {
     for (const listener of this.toolListeners) listener();
-  }
-
-  /**
-   * Catálogo de apps: memoria y fichero en la carpeta del plugin. Devuelve al
-   * instante la última copia y, si está vieja, la revalida en segundo plano.
-   */
-  async loadToolkits(force = false): Promise<ComposioToolkitStatus[]> {
-    if (!force && this.toolkitsLoaded) {
-      if (Date.now() - this.toolkitsAt > MEMORY_CACHE_TTL_MS) {
-        this.revalidateToolkits();
-      }
-      return this.toolkits;
-    }
-    return this.fetchToolkits();
   }
 
   get toolkitsUpdatedAt(): number {
@@ -375,39 +334,8 @@ export default class ComposioToolsPlugin extends Plugin {
     return () => this.toolkitListeners.delete(listener);
   }
 
-  private fetchToolkits(): Promise<ComposioToolkitStatus[]> {
-    const scope = this.client.accountScope;
-    if (this.toolkitsRequest?.scope === scope) return this.toolkitsRequest.promise;
-    const promise = this.client
-      .listToolkits()
-      .then(async (items) => {
-        if (scope !== this.client.accountScope) throw new Error(t("block.connectionChanged"));
-        this.toolkits = items;
-        this.toolkitsLoaded = true;
-        this.toolkitsAt = Date.now();
-        await this.persistToolkits();
-        return items;
-      })
-      .finally(() => {
-        if (this.toolkitsRequest?.promise === promise) this.toolkitsRequest = undefined;
-      });
-    this.toolkitsRequest = { scope, promise };
-    return promise;
-  }
-
   notifyToolkitsChanged(): void {
     for (const listener of this.toolkitListeners) listener();
-  }
-
-  private revalidateToolkits(): void {
-    if (this.toolkitsRequest?.scope === this.client.accountScope) return;
-    void this.fetchToolkits()
-      .then(() => {
-        this.notifyToolkitsChanged();
-      })
-      .catch(() => {
-        // La copia cacheada sigue sirviendo para mostrar.
-      });
   }
 
   /** Búsqueda en el catálogo completo, más allá de las apps ya cargadas. */
@@ -437,6 +365,7 @@ export default class ComposioToolsPlugin extends Plugin {
     if (list.includes(slug)) return;
     list.push(slug);
     this.settings.toolkits = list.join(",");
+    this.invalidateTools();
     await this.saveSettings();
   }
 

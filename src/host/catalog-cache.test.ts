@@ -116,6 +116,21 @@ describe("caché de tools", () => {
     expect(plugin.toolsLoaded).toBe(false);
   });
 
+  test("separa la caché por URL, clave y filtro", async () => {
+    const { plugin } = fakePlugin(fakeAdapter());
+    plugin.settings.baseUrl = "https://example.test/api";
+    plugin.settings.keyRevision = 1;
+    for (const [field, value] of [["baseUrl", "https://other.example.test/api"], ["keyRevision", 2], ["toolkits", "notion"]] as const) {
+      plugin.tools = [tool];
+      plugin.toolsAt = Date.now();
+      await persistTools.call(plugin);
+      Object.assign(plugin.settings, { [field]: value });
+      plugin.tools = [];
+      await loadToolsCache.call(plugin);
+      expect(plugin.tools).toEqual([]);
+    }
+  });
+
   test("rechaza una caché caducada", async () => {
     const adapter = fakeAdapter();
     const old = Date.now() - DISK_CACHE_TTL_MS - 1;

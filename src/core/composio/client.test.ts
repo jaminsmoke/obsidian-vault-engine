@@ -7,6 +7,7 @@ import type { ComposioSettings, ComposioTool } from "./client";
 import { withLocale } from "../i18n";
 import { buildCatalogIndex, isVerified, lookupEntry } from "./catalog";
 import { buildBlockSnippet } from "./tools/snippet";
+import { DEFAULT_SETTINGS } from "./settings/default-settings";
 
 const requestUrl = mock(async (_request: RequestUrlParam) => ({ status: 200, json: {} }));
 void mock.module("obsidian", () => ({ requestUrl }));
@@ -16,6 +17,21 @@ const roots: string[] = [];
 afterEach(async () => {
   await Promise.all(roots.splice(0).map((root) => rm(root, { recursive: true, force: true })));
   requestUrl.mockReset();
+});
+
+test("descarta un catálogo paginado si cambia la configuración durante la petición", async () => {
+  for (const change of [{ baseUrl: "https://other.example.test/api" }, { keyRevision: 2 }, { toolkits: "notion" }]) {
+    const settings = { ...DEFAULT_SETTINGS, projectApiKey: "synthetic", keyRevision: 1, toolkits: "gmail" };
+    const client = new ComposioClient(() => settings, () => Promise.resolve());
+    requestUrl.mockClear();
+    requestUrl.mockImplementation(() => {
+      Object.assign(settings, change);
+      return Promise.resolve({ status: 200, json: { items: [], next_cursor: "page-two" } });
+    });
+    const failure: unknown = await client.listTools().catch((error: unknown) => error);
+    expect(failure).toBeInstanceOf(Error);
+    expect(requestUrl).toHaveBeenCalledTimes(1);
+  }
 });
 
 test("una bóveda nueva conecta, resuelve el catálogo, inserta y ejecuta con la cuenta elegida", async () => {

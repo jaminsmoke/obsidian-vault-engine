@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.6.7
+
+- **Caché del catálogo (P81).** Las cargas manuales y silenciosas comparten la petición de la configuración vigente. Los cambios de conexión o filtro descartan las respuestas anteriores y la caché en disco conserva la identidad que la produjo.
+
 ## 0.6.6
 
 - **Publicación de Bases (P80).** Las escrituras a la misma salida se publican en orden de llegada. Un cambio de cuenta durante la publicación restaura la generación válida. Las salidas distintas se pueden publicar en paralelo.

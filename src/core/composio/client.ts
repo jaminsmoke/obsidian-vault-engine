@@ -9,6 +9,7 @@ import {
 } from "./execution/execution-policy";
 import type { ExecutionLog, ExecutionOrigin } from "./execution/execution-log";
 import { validateBaseUrl } from "./settings/settings";
+import { connectionKey, toolCatalogFilter, toolCatalogKey } from "./tools/catalog-key";
 
 /** Sube cuando cambia la forma de crear la sesión y hay que renovarla. */
 export const SESSION_VERSION = 4;
@@ -193,8 +194,7 @@ export class ComposioClient {
   }
 
   get accountScope(): string {
-    const { baseUrl, projectId, keyRevision } = this.settings();
-    return JSON.stringify([baseUrl, projectId, keyRevision, this.userId]);
+    return connectionKey(this.settings());
   }
 
   private base(): string {
@@ -334,10 +334,9 @@ export class ComposioClient {
   }
 
   async listTools(): Promise<ComposioTool[]> {
-    const toolkits = this.settings()
-      .toolkits.split(",")
-      .map((value) => value.trim())
-      .filter(Boolean);
+    const settings = this.settings();
+    const key = toolCatalogKey(settings);
+    const toolkits = toolCatalogFilter(settings.toolkits);
     const tools: ComposioTool[] = [];
     let cursor: string | undefined;
     // Sin filtro de toolkits el catálogo es enorme; carga la primera página
@@ -351,6 +350,7 @@ export class ComposioClient {
         items?: ComposioTool[];
         next_cursor?: string | null;
       }>(`/tools?${params.toString()}`, { headers: this.projectHeaders() });
+      if (key !== toolCatalogKey(this.settings())) throw new ComposioError(t("block.connectionChanged"));
       tools.push(...(data.items ?? []));
       cursor = data.next_cursor ?? undefined;
       if (!cursor) break;

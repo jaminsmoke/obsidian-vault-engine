@@ -2,10 +2,12 @@ import type { ComposioTool, ComposioToolkitStatus } from "../core/composio/clien
 import { DiskCache, loadCacheItems } from "../core/runtime/cache/disk-cache";
 import { DISK_CACHE_TTL_MS } from "../core/runtime/time/limits";
 import { TOOL_CACHE_SHAPE, compactTool } from "../core/composio/tools/tool-cache";
+import { connectionKey, toolCatalogKey } from "../core/composio/tools/catalog-key";
 import type ComposioToolsPlugin from "../main";
+import { catalogRequests } from "./catalog-requests";
 
 type ToolsMeta = { shape?: number; at?: number; key?: string; items?: ComposioTool[] };
-type ToolkitsMeta = { at?: number; sessionId?: string; items?: ComposioToolkitStatus[] };
+type ToolkitsMeta = { at?: number; sessionId?: string; key?: string; items?: ComposioToolkitStatus[] };
 
 type CacheSpec<T, M extends { at?: number; items?: T[] }> = {
   disk: (plugin: ComposioToolsPlugin) => DiskCache;
@@ -14,6 +16,7 @@ type CacheSpec<T, M extends { at?: number; items?: T[] }> = {
   build: (plugin: ComposioToolsPlugin) => M;
   reset: (plugin: ComposioToolsPlugin) => void;
   notify: (plugin: ComposioToolsPlugin) => void;
+  changes: WeakMap<ComposioToolsPlugin, Promise<void>>;
 };
 
 function toolsDisk(plugin: ComposioToolsPlugin): DiskCache {
@@ -24,15 +27,11 @@ function toolkitsDisk(plugin: ComposioToolsPlugin): DiskCache {
   return new DiskCache(plugin.app.vault.adapter, plugin.manifest.dir, "toolkits-cache.json");
 }
 
-function toolsFingerprint(plugin: ComposioToolsPlugin): string {
-  const { projectId, userId, toolkits } = plugin.settings;
-  return `${projectId}|${userId}|${toolkits}`;
-}
-
 const toolsCache: CacheSpec<ComposioTool, ToolsMeta> = {
   disk: toolsDisk,
+  changes: new WeakMap(),
   accepts: (plugin, meta) =>
-    meta.shape === TOOL_CACHE_SHAPE && meta.key === toolsFingerprint(plugin),
+    meta.shape === TOOL_CACHE_SHAPE && meta.key === toolCatalogKey(plugin.settings),
   apply: (plugin, items, at) => {
     plugin.tools = items;
     plugin.toolsLoaded = true;
@@ -41,10 +40,11 @@ const toolsCache: CacheSpec<ComposioTool, ToolsMeta> = {
   build: (plugin) => ({
     shape: TOOL_CACHE_SHAPE,
     at: plugin.toolsAt,
-    key: toolsFingerprint(plugin),
+    key: toolCatalogKey(plugin.settings),
     items: plugin.tools.map(compactTool),
   }),
   reset: (plugin) => {
+    plugin.tools = [];
     plugin.toolsLoaded = false;
     plugin.toolsAt = 0;
   },
@@ -53,8 +53,10 @@ const toolsCache: CacheSpec<ComposioTool, ToolsMeta> = {
 
 const toolkitsCache: CacheSpec<ComposioToolkitStatus, ToolkitsMeta> = {
   disk: toolkitsDisk,
+  changes: new WeakMap(),
   accepts: (plugin, meta) =>
-    Boolean(meta.sessionId) && meta.sessionId === plugin.settings.sessionId,
+    Boolean(meta.sessionId) && meta.sessionId === plugin.settings.sessionId
+    && meta.key === connectionKey(plugin.settings),
   apply: (plugin, items, at) => {
     plugin.toolkits = items;
     plugin.toolkitsLoaded = true;
@@ -63,9 +65,11 @@ const toolkitsCache: CacheSpec<ComposioToolkitStatus, ToolkitsMeta> = {
   build: (plugin) => ({
     at: plugin.toolkitsAt,
     sessionId: plugin.settings.sessionId,
+    key: connectionKey(plugin.settings),
     items: plugin.toolkits,
   }),
   reset: (plugin) => {
+    plugin.toolkits = [];
     plugin.toolkitsLoaded = false;
     plugin.toolkitsAt = 0;
   },
@@ -86,21 +90,23 @@ async function loadCache<T, M extends { at?: number; items?: T[] }>(
   spec.notify(plugin);
 }
 
-async function persistCache<T, M extends { at?: number; items?: T[] }>(
+function persistCache<T, M extends { at?: number; items?: T[] }>(
   plugin: ComposioToolsPlugin,
   spec: CacheSpec<T, M>,
 ): Promise<void> {
-  await spec.disk(plugin).write(JSON.stringify(spec.build(plugin)));
+  const document = JSON.stringify(spec.build(plugin));
+  return queueDiskChange(plugin, spec, (disk) => disk.write(document));
 }
 
-function invalidateCache<T, M extends { at?: number; items?: T[] }>(
+function queueDiskChange<T, M extends { at?: number; items?: T[] }>(
   plugin: ComposioToolsPlugin,
   spec: CacheSpec<T, M>,
-  notify = false,
-): void {
-  spec.reset(plugin);
-  void spec.disk(plugin).remove();
-  if (notify) spec.notify(plugin);
+  change: (disk: DiskCache) => Promise<void>,
+): Promise<void> {
+  const disk = spec.disk(plugin);
+  const next = (spec.changes.get(plugin) ?? Promise.resolve()).then(() => change(disk));
+  spec.changes.set(plugin, next);
+  return next;
 }
 
 export async function loadToolsCache(this: ComposioToolsPlugin): Promise<void> {
@@ -112,7 +118,10 @@ export async function persistTools(this: ComposioToolsPlugin): Promise<void> {
 }
 
 export function invalidateTools(this: ComposioToolsPlugin): void {
-  invalidateCache(this, toolsCache);
+  catalogRequests(this).tools.invalidate();
+  toolsCache.reset(this);
+  void queueDiskChange(this, toolsCache, (disk) => disk.remove());
+  toolsCache.notify(this);
 }
 
 export async function loadToolkitsCache(this: ComposioToolsPlugin): Promise<void> {
@@ -124,7 +133,10 @@ export async function persistToolkits(this: ComposioToolsPlugin): Promise<void> 
 }
 
 export function invalidateToolkits(this: ComposioToolsPlugin): void {
-  invalidateCache(this, toolkitsCache, true);
+  catalogRequests(this).toolkits.invalidate();
+  toolkitsCache.reset(this);
+  void queueDiskChange(this, toolkitsCache, (disk) => disk.remove());
+  toolkitsCache.notify(this);
 }
 
 export async function getCacheInfo(this: ComposioToolsPlugin): Promise<{
@@ -143,7 +155,13 @@ export async function getCacheInfo(this: ComposioToolsPlugin): Promise<{
 
 /** Borra las copias en disco; la sesión del panel sigue en memoria. */
 export async function clearCaches(this: ComposioToolsPlugin): Promise<void> {
+  const pending = catalogRequests(this);
+  pending.tools.invalidate();
+  pending.toolkits.invalidate();
   this.toolkitsAt = 0;
   this.toolsAt = 0;
-  await Promise.all([toolkitsDisk(this).remove(), toolsDisk(this).remove()]);
+  await Promise.all([
+    queueDiskChange(this, toolkitsCache, (disk) => disk.remove()),
+    queueDiskChange(this, toolsCache, (disk) => disk.remove()),
+  ]);
 }

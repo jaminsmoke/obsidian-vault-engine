@@ -74,6 +74,7 @@ export class ComposioSettingTab extends PluginSettingTab {
     }
 
     const scope = this.plugin.client.accountScope;
+    const toolkits = this.plugin.settings.toolkits;
     const update = applyControlValue(this.plugin.settings, key, value);
 
     if (update.error) {
@@ -93,7 +94,9 @@ export class ComposioSettingTab extends PluginSettingTab {
       }
       return;
     }
-    if (scope !== this.plugin.client.accountScope) {
+    const connectionChanged = scope !== this.plugin.client.accountScope;
+    if (connectionChanged || toolkits !== this.plugin.settings.toolkits) this.plugin.invalidateTools();
+    if (connectionChanged) {
       this.plugin.clearBlockCache();
       this.plugin.clearExecutionLog();
       this.plugin.invalidateToolkits();
@@ -110,6 +113,7 @@ export class ComposioSettingTab extends PluginSettingTab {
         void (async () => {
           applyBaseUrl(this.plugin.settings, baseUrl);
           this.plugin.clearBlockCache();
+          this.plugin.invalidateTools();
           this.plugin.invalidateToolkits();
           await this.plugin.saveSettings();
           new Notice(t("settings.baseUrlSet", { url: baseUrl }));
