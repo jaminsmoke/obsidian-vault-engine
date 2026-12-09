@@ -8,7 +8,7 @@ Cada familia se distingue por su color, icono y nombre. Las tarjetas muestran **
 
 | Nodo | Qué hace |
 | --- | --- |
-| `event` | Inicia el workflow. `event: manual` muestra el botón de ejecución; admite `value` inicial e `inputs`. El antiguo `type: start` se lee como evento manual. |
+| `event` | Inicia el workflow. `event: manual` muestra el botón de ejecución; `event: page-open` se dispara al abrir la work page que lo referencia. Admite `value` inicial e `inputs`. El antiguo `type: start` se lee como evento manual. |
 | `tool` | Ejecuta una herramienta con una etiqueta explícita de lectura. Usa `tool`, `args` y, si hay varias cuentas, `account` con el alias o ID de la elegida. |
 | `dataview` | Consulta notas de la bóveda con una consulta DQL `LIST`, `TABLE` o `TASK`. Usa `query` y un `limit` opcional (100 por defecto, hasta 2000). |
 | `templater` | Crea una nota desde una plantilla de Templater. Usa `template`, `folder` y `name` opcionales; `open` abre la nota (false por defecto). |
@@ -29,7 +29,16 @@ value: ...
 inputs: ...
 ```
 
-El `type: start` antiguo se sigue leyendo como evento manual. El inspector lo marca como **Formato antiguo** y ofrece **Migrar a evento**, que reescribe solo la tarjeta. `page-open` y `custom` llegarán en las siguientes fichas.
+El `type: start` antiguo se sigue leyendo como evento manual. El inspector lo marca como **Formato antiguo** y ofrece **Migrar a evento**, que reescribe solo la tarjeta. El subtipo `page-open` se elige al crear el evento o en el inspector:
+
+```yaml
+type: event
+id: abrir
+event: page-open
+workflow: mi.workflow
+```
+
+`page-open` se ejecuta **una vez por apertura de la work page** que lo referencia, no en cada re-render. Si cierras y reabres la página, vuelve a ejecutarse. Si ya hay una ejecución activa, no se lanza otra; si falla, no reintenta en bucle y queda el botón manual. Solo usa tools de lectura, como cualquier workflow.
 
 Un workflow puede declarar `inputs` en el nodo de evento, con `type` (`text`, `number` o `boolean`), `default` y, según el tipo, `min`/`max` u `options`. Escribe `{{input.dias}}` como valor completo de un argumento o en el `value` de un `if`; el motor valida nombres, tipos, rangos y opciones antes de la primera consulta, con un mensaje que nombra el parámetro. Sin `inputs`, el workflow se ejecuta igual que antes.
 
@@ -70,7 +79,7 @@ En un nodo `if`, el panel deja editar `path`, `op` y `value` y guardar el cambio
 
 Los paquetes viven bajo `Workspaces/`: cada **workspace** es una carpeta con `workspace.json` (plano o dentro de una *family*). En Ajustes, *Usar Workspaces* (con Project API key) activa la raíz; al desactivar se deja la carpeta intacta y deja de usarse. En el explorador verás las etiquetas `workspaces` / `family` / `workspace` y un «+» en la raíz (family o workspace), en cada family y en cada workspace (chooser: workflow o work page mínima; sin Base automática). El mínimo de un paquete es el manifiesto más un `.workflow`. Ejemplo canónico: [Repositories List](../ComposioPluginVault/Workspaces/GitHub/Repositories%20List/Flujo.workflow) (lista repos de GitHub y los muestra en su work page). Ahí pueden ir también work page y una Base `.base` nativa cuando haga falta persistir resultados.
 
-La **work page** pide datos por **salida nombrada** del workflow (nodo `return`, p. ej. `repositorios`). El nodo `print` solo sirve para inspeccionar en el Canvas; no es el puente hacia la página. Declara un identificador estable con `workflow` en el nodo de evento. El plugin genera las filas técnicas en `_datos/` y las excluye de Git en esta bóveda. Sin `workspace.json`, el plugin no trata la carpeta como workspace. Comandos: **Crear workspace…**, **Crear family de workspace…**, **Crear workflow…** / **Crear work page en el workspace activo…**.
+La **work page** pide datos por **salida nombrada** del workflow (nodo `return`, p. ej. `repositorios`). El nodo `print` solo sirve para inspeccionar en el Canvas; no es el puente hacia la página. Declara un identificador estable con `workflow` en el nodo de evento. En `workflows` puedes indicar `event` para elegir el evento; si el evento es `page-open`, la página lo ejecuta al abrirse. El plugin genera las filas técnicas en `_datos/` y las excluye de Git en esta bóveda. Sin `workspace.json`, el plugin no trata la carpeta como workspace. Comandos: **Crear workspace…**, **Crear family de workspace…**, **Crear workflow…** / **Crear work page en el workspace activo…**.
 
 Los paneles viven en `Paneles/`. Un bloque `type: view` usa el identificador `workflow` para ejecutar desde cualquier nota y puede mostrar una salida nombrada con `output`. También acepta `with: { dias: 60 }` para pasar parámetros, y cada conjunto de valores guarda su propia ejecución en memoria. La Base solo la publica la ejecución que usa los valores predeterminados; añade `publish: true` al bloque para publicar desde un panel con parámetros. Si quieres filtros y vistas nativas, indica por ejemplo `base: "Resultados.base#Repositorios"`. El bloque incrusta la Base del paquete y actualiza la vista al publicar. Las referencias antiguas por `canvas` y `start` siguen disponibles; el campo nuevo es `event`. Las salidas estructuradas de la ejecución viven en memoria y la proyección tabular queda guardada en la bóveda.
 

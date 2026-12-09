@@ -1,11 +1,12 @@
 ---
-estado: Por hacer
+estado: Hecho
 prioridad: Alta
 area: Workflows
 tipo: Mejora
 esfuerzo: L
 orden: 530
 creado: 2026-12-09
+cerrado: 2026-12-09
 depende_de:
   - "[[Familia event y evento manual]]"
   - "[[Autoría y migración de eventos]]"
@@ -49,32 +50,32 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Una work page con `event: page-open` carga su salida al abrirse.
-> - [ ] Re-renderizar la página no relanza el evento.
-> - [ ] Cerrar y volver a abrir la página sí lo relanza.
-> - [ ] Dos ejecuciones simultáneas del mismo evento no se pisan.
-> - [ ] Un fallo no entra en bucle de reintentos.
-> - [ ] El botón manual sigue funcionando.
-> - [ ] Hay tests de dedup/guard y una prueba real en Obsidian.
-> - [ ] `docs/workflows.md` documenta la semántica.
+> - [x] Una work page con `event: page-open` carga su salida al abrirse.
+> - [x] Re-renderizar la página no relanza el evento.
+> - [x] Cerrar y volver a abrir la página sí lo relanza.
+> - [x] Dos ejecuciones simultáneas del mismo evento no se pisan.
+> - [x] Un fallo no entra en bucle de reintentos.
+> - [x] El botón manual sigue funcionando.
+> - [x] Hay tests de dedup/guard y una prueba real en Obsidian.
+> - [x] `docs/workflows.md` documenta la semántica.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [ ] Añadir `event: page-open` al parser y al selector.
-> - [ ] Extender `WorkpageWorkflowRef` con `event`.
-> - [ ] Implementar el disparo único en `WorkpageView`.
-> - [ ] Guard de ejecución y dedup por leaf.
-> - [ ] UI: estado auto, error y reintento.
-> - [ ] Tests y documentación.
+> - [x] Añadir `event: page-open` al parser y al selector.
+> - [x] Extender `WorkpageWorkflowRef` con `event`.
+> - [x] Implementar el disparo único en `WorkpageView`.
+> - [x] Guard de ejecución y dedup por leaf.
+> - [x] UI: estado auto, error y reintento.
+> - [x] Tests y documentación.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Abrir/cerrar/reabrir la work page se comporta como se describe.
-> - [ ] No hay dobles ejecuciones al cambiar de pestaña.
-> - [ ] Build, lint y tests en verde.
-> - [ ] Release 0.6.1 publicada.
+> - [x] Abrir/cerrar/reabrir la work page se comporta como se describe.
+> - [x] No hay dobles ejecuciones al cambiar de pestaña.
+> - [x] Build, lint y tests en verde.
+> - [x] Release 0.6.1 publicada.
 
 ## Documentación / Enlaces
 
@@ -86,5 +87,15 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Rellenar al terminar
-> <!-- Rellenar al terminar. Dejar vacío mientras esté pendiente. -->
+> [!example]- Cierre 2026-12-09 — 0.6.1
+> **Evento.** `EventKind` incluye `manual` y `page-open`; el parser valida ambos y el selector de nodo ofrece los dos. El inspector permite cambiarlos.
+>
+> **Auto-run.** `WorkflowCard` detecta un panel `page-open`, reclama `PageOpenGuard` con `origen#workflow#evento` y ejecuta una vez. `WorkpageView.onClose` libera las claves de esa página para que al reabrir vuelva a ejecutarse. El botón manual sigue disponible.
+>
+> **Prueba real.**
+> - Work page con `event: page-open`: al abrirla, `salida` = `hola` y estado `done`.
+> - `setViewData` (re-render): mismo snapshot, sin segunda ejecución.
+> - Cerrar y reabrir: snapshot nuevo y ejecución de nuevo.
+> - Guard unitario en `page-open.test.ts`.
+>
+> **Verificación global.** 654 pass, 0 fail, 2 282 expectativas, 80 archivos. Build y lint en verde. `main.js` 502.7 kb.

@@ -29,6 +29,8 @@ test("cada opción del catálogo crea una tarjeta que el motor reconoce", () => 
   withLocale("en", () => {
     expect(() => createNodeText("call", "llamar")).toThrow("Choose a workflow");
   });
+  expect(createNodeText("event", "abrir", undefined, undefined, "page-open"))
+    .toContain("event: page-open");
 });
 
 test("añadir nodos evita IDs existentes incluso cuando el Canvas tiene borradores", () => {

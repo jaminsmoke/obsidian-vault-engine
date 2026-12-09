@@ -1,5 +1,5 @@
 import { t } from "../../../../core/i18n";
-import type { WorkflowNode } from "./types";
+import type { EventKind, WorkflowNode } from "./types";
 
 export type NodeKind = WorkflowNode["type"];
 export type NodeFamily = "event" | "tool" | "logic" | "output";
@@ -69,9 +69,10 @@ export function nextNodeId(type: NodeKind, taken: ReadonlySet<string>): string {
 
 export function createNodeText(
   type: NodeKind, id: string, tool?: { slug: string; name: string }, workflow?: string,
+  eventKind: EventKind = "manual",
 ): string {
   const body = [`type: ${type}`, `id: ${id}`];
-  if (type === "event") body.push("event: manual");
+  if (type === "event") body.push(`event: ${eventKind}`);
   if (type === "call") {
     if (!workflow) throw new Error(t("wf.chooseWorkflow"));
     body.push(`workflow: ${workflow}`, "with: {}");

@@ -254,8 +254,13 @@ export class WorkflowInspectorView extends ItemView {
     };
 
     const event = line("event").row.createEl("select");
-    const manual = event.createEl("option", { text: "manual", value: "manual" });
-    manual.selected = true;
+    for (const kind of ["manual", "page-open"] as const) {
+      const option = event.createEl("option", {
+        text: kind === "manual" ? t("wf.event.manual") : t("wf.event.pageOpen"),
+        value: kind,
+      });
+      option.selected = node.event === kind;
+    }
 
     const workflow = line("workflow").row.createEl("input", {
       type: "text",

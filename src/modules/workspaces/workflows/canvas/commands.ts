@@ -63,10 +63,21 @@ function chooseNode(plugin: ComposioToolsPlugin, target: CanvasSurface, placemen
       void chooseTool(plugin, target, placement, definition).catch((error) => new Notice(errorMessage(error)));
     } else if (definition.type === "call") {
       void chooseWorkflow(plugin, target, placement, definition).catch((error) => new Notice(errorMessage(error)));
+    } else if (definition.type === "event") {
+      chooseEvent(plugin, target, placement, definition);
     } else {
       insert(target, placement, definition);
     }
   }).open();
+}
+
+function chooseEvent(
+  plugin: ComposioToolsPlugin, target: CanvasSurface, placement: NodePlacement, definition: NodeDefinition,
+): void {
+  new WorkflowPicker(plugin.app, t("wf.pickEvent"), [
+    { value: "manual", title: t("wf.event.manual"), detail: t("wf.event.manualHelp"), icon: "zap" },
+    { value: "page-open", title: t("wf.event.pageOpen"), detail: t("wf.event.pageOpenHelp"), icon: "file-clock" },
+  ], (kind) => insert(target, placement, definition, undefined, undefined, kind as "manual" | "page-open")).open();
 }
 
 async function chooseTool(
@@ -99,10 +110,10 @@ async function chooseWorkflow(
 
 function insert(
   target: CanvasSurface, placement: NodePlacement, definition: NodeDefinition,
-  tool?: { name: string; slug: string }, workflow?: string,
+  tool?: { name: string; slug: string }, workflow?: string, eventKind?: "manual" | "page-open",
 ): void {
   try {
-    insertWorkflowNode(target, placement, definition, tool, workflow);
+    insertWorkflowNode(target, placement, definition, tool, workflow, eventKind);
   } catch (error) {
     new Notice(errorMessage(error));
   }

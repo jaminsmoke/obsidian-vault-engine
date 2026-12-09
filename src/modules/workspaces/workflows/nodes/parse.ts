@@ -90,7 +90,9 @@ export function parseWorkflowNode(data: unknown): WorkflowNode {
     case "event": {
       const kind = string(data.event) ?? (data.type === "start" ? "manual" : undefined);
       if (!kind) throw new Error(t("wfe.eventMissing", { id }));
-      if (kind !== "manual") throw new Error(t("wfe.eventUnsupported", { id, event: kind }));
+      if (kind !== "manual" && kind !== "page-open") {
+        throw new Error(t("wfe.eventUnsupported", { id, event: kind }));
+      }
       return {
         id, label, type: "event", event: kind,
         legacyStart: data.type === "start",

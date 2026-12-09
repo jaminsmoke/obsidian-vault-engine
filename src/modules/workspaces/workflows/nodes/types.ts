@@ -6,7 +6,7 @@ export type WorkflowInput =
   | { type: "text"; default?: string; options?: string[] }
   | { type: "number"; default?: number; min?: number; max?: number }
   | { type: "boolean"; default?: boolean };
-export type EventKind = "manual";
+export type EventKind = "manual" | "page-open";
 export type EventNode = NamedNode & {
   type: "event";
   event: EventKind;

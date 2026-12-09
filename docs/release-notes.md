@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.6.1
+
+- **Evento `page-open` (P74).** Una work page puede declarar un evento `page-open` y ejecutarlo una vez al abrirse, sin dobles disparos al re-renderizar. Al cerrar y reabrir la página vuelve a ejecutarse; si ya hay una ejecución activa no se lanza otra. El selector y el inspector ofrecen `manual` y `page-open`.
+
 ## 0.6.0
 
 - **Familia `event` y evento manual (P72, P73).** El nodo `start` pasa a ser un evento `manual`; el parser sigue aceptando `type: start` y el inspector ofrece migrarlo. El motor, el controlador y el locator trabajan con el evento elegido, y el snapshot incluye `path#event`. La creación de nodos ya no ofrece `start`; el selector muestra **Evento manual**.

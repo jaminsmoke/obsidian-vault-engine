@@ -60,6 +60,7 @@ export class WorkpageView extends TextFileView {
   async onClose(): Promise<void> {
     this.clearCards();
     this.rootEl = null;
+    this.plugin.workflows.releasePageOpen(this.file?.path ?? "");
   }
 
   setViewData(data: string, _clear: boolean): void {

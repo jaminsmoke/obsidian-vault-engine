@@ -17,6 +17,7 @@ import { canUseWorkspaces } from "../../packages/lifecycle/create";
 import { runDataviewQuery } from "../../../../integrations/dataview";
 import { createNoteFromTemplate } from "../../../../integrations/templater";
 import { enterCall, type CallFrame } from "./calls";
+import { PageOpenGuard } from "./page-open";
 import { runKey, usesOnlyDefaults } from "./inputs";
 import {
   requestLimit, runWorkflow, type CallOutcome, type RequestBudget, type WorkflowNodeState, type WorkflowResult,
@@ -55,6 +56,7 @@ export class WorkflowController {
   private readonly latest = new Map<string, Snapshot>();
   private readonly listeners = new Set<() => void>();
   private readonly activePaths = new Set<string>();
+  private readonly pageOpen = new PageOpenGuard();
 
   constructor(private readonly plugin: ComposioToolsPlugin) {}
 
@@ -76,6 +78,16 @@ export class WorkflowController {
     return () => this.listeners.delete(listener);
   }
 
+  /** Reclama una ejecución page-open; false si ya se lanzó en esta vista. */
+  claimPageOpen(key: string): boolean {
+    return this.pageOpen.claim(key);
+  }
+
+  /** Permite que una work page vuelva a disparar sus eventos al reabrirse. */
+  releasePageOpen(origin: string): void {
+    this.pageOpen.release(origin);
+  }
+
   locate(workflow: string, event?: string): Promise<WorkflowTarget> {
     return locateWorkflow(
       this.plugin.app.vault, workflow, event, canUseWorkspaces(this.plugin.settings),
@@ -89,6 +101,7 @@ export class WorkflowController {
     for (const [path, snapshot] of this.latest) {
       if (snapshot.scope !== this.plugin.client.accountScope) this.latest.delete(path);
     }
+    this.pageOpen.clear();
     this.notify();
   }
 

@@ -6,7 +6,7 @@ import { workflowSource } from "./graph";
 import { WORKSPACES_ROOT, workspaceFolderForFile } from "../../packages/manifest/format";
 import { workspaceCheck } from "../../packages/manifest/package";
 
-export type WorkflowTarget = { path: string; event: string };
+export type WorkflowTarget = { path: string; event: string; kind: string };
 export type WorkflowEntry = WorkflowTarget & { workflow: string };
 
 async function scan(vault: Vault, enabled: boolean): Promise<WorkflowEntry[]> {
@@ -37,7 +37,15 @@ async function scan(vault: Vault, enabled: boolean): Promise<WorkflowEntry[]> {
         if (isRecord(config) && (config.type === "event" || config.type === "start")
           && typeof config.workflow === "string" && config.workflow.trim()
           && typeof config.id === "string" && config.id.trim()) {
-          entries.push({ workflow: config.workflow.trim(), event: config.id.trim(), path: file.path });
+          const kind = config.type === "start"
+            ? "manual"
+            : typeof config.event === "string" ? config.event : "manual";
+          entries.push({
+            workflow: config.workflow.trim(),
+            event: config.id.trim(),
+            path: file.path,
+            kind,
+          });
         }
       } catch {
         // El motor valida la definición completa del Canvas al ejecutarlo.
@@ -68,5 +76,5 @@ export async function locateWorkflow(
         ? t("wfe.workflowNotFoundEvent", { id, event })
         : t("wfe.workflowNotFound", { id }),
     );
-  return { path: candidates[0].path, event: candidates[0].event };
+  return { path: candidates[0].path, event: candidates[0].event, kind: candidates[0].kind };
 }

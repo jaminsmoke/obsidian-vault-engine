@@ -43,7 +43,7 @@ export class WorkflowCard extends MarkdownRenderChild {
     }
     this.register(this.plugin.workflows.subscribe(() => this.render()));
     this.render();
-    if (this.config.type === "view" && this.config.workflow) void this.resolvePanel(this.config, false);
+    if (this.config.type === "view" && this.config.workflow) void this.resolvePanel(this.config, false, true);
   }
 
   private nativeView(): TextFileView | undefined {
@@ -58,7 +58,7 @@ export class WorkflowCard extends MarkdownRenderChild {
     return this.nativeView()?.file?.path;
   }
 
-  private async resolvePanel(panel: Panel, execute: boolean): Promise<void> {
+  private async resolvePanel(panel: Panel, execute: boolean, auto = false): Promise<void> {
     if (this.locating) return;
     this.locating = true;
     this.panelError = undefined;
@@ -67,9 +67,14 @@ export class WorkflowCard extends MarkdownRenderChild {
       if (panel.workflow) this.panelTarget = await this.plugin.workflows.locate(panel.workflow, panel.event ?? panel.start);
       else {
         const event = panel.event ?? panel.start;
-        if (panel.canvas && event) this.panelTarget = { path: panel.canvas, event };
+        if (panel.canvas && event) this.panelTarget = { path: panel.canvas, event, kind: "manual" };
       }
-      if (execute && this.panelTarget) {
+      let shouldRun = execute;
+      if (!shouldRun && auto && this.panelTarget?.kind === "page-open") {
+        const key = `${this.ctx.sourcePath}#${this.panelTarget.path}#${this.panelTarget.event}`;
+        shouldRun = this.plugin.workflows.claimPageOpen(key);
+      }
+      if (shouldRun && this.panelTarget) {
         await this.plugin.workflows.run(this.panelTarget.path, this.panelTarget.event, {
           params: panel.with, publish: panel.publish, origin: this.ctx.sourcePath,
         });

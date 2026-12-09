@@ -138,18 +138,22 @@ describe("parseWorkflowNode", () => {
     });
   });
 
-  test("parsea un evento manual nuevo y rechaza subtipos sin soporte", () => {
+  test("parsea un evento manual y page-open; rechaza subtipos sin soporte", () => {
     expect(parseWorkflowNode({ id: "e", type: "event", event: "manual" })).toMatchObject({
       type: "event",
       event: "manual",
       legacyStart: false,
     });
+    expect(parseWorkflowNode({ id: "e", type: "event", event: "page-open" })).toMatchObject({
+      type: "event",
+      event: "page-open",
+    });
     withLocale("es", () => {
       expect(() => parseWorkflowNode({ id: "e", type: "event" })).toThrow(
         "Falta event en e.",
       );
-      expect(() => parseWorkflowNode({ id: "e", type: "event", event: "page-open" }))
-        .toThrow("El evento «page-open» no está soportado en e.");
+      expect(() => parseWorkflowNode({ id: "e", type: "event", event: "custom" }))
+        .toThrow("El evento «custom» no está soportado en e.");
     });
   });
 
