@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.56
+
+- **Editing Toolbar como dependencia (P70).** Editing Toolbar (`PKM-er/obsidian-editing-toolbar`) aparece en Integraciones como dependencia y se instala/habilita con el consentimiento. Se retira la barra propia de Composio, su ajuste y los comandos de formato; el target de inserción y los comandos `insert-frame*` se conservan. Composio inyecta un submenú **Composio** en la barra de Editing Toolbar con el comando genérico y los 9 tipos, y lo retira al desactivar el plugin o el consentimiento.
+
 ## 0.5.55
 
 - **Barra de documento opcional y comandos por marco (P69).** Ajustes → Vista → **Barra de documento** permite ocultar la barra propia si usas otra toolbar. Se añaden 9 comandos `Insertar marco: …` (valor, campos, lista, tabla, gráfico, cronología, formulario, acciones, botón) que preseleccionan el tipo; si la tool no lo admite, avisan y ofrecen alternativas. Pensados para Editing Toolbar, QuickAdd, Commander o el toolbar móvil.

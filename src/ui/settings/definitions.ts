@@ -20,6 +20,7 @@ import {
   type PluginState,
 } from "../../integrations/plugins";
 import { assistedHost } from "../../integrations/installer";
+import { removeEditingToolbarMenu, syncEditingToolbar } from "../../integrations/editing-toolbar";
 import { RecommendedPluginsModal } from "../recommended-plugins";
 import { promptAssistedInstall } from "../assisted-install";
 
@@ -143,12 +144,6 @@ export function getSettingDefinitions(this: ComposioSettingTab): SettingDefiniti
       extraButtons: [groupCollapseButton(this, "view")],
       items: [
         {
-          id: "document-bar",
-          name: t("settings.documentBarName"),
-          desc: t("settings.documentBarDesc"),
-          control: { type: "toggle", key: "documentBar" },
-        },
-        {
           id: "toolkits",
           name: t("settings.toolkitsName"),
           desc: t("settings.toolkitsDesc"),
@@ -260,7 +255,7 @@ export function getSettingDefinitions(this: ComposioSettingTab): SettingDefiniti
           return {
             id: `integration-${recommended.id}`,
             name: t(recommended.nameKey),
-            desc: `${t(recommended.descKey)} · ${integrationStatus(state)}`,
+            desc: `${t(recommended.descKey)} · ${integrationStatus(state)}${recommended.required ? ` · ${t("integrations.dependency")}` : ""}`,
             render: (setting: Setting) => {
               if (state === "enabled") {
                 setting.addToggle((toggle) =>
@@ -269,6 +264,10 @@ export function getSettingDefinitions(this: ComposioSettingTab): SettingDefiniti
                     .onChange(async (value) => {
                       settings.integrations[recommended.id] = value;
                       await this.plugin.saveSettings();
+                      if (recommended.id === "editing-toolbar") {
+                        if (value) void syncEditingToolbar(this.plugin.app);
+                        else void removeEditingToolbarMenu(this.plugin.app);
+                      }
                     }),
                 );
                 return;

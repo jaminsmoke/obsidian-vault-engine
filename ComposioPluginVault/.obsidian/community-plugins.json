@@ -2,5 +2,6 @@
   "composio-tools",
   "obsidian-local-rest-api",
   "dataview",
-  "templater-obsidian"
+  "templater-obsidian",
+  "editing-toolbar"
 ]

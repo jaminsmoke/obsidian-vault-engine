@@ -9,7 +9,7 @@ tags:
 
 ## Barra de documento
 
-En notas `.md` en modo edición aparece una barra sticky con formato (negrita, cursiva, tachado, resaltado, código, enlace, encabezado), listas (viñeta, numerada, tareas), cita, bloque de código, indentar/desindentar, e **Insertar marco Composio**. No sustituye a otras toolbars de la comunidad; solo cubre lo habitual para escribir e insertar marcos sin salir de la nota.
+En notas `.md` en modo edición, **Editing Toolbar** aporta la barra de formato. Composio añade a esa barra un submenú **Composio** para insertar sus bloques, sin mantener una segunda barra propia.
 
 ## Abrir el panel
 
@@ -57,14 +57,19 @@ El comando **Conectar una app con Composio** sigue disponible y usa el mismo flu
 
 ## Ejecutar e insertar
 
-- **Insertar marco:** barra de documento o comando *Insertar marco Composio*.
+- **Insertar marco:** submenú Composio de Editing Toolbar o comando *Insertar marco Composio*.
 - **Ejecutar:** bloques `composio` en la nota, workflows, o el formulario de un marco ya insertado.
 
 El bloque insertado puede incluir la cuenta en `account`. Al compartir, quita ese campo y usa datos de ejemplo. Sustituye `RECURSO_EJEMPLO_…` y correos de `example.com` por los de tu entorno. Con **modo seguro** activo, fuera de carpetas de confianza los bloques de lectura muestran «Cargar». Detalle en [[Seguridad]].
 
-### Componer con otras toolbars
+### Editing Toolbar
 
-La barra propia se puede desactivar en Ajustes → Vista → **Barra de documento**. Si usas **Editing Toolbar**, **QuickAdd**, **Commander** o el toolbar móvil, añade allí los comandos **Insertar marco: tabla**, **Insertar marco: formulario**, **Insertar marco: lista**, etc. Cada comando preselecciona el tipo y pide solo la herramienta; si no lo admite, avisa y deja elegir otro. El comando genérico **Insertar marco Composio** sigue disponible.
+**Editing Toolbar** es una dependencia de Composio: se ofrece en el primer aviso y en Ajustes → Integraciones, y la instalación automática puede dejarla lista con el consentimiento. Composio añade a su barra un submenú **Composio** con:
+
+- **Insertar marco Composio** (selector genérico de tool y tipo).
+- **Insertar marco: valor / campos / lista / tabla / gráfico / cronología / formulario / acciones / botón**.
+
+Si Editing Toolbar no está disponible, los mismos comandos siguen en la paleta de comandos. No hay una barra propia de Composio.
 
 ## Workspaces
 
@@ -72,7 +77,7 @@ En Ajustes, **Usar Workspaces** (con Project API key) activa la raíz `Workspace
 
 ## Integraciones opcionales
 
-Composio puede trabajar con **Dataview** y **Templater** si los tienes instalados y habilitados. Son opcionales: en Ajustes → **Integraciones** (o con el comando *Revisar integraciones opcionales*) ves su estado y decides qué permisos das. Al guardar el consentimiento, **Instalación automática (experimental)** instala y habilita los plugins marcados; puedes desactivar ese ajuste para usar el flujo manual de Complementos. Usa una API interna de Obsidian y puede cambiar entre versiones. Sin esos plugins, todo lo demás funciona igual.
+Composio usa **Editing Toolbar** como dependencia para la barra de edición, y puede trabajar con **Dataview** y **Templater** si los tienes instalados y habilitados. Son opcionales: en Ajustes → **Integraciones** (o con el comando *Revisar integraciones opcionales*) ves su estado y decides qué permisos das. Al guardar el consentimiento, **Instalación automática (experimental)** instala y habilita los plugins marcados; puedes desactivar ese ajuste para usar el flujo manual de Complementos. Usa una API interna de Obsidian y puede cambiar entre versiones. Sin Dataview/Templater, todo lo demás funciona igual; sin Editing Toolbar no hay barra, pero los comandos de inserción siguen disponibles.
 
 Con Dataview permitido, los workflows tienen un nodo **Consulta de Dataview**: `query` acepta DQL `LIST` o `TABLE` y `limit` recorta las filas. Sirve para usar notas de la bóveda como entrada de un flujo; el detalle está en [[Documentación/Desarrollo/Workflows en Canvas|Workflows en Canvas]].
 

@@ -15,7 +15,7 @@ import { OnboardingModal } from "./ui/onboarding";
 import { RecommendedPluginsModal } from "./ui/recommended-plugins";
 import { ExecutionLogModal } from "./ui/execution-log-modal";
 import { ExecutionLog } from "./core/composio/execution/execution-log";
-import { isDocumentBarTarget } from "./modules/documents/insertion/document-bar-target";
+import { isInsertTarget } from "./modules/documents/insertion/insert-target";
 import { errorMessage } from "./core/runtime/errors";
 import {
   CONNECTION_POLL_INTERVAL_MS,
@@ -54,9 +54,9 @@ import {
 } from "./modules/workspaces/workpages/view";
 import { registerWorkspaceCommands } from "./modules/workspaces/packages/ui/commands";
 import { registerWorkspaceExplorer } from "./modules/workspaces/packages/ui/explorer";
-import { registerDocumentBar } from "./modules/documents/insertion/document-bar";
 import { promptInsertFrame } from "./modules/documents/insertion/insert-frame-picker";
 import { FRAME_COMMANDS } from "./modules/documents/insertion/frame-commands";
+import { removeEditingToolbarMenu, syncEditingToolbar } from "./integrations/editing-toolbar";
 import { ComposioView, VIEW_TYPE } from "./ui/view/tab";
 import { ComposioSettingTab } from "./ui/settings/tab";
 
@@ -132,7 +132,6 @@ export default class ComposioToolsPlugin extends Plugin {
 
     this.registerEditorExtension(createInlineEditorExtension(this));
     registerInlinePostProcessor(this);
-    registerDocumentBar(this);
 
     this.addRibbonIcon("puzzle", "Composio Tools", () => {
       void this.activateView();
@@ -156,7 +155,7 @@ export default class ComposioToolsPlugin extends Plugin {
     const canInsertFrame = (): boolean => {
       const view = this.app.workspace.getActiveViewOfType(MarkdownView);
       return !!view?.file &&
-        isDocumentBarTarget({
+        isInsertTarget({
           viewType: view.getViewType(),
           fileExtension: view.file.extension,
           mode: view.getMode(),
@@ -234,6 +233,9 @@ export default class ComposioToolsPlugin extends Plugin {
     });
 
     this.app.workspace.onLayoutReady(() => {
+      if (this.settings.integrations["editing-toolbar"] === true) {
+        void syncEditingToolbar(this.app);
+      }
       const hasKey = Boolean(this.settings.projectApiKey.trim());
       const showOnboarding =
         !hasKey && !this.settings.onboardingDone && !this.settings.onboardingSkipped;
@@ -248,6 +250,10 @@ export default class ComposioToolsPlugin extends Plugin {
         new Notice(t("main.configureKey"), 6000);
       }
     });
+  }
+
+  onunload(): void {
+    void removeEditingToolbarMenu(this.app);
   }
 
   async activateView(): Promise<void> {

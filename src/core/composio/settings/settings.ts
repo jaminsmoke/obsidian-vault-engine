@@ -17,7 +17,6 @@ export type SettingsLike = {
   permitirConfirmFalse: boolean;
   dominiosImagenPermitidos: string[];
   workspacesEnabled: boolean;
-  documentBar: boolean;
   assistedInstall: boolean;
 };
 
@@ -167,9 +166,6 @@ export function applyControlValue(
         };
       }
       settings.workspacesEnabled = Boolean(value);
-      return { persist: true };
-    case "documentBar":
-      settings.documentBar = Boolean(value);
       return { persist: true };
     case "carpetasConfiables":
       settings.carpetasConfiables = parseTrustedFolders(asText(value));

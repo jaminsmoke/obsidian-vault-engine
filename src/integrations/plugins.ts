@@ -1,6 +1,6 @@
 import type { MessageKey } from "../core/i18n";
 
-export type RecommendedPluginId = "dataview" | "templater-obsidian";
+export type RecommendedPluginId = "editing-toolbar" | "dataview" | "templater-obsidian";
 
 export type PluginState = "enabled" | "disabled" | "missing";
 
@@ -12,9 +12,18 @@ export type RecommendedPlugin = {
   nameKey: MessageKey;
   /** Clave de i18n con la explicación de para qué se usaría. */
   descKey: MessageKey;
+  /** Dependencia funcional: se ofrece en el primer aviso y en Integraciones. */
+  required?: boolean;
 };
 
 export const RECOMMENDED_PLUGINS: readonly RecommendedPlugin[] = [
+  {
+    id: "editing-toolbar",
+    repo: "PKM-er/obsidian-editing-toolbar",
+    nameKey: "integrations.editingToolbarName",
+    descKey: "integrations.editingToolbarDesc",
+    required: true,
+  },
   {
     id: "dataview",
     repo: "blacksmithgu/obsidian-dataview",

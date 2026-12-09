@@ -51,6 +51,7 @@ Los permisos se eligen al crear la clave y no se pueden editar después. Si falt
 
 ## Integraciones opcionales
 
+- **Editing Toolbar** es una dependencia de interfaz: Composio añade un submenú a su configuración (`menuCommands` y variantes). No lee notas ni ejecuta comandos por su cuenta; el submenú solo lanza comandos de Composio.
 - **Dataview** solo lee la bóveda: una consulta puede ver cualquier nota que el plugin pueda indexar. Se activa con opt-in y sus errores se quedan en el nodo o campo que la usa.
 - **Templater** crea notas a partir de plantillas del usuario. Las plantillas pueden ejecutar JavaScript y comandos del sistema: revísalas antes de usarlas y no las descargues de fuentes no confiables.
 - El plugin solo llama a la plantilla indicada en el nodo; nunca usa el contenido de una tool como plantilla.

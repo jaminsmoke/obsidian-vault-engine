@@ -12,7 +12,6 @@ import {
 } from "../../core/composio/settings/settings";
 import { applyWorkspacesEnabled } from "../../modules/workspaces/packages/ui/commands";
 import { refreshWorkspaceExplorer } from "../../modules/workspaces/packages/ui/explorer";
-import { refreshDocumentBars } from "../../modules/documents/insertion/document-bar";
 import { ConfirmHostModal } from "../modals";
 import type ComposioToolsPlugin from "../../main";
 import {
@@ -59,13 +58,6 @@ export class ComposioSettingTab extends PluginSettingTab {
     if (key === "assistedInstall") {
       const update = applyControlValue(this.plugin.settings, key, value);
       if (update.persist) await this.plugin.saveSettings();
-      this.update();
-      return;
-    }
-    if (key === "documentBar") {
-      const update = applyControlValue(this.plugin.settings, key, value);
-      if (update.persist) await this.plugin.saveSettings();
-      refreshDocumentBars(this.plugin);
       this.update();
       return;
     }

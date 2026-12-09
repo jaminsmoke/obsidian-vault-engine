@@ -13,7 +13,7 @@ tags:
 ## Resumen
 
 - 132 módulos TypeScript en `src/` (sin contar tests).
-- 78 tests hermanos, 654 casos y 2 256 expectativas.
+- 79 tests hermanos, 652 casos y 2 255 expectativas.
 - 74 módulos con cobertura directa.
 - 4 módulos con cobertura indirecta conocida.
 - 54 módulos sin test hermano; cada uno tiene una decisión anotada (exento o hueco pendiente).
@@ -288,7 +288,8 @@ tags:
 > - [[Documentación/Desarrollo/Backlog/Fichas/Crear notas con Templater desde workflows|P66]] — nodo Templater para crear notas · Hecho (0.5.54).
 > - [[Documentación/Desarrollo/Backlog/Fichas/Piloto real de Templater en un workflow|P67]] — paquete real de acta con Templater · Hecho (mantener).
 > - [[Documentación/Desarrollo/Backlog/Fichas/Revisar plugins para la barra y otras integraciones|P68]] — auditoría de toolbars y composición por comandos · Hecho (revisión).
-> - [[Documentación/Desarrollo/Backlog/Fichas/Barra de documento opcional y comandos por marco|P69]] — ocultar la barra y comandos por tipo de marco · Hecho (0.5.55).
+> - [[Documentación/Desarrollo/Backlog/Fichas/Barra de documento opcional y comandos por marco|P69]] — ocultar la barra y comandos por tipo de marco · Hecho (0.5.55; barra sustituida por P70).
+> - [[Documentación/Desarrollo/Backlog/Fichas/Editing Toolbar como dependencia y retirar la barra propia|P70]] — Editing Toolbar obligatorio y submenú Composio · Hecho (0.5.56).
 
 ## Mantenimiento
 

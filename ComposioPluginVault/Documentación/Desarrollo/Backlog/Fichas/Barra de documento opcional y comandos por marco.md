@@ -17,6 +17,9 @@ cssclasses:
 
 # Barra de documento opcional y comandos por marco
 
+> [!warning] Sustituida por P70
+> P70 retira la barra y el ajuste `documentBar`; se conservan los comandos por marco, que ahora se inyectan en Editing Toolbar. Esta ficha queda como historial de la transición.
+
 ## Contexto / Problema
 
 > [!info] Situación actual

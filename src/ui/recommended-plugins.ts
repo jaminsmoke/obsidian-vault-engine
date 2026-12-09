@@ -8,6 +8,7 @@ import {
   type RecommendedPluginId,
 } from "../integrations/plugins";
 import { assistedHost } from "../integrations/installer";
+import { removeEditingToolbarMenu, syncEditingToolbar } from "../integrations/editing-toolbar";
 import { installRecommendedPlugin } from "./assisted-install";
 import type ComposioToolsPlugin from "../main";
 
@@ -49,12 +50,19 @@ export class RecommendedPluginsModal extends Modal {
     const { contentEl } = this;
     contentEl.empty();
     contentEl.createEl("p", { text: t("integrations.intro"), cls: "composio-hint" });
+    if (RECOMMENDED_PLUGINS.some((recommended) => recommended.required)) {
+      contentEl.createEl("p", {
+        text: t("integrations.dependencyNote"),
+        cls: "composio-hint",
+      });
+    }
 
     for (const recommended of RECOMMENDED_PLUGINS) {
       const state = pluginState(this.plugin.app, recommended.id);
+      const suffix = recommended.required ? ` · ${t("integrations.dependency")}` : "";
       const row = new Setting(contentEl)
         .setName(t(recommended.nameKey))
-        .setDesc(`${t(recommended.descKey)} · ${statusLabel(state)}`);
+        .setDesc(`${t(recommended.descKey)} · ${statusLabel(state)}${suffix}`);
 
       if (state === "enabled") {
         row.addToggle((toggle) =>
@@ -64,6 +72,10 @@ export class RecommendedPluginsModal extends Modal {
             .onChange(async (value) => {
               this.plugin.settings.integrations[recommended.id] = value;
               await this.plugin.saveSettings();
+              if (recommended.id === "editing-toolbar") {
+                if (value) void syncEditingToolbar(this.plugin.app);
+                else void removeEditingToolbarMenu(this.plugin.app);
+              }
             }),
         );
       } else {
@@ -135,6 +147,9 @@ export class RecommendedPluginsModal extends Modal {
       }
     }
     await this.plugin.saveSettings();
+    if (this.plugin.settings.integrations["editing-toolbar"]) {
+      void syncEditingToolbar(this.plugin.app);
+    }
     new Notice(t("integrations.saved"));
   }
 }

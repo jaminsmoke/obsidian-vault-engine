@@ -9,6 +9,7 @@ import {
   pluginSettingsUri,
   type RecommendedPlugin,
 } from "../integrations/plugins";
+import { syncEditingToolbar } from "../integrations/editing-toolbar";
 import type ComposioToolsPlugin from "../main";
 
 function openCommunityPlugin(id: string): void {
@@ -101,6 +102,11 @@ class AssistedInstallModal extends Modal {
       this.manifest,
     );
     if (result.ok) {
+      this.plugin.settings.integrations[this.recommended.id] = true;
+      await this.plugin.saveSettings();
+      if (this.recommended.id === "editing-toolbar") {
+        await syncEditingToolbar(this.plugin.app);
+      }
       new Notice(t("integrations.installOk", { name: t(this.recommended.nameKey) }), 6000);
       return;
     }
