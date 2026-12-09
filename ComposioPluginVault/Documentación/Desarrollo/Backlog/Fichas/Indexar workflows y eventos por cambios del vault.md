@@ -1,11 +1,12 @@
 ---
-estado: Por hacer
+estado: Hecho
 prioridad: Media
 area: Workflows
 tipo: Mejora
 esfuerzo: M
 orden: 570
 creado: 2026-12-09
+cerrado: 2026-12-09
 depende_de:
   - "[[Eventos custom y comando de disparo]]"
 propuesta: P82
@@ -34,19 +35,19 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Varias resoluciones consecutivas reutilizan el índice. Editar, crear, renombrar o borrar un workflow o manifiesto actualiza el índice afectado.
-> - [ ] El registro y el motor coinciden en la validez de los eventos. Una definición en conflicto se señala con las rutas implicadas y no impide usar nombres sin conflicto.
-> - [ ] Se mide el número de lecturas con una work page de varias tarjetas y un `call` dentro de un `for`.
+> - [x] Varias resoluciones consecutivas reutilizan el índice. Editar, crear, renombrar o borrar un workflow o manifiesto actualiza el índice afectado.
+> - [x] El registro y el motor coinciden en la validez de los eventos. Una definición en conflicto se señala con las rutas implicadas y no impide usar nombres sin conflicto.
+> - [x] Se mide el número de lecturas con una work page de varias tarjetas y un `call` dentro de un `for`.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [ ] Separar inventario, extracción y resolución. Conservar `.canvas` y `type: start` como formatos compatibles.
+> - [x] Separar inventario, extracción y resolución. Conservar `.canvas` y `type: start` como formatos compatibles.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Pruebas y comprobaciones del cambio registradas.
+> - [x] Pruebas y comprobaciones del cambio registradas.
 
 ## Documentación / Enlaces
 
@@ -55,4 +56,5 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Rellenar al terminar
+> [!example]- Implementación en 0.6.8
+> Diez consultas al índice compartieron un inventario y una lectura por archivo en la prueba. Cada ejecución reutiliza el grafo de un subworkflow llamado varias veces. Obsidian verificó alta, disparo, edición, renombrado y baja de un evento temporal. 668 pruebas, build y lint en verde.

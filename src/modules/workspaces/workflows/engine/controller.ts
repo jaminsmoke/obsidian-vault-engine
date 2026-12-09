@@ -9,7 +9,8 @@ import {
   parseWorkflowDocument,
 } from "../canvas/format";
 import { readWorkflowGraph, type WorkflowGraph } from "../canvas/graph";
-import { locateCustomEvent, locateWorkflow, type WorkflowTarget } from "../canvas/locator";
+import { createWorkflowRegistry } from "../registry/obsidian";
+import type { WorkflowTarget } from "../registry/entries";
 import { isWorkflowReadTool } from "../nodes/read-tools";
 import { projectBaseRows } from "../storage/rows";
 import { publishBaseRows } from "../storage/vault";
@@ -45,6 +46,7 @@ type Execution = {
   budget: RequestBudget;
   stack: CallFrame[];
   tools: Map<string, ComposioTool>;
+  graphs: Map<string, WorkflowGraph>;
   update: (id: string, state: WorkflowNodeState) => void;
 };
 
@@ -58,6 +60,7 @@ type Snapshot = {
 };
 
 export class WorkflowController {
+  private readonly registry = createWorkflowRegistry(this.plugin);
   private readonly snapshots = new Map<string, Snapshot>();
   private readonly latest = new Map<string, Snapshot>();
   private readonly latestByEvent = new Map<string, Snapshot>();
@@ -98,10 +101,20 @@ export class WorkflowController {
     return this.pageOpen.claim(opening, runKey(path, event, params, opening.path));
   }
 
-  locate(workflow: string, event?: string): Promise<WorkflowTarget> {
-    return locateWorkflow(
-      this.plugin.app.vault, workflow, event, canUseWorkspaces(this.plugin.settings),
-    );
+  async locate(workflow: string, event?: string): Promise<WorkflowTarget> {
+    return (await this.workflowLookup()).locateWorkflow(workflow, event);
+  }
+
+  async listWorkflows() {
+    return (await this.workflowLookup()).listWorkflows();
+  }
+
+  async listCustomEvents() {
+    return (await this.workflowLookup()).listCustomEvents();
+  }
+
+  private workflowLookup() {
+    return this.registry.lookup(canUseWorkspaces(this.plugin.settings));
   }
 
   async eventInputs(
@@ -118,9 +131,7 @@ export class WorkflowController {
   ): Promise<Snapshot> {
     const scope = this.plugin.client.accountScope;
     return this.customEvents.share(runKey(name, scope, params), async () => {
-      const target = await locateCustomEvent(
-        this.plugin.app.vault, name, canUseWorkspaces(this.plugin.settings),
-      );
+      const target = (await this.workflowLookup()).locateCustomEvent(name);
       if (scope !== this.plugin.client.accountScope) throw new Error(t("wfe.accountChanged"));
       const snapshot = await this.run(target.path, target.event, { params });
       this.plugin.app.workspace.trigger("composio:event", { name, params, snapshot });
@@ -180,6 +191,7 @@ export class WorkflowController {
       budget: { used: 0, max: requestLimit },
       stack: [],
       tools: new Map(),
+      graphs: new Map(),
       update: (id, state) => {
         snapshot.nodes.set(id, state);
         this.notify();
@@ -187,6 +199,7 @@ export class WorkflowController {
     };
     try {
       const graph = await this.readGraph(path, options.view);
+      execution.graphs.set(path, graph);
       const event = graph.nodes.get(eventId);
       if (event?.type !== "event") throw new Error(t("wfe.noEventNode", { id: eventId }));
       if (options.opening && (event.event !== "page-open"
@@ -286,14 +299,16 @@ export class WorkflowController {
     workflow: string, params: Record<string, unknown>, execution: Execution,
   ): Promise<CallOutcome> {
     execution.assertScope();
-    const target = await locateWorkflow(
-      this.plugin.app.vault, workflow, undefined, canUseWorkspaces(this.plugin.settings),
-    );
+    const target = await this.locate(workflow);
     if (execution.opening && !allowsPageOpen(execution.opening, target.path, this.plugin.settings)) {
       throw new Error(t("wfe.pageOpenDenied"));
     }
     const stack = enterCall(execution.stack, { key: `${target.path}#${target.event}`, name: workflow });
-    const graph = await this.readGraph(target.path);
+    let graph = execution.graphs.get(target.path);
+    if (!graph) {
+      graph = await this.readGraph(target.path);
+      execution.graphs.set(target.path, graph);
+    }
     execution.assertScope();
     // Un flujo llamado no publica Base; su traza sí se guarda para el inspector.
     const states = new Map<string, WorkflowNodeState>();

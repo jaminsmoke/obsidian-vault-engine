@@ -3,7 +3,7 @@ import { t } from "../../../../../core/i18n";
 import { errorMessage } from "../../../../../core/runtime/errors";
 import type ComposioToolsPlugin from "../../../../../main";
 import { isWorkflowSourcePath } from "../../canvas/format";
-import type { WorkflowTarget } from "../../canvas/locator";
+import type { WorkflowTarget } from "../../registry/entries";
 import { nodeLibrary } from "../../nodes/library";
 import type { WorkflowNode } from "../../nodes/types";
 import { describeNodeState, nodeDetail, renderNodeHeading, renderNodePorts } from "./appearance";

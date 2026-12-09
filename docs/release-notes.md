@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.6.8
+
+- **Registro de workflows y eventos (P82).** Las búsquedas reutilizan un índice que se actualiza al cambiar archivos o manifiestos. Los eventos custom válidos siguen disponibles si otro nombre tiene un conflicto y el mensaje indica sus rutas.
+
 ## 0.6.7
 
 - **Caché del catálogo (P81).** Las cargas manuales y silenciosas comparten la petición de la configuración vigente. Los cambios de conexión o filtro descartan las respuestas anteriores y la caché en disco conserva la identidad que la produjo.

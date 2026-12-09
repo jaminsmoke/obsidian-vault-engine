@@ -1,0 +1,58 @@
+import { t } from "../../../../core/i18n";
+import type { WorkflowEntry } from "./entries";
+
+function add(index: Map<string, WorkflowEntry[]>, key: string, entry: WorkflowEntry): void {
+  const matches = index.get(key);
+  if (matches) matches.push(entry);
+  else index.set(key, [entry]);
+}
+
+function describeConflict(name: string, entries: readonly WorkflowEntry[]): string {
+  return `${t("wfe.customDuplicated", { name })} ${entries.map(({ path, event }) => `${path} · ${event}`).join(", ")}`;
+}
+
+export class WorkflowLookup {
+  private readonly workflows = new Map<string, WorkflowEntry[]>();
+  private readonly custom = new Map<string, WorkflowEntry[]>();
+
+  constructor(entries: readonly WorkflowEntry[]) {
+    for (const entry of entries) {
+      add(this.workflows, entry.workflow, entry);
+      if (entry.kind === "custom" && entry.name) add(this.custom, entry.name, entry);
+    }
+  }
+
+  listWorkflows(): WorkflowEntry[] {
+    return [...this.workflows.values()].filter((matches) => matches.length === 1).map(([entry]) => entry)
+      .sort((a, b) => a.workflow.localeCompare(b.workflow));
+  }
+
+  listCustomEvents(): { events: WorkflowEntry[]; conflicts: string[] } {
+    const events: WorkflowEntry[] = [];
+    const conflicts: string[] = [];
+    for (const [name, matches] of [...this.custom].sort(([a], [b]) => a.localeCompare(b))) {
+      if (matches.length === 1) events.push(matches[0]);
+      else conflicts.push(describeConflict(name, matches));
+    }
+    return { events, conflicts };
+  }
+
+  locateCustomEvent(name: string): WorkflowEntry {
+    const matches = this.custom.get(name) ?? [];
+    if (!matches.length) throw new Error(t("wfe.customNotFound", { name }));
+    if (matches.length > 1) throw new Error(describeConflict(name, matches));
+    return matches[0];
+  }
+
+  locateWorkflow(id: string, event?: string): WorkflowEntry {
+    const matches = this.workflows.get(id) ?? [];
+    const paths = new Set(matches.map((item) => item.path));
+    if (paths.size > 1) throw new Error(t("wfe.manyFiles", { id }));
+    const candidates = event ? matches.filter((item) => item.event === event) : matches;
+    if (candidates.length > 1) throw new Error(t("wfe.chooseEvent", { id }));
+    if (!candidates.length) {
+      throw new Error(event ? t("wfe.workflowNotFoundEvent", { id, event }) : t("wfe.workflowNotFound", { id }));
+    }
+    return candidates[0];
+  }
+}

@@ -1,4 +1,4 @@
-import type { WorkflowTarget } from "../../canvas/locator";
+import type { WorkflowTarget } from "../../registry/entries";
 import type { WorkflowController } from "../../engine/controller";
 import type { WorkflowNode } from "../../nodes/types";
 import type { Panel } from "../inspector/config";

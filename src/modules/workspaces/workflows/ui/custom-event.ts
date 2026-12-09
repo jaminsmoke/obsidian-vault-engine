@@ -2,8 +2,7 @@ import { Modal, Notice, Setting } from "obsidian";
 import { t } from "../../../../core/i18n";
 import { errorMessage } from "../../../../core/runtime/errors";
 import type ComposioToolsPlugin from "../../../../main";
-import { canUseWorkspaces } from "../../packages/lifecycle/create";
-import { listCustomEvents, type WorkflowEntry } from "../canvas/locator";
+import type { WorkflowEntry } from "../registry/entries";
 import type { WorkflowInput } from "../nodes/types";
 import { WorkflowPicker } from "./picker";
 
@@ -30,18 +29,17 @@ async function launch(
 
 /** Picker de eventos custom; si el evento tiene inputs, abre el formulario. */
 export async function promptCustomEvent(plugin: ComposioToolsPlugin): Promise<void> {
-  let events: WorkflowEntry[];
+  let list;
   try {
-    events = await listCustomEvents(
-      plugin.app.vault,
-      canUseWorkspaces(plugin.settings),
-    );
+    list = await plugin.workflows.listCustomEvents();
   } catch (error) {
     new Notice(errorMessage(error), 8000);
     return;
   }
+  const { events, conflicts } = list;
+  if (conflicts.length) new Notice(conflicts.join("\n"), 8000);
   if (!events.length) {
-    new Notice(t("wf.customEvent.none"));
+    if (!conflicts.length) new Notice(t("wf.customEvent.none"));
     return;
   }
   new WorkflowPicker(plugin.app, t("wf.customEvent.pick"), events.map((entry) => ({

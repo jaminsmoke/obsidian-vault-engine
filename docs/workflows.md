@@ -54,7 +54,7 @@ inputs:
 
 - El comando muestra un picker de eventos y, si el evento declara `inputs`, un formulario de parámetros.
 - La API pública es `app.plugins.plugins["composio-tools"].triggerEvent("revision-semanal", { dias: 9 })`. Las invocaciones equivalentes simultáneas esperan el mismo resultado final. Al terminar se emite una vez `composio:event` en el workspace con `{ name, params, snapshot }`.
-- Los nombres custom son únicos en la bóveda; si se repiten, el registro da error.
+- Los nombres custom son únicos en la bóveda. Si se repite un nombre, el selector indica las rutas afectadas y permite seguir lanzando los demás eventos.
 - Un evento custom sin `workflow` no entra en el registro.
 
 Un workflow puede declarar `inputs` en el nodo de evento, con `type` (`text`, `number` o `boolean`), `default` y, según el tipo, `min`/`max` u `options`. Escribe `{{input.dias}}` como valor completo de un argumento o en el `value` de un `if`; el motor valida nombres, tipos, rangos y opciones antes de la primera consulta, con un mensaje que nombra el parámetro. Sin `inputs`, el workflow se ejecuta igual que antes.
