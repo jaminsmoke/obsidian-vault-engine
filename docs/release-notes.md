@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.6.6
+
+- **Publicación de Bases (P80).** Las escrituras a la misma salida se publican en orden de llegada. Un cambio de cuenta durante la publicación restaura la generación válida. Las salidas distintas se pueden publicar en paralelo.
+
 ## 0.6.5
 
 - **Aislamiento de ejecuciones (P79).** Los lanzamientos equivalentes esperan el mismo resultado final. Los paneles distinguen la nota origen y `page-open` recuerda cada apertura por separado.

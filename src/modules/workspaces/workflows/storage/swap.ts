@@ -22,10 +22,14 @@ export async function publishPrepared(
   }
   checkScope();
   if (hasCurrent) await storage.move(current, previous);
+  let installed = false;
   try {
     checkScope();
     await storage.move(prepared, current);
+    installed = true;
+    checkScope();
   } catch (error) {
+    if (installed) await storage.move(current, prepared);
     if (hasCurrent && !(await storage.exists(current))) await storage.move(previous, current);
     throw error;
   }

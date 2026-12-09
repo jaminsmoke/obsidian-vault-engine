@@ -1,6 +1,7 @@
 import { expect, test } from "bun:test";
 import { projectBaseRows } from "./rows";
 import { publishPrepared } from "./swap";
+import { BasePublications } from "./publications";
 
 const paths = { current: "actual", previous: "anterior", prepared: "pendiente" };
 const timestamp = "2026-12-08T11:00:00.000Z";
@@ -64,4 +65,42 @@ test("una publicación fallida restaura la Base anterior", async () => {
   expect(failure).toBeInstanceOf(Error);
   expect(disk.disk.get("actual")).toBe("vieja");
   expect(disk.disk.get("pendiente")).toBe("nueva");
+});
+
+test("dos publicaciones en la misma salida conservan la generación inmediatamente anterior", async () => {
+  const disk = storage([["actual", "vieja"], ["primera", "A"], ["segunda", "B"]]);
+  const queue = new BasePublications();
+  await Promise.all([
+    queue.enqueue("repos", () => publishPrepared(disk, { ...paths, prepared: "primera" }, () => {})),
+    queue.enqueue("repos", () => publishPrepared(disk, { ...paths, prepared: "segunda" }, () => {})),
+  ]);
+  expect([...disk.disk]).toEqual([["anterior", "A"], ["actual", "B"]]);
+});
+
+test("un cambio de cuenta durante el último movimiento restaura la generación válida", async () => {
+  const disk = storage([["actual", "vieja"], ["pendiente", "nueva"]]);
+  const failure: unknown = await publishPrepared(disk, paths, () => {
+    if (disk.disk.get("actual") === "nueva") throw new Error("cambio de cuenta");
+  }).catch((error: unknown) => error);
+  expect(failure).toEqual(new Error("cambio de cuenta"));
+  expect(disk.disk.get("actual")).toBe("vieja");
+  expect(disk.disk.get("pendiente")).toBe("nueva");
+});
+
+test("otra salida avanza de forma independiente y un fallo no bloquea la cola", async () => {
+  const queue = new BasePublications();
+  let finish!: () => void;
+  const blocked = new Promise<void>((resolve) => { finish = resolve; });
+  const first = queue.enqueue("repos", async () => {
+    await blocked;
+    throw new Error("falló");
+  }).catch((error: unknown) => error);
+  const order: string[] = [];
+  const next = queue.enqueue("repos", () => { order.push("repos"); return Promise.resolve(); });
+  await queue.enqueue("otra", () => { order.push("otra"); return Promise.resolve(); });
+  expect(order).toEqual(["otra"]);
+  finish();
+  expect(await first).toEqual(new Error("falló"));
+  await next;
+  expect(order).toEqual(["otra", "repos"]);
 });
