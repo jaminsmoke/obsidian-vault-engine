@@ -1,0 +1,17 @@
+import type { WorkflowTarget } from "../../canvas/locator";
+import type { WorkflowController } from "../../engine/controller";
+import type { WorkflowNode } from "../../nodes/types";
+import type { Panel } from "../inspector/config";
+
+type Snapshots = Pick<WorkflowController, "snapshot" | "latestEventSnapshot">;
+
+export function snapshotForCard(
+  store: Snapshots, config: Panel | WorkflowNode, path: string | undefined, target?: WorkflowTarget,
+) {
+  if (config.type === "view") {
+    const event = target?.event ?? (config.canvas ? config.event ?? config.start : undefined);
+    return event ? store.snapshot(path, event, config.with) : undefined;
+  }
+  if (config.type === "event") return store.latestEventSnapshot(path, config.id);
+  return store.snapshot(path);
+}

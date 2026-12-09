@@ -10,6 +10,7 @@ import { describeNodeState, nodeDetail, renderNodeHeading, renderNodePorts } fro
 import { parseCard, type Panel } from "../inspector/config";
 import { WorkflowOutput } from "./output";
 import { WorkflowBaseEmbed } from "./base-embed";
+import { snapshotForCard } from "./snapshot";
 import { workpageOpeningFor } from "../../../workpages/open-context";
 import { allowsPageOpen } from "../../engine/trigger-policy";
 
@@ -98,11 +99,7 @@ export class WorkflowCard extends MarkdownRenderChild {
     const store = this.plugin.workflows;
     const path = this.path();
     const panel = config.type === "view";
-    const snapshot = store.snapshot(
-      path,
-      config.type === "view" ? (config.event ?? config.start) : config.id,
-      config.type === "view" ? config.with : undefined,
-    );
+    const snapshot = snapshotForCard(store, config, path, this.panelTarget);
     const controls = this.controls ?? this.containerEl;
     controls.empty();
     const root = controls.createDiv({

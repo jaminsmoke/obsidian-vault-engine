@@ -59,6 +59,7 @@ type Snapshot = {
 export class WorkflowController {
   private readonly snapshots = new Map<string, Snapshot>();
   private readonly latest = new Map<string, Snapshot>();
+  private readonly latestByEvent = new Map<string, Snapshot>();
   private readonly listeners = new Set<() => void>();
   private readonly activePaths = new Set<string>();
   private readonly pageOpen = new PageOpenGuard();
@@ -75,6 +76,11 @@ export class WorkflowController {
         ? this.snapshots.get(runKey(path, event, params))
         : this.latest.get(path)
       : undefined;
+    return snapshot?.scope === this.plugin.client.accountScope ? snapshot : undefined;
+  }
+
+  latestEventSnapshot(path: string | undefined, event: string): Snapshot | undefined {
+    const snapshot = path ? this.latestByEvent.get(runKey(path, event)) : undefined;
     return snapshot?.scope === this.plugin.client.accountScope ? snapshot : undefined;
   }
 
@@ -126,6 +132,9 @@ export class WorkflowController {
     for (const [path, snapshot] of this.latest) {
       if (snapshot.scope !== this.plugin.client.accountScope) this.latest.delete(path);
     }
+    for (const [key, snapshot] of this.latestByEvent) {
+      if (snapshot.scope !== this.plugin.client.accountScope) this.latestByEvent.delete(key);
+    }
     this.pageOpen.clear();
     this.notify();
   }
@@ -143,6 +152,7 @@ export class WorkflowController {
     };
     this.snapshots.set(key, snapshot);
     this.latest.set(path, snapshot);
+    this.latestByEvent.set(runKey(path, eventId), snapshot);
     this.notify();
     const assertScope = () => {
       if (snapshot.scope !== client.accountScope) throw new Error(t("wfe.accountChanged"));

@@ -1,11 +1,12 @@
 ---
-estado: Por hacer
+estado: Hecho
 prioridad: Alta
 area: Workflows
 tipo: Bug
 esfuerzo: S
 orden: 550
 creado: 2026-12-09
+cerrado: 2026-12-09
 depende_de:
   - "[[Inspeccionar nodos y ejecuciones]]"
   - "[[Evento page-open en work pages]]"
@@ -35,19 +36,19 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Un Canvas con `event → print` muestra su salida y las tarjetas intermedias reflejan su estado.
-> - [ ] Dos eventos del mismo Canvas conservan sus propios estados y salidas. Un panel sin `event` explícito usa el evento que resolvió.
-> - [ ] Se mantienen las referencias antiguas por `canvas` y `start` y los paneles con parámetros.
+> - [x] Un Canvas con `event → print` muestra su salida y las tarjetas intermedias reflejan su estado.
+> - [x] Dos eventos del mismo Canvas conservan sus propios estados y salidas. Un panel sin `event` explícito usa el evento que resolvió.
+> - [x] Se mantienen las referencias antiguas por `canvas` y `start` y los paneles con parámetros.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [ ] Corregir la selección de snapshot en `WorkflowCard` y añadir regresión por tipo de tarjeta.
+> - [x] Corregir la selección de snapshot en `WorkflowCard` y añadir regresión por tipo de tarjeta.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Pruebas y comprobaciones del cambio registradas.
+> - [x] Pruebas y comprobaciones del cambio registradas.
 
 ## Documentación / Enlaces
 
@@ -56,4 +57,5 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Rellenar al terminar
+> [!example]- Implementación en 0.6.4
+> Se selecciona el snapshot del Canvas, del evento o del panel según la tarjeta. Prueba de regresión para print, selección del evento y compatibilidad legado. En Obsidian, dos paneles sin ID de evento explícito mostraron sus salidas distintas en el mismo Canvas. 660 pruebas, build y lint en verde.

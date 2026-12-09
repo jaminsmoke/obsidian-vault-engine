@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.6.4
+
+- **Resultados de workflows en Canvas (P78).** Las tarjetas de los nodos muestran el estado y la salida de la ejecución del Canvas. Cada evento conserva su estado y los paneles usan el evento que resolvieron, incluidos los paneles con parámetros.
+
 ## 0.6.3
 
 - **Modo seguro para `page-open` (P77).** La ejecución automática se limita a work pages. Con Modo seguro, la página y los workflows que ejecuta deben estar en carpetas de confianza. Los pasos de Templater requieren ejecutar el workflow desde el botón.
