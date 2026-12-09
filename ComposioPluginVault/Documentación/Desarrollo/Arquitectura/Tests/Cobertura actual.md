@@ -275,6 +275,7 @@ tags:
 > - [[Documentación/Desarrollo/Backlog/Fichas/Adaptadores de Dataview y Templater|P53]] — adaptador y nodo `dataview` (LIST/TABLE) · Hecho (0.5.49).
 > - [[Documentación/Desarrollo/Backlog/Fichas/Instalación asistida de plugins recomendados|P54]] — instalar/habilitar con la API interna, con confirmación · Hecho (0.5.47; instalación automática al guardar desde 0.5.48).
 > - [[Documentación/Desarrollo/Backlog/Fichas/Evaluar Dataview y Templater frente a hacerlo nosotros|P55]] — coste/beneficio de integrar vs hacerlo · Hecho.
+> - [[Documentación/Desarrollo/Backlog/Fichas/Consolidar la integración con Dataview|P56]] — parámetros, origen, inspector y TASK para el nodo `dataview` · Por hacer.
 
 ## Mantenimiento
 
