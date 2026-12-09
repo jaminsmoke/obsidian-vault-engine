@@ -95,5 +95,8 @@ cssclasses:
 > ### Pendiente / seguimiento
 > Smoke en tema claro/comunidad al publicar release.
 >
+> ### Verificación en vivo (P96)
+> La tarjeta de seguridad se vio con el tema comunitario Minimal en modo claro; sus cinco puntos de estado conservaron los colores de éxito y aviso. 2026-12-09.
+>
 > ### Fecha de cierre y versión
 > 2026-12-08 · 0.5.30

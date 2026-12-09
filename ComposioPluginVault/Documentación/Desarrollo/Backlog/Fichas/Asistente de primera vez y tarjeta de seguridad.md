@@ -91,5 +91,8 @@ cssclasses:
 > ### Pendiente / seguimiento
 > Verificar en Obsidian tras instalar 0.5.31.
 >
+> ### Verificación en vivo (P96)
+> El asistente abrió en el paso 1 de 4, avanzó al paso 2 y se pudo saltar sin clave. La tarjeta de seguridad mostró sus cinco filas: almacén, alcance, escritura, toolkits y URL base. 2026-12-09.
+>
 > ### Fecha de cierre y versión
 > 2026-12-08 · 0.5.31

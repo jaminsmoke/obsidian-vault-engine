@@ -116,3 +116,6 @@ cssclasses:
 > 2026-12-08 · 0.5.8
 >
 > Release: <https://github.com/jaminsmoke/obsidian-composio-tools/releases/tag/0.5.8> · workflow Release #117 en `success`, con `main.js` (284 994 bytes), `manifest.json`, `styles.css` y `versions.json`.
+>
+> ### Verificación en vivo (P96)
+> En el inspector del `if`, `older-than-days` con el valor `abc` mostró «El umbral de días en condicion debe ser un número mayor o igual a cero» y no guardó la tarjeta; el archivo conservó `value: 30`. 2026-12-09.
