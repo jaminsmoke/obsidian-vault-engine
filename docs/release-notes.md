@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.44
+
+- **Subniveles por dominio (P50).** `core/composio`, `core/data`, `core/security` y `core/runtime` se dividen en `execution/tools/settings`, `paths/format`, `keys/policy` y `cache/time`. En producto, `documents/insertion`, `frames/{base,entrypoints,shared}`, `packages/{manifest,lifecycle,ui}` y `workflows/ui/{card,inspector}`. Sin cambios de comportamiento; 582 tests, build y lint en verde.
+
 ## 0.5.43
 
 - **Core por dominio (P49).** `core/api`, `core/payload` y `core/lib` desaparecen: quedan `core/composio`, `core/data`, `core/security`, `core/runtime` y `core/i18n`. La ejecución y el cliente viven juntos; datos, seguridad y runtime tienen carpeta propia. Sin cambios de comportamiento; 582 tests, build y lint en verde.

@@ -1,11 +1,12 @@
 ---
-estado: En curso
+estado: Hecho
 prioridad: Media
 area: Desarrollo
 tipo: Deuda técnica
 esfuerzo: L
 orden: 410
 creado: 2026-12-09
+cerrado: 2026-12-09
 depende_de:
   - "[[Separar core por dominio]]"
 propuesta: P50
@@ -126,7 +127,7 @@ cssclasses:
 > - [x] Build y lint en verde.
 > - [x] Sin imports rotos ni carpetas vacías.
 > - [x] Cobertura y arquitectura actualizadas.
-> - [ ] Release publicada.
+> - [x] Release 0.5.44 publicada.
 
 ## Documentación / Enlaces
 
@@ -138,7 +139,7 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Implementación 2026-12-09 (pendiente de release)
+> [!example]- Implementación 2026-12-09 (cierre 0.5.44)
 >
 > ### Resumen
 > 77 archivos movidos y 107 con imports reescritos. Las carpetas planas grandes quedan divididas; las de piezas pares se conservan.
