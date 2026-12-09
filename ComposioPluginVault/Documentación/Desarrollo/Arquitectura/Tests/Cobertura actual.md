@@ -89,6 +89,7 @@ tags:
 | `src/modules/workspaces/workflows/nodes/state.ts` | `src/modules/workspaces/workflows/nodes/state.test.ts` |
 | `src/modules/workspaces/workflows/nodes/summary.ts` | `src/modules/workspaces/workflows/nodes/summary.test.ts` |
 | `src/modules/workspaces/workflows/editor/document.ts` | `src/modules/workspaces/workflows/editor/document.test.ts` |
+| `src/modules/workspaces/workflows/editor/events.ts` | `src/modules/workspaces/workflows/editor/events.test.ts` (selector) y `editor/scene.test.ts` (cabeceras) |
 | `src/modules/workspaces/workflows/editor/history.ts` | `src/modules/workspaces/workflows/editor/history.test.ts` |
 | `src/modules/workspaces/workflows/editor/scene.ts` | `src/modules/workspaces/workflows/editor/scene.test.ts` |
 | `src/modules/workspaces/workflows/shared/base-ref.ts` | `src/modules/workspaces/workflows/shared/base-ref.test.ts` |
@@ -110,6 +111,7 @@ tags:
 | `src/core/i18n/es.ts` | `src/core/i18n/index.test.ts` (paridad de claves) |
 | `src/core/data/paths/path.ts` | `src/core/data/collection.test.ts` y tests de `core/data` |
 | `src/modules/workspaces/paths.ts` | tests de `families/format` y `packages/format` |
+| `src/modules/workspaces/workflows/nodes/event-presentation.ts` | `editor/events.test.ts`, `editor/scene.test.ts` y `nodes/summary.test.ts` |
 
 ## Sin test hermano
 
@@ -191,6 +193,7 @@ tags:
 - `controller.ts` — depende de `obsidian` y del plugin; revisar en [[Documentación/Desarrollo/Backlog/Fichas/Cobertura de UI y frames|P42]].
 
 **`src/modules/workspaces/workflows/nodes/`**
+- `event-presentation.ts` — metadatos de los disparadores, con cobertura indirecta en la escena y el selector.
 - `types.ts` — exento: solo tipos.
 
 **`src/modules/workspaces/workflows/storage/`**

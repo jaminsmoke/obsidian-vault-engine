@@ -1,15 +1,17 @@
 import { asText } from "../../../../core/data";
 import { t } from "../../../../core/i18n";
+import { describeEvent, eventPayloadSummary } from "./event-presentation";
 import type { WorkflowNode } from "./types";
 
 /** Resumen breve de configuración que se dibuja en la tarjeta del nodo. */
 export function nodeSummary(node: WorkflowNode): string | undefined {
   switch (node.type) {
     case "event": {
-      if (node.legacyStart) return t("wf.event.legacy");
-      const detail = node.workflow ?? (asText(node.value) || undefined);
+      const { legacy, subtype } = describeEvent(node);
+      if (legacy) return legacy;
+      const detail = eventPayloadSummary(node);
       if (node.event === "page-open") {
-        return [t("wf.event.pageOpen"), detail].filter(Boolean).join(" → ");
+        return [subtype, detail].filter(Boolean).join(" → ");
       }
       if (node.event === "custom") {
         return [node.name, detail].filter(Boolean).join(" → ");

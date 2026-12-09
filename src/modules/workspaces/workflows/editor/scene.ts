@@ -2,9 +2,11 @@ import type { WorkflowEdge, WorkflowPort } from "../document/graph";
 import { inputName } from "../nodes/inputs";
 import { nodeLibrary } from "../nodes/library";
 import { nodeSummary } from "../nodes/summary";
+import type { WorkflowNode } from "../nodes/types";
 import { t } from "../../../../core/i18n";
 
 import type { Draft, Point } from "./document";
+import { eventHeader } from "./events";
 import type { Renderer } from "./native";
 
 type Pin = {
@@ -16,6 +18,15 @@ type Selection = { node: string } | { wire: Wire };
 
 export function flowKey(edge: WorkflowEdge) { return edge.from + ":" + edge.port + ":" + edge.to; }
 const pinKey = (pin: Pin) => pin.node + ":" + pin.key;
+
+function nodeHeader(node: WorkflowNode) {
+  if (node.type === "event") return eventHeader(node);
+  const { title } = nodeLibrary[node.type];
+  const label = node.label?.replace(/\s+/g, " ").trim();
+  const summary = nodeSummary(node);
+  const detail = label && label !== title ? [title, summary].filter(Boolean).join(" · ") : summary;
+  return { title: label || title, detail, annotation: "", appearance: node.type };
+}
 
 function describe(draft: Draft) {
   const pins: Pin[] = [];
@@ -106,12 +117,9 @@ export function createScene(renderer: Renderer) {
       pins = new Map(current.pins.map((pin) => [pinId(pin), pin]));
       renderer.send("clear_graph");
       for (const [key, card] of draft.cards) {
-        const { type } = card.node;
-        const { title } = nodeLibrary[type];
-        const label = card.node.label?.replace(/\s+/g, " ").trim();
-        const summary = nodeSummary(card.node)?.replace(/\s+/g, " ").replace(/ → /g, " > ").trim();
-        const detail = label && label !== title ? [title, summary].filter(Boolean).join(" · ") : summary;
-        renderer.send("node", nodeId(key), label || title, detail ?? "", type, card.position.x, card.position.y);
+        const { title, detail, annotation, appearance } = nodeHeader(card.node);
+        const line = detail?.replace(/\s+/g, " ").replace(/ → /g, " > ").trim() ?? "";
+        renderer.send("node", nodeId(key), title, line, annotation, appearance, card.position.x, card.position.y);
       }
       for (const [key, pin] of pins) {
         renderer.send("pin", nodeId(pin.node), key, pin.kind, Number(pin.direction === "input"), pin.row, pin.label);

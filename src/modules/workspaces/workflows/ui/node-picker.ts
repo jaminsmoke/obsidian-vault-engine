@@ -2,6 +2,7 @@ import { Notice } from "obsidian";
 import { t } from "../../../../core/i18n";
 import { errorMessage } from "../../../../core/runtime/errors";
 import type ComposioToolsPlugin from "../../../../main";
+import { eventKindList, eventKinds } from "../nodes/event-presentation";
 import { nodeFamilies, nodeLibrary, type NodeDefinition } from "../nodes/library";
 import { isWorkflowReadTool } from "../nodes/read-tools";
 import type { EventKind } from "../nodes/types";
@@ -28,11 +29,10 @@ export function pickWorkflowNode(plugin: ComposioToolsPlugin, pick: (choice: Nod
 async function pickSettings(plugin: ComposioToolsPlugin, definition: NodeDefinition, pick: (choice: NodeChoice) => void) {
   switch (definition.type) {
     case "event":
-      new WorkflowPicker(plugin.app, t("wf.pickEvent"), [
-        { value: "manual" as const, title: t("wf.event.manual"), detail: t("wf.event.manualHelp"), icon: "zap" },
-        { value: "page-open" as const, title: t("wf.event.pageOpen"), detail: t("wf.event.pageOpenHelp"), icon: "file-clock" },
-        { value: "custom" as const, title: t("wf.event.custom"), detail: t("wf.event.customHelp"), icon: "radio" },
-      ], (event) => pick({ definition, event })).open();
+      new WorkflowPicker(plugin.app, t("wf.pickEvent"), eventKindList.map((value) => {
+        const { title, help, icon } = eventKinds[value];
+        return { value, title, detail: help, icon };
+      }), (event) => pick({ definition, event })).open();
       break;
     case "tool": {
       let tools = plugin.tools.filter(isWorkflowReadTool);

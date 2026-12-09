@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.7.12
+
+- **Disparadores en el grafo (P109).** La cabecera distingue los eventos manuales, al abrir una página y personalizados, y los inicios en formato legado. El selector de ejecución muestra el subtipo junto al título y añade el identificador cuando coinciden dos títulos del mismo subtipo.
+
 ## 0.7.11
 
 - **Cabeceras por tipo de nodo (P108).** Los diez tipos del editor de workflows tienen una cabecera a todo el ancho, con color e icono propios y un degradado adaptado al tema. Los títulos personalizados conservan una indicación del tipo. Los títulos y resúmenes largos se recortan según el espacio disponible y se pueden consultar completos al pasar el puntero.

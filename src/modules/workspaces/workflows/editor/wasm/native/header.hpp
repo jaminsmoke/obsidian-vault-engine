@@ -5,5 +5,5 @@
 struct HeaderStyle;
 struct Node;
 
-const HeaderStyle& headerStyle(std::string_view type);
+const HeaderStyle& headerStyle(std::string_view key);
 void drawHeader(const Node& node, float contentWidth);

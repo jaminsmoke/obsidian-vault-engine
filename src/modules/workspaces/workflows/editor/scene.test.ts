@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test";
+import { t } from "../../../../core/i18n";
 import { connectFlow, inspect, type Draft } from "./document";
 import type { Renderer } from "./native";
 import { createScene } from "./scene";
@@ -45,15 +46,21 @@ test("la línea de lista conserva la conexión de ejecución que la origina", ()
 test("la cabecera conserva el tipo y el resumen cuando el nodo tiene título propio", () => {
   const draft = inspect({ nodes: [
     card("e", { type: "event", event: "manual", id: "inicio" }),
+    card("p", { type: "event", event: "page-open", id: "pagina", label: "Actualizar" }),
+    card("c", { type: "event", event: "custom", id: "senal", name: "repos.refresh", label: "Actualizar" }),
+    card("s", { type: "start", id: "legado", label: "Actualizar" }),
     card("t", { type: "tool", id: "consulta", label: "Repositorios", tool: "EXAMPLE_LIST" }),
   ], edges: [] }, parse);
   const { sends } = surface(draft);
   const headers = sends.filter(([command]) => command === "node");
   expect(headers).toEqual([
-    ["node", expect.any(Number), expect.any(String), "", "event", 0, 0],
-    ["node", expect.any(Number), "Repositorios", expect.stringContaining("EXAMPLE_LIST"), "tool", 0, 0],
+    ["node", expect.any(Number), t("wf.event.manual"), "", "", "zap", 0, 0],
+    ["node", expect.any(Number), "Actualizar", t("wf.event.pageOpen"), "", "file-clock", 0, 0],
+    ["node", expect.any(Number), "Actualizar", t("wf.event.custom"), "repos.refresh", "radio", 0, 0],
+    ["node", expect.any(Number), "Actualizar", t("wf.event.manual"), t("wf.event.legacy"), "history", 0, 0],
+    ["node", expect.any(Number), "Repositorios", expect.stringContaining("EXAMPLE_LIST"), "", "tool", 0, 0],
   ]);
-  expect(headers[1]?.[3]).toMatch(/.+ · EXAMPLE_LIST/);
+  expect(headers[4]?.[3]).toMatch(/.+ · EXAMPLE_LIST/);
 });
 
 test("el vínculo numérico no se confunde con una conexión de ejecución", () => {

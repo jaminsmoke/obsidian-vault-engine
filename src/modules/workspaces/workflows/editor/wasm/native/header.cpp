@@ -2,18 +2,37 @@
 #include "graph.hpp"
 #include <imgui_internal.h>
 #include <imgui_node_editor.h>
+#include <algorithm>
 #include <initializer_list>
 
 struct HeaderStyle {
-    std::string_view type;
+    std::string_view key;
     unsigned accent;
     std::initializer_list<std::initializer_list<ImVec2>> strokes;
 };
 
 namespace {
+constexpr unsigned kEventAccent = 0xe8757b;
+constexpr float kLineGap = 4.0f;
+
+struct HeaderLine {
+    const std::string& value;
+    float size;
+    ImU32 color;
+};
+
 // Line icons pair with the color of each type. Points use a common 16 × 16 grid.
 const HeaderStyle styles[] = {
-    {"event",     0xe8757b, {{{9, 1}, {3, 9}, {7, 9}, {6, 15}, {13, 7}, {9, 7}, {9, 1}}}},
+    {"zap", kEventAccent, {{{9, 1}, {3, 9}, {7, 9}, {6, 15}, {13, 7}, {9, 7}, {9, 1}}}},
+    {"file-clock", kEventAccent, {{{6, 13}, {3, 13}, {3, 2}, {9, 2}, {12, 5}, {12, 6}},
+                                 {{9, 2}, {9, 5}, {12, 5}},
+                                 {{11, 7}, {14, 8}, {15, 11}, {14, 14}, {11, 15}, {8, 14}, {7, 11}, {8, 8}, {11, 7}},
+                                 {{11, 9}, {11, 11}, {13, 11}}}},
+    {"radio", kEventAccent, {{{7, 8}, {8, 7}, {9, 8}, {8, 9}, {7, 8}},
+                            {{5, 5}, {4, 8}, {5, 11}}, {{11, 5}, {12, 8}, {11, 11}},
+                            {{3, 3}, {1, 6}, {1, 10}, {3, 13}}, {{13, 3}, {15, 6}, {15, 10}, {13, 13}}}},
+    {"history", kEventAccent, {{{2, 6}, {4, 3}, {8, 2}, {12, 3}, {14, 6}, {14, 10}, {12, 13},
+                                {8, 14}, {4, 13}, {2, 10}}, {{2, 2}, {2, 6}, {6, 6}}, {{8, 5}, {8, 8}, {11, 10}}}},
     {"tool",      0x4ab3d2, {{{5, 2}, {5, 6}}, {{11, 2}, {11, 6}},
                             {{3, 6}, {13, 6}, {13, 8}, {11, 11}, {5, 11}, {3, 8}, {3, 6}}, {{8, 11}, {8, 15}}}},
     {"dataview",  0x8497e8, {{{3, 4}, {5, 2}, {11, 2}, {13, 4}, {11, 6}, {5, 6}, {3, 4}, {3, 12},
@@ -79,9 +98,9 @@ void showFullText(const std::string& value) {
 }
 }
 
-const HeaderStyle& headerStyle(std::string_view type) {
+const HeaderStyle& headerStyle(std::string_view key) {
     for (const HeaderStyle& style : styles) {
-        if (style.type == type) return style;
+        if (style.key == key) return style;
     }
     static const HeaderStyle fallback = {"", 0x98a4b5, {{{4, 4}, {12, 4}, {12, 12}, {4, 12}, {4, 4}}}};
     return fallback;
@@ -92,8 +111,17 @@ void drawHeader(const Node& node, float contentWidth) {
     const ImVec4 padding = ax::NodeEditor::GetStyle().NodePadding;
     const ImVec2 origin = ImGui::GetCursorScreenPos();
     const float fontSize = ImGui::GetFontSize();
-    const bool hasDetail = !node.detail.empty();
-    const float height = hasDetail ? fontSize * 2.0f + 20.0f : fontSize + 23.0f;
+    const ImU32 secondary = ImColor(ImLerp(gTheme.text, gTheme.muted, 0.38f));
+    const HeaderLine lines[] = {
+        {node.title, fontSize + 1.0f, ImColor(gTheme.text)},
+        {node.detail, fontSize, secondary},
+        {node.annotation, fontSize, secondary},
+    };
+    float textHeight = 0.0f;
+    for (const HeaderLine& line : lines) {
+        if (!line.value.empty()) textHeight += line.size + (textHeight > 0.0f ? kLineGap : 0.0f);
+    }
+    const float height = std::max(fontSize + 23.0f, textHeight + 16.0f);
     const ImVec2 top(origin.x - padding.x + 1.0f, origin.y - padding.y + 1.0f);
     const ImVec2 bottom(origin.x + contentWidth + padding.z - 1.0f, top.y + height);
     ImGui::Dummy(ImVec2(contentWidth, bottom.y - origin.y));
@@ -116,16 +144,18 @@ void drawHeader(const Node& node, float contentWidth) {
     ink->AddRectFilled(ImVec2(icon.x - 12, icon.y - 12), ImVec2(icon.x + 12, icon.y + 12), chip, 5.0f);
     drawIcon(ink, *node.header, icon, glyph);
 
-    const float titleSize = fontSize + 1.0f;
     const float textX = origin.x + 33.0f;
     const float textWidth = contentWidth - 33.0f;
-    const float firstY = mid - (hasDetail ? (titleSize + fontSize + 4.0f) * 0.5f : titleSize * 0.5f);
-    const float secondY = firstY + titleSize + 4.0f;
-    const ImU32 detail = ImColor(ImLerp(gTheme.text, gTheme.muted, 0.38f));
-    const bool titleClipped = drawText(ink, ImVec2(textX, firstY), titleSize, textWidth, ImColor(gTheme.text), node.title);
-    const bool detailClipped = hasDetail && drawText(ink, ImVec2(textX, secondY), fontSize, textWidth, detail, node.detail);
-    if (ImGui::IsItemHovered() && ImGui::GetMousePos().x >= textX) {
-        if (ImGui::GetMousePos().y < secondY && titleClipped) showFullText(node.title);
-        else if (ImGui::GetMousePos().y >= secondY && detailClipped) showFullText(node.detail);
+    const ImVec2 mouse = ImGui::GetMousePos();
+    const bool hoverText = ImGui::IsItemHovered() && mouse.x >= textX;
+    float y = mid - textHeight * 0.5f;
+    for (const HeaderLine& line : lines) {
+        if (line.value.empty()) continue;
+        const bool clipped = drawText(ink, ImVec2(textX, y), line.size, textWidth, line.color, line.value);
+        const float nextY = y + line.size + kLineGap;
+        if (clipped && hoverText && mouse.y >= y - kLineGap * 0.5f && mouse.y < nextY - kLineGap * 0.5f) {
+            showFullText(line.value);
+        }
+        y = nextY;
     }
 }

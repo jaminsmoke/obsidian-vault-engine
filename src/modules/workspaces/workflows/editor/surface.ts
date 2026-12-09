@@ -13,6 +13,7 @@ import { WorkflowParamsModal } from "../ui/params-modal";
 import { controls } from "./controls";
 import { addNode, bindNumber, connectFlow, deleteNode, disconnectFlow, editNode, inspect, move, patchNode,
   read, serialize, unbindNumber, type Draft, type Point } from "./document";
+import { eventRunOptions } from "./events";
 import { history } from "./history";
 import { createInspector } from "./inspector";
 import { createRenderer } from "./native";
@@ -54,6 +55,7 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
   result.className = "composio-workflow-editor-result";
   result.hidden = true;
   const events = ui.element("select");
+  events.onchange = showEventLabel;
   const add = ui.button(t("wf.cmdAddNode"), () => addAt(center()));
   const undo = ui.button(t("wf.editor.undo"), () => restore(false));
   const redo = ui.button(t("wf.editor.redo"), () => restore(true));
@@ -134,14 +136,18 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
   function refresh() {
     const draft = log.value;
     inspector.panel.hidden = !details && result.hidden;
-    ui.options(events, [...draft.cards].flatMap(([id, card]) =>
-      card.node.type === "event" ? [[id, card.node.label ?? id] as [string, string]] : []));
+    ui.options(events, eventRunOptions([...draft.graph.nodes.values()].filter((node) => node.type === "event")));
+    showEventLabel();
     for (const control of [add, fit, events]) control.disabled = busy;
     undo.disabled = busy || !log.canUndo;
     redo.disabled = busy || !log.canRedo;
     run.disabled = busy || !events.value;
     canvas.inert = busy;
     inspector.render(draft, picked, scene.pins(), busy);
+  }
+
+  function showEventLabel() {
+    events.title = events.selectedOptions[0]?.textContent ?? "";
   }
 
   function sync() {

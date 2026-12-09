@@ -632,7 +632,7 @@ export const es: Record<MessageKey, string> = {
   "wf.event.manualHelp": "Botón de ejecución en la tarjeta.",
   "wf.event.pageOpen": "Al abrir la página",
   "wf.event.pageOpenHelp": "Se ejecuta una vez al abrir la work page que lo referencia.",
-  "wf.event.custom": "Custom",
+  "wf.event.custom": "Personalizado",
   "wf.event.customHelp": "Se lanza por nombre desde comando o API.",
   "wf.customEvent.pick": "Elige un evento custom…",
   "wf.customEvent.none": "No hay eventos custom registrados.",

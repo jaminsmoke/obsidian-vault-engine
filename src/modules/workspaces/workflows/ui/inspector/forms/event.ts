@@ -1,6 +1,7 @@
 import { parseYaml } from "obsidian";
 import { asText } from "../../../../../../core/data";
 import { t } from "../../../../../../core/i18n";
+import { eventKindList, eventKinds } from "../../../nodes/event-presentation";
 import { parseInputs } from "../../../nodes/inputs";
 import { parseWorkflowNode } from "../../../nodes/parse";
 import type { EventNode, WorkflowInput } from "../../../nodes/types";
@@ -16,11 +17,8 @@ type VarRow = {
 export function renderEventForm(parent: HTMLElement, node: EventNode, save: SaveNode) {
   const form = parent.createDiv({ cls: "composio-workflow-inspector-form" });
   const event = formRow(form, "event").row.createEl("select");
-  const kinds = [
-    ["manual", t("wf.event.manual")], ["page-open", t("wf.event.pageOpen")], ["custom", t("wf.event.custom")],
-  ];
-  for (const [value, text] of kinds) {
-    event.createEl("option", { value, text }).selected = node.event === value;
+  for (const value of eventKindList) {
+    event.createEl("option", { value, text: eventKinds[value].title }).selected = node.event === value;
   }
   const name = formRow(form, "name").row.createEl("input", { type: "text", placeholder: "mi-evento" });
   name.value = node.name ?? "";

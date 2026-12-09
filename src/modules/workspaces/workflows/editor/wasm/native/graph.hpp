@@ -18,6 +18,7 @@ struct Node {
     int id;
     std::string title;
     std::string detail;
+    std::string annotation;
     const HeaderStyle* header;
     std::string status;
     ImVec2 position;

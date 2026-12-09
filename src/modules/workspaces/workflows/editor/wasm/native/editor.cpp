@@ -65,8 +65,8 @@ EMSCRIPTEN_KEEPALIVE int lab_init(const char* canvasSelector) {
 }
 
 EMSCRIPTEN_KEEPALIVE void lab_node(
-    int id, const char* title, const char* detail, const char* type, float x, float y) {
-    nodes.push_back({id, title, detail, &headerStyle(type), "", ImVec2(x, y), 0, {}});
+    int id, const char* title, const char* detail, const char* annotation, const char* appearance, float x, float y) {
+    nodes.push_back({id, title, detail, annotation, &headerStyle(appearance), "", ImVec2(x, y), 0, {}});
     ed::SetNodePosition(id, ImVec2(x, y));
 }
 
