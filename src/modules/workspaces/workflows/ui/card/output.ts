@@ -96,7 +96,7 @@ export class WorkflowOutput {
         const first = rows[0];
         const inferred = isRecord(first) ? Object.keys(first).slice(0, 6).map((path) => ({ path })) : [];
         const columns = node.columns.length ? node.columns : inferred.length ? inferred : [{ label: t("wf.out.valueCol"), path: "" }];
-        appendDataTable(container, subset, columns, node.link);
+        appendDataTable(container, subset, columns, node.link, t("wf.out.showFullValue"));
         container.scrollTop = 0;
       } else {
         for (const row of subset) {
