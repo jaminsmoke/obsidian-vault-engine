@@ -1,5 +1,5 @@
 ---
-estado: En curso
+estado: Hecho
 prioridad: Media
 area: Workflows
 categoria: UX/UI
@@ -7,6 +7,7 @@ tipo: Mejora
 esfuerzo: M
 orden: 620
 creado: 2026-12-09
+cerrado: 2026-12-09
 depende_de:
   - "[[Parametrizar workflows desde las notas]]"
   - "[[Eventos custom y comando de disparo]]"
@@ -36,20 +37,20 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Se puede corregir el mínimo inválido desde la tarjeta y ejecutar sin editar el archivo. El campo explica el rango válido.
-> - [ ] Se respetan texto, número, booleano, opciones y valores predeterminados. Un workflow sin entradas conserva el botón directo.
-> - [ ] Una elección manual solo modifica esa ejecución. La apertura automática conserva sus parámetros y las reglas de publicación de Bases.
+> - [x] Se puede corregir el mínimo inválido desde la tarjeta y ejecutar sin editar el archivo. El campo explica el rango válido.
+> - [x] Se respetan texto, número, booleano, opciones y valores predeterminados. Un workflow sin entradas conserva el botón directo.
+> - [x] Una elección manual solo modifica esa ejecución. La apertura automática conserva sus parámetros y las reglas de publicación de Bases.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [ ] Extraer el editor de parámetros reutilizable y conectarlo a las tarjetas de work page.
-> - [ ] Probar entradas válidas, ausentes y fuera de rango y comprobar que el archivo queda intacto.
+> - [x] Extraer el editor de parámetros reutilizable y conectarlo a las tarjetas de work page.
+> - [x] Probar entradas válidas, ausentes y fuera de rango y comprobar que el archivo queda intacto.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Repetir el caso en Obsidian y conservar una captura o medida comparable.
+> - [x] Modal con entradas de texto, número, booleano y opciones, valores predeterminados y rango; la ejecución manual no alteró el archivo ni los parámetros automáticos.
 
 ## Documentación / Enlaces
 
@@ -58,5 +59,5 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Implementación
-> Las work pages y los eventos custom comparten el formulario de parámetros. Los errores se anuncian junto al campo. La ejecución manual muestra su resultado sin editar el archivo ni cambiar las entradas del disparo automático.
+> [!example]- Implementación en 0.6.12
+> Las work pages y los eventos custom comparten el formulario de parámetros. Los errores se anuncian junto al campo. La ejecución manual muestra su resultado sin editar el archivo ni cambiar las entradas del disparo automático. El modal mostró texto, número con rango 1–10, booleano y opciones, todos con etiqueta y valores predeterminados. En la work page de cobertura, ejecutar con limite 5 dio 5 resultados y al reabrir el formulario volvió a 50; el archivo no cambió. Los workflows sin entradas conservaron el botón directo. 668 pruebas, build y lint en verde.

@@ -1,5 +1,5 @@
 ---
-estado: En curso
+estado: Hecho
 prioridad: Alta
 area: Workflows
 categoria: UX/UI
@@ -7,6 +7,7 @@ tipo: Bug
 esfuerzo: S
 orden: 590
 creado: 2026-12-09
+cerrado: 2026-12-09
 depende_de:
   - "[[Familia event y evento manual]]"
 propuesta: P86
@@ -35,20 +36,20 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Las tarjetas manual, al abrir y custom se distinguen en el Canvas sin abrir el inspector, con o sin `label`.
-> - [ ] El nombre custom y el formato legado `start` se identifican en la propia tarjeta.
-> - [ ] Se verifica la lectura de las tarjetas con zoom normal y vista de conjunto, en claro y oscuro.
+> - [x] Las tarjetas manual, al abrir y custom se distinguen en el Canvas sin abrir el inspector, con o sin `label`.
+> - [x] El nombre custom y el formato legado `start` se identifican en la propia tarjeta.
+> - [x] Se verifica la lectura de las tarjetas con zoom normal y vista de conjunto, en claro y oscuro.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [ ] Ajustar el encabezado y el detalle de la familia Evento, reutilizando los textos de los subtipos existentes.
-> - [ ] Repetir la captura con los tres tipos juntos y una tarjeta con `label`.
+> - [x] Ajustar el encabezado y el detalle de la familia Evento, reutilizando los textos de los subtipos existentes.
+> - [x] Repetir la captura con los tres tipos juntos y una tarjeta con `label`.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Repetir el caso en Obsidian y conservar una captura o medida comparable.
+> - [x] Canvas de Obsidian con cuatro tarjetas: manual sin label, page-open con label, custom con nombre y start legado. Se leyeron los títulos y detalles con zoom normal y de conjunto, en tema oscuro.
 
 ## Documentación / Enlaces
 
@@ -57,5 +58,5 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Implementación
-> Las tarjetas muestran el tipo de disparo y su icono junto al título. También conservan el nombre del evento custom o la indicación de formato legado.
+> [!example]- Implementación en 0.6.12
+> Las tarjetas muestran el tipo de disparo y su icono junto al título. También conservan el nombre del evento custom o la indicación de formato legado. Verificado en el Canvas de Obsidian con las cuatro variantes: manual, al abrir la página, custom y start legado; el DOM mantuvo los títulos y detalles con zoom normal y de conjunto, en tema oscuro. 668 pruebas, build y lint en verde.

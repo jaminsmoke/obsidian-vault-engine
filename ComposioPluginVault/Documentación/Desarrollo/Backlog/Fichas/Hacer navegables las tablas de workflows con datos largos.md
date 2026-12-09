@@ -1,5 +1,5 @@
 ---
-estado: En curso
+estado: Hecho
 prioridad: Alta
 area: Workflows
 categoria: UX/UI
@@ -7,6 +7,7 @@ tipo: Bug
 esfuerzo: M
 orden: 595
 creado: 2026-12-09
+cerrado: 2026-12-09
 depende_de: []
 propuesta: P87
 origen: Revisión visual en Obsidian 0.6.11
@@ -34,20 +35,20 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Con 28 registros de cinco columnas y una referencia larga, la tabla sigue siendo legible en un panel de unos 550 px. El valor íntegro se puede consultar.
-> - [ ] El recuento y el paginador se pueden alcanzar y utilizar con teclado. Al cambiar de página el foco queda en un control equivalente, también en la última página.
-> - [ ] Se comprueba el mismo comportamiento en una work page y en un `print` con tabla.
+> - [x] Con 28 registros de cinco columnas y una referencia larga, la tabla sigue siendo legible en un panel de unos 550 px. El valor íntegro se puede consultar.
+> - [x] El recuento y el paginador se pueden alcanzar y utilizar con teclado. Al cambiar de página el foco queda en un control equivalente, también en la última página.
+> - [x] Se comprueba el mismo comportamiento en una work page y en un `print` con tabla.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [ ] Revisar el ancho de columnas y el contenedor de resultados por separado de la navegación.
-> - [ ] Repetir el caso de tres páginas en ancho normal y compacto.
+> - [x] Revisar el ancho de columnas y el contenedor de resultados por separado de la navegación.
+> - [x] Repetir el caso de tres páginas en ancho normal y compacto.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Repetir el caso en Obsidian y conservar una captura o medida comparable.
+> - [x] Work page de 550 px con 28 filas y rutas de hasta 212 caracteres: tres páginas, scroll propio, encabezado sticky y foco conservado al paginar. Veinte valores largos plegados con el texto íntegro disponible.
 
 ## Documentación / Enlaces
 
@@ -56,5 +57,5 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Implementación
-> La tabla conserva el contenido íntegro con desplazamiento propio, encabezados fijos y columnas que dejan espacio a los datos. El paginador actualiza únicamente el resultado y conserva el foco.
+> [!example]- Implementación en 0.6.12
+> La tabla conserva el contenido íntegro con desplazamiento propio, encabezados fijos y columnas que dejan espacio a los datos. El paginador actualiza únicamente el resultado y conserva el foco. Verificado en una work page de 550 px con 28 filas, cinco columnas y rutas de hasta 212 caracteres: tres páginas de diez, contenedor de 538×372 px con desplazamiento propio, encabezado sticky y filas de 40 px. Los 20 valores de más de 100 caracteres se pliegan a 72 caracteres y el texto íntegro queda en un details. Al paginar, el foco pasa a Anterior en la última página. 668 pruebas, build y lint en verde.

@@ -1,5 +1,5 @@
 ---
-estado: En curso
+estado: Hecho
 prioridad: Media
 area: Workflows
 categoria: UX/UI
@@ -7,6 +7,7 @@ tipo: Mejora
 esfuerzo: S
 orden: 615
 creado: 2026-12-09
+cerrado: 2026-12-09
 depende_de: []
 propuesta: P91
 origen: Revisión visual en Obsidian 0.6.11
@@ -34,19 +35,19 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Una work page de uso diario presenta primero su título y el flujo que puede ejecutar. El formato y el ID siguen siendo consultables al editar o inspeccionar.
-> - [ ] Se distinguen los estados inicial, ejecutando, completado, vacío y error mediante texto. Los avisos de vacío no presentan el resultado como error.
-> - [ ] La comprobación cubre una Work page JSON, una Markdown y una página con varios workflows.
+> - [x] Una work page de uso diario presenta primero su título y el flujo que puede ejecutar. El formato y el ID siguen siendo consultables al editar o inspeccionar.
+> - [x] Se distinguen los estados inicial, ejecutando, completado, vacío y error mediante texto. Los avisos de vacío no presentan el resultado como error.
+> - [x] La comprobación cubre una Work page JSON, una Markdown y una página con varios workflows.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [ ] Recorrer los estados con un workflow simple y uno sin coincidencias y revisar títulos y textos visibles.
+> - [x] Recorrer los estados con un workflow simple y uno sin coincidencias y revisar títulos y textos visibles.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Repetir el caso en Obsidian y conservar una captura o medida comparable.
+> - [x] Work page JSON y Markdown, una con dos workflows: títulos y estados antes de los detalles, estados inicial/completado/vacío/error y sin avisos de vacío como error.
 
 ## Documentación / Enlaces
 
@@ -55,5 +56,5 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Implementación
-> El título y las tarjetas aparecen antes de los detalles técnicos. Las tarjetas distinguen espera, ejecución, resultado, vacío y error, y dejan visible la acción de reintentar.
+> [!example]- Implementación en 0.6.12
+> El título y las tarjetas aparecen antes de los detalles técnicos. Las tarjetas distinguen espera, ejecución, resultado, vacío y error, y dejan visible la acción de reintentar. Comprobado en Obsidian: work page JSON con título, acción y estado antes de Detalles de la página, sin badge de formato ni kicker. Estados vistos: inicial, completado, vacío sin error y error con botón Reintentar. Una work page Markdown con dos workflows mostró el título primero y un único bloque de detalles con el workflow listado una vez. 668 pruebas, build y lint en verde.

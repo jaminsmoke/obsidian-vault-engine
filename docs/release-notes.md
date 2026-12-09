@@ -2,6 +2,13 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.6.12
+
+- **Canvas y resultados (P86, P87).** Las tarjetas distinguen los disparadores manuales, de apertura y personalizados. Las tablas tienen desplazamiento propio, encabezados fijos y paginación que conserva el foco del teclado.
+- **Formularios e inspector (P88, P89).** Las etiquetas y los errores se asocian a sus campos. El editor de Dataview aprovecha el ancho lateral y evita repetir los valores editables.
+- **Conexiones (P90).** El catálogo de cada app se carga en la vista al expandirla, admite búsqueda por nombre o identificador y muestra las herramientas por tandas.
+- **Work pages (P91, P92).** El título, las acciones y los resultados aparecen antes de los detalles del archivo. Los workflows con entradas permiten corregir sus parámetros al ejecutarlos manualmente.
+
 ## 0.6.11
 
 - **Detección de secretos (P85).** CI y la publicación revisan los archivos versionados con Gitleaks, redactan los valores detectados y bloquean la inclusión de datos locales de Obsidian y resultados de workflows.

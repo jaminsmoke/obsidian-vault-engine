@@ -1,5 +1,5 @@
 ---
-estado: En curso
+estado: Hecho
 prioridad: Media
 area: Panel
 categoria: UX/UI
@@ -7,6 +7,7 @@ tipo: Mejora
 esfuerzo: M
 orden: 610
 creado: 2026-12-09
+cerrado: 2026-12-09
 depende_de:
   - "[[Vista lateral solo Conexiones]]"
 propuesta: P90
@@ -35,20 +36,20 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Se distingue si una app está expandida y se puede plegar con clic y teclado. Los botones de cuenta mantienen sus acciones.
-> - [ ] En una app de 1.000 o más tools se encuentra una herramienta por nombre o slug sin recorrer el listado completo.
-> - [ ] Los paneles cerrados no montan todas las filas; los filtros de apps y el indicador de herramientas documentadas se mantienen.
+> - [x] Se distingue si una app está expandida y se puede plegar con clic y teclado. Los botones de cuenta mantienen sus acciones.
+> - [x] En una app de 1.000 o más tools se encuentra una herramienta por nombre o slug sin recorrer el listado completo.
+> - [x] Los paneles cerrados no montan todas las filas; los filtros de apps y el indicador de herramientas documentadas se mantienen.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [ ] Separar la búsqueda de apps de la búsqueda interna de herramientas y comprobar el comportamiento con GitHub.
-> - [ ] Medir filas montadas antes y después de abrir la conexión.
+> - [x] Separar la búsqueda de apps de la búsqueda interna de herramientas y comprobar el comportamiento con GitHub.
+> - [x] Medir filas montadas antes y después de abrir la conexión.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Repetir el caso en Obsidian y conservar una captura o medida comparable.
+> - [x] Panel de 346 px con GitHub: 0 filas montadas cerrado, 40 al abrir, búsqueda interna por nombre o slug y botones de cuenta intactos.
 
 ## Documentación / Enlaces
 
@@ -57,5 +58,5 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Implementación
-> Cada app tiene un control de expansión independiente de las cuentas. El listado se monta al abrir, permite buscar por nombre o slug y presenta 40 resultados por tanda.
+> [!example]- Implementación en 0.6.12
+> Cada app tiene un control de expansión independiente de las cuentas. El listado se monta al abrir, permite buscar por nombre o slug y presenta 40 resultados por tanda. Con GitHub (1.332 tools) en el panel de 346 px: 0 filas montadas con la app cerrada y 40 al abrirla, con el texto Mostrando 40 de 1332. El botón expone aria-expanded, el buscador interno se anuncia como Buscar herramientas de GitHub y filtrar por pull redujo a 63 coincidencias. Los botones de cuenta siguen visibles. 668 pruebas, build y lint en verde.
