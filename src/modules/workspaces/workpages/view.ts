@@ -8,7 +8,7 @@ import {
 import { t } from "../../../core/i18n";
 import { errorMessage } from "../../../core/runtime/errors";
 import type ComposioToolsPlugin from "../../../main";
-import { WorkflowCard } from "../workflows/ui/card";
+import { WorkflowCard } from "../workflows/ui/card/card";
 import {
   detectWorkpageKind,
   parseWorkpageDocument,

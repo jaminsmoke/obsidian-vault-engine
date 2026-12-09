@@ -17,7 +17,7 @@ aliases:
 
 ### SourceSide
 
-- El test de `src/core/runtime/disk-cache.ts` es `src/core/runtime/disk-cache.test.ts`.
+- El test de `src/core/runtime/cache/disk-cache.ts` es `src/core/runtime/cache/disk-cache.test.ts`.
 - El test de `src/modules/workspaces/workflows/engine/run.ts` es `src/modules/workspaces/workflows/engine/run.test.ts`.
 - Mismo nombre, misma carpeta, extensión `.test.ts`.
 - El test importa el módulo que representa de forma directa (`./disk-cache`, `./run`), no un barrel ni una ruta centralizada.

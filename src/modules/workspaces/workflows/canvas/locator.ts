@@ -3,8 +3,8 @@ import { isRecord } from "../../../../core/data/guards";
 import { t } from "../../../../core/i18n";
 import { isInvalidWorkflowGraphError, isWorkflowSourceExtension, parseWorkflowDocument } from "./format";
 import { workflowSource } from "./graph";
-import { WORKSPACES_ROOT, workspaceFolderForFile } from "../../packages/format";
-import { workspaceCheck } from "../../packages/package";
+import { WORKSPACES_ROOT, workspaceFolderForFile } from "../../packages/manifest/format";
+import { workspaceCheck } from "../../packages/manifest/package";
 
 export type WorkflowTarget = { path: string; start: string };
 export type WorkflowEntry = WorkflowTarget & { workflow: string };

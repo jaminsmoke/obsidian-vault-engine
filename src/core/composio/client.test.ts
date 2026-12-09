@@ -6,7 +6,7 @@ import type { App, RequestUrlParam } from "obsidian";
 import type { ComposioSettings, ComposioTool } from "./client";
 import { withLocale } from "../i18n";
 import { buildCatalogIndex, isVerified, lookupEntry } from "./catalog";
-import { buildBlockSnippet } from "./snippet";
+import { buildBlockSnippet } from "./tools/snippet";
 
 const requestUrl = mock(async (_request: RequestUrlParam) => ({ status: 200, json: {} }));
 void mock.module("obsidian", () => ({ requestUrl }));

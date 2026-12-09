@@ -1,8 +1,8 @@
 import type { ComposioExecutionResult, ComposioTool } from "../../../../core/composio/client";
 import { t } from "../../../../core/i18n";
-import { chartSeries, formatScalar } from "../helpers";
-import { executionErrorMessage, isExecutionFailed } from "../types";
-import type { BaseComposioFrame } from "../base";
+import { chartSeries, formatScalar } from "../shared/helpers";
+import { executionErrorMessage, isExecutionFailed } from "../shared/types";
+import type { BaseComposioFrame } from "../base/base";
 
 export type ChartPointLike = { label: string; value: number };
 

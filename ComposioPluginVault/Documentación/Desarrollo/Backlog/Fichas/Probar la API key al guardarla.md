@@ -95,7 +95,7 @@ cssclasses:
 > `checkKeyShape` rechaza vacío, espacios internos y claves demasiado cortas, y avisa (sin bloquear) si parece una user key o una clave del otro tipo. `explainComposioError` traduce 401, 403, 429, 5xx y fallos de red. Al guardar la Project API key se ejecuta `validateProjectKey()` y el resultado aparece bajo el campo con `is-ok`/`is-error`; se borra al volver a editar. Si el fallo es 401 o 403 se restaura la clave anterior; un fallo de red o 5xx conserva la nueva y lo dice.
 >
 > ### Archivos / commits / PR
-> - `src/core/security/key-shape.ts` (nuevo), `src/core/runtime/errors.ts`, `src/ui/settings.ts`.
+> - `src/core/security/keys/key-shape.ts` (nuevo), `src/core/runtime/errors.ts`, `src/ui/settings.ts`.
 > - Tests: `test/key-shape.test.ts` y `test/errors.test.ts` (nuevos).
 > - `Documentación/Panel y uso.md` y `release-notes.md`.
 >

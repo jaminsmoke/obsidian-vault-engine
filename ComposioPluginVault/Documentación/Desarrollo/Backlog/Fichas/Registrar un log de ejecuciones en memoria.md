@@ -74,7 +74,7 @@ cssclasses:
 > [!example]- Cierre 2026-12-08
 >
 > ### Resumen de lo implementado
-> `src/core/composio/execution-log.ts`, registro en `execute`, origen en panel/bloque/inline/workflow, `ExecutionLogModal`, comando y botón en Ajustes.
+> `src/core/composio/execution/execution-log.ts`, registro en `execute`, origen en panel/bloque/inline/workflow, `ExecutionLogModal`, comando y botón en Ajustes.
 >
 > ### Decisiones y desviaciones
 > - Sin nombres de argumentos (como proponía la ficha).

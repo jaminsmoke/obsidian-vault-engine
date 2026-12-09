@@ -101,31 +101,31 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] `core/composio`, `core/data`, `core/security` y `core/runtime` usan las subcarpetas de la fase 1.
-> - [ ] `modules/documents`, `frames` (raíz), `packages` y `workflows/ui` usan las de la fase 2.
-> - [ ] No se crean carpetas de un solo archivo salvo que agrupen un concepto claro.
-> - [ ] Los tests y fixtures siguen junto a su módulo.
-> - [ ] `bun test`, `bun run build` y `bun run lint` pasan.
-> - [ ] Arquitectura, Desarrollo y Cobertura reflejan los niveles nuevos.
-> - [ ] Sin cambios de comportamiento.
+> - [x] `core/composio`, `core/data`, `core/security` y `core/runtime` usan las subcarpetas de la fase 1.
+> - [x] `modules/documents`, `frames` (raíz), `packages` y `workflows/ui` usan las de la fase 2.
+> - [x] No se crean carpetas de un solo archivo salvo que agrupen un concepto claro.
+> - [x] Los tests y fixtures siguen junto a su módulo.
+> - [x] `bun test`, `bun run build` y `bun run lint` pasan.
+> - [x] Arquitectura, Desarrollo y Cobertura reflejan los niveles nuevos.
+> - [x] Sin cambios de comportamiento.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [ ] Fase 1: mover `core/composio`, `core/data`, `core/security` y `core/runtime`.
-> - [ ] Recalcular imports internos y de módulos/UI.
-> - [ ] Fase 2: mover documentos, `frames` raíz, `packages` y `workflows/ui`.
-> - [ ] Recalcular imports y rutas de fixtures.
-> - [ ] Actualizar `Arquitectura.md`, `Desarrollo.md` y `Cobertura actual.md`.
-> - [ ] Verificar tests, build y lint.
+> - [x] Fase 1: mover `core/composio`, `core/data`, `core/security` y `core/runtime`.
+> - [x] Recalcular imports internos y de módulos/UI.
+> - [x] Fase 2: mover documentos, `frames` raíz, `packages` y `workflows/ui`.
+> - [x] Recalcular imports y rutas de fixtures.
+> - [x] Actualizar `Arquitectura.md`, `Desarrollo.md` y `Cobertura actual.md`.
+> - [x] Verificar tests, build y lint.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] `bun test` con los 582 casos actuales.
-> - [ ] Build y lint en verde.
-> - [ ] Sin imports rotos ni carpetas vacías.
-> - [ ] Cobertura y arquitectura actualizadas.
+> - [x] `bun test` con los 582 casos actuales.
+> - [x] Build y lint en verde.
+> - [x] Sin imports rotos ni carpetas vacías.
+> - [x] Cobertura y arquitectura actualizadas.
 > - [ ] Release publicada.
 
 ## Documentación / Enlaces
@@ -138,5 +138,27 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Implementación
-> <!-- Rellenar al terminar. Dejar vacío mientras esté pendiente. -->
+> [!example]- Implementación 2026-12-09 (pendiente de release)
+>
+> ### Resumen
+> 77 archivos movidos y 107 con imports reescritos. Las carpetas planas grandes quedan divididas; las de piezas pares se conservan.
+>
+> ### Fase 1
+> - `core/composio/{execution,tools,settings}/`; `client`, `catalog` y `user-ids` en la raíz.
+> - `core/data/{paths,format}/`; `index`, `guards`, `json` y `collection` en la raíz.
+> - `core/security/{keys,policy}/`.
+> - `core/runtime/{cache,time}/`; errores, vault, release notes y open-external en la raíz.
+>
+> ### Fase 2
+> - `documents/insertion/`; `inline-render` y `load-cache` en la raíz.
+> - `frames/{base,entrypoints,shared}/`; `inline-editor` en la raíz y `form/load/render` intactos.
+> - `packages/{manifest,lifecycle,ui}/`.
+> - `workflows/ui/{card,inspector}/`; `picker` en la raíz.
+>
+> ### Sin mover
+> - `engine/`, `nodes/`, `canvas/`, `frames/render/`, `ui/settings/`, `host/` e `i18n/`: piezas pares o grupos pequeños.
+>
+> ### Resultado
+> - 72 archivos de test, 582 casos, 2 041 expectativas.
+> - 130 módulos; 72 con test hermano, 4 indirectos y 54 con decisión anotada.
+> - `main.js` 451.9 kb; sin cambios funcionales.

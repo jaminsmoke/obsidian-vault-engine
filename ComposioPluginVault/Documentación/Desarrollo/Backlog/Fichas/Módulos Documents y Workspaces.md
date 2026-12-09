@@ -67,11 +67,11 @@ cssclasses:
 > | --- | --- |
 > | `src/workspaces/**` | `src/modules/workspaces/**` |
 > | `src/frames/**` | `src/modules/documents/frames/**` |
-> | `src/ui/document-bar.ts` | `src/modules/documents/document-bar.ts` |
-> | `src/ui/insert-frame-picker.ts` | `src/modules/documents/insert-frame-picker.ts` |
+> | `src/ui/document-bar.ts` | `src/modules/documents/insertion/document-bar.ts` |
+> | `src/ui/insert-frame-picker.ts` | `src/modules/documents/insertion/insert-frame-picker.ts` |
 > | `src/ui/styles/document-bar.css` | `src/modules/documents/styles/document-bar.css` |
-> | `src/lib/insert-frame.ts` | `src/modules/documents/insert-frame.ts` |
-> | `src/lib/document-bar-target.ts` (+ test) | `src/modules/documents/document-bar-target.ts` |
+> | `src/lib/insert-frame.ts` | `src/modules/documents/insertion/insert-frame.ts` |
+> | `src/lib/document-bar-target.ts` (+ test) | `src/modules/documents/insertion/document-bar-target.ts` |
 > | `src/plugin/inline-render.ts` (+ test) | `src/modules/documents/inline-render.ts` |
 >
 > Tests y CSS se mueven con su módulo.

@@ -1,6 +1,6 @@
 import { isRecord } from "./guards";
-import { clamp } from "../runtime/limits";
-import { asText, getByPath, renderTemplate } from "./path";
+import { clamp } from "../runtime/time/limits";
+import { asText, getByPath, renderTemplate } from "./paths/path";
 
 export type CollectionPick = { items: unknown[]; path: string };
 

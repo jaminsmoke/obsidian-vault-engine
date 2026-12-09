@@ -24,7 +24,7 @@ cssclasses:
 >
 > - `src/modules/workspaces/workflows/canvas/graph.ts`
 > - `src/modules/workspaces/workflows/canvas/placement.ts`
-> - `src/modules/workspaces/packages/package.ts`
+> - `src/modules/workspaces/packages/manifest/package.ts`
 >
 > `graph` y `placement` se ejercen de forma indirecta desde los tests de formato, workflow y nodos, pero no tienen un test propio que fije su contrato. `workspace/package` no tiene cobertura directa. El detalle está en [[Documentación/Desarrollo/Arquitectura/Tests/Cobertura actual|Cobertura actual]].
 
@@ -49,7 +49,7 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [x] `src/modules/workspaces/workflows/canvas/graph.test.ts`, `placement.test.ts` y `src/modules/workspaces/packages/package.test.ts` existen.
+> - [x] `src/modules/workspaces/workflows/canvas/graph.test.ts`, `placement.test.ts` y `src/modules/workspaces/packages/manifest/package.test.ts` existen.
 > - [x] Los casos cubren datos inválidos y grafos/carpetas incompletos.
 > - [x] Los fixtures usados viven en `src/modules/workspaces/workflows/fixtures/`, no en una carpeta raíz. → No hicieron falta fixtures nuevos.
 > - [x] [[Documentación/Desarrollo/Arquitectura/Tests/Cobertura actual|Cobertura actual]] refleja la nueva cobertura directa.

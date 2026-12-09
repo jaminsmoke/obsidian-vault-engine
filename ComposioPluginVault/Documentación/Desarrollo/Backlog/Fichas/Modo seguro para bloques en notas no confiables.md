@@ -47,7 +47,7 @@ cssclasses:
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [x] Ajustes y `src/core/security/safe-mode.ts`.
+> - [x] Ajustes y `src/core/security/policy/safe-mode.ts`.
 > - [x] Gates en bloques e inline; imágenes; `confirm: false`.
 > - [x] Tests y docs.
 > - [x] Prueba manual en Obsidian.
@@ -75,7 +75,7 @@ cssclasses:
 > Modo seguro con carpetas de confianza, bloqueo de imágenes externas y `confirm: false` condicionado a Ajustes. Bloques e inline muestran «Cargar» fuera de carpetas confiables.
 >
 > ### Archivos / commits / PR
-> `src/core/security/safe-mode.ts`, `main.ts`, `base.ts`, `values.ts`, `collections.ts`, `settings.ts`, `settings-mapping.ts`, `composio.ts`, estilos, tests, Seguridad, Panel y uso, release-notes.
+> `src/core/security/policy/safe-mode.ts`, `main.ts`, `base.ts`, `values.ts`, `collections.ts`, `settings.ts`, `settings-mapping.ts`, `composio.ts`, estilos, tests, Seguridad, Panel y uso, release-notes.
 >
 > ### Decisiones y desviaciones
 > Nuevos vaults: ON; existentes: OFF. Solo rutas (no etiquetas). Prueba manual: 2 gates (bloque+inline) en nota no confiable; imagen bloqueada hasta permitir host; UI de Ajustes completa.

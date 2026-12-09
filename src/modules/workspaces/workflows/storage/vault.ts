@@ -1,8 +1,8 @@
 import { TFile, TFolder, normalizePath, parseYaml, type App, type Vault } from "obsidian";
 import { t } from "../../../../core/i18n";
 import { ensureLeafFolder } from "../../../../core/runtime/vault-path";
-import { WORKSPACES_ROOT } from "../../packages/format";
-import { isWorkspacePackageFolder } from "../../packages/package";
+import { WORKSPACES_ROOT } from "../../packages/manifest/format";
+import { isWorkspacePackageFolder } from "../../packages/manifest/package";
 import { manifestName, isProjectionManifest, rowFilePattern, type BaseProjection } from "./rows";
 import { publishPrepared } from "./swap";
 

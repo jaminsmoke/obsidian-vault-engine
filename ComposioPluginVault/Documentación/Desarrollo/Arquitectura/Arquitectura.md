@@ -16,22 +16,33 @@ src/
   main.ts                 # ciclo de vida del plugin; entrada pública
   core/                   # base compartida por módulos y UI
     composio/             # cliente, catálogo, tools, ejecución y ajustes
+      client.ts catalog.ts user-ids.ts
+      execution/ tools/ settings/
     data/                 # path, colección, formato, tabla, guards, json, posix
+      index.ts guards.ts json.ts collection.ts
+      paths/ format/
     security/             # cifrado, secretos, claves y modo seguro
+      keys/ policy/
     runtime/              # caché, límites, tiempos, errores, vault y release notes
+      errors.ts open-external.ts release-notes.ts vault-path.ts
+      cache/ time/
     i18n/                 # es.ts, en.ts y t()
   host/                   # servicios del ciclo de vida del plugin
   modules/                # capacidades de producto
     documents/            # marcos de documento (fence composio)
-      frames/             # load/ render/ form/
-      document-bar.ts insert-frame-picker.ts insert-frame.ts
-      document-bar-target.ts inline-render.ts styles/
+      inline-render.ts load-cache.ts
+      insertion/
+      frames/
+        inline-editor.ts
+        base/ entrypoints/ shared/ form/ load/ render/
     workspaces/           # paquetes del vault y runtime
-      families/           # detección, etiquetas y clasificación de familias
-      packages/           # workspace.json, creación, exploración y comandos
-      workflows/          # Canvas, motor, nodos, storage y UI del workflow
-        canvas/ engine/ nodes/ storage/ ui/ shared/
-      workpages/          # formato y vista de .workpage
+      families/
+      packages/
+        manifest/ lifecycle/ ui/
+      workflows/
+        canvas/ engine/ nodes/ storage/ shared/
+        ui/               # card/ inspector/ picker.ts
+      workpages/
   ui/                     # vista Conexiones, ajustes y modales
 ```
 

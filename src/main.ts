@@ -7,23 +7,23 @@ import type {
   ComposioTool,
   ComposioToolkitStatus,
 } from "./core/composio/client";
-import { createComposioFrame } from "./modules/documents/frames/factory";
+import { createComposioFrame } from "./modules/documents/frames/base/factory";
 import { setLanguageProvider, t } from "./core/i18n";
 import { createInlineEditorExtension } from "./modules/documents/frames/inline-editor";
 import { ConnectModal } from "./ui/modals";
 import { OnboardingModal } from "./ui/onboarding";
 import { ExecutionLogModal } from "./ui/execution-log-modal";
-import { ExecutionLog } from "./core/composio/execution-log";
-import { isDocumentBarTarget } from "./modules/documents/document-bar-target";
+import { ExecutionLog } from "./core/composio/execution/execution-log";
+import { isDocumentBarTarget } from "./modules/documents/insertion/document-bar-target";
 import { errorMessage } from "./core/runtime/errors";
 import {
   CONNECTION_POLL_INTERVAL_MS,
   CONNECTION_WAIT_TIMEOUT_MS,
   MEMORY_CACHE_TTL_MS,
-} from "./core/runtime/limits";
+} from "./core/runtime/time/limits";
 import { isComposioLink, openInBrowser } from "./core/runtime/open-external";
-import { getAppSecretStore, type SecretStore } from "./core/security/secrets";
-import { sleep } from "./core/runtime/timing";
+import { getAppSecretStore, type SecretStore } from "./core/security/keys/secrets";
+import { sleep } from "./core/runtime/time/timing";
 import {
   clearCaches,
   getCacheInfo,
@@ -40,8 +40,8 @@ import { disconnectAllLocal } from "./host/disconnect-all";
 import { loadSettings, saveSettings, setProjectApiKey } from "./host/settings-io";
 import { registerWorkflowCommands } from "./modules/workspaces/workflows/canvas/commands";
 import { WorkflowController } from "./modules/workspaces/workflows/engine/controller";
-import { WorkflowCard } from "./modules/workspaces/workflows/ui/card";
-import { INSPECTOR_VIEW_TYPE, WorkflowInspectorView } from "./modules/workspaces/workflows/ui/inspector";
+import { WorkflowCard } from "./modules/workspaces/workflows/ui/card/card";
+import { INSPECTOR_VIEW_TYPE, WorkflowInspectorView } from "./modules/workspaces/workflows/ui/inspector/inspector";
 import {
   isWorkflowSourceExtension,
   workflowFileExtensions,
@@ -51,10 +51,10 @@ import {
   WorkpageView,
   workpageFileExtensions,
 } from "./modules/workspaces/workpages/view";
-import { registerWorkspaceCommands } from "./modules/workspaces/packages/commands";
-import { registerWorkspaceExplorer } from "./modules/workspaces/packages/explorer";
-import { registerDocumentBar } from "./modules/documents/document-bar";
-import { promptInsertFrame } from "./modules/documents/insert-frame-picker";
+import { registerWorkspaceCommands } from "./modules/workspaces/packages/ui/commands";
+import { registerWorkspaceExplorer } from "./modules/workspaces/packages/ui/explorer";
+import { registerDocumentBar } from "./modules/documents/insertion/document-bar";
+import { promptInsertFrame } from "./modules/documents/insertion/insert-frame-picker";
 import { ComposioView, VIEW_TYPE } from "./ui/view/tab";
 import { ComposioSettingTab } from "./ui/settings/tab";
 

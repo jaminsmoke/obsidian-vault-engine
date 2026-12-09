@@ -1,4 +1,4 @@
-export type { ComposioColumn } from "./column";
+export type { ComposioColumn } from "./format/column";
 export {
   chartSeries,
   formOptions,
@@ -9,12 +9,12 @@ export {
   type CollectionPick,
   type FormOption,
 } from "./collection";
-export { formatScalar, type ScalarOptions } from "./format";
+export { formatScalar, type ScalarOptions } from "./format/format";
 export {
   asText,
   getByPath,
   renderTemplate,
   safeHref,
   templateKeys,
-} from "./path";
-export { appendDataTable } from "./table";
+} from "./paths/path";
+export { appendDataTable } from "./format/table";

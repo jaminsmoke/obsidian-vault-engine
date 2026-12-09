@@ -1,5 +1,5 @@
 import { t } from "../../../../core/i18n";
-import type { BaseComposioFrame } from "../base";
+import type { BaseComposioFrame } from "../base/base";
 
 export function renderError(this: BaseComposioFrame, message: string): void {
   if (this.valueEl) {

@@ -1,10 +1,10 @@
 import type { ComposioExecutionResult, ComposioTool } from "../../../../core/composio/client";
 import { t } from "../../../../core/i18n";
-import { clamp } from "../../../../core/runtime/limits";
-import { resolveCollection } from "../helpers";
-import { appendDataTable } from "../table";
-import { executionErrorMessage, isExecutionFailed } from "../types";
-import type { BaseComposioFrame } from "../base";
+import { clamp } from "../../../../core/runtime/time/limits";
+import { resolveCollection } from "../shared/helpers";
+import { appendDataTable } from "../shared/table";
+import { executionErrorMessage, isExecutionFailed } from "../shared/types";
+import type { BaseComposioFrame } from "../base/base";
 import { collectionWindow } from "./window";
 
 export type TableConfig = { pages?: number; pageSize?: number };

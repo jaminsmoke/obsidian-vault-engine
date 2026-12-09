@@ -1,6 +1,6 @@
 import { describe, expect, mock, test } from "bun:test";
 import { t, withLocale } from "../../../../core/i18n";
-import type { BaseComposioFrame } from "../base";
+import type { BaseComposioFrame } from "../base/base";
 import { renderError } from "./error";
 
 function fakeFrame(value = true, status = true) {

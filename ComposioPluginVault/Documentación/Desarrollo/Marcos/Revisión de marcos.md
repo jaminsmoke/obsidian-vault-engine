@@ -12,7 +12,7 @@ aliases:
 Parte de [[Marcos]].
 
 > [!success] Estado: sin tareas abiertas
-> Revisión contra `src/modules/documents/frames/base.ts`, `values.ts`, `collections.ts`, `actions.ts` y `factory.ts` el 6 de diciembre de 2026. Los nueve tipos, el inline y las variables están implementados y documentados; los ejemplos viven en las fichas de [[Conexiones]].
+> Revisión contra `src/modules/documents/frames/base/base.ts`, `values.ts`, `collections.ts`, `actions.ts` y `factory.ts` el 6 de diciembre de 2026. Los nueve tipos, el inline y las variables están implementados y documentados; los ejemplos viven en las fichas de [[Conexiones]].
 
 ## Estado por tipo
 

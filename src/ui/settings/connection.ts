@@ -1,12 +1,12 @@
 import { Notice, SecretComponent, Setting, TextComponent } from "obsidian";
 import { t } from "../../core/i18n";
 import { errorMessage, explainComposioError, httpStatus } from "../../core/runtime/errors";
-import { checkKeyShape } from "../../core/security/key-shape";
+import { checkKeyShape } from "../../core/security/keys/key-shape";
 import { openInBrowser } from "../../core/runtime/open-external";
 import {
   SCOPED_KEY_DASHBOARD_URL,
   SCOPED_KEY_DOCS_URL,
-} from "../../core/security/scoped-key";
+} from "../../core/security/keys/scoped-key";
 import { groupUserIds } from "../../core/composio/user-ids";
 import { ConfirmMessageModal, UserIdPickerModal } from "../modals";
 import type { ComposioSettingTab } from "./tab";

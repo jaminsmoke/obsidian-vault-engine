@@ -2,7 +2,7 @@ import { t } from "../../core/i18n";
 import {
   encryptionBackendLabel,
   type EncryptionStrength,
-} from "../../core/security/secure";
+} from "../../core/security/keys/secure";
 
 export type KeyFeedback = { text: string; ok: boolean };
 

@@ -2,14 +2,14 @@ import type { ComposioTool } from "../../../../core/composio/client";
 import { t } from "../../../../core/i18n";
 import { errorMessage } from "../../../../core/runtime/errors";
 import { ConfirmActionModal } from "../../../../ui/modals";
-import { isWriteTool } from "../../../../core/composio/tool-kind";
-import { asText, formOptions, templateKeys } from "../helpers";
+import { isWriteTool } from "../../../../core/composio/tools/tool-kind";
+import { asText, formOptions, templateKeys } from "../shared/helpers";
 import { loadCachedResult } from "../../load-cache";import {
   executionErrorMessage,
   isExecutionFailed,
   type ComposioFormField,
-} from "../types";
-import type { BaseComposioFrame } from "../base";
+} from "../shared/types";
+import type { BaseComposioFrame } from "../base/base";
 import { formFieldValue } from "./values";
 
 export type DynamicFormField = {

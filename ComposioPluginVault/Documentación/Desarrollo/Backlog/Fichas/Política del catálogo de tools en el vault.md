@@ -22,7 +22,7 @@ cssclasses:
 ## Contexto / Problema
 
 > [!info] Situación actual
-> Bajo `Documentación/Desarrollo/Conexiones/` hay ~1796 fichas por tool (estado, verificado, ejemplos de bloques). El plugin las indexa (`src/core/composio/catalog.ts`) para enriquecer snippets y badges. **Ejecutar e insertar ya funcionan sin ficha**: `blockOptions` / `synthesizeBlock` caen al schema de la API (`src/core/composio/snippet.ts`).
+> Bajo `Documentación/Desarrollo/Conexiones/` hay ~1796 fichas por tool (estado, verificado, ejemplos de bloques). El plugin las indexa (`src/core/composio/catalog.ts`) para enriquecer snippets y badges. **Ejecutar e insertar ya funcionan sin ficha**: `blockOptions` / `synthesizeBlock` caen al schema de la API (`src/core/composio/tools/snippet.ts`).
 
 ## Por qué importa
 
@@ -63,7 +63,7 @@ cssclasses:
 
 > [!note] Enlaces
 > - Relacionadas: [[Inventario y frontera de docs públicas vs internas]], [[Vista lateral solo Conexiones]], [[Conexiones]]
-> - Código: `src/core/composio/catalog.ts`, `src/core/composio/snippet.ts`, `src/ui/view/tools.ts`
+> - Código: `src/core/composio/catalog.ts`, `src/core/composio/tools/snippet.ts`, `src/ui/view/tools.ts`
 
 ## Implementación
 

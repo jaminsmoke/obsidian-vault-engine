@@ -95,7 +95,7 @@ cssclasses:
 > Se recomienda (no se exige) una Project API key acotada con cuatro permisos mínimos: Session management (R/W), Session tool execution (Write), Connected accounts (Read) y Tools (Read). Ajustes muestra la lista, el botón «Crear clave acotada» y el badge «Alcance desconocido». Un 403 nombra el área si el cuerpo trae el nombre o el slug (`auth_configs`, …). `Seguridad.md` documenta la misma lista e IPs opcionales.
 >
 > ### Archivos / commits / PR
-> - `src/core/security/scoped-key.ts` (nuevo), `src/core/runtime/errors.ts`, `src/ui/settings.ts`.
+> - `src/core/security/keys/scoped-key.ts` (nuevo), `src/core/runtime/errors.ts`, `src/ui/settings.ts`.
 > - Tests: `test/scoped-key.test.ts` (nuevo) y `test/errors.test.ts`.
 > - `Seguridad.md` y `release-notes.md`.
 >

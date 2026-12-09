@@ -54,7 +54,7 @@ cssclasses:
 >
 > - [x] Esperar dependencias de seguridad / clave.
 > - [x] Crear `src/ui/onboarding.ts` y ajustes `onboardingDone` / `onboardingSkipped`.
-> - [x] Ampliar la tarjeta de estado con filas de seguridad (`src/core/security/security-card.ts`).
+> - [x] Ampliar la tarjeta de estado con filas de seguridad (`src/core/security/policy/security-card.ts`).
 > - [x] Comando «Abrir el asistente» + botón en Ajustes; auto-apertura sin clave.
 > - [x] Tests i18n + `security-card`; docs / release notes.
 
@@ -81,7 +81,7 @@ cssclasses:
 > `OnboardingModal` (4 pasos), auto-open si no hay clave y no se saltó, comando `open-onboarding`. Tarjeta de estado con sección Seguridad (`buildSecurityRows`). Migración: instalaciones con clave marcan `onboardingDone`.
 >
 > ### Archivos / commits / PR
-> `src/ui/onboarding.ts`, `src/core/security/security-card.ts`, `status.ts`, `main.ts`, `settings-io.ts`, i18n, styles, tests.
+> `src/ui/onboarding.ts`, `src/core/security/policy/security-card.ts`, `status.ts`, `main.ts`, `settings-io.ts`, i18n, styles, tests.
 >
 > ### Decisiones y desviaciones
 > - Una sola tarjeta con dos secciones (estado + seguridad), no dos tarjetas.

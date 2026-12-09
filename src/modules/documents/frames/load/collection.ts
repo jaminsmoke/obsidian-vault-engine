@@ -1,11 +1,11 @@
 import type { ComposioExecutionResult, ComposioTool } from "../../../../core/composio/client";
 import { t } from "../../../../core/i18n";
 import { errorMessage } from "../../../../core/runtime/errors";
-import { isWriteTool } from "../../../../core/composio/tool-kind";
-import { getByPath } from "../helpers";
-import { isExecutionFailed } from "../types";
+import { isWriteTool } from "../../../../core/composio/tools/tool-kind";
+import { getByPath } from "../shared/helpers";
+import { isExecutionFailed } from "../shared/types";
 import { loadCachedResult } from "../../load-cache";
-import type { BaseComposioFrame } from "../base";
+import type { BaseComposioFrame } from "../base/base";
 
 export async function loadList(this: BaseComposioFrame, force: boolean): Promise<void> {
   if (!this.valueEl) return;

@@ -62,8 +62,8 @@ cssclasses:
 > Document bar sticky en `contentEl` de notas `.md` en source. Formato vía `app.commands.executeCommandById`. Insertar marco con FuzzySuggest (reusa `WorkflowPicker`) y `insertFrameIntoNote`.
 >
 > ### Archivos / commits
-> - `src/modules/documents/document-bar-target.ts`, `src/modules/documents/insert-frame.ts`
-> - `src/modules/documents/document-bar.ts`, `src/modules/documents/insert-frame-picker.ts`, `src/ui/styles/document-bar.css`
+> - `src/modules/documents/insertion/document-bar-target.ts`, `src/modules/documents/insertion/insert-frame.ts`
+> - `src/modules/documents/insertion/document-bar.ts`, `src/modules/documents/insertion/insert-frame-picker.ts`, `src/ui/styles/document-bar.css`
 > - `src/ui/view/detail.ts` (delega en el helper), `src/main.ts`, i18n, test
 >
 > ### Decisiones

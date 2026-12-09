@@ -7,9 +7,9 @@ import {
   resolveCollection,
   safeHref,
   summarizeItem,
-} from "../helpers";
-import { executionErrorMessage, isExecutionFailed } from "../types";
-import type { BaseComposioFrame } from "../base";
+} from "../shared/helpers";
+import { executionErrorMessage, isExecutionFailed } from "../shared/types";
+import type { BaseComposioFrame } from "../base/base";
 import { collectionWindow } from "./window";
 
 export function renderTimelineData(

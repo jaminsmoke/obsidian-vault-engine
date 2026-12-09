@@ -1,10 +1,10 @@
-import { posix } from "../../../core/data/posix";
+import { posix } from "../../../core/data/paths/posix";
 import {
   WORKSPACES_ROOT,
   enclosingFolder,
   workspaceDepthSegments,
 } from "../paths";
-import { isWorkspaceFolder } from "../packages/format";
+import { isWorkspaceFolder } from "../packages/manifest/format";
 
 /** True si la carpeta es family (profundidad 1, sin manifiesto). */
 export function isFamilyFolder(

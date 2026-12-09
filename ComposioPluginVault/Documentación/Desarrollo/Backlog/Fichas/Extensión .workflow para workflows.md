@@ -100,7 +100,7 @@ cssclasses:
 > **Depende de / relacionadas:** [[Llamar a un workflow desde otro Canvas]], [[Parametrizar workflows desde las notas]], [[Inspeccionar nodos y ejecuciones]], [[La Base del panel se queda cargando]], [[Work page - página de herramienta con workflows]].
 >
 > - [[Workflows en Canvas]] · [[Panel y uso]]
-> - Código: `src/modules/workspaces/workflows/canvas/`, `src/modules/workspaces/workflows/engine/`, `src/modules/workspaces/workflows/ui/card.ts`
+> - Código: `src/modules/workspaces/workflows/canvas/`, `src/modules/workspaces/workflows/engine/`, `src/modules/workspaces/workflows/ui/card/card.ts`
 
 ## Implementación
 

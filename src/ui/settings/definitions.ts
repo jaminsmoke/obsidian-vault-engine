@@ -2,9 +2,9 @@ import { Notice, type SettingDefinitionItem } from "obsidian";
 import { asText } from "../../core/data";
 import { errorMessage } from "../../core/runtime/errors";
 import { t } from "../../core/i18n";
-import { scopedKeySettingsHint } from "../../core/security/scoped-key";
-import { encryptionBackend } from "../../core/security/secure";
-import { validateBaseUrl } from "../../core/composio/settings";
+import { scopedKeySettingsHint } from "../../core/security/keys/scoped-key";
+import { encryptionBackend } from "../../core/security/keys/secure";
+import { validateBaseUrl } from "../../core/composio/settings/settings";
 import type { ComposioSettingTab } from "./tab";
 import {
   decorateSettingIcons,

@@ -2,7 +2,7 @@ import { Notice, Setting } from "obsidian";
 import { t } from "../../core/i18n";
 import { errorMessage } from "../../core/runtime/errors";
 import { openInBrowser } from "../../core/runtime/open-external";
-import { SCOPED_KEY_DASHBOARD_URL } from "../../core/security/scoped-key";
+import { SCOPED_KEY_DASHBOARD_URL } from "../../core/security/keys/scoped-key";
 import {
   groupAccountsByUser,
   type AccountSummary,

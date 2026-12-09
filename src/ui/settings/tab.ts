@@ -9,9 +9,9 @@ import {
   applyBaseUrl,
   applyControlValue,
   readControlValue,
-} from "../../core/composio/settings";
-import { applyWorkspacesEnabled } from "../../modules/workspaces/packages/commands";
-import { refreshWorkspaceExplorer } from "../../modules/workspaces/packages/explorer";
+} from "../../core/composio/settings/settings";
+import { applyWorkspacesEnabled } from "../../modules/workspaces/packages/ui/commands";
+import { refreshWorkspaceExplorer } from "../../modules/workspaces/packages/ui/explorer";
 import { ConfirmHostModal } from "../modals";
 import type ComposioToolsPlugin from "../../main";
 import {

@@ -1,8 +1,8 @@
 import type { ComposioExecutionResult, ComposioTool } from "../../../../core/composio/client";
 import { t } from "../../../../core/i18n";
-import { renderTemplate, resolveCollection, safeHref, summarizeItem } from "../helpers";
-import { executionErrorMessage, isExecutionFailed } from "../types";
-import type { BaseComposioFrame } from "../base";
+import { renderTemplate, resolveCollection, safeHref, summarizeItem } from "../shared/helpers";
+import { executionErrorMessage, isExecutionFailed } from "../shared/types";
+import type { BaseComposioFrame } from "../base/base";
 import { collectionWindow } from "./window";
 
 export function renderListData(

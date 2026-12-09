@@ -6,9 +6,9 @@ import {
   isToolkitAllowed,
   policyFingerprint,
   type ExecutionPolicy,
-} from "./execution-policy";
-import type { ExecutionLog, ExecutionOrigin } from "./execution-log";
-import { validateBaseUrl } from "./settings";
+} from "./execution/execution-policy";
+import type { ExecutionLog, ExecutionOrigin } from "./execution/execution-log";
+import { validateBaseUrl } from "./settings/settings";
 
 /** Sube cuando cambia la forma de crear la sesión y hay que renovarla. */
 export const SESSION_VERSION = 4;

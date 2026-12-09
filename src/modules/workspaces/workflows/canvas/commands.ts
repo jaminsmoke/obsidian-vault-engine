@@ -6,7 +6,7 @@ import { nodeFamilies, nodeLibrary, type NodeDefinition } from "../nodes/library
 import { isWorkflowReadTool } from "../nodes/read-tools";
 import { WorkflowPicker } from "../ui/picker";
 import { insertWorkflowNode } from "./insert";
-import { canUseWorkspaces } from "../../packages/create";
+import { canUseWorkspaces } from "../../packages/lifecycle/create";
 import { listWorkflows } from "./locator";
 import { canvasCenter, getCanvasSurface, withCanvasMenu, type CanvasSurface } from "./native";
 import type { NodePlacement } from "./placement";

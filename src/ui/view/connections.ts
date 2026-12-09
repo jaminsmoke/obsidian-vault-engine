@@ -3,7 +3,7 @@ import type {
   ComposioConnectedAccount,
   ComposioToolkitStatus,
 } from "../../core/composio/client";
-import { isWriteTool } from "../../core/composio/tool-kind";
+import { isWriteTool } from "../../core/composio/tools/tool-kind";
 import { t } from "../../core/i18n";
 import { isSupported, lookupEntry } from "../../core/composio/catalog";
 import { errorMessage } from "../../core/runtime/errors";

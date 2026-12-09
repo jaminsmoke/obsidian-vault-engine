@@ -2,16 +2,16 @@ import { MarkdownView, Notice, TFile } from "obsidian";
 import type { ComposioTool } from "../../../../core/composio/client";
 import { t } from "../../../../core/i18n";
 import { errorMessage } from "../../../../core/runtime/errors";
-import { shouldConfirmWriteAction } from "../../../../core/security/safe-mode";
+import { shouldConfirmWriteAction } from "../../../../core/security/policy/safe-mode";
 import { ConfirmActionModal } from "../../../../ui/modals";
-import { isWriteTool } from "../../../../core/composio/tool-kind";
-import { actionResultValue } from "../helpers";
+import { isWriteTool } from "../../../../core/composio/tools/tool-kind";
+import { actionResultValue } from "../shared/helpers";
 import {
   executionErrorMessage,
   isExecutionFailed,
   type ComposioButtonConfig,
-} from "../types";
-import type { BaseComposioFrame } from "../base";
+} from "../shared/types";
+import type { BaseComposioFrame } from "../base/base";
 
 export function createResultArea(this: BaseComposioFrame, root: HTMLElement): HTMLElement {
   const wrap = root.createDiv({ cls: "composio-block-result-wrap" });

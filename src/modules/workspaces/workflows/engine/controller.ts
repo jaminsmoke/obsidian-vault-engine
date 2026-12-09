@@ -1,6 +1,6 @@
 import { parseYaml, type TextFileView } from "obsidian";
 import type { ComposioTool } from "../../../../core/composio/client";
-import { executionErrorMessage, isExecutionFailed } from "../../../../core/composio/execution";
+import { executionErrorMessage, isExecutionFailed } from "../../../../core/composio/execution/execution";
 import { t } from "../../../../core/i18n";
 import { errorMessage } from "../../../../core/runtime/errors";
 import type ComposioToolsPlugin from "../../../../main";
@@ -13,7 +13,7 @@ import { locateWorkflow, type WorkflowTarget } from "../canvas/locator";
 import { isWorkflowReadTool } from "../nodes/read-tools";
 import { projectBaseRows } from "../storage/rows";
 import { publishBaseRows } from "../storage/vault";
-import { canUseWorkspaces } from "../../packages/create";
+import { canUseWorkspaces } from "../../packages/lifecycle/create";
 import { enterCall, type CallFrame } from "./calls";
 import { runKey, usesOnlyDefaults } from "./inputs";
 import {

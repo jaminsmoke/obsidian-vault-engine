@@ -1,6 +1,6 @@
 import { describe, expect, mock, test } from "bun:test";
 import type { ComposioExecutionResult, ComposioTool } from "../../../../core/composio/client";
-import type { BaseComposioFrame } from "../base";
+import type { BaseComposioFrame } from "../base/base";
 import { renderCollection } from "./collection";
 
 const tool = { slug: "GMAIL_GET" } as ComposioTool;

@@ -73,7 +73,7 @@ cssclasses:
 > Clasificación del backend legado y avisos en Ajustes cuando es débil o desconocido.
 >
 > ### Archivos / commits / PR
-> `src/core/security/secure.ts`, `src/ui/settings.ts`, `test/secure.test.ts`, README, Seguridad, release-notes.
+> `src/core/security/keys/secure.ts`, `src/ui/settings.ts`, `test/secure.test.ts`, README, Seguridad, release-notes.
 >
 > ### Decisiones y desviaciones
 > Con SecretStorage activo el badge principal sigue siendo verde; el aviso de `basic_text` aparece en la descripción del almacén (y badge secundario si no hay SecretStorage).

@@ -19,20 +19,31 @@ src/
   **/*.test.ts            # test hermano del módulo que cubre (SourceSide)
   core/                   # base compartida por módulos y UI
     composio/             # cliente REST, catálogo, tools, ejecución y ajustes
+      client.ts catalog.ts user-ids.ts
+      execution/ tools/ settings/
     data/                 # path, colección, formato, tabla, guards, json, posix
+      index.ts guards.ts json.ts collection.ts
+      paths/ format/
     security/             # cifrado, secretos, claves y modo seguro
+      keys/ policy/
     runtime/              # caché, límites, tiempos, errores, vault y release notes
+      errors.ts open-external.ts release-notes.ts vault-path.ts
+      cache/ time/
     i18n/                 # es.ts + en.ts + t(); idioma de Obsidian, respaldo en inglés
   modules/                # capacidades de producto
     documents/            # marcos, inserción y barra de documento
-      frames/             # render/ form/ load/ + styles
-      document-bar.ts insert-frame-picker.ts insert-frame.ts
-      document-bar-target.ts inline-render.ts styles/
+      inline-render.ts load-cache.ts
+      insertion/
+      frames/
+        inline-editor.ts
+        base/ entrypoints/ shared/ form/ load/ render/
     workspaces/           # paquetes del vault y runtime
-      families/           # familias de workspaces
-      packages/           # workspace.json, creación, exploración y comandos
-      workflows/          # Canvas, motor, nodos, storage y UI
-        canvas/ engine/ nodes/ storage/ ui/ shared/
+      families/
+      packages/
+        manifest/ lifecycle/ ui/
+      workflows/
+        canvas/ engine/ nodes/ storage/ shared/
+        ui/               # card/ inspector/ picker.ts
       workpages/          # formato y vista de work pages
   host/                   # ajustes, cachés e imágenes extraídos de main.ts
   ui/

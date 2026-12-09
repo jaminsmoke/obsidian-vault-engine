@@ -1,8 +1,8 @@
 import { errorMessage } from "../../../../core/runtime/errors";
 import { t } from "../../../../core/i18n";
-import { isWriteTool } from "../../../../core/composio/tool-kind";
+import { isWriteTool } from "../../../../core/composio/tools/tool-kind";
 import { loadCachedResult } from "../../load-cache";
-import type { BaseComposioFrame } from "../base";
+import type { BaseComposioFrame } from "../base/base";
 
 export async function loadValue(this: BaseComposioFrame, force: boolean): Promise<void> {
   if (!this.valueEl) return;

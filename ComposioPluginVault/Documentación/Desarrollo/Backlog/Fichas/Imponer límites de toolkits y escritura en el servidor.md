@@ -104,7 +104,7 @@ cssclasses:
 > `executionPolicy()` genera `toolkits.enable` y `tags.disable`, y `ComposioClient` crea dos sesiones: conexiones sin límites y ejecución con la política. `SESSION_VERSION` sube a 4 y la política se guarda con su huella: cambiarla renueva solo la sesión de ejecución. `execute()` rechaza antes de la red una tool fuera de la lista y traduce los 400 de Session Restriction a un mensaje accionable.
 >
 > ### Archivos / commits / PR
-> - `src/core/composio/execution-policy.ts` (nuevo), `src/core/composio/client.ts`, `src/core/runtime/errors.ts`, `src/ui/settings.ts`, `src/main.ts`.
+> - `src/core/composio/execution/execution-policy.ts` (nuevo), `src/core/composio/client.ts`, `src/core/runtime/errors.ts`, `src/ui/settings.ts`, `src/main.ts`.
 > - Tests: `test/execution-policy.test.ts` (nuevo), `test/composio-flow.test.ts` y `test/errors.test.ts`.
 > - `Seguridad.md` y `release-notes.md`.
 >
