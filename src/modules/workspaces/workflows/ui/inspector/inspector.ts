@@ -2,6 +2,7 @@ import { ItemView, Notice, parseYaml, type WorkspaceLeaf } from "obsidian";
 import { asText } from "../../../../../core/data";
 import { t } from "../../../../../core/i18n";
 import { errorMessage } from "../../../../../core/runtime/errors";
+import { DEFAULT_DATAVIEW_LIMIT } from "../../../../../core/runtime/time/limits";
 import { prettyJson } from "../../../../../core/data/json";
 import type ComposioToolsPlugin from "../../../../../main";
 import { updateCanvasNode } from "../../canvas/edit";
@@ -14,7 +15,7 @@ import type { NestedTrace, WorkflowTrace } from "../../engine/trace";
 import type { WorkflowNodeState } from "../../engine/run";
 import { nodeLibrary } from "../../nodes/library";
 import {
-  ifOperatorLabels, ifOperators, ifValueFromText, parseIfSettings, type IfOperator,
+  ifOperatorLabels, ifOperators, ifValueFromText, parseDataviewSettings, parseIfSettings, type IfOperator,
 } from "../../nodes/parse";
 import type { WorkflowNode } from "../../nodes/types";
 import { describeNodeState, nodeDetail } from "../card/appearance";
@@ -202,6 +203,7 @@ export class WorkflowInspectorView extends ItemView {
       case "dataview":
         rows.push(["query", node.query]);
         rows.push(["limit", String(node.limit)]);
+        if (node.origin) rows.push(["origin", node.origin]);
         break;
       case "print":
         rows.push(["format", node.format]);
@@ -226,6 +228,7 @@ export class WorkflowInspectorView extends ItemView {
       row.createEl("td", { text });
     }
     if (node.type === "if") this.renderIfForm(box, node);
+    if (node.type === "dataview") this.renderDataviewForm(box, node);
   }
 
   private renderIfForm(parent: HTMLElement, node: WorkflowNode & { type: "if" }): void {
@@ -290,6 +293,78 @@ export class WorkflowInspectorView extends ItemView {
       };
       parseIfSettings(patch, node.id);
       await updateCanvasNode(this.app, path, node.id, patch);
+      await this.loadGraph(path);
+      new Notice(t("wf.insp.nodeUpdated", { id: node.id }));
+      this.render();
+    } catch (error) {
+      status.setText(errorMessage(error));
+      button.disabled = false;
+    }
+  }
+
+  private renderDataviewForm(parent: HTMLElement, node: WorkflowNode & { type: "dataview" }): void {
+    const form = parent.createDiv({ cls: "composio-workflow-inspector-form" });
+    const line = (title: string) => {
+      const row = form.createDiv({ cls: "composio-workflow-inspector-row" });
+      const name = row.createDiv({ cls: "composio-workflow-inspector-label", text: title });
+      return { row, name };
+    };
+
+    const query = line("query").row.createEl("textarea");
+    query.value = node.query;
+    query.placeholder = t("wf.insp.queryPlaceholder");
+    query.rows = 4;
+
+    const limit = line("limit").row.createEl("input", {
+      type: "number",
+      attr: { min: "1", max: "2000" },
+    });
+    limit.value = String(node.limit ?? DEFAULT_DATAVIEW_LIMIT);
+
+    const origin = line("origin").row.createEl("input", {
+      type: "text",
+      placeholder: t("wf.insp.originPlaceholder"),
+    });
+    origin.value = node.origin ?? "";
+
+    const actions = form.createDiv({ cls: "composio-workflow-inspector-actions" });
+    const save = actions.createEl("button", { text: t("wf.insp.save"), cls: "mod-cta" });
+    const status = form.createDiv({ cls: "composio-workflow-status" });
+    if (this.path && this.plugin.workflows.snapshot(this.path)?.status === "running") {
+      save.disabled = true;
+      status.setText(t("wf.insp.waitRun"));
+    }
+    save.onclick = () => {
+      void this.saveDataviewSettings(node, {
+        query: query.value,
+        limit: limit.value,
+        origin: origin.value,
+      }, status, save);
+    };
+  }
+
+  private async saveDataviewSettings(
+    node: WorkflowNode & { type: "dataview" },
+    fields: { query: string; limit: string; origin: string },
+    status: HTMLElement,
+    button: HTMLButtonElement,
+  ): Promise<void> {
+    const path = this.path;
+    if (!path) return;
+    button.disabled = true;
+    status.setText(t("wf.insp.saving"));
+    try {
+      const patch: Record<string, unknown> = {
+        query: fields.query.trim(),
+        limit: Number(fields.limit),
+        origin: fields.origin.trim() || undefined,
+      };
+      const settings = parseDataviewSettings(patch, node.id);
+      await updateCanvasNode(this.app, path, node.id, {
+        query: settings.query,
+        limit: settings.limit,
+        origin: settings.origin,
+      });
       await this.loadGraph(path);
       new Notice(t("wf.insp.nodeUpdated", { id: node.id }));
       this.render();

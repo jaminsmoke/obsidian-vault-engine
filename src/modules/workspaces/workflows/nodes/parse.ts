@@ -22,6 +22,20 @@ export const ifOperatorLabels: Record<IfOperator, string> = {
 
 export type IfSettings = { path?: string; op: IfOperator; value?: unknown };
 
+/** Ajustes del nodo dataview, compartidos por el Canvas y el inspector. */
+export type DataviewSettings = { query: string; limit: number; origin?: string };
+
+export function parseDataviewSettings(data: unknown, id: string): DataviewSettings {
+  if (!isRecord(data)) throw new Error(t("wfe.expectedObject", { where: id }));
+  const query = string(data.query);
+  if (!query) throw new Error(t("wfe.dataviewNoQuery", { id }));
+  return {
+    query,
+    origin: string(data.origin),
+    limit: positiveInt(data.limit, DEFAULT_DATAVIEW_LIMIT, MAX_WORKFLOW_ITEMS, "limit"),
+  };
+}
+
 /** Ajustes de un nodo if, compartidos por el Canvas y el inspector. */
 export function parseIfSettings(data: unknown, where: string): IfSettings {
   if (!isRecord(data)) throw new Error(t("wfe.expectedObject", { where }));
@@ -114,14 +128,8 @@ export function parseWorkflowNode(data: unknown): WorkflowNode {
     }
     case "for":
       return { id, label, type: data.type, path: string(data.path) };
-    case "dataview": {
-      const query = string(data.query);
-      if (!query) throw new Error(t("wfe.dataviewNoQuery", { id }));
-      return {
-        id, label, type: data.type, query, origin: string(data.origin),
-        limit: positiveInt(data.limit, DEFAULT_DATAVIEW_LIMIT, MAX_WORKFLOW_ITEMS, "limit"),
-      };
-    }
+    case "dataview":
+      return { id, label, type: data.type, ...parseDataviewSettings(data, id) };
     case "if": {
       return { id, label, type: data.type, ...parseIfSettings(data, id) };
     }

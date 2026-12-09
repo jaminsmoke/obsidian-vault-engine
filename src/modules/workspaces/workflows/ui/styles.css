@@ -206,8 +206,15 @@
 }
 
 .composio-workflow-inspector-row input,
-.composio-workflow-inspector-row select {
+.composio-workflow-inspector-row select,
+.composio-workflow-inspector-row textarea {
   width: 100%;
+}
+
+.composio-workflow-inspector-row textarea {
+  min-height: 88px;
+  resize: vertical;
+  font-family: var(--font-monospace);
 }
 
 .composio-workflow-inspector-actions {

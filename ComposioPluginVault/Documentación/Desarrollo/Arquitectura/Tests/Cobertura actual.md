@@ -13,7 +13,7 @@ tags:
 ## Resumen
 
 - 132 módulos TypeScript en `src/` (sin contar tests).
-- 75 tests hermanos, 626 casos y 2 165 expectativas.
+- 75 tests hermanos, 630 casos y 2 174 expectativas.
 - 74 módulos con cobertura directa.
 - 4 módulos con cobertura indirecta conocida.
 - 54 módulos sin test hermano; cada uno tiene una decisión anotada (exento o hueco pendiente).
@@ -275,11 +275,11 @@ tags:
 > - [[Documentación/Desarrollo/Backlog/Fichas/Adaptadores de Dataview y Templater|P53]] — adaptador y nodo `dataview` (LIST/TABLE) · Hecho (0.5.49).
 > - [[Documentación/Desarrollo/Backlog/Fichas/Instalación asistida de plugins recomendados|P54]] — instalar/habilitar con la API interna, con confirmación · Hecho (0.5.47; instalación automática al guardar desde 0.5.48).
 > - [[Documentación/Desarrollo/Backlog/Fichas/Evaluar Dataview y Templater frente a hacerlo nosotros|P55]] — coste/beneficio de integrar vs hacerlo · Hecho.
-> - [[Documentación/Desarrollo/Backlog/Fichas/Consolidar la integración con Dataview|P56]] — auditoría y reparto; P57+P58 hechas · Hecho (revisión).
+> - [[Documentación/Desarrollo/Backlog/Fichas/Consolidar la integración con Dataview|P56]] — auditoría y reparto; P57–P60 hechas · Hecho (revisión).
 > - [[Documentación/Desarrollo/Backlog/Fichas/Parámetros en consultas de Dataview|P57]] — `{{input.*}}` en `query` · Hecho (0.5.50).
 > - [[Documentación/Desarrollo/Backlog/Fichas/Origen configurable para Dataview|P58]] — `origin` y `this` predecibles · Hecho (0.5.50).
-> - [[Documentación/Desarrollo/Backlog/Fichas/Editar consultas de Dataview desde el inspector|P59]] — formulario `query`/`limit` · Por hacer (0.5.51).
-> - [[Documentación/Desarrollo/Backlog/Fichas/Soporte TASK en el nodo Dataview|P60]] — tareas aplanadas a filas · Por hacer (0.5.51).
+> - [[Documentación/Desarrollo/Backlog/Fichas/Editar consultas de Dataview desde el inspector|P59]] — formulario `query`/`limit`/`origin` · Hecho (0.5.51).
+> - [[Documentación/Desarrollo/Backlog/Fichas/Soporte TASK en el nodo Dataview|P60]] — tareas aplanadas a filas · Hecho (0.5.51).
 
 ## Mantenimiento
 

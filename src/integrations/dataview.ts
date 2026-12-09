@@ -115,6 +115,48 @@ function resultOf(value: unknown): unknown {
   throw new Error(detail);
 }
 
+function arrayOf(value: unknown): unknown[] | null {
+  if (Array.isArray(value)) return value as unknown[];
+  if (isRecord(value) && Array.isArray(value.values) && typeof value.array === "function") {
+    return value.values as unknown[];
+  }
+  return null;
+}
+
+function taskRow(task: Record<string, unknown>, seen: Set<unknown>): Record<string, unknown> {
+  return {
+    text: plain(task.text, 0, seen),
+    completed: plain(task.completed, 0, seen),
+    path: plain(task.path, 0, seen),
+    line: plain(task.line, 0, seen),
+    tags: plain(task.tags, 0, seen),
+    due: plain(task.due, 0, seen),
+    link: plain(task.link, 0, seen),
+  };
+}
+
+/** Aplana un `Grouping<SListItem>` de Dataview, conservando solo tareas. */
+function collectTasks(
+  value: unknown, out: Record<string, unknown>[], max: number, seen: Set<unknown>,
+): void {
+  if (out.length >= max) return;
+  const list = arrayOf(value);
+  if (!list) return;
+  for (const entry of list) {
+    if (out.length >= max) break;
+    if (!isRecord(entry)) continue;
+    const rows = arrayOf(entry.rows);
+    if (rows) {
+      if (seen.has(entry)) continue;
+      seen.add(entry);
+      collectTasks(rows, out, max, seen);
+      seen.delete(entry);
+      continue;
+    }
+    out.push(taskRow(entry, seen));
+  }
+}
+
 /** Acepta una ruta o un wikilink (`[[Nota#Sección|alias]]`) como origen. */
 function originPath(origin?: string): string | undefined {
   const text = origin?.trim();
@@ -148,6 +190,12 @@ export function dataviewRows(result: unknown, limit: number): Record<string, unk
   if (result.type === "list") {
     const values = Array.isArray(result.values) ? result.values : [];
     return values.slice(0, max).map((value) => ({ value: plain(value, 0, seen) }));
+  }
+
+  if (result.type === "task") {
+    const rows: Record<string, unknown>[] = [];
+    collectTasks(result.values, rows, max, seen);
+    return rows;
   }
 
   throw new Error(t("wfe.dataviewUnsupported", { type: result.type }));

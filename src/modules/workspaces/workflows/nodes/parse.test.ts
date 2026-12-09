@@ -3,6 +3,7 @@ import { withLocale } from "../../../../core/i18n";
 import {
   ifOperators,
   ifValueFromText,
+  parseDataviewSettings,
   parseIfSettings,
   parseWorkflowNode,
 } from "./parse";
@@ -77,6 +78,29 @@ describe("ifValueFromText", () => {
   test("deja el texto tal cual", () => {
     expect(ifValueFromText("eq", " hola ")).toBe("hola");
     expect(ifValueFromText("eq", "1abc")).toBe("1abc");
+  });
+});
+
+describe("parseDataviewSettings", () => {
+  test("aplica defaults y normaliza el origen", () => {
+    expect(parseDataviewSettings({ query: "LIST" }, "d")).toEqual({
+      query: "LIST",
+      origin: undefined,
+      limit: 100,
+    });
+    expect(parseDataviewSettings({ query: "LIST", limit: 5, origin: " Notas/Hoy.md " }, "d"))
+      .toEqual({ query: "LIST", origin: "Notas/Hoy.md", limit: 5 });
+  });
+
+  test("exige consulta y un límite válido", () => {
+    withLocale("es", () => {
+      expect(() => parseDataviewSettings({ query: "  " }, "d")).toThrow(
+        "Falta la consulta de Dataview en d.",
+      );
+      expect(() => parseDataviewSettings({ query: "LIST", limit: 0 }, "d")).toThrow(
+        "limit debe ser un entero entre 1 y 2000.",
+      );
+    });
   });
 });
 

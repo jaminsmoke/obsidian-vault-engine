@@ -53,7 +53,7 @@ cssclasses:
 > | Release | Fichas | Tema |
 > | --- | --- | --- |
 > | **0.5.50** ✅ | [[Documentación/Desarrollo/Backlog/Fichas/Parámetros en consultas de Dataview|P57]] + [[Documentación/Desarrollo/Backlog/Fichas/Origen configurable para Dataview|P58]] | Consultas reutilizables: parámetros y origen. Ambas S y comparten motor/adaptador. |
-> | **0.5.51** ⏳ | [[Documentación/Desarrollo/Backlog/Fichas/Editar consultas de Dataview desde el inspector|P59]] + [[Documentación/Desarrollo/Backlog/Fichas/Soporte TASK en el nodo Dataview|P60]] | Autoría y tareas: edición desde el inspector y consultas `TASK`. |
+> | **0.5.51** ✅ | [[Documentación/Desarrollo/Backlog/Fichas/Editar consultas de Dataview desde el inspector|P59]] + [[Documentación/Desarrollo/Backlog/Fichas/Soporte TASK en el nodo Dataview|P60]] | Autoría y tareas: edición desde el inspector y consultas `TASK`. |
 >
 > Si P60 crece más de lo previsto, 0.5.51 puede publicar solo P59 y P60 pasa a 0.5.52. P57 va primero porque P58 reutiliza su interpolación.
 
@@ -62,8 +62,8 @@ cssclasses:
 > [!abstract] Desglose
 > - [[Documentación/Desarrollo/Backlog/Fichas/Parámetros en consultas de Dataview|P57]] — `{{input.*}}` dentro de `query` · Alta · S · 0.5.50 ✅.
 > - [[Documentación/Desarrollo/Backlog/Fichas/Origen configurable para Dataview|P58]] — `origin` y `this` predecibles · Media · S · 0.5.50 ✅.
-> - [[Documentación/Desarrollo/Backlog/Fichas/Editar consultas de Dataview desde el inspector|P59]] — formulario `query`/`limit` · Media · S · 0.5.51 ⏳.
-> - [[Documentación/Desarrollo/Backlog/Fichas/Soporte TASK en el nodo Dataview|P60]] — tareas aplanadas a filas · Media · M · 0.5.51 ⏳.
+> - [[Documentación/Desarrollo/Backlog/Fichas/Editar consultas de Dataview desde el inspector|P59]] — formulario `query`/`limit`/`origin` · Media · S · 0.5.51 ✅.
+> - [[Documentación/Desarrollo/Backlog/Fichas/Soporte TASK en el nodo Dataview|P60]] — tareas aplanadas a filas · Media · M · 0.5.51 ✅.
 
 ## Criterios de aceptación
 
@@ -106,6 +106,6 @@ cssclasses:
 > Revisión y desglose hechos sin cambios de código. La implementación vive en P57–P60:
 >
 > - **0.5.50:** P57 (parámetros) + P58 (origen) — hechas y publicadas.
-> - **0.5.51:** P59 (inspector) + P60 (TASK) — pendientes.
+> - **0.5.51:** P59 (inspector) + P60 (TASK) — hechas y publicadas.
 >
 > El contrato de filas de `TABLE`/`LIST` se documenta en P57; el de `TASK`, en P60. La guarda de disponibilidad de la API queda como seguimiento si aparece un fallo real de carga, no como trabajo especulativo.

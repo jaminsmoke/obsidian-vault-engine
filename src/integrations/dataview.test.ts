@@ -77,12 +77,68 @@ describe("dataviewRows", () => {
       .toEqual([{ row: 0 }]);
   });
 
+  test("convierte TASK en filas planas y aplana grupos", () => {
+    const due = dateTime("2026-12-10T00:00:00.000Z");
+    const rows = dataviewRows({
+      type: "task",
+      values: [
+        {
+          task: true, text: "Comprar", completed: false, path: "Notas/a.md",
+          line: 3, tags: ["#casa"], due, link: link("Notas/a.md"),
+        },
+        {
+          key: "Notas/b.md",
+          rows: [
+            {
+              task: true, text: "Llamar", completed: true, path: "Notas/b.md",
+              line: 8, tags: [], link: link("Notas/b.md"),
+            },
+            {
+              key: "grupo",
+              rows: [{
+                task: true, text: "Enviar", completed: false, path: "Notas/c.md",
+                line: 1, tags: ["#x"],
+              }],
+            },
+          ],
+        },
+      ],
+    }, 10);
+    expect(rows).toEqual([
+      {
+        text: "Comprar", completed: false, path: "Notas/a.md", line: 3,
+        tags: ["#casa"], due: "2026-12-10T00:00:00.000Z", link: "Notas/a.md",
+      },
+      {
+        text: "Llamar", completed: true, path: "Notas/b.md", line: 8,
+        tags: [], due: null, link: "Notas/b.md",
+      },
+      {
+        text: "Enviar", completed: false, path: "Notas/c.md", line: 1,
+        tags: ["#x"], due: null, link: null,
+      },
+    ]);
+  });
+
+  test("TASK aplica el límite después de aplanar", () => {
+    const task = (text: string) => ({ task: true, text, completed: false, path: "a.md", line: 1 });
+    const rows = dataviewRows({
+      type: "task",
+      values: [{ key: "grupo", rows: [task("uno"), task("dos")] }],
+    }, 1);
+    expect(rows).toEqual([{
+      text: "uno", completed: false, path: "a.md", line: 1,
+      tags: null, due: null, link: null,
+    }]);
+    expect(dataviewRows({ type: "task" }, 10)).toEqual([]);
+  });
+
   test("rechaza resultados vacíos y tipos no soportados", () => {
     expect(() => dataviewRows(null, 10)).toThrow(
       "Dataview devolvió un resultado que no se puede leer.",
     );
-    expect(() => dataviewRows({ type: "task", values: [] }, 10)).toThrow(
-      "El nodo dataview solo admite LIST y TABLE (resultado: task).",
+    expect(() => dataviewRows({ type: "calendar", values: [] }, 10)).toThrow(
+      "El nodo dataview solo admite LIST, TABLE y TASK (resultado: calendar).",
     );
     expect(dataviewRows({ type: "list" }, 10)).toEqual([]);
   });

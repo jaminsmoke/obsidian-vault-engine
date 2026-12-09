@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.51
+
+- **Inspector y tareas de Dataview (P59, P60).** El inspector del nodo `dataview` permite editar `query`, `limit` y `origin` y guardar en la tarjeta, con la misma validación que el motor. El nodo acepta consultas `TASK` y aplana los grupos de Dataview a filas con `text`, `completed`, `path`, `line`, `tags`, `due` y `link`; el límite se aplica después de aplanar. Probado con una consulta `TASK GROUP BY path` en la bóveda.
+
 ## 0.5.50
 
 - **Consultas de Dataview reutilizables (P57, P58).** `query` admite `{{input.*}}` dentro del texto, con los parámetros validados en el nodo de inicio. `origin` fija la nota que Dataview usa para `this` y las rutas relativas (`ruta`, wikilink o `{{input.*}}`); sin él se usa la nota del panel y, si no, el `.workflow`. Probado en la bóveda con dos orígenes distintos.

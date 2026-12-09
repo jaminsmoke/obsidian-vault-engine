@@ -1,11 +1,12 @@
 ---
-estado: Por hacer
+estado: Hecho
 prioridad: Media
 area: Workflows
 tipo: Mejora
 esfuerzo: M
 orden: 460
 creado: 2026-12-09
+cerrado: 2026-12-09
 depende_de:
   - "[[Consolidar la integración con Dataview]]"
 propuesta: P60
@@ -55,32 +56,32 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] `TASK` devuelve filas planas con el contrato acordado.
-> - [ ] Un `TASK` agrupado se aplana sin perder tareas.
-> - [ ] `limit` se aplica después de aplanar.
-> - [ ] Tareas con enlaces y fechas se normalizan como en `TABLE`.
-> - [ ] `TABLE` y `LIST` siguen igual.
-> - [ ] Hay tests con grupos anidados y con tareas sin `due`.
-> - [ ] `docs/workflows.md` documenta el contrato.
-> - [ ] `bun test`, `bun run build` y `bun run lint` pasan.
+> - [x] `TASK` devuelve filas planas con el contrato acordado.
+> - [x] Un `TASK` agrupado se aplana sin perder tareas.
+> - [x] `limit` se aplica después de aplanar.
+> - [x] Tareas con enlaces y fechas se normalizan como en `TABLE`.
+> - [x] `TABLE` y `LIST` siguen igual.
+> - [x] Hay tests con grupos anidados y con tareas sin `due`.
+> - [x] `docs/workflows.md` documenta el contrato.
+> - [x] `bun test`, `bun run build` y `bun run lint` pasan.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [ ] Definir el contrato de fila de tarea y documentarlo.
-> - [ ] Implementar el aplanado de `Grouping` en `dataviewRows`.
-> - [ ] Añadir la rama `task` y el límite posterior.
-> - [ ] Tests: grupo plano, grupo anidado, `limit`, enlaces y fechas.
-> - [ ] Verificar con una consulta `TASK` real en la bóveda.
-> - [ ] Publicar.
+> - [x] Definir el contrato de fila de tarea y documentarlo.
+> - [x] Implementar el aplanado de `Grouping` en `dataviewRows`.
+> - [x] Añadir la rama `task` y el límite posterior.
+> - [x] Tests: grupo plano, grupo anidado, `limit`, enlaces y fechas.
+> - [x] Verificar con una consulta `TASK` real en la bóveda.
+> - [x] Publicar.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Una consulta `TASK` real devuelve filas útiles en un workflow.
-> - [ ] `TABLE` y `LIST` no cambian.
-> - [ ] Build, lint y tests en verde.
-> - [ ] Release 0.5.51 publicada (o 0.5.52 si crece).
+> - [x] Una consulta `TASK` real devuelve filas útiles en un workflow.
+> - [x] `TABLE` y `LIST` no cambian.
+> - [x] Build, lint y tests en verde.
+> - [x] Release 0.5.51 publicada.
 
 ## Documentación / Enlaces
 
@@ -92,5 +93,13 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Rellenar al terminar
-> <!-- Rellenar al terminar. Dejar vacío mientras esté pendiente. -->
+> [!example]- Cierre 2026-12-09 — 0.5.51
+> **Adaptador.** `dataviewRows` acepta `type: "task"`, aplana `Grouping` (`{ key, rows }`) recursivamente y devuelve una fila por tarea con `text`, `completed`, `path`, `line`, `tags`, `due` y `link`. `limit` se aplica después de aplanar; `TABLE` y `LIST` no cambian.
+>
+> **Robustez.** Soporta grupos anidados, `DataArray` y evita ciclos en el agrupado. Las subtareas no se expanden; cada fila es una tarea de primer nivel.
+>
+> **Docs.** `docs/workflows.md` documenta `TASK` y su contrato.
+>
+> **Prueba real.** Consulta `TASK GROUP BY path LIMIT 2` con `limit: 3`: nodo `done`, 3 filas, con `text`, `completed`, `path`, `line`, `tags`, `due` y `link` correctos.
+>
+> **Verificación global.** 630 pass, 0 fail, 2 174 expectativas, 75 archivos. Build y lint en verde. `main.js` 481.8 kb.
