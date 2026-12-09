@@ -1,4 +1,12 @@
-import { getLanguage, MarkdownView, Notice, Plugin, WorkspaceLeaf } from "obsidian";
+import {
+  getLanguage,
+  MarkdownView,
+  Notice,
+  parseYaml,
+  Plugin,
+  TextFileView,
+  WorkspaceLeaf,
+} from "obsidian";
 import { ComposioClient } from "./core/composio/client";
 import type {
   ComposioConnectedAccount,
@@ -44,6 +52,13 @@ import { registerWorkflowCommands } from "./modules/workspaces/workflows/canvas/
 import { WorkflowController } from "./modules/workspaces/workflows/engine/controller";
 import { WorkflowCard } from "./modules/workspaces/workflows/ui/card/card";
 import { INSPECTOR_VIEW_TYPE, WorkflowInspectorView } from "./modules/workspaces/workflows/ui/inspector/inspector";
+import { isWorkflowGraphPath, shouldShowInspector } from "./modules/workspaces/workflows/ui/inspector/open-policy";
+import { getCanvasSurface } from "./modules/workspaces/workflows/canvas/native";
+import {
+  selectWorkflowNode as selectWorkflowNodeInCanvas,
+  watchCanvasSelection,
+  type NodeSelection,
+} from "./modules/workspaces/workflows/canvas/selection";
 import {
   isWorkflowSourceExtension,
   workflowFileExtensions,
@@ -80,6 +95,12 @@ export default class ComposioToolsPlugin extends Plugin {
     { result: ComposioExecutionResult; at: number }
   >();
   private blockValues = new Map<string, string>();
+  /** Workflow que se enseñó en el inspector al abrirlo. */
+  private inspectorPath?: string;
+  /** Workflows cuya pestaña del inspector cerró el usuario en esta sesión. */
+  private readonly inspectorDismissed = new Set<string>();
+  /** Canvas cuya selección se está siguiendo, para restaurarlo al salir. */
+  private canvasWatch?: { leaf: WorkspaceLeaf; off: () => void };
 
   // Implementaciones en `src/plugin/`: funciones con `this: ComposioToolsPlugin`.
   loadSettings = loadSettings;
@@ -115,6 +136,15 @@ export default class ComposioToolsPlugin extends Plugin {
 
     this.registerView(VIEW_TYPE, (leaf) => new ComposioView(leaf, this));
     this.registerView(INSPECTOR_VIEW_TYPE, (leaf) => new WorkflowInspectorView(leaf, this));
+    this.registerEvent(this.app.workspace.on("active-leaf-change", (leaf) => {
+      void this.autoShowInspector(leaf);
+    }));
+    // Si el usuario cierra la pestaña, no se vuelve a abrir sola para ese workflow.
+    this.registerEvent(this.app.workspace.on("layout-change", () => {
+      if (this.inspectorPath && !this.hasInspector()) {
+        this.inspectorDismissed.add(this.inspectorPath);
+      }
+    }));
     // Misma estructura JSON que Canvas: la vista nativa pinta nodos/aristas.
     // Una vista propia (sin textarea) puede sustituir esto más adelante.
     this.registerExtensions(workflowFileExtensions(), "canvas");
@@ -264,6 +294,8 @@ export default class ComposioToolsPlugin extends Plugin {
   }
 
   onunload(): void {
+    this.canvasWatch?.off();
+    this.canvasWatch = undefined;
     void removeEditingToolbarMenu(this.app);
   }
 
@@ -293,9 +325,135 @@ export default class ComposioToolsPlugin extends Plugin {
       leaf = right;
       await leaf.setViewState({ type: INSPECTOR_VIEW_TYPE, active: true });
     }
-    const view = leaf.view;
-    if (view instanceof WorkflowInspectorView) await view.setTarget(target, nodeId);
+    const view = await this.inspectorView(leaf);
+    if (view) await view.setTarget(target, nodeId);
+    if (target) {
+      this.inspectorPath = target;
+      this.inspectorDismissed.delete(target);
+    }
     await this.app.workspace.revealLeaf(leaf);
+  }
+
+  /**
+   * Vista del inspector de esa hoja. Obsidian restaura las vistas del lateral
+   * de forma diferida: hasta que se carga, `leaf.view` no es la del inspector.
+   */
+  private async inspectorView(leaf: WorkspaceLeaf): Promise<WorkflowInspectorView | undefined> {
+    if (!(leaf.view instanceof WorkflowInspectorView)) {
+      await leaf.setViewState({ type: INSPECTOR_VIEW_TYPE, active: false });
+    }
+    return leaf.view instanceof WorkflowInspectorView ? leaf.view : undefined;
+  }
+
+  private hasInspector(): boolean {
+    return this.app.workspace.getLeavesOfType(INSPECTOR_VIEW_TYPE).length > 0;
+  }
+
+  /**
+   * Pestaña del inspector en el sidebar derecho, sin activarla. Reutiliza la
+   * que ya existe y nunca reemplaza la pestaña del panel de Composio.
+   */
+  private async quietInspectorLeaf(): Promise<WorkspaceLeaf | undefined> {
+    const existing: WorkspaceLeaf | undefined =
+      this.app.workspace.getLeavesOfType(INSPECTOR_VIEW_TYPE)[0];
+    if (existing) {
+      await this.inspectorView(existing);
+      return existing;
+    }
+    const right = this.app.workspace.getRightLeaf(false);
+    const free = right && right.view.getViewType() !== VIEW_TYPE ? right : undefined;
+    const leaf = free ?? this.app.workspace.getRightLeaf(true) ?? undefined;
+    if (!leaf) return;
+    await leaf.setViewState({ type: INSPECTOR_VIEW_TYPE, active: false });
+    return leaf;
+  }
+
+  /** Enseña el workflow en el inspector sin quitar el foco al Canvas. */
+  private async showInspector(path: string): Promise<void> {
+    const leaf = await this.quietInspectorLeaf();
+    if (!leaf) return;
+    const view = await this.inspectorView(leaf);
+    if (view) await view.setTarget(path);
+    this.inspectorPath = path;
+    this.inspectorDismissed.delete(path);
+    const split = this.app.workspace.rightSplit;
+    if (split?.collapsed) split.expand();
+    // Enseña la pestaña sin mover el foco del teclado fuera del Canvas.
+    this.app.workspace.setActiveLeaf(leaf, { focus: false });
+  }
+
+  /** Abre un workflow: enseña su pestaña, sin abrir ventanas ni pestañas de más. */
+  private async autoShowInspector(leaf?: WorkspaceLeaf | null): Promise<void> {
+    void this.watchCanvas(leaf);
+    const file = this.app.workspace.getActiveFile();
+    // Fuera de un workflow no hay nada que inspeccionar: el panel se retira.
+    if (file && !isWorkflowGraphPath(file.path)) {
+      this.hideInspector();
+      return;
+    }
+    const show = shouldShowInspector({
+      enabled: this.settings.inspectorOnOpen !== false,
+      path: file?.path,
+      current: this.inspectorPath,
+      open: this.hasInspector(),
+      dismissed: this.inspectorDismissed,
+    });
+    if (show && file) await this.showInspector(file.path);
+  }
+
+  /** Sigue la selección del Canvas activo y la lleva al inspector abierto. */
+  private async watchCanvas(active?: WorkspaceLeaf | null): Promise<void> {
+    if (!active) {
+      this.stopCanvasWatch();
+      return;
+    }
+    if (this.canvasWatch?.leaf === active) return;
+    // Obsidian puede restaurar el Canvas como vista diferida; sin cargarla no
+    // hay `view.canvas` del que leer la selección.
+    if (active.isDeferred) await active.loadIfDeferred();
+    const surface = getCanvasSurface(active.view);
+    if (!surface || !isWorkflowGraphPath(surface.path)) {
+      this.stopCanvasWatch();
+      return;
+    }
+    this.stopCanvasWatch();
+    const yaml = { parse: (source: string) => parseYaml(source) as unknown, stringify: () => "" };
+    const off = watchCanvasSelection(surface, yaml, (selection) => {
+      void this.followCanvasSelection(selection);
+    });
+    this.canvasWatch = off ? { leaf: active, off } : undefined;
+  }
+
+  private stopCanvasWatch(): void {
+    this.canvasWatch?.off();
+    this.canvasWatch = undefined;
+  }
+
+  /** Retira la pestaña del inspector; no cuenta como cierre del usuario. */
+  private hideInspector(): void {
+    const leaf = this.app.workspace.getLeavesOfType(INSPECTOR_VIEW_TYPE)[0];
+    if (!leaf) return;
+    this.inspectorPath = undefined;
+    leaf.detach();
+  }
+
+  /** Elige el nodo en el workflow abierto, desde la lista del inspector. */
+  selectWorkflowNode(path: string, nodeId: string): boolean {
+    const leaf = this.app.workspace.getLeavesOfType("canvas")
+      .find((item) => item.view instanceof TextFileView && item.view.file?.path === path);
+    const surface = getCanvasSurface(leaf?.view);
+    if (!surface) return false;
+    const yaml = { parse: (source: string) => parseYaml(source) as unknown, stringify: () => "" };
+    return selectWorkflowNodeInCanvas(surface, nodeId, yaml);
+  }
+
+  /** Nodo elegido en el Canvas: el inspector cambia a ese nodo, o al workflow. */
+  private async followCanvasSelection(selection: NodeSelection): Promise<void> {
+    if (!this.hasInspector() || this.inspectorPath !== selection.path) return;
+    const leaf = this.app.workspace.getLeavesOfType(INSPECTOR_VIEW_TYPE)[0];
+    if (!leaf) return;
+    const view = await this.inspectorView(leaf);
+    if (view) await view.setTarget(selection.path, selection.nodeId ?? null);
   }
 
   get toolsUpdatedAt(): number {

@@ -144,6 +144,12 @@ export function getSettingDefinitions(this: ComposioSettingTab): SettingDefiniti
       extraButtons: [groupCollapseButton(this, "view")],
       items: [
         {
+          id: "inspector-open",
+          name: t("settings.inspectorOnOpenName"),
+          desc: t("settings.inspectorOnOpenDesc"),
+          control: { type: "toggle", key: "inspectorOnOpen" },
+        },
+        {
           id: "toolkits",
           name: t("settings.toolkitsName"),
           desc: t("settings.toolkitsDesc"),

@@ -5,7 +5,7 @@ Public product docs for [Composio Tools for Obsidian](https://github.com/jaminsm
 | Doc | Description |
 | --- | --- |
 | [Usage](usage.md) | Side panel, connections, running tools, note blocks |
-| [Workflows](workflows.md) | Canvas nodes, workspaces and panels |
+| [Workflows](workflows.md) | Workflow nodes, workspaces and panels |
 | [Security](security.md) | API keys, SecretStorage, network surface |
 | [Community listing](community.md) | Texts and checklist for community.obsidian.md |
 | [Release notes](release-notes.md) | Changelog used by GitHub Releases |

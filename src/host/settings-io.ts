@@ -41,6 +41,9 @@ export async function loadSettings(this: ComposioToolsPlugin): Promise<void> {
   if (typeof this.settings.workspacesEnabled !== "boolean") {
     this.settings.workspacesEnabled = true;
   }
+  if (typeof this.settings.inspectorOnOpen !== "boolean") {
+    this.settings.inspectorOnOpen = true;
+  }
   this.settings.gruposPlegados = normalizeGruposPlegados(data?.gruposPlegados);
   this.settings.projectApiKey = "";
   this.settings.orgApiKey = "";

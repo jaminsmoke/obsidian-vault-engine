@@ -18,6 +18,7 @@ export type SettingsLike = {
   dominiosImagenPermitidos: string[];
   workspacesEnabled: boolean;
   assistedInstall: boolean;
+  inspectorOnOpen?: boolean;
 };
 
 export type ProjectLike = { id: string; name: string };
@@ -151,6 +152,9 @@ export function applyControlValue(
       return { persist: true };
     case "assistedInstall":
       settings.assistedInstall = Boolean(value);
+      return { persist: true };
+    case "inspectorOnOpen":
+      settings.inspectorOnOpen = Boolean(value);
       return { persist: true };
     case "modoSeguro":
       settings.modoSeguro = Boolean(value);

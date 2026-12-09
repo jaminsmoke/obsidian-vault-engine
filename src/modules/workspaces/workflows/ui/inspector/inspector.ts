@@ -56,7 +56,11 @@ export class WorkflowInspectorView extends ItemView {
     this.runParts = undefined;
   }
 
-  async setTarget(path?: string, nodeId?: string): Promise<void> {
+  /**
+   * Fija el destino del panel. `nodeId` elige un nodo; `null` vuelve a la vista
+   * del workflow (sin nodo) cuando el Canvas se queda sin selección.
+   */
+  async setTarget(path?: string, nodeId?: string | null): Promise<void> {
     const active = this.app.workspace.getActiveFile();
     const next = path ?? (active && isWorkflowSourceExtension(active.extension) ? active.path : undefined);
     const changed = next !== this.path;
@@ -66,9 +70,18 @@ export class WorkflowInspectorView extends ItemView {
       this.loadError = undefined;
     }
     this.path = next;
-    if (nodeId) this.selected = nodeId;
+    const before = this.selected;
+    if (nodeId === null) this.selected = undefined;
+    else if (nodeId) this.selected = nodeId;
+    const selectionChanged = this.selected !== before;
     if (changed || !next) this.render();
-    if (next) await this.loadGraph(next);
+    if (!next) return;
+    // Con el grafo ya leído solo cambia el nodo elegido: no se relee el archivo.
+    if (!changed && this.graph) {
+      if (selectionChanged) this.render();
+      return;
+    }
+    await this.loadGraph(next);
   }
 
   private async loadGraph(path: string): Promise<void> {
@@ -87,7 +100,8 @@ export class WorkflowInspectorView extends ItemView {
     if (revision !== this.revision || path !== this.path) return;
     this.graph = graph;
     this.loadError = message;
-    if (graph && (!this.selected || !graph.nodes.has(this.selected))) this.selected = [...graph.nodes.keys()][0];
+    // Sin nodo elegido se enseña el workflow: el nodo aparece al seleccionarlo.
+    if (graph && this.selected && !graph.nodes.has(this.selected)) this.selected = undefined;
     this.render();
   }
 
@@ -117,6 +131,8 @@ export class WorkflowInspectorView extends ItemView {
       rows.set(id, { button, status: button.createSpan({ cls: "composio-workflow-inspector-node-state" }) });
       button.onclick = () => {
         if (this.selected === id) return;
+        // La misma selección en el workflow: el panel y el grafo no se separan.
+        this.plugin.selectWorkflowNode(path, id);
         this.selected = id;
         this.render();
         this.runParts?.rows.get(id)?.button.focus({ preventScroll: true });

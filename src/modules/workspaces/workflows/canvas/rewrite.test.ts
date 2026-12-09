@@ -105,7 +105,7 @@ describe("guardar la tarjeta", () => {
 
   test("avisa si el nodo no está en el Canvas", () => {
     withLocale("es", () => {
-      expect(() => patchCanvas({ nodes: [] }, "contar", { op: "exists" }, yaml)).toThrow("No se encontró el nodo contar en el Canvas.");
+      expect(() => patchCanvas({ nodes: [] }, "contar", { op: "exists" }, yaml)).toThrow("No se encontró el nodo contar en el workflow.");
       expect(() => patchCardText("sin bloque", "contar", {}, yaml)).toThrow("La tarjeta no contiene un nodo de workflow.");
       expect(() => patchCardText(cardText, "otro", {}, yaml)).toThrow("La tarjeta no pertenece al nodo seleccionado.");
     });

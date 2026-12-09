@@ -32,4 +32,5 @@ export const DEFAULT_SETTINGS: ComposioSettings = {
   pluginsSkipped: [],
   integrations: {},
   assistedInstall: true,
+  inspectorOnOpen: true,
 };

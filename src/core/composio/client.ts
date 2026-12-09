@@ -72,6 +72,8 @@ export interface ComposioSettings {
   integrations: Record<string, boolean>;
   /** Instalación asistida con la API interna de Obsidian (experimental). */
   assistedInstall: boolean;
+  /** Muestra la pestaña del inspector al abrir un workflow (por defecto, sí). */
+  inspectorOnOpen?: boolean;
 }
 
 /**

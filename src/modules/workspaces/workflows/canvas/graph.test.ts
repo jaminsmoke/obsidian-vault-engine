@@ -24,7 +24,7 @@ describe("workflowSource", () => {
     const block = "```composio-workflow\n{ \"id\": \"a\" }\n```";
     withLocale("es", () => {
       expect(() => workflowSource(`${block}\n${block}`)).toThrow(
-        "Cada tarjeta de Canvas admite un solo nodo de workflow.",
+        "Cada tarjeta admite un solo nodo de workflow.",
       );
     });
   });
@@ -77,9 +77,9 @@ describe("readWorkflowGraph", () => {
 
   test("exige un Canvas con nodos", () => {
     withLocale("es", () => {
-      expect(() => readWorkflowGraph(null, parse)).toThrow("El Canvas no contiene tarjetas.");
+      expect(() => readWorkflowGraph(null, parse)).toThrow("El workflow no contiene tarjetas.");
       expect(() => readWorkflowGraph({ nodes: "x" }, parse)).toThrow(
-        "El Canvas no contiene tarjetas.",
+        "El workflow no contiene tarjetas.",
       );
     });
   });

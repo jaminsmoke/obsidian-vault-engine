@@ -2,6 +2,13 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.6.13
+
+- **El inspector se abre con el workflow (P101).** Al abrir un `.workflow`, su pestaña aparece en el sidebar derecho, junto al panel de Composio, sin abrir ventana ni pestaña nueva y sin quitar el foco al grafo. Si el sidebar estaba plegado, se despliega.
+- **Sigue la selección en los dos sentidos.** Elegir un nodo en el workflow cambia el panel a ese nodo; pulsarlo en la lista del panel marca la tarjeta en el workflow. Sin nodo elegido, el panel muestra la lista y el estado del workflow, y no elige uno por su cuenta.
+- **Fuera de un workflow se cierra.** Al pasar a una nota, la pestaña del inspector desaparece. Si la cierras a mano, no vuelve sola para ese workflow. El ajuste **Abrir el inspector con el workflow** (Ajustes → Vista) desactiva la apertura automática.
+- **Lenguaje.** Los textos de esta función hablan de workflow, no de Canvas: el comando, el estado vacío, el guardado y los errores del motor. Un `.workflow` es una extensión del plugin que hoy comparte forma con un `.canvas` y se irá separando poco a poco.
+
 ## 0.6.12
 
 - **Canvas y resultados (P86, P87).** Las tarjetas distinguen los disparadores manuales, de apertura y personalizados. Las tablas tienen desplazamiento propio, encabezados fijos y paginación que conserva el foco del teclado.
