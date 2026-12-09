@@ -1,5 +1,7 @@
 .composio-workflow-card {
   display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--size-4-2);
   --workflow-color: var(--text-accent);
 }
@@ -76,6 +78,34 @@
 .composio-workflow-payload {
   max-width: 100%;
   overflow: auto;
+}
+
+.composio-workflow-table-scroll {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(24rem, 55vh);
+  outline-offset: -2px;
+}
+
+.composio-workflow-table-scroll:focus-visible { outline: 2px solid var(--interactive-accent); }
+
+.composio-workflow-table-scroll .composio-table {
+  inline-size: max-content;
+  min-inline-size: 100%;
+  margin: 0;
+}
+
+.composio-workflow-table-scroll :is(th, td) {
+  min-inline-size: 8rem;
+  max-inline-size: 22rem;
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+
+.composio-workflow-table-scroll th {
+  position: sticky;
+  top: 0;
+  background: var(--background-primary);
 }
 
 .composio-workflow-footer {

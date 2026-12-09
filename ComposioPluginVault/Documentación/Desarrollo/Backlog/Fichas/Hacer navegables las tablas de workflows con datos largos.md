@@ -1,5 +1,5 @@
 ---
-estado: Por hacer
+estado: En curso
 prioridad: Alta
 area: Workflows
 categoria: UX/UI
@@ -56,4 +56,5 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Rellenar al terminar
+> [!example]- Implementación
+> La tabla conserva el contenido íntegro con desplazamiento propio, encabezados fijos y columnas que dejan espacio a los datos. El paginador actualiza únicamente el resultado y conserva el foco.

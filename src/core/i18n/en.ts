@@ -538,6 +538,7 @@ export const en = {
   "wf.out.noValue": "No value",
   "wf.out.needList": "The {format} format needs a list.",
   "wf.out.valueCol": "Value",
+  "wf.out.tableRegion": "Workflow results table",
   "wf.out.results": "{count} results",
   "wf.out.resultsPaged": "{count} results · {page}/{pages}",
   "wf.out.prev": "Previous",

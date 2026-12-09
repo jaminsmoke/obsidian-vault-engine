@@ -42,11 +42,7 @@ export function renderDataviewForm(parent: HTMLElement, node: Extract<WorkflowNo
             origin: settings.origin ? interpolateInputs(settings.origin, inputs) : context.path,
           });
         const output = new WorkflowOutput();
-        const paint = () => {
-          preview.empty();
-          output.renderValue(preview, rows, paint);
-        };
-        paint();
+        output.renderValue(preview, rows);
         status.setText(t("wf.insp.testOk", { count: rows.length }));
       } catch (error) {
         status.setText(errorMessage(error));

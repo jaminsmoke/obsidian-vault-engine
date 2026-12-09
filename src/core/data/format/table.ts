@@ -11,7 +11,7 @@ export function appendDataTable(
   const table = root.createEl("table", { cls: "composio-table" });
   const head = table.createEl("thead").createEl("tr");
   for (const column of columns) {
-    head.createEl("th", { text: column.label || column.path });
+    head.createEl("th", { text: column.label || column.path, attr: { scope: "col" } });
   }
   const body = table.createEl("tbody");
   for (const item of rows) {

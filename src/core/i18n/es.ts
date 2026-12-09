@@ -542,6 +542,7 @@ export const es: Record<MessageKey, string> = {
   "wf.out.noValue": "Sin valor",
   "wf.out.needList": "El formato {format} necesita una lista.",
   "wf.out.valueCol": "Valor",
+  "wf.out.tableRegion": "Tabla de resultados del workflow",
   "wf.out.results": "{count} resultados",
   "wf.out.resultsPaged": "{count} resultados · {page}/{pages}",
   "wf.out.prev": "Anterior",

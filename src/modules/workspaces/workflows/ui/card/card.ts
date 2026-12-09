@@ -149,8 +149,8 @@ export class WorkflowCard extends MarkdownRenderChild {
       });
       if (panel && config.output) {
         const result = snapshot?.outputs.get(config.output);
-        if (result) this.output.renderValue(root, result.data, () => this.render());
-        else this.output.render(root, snapshot?.nodes.get(config.output), () => this.render());
+        if (result) this.output.renderValue(root, result.data);
+        else this.output.render(root, snapshot?.nodes.get(config.output));
       }
       if (panel) this.baseEmbed?.show(path, snapshot?.publishedAt);
       return;
@@ -159,7 +159,7 @@ export class WorkflowCard extends MarkdownRenderChild {
     if (detail) root.createDiv({ cls: "composio-workflow-detail", text: detail });
     const state = snapshot?.nodes.get(config.id);
     if (config.type === "print" && state?.status === "done") {
-      this.output.render(root, state, () => this.render());
+      this.output.render(root, state);
     } else {
       root.createDiv({
         cls: state?.status === "error" ? "composio-block-error" : "composio-workflow-status",

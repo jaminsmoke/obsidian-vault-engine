@@ -35,16 +35,16 @@ export class WorkflowOutput {
   private page = 0;
   private shown?: { node: PrintNode; data: unknown };
 
-  render(root: HTMLElement, state: WorkflowNodeState | undefined, repaint: () => void): void {
+  render(root: HTMLElement, state: WorkflowNodeState | undefined): void {
     if (state?.status !== "done" || !state.result) return;
-    this.renderResult(root, state.result, repaint);
+    this.renderResult(root, state.result);
   }
 
-  renderValue(root: HTMLElement, data: unknown, repaint: () => void): void {
-    this.renderResult(root, { node: automatic, data }, repaint);
+  renderValue(root: HTMLElement, data: unknown): void {
+    this.renderResult(root, { node: automatic, data });
   }
 
-  private renderResult(root: HTMLElement, result: { node: PrintNode; data: unknown }, repaint: () => void): void {
+  private renderResult(root: HTMLElement, result: { node: PrintNode; data: unknown }): void {
     if (!this.shown || this.shown.data !== result.data || this.shown.node !== result.node) {
       this.shown = result;
       this.page = 0;
@@ -75,31 +75,47 @@ export class WorkflowOutput {
     }
     const pageSize = 10;
     const pages = Math.ceil(rows.length / pageSize);
-    const subset = rows.slice(this.page * pageSize, (this.page + 1) * pageSize);
-    if (format === "table") {
-      const wrap = root.createDiv({ cls: "composio-workflow-payload" });
-      const first = rows[0];
-      const inferred = isRecord(first) ? Object.keys(first).slice(0, 6).map((path) => ({ path })) : [];
-      const columns = node.columns.length ? node.columns : inferred.length ? inferred : [{ label: t("wf.out.valueCol"), path: "" }];
-      appendDataTable(wrap, subset, columns, node.link);
-    } else {
-      const list = root.createEl("ul", { cls: "composio-workflow-payload" });
-      for (const row of subset) {
-        list.createEl("li", { text: node.item ? renderTemplate(node.item, row) : summarizeItem(row) });
-      }
-    }
-    const footer = root.createDiv({ cls: "composio-workflow-footer" });
-    footer.createSpan({
-      text: pages > 1
+    const toolbar = root.createDiv({ cls: "composio-workflow-footer" });
+    const count = toolbar.createSpan({ attr: { role: "status" } });
+    const previous = pages > 1 ? toolbar.createEl("button", { text: t("wf.out.prev") }) : undefined;
+    const next = pages > 1 ? toolbar.createEl("button", { text: t("wf.out.next") }) : undefined;
+    const container = format === "table"
+      ? root.createDiv({
+        cls: "composio-workflow-table-scroll",
+        attr: { tabindex: "0", role: "region", "aria-label": t("wf.out.tableRegion") },
+      })
+      : root.createEl("ul", { cls: "composio-workflow-payload" });
+
+    const paint = () => {
+      count.setText(pages > 1
         ? t("wf.out.resultsPaged", { count: rows.length, page: this.page + 1, pages })
-        : t("wf.out.results", { count: rows.length }),
-    });
-    if (pages <= 1) return;
-    const previous = footer.createEl("button", { text: t("wf.out.prev") });
-    const next = footer.createEl("button", { text: t("wf.out.next") });
-    previous.disabled = this.page === 0;
-    next.disabled = this.page === pages - 1;
-    previous.onclick = () => { this.page--; repaint(); };
-    next.onclick = () => { this.page++; repaint(); };
+        : t("wf.out.results", { count: rows.length }));
+      container.empty();
+      const subset = rows.slice(this.page * pageSize, (this.page + 1) * pageSize);
+      if (format === "table") {
+        const first = rows[0];
+        const inferred = isRecord(first) ? Object.keys(first).slice(0, 6).map((path) => ({ path })) : [];
+        const columns = node.columns.length ? node.columns : inferred.length ? inferred : [{ label: t("wf.out.valueCol"), path: "" }];
+        appendDataTable(container, subset, columns, node.link);
+        container.scrollTop = 0;
+      } else {
+        for (const row of subset) {
+          container.createEl("li", { text: node.item ? renderTemplate(node.item, row) : summarizeItem(row) });
+        }
+      }
+      if (previous) previous.disabled = this.page === 0;
+      if (next) next.disabled = this.page === pages - 1;
+    };
+    if (previous && next) {
+      const move = (offset: number, current: HTMLButtonElement, fallback: HTMLButtonElement) => {
+        const focused = current.ownerDocument.activeElement === current;
+        this.page += offset;
+        paint();
+        if (focused && current.disabled) fallback.focus({ preventScroll: true });
+      };
+      previous.onclick = () => move(-1, previous, next);
+      next.onclick = () => move(1, next, previous);
+    }
+    paint();
   }
 }
