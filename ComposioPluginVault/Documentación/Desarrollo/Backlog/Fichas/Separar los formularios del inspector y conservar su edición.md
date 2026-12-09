@@ -1,11 +1,12 @@
 ---
-estado: Por hacer
+estado: Hecho
 prioridad: Media
 area: Workflows
 tipo: Deuda técnica
 esfuerzo: M
 orden: 575
 creado: 2026-12-09
+cerrado: 2026-12-09
 depende_de:
   - "[[Inspeccionar nodos y ejecuciones]]"
 propuesta: P83
@@ -34,20 +35,20 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Escribir una consulta en Dataview y ejecutar otro workflow conserva texto y foco.
-> - [ ] Al cambiar de Canvas con dos lecturas pendientes prevalece el último Canvas seleccionado.
-> - [ ] Los formularios de evento, condición y Dataview y el render de trazas quedan en archivos separados y mantienen sus acciones actuales.
+> - [x] Escribir una consulta en Dataview y ejecutar otro workflow conserva texto y foco.
+> - [x] Al cambiar de Canvas con dos lecturas pendientes prevalece el último Canvas seleccionado.
+> - [x] Los formularios de evento, condición y Dataview y el render de trazas quedan en archivos separados y mantienen sus acciones actuales.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [ ] Separar vista, editores y trazas. Reusar las filas comunes de formulario donde ya se repiten.
-> - [ ] Añadir una prueba de actualización fuera de contexto y verificar el foco en Obsidian.
+> - [x] Separar vista, editores y trazas. Reusar las filas comunes de formulario donde ya se repiten.
+> - [x] Añadir una prueba de actualización fuera de contexto y verificar el foco en Obsidian.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Pruebas y comprobaciones del cambio registradas.
+> - [x] Pruebas y comprobaciones del cambio registradas.
 
 ## Documentación / Enlaces
 
@@ -56,4 +57,5 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Rellenar al terminar
+> [!example]- Implementación en 0.6.9
+> Formularios, presentación de ajustes y trazas quedaron separados. En Obsidian, el mismo campo de Dataview mantuvo texto y foco al ejecutar su propio Canvas y otro. Dos lecturas resueltas en orden inverso conservaron la última selección. 668 pruebas, build y lint en verde.

@@ -64,7 +64,7 @@ export class WorkflowController {
   private readonly snapshots = new Map<string, Snapshot>();
   private readonly latest = new Map<string, Snapshot>();
   private readonly latestByEvent = new Map<string, Snapshot>();
-  private readonly listeners = new Set<() => void>();
+  private readonly listeners = new Set<(path?: string) => void>();
   private readonly manualRuns = new PendingRuns<Snapshot>();
   private readonly automaticRuns = new WeakMap<WorkpageOpening, PendingRuns<Snapshot>>();
   private readonly customEvents = new PendingRuns<Snapshot>();
@@ -91,7 +91,7 @@ export class WorkflowController {
     return snapshot?.scope === this.plugin.client.accountScope ? snapshot : undefined;
   }
 
-  subscribe(listener: () => void): () => void {
+  subscribe(listener: (path?: string) => void): () => void {
     this.listeners.add(listener);
     return () => this.listeners.delete(listener);
   }
@@ -179,7 +179,7 @@ export class WorkflowController {
     this.snapshots.set(key, snapshot);
     this.latest.set(path, snapshot);
     this.latestByEvent.set(runKey(path, eventId), snapshot);
-    this.notify();
+    this.notify(path);
     const assertScope = () => {
       if (snapshot.scope !== client.accountScope) throw new Error(t("wfe.accountChanged"));
     };
@@ -194,7 +194,7 @@ export class WorkflowController {
       graphs: new Map(),
       update: (id, state) => {
         snapshot.nodes.set(id, state);
-        this.notify();
+        this.notify(path);
       },
     };
     try {
@@ -229,7 +229,7 @@ export class WorkflowController {
       snapshot.status = "error";
       snapshot.message = errorMessage(error);
     } finally {
-      this.notify();
+      this.notify(path);
     }
     return snapshot;
   }
@@ -336,7 +336,7 @@ export class WorkflowController {
     }
   }
 
-  private notify(): void {
-    for (const listener of this.listeners) listener();
+  private notify(path?: string): void {
+    for (const listener of this.listeners) listener(path);
   }
 }

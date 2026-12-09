@@ -46,7 +46,9 @@ export class WorkflowCard extends MarkdownRenderChild {
       const base = this.containerEl.createDiv();
       this.baseEmbed = this.addChild(new WorkflowBaseEmbed(this.plugin.app, base, this.ctx.sourcePath, this.config.base));
     }
-    this.register(this.plugin.workflows.subscribe(() => this.render()));
+    this.register(this.plugin.workflows.subscribe((path) => {
+      if (!path || path === this.path()) this.render();
+    }));
     this.render();
     if (this.config.type === "view" && this.config.workflow) void this.resolvePanel(this.config, false, true);
   }

@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.6.9
+
+- **Inspector de workflows (P83).** Los resultados se actualizan sin reconstruir el formulario que estás editando. Al cambiar de Canvas, una lectura anterior ya no reemplaza el workflow seleccionado. Los formularios de eventos, condiciones y Dataview viven en archivos separados.
+
 ## 0.6.8
 
 - **Registro de workflows y eventos (P82).** Las búsquedas reutilizan un índice que se actualiza al cambiar archivos o manifiestos. Los eventos custom válidos siguen disponibles si otro nombre tiene un conflicto y el mensaje indica sus rutas.
