@@ -11,7 +11,7 @@
 .composio-workflow-card[data-family="logic"] { --workflow-color: var(--color-orange); }
 .composio-workflow-card[data-family="output"] { --workflow-color: var(--color-green); }
 
-.composio-workflow-card h3 {
+.composio-workflow-card :is(h2, h3) {
   margin: 0;
   font-size: var(--font-ui-large);
   overflow-wrap: anywhere;

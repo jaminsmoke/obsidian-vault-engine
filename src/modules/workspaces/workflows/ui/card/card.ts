@@ -29,6 +29,7 @@ export class WorkflowCard extends MarkdownRenderChild {
     private readonly plugin: ComposioToolsPlugin,
     private readonly ctx: MarkdownPostProcessorContext,
     private readonly source: string,
+    private readonly panelHeading: "h2" | "h3" = "h3",
   ) {
     super(el);
   }
@@ -114,17 +115,20 @@ export class WorkflowCard extends MarkdownRenderChild {
       attr: { "data-kind": config.type, "data-family": panel ? "output" : nodeLibrary[config.type].family },
     });
     if (panel) {
-      root.createEl("h3", { text: config.label ?? "Workflow" });
+      if (config.workflow) root.dataset.workflow = config.workflow;
+      root.createEl(this.panelHeading, { text: config.label ?? config.workflow ?? t("wf.card.workflow") });
     } else {
       renderNodeHeading(root, config);
       renderNodePorts(root, config);
     }
     if (config.type === "event" || panel) {
+      const error = this.panelError ?? (snapshot?.status === "error" ? snapshot.message : undefined);
+      const running = snapshot?.status === "running";
       const button = root.createEl("button", {
-        text: snapshot?.status === "running" ? t("detail.running") : t("wf.card.run"),
+        text: error && !running && !this.locating ? t("wf.card.retry") : t("wf.card.run"),
         cls: "mod-cta",
       });
-      button.disabled = this.locating || snapshot?.status === "running";
+      button.disabled = this.locating || running;
       button.onclick = () => {
         if (panel) {
           void this.resolvePanel(config, true);
@@ -141,16 +145,27 @@ export class WorkflowCard extends MarkdownRenderChild {
           if (path) void this.plugin.inspectWorkflow(path, config.id);
         };
       }
-      const error = this.panelError ?? snapshot?.message;
+      const result = panel && config.output ? snapshot?.outputs.get(config.output) : undefined;
+      const node = panel && config.output ? snapshot?.nodes.get(config.output) : undefined;
+      const data = result?.data ?? (node?.status === "done" ? node.result?.data : undefined);
+      const empty = Array.isArray(data) && data.length === 0;
+      const opening = panel ? workpageOpeningFor(this.containerEl, this.ctx.sourcePath) : undefined;
+      const launchesOnOpen = this.panelTarget?.kind === "page-open" && opening
+        && allowsPageOpen(opening, this.panelTarget.path, this.plugin.settings);
+      const messageIsError = Boolean(error && !this.locating && !running);
+      const status = running ? t("detail.running")
+        : this.locating ? t("wf.card.resolving")
+        : error ?? (snapshot?.status === "done" ? t("wf.card.done")
+          : launchesOnOpen ? t("wf.card.automatic") : t("wf.card.pending"));
       const message = root.createDiv({
-        cls: error ? "composio-block-error" : "composio-workflow-status",
-        text: error ?? (snapshot?.status === "done" ? t("wf.card.done") : t("wf.card.readOnly")),
+        cls: messageIsError ? "composio-block-error" : "composio-workflow-status",
+        text: status,
         attr: { role: "status" },
       });
+      message.hidden = !running && !this.locating && snapshot?.status === "done" && empty;
       if (panel && config.output) {
-        const result = snapshot?.outputs.get(config.output);
         if (result) this.output.renderValue(root, result.data);
-        else this.output.render(root, snapshot?.nodes.get(config.output));
+        else this.output.render(root, node);
       }
       if (panel) this.baseEmbed?.show(path, snapshot?.publishedAt);
       return;

@@ -481,18 +481,6 @@
   padding: 1.25rem 1.5rem 2rem;
 }
 
-.composio-workpage-format-badge {
-  display: inline-block;
-  margin: 0 0 0.75rem;
-  padding: 0.15rem 0.5rem;
-  border-radius: 4px;
-  font-size: 0.7rem;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  background: var(--background-secondary);
-}
-
 .composio-workpage-markdown {
   padding: 0;
 }
@@ -513,14 +501,6 @@
   background: var(--background-secondary);
   color: var(--text-muted);
   font-size: 0.85rem;
-}
-
-.composio-workpage-kicker {
-  margin: 0 0 0.25rem;
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--text-muted);
 }
 
 .composio-workpage-header h1 {
@@ -549,11 +529,6 @@
   color: var(--text-muted);
 }
 
-.composio-workpage-workflows > h2 {
-  margin: 0 0 0.75rem;
-  font-size: 1.1rem;
-}
-
 .composio-workpage-empty {
   color: var(--text-muted);
 }
@@ -561,12 +536,23 @@
 .composio-workpage-workflows {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
 }
 
-.composio-workpage-workflow-meta {
-  margin: 0 0 0.35rem;
-  font-size: 0.75rem;
+.composio-workpage-workflow {
+  min-width: 0;
+  padding-block: var(--size-4-4);
+  border-block-start: 1px solid var(--background-modifier-border);
+}
+
+.composio-workpage-details {
+  margin-block-start: var(--size-4-5);
+  font-size: var(--font-ui-small);
   color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.composio-workpage-details > summary {
+  cursor: pointer;
+  padding-block: var(--size-4-1);
 }
 

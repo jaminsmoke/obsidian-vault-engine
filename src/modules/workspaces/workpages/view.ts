@@ -129,8 +129,6 @@ export class WorkpageView extends TextFileView {
 
   private async renderMarkdown(token: number): Promise<void> {
     if (!this.rootEl) return;
-    const badge = this.rootEl.createDiv({ cls: "composio-workpage-format-badge" });
-    badge.setText(t("wp.formatMarkdown"));
     const host = this.rootEl.createDiv({ cls: "composio-workpage-markdown markdown-preview-view" });
     const path = this.file?.path ?? "";
     try {
@@ -149,6 +147,14 @@ export class WorkpageView extends TextFileView {
         text: errorMessage(error),
       });
     }
+    if (token === this.renderToken) {
+      const workflows = Array.from(host.querySelectorAll(".composio-workflow-card[data-workflow]"))
+        .flatMap((card) => {
+          const id = card.getAttribute("data-workflow");
+          return id ? [id] : [];
+        });
+      this.renderDetails("markdown", workflows);
+    }
   }
 
   private renderJson(): void {
@@ -165,11 +171,6 @@ export class WorkpageView extends TextFileView {
       return;
     }
 
-    this.rootEl.createDiv({
-      cls: "composio-workpage-format-badge",
-      text: t("wp.formatJson"),
-    });
-
     const header = this.rootEl.createDiv({ cls: "composio-workpage-header" });
     if (document.header?.banner) {
       const url = this.bannerUrl(document.header.banner);
@@ -185,10 +186,6 @@ export class WorkpageView extends TextFileView {
         });
       }
     }
-    header.createEl("p", {
-      cls: "composio-workpage-kicker",
-      text: "Work page",
-    });
     header.createEl("h1", { text: document.title });
     const lead = document.header?.subtitle ?? document.description;
     if (lead) {
@@ -220,27 +217,36 @@ export class WorkpageView extends TextFileView {
         cls: "composio-workpage-empty",
         text: t("wp.noWorkflows"),
       });
+      this.renderDetails("json");
       return;
     }
 
     const list = this.rootEl.createDiv({ cls: "composio-workpage-workflows" });
-    list.createEl("h2", { text: "Workflows" });
     const ctx = this.panelContext();
     for (const ref of document.workflows) {
       const section = list.createDiv({ cls: "composio-workpage-workflow" });
-      section.createEl("p", {
-        cls: "composio-workpage-workflow-meta",
-        text: `Workflow · ${ref.workflow}`,
-      });
       const host = section.createDiv();
       const card = new WorkflowCard(
         host,
         this.plugin,
         ctx,
         workpageRefToPanelSource(ref),
+        "h2",
       );
       this.addChild(card);
       this.cards.push(card);
+    }
+    this.renderDetails("json", document.workflows.map((ref) => ref.workflow));
+  }
+
+  private renderDetails(kind: "json" | "markdown", workflows: string[] = []): void {
+    if (!this.rootEl) return;
+    const details = this.rootEl.createEl("details", { cls: "composio-workpage-details" });
+    details.createEl("summary", { text: t("wp.details") });
+    details.createEl("p", { text: t(kind === "json" ? "wp.formatJson" : "wp.formatMarkdown") });
+    if (workflows.length) {
+      const list = details.createEl("ul");
+      for (const id of new Set(workflows)) list.createEl("li").createEl("code", { text: id });
     }
   }
 }

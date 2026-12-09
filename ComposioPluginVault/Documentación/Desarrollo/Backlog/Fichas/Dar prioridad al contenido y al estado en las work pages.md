@@ -1,5 +1,5 @@
 ---
-estado: Por hacer
+estado: En curso
 prioridad: Media
 area: Workflows
 categoria: UX/UI
@@ -55,4 +55,5 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Rellenar al terminar
+> [!example]- Implementación
+> El título y las tarjetas aparecen antes de los detalles técnicos. Las tarjetas distinguen espera, ejecución, resultado, vacío y error, y dejan visible la acción de reintentar.
