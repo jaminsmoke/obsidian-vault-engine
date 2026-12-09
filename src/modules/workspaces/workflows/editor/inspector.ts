@@ -1,5 +1,7 @@
 import { t } from "../../../../core/i18n";
 import type { WorkflowEdge } from "../canvas/graph";
+import type { WorkflowNode } from "../nodes/types";
+import type { RenderedEditor } from "../ui/inspector/forms/form";
 import type { Draft } from "./document";
 import type { Pin, Selection } from "./scene";
 import { controls } from "./controls";
@@ -9,6 +11,7 @@ type Actions = {
   apply: (node: string, source: string) => boolean;
   connect: (from: number, to: number) => void;
   disconnect: (edge: WorkflowEdge) => void;
+  form: (parent: HTMLElement, node: WorkflowNode) => RenderedEditor;
   remove: () => void;
 };
 
@@ -20,6 +23,10 @@ export function createInspector(doc: Document, actions: Actions) {
   const nodeChoice = ui.element("select");
   panel.append(ui.field(t("wf.editor.node"), nodeChoice));
   nodeChoice.onchange = () => actions.select(nodeChoice.value || undefined);
+
+  const formHost = ui.element("section");
+  formHost.className = "composio-workflow-editor-form";
+  panel.append(formHost);
 
   const config = ui.element("section");
   const yaml = ui.element("textarea");
@@ -54,6 +61,8 @@ export function createInspector(doc: Document, actions: Actions) {
   let node: string | undefined;
   let source = "";
   let locked = false;
+  let formKey = "";
+  let formEditor: RenderedEditor | undefined;
   const pending = () => Boolean(node && yaml.value !== source);
   function updateButtons() {
     apply.disabled = restore.disabled = locked || !pending();
@@ -86,6 +95,14 @@ export function createInspector(doc: Document, actions: Actions) {
         : "";
       selectedWire.hidden = !wire;
       config.hidden = !card;
+      const key = card ? card.node.id + ":" + card.settings : "";
+      if (key !== formKey) {
+        formKey = key;
+        formHost.empty();
+        formEditor = card ? actions.form(formHost, card.node) : undefined;
+      }
+      formHost.hidden = !card;
+      formEditor?.setRunning(busy);
       remove.setText(wire
         ? wire.list ? t("wf.editor.deleteFlowLink") : t("wf.editor.deleteSelection")
         : t("wf.editor.deleteNode"));

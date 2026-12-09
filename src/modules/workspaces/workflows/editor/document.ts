@@ -66,6 +66,18 @@ export function addNode(draft: Draft, choice: NodeChoice, point: Point): { docum
   };
 }
 
+export function patchNode(
+  draft: Draft, id: string, patch: Record<string, unknown>, parse: Parse, stringify: Serialize,
+): WorkflowDocument {
+  const card = draft.cards.get(id);
+  if (!card) throw new Error(t("wf.editor.chooseNode"));
+  const current = parse(card.settings);
+  if (!isRecord(current)) throw new Error(t("wf.editor.invalidSettings"));
+  const next: Record<string, unknown> = { ...current, ...patch };
+  for (const [key, value] of Object.entries(patch)) if (value === undefined) delete next[key];
+  return editNode(draft, id, stringify(next), parse);
+}
+
 export function editNode(draft: Draft, id: string, source: string, parse: Parse): WorkflowDocument {
   const card = draft.cards.get(id);
   if (!card) throw new Error(t("wf.editor.chooseNode"));

@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.7.3
+
+- **Formularios para todos los nodos (P93).** El inspector del editor y el lateral comparten formularios para herramienta, `for`, `return`, `call`, Templater y `print`, además de evento, condición y Dataview. La herramienta permite elegir entre las tools de lectura y editar cuenta, argumentos y paginación. Cada campo se valida con el parser antes de guardar y la edición YAML sigue disponible para configuraciones avanzadas.
+
 ## 0.7.2
 
 - **Desconectar nodos (P106).** El editor permite quitar una conexión desde el cable, el menú del nodo o la lista Conexiones del inspector. La línea de lista remite a su conexión de ejecución, las ramas de un `if` se eliminan por separado y los vínculos numéricos vuelven a su valor local. Deshacer y rehacer conservan el cambio.

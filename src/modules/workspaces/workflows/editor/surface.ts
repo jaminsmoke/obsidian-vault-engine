@@ -6,11 +6,13 @@ import type { WorkflowDocument } from "../canvas/format";
 import type { WorkflowEdge } from "../canvas/graph";
 import type { WorkflowSnapshot } from "../engine/controller";
 import type { WorkflowInputs } from "../engine/inputs";
+import type { EventNode } from "../nodes/types";
+import { renderNodeForm } from "../ui/inspector/forms/node";
 import { pickWorkflowNode } from "../ui/node-picker";
 import { WorkflowParamsModal } from "../ui/params-modal";
 import { controls } from "./controls";
-import { addNode, bindNumber, connectFlow, deleteNode, disconnectFlow, editNode, inspect, move, read,
-  serialize, unbindNumber, type Draft, type Point } from "./document";
+import { addNode, bindNumber, connectFlow, deleteNode, disconnectFlow, editNode, inspect, move, patchNode,
+  read, serialize, unbindNumber, type Draft, type Point } from "./document";
 import { history } from "./history";
 import { createInspector } from "./inspector";
 import { createRenderer } from "./native";
@@ -19,6 +21,7 @@ import { paintResults } from "./runs";
 
 type Host = {
   plugin: ComposioToolsPlugin;
+  path: string;
   source: string;
   changed: (source: string) => void;
   selected: (node?: string) => void;
@@ -70,6 +73,17 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
     apply: (node, source) => act(() => commit(editNode(log.value, node, source, parse), t("wf.editor.updated"))),
     connect: connectPins,
     disconnect: removeEdge,
+    form: (parent, node) => {
+      const start = [...log.value.graph.nodes.values()].find((item): item is EventNode => item.type === "event");
+      return renderNodeForm(parent, node, {
+        plugin: actions.plugin,
+        path: actions.path,
+        start,
+        save: async (patch, notice) => {
+          commit(patchNode(log.value, node.id, patch, parse, stringify), notice ?? t("wf.editor.updated"));
+        },
+      });
+    },
     remove: () => { if (picked) removeSelection(picked); },
   });
   inspector.panel.prepend(result);

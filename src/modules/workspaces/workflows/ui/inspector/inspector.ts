@@ -6,11 +6,10 @@ import { updateCanvasNode } from "../../canvas/edit";
 import { isWorkflowSourceExtension, parseWorkflowDocument } from "../../canvas/format";
 import { readWorkflowGraph, type WorkflowGraph } from "../../canvas/graph";
 import { nodeLibrary } from "../../nodes/library";
+import type { EventNode } from "../../nodes/types";
 import { describeNodeState } from "../card/appearance";
-import { renderDataviewForm } from "./forms/dataview";
-import { renderEventForm } from "./forms/event";
-import { renderIfForm } from "./forms/condition";
 import type { RenderedEditor, SaveNode } from "./forms/form";
+import { renderNodeForm } from "./forms/node";
 import { renderSettings, section } from "./settings";
 import { renderTrace, stateTrace } from "./trace";
 
@@ -148,12 +147,8 @@ export class WorkflowInspectorView extends ItemView {
         await this.loadGraph(path);
         new Notice(notice ?? t("wf.insp.nodeUpdated", { id: node.id }));
       };
-      if (node.type === "event") editor = renderEventForm(settings, node, save);
-      if (node.type === "if") editor = renderIfForm(settings, node, save);
-      if (node.type === "dataview") {
-        const start = [...graph.nodes.values()].find((item) => item.type === "event");
-        editor = renderDataviewForm(settings, node, { plugin: this.plugin, start, path, save });
-      }
+      const start = [...graph.nodes.values()].find((item): item is EventNode => item.type === "event");
+      editor = renderNodeForm(settings, node, { plugin: this.plugin, path, start, save });
     }
     this.runParts = { status, rows, editor, outcome: wrap.createDiv() };
     this.renderRun();

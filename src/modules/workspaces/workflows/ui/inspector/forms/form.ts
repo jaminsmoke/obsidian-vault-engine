@@ -10,6 +10,14 @@ export function formRow(form: HTMLElement, title: string) {
   return { row, name };
 }
 
+export function formCheck(form: HTMLElement, title: string, checked: boolean) {
+  const row = form.createEl("label", { cls: "composio-workflow-inspector-row" });
+  const input = row.createEl("input", { type: "checkbox" });
+  input.checked = checked;
+  row.createSpan({ cls: "composio-workflow-inspector-label", text: title });
+  return { row, input };
+}
+
 export function formActions(form: HTMLElement, buildExtra?: (actions: HTMLElement, status: HTMLElement) => void) {
   const actions = form.createDiv({ cls: "composio-workflow-inspector-actions" });
   const status = form.createDiv({ cls: "composio-workflow-status" });

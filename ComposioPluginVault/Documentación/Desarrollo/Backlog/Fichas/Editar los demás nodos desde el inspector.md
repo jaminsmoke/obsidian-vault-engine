@@ -1,5 +1,5 @@
 ---
-estado: Por hacer
+estado: Hecho
 prioridad: Alta
 area: Workflows
 categoria: UX/UI
@@ -7,6 +7,7 @@ tipo: Mejora
 esfuerzo: L
 orden: 625
 creado: 2026-12-09
+cerrado: 2026-12-09
 depende_de:
   - "[[Inspeccionar nodos y ejecuciones]]"
   - "[[Separar los formularios del inspector y conservar su edición]]"
@@ -36,28 +37,31 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Las herramientas y los demás tipos pendientes se pueden configurar desde el nodo con campos validados.
-> - [ ] Un valor inválido marca el campo y conserva el documento válido.
-> - [ ] El guardado modifica la tarjeta seleccionada y conserva las aristas y los metadatos ajenos.
-> - [ ] Los formularios existentes conservan los parámetros, referencias y valores predeterminados.
-> - [ ] El guardado se bloquea mientras el workflow está en marcha.
+> - [x] Las herramientas y los demás tipos pendientes se pueden configurar desde el nodo con campos validados.
+> - [x] Un valor inválido marca el campo y conserva el documento válido.
+> - [x] El guardado modifica la tarjeta seleccionada y conserva las aristas y los metadatos ajenos.
+> - [x] Los formularios existentes conservan los parámetros, referencias y valores predeterminados.
+> - [x] El guardado se bloquea mientras el workflow está en marcha.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [ ] Reutilizar el formulario común y una misma validación para el inspector y el editor.
-> - [ ] Empezar por seleccionar la herramienta y editar los argumentos y la paginación.
-> - [ ] Conectar la escritura al documento del editor, incluyendo deshacer y rehacer.
-> - [ ] Probar la validación de los campos, el guardado y la ejecución en «Cobertura de herramientas» y «Repositories List».
+> - [x] Reutilizar el formulario común y una misma validación para el inspector y el editor.
+> - [x] Empezar por seleccionar la herramienta y editar los argumentos y la paginación.
+> - [x] Conectar la escritura al documento del editor, incluyendo deshacer y rehacer.
+> - [x] Probar la validación de los campos, el guardado y la ejecución en «Cobertura de herramientas» y «Repositories List».
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Tests pasan
-> - [ ] Build OK
-> - [ ] Probado en Obsidian con captura
-> - [ ] Docs / changelog actualizados
-> - [ ] Revisión de seguridad (argumentos y claves en la interfaz)
+> - [x] Tests pasan
+> - [x] Build OK
+> - [x] Probado en Obsidian con captura
+> - [x] Docs / changelog actualizados
+> - [x] Revisión de seguridad (argumentos y claves en la interfaz)
+
+> [!success] Comprobación en Obsidian
+> El editor y el inspector lateral mostraron formularios para evento, herramienta, condición, Dataview, `for`, `call`, Templater, `print` y `return`. La herramienta listó 888 opciones de lectura y conservó cuenta, argumentos y paginación. Vaciar `paginate.path` mostró el error y no escribió el archivo; guardar `per_page` y `pageSize` actualizó solo esa tarjeta y mantuvo las dos aristas y `metadata.revision`. El botón de guardado quedó deshabilitado durante una ejecución y volvió a habilitarse al terminar. 691 pruebas, build y lint en verde.
 
 ## Documentación / Enlaces
 
@@ -67,5 +71,5 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Rellenar al terminar
-> <!-- Rellenar al terminar. Dejar vacío mientras esté pendiente. -->
+> [!example]- Implementación en 0.7.3
+> Los formularios del inspector se reutilizan en el editor mediante `renderNodeForm`. Se añadieron formularios para `tool` (selector de lectura, cuenta, argumentos y paginación), `for`, `return` (nombre y proyección a Base), `call`, Templater y `print`. Cada formulario valida con el parser antes de guardar; el editor aplica el cambio con `patchNode`, que conserva aristas, metadatos y el historial de deshacer. La edición YAML sigue disponible para configuraciones avanzadas.

@@ -67,6 +67,7 @@ export class WorkflowFileView extends TextFileView {
     try {
       const surface = await mountWorkflowSurface(this.contentEl, {
         plugin: this.plugin,
+        path: file.path,
         source: this.source,
         changed: (source) => {
           if (scope.signal.aborted || this.file !== file) return;

@@ -1,7 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import { nodeLibrary } from "../nodes/library";
 import {
-  addNode, bindNumber, connectFlow, deleteNode, disconnectFlow, inspect, move, read, serialize, unbindNumber,
+  addNode, bindNumber, connectFlow, deleteNode, disconnectFlow, inspect, move, patchNode, read, serialize,
+  unbindNumber,
 } from "./document";
 import { history } from "./history";
 
@@ -29,6 +30,25 @@ describe("edición directa del documento workflow", () => {
     expect(saved.cards.get("inicio")?.position).toEqual({ x: 13, y: 8 });
     const removed = deleteNode(saved, "inicio");
     expect(removed.edges).toEqual([]);
+  });
+
+  test("patchNode cambia solo la tarjeta y conserva aristas y metadatos", () => {
+    const base = inspect({
+      nodes: [
+        card("e", { type: "start", id: "inicio" }),
+        card("t", { type: "tool", id: "consulta", tool: "EXAMPLE_LIST", account: "cuenta", args: { page: 1 } }),
+        card("r", { type: "return", id: "salida", name: "datos" }),
+      ],
+      metadata: { revision: 7 },
+    }, parse);
+    const routed = inspect(connectFlow(base, "inicio", "next", "consulta"), parse);
+    const full = inspect(connectFlow(routed, "consulta", "next", "salida"), parse);
+    const patched = patchNode(full, "consulta", { args: { page: 2 }, account: undefined }, parse, stringify);
+    const saved = inspect(patched, parse);
+    expect(saved.cards.get("consulta")?.node).toMatchObject({ args: { page: 2 } });
+    expect(parse(saved.cards.get("consulta")?.settings ?? "")).not.toHaveProperty("account");
+    expect(saved.document.edges).toHaveLength(2);
+    expect(saved.document.metadata).toEqual({ revision: 7 });
   });
 
   test("desconecta solo la rama elegida y conserva los nodos y la otra rama", () => {
