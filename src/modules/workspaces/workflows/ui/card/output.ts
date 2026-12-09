@@ -12,6 +12,14 @@ import type { PrintNode } from "../../nodes/types";
 
 const automatic: PrintNode = { type: "print", id: "salida", format: "auto", columns: [] };
 
+/** Formato `auto`: registros → tabla; escalares → lista; objeto suelto → JSON. */
+export function automaticFormat(data: unknown): "text" | "json" | "list" | "table" {
+  if (!Array.isArray(data)) {
+    return typeof data === "object" && data !== null ? "json" : "text";
+  }
+  return data.length > 0 && data.every((row) => isRecord(row)) ? "table" : "list";
+}
+
 /** Texto del empty state cuando el print termina bien con lista vacía (no es un error). */
 export function emptyPrintCopy(node: PrintNode): { title: string; hint: string } {
   const title = node.label
@@ -42,9 +50,7 @@ export class WorkflowOutput {
       this.page = 0;
     }
     const { data, node } = result;
-    const format = node.format === "auto"
-      ? Array.isArray(data) ? "list" : typeof data === "object" && data !== null ? "json" : "text"
-      : node.format;
+    const format = node.format === "auto" ? automaticFormat(data) : node.format;
     if (format === "text" || format === "json") {
       root.createEl("pre", {
         cls: "composio-workflow-payload",

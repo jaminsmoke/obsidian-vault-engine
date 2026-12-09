@@ -13,7 +13,7 @@ tags:
 ## Resumen
 
 - 132 módulos TypeScript en `src/` (sin contar tests).
-- 75 tests hermanos, 630 casos y 2 174 expectativas.
+- 75 tests hermanos, 633 casos y 2 181 expectativas.
 - 74 módulos con cobertura directa.
 - 4 módulos con cobertura indirecta conocida.
 - 54 módulos sin test hermano; cada uno tiene una decisión anotada (exento o hueco pendiente).
@@ -280,7 +280,8 @@ tags:
 > - [[Documentación/Desarrollo/Backlog/Fichas/Origen configurable para Dataview|P58]] — `origin` y `this` predecibles · Hecho (0.5.50).
 > - [[Documentación/Desarrollo/Backlog/Fichas/Editar consultas de Dataview desde el inspector|P59]] — formulario `query`/`limit`/`origin` · Hecho (0.5.51).
 > - [[Documentación/Desarrollo/Backlog/Fichas/Soporte TASK en el nodo Dataview|P60]] — tareas aplanadas a filas · Hecho (0.5.51).
-> - [[Documentación/Desarrollo/Backlog/Fichas/Piloto real de Dataview en un workflow|P61]] — paquete real de cobertura con Dataview · Por hacer.
+> - [[Documentación/Desarrollo/Backlog/Fichas/Piloto real de Dataview en un workflow|P61]] — paquete real de cobertura con Dataview · Hecho (mantener; tabla vía P62).
+> - [[Documentación/Desarrollo/Backlog/Fichas/Tabla automática para salidas de registros|P62]] — tabla automática para arrays de registros en work pages · Hecho (0.5.52).
 
 ## Mantenimiento
 

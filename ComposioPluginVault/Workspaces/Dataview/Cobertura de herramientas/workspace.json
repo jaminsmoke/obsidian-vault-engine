@@ -1,0 +1,8 @@
+{
+	"composioWorkspaceVersion": 1,
+	"id": "dataview.cobertura-herramientas",
+	"title": "Cobertura de herramientas",
+	"family": "Dataview",
+	"workflow": "Flujo.workflow",
+	"workpage": "Cobertura de herramientas.workpage"
+}

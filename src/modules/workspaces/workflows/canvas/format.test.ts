@@ -179,20 +179,30 @@ describe("parse/serialize .workflow", () => {
     const workflowFiles = walk(workflowsRoot).filter((path) => path.endsWith(".workflow"));
     const canvasInWorkflows = walk(workflowsRoot).filter((path) => path.endsWith(".canvas"));
     expect(canvasInWorkflows).toEqual([]);
-    expect(workflowFiles.map(toPosix)).toEqual([
+    expect(workflowFiles.map(toPosix).sort()).toEqual([
+      toPosix(resolve(workflowsRoot, "Dataview/Cobertura de herramientas/Flujo.workflow")),
       toPosix(resolve(workflowsRoot, "GitHub/Repositories List/Flujo.workflow")),
-    ]);
+    ].sort());
 
-    expect(workflowFiles).toHaveLength(1);
-    const only = workflowFiles[0];
-    if (!only) throw new Error("sin Flujo.workflow de ejemplo");
-    const doc = parseWorkflowDocument(readFileSync(only, "utf8"));
-    const graph = readWorkflowGraph(doc, Bun.YAML.parse);
-    expect(graph.nodes.has("inicio")).toBe(true);
-    expect(graph.nodes.has("salida")).toBe(true);
-    const start = graph.nodes.get("inicio");
-    const ret = graph.nodes.get("salida");
-    expect(start?.type === "start" ? start.workflow : undefined).toBe("github.repositories-list");
-    expect(ret?.type === "return" ? ret.name : undefined).toBe("repositorios");
+    const load = (relative: string) =>
+      readWorkflowGraph(
+        parseWorkflowDocument(readFileSync(resolve(workflowsRoot, relative), "utf8")),
+        Bun.YAML.parse,
+      );
+    const github = load("GitHub/Repositories List/Flujo.workflow");
+    const githubStart = github.nodes.get("inicio");
+    const githubReturn = github.nodes.get("salida");
+    expect(githubStart?.type === "start" ? githubStart.workflow : undefined)
+      .toBe("github.repositories-list");
+    expect(githubReturn?.type === "return" ? githubReturn.name : undefined)
+      .toBe("repositorios");
+
+    const dataview = load("Dataview/Cobertura de herramientas/Flujo.workflow");
+    const dataviewStart = dataview.nodes.get("inicio");
+    const dataviewReturn = dataview.nodes.get("salida");
+    expect(dataviewStart?.type === "start" ? dataviewStart.workflow : undefined)
+      .toBe("dataview.cobertura-herramientas");
+    expect(dataviewReturn?.type === "return" ? dataviewReturn.name : undefined)
+      .toBe("cobertura");
   });
 });

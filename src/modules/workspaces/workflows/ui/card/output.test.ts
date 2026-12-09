@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { withLocale } from "../../../../../core/i18n";
-import { emptyPrintCopy } from "./output";
+import { automaticFormat, emptyPrintCopy } from "./output";
 import type { PrintNode } from "../../nodes/types";
 
 const print = (partial: Partial<PrintNode> = {}): PrintNode => ({
@@ -9,6 +9,26 @@ const print = (partial: Partial<PrintNode> = {}): PrintNode => ({
   format: "table",
   columns: [],
   ...partial,
+});
+
+describe("automaticFormat", () => {
+  test("usa tabla cuando todas las filas son registros", () => {
+    expect(automaticFormat([{ toolkit: "gmail", Total: 63 }, { toolkit: "notion", Total: 62 }]))
+      .toBe("table");
+  });
+
+  test("usa lista para escalares, mixtos o vacío", () => {
+    expect(automaticFormat(["a", "b"])).toBe("list");
+    expect(automaticFormat([1, 2])).toBe("list");
+    expect(automaticFormat([{ a: 1 }, 2])).toBe("list");
+    expect(automaticFormat([])).toBe("list");
+  });
+
+  test("un objeto suelto es JSON y un escalar es texto", () => {
+    expect(automaticFormat({ a: 1 })).toBe("json");
+    expect(automaticFormat("hola")).toBe("text");
+    expect(automaticFormat(null)).toBe("text");
+  });
 });
 
 describe("emptyPrintCopy", () => {

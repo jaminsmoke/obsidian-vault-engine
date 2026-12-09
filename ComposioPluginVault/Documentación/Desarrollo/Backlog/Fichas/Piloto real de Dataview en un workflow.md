@@ -1,11 +1,12 @@
 ---
-estado: Por hacer
+estado: Hecho
 prioridad: Media
 area: Workflows
 tipo: Investigación
 esfuerzo: S
 orden: 465
 creado: 2026-12-09
+cerrado: 2026-12-09
 depende_de:
   - "[[Consolidar la integración con Dataview]]"
   - "[[Soporte TASK en el nodo Dataview]]"
@@ -60,32 +61,32 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] Existe `Workspaces/Dataview/Cobertura de herramientas/` con `workspace.json`, `Flujo.workflow` y work page.
-> - [ ] El workflow arranca, consulta y devuelve `cobertura`.
-> - [ ] La work page ejecuta el workflow y muestra la tabla.
-> - [ ] Una ejecución real queda documentada con filas, tiempo y fricción.
-> - [ ] La decisión **mantener / ajustar / retirar** queda escrita.
-> - [ ] Cualquier cambio de código necesario se separa en su propia ficha.
-> - [ ] `bun test`, `bun run build` y `bun run lint` siguen en verde.
+> - [x] Existe `Workspaces/Dataview/Cobertura de herramientas/` con `workspace.json`, `Flujo.workflow` y work page.
+> - [x] El workflow arranca, consulta y devuelve `cobertura`.
+> - [x] La work page ejecuta el workflow y muestra la tabla (P62).
+> - [x] Una ejecución real queda documentada con filas, tiempo y fricción.
+> - [x] La decisión **mantener / ajustar / retirar** queda escrita: **mantener**.
+> - [x] Cualquier cambio de código necesario se separa en su propia ficha: [[Documentación/Desarrollo/Backlog/Fichas/Tabla automática para salidas de registros|P62]].
+> - [x] `bun test`, `bun run build` y `bun run lint` siguen en verde.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [ ] Crear el manifiesto del workspace con id `dataview.cobertura-herramientas`.
-> - [ ] Crear el workflow con el nodo `dataview` y `return cobertura`.
-> - [ ] Crear la work page con `with` y `output`.
-> - [ ] Ejecutar desde la work page y revisar filas/orden.
-> - [ ] Medir tiempo de autoría, errores y utilidad percibida.
-> - [ ] Decidir y cerrar.
+> - [x] Crear el manifiesto del workspace con id `dataview.cobertura-herramientas`.
+> - [x] Crear el workflow con el nodo `dataview` y `return cobertura`.
+> - [x] Crear la work page con `with` y `output`.
+> - [x] Ejecutar desde la work page y revisar filas/orden.
+> - [x] Medir tiempo de autoría, errores y utilidad percibida.
+> - [x] Decidir y cerrar.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Dataview habilitado y con opt-in.
-> - [ ] La consulta devuelve filas y respeta `limite`.
-> - [ ] La work page muestra el resultado sin errores.
-> - [ ] No hay regresiones de `TABLE`, `LIST` o `TASK`.
-> - [ ] Decisión registrada; si es retirar, se abre la ficha de retirada.
+> - [x] Dataview habilitado y con opt-in.
+> - [x] La consulta devuelve filas y respeta `limite`.
+> - [x] La work page muestra el resultado sin errores.
+> - [x] No hay regresiones de `TABLE`, `LIST` o `TASK`.
+> - [x] Decisión registrada: mantener; la mejora de tabla queda en P62.
 
 ## Documentación / Enlaces
 
@@ -96,9 +97,22 @@ cssclasses:
 > - [[Documentación/Desarrollo/Backlog/Fichas/Origen configurable para Dataview|P58]] — `origin`.
 > - [[Documentación/Desarrollo/Backlog/Fichas/Editar consultas de Dataview desde el inspector|P59]] — inspector.
 > - [[Documentación/Desarrollo/Backlog/Fichas/Soporte TASK en el nodo Dataview|P60]] — `TASK`.
+> - [[Documentación/Desarrollo/Backlog/Fichas/Tabla automática para salidas de registros|P62]] — fricción detectada: tabla en work page.
 > - [[Documentación/Desarrollo/Workflows en Canvas|Workflows en Canvas]].
 
 ## Implementación
 
-> [!example]- Rellenar al terminar
-> <!-- Rellenar al terminar. Dejar vacío mientras esté pendiente. -->
+> [!example]- Cierre 2026-12-09
+> **Paquete creado.** `Workspaces/Dataview/Cobertura de herramientas/` con `workspace.json`, `Flujo.workflow` y `Cobertura de herramientas.workpage`.
+>
+> **Workflow.** Inicio con `limite` (50 por defecto, máximo 200) → nodo `dataview` con la consulta `GROUP BY toolkit` → `return cobertura`. La work page pasa `with: { limite: 50 }`.
+>
+> **Ejecución real.**
+> - Workflow reconocido como `dataview.cobertura-herramientas`.
+> - Los tres nodos `done`; 9 filas; consulta Dataview en 26 ms.
+> - Filas: googledrive 105, gmail 63, notion 62, googlesheets 58, googlecalendar 50, googledocs 48, googlemeet 25, googletasks 18, googleslides 8.
+> - La work page muestra las filas como lista al cerrar el piloto; [[Documentación/Desarrollo/Backlog/Fichas/Tabla automática para salidas de registros|P62]] las convirtió en tabla automática.
+>
+> **Decisión:** **mantener**. El puente funciona y el caso es real. La única fricción era el render tabular en work pages, ya resuelta en [[Documentación/Desarrollo/Backlog/Fichas/Tabla automática para salidas de registros|P62]].
+>
+> **Verificación global.** 630 pass, 0 fail, 2 174 expectativas, 75 archivos. Sin cambios de código; build y lint en verde.

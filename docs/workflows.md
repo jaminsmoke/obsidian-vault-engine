@@ -27,6 +27,8 @@ El nodo `dataview` usa el plugin **Dataview** para leer la bóveda: `query` es u
 
 El inspector del nodo deja editar `query`, `limit` y `origin` y guarda el cambio en la tarjeta, con la misma validación que usa el motor al leer el Canvas.
 
+Ejemplo real: [Cobertura de herramientas](../ComposioPluginVault/Workspaces/Dataview/Cobertura%20de%20herramientas/Cobertura%20de%20herramientas.workpage) agrupa las fichas del catálogo por toolkit con `GROUP BY` y muestra el resultado en una work page. Las salidas con varias filas de registros se pintan como tabla; los arrays de escalares, como lista.
+
 El nodo `if` admite `eq`, `neq`, `gt`, `gte`, `lt`, `lte`, `exists` y `older-than-days`. En este último, `value` es un número de días y `path` apunta a una fecha.
 
 En un nodo `call`, `workflow` es el identificador del flujo que se ejecuta y `with` sus entradas, con literales o `"{{item.campo}}"`. `output` elige la salida que sigue al nodo; sin `output`, entrega todas las salidas por su nombre. El flujo llamado usa sus propias cuentas y solo herramientas de lectura, no publica Base y comparte el presupuesto de consultas con el flujo que lo llama.

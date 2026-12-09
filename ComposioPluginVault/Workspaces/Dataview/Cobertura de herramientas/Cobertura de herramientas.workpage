@@ -1,0 +1,15 @@
+{
+	"composioWorkpageVersion": 1,
+	"title": "Cobertura de herramientas",
+	"description": "Cuenta las fichas del catálogo por toolkit con una consulta DQL de Dataview. La página pide la salida nombrada `cobertura` del workflow (nodo return), no un print del Canvas.",
+	"workflows": [
+		{
+			"workflow": "dataview.cobertura-herramientas",
+			"output": "cobertura",
+			"label": "Calcular cobertura",
+			"with": {
+				"limite": 50
+			}
+		}
+	]
+}

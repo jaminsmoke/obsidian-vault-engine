@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.52
+
+- **Tabla automática para salidas de registros (P62).** Las work pages, paneles y prints con `format: auto` pintan como tabla los arrays en los que todas las filas son objetos; los arrays de escalares siguen como lista. Mejora directamente el informe de cobertura de Dataview y la lista de repositorios. `format: table` y `format: list` siguen mandando.
+
 ## 0.5.51
 
 - **Inspector y tareas de Dataview (P59, P60).** El inspector del nodo `dataview` permite editar `query`, `limit` y `origin` y guardar en la tarjeta, con la misma validación que el motor. El nodo acepta consultas `TASK` y aplana los grupos de Dataview a filas con `text`, `completed`, `path`, `line`, `tags`, `due` y `link`; el límite se aplica después de aplanar. Probado con una consulta `TASK GROUP BY path` en la bóveda.
