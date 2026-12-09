@@ -268,7 +268,7 @@ tags:
 > - [[Documentación/Desarrollo/Backlog/Fichas/Contextualizar la base de src|P48]] — `core/` y `host/` para la base · Hecho (0.5.42).
 > - [[Documentación/Desarrollo/Backlog/Fichas/Separar core por dominio|P49]] — `composio`, `data`, `security`, `runtime` · Hecho (0.5.43).
 > - [[Documentación/Desarrollo/Backlog/Fichas/Subdividir carpetas planas|P50]] — subniveles en core y modules · Hecho (0.5.44).
-> - [[Documentación/Desarrollo/Backlog/Fichas/Extraer la guía de Workflows a docs|P51]] — guía pública de Workflows a `docs/` · **En curso** (hecho, pendiente de release).
+> - [[Documentación/Desarrollo/Backlog/Fichas/Extraer la guía de Workflows a docs|P51]] — guía pública de Workflows a `docs/` · Hecho (0.5.45).
 
 ## Mantenimiento
 

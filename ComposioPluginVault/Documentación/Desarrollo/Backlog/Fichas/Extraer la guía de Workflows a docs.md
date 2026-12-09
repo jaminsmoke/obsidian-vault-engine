@@ -1,11 +1,12 @@
 ---
-estado: En curso
+estado: Hecho
 prioridad: Media
 area: Documentación
 tipo: Mejora
 esfuerzo: S
 orden: 415
 creado: 2026-12-09
+cerrado: 2026-12-09
 depende_de:
   - "[[Extraer documentación pública fuera del vault]]"
 propuesta: P51
@@ -56,7 +57,7 @@ cssclasses:
 > - [x] Stub conserva `[[Workflows en Canvas]]`.
 > - [x] `docs/README.md` actualizado.
 > - [x] Sin tests/build afectados (solo documentación).
-> - [ ] Release publicada.
+> - [x] Release 0.5.45 publicada.
 
 ## Documentación / Enlaces
 
@@ -67,7 +68,7 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Implementación 2026-12-09 (pendiente de release)
+> [!example]- Implementación 2026-12-09 (cierre 0.5.45)
 >
 > ### Resumen
 > La guía de Workflows sale del vault. `docs/` queda como canónico público; el vault conserva el stub y la documentación interna.

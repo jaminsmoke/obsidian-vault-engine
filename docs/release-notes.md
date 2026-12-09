@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.45
+
+- **Guía de Workflows en `docs/` (P51).** La guía de Canvas, workspaces y paneles sale del vault a `docs/workflows.md`; el vault conserva un stub para wikilinks. El catálogo de tools y `Marcos` siguen como referencia interna. Sin cambios de código.
+
 ## 0.5.44
 
 - **Subniveles por dominio (P50).** `core/composio`, `core/data`, `core/security` y `core/runtime` se dividen en `execution/tools/settings`, `paths/format`, `keys/policy` y `cache/time`. En producto, `documents/insertion`, `frames/{base,entrypoints,shared}`, `packages/{manifest,lifecycle,ui}` y `workflows/ui/{card,inspector}`. Sin cambios de comportamiento; 582 tests, build y lint en verde.
