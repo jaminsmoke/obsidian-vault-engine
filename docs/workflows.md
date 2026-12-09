@@ -1,8 +1,8 @@
 # Workflows
 
-Los workflows del plugin viven en archivos **`.workflow`**. La extensión es nuestra: no es un Canvas de Obsidian, aunque de momento guarde el grafo con la misma forma —tarjetas y flechas— y lo abra la misma vista. Dentro hay un programa: eventos, condiciones, bucles, llamadas a herramientas de Composio y workflows llamados. Un `.canvas` nativo es una pizarra de notas y enlaces; un workflow se ejecuta y tiene lógica. Poco a poco el editor se separará más del Canvas nativo.
+Los workflows del plugin viven en archivos **`.workflow`**. Ábrelos en Obsidian para editar y ejecutar el grafo desde el propio archivo. El documento conserva la estructura de tarjetas y flechas de Canvas. Los archivos `.canvas` siguen abriéndose en Canvas. Si WebGL falla al cargar el editor, la vista ofrece abrir el workflow en Canvas.
 
-Cada nodo es una tarjeta de texto con un bloque `composio-workflow`. Edita la tarjeta para cambiar su YAML. Une las tarjetas con flechas en la dirección en que deben viajar los datos. Cada nodo tiene un `id` único y puede tener un `label` para mostrar en la tarjeta. Los `.canvas` nativos que no son workflows del plugin no se tocan.
+Haz clic derecho en un nodo y elige **Editar nodo** para cambiar su configuración YAML. Cada nodo tiene un `id` único y puede tener un `label`. Arrastra una conexión del puerto de salida al de entrada. Las flechas muestran el flujo de ejecución, los cuadrados azules las listas y los círculos ámbar permiten vincular un parámetro numérico del evento al valor de una condición. El editor valida los enlaces, guarda los cambios en el archivo y ofrece deshacer, rehacer y encuadrar.
 
 Haz **clic derecho en una zona vacía del workflow → Añadir nodo de workflow** y elige un nodo por nombre o categoría. El nodo aparece en el punto del clic, con un ID único. Desde la paleta de comandos, **Añadir nodo de workflow** busca un hueco cerca del centro. Al elegir una herramienta se abre un selector con las herramientas de lectura del catálogo, y al elegir **Llamar workflow** otro con los workflows que declaran un identificador en un **workspace** bajo `Workspaces/` (carpeta con `workspace.json`).
 
@@ -20,7 +20,7 @@ Cada familia se distingue por su color, icono y nombre. Las tarjetas muestran **
 | `print` | Muestra la salida. `format: auto` elige texto, JSON o lista según el dato. También admite `text`, `json`, `list` y `table`. |
 | `return` | Declara una salida con `name` y pasa los mismos datos al siguiente nodo. Con `base`, publica una lista de filas y asigna cada propiedad de la Base a un campo de la lista. |
 
-El nodo `event` inicia el workflow y es el único que muestra el botón de ejecución. En esta versión el subtipo es `manual`:
+El nodo `event` inicia el workflow. Selecciona el evento en el editor, pulsa **Ejecutar workflow** y consulta el resultado junto al lienzo. Un evento manual se declara así:
 
 ```yaml
 type: event
@@ -92,9 +92,9 @@ En un `print` de tipo `table` puedes usar las mismas `columns` y `link` que en u
 
 Al abrir un workflow, su **inspector** aparece en una pestaña del sidebar derecho, junto al panel de Composio, sin abrir ventana ni pestaña nueva y sin quitar el foco al workflow. El panel sigue la selección en los dos sentidos: al elegir un nodo en el workflow cambia a ese nodo, y al pulsarlo en la lista del panel se marca la tarjeta. Sin nodo elegido muestra la lista y el estado del workflow. Al pasar a una nota, la pestaña se cierra. El ajuste **Abrir el inspector con el workflow** (Ajustes → Vista) lo desactiva; si cierras la pestaña, no vuelve sola para ese workflow hasta que abras otro.
 
-El panel también se abre con **Inspeccionar** (botón de cada tarjeta o comando «Inspeccionar el workflow activo») y muestra los ajustes del nodo, su última ejecución —entrada, salidas por puerto y tiempo— y el error si lo hubo. En un nodo `call`, el panel añade lo que hizo cada flujo llamado, nodo a nodo. La traza vive en memoria: se descarta al cerrar Obsidian o al cambiar de cuenta, y los valores con nombres sensibles (`token`, `secret`, `password`, `authorization`, `api_key`) se muestran como `••••`.
+El panel también se abre con el comando **Inspeccionar el workflow activo** y muestra los ajustes del nodo, su última ejecución —entrada, salidas por puerto y tiempo— y el error si lo hubo. En un nodo `call`, el panel añade lo que hizo cada flujo llamado, nodo a nodo. La traza vive en memoria: se descarta al cerrar Obsidian o al cambiar de cuenta, y los valores con nombres sensibles (`token`, `secret`, `password`, `authorization`, `api_key`) se muestran como `••••`.
 
-En un nodo `if`, el panel deja editar `path`, `op` y `value` y guardar el cambio en la tarjeta. El valor se convierte al tipo que toca (`true`, `false`, números o texto) y acepta referencias `{{input.nombre}}`; la validación es la misma que usa el motor al leer el workflow, así que un umbral que no sea número se rechaza con el mensaje del nodo. Con el workflow abierto se escribe sobre su vista y Obsidian lo guarda; si está cerrado, se edita el archivo de forma atómica.
+En un nodo `if`, el panel deja editar `path`, `op` y `value` y guardar el cambio en la tarjeta. El valor se convierte al tipo que toca (`true`, `false`, números o texto) y acepta referencias `{{input.nombre}}`; la validación es la misma que usa el motor al leer el workflow, así que un umbral que no sea número se rechaza con el mensaje del nodo. En la vista del workflow, **Editar nodo** permite modificar su configuración completa. Los formularios del inspector guardan los cambios en el mismo documento.
 
 ## Workspaces y paneles
 

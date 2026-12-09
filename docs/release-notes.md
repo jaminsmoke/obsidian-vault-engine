@@ -2,6 +2,13 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.7.0
+
+- **Editor integrado en el `.workflow` (P103).** Abre el archivo en Obsidian para editar su grafo. Con el clic derecho puedes añadir, editar o eliminar nodos. Las conexiones de ejecución y de datos se distinguen en el lienzo, y el editor valida los puertos, los ciclos y las entradas de cada nodo.
+- **Edición y ejecución en el mismo sitio.** Los cambios se guardan en el archivo. Puedes deshacerlos, rehacerlos y ejecutar el workflow desde la propia vista. La traza resalta la ruta recorrida y el resultado aparece junto al grafo.
+- **Compatibilidad con los documentos existentes.** Se conserva el formato de los `.workflow`, incluidos sus metadatos. Los `.canvas` siguen abriéndose en Canvas. Si WebGL no está disponible, el editor ofrece abrir ese workflow en Canvas.
+- **Comprobado en Obsidian 1.15.1.** El workflow de listado de GitHub se ejecutó con una conexión real de Composio y devolvió 51 repositorios en la prueba.
+
 ## 0.6.13
 
 - **El inspector se abre con el workflow (P101).** Al abrir un `.workflow`, su pestaña aparece en el sidebar derecho, junto al panel de Composio, sin abrir ventana ni pestaña nueva y sin quitar el foco al grafo. Si el sidebar estaba plegado, se despliega.
