@@ -6,6 +6,8 @@ import {
   pluginState,
   type PluginState,
 } from "../integrations/plugins";
+import { assistedHost } from "../integrations/installer";
+import { promptAssistedInstall } from "./assisted-install";
 import type ComposioToolsPlugin from "../main";
 
 function statusLabel(state: PluginState): string {
@@ -50,6 +52,16 @@ export class RecommendedPluginsModal extends Modal {
             }),
         );
       } else {
+        if (this.plugin.settings.assistedInstall && assistedHost(this.plugin.app)) {
+          row.addButton((button) =>
+            button
+              .setButtonText(t("integrations.install"))
+              .setCta()
+              .onClick(() => {
+                void promptAssistedInstall(this.plugin, recommended);
+              }),
+          );
+        }
         row.addButton((button) =>
           button
             .setButtonText(t("integrations.open"))

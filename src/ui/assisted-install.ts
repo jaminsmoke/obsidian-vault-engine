@@ -1,0 +1,86 @@
+import { Modal, Notice, requestUrl } from "obsidian";
+import { t } from "../core/i18n";
+import {
+  installAssisted,
+  resolveLatestManifest,
+  type AssistedManifest,
+} from "../integrations/installer";
+import {
+  pluginSettingsUri,
+  type RecommendedPlugin,
+} from "../integrations/plugins";
+import type ComposioToolsPlugin from "../main";
+
+function openCommunityPlugin(id: string): void {
+  window.open(pluginSettingsUri(id), "_blank");
+}
+
+/** Confirma y ejecuta la instalación asistida con la API interna de Obsidian. */
+export async function promptAssistedInstall(
+  plugin: ComposioToolsPlugin,
+  recommended: RecommendedPlugin,
+): Promise<void> {
+  new Notice(t("integrations.resolving"));
+  const manifest = await resolveLatestManifest(
+    (url) => requestUrl({ url }).json as Promise<unknown>,
+    recommended,
+  );
+  if (!manifest) {
+    new Notice(t("integrations.resolveFailed", { name: t(recommended.nameKey) }), 6000);
+    openCommunityPlugin(recommended.id);
+    return;
+  }
+  new AssistedInstallModal(plugin, recommended, manifest).open();
+}
+
+class AssistedInstallModal extends Modal {
+  constructor(
+    private readonly plugin: ComposioToolsPlugin,
+    private readonly recommended: RecommendedPlugin,
+    private readonly manifest: AssistedManifest,
+  ) {
+    super(plugin.app);
+  }
+
+  onOpen(): void {
+    const { contentEl } = this;
+    this.titleEl.setText(t("integrations.installTitle"));
+    contentEl.createEl("p", {
+      text: t("integrations.installBody", {
+        name: t(this.recommended.nameKey),
+        repo: this.recommended.repo,
+        version: this.manifest.version,
+      }),
+    });
+    contentEl.createEl("p", {
+      text: t("integrations.installWarning"),
+      cls: "composio-hint",
+    });
+    const footer = contentEl.createDiv({ cls: "modal-button-container" });
+    const cancel = footer.createEl("button", {
+      text: t("integrations.installCancel"),
+    });
+    cancel.onclick = () => this.close();
+    const confirm = footer.createEl("button", {
+      text: t("integrations.installConfirm"),
+      cls: "mod-cta",
+    });
+    confirm.onclick = () => void this.confirm();
+  }
+
+  private async confirm(): Promise<void> {
+    this.close();
+    new Notice(t("integrations.installing"));
+    const result = await installAssisted(
+      this.plugin.app,
+      this.recommended,
+      this.manifest,
+    );
+    if (result.ok) {
+      new Notice(t("integrations.installOk", { name: t(this.recommended.nameKey) }), 6000);
+      return;
+    }
+    new Notice(t("integrations.installFailed", { name: t(this.recommended.nameKey) }), 8000);
+    if (result.reason === "unsupported") openCommunityPlugin(this.recommended.id);
+  }
+}

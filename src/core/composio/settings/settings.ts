@@ -17,6 +17,7 @@ export type SettingsLike = {
   permitirConfirmFalse: boolean;
   dominiosImagenPermitidos: string[];
   workspacesEnabled: boolean;
+  assistedInstall: boolean;
 };
 
 export type ProjectLike = { id: string; name: string };
@@ -147,6 +148,9 @@ export function applyControlValue(
       return { persist: true };
     case "allowWriteActions":
       settings.allowWriteActions = Boolean(value);
+      return { persist: true };
+    case "assistedInstall":
+      settings.assistedInstall = Boolean(value);
       return { persist: true };
     case "modoSeguro":
       settings.modoSeguro = Boolean(value);

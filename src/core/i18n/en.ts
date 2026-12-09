@@ -815,6 +815,19 @@ export const en = {
   "integrations.save": "Save",
   "integrations.saved": "Integrations saved.",
   "integrations.consentNote": "Nothing is installed automatically. Composio only uses a plugin after you allow it here.",
+  "integrations.assistedName": "Assisted installation (experimental)",
+  "integrations.assistedDesc": "Uses Obsidian's internal plugin manager to install and enable a recommended plugin after confirmation. It can change with Obsidian updates.",
+  "integrations.install": "Install and enable",
+  "integrations.installTitle": "Install recommended plugin",
+  "integrations.installBody": "Install {name} from {repo} (version {version}) and enable it.",
+  "integrations.installWarning": "This uses an internal Obsidian API, not a public one. Nothing is installed without this confirmation.",
+  "integrations.installConfirm": "Install and enable",
+  "integrations.installCancel": "Cancel",
+  "integrations.installing": "Installing plugin…",
+  "integrations.installOk": "{name} installed and enabled.",
+  "integrations.installFailed": "Could not install {name}. You can open its Community plugins page.",
+  "integrations.resolving": "Looking up the latest version…",
+  "integrations.resolveFailed": "Could not resolve the latest version of {name}.",
 } as const;
 
 export type MessageKey = keyof typeof en;

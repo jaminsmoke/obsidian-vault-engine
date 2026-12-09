@@ -19,7 +19,9 @@ import {
   pluginState,
   type PluginState,
 } from "../../integrations/plugins";
+import { assistedHost } from "../../integrations/installer";
 import { RecommendedPluginsModal } from "../recommended-plugins";
+import { promptAssistedInstall } from "../assisted-install";
 
 function integrationStatus(state: PluginState): string {
   if (state === "enabled") return t("integrations.statusEnabled");
@@ -241,6 +243,12 @@ export function getSettingDefinitions(this: ComposioSettingTab): SettingDefiniti
       cls: groupCollapseClass(this, "integrations"),
       extraButtons: [groupCollapseButton(this, "integrations")],
       items: [
+        {
+          id: "integrations-assisted",
+          name: t("integrations.assistedName"),
+          desc: t("integrations.assistedDesc"),
+          control: { type: "toggle", key: "assistedInstall" },
+        },
         ...RECOMMENDED_PLUGINS.map((recommended) => {
           const state = pluginState(this.app, recommended.id);
           return {
@@ -258,6 +266,16 @@ export function getSettingDefinitions(this: ComposioSettingTab): SettingDefiniti
                     }),
                 );
                 return;
+              }
+              if (settings.assistedInstall && assistedHost(this.app)) {
+                setting.addButton((button) =>
+                  button
+                    .setButtonText(t("integrations.install"))
+                    .setCta()
+                    .onClick(() => {
+                      void promptAssistedInstall(this.plugin, recommended);
+                    }),
+                );
               }
               setting.addButton((button) =>
                 button

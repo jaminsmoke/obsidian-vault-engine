@@ -6,6 +6,8 @@ export type PluginState = "enabled" | "disabled" | "missing";
 
 export type RecommendedPlugin = {
   id: RecommendedPluginId;
+  /** Repositorio oficial del release. */
+  repo: string;
   /** Clave de i18n con el nombre visible. */
   nameKey: MessageKey;
   /** Clave de i18n con la explicación de para qué se usaría. */
@@ -15,11 +17,13 @@ export type RecommendedPlugin = {
 export const RECOMMENDED_PLUGINS: readonly RecommendedPlugin[] = [
   {
     id: "dataview",
+    repo: "blacksmithgu/obsidian-dataview",
     nameKey: "integrations.dataviewName",
     descKey: "integrations.dataviewDesc",
   },
   {
     id: "templater-obsidian",
+    repo: "silentvoid13/Templater",
     nameKey: "integrations.templaterName",
     descKey: "integrations.templaterDesc",
   },

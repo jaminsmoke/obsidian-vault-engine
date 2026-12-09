@@ -28,7 +28,7 @@ src/
       cache/ time/
     i18n/                 # es.ts, en.ts y t()
   integrations/           # detección de plugins de terceros; adaptadores futuros
-    plugins.ts
+    plugins.ts installer.ts
   host/                   # servicios del ciclo de vida del plugin
   modules/                # capacidades de producto
     documents/            # marcos de documento (fence composio)

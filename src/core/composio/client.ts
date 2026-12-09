@@ -69,6 +69,8 @@ export interface ComposioSettings {
   pluginsSkipped: string[];
   /** Opt-in por integración; sin `true`, no se usa el plugin aunque esté habilitado. */
   integrations: Record<string, boolean>;
+  /** Instalación asistida con la API interna de Obsidian (experimental). */
+  assistedInstall: boolean;
 }
 
 /**

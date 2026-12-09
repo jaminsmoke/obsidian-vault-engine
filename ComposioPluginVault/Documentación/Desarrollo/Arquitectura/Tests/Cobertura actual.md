@@ -12,9 +12,9 @@ tags:
 
 ## Resumen
 
-- 131 módulos TypeScript en `src/` (sin contar tests).
-- 73 tests hermanos, 588 casos y 2 072 expectativas.
-- 73 módulos con cobertura directa.
+- 132 módulos TypeScript en `src/` (sin contar tests).
+- 74 tests hermanos, 599 casos y 2 108 expectativas.
+- 74 módulos con cobertura directa.
 - 4 módulos con cobertura indirecta conocida.
 - 54 módulos sin test hermano; cada uno tiene una decisión anotada (exento o hueco pendiente).
 
@@ -35,6 +35,7 @@ tags:
 | `src/modules/documents/frames/render/window.ts` | `src/modules/documents/frames/render/window.test.ts` |
 | `src/core/i18n/index.ts` | `src/core/i18n/index.test.ts` |
 | `src/integrations/plugins.ts` | `src/integrations/plugins.test.ts` |
+| `src/integrations/installer.ts` | `src/integrations/installer.test.ts` |
 | `src/core/composio/catalog.ts` | `src/core/composio/catalog.test.ts` |
 | `src/core/composio/settings/settings/default-settings.ts` | `src/core/composio/settings/settings/default-settings.test.ts` |
 | `src/core/runtime/cache/disk-cache.ts` | `src/core/runtime/cache/disk-cache.test.ts` |
@@ -272,7 +273,7 @@ tags:
 > - [[Documentación/Desarrollo/Backlog/Fichas/Extraer la guía de Workflows a docs|P51]] — guía pública de Workflows a `docs/` · Hecho (0.5.45).
 > - [[Documentación/Desarrollo/Backlog/Fichas/Integraciones opcionales con plugins de Obsidian|P52]] — detección y consentimiento de Dataview/Templater · Hecho (0.5.46).
 > - [[Documentación/Desarrollo/Backlog/Fichas/Adaptadores de Dataview y Templater|P53]] — usar Dataview/Templater de verdad · Por hacer.
-> - [[Documentación/Desarrollo/Backlog/Fichas/Instalación asistida de plugins recomendados|P54]] — instalar/habilitar con la API interna, con confirmación · **En curso** (diseño).
+> - [[Documentación/Desarrollo/Backlog/Fichas/Instalación asistida de plugins recomendados|P54]] — instalar/habilitar con la API interna, con confirmación · Hecho (0.5.47, experimental).
 
 ## Mantenimiento
 

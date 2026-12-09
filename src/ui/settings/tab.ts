@@ -55,6 +55,12 @@ export class ComposioSettingTab extends PluginSettingTab {
   }
 
   async setControlValue(key: string, value: unknown): Promise<void> {
+    if (key === "assistedInstall") {
+      const update = applyControlValue(this.plugin.settings, key, value);
+      if (update.persist) await this.plugin.saveSettings();
+      this.update();
+      return;
+    }
     if (key === "workspacesEnabled") {
       const result = await applyWorkspacesEnabled(this.plugin, Boolean(value));
       if (!result.ok) {

@@ -31,7 +31,7 @@ src/
       cache/ time/
     i18n/                 # es.ts + en.ts + t(); idioma de Obsidian, respaldo en inglés
   integrations/           # detección de Dataview/Templater y futuros adaptadores
-    plugins.ts
+    plugins.ts installer.ts
   modules/                # capacidades de producto
     documents/            # marcos, inserción y barra de documento
       inline-render.ts load-cache.ts
@@ -100,7 +100,7 @@ Así se conserva la API pública (`plugin.loadSettings()`) y el cuerpo puede viv
 - `src/modules/workspaces/workflows/` — Canvas, motor, nodos, storage y UI del workflow.
 - `src/modules/workspaces/workpages/` — formato y vista de `.workpage`.
 - `src/core/i18n/` — textos de la interfaz en `es` y `en` (`t("clave", { var })`). Las dos tablas deben tener las mismas claves; en tests se fija el idioma con `withLocale("es", () => …)`.
-- `src/integrations/` — detección de Dataview/Templater y futuros adaptadores; no instala ni habilita plugins por su cuenta.
+- `src/integrations/` — detección de Dataview/Templater, instalación asistida experimental y futuros adaptadores; no instala plugins sin confirmación.
 - `main.js` — build que carga Obsidian.
 - `src/styles.css` — entradas de estilos de cada sección. El build agrupa los estilos en `styles.css`.
 

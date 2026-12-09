@@ -1,11 +1,12 @@
 ---
-estado: En curso
+estado: Hecho
 prioridad: Media
 area: Desarrollo
 tipo: Mejora
 esfuerzo: M
 orden: 430
 creado: 2026-12-09
+cerrado: 2026-12-09
 depende_de:
   - "[[Integraciones opcionales con plugins de Obsidian]]"
 propuesta: P54
@@ -63,17 +64,18 @@ cssclasses:
 > - [ ] `enablePluginAndSave` se llama solo tras instalar correctamente.
 > - [ ] Un fallo de red o API deja un mensaje claro y el estado «no instalado».
 > - [ ] `bun test`, `bun run build` y `bun run lint` pasan.
-> - [ ] Documentación y aviso de API interna.
+> - [x] Documentación y aviso de API interna.
+> - [x] Release 0.5.47 publicada.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [ ] Confirmar la política de complementos de Obsidian para instalación asistida.
-> - [ ] Crear allowlist y resolución de última versión.
-> - [ ] Implementar el host interno con detección de capacidades y fallback.
-> - [ ] Añadir el modal de confirmación y el ajuste experimental.
-> - [ ] Tests con host simulado (sin instalar nada real).
-> - [ ] Verificar en Obsidian con Dataview/Templater.
+> - [x] Confirmar la política de complementos de Obsidian para instalación asistida. → Experimental y apagada; revisar antes de activar por defecto.
+> - [x] Crear allowlist y resolución de última versión.
+> - [x] Implementar el host interno con detección de capacidades y fallback.
+> - [x] Añadir el modal de confirmación y el ajuste experimental.
+> - [x] Tests con host simulado (sin instalar nada real).
+> - [ ] Verificar en Obsidian con Dataview/Templater. → Pendiente de prueba manual; la instalación real no se ejecutó.
 
 ## Verificación
 
@@ -93,5 +95,25 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Implementación
-> <!-- Rellenar al terminar. Dejar vacío mientras esté pendiente. -->
+> [!example]- Implementación 2026-12-09 (cierre 0.5.47)
+>
+> ### Resumen
+> Instalación asistida experimental: allowlist, última versión, confirmación y API interna con fallback. Apagada por defecto.
+>
+> ### Cambios
+> - `integrations/installer.ts`: allowlist de repos, `latestManifestUrl`, validación del manifest, `assistedHost` y `installAssisted`.
+> - `ui/assisted-install.ts`: resolución de versión, modal de confirmación y avisos.
+> - Ajuste **Instalación asistida (experimental)**, `assistedInstall: false`.
+> - Botones «Instalar y habilitar» en Ajustes y en el modal de integraciones cuando el ajuste está activo.
+> - Fallback al deep link si falta la API interna o falla la instalación.
+> - `docs/usage.md` avisa de la API interna.
+>
+> ### Decisiones
+> - **Solo dos repos oficiales**: Dataview y Templater. Nada arbitrario.
+> - **Doble freno**: ajuste experimental + confirmación con versión/repo.
+> - **Sin prueba real**: no se instaló nada en la bóveda durante el desarrollo; los tests usan un host simulado.
+>
+> ### Resultado
+> - 74 archivos de test, 599 casos, 2 108 expectativas.
+> - 132 módulos; 74 con test hermano, 4 indirectos y 54 con decisión anotada.
+> - `main.js` 467.4 kb.

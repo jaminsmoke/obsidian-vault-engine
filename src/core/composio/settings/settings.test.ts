@@ -23,6 +23,7 @@ const baseSettings = (): SettingsLike => ({
   permitirConfirmFalse: false,
   dominiosImagenPermitidos: [],
   workspacesEnabled: true,
+  assistedInstall: false,
 });
 
 describe("readControlValue", () => {
