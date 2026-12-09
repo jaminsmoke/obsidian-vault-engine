@@ -5,11 +5,15 @@ import { buildCatalogIndex, lookupEntry } from "../../../core/composio/catalog";
 import { errorMessage } from "../../../core/runtime/errors";
 import { insertFrameIntoNote } from "./insert-frame";
 import { blockOptions } from "../../../core/composio/tools/snippet";
+import { frameChoice } from "./frame-commands";
 import type ComposioToolsPlugin from "../../../main";
 import { WorkflowPicker, type WorkflowChoice } from "../../workspaces/workflows/ui/picker";
 
 /** Abre suggesters tool → tipo de marco e inserta en la nota activa. */
-export async function promptInsertFrame(plugin: ComposioToolsPlugin): Promise<void> {
+export async function promptInsertFrame(
+  plugin: ComposioToolsPlugin,
+  preferredType?: string,
+): Promise<void> {
   try {
     if (!plugin.tools.length) {
       if (!plugin.settings.projectApiKey) {
@@ -41,7 +45,7 @@ export async function promptInsertFrame(plugin: ComposioToolsPlugin): Promise<vo
   });
 
   new WorkflowPicker(plugin.app, t("docbar.pickTool"), choices, (tool) => {
-    void chooseTypeAndInsert(plugin, tool, catalog);
+    void chooseTypeAndInsert(plugin, tool, catalog, preferredType);
   }).open();
 }
 
@@ -49,6 +53,7 @@ async function chooseTypeAndInsert(
   plugin: ComposioToolsPlugin,
   tool: ComposioTool,
   catalog: Awaited<ReturnType<typeof buildCatalogIndex>>,
+  preferredType?: string,
 ): Promise<void> {
   const entry = lookupEntry(catalog, tool);
   const types = blockOptions(entry, tool);
@@ -77,12 +82,20 @@ async function chooseTypeAndInsert(
     });
   };
 
-  if (types.length === 1) {
-    await insert(types[0]);
+  const choice = frameChoice(types, preferredType);
+  if (choice.unsupported) {
+    new Notice(t("docbar.typeUnsupported", { type: choice.unsupported }));
+  }
+  if (choice.target) {
+    await insert(choice.target);
+    return;
+  }
+  if (choice.offer.length === 1) {
+    await insert(choice.offer[0]);
     return;
   }
 
-  const typeChoices: WorkflowChoice<string>[] = types.map((type) => ({
+  const typeChoices: WorkflowChoice<string>[] = choice.offer.map((type) => ({
     value: type,
     title: type,
     detail: t("docbar.frameType"),

@@ -62,6 +62,10 @@ El comando **Conectar una app con Composio** sigue disponible y usa el mismo flu
 
 El bloque insertado puede incluir la cuenta en `account`. Al compartir, quita ese campo y usa datos de ejemplo. Sustituye `RECURSO_EJEMPLO_…` y correos de `example.com` por los de tu entorno. Con **modo seguro** activo, fuera de carpetas de confianza los bloques de lectura muestran «Cargar». Detalle en [[Seguridad]].
 
+### Componer con otras toolbars
+
+La barra propia se puede desactivar en Ajustes → Vista → **Barra de documento**. Si usas **Editing Toolbar**, **QuickAdd**, **Commander** o el toolbar móvil, añade allí los comandos **Insertar marco: tabla**, **Insertar marco: formulario**, **Insertar marco: lista**, etc. Cada comando preselecciona el tipo y pide solo la herramienta; si no lo admite, avisa y deja elegir otro. El comando genérico **Insertar marco Composio** sigue disponible.
+
 ## Workspaces
 
 En Ajustes, **Usar Workspaces** (con Project API key) activa la raíz `Workspaces/`: paquetes con `workspace.json`, workflows `.workflow` y work pages. El explorador muestra etiquetas y un «+» para crear family, workspace, workflow o work page. Detalle y nodos en [[Documentación/Desarrollo/Workflows en Canvas|Workflows en Canvas]]. Ejemplo canónico: [[Workspaces/GitHub/Repositories List/Repositories List.workpage|Repositories List]].

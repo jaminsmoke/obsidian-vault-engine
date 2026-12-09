@@ -86,4 +86,4 @@ cssclasses:
 ## Implementación
 
 > [!example]- Cierre 2026-12-09
-> Revisión hecha sin cambios de código. Se aprueba P69: ajuste para ocultar la barra y comandos por tipo de marco; los plugins externos se usan por composición de comandos.
+> Revisión hecha sin cambios de código. Se aprueba P69: ajuste para ocultar la barra y comandos por tipo de marco; los plugins externos se usan por composición de comandos. **P69 implementada y publicada en 0.5.55.**

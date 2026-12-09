@@ -23,6 +23,7 @@ const baseSettings = (): SettingsLike => ({
   permitirConfirmFalse: false,
   dominiosImagenPermitidos: [],
   workspacesEnabled: true,
+  documentBar: true,
   assistedInstall: false,
 });
 
@@ -53,6 +54,12 @@ describe("applyControlValue", () => {
       applyControlValue(settings, "baseUrl", "  https://backend.composio.dev/api/v3.1///  "),
     ).toEqual({ persist: true });
     expect(settings.baseUrl).toBe("https://backend.composio.dev/api/v3.1");
+  });
+
+  test("aplica el toggle de la barra de documento", () => {
+    const settings = baseSettings();
+    expect(applyControlValue(settings, "documentBar", false)).toEqual({ persist: true });
+    expect(settings.documentBar).toBe(false);
   });
 
   test("no guarda una URL base imposible", () => {

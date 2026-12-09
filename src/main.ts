@@ -56,6 +56,7 @@ import { registerWorkspaceCommands } from "./modules/workspaces/packages/ui/comm
 import { registerWorkspaceExplorer } from "./modules/workspaces/packages/ui/explorer";
 import { registerDocumentBar } from "./modules/documents/insertion/document-bar";
 import { promptInsertFrame } from "./modules/documents/insertion/insert-frame-picker";
+import { FRAME_COMMANDS } from "./modules/documents/insertion/frame-commands";
 import { ComposioView, VIEW_TYPE } from "./ui/view/tab";
 import { ComposioSettingTab } from "./ui/settings/tab";
 
@@ -152,23 +153,34 @@ export default class ComposioToolsPlugin extends Plugin {
       },
     });
 
-    this.addCommand({
-      id: "insert-frame",
-      name: t("cmd.insertFrame"),
-      checkCallback: (checking) => {
-        const view = this.app.workspace.getActiveViewOfType(MarkdownView);
-        const ok =
-          !!view?.file &&
-          isDocumentBarTarget({
-            viewType: view.getViewType(),
-            fileExtension: view.file.extension,
-            mode: view.getMode(),
-          });
-        if (!ok) return false;
-        if (!checking) void promptInsertFrame(this);
-        return true;
-      },
-    });
+    const canInsertFrame = (): boolean => {
+      const view = this.app.workspace.getActiveViewOfType(MarkdownView);
+      return !!view?.file &&
+        isDocumentBarTarget({
+          viewType: view.getViewType(),
+          fileExtension: view.file.extension,
+          mode: view.getMode(),
+        });
+    };
+    const addFrameCommand = (id: string, name: string, type?: string): void => {
+      this.addCommand({
+        id,
+        name,
+        checkCallback: (checking) => {
+          if (!canInsertFrame()) return false;
+          if (!checking) void promptInsertFrame(this, type);
+          return true;
+        },
+      });
+    };
+    addFrameCommand("insert-frame", t("cmd.insertFrame"));
+    for (const command of FRAME_COMMANDS) {
+      addFrameCommand(
+        `insert-frame-${command.type}`,
+        t("cmd.insertFrameType", { type: t(command.nameKey) }),
+        command.type,
+      );
+    }
 
     this.addCommand({
       id: "refresh-tools",

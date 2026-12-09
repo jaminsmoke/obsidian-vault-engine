@@ -143,6 +143,12 @@ export function getSettingDefinitions(this: ComposioSettingTab): SettingDefiniti
       extraButtons: [groupCollapseButton(this, "view")],
       items: [
         {
+          id: "document-bar",
+          name: t("settings.documentBarName"),
+          desc: t("settings.documentBarDesc"),
+          control: { type: "toggle", key: "documentBar" },
+        },
+        {
           id: "toolkits",
           name: t("settings.toolkitsName"),
           desc: t("settings.toolkitsDesc"),

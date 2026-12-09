@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.5.55
+
+- **Barra de documento opcional y comandos por marco (P69).** Ajustes → Vista → **Barra de documento** permite ocultar la barra propia si usas otra toolbar. Se añaden 9 comandos `Insertar marco: …` (valor, campos, lista, tabla, gráfico, cronología, formulario, acciones, botón) que preseleccionan el tipo; si la tool no lo admite, avisan y ofrecen alternativas. Pensados para Editing Toolbar, QuickAdd, Commander o el toolbar móvil.
+
 ## 0.5.54
 
 - **Crear notas con Templater (P66).** Nuevo nodo `templater`: lee una plantilla del vault, sustituye `{{item.*}}`, `{{input.*}}` y `{{data}}`, y crea una nota (o una por elemento) con Templater. `folder`, `name` y `open` son opcionales. Los valores sustituidos escapan `<%` para que una respuesta no se ejecute como plantilla. Requiere Templater habilitado y su opt-in; solo crea notas.

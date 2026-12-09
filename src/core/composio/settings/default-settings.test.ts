@@ -31,6 +31,7 @@ describe("DEFAULT_SETTINGS", () => {
 
   test("activa workspaces y solo pliega avanzado", () => {
     expect(DEFAULT_SETTINGS.workspacesEnabled).toBe(true);
+    expect(DEFAULT_SETTINGS.documentBar).toBe(true);
     expect(DEFAULT_SETTINGS.gruposPlegados).toEqual({ advanced: true });
   });
 

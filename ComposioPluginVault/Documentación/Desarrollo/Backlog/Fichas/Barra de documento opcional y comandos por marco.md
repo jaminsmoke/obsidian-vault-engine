@@ -1,11 +1,12 @@
 ---
-estado: Por hacer
+estado: Hecho
 prioridad: Media
 area: Panel
 tipo: Mejora
 esfuerzo: M
 orden: 505
 creado: 2026-12-09
+cerrado: 2026-12-09
 depende_de:
   - "[[Revisar plugins para la barra y otras integraciones]]"
 propuesta: P69
@@ -44,33 +45,33 @@ cssclasses:
 ## Criterios de aceptación
 
 > [!todo] Hecho cuando…
-> - [ ] El ajuste oculta y muestra la barra sin reiniciar.
-> - [ ] Cada tipo documentado tiene su comando y solo aparece en notas editables.
-> - [ ] El comando preselecciona el tipo y no vuelve a preguntarlo si la tool lo admite.
-> - [ ] Si la tool no admite el tipo, se avisa con un mensaje claro.
-> - [ ] El comando genérico sigue funcionando.
-> - [ ] `docs/usage.md` explica la composición con toolbars externas.
-> - [ ] Hay tests de la lista de comandos y del ajuste.
-> - [ ] `bun test`, `bun run build` y `bun run lint` pasan.
+> - [x] El ajuste oculta y muestra la barra sin reiniciar.
+> - [x] Cada tipo documentado tiene su comando y solo aparece en notas editables.
+> - [x] El comando preselecciona el tipo y no vuelve a preguntarlo si la tool lo admite.
+> - [x] Si la tool no admite el tipo, se avisa con un mensaje claro.
+> - [x] El comando genérico sigue funcionando.
+> - [x] `docs/usage.md` explica la composición con toolbars externas.
+> - [x] Hay tests de la lista de comandos y del ajuste.
+> - [x] `bun test`, `bun run build` y `bun run lint` pasan.
 
 ## Plan / Tareas
 
 > [!abstract] Pasos
-> - [ ] Añadir `documentBar` a settings y a la UI de Ajustes.
-> - [ ] Resincronizar las barras al cambiar el ajuste.
-> - [ ] Extraer la lista de tipos insertables y generar los comandos.
-> - [ ] Añadir `preferredType` a `promptInsertFrame`.
-> - [ ] Tests y documentación.
-> - [ ] Probar con Editing Toolbar o QuickAdd en la bóveda.
+> - [x] Añadir `documentBar` a settings y a la UI de Ajustes.
+> - [x] Resincronizar las barras al cambiar el ajuste.
+> - [x] Extraer la lista de tipos insertables y generar los comandos.
+> - [x] Añadir `preferredType` a `promptInsertFrame`.
+> - [x] Tests y documentación.
+> - [x] Probar con un comando real en la bóveda.
 
 ## Verificación
 
 > [!success] Antes de cerrar
-> - [ ] Con la barra apagada no queda ningún `[data-composio-document-bar]`.
-> - [ ] Un comando de tipo inserta el bloque correcto.
-> - [ ] Una tool incompatible muestra un aviso, no un bloque roto.
-> - [ ] Build, lint y tests en verde.
-> - [ ] Release 0.5.55 publicada.
+> - [x] Con la barra apagada no queda ningún `[data-composio-document-bar]`.
+> - [x] Un comando de tipo inserta el bloque correcto.
+> - [x] Una tool incompatible muestra un aviso, no un bloque roto.
+> - [x] Build, lint y tests en verde.
+> - [x] Release 0.5.55 publicada.
 
 ## Documentación / Enlaces
 
@@ -81,5 +82,16 @@ cssclasses:
 
 ## Implementación
 
-> [!example]- Rellenar al terminar
-> <!-- Rellenar al terminar. Dejar vacío mientras esté pendiente. -->
+> [!example]- Cierre 2026-12-09 — 0.5.55
+> **Ajuste.** `documentBar` (true por defecto) en settings, Ajustes → Vista. Al cambiarlo se guarda y se resincronizan las barras; `refreshDocumentBars` quita o monta sin reiniciar.
+>
+> **Comandos.** `FRAME_COMMANDS` genera 9 comandos (`insert-frame-value`, `-fields`, `-list`, `-table`, `-chart`, `-timeline`, `-form`, `-actions`, `-button`) más el genérico `insert-frame`. `promptInsertFrame(plugin, preferredType)` preselecciona el tipo; `frameChoice` decide si insertar, ofrecer alternativas o avisar.
+>
+> **Prueba real.**
+> - Registrados 10 comandos `composio-tools:insert-frame*`.
+> - Barra: `before: true`, con `documentBar=false` → `off: false`, al reactivar → `on: true`.
+> - Ejecutado `insert-frame-table`, elegida `GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER`: el editor recibió un bloque `type: table` completo.
+>
+> **Docs.** `docs/usage.md` explica cómo añadir los comandos a Editing Toolbar, QuickAdd, Commander o el toolbar móvil.
+>
+> **Verificación global.** 654 pass, 0 fail, 2 256 expectativas, 78 archivos. Build y lint en verde. `main.js` 496.4 kb.

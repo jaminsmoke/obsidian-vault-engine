@@ -54,6 +54,8 @@ export interface ComposioSettings {
    * y se puede crear family/workspace. Al desactivar no se borra la carpeta.
    */
   workspacesEnabled: boolean;
+  /** Barra sticky de formato e inserción en notas Markdown. */
+  documentBar: boolean;
   /**
    * Grupos de Ajustes plegados (`true` = cerrado). Claves: ids de grupo
    * (`status`, `connection`, `workspaces`, `view`, `advanced`).

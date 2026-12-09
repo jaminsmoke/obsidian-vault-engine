@@ -131,7 +131,7 @@ const STRUCTURE_ACTIONS: CoreAction[] = [
 
 /** Monta/desmonta la document bar en leaves Markdown elegibles. */
 export function registerDocumentBar(plugin: ComposioToolsPlugin): void {
-  const sync = () => syncDocumentBars(plugin);
+  const sync = () => refreshDocumentBars(plugin);
   plugin.registerEvent(plugin.app.workspace.on("active-leaf-change", sync));
   plugin.registerEvent(plugin.app.workspace.on("layout-change", sync));
   plugin.registerEvent(plugin.app.workspace.on("file-open", sync));
@@ -141,7 +141,16 @@ export function registerDocumentBar(plugin: ComposioToolsPlugin): void {
   });
 }
 
+/** Reaplica el ajuste y el estado de las barras; lo usa Ajustes al cambiar el toggle. */
+export function refreshDocumentBars(plugin: ComposioToolsPlugin): void {
+  syncDocumentBars(plugin);
+}
+
 function syncDocumentBars(plugin: ComposioToolsPlugin): void {
+  if (plugin.settings.documentBar === false) {
+    plugin.app.workspace.iterateAllLeaves((leaf) => removeBar(leaf));
+    return;
+  }
   plugin.app.workspace.iterateAllLeaves((leaf) => {
     const view = leaf.view;
     if (!(view instanceof MarkdownView) || !view.file) {
