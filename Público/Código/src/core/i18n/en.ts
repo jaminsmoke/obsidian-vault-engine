@@ -619,6 +619,8 @@ export const en = {
   "wf.template.returnName": "data",
   "ws.workflowPlaceholder": "Second flow",
   "ws.workflowNameDesc": "File name (no path). Example: Second flow → second-flow.workflow",
+  "ws.workflowFilePreview": "Saved as: {file}",
+  "ws.workflowFilePreviewChanged": "Saved as: {file}. Accents, spaces and unsupported characters are normalized.",
   "ws.workflowCreatedPrimary": "workflow created and set as primary at {path}.",
   "ws.workflowCreated": "workflow created at {path}.",
   "ws.createWorkpageTitle": "Create work page",

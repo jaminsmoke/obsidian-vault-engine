@@ -624,6 +624,8 @@ export const es: Record<MessageKey, string> = {
   "wf.template.returnName": "datos",
   "ws.workflowPlaceholder": "Segundo flujo",
   "ws.workflowNameDesc": "Nombre del archivo (sin ruta). Ejemplo: Segundo flujo → segundo-flujo.workflow",
+  "ws.workflowFilePreview": "Se guardará como: {file}",
+  "ws.workflowFilePreviewChanged": "Se guardará como: {file}. Acentos, espacios y caracteres no admitidos se normalizan.",
   "ws.workflowCreatedPrimary": "workflow creado y marcado como primario en {path}.",
   "ws.workflowCreated": "workflow creado en {path}.",
   "ws.createWorkpageTitle": "Crear work page",

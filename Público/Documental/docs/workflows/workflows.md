@@ -17,6 +17,11 @@ archivos `.canvas` siguen abriéndose en Canvas.
 > salida y ejecútalo. Los ejemplos reales enlazados en esta guía ya hacen ese
 > papel.
 
+El nombre del archivo se normaliza a minúsculas sin acentos (`Reunión semanal`
+→ `reunion-semanal.workflow`), porque ese nombre es el id que usan las llamadas
+entre workflows. El diálogo muestra el nombre final mientras escribes y avisa
+cuando el texto cambia.
+
 ![Workflow en Canvas con tres nodos conectados: evento, herramienta y salida](../images/workflows/workflow.png)
 
 ## Crear y conectar nodos

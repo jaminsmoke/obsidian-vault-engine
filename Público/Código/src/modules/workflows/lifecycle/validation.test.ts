@@ -1,5 +1,11 @@
 import { describe, expect, test } from "bun:test";
-import { resolveLogicalFolder, validateWorkflowCreation, workflowFileFromTitle } from "./validation";
+import {
+  resolveLogicalFolder,
+  validateWorkflowCreation,
+  workflowFileFromTitle,
+  workflowFilePreview,
+  workflowTitleChanges,
+} from "./validation";
 
 describe("validación de creación de workflow", () => {
   test("rechaza nombres vacíos, no latinos y puntos", () => {
@@ -7,6 +13,18 @@ describe("validación de creación de workflow", () => {
       expect(() => workflowFileFromTitle(title)).toThrow();
     }
     expect(workflowFileFromTitle("Revisión de datos.workflow")).toBe("revision-de-datos.workflow");
+  });
+
+  test("la vista previa muestra el nombre final y avisa cuando cambia", () => {
+    expect(workflowFilePreview("Reunión semanal ñandú")).toBe("reunion-semanal-nandu.workflow");
+    expect(workflowFilePreview("Segundo flujo")).toBe("segundo-flujo.workflow");
+    expect(workflowFilePreview("日本語")).toBeNull();
+    expect(workflowFilePreview("  ")).toBeNull();
+
+    expect(workflowTitleChanges("Reunión semanal ñandú", "reunion-semanal-nandu.workflow")).toBe(true);
+    expect(workflowTitleChanges("segundo flujo", "segundo-flujo.workflow")).toBe(true);
+    expect(workflowTitleChanges("segundo-flujo", "segundo-flujo.workflow")).toBe(false);
+    expect(workflowTitleChanges("Segundo-flujo.workflow", "segundo-flujo.workflow")).toBe(false);
   });
 
   test("rechaza rutas absolutas, navegación y caracteres reservados en ambas zonas", () => {

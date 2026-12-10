@@ -24,6 +24,22 @@ export function workflowFileFromTitle(title: string): string {
   return fileFromTitle(title, WORKFLOW_FILE_EXTENSION, "wsn.workflowNameRequired", "wsn.workflowNameInvalid");
 }
 
+/** Nombre de archivo resultante, o null si el título no produce uno válido. */
+export function workflowFilePreview(title: string): string | null {
+  try {
+    return workflowFileFromTitle(title);
+  } catch {
+    return null;
+  }
+}
+
+/** True si normalizar cambia el texto escrito (sin extensión). */
+export function workflowTitleChanges(title: string, fileName: string): boolean {
+  const typed = title.trim().replace(/\.workflow$/i, "").trim();
+  const saved = fileName.replace(/\.workflow$/i, "");
+  return typed !== "" && typed.toLowerCase() !== saved;
+}
+
 export function workpageFileFromTitle(title: string): string {
   return fileFromTitle(title, WORKPAGE_FILE_EXTENSION, "wsn.workpageNameRequired", "wsn.workpageNameInvalid");
 }

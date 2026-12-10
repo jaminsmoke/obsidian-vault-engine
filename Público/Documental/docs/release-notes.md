@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.53
+
+- **Vista previa del nombre del workflow (P173).** El diálogo de creación muestra el nombre de archivo final mientras escribes y avisa si se normalizan acentos, espacios o símbolos.
+
 ## 0.8.52
 
 - **Nombres de zona fijos (P172).** Un `zones` distinto de `Privado`/`Público` se normaliza al descubrir y aparece como problema de contención, en vez de aplicarse a medias.

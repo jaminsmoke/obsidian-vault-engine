@@ -449,6 +449,12 @@
   font-size: var(--font-ui-small);
 }
 
+.ve-workflow-file-preview {
+  margin: -0.5rem 0 1rem;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
 .ve-workpage-view {
   height: 100%;
   overflow: auto;

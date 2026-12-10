@@ -5,7 +5,11 @@ import type VaultEnginePlugin from "../../../main";
 import type { VaultZone } from "../../vault-system";
 import { workflowTemplateChoices } from "../templates/catalog";
 import { WorkflowPicker } from "../ui/picker";
-import { validateWorkflowCreation } from "./validation";
+import {
+  validateWorkflowCreation,
+  workflowFilePreview,
+  workflowTitleChanges,
+} from "./validation";
 import {
   canUseLogicalWorkflows,
   createLogicalWorkflow,
@@ -28,6 +32,7 @@ class CreateWorkflowModal extends Modal {
   private zone: VaultZone = "public";
   private busy = false;
   private errorEl: HTMLElement | undefined;
+  private previewEl: HTMLElement | undefined;
 
   constructor(
     app: App,
@@ -54,11 +59,19 @@ class CreateWorkflowModal extends Modal {
       .setName(t("ws.name"))
       .addText((text) => {
         text.setPlaceholder(t("ws.workflowPlaceholder"));
-        text.onChange((value) => { this.titleValue = value; });
+        text.onChange((value) => {
+          this.titleValue = value;
+          this.updatePreview();
+        });
         text.inputEl.addEventListener("keydown", (event) => {
           if (event.key === "Enter") void this.submit();
         });
       });
+
+    this.previewEl = contentEl.createEl("p", {
+      cls: "ve-workflow-file-preview",
+      attr: { "aria-live": "polite" },
+    });
 
     new Setting(contentEl)
       .setName(t("ws.zone"))
@@ -82,6 +95,20 @@ class CreateWorkflowModal extends Modal {
     new Setting(contentEl).addButton((button) => {
       button.setButtonText(t("ws.create")).setCta().onClick(() => void this.submit());
     });
+  }
+
+  private updatePreview(): void {
+    const el = this.previewEl;
+    if (!el) return;
+    const file = workflowFilePreview(this.titleValue);
+    if (!file) {
+      el.setText("");
+      return;
+    }
+    const changes = workflowTitleChanges(this.titleValue, file);
+    el.setText(
+      t(changes ? "ws.workflowFilePreviewChanged" : "ws.workflowFilePreview", { file }),
+    );
   }
 
   private async submit(): Promise<void> {
