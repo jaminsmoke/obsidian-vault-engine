@@ -32,7 +32,9 @@ export function buildGeneralSettingsPage(tab: VaultEngineSettingTab): SettingDef
                 setLocaleMode(mode);
                 await tab.plugin.saveSettings();
                 refreshProjectVaultExplorer();
-                tab.display();
+                // update() reevalúa la página en su sitio; display() desde el
+                // propio desplegable dejaba la sección en blanco (P176).
+                tab.update();
               }),
           );
         },

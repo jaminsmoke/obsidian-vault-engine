@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.56
+
+- **Cambiar de idioma ya no deja la página General en blanco (P176).** La página se reevalúa en su sitio, con los textos en el idioma nuevo.
+
 ## 0.8.55
 
 - **Dataview y Templater en el registro de ejecuciones (P175).** Los nodos locales de un workflow aparecen con su tipo y estado ok/error; el texto copiado sigue sin consultas ni rutas.
