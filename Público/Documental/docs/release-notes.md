@@ -817,7 +817,7 @@ Cuerpo publicado en cada release de GitHub.
 - **El catálogo y el panel ya no son solo de GitHub**: el índice se construye para cualquier toolkit leyendo `Conexiones/<Toolkit>/Catálogo/`, la ficha puede declarar su `toolkit` en el frontmatter y la búsqueda resuelve por `toolkit:slug` con el slug suelto como respaldo.
 - **Lectura y escritura se deducen también sin etiquetas**: si la tool no trae `readOnlyHint` ni etiquetas de escritura, decide el verbo del slug (`LIST`, `GET`, `SEARCH` frente a `SEND`, `CREATE`, `DELETE`…). GitHub sigue funcionando igual porque sus etiquetas mandan.
 - Un toolkit sin fichas completadas lo dice en su grupo en vez de aparecer vacío: todo su contenido va a **No soportadas** hasta que se documente.
-- **Nota nueva [[Documentación/Desarrollo/Conexiones/GitHub/Catálogo/App OAuth propia|App OAuth propia]]**: pasos para crear la app, scopes exactos y las 89 fichas parciales que dependen de permisos, repartidas por scope y familia.
+- **Nota nueva “App OAuth propia”** (interna): pasos para crear la app, scopes exactos y las 89 fichas parciales que dependen de permisos, repartidas por scope y familia.
 - Catálogo de GitHub sin cambios de estado: **1.075 completadas y 257 parciales**; el panel sigue en 447 de lectura, 628 de escritura y 257 no soportadas.
 
 ## 0.4.74
