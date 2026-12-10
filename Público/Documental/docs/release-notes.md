@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.23
+
+- **Monolitos restantes (P146).** Catálogo i18n `settings.*` en dominio propio; tools-panel `connections` partido; chrome de UI fuera de `main`.
+
 ## 0.8.22
 
 - **Settings de producto (P145).** `VaultEngineSettings` y `DEFAULT_SETTINGS` viven en `core/plugin-settings`; el client Composio los consume (alias deprecado `ComposioSettings`).

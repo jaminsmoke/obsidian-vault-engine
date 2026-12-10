@@ -1,5 +1,4 @@
 import {
-  addIcon,
   getLanguage,
   Notice,
   parseYaml,
@@ -17,7 +16,6 @@ import type {
 import type { VaultEngineSettings } from "./core/plugin-settings";
 import { createFrame } from "./modules/documents/frames/base/factory";
 import { setLanguageProvider, t } from "./core/i18n";
-import { createInlineEditorExtension } from "./modules/documents/frames/inline-editor";
 import { OnboardingModal } from "./ui/onboarding";
 import { RecommendedPluginsModal } from "./ui/recommended-plugins";
 import { ExecutionLogModal } from "./ui/execution-log-modal";
@@ -42,7 +40,7 @@ import {
 } from "./host/catalog-cache";
 import { loadToolkits, refreshTools, refreshToolsSilently } from "./host/catalog-refresh";
 import { allowImageHost, mountExternalImage } from "./host/external-images";
-import { registerInlinePostProcessor, renderInline } from "./modules/documents/inline-render";
+import { renderInline } from "./modules/documents/inline-render";
 import { disconnectAllLocal } from "./host/disconnect-all";
 import { loadSettings, saveSettings, setProjectApiKey } from "./host/settings-io";
 import { registerWorkflowCommands } from "./modules/workspaces/workflows/canvas/commands";
@@ -71,12 +69,11 @@ import { syncProjectVaultIcons } from "./integrations/obsidian/iconic";
 import type { ProjectVaultSnapshot } from "./modules/vault-system";
 import { migrateLegacyPluginData } from "./host/migrate-legacy-plugin-data";
 import { registerPluginCommands } from "./host/register-plugin-commands";
+import { registerUiChrome } from "./host/register-ui-chrome";
 import { registerVaultSystemHost } from "./host/register-vault-system";
 import {
   LEGACY_PANEL_VIEW_TYPE,
   PANEL_VIEW_TYPE,
-  VAULT_ENGINE_ICON,
-  VAULT_ENGINE_ICON_SVG,
 } from "./core/plugin-identity";
 import { VaultEngineSettingTab } from "./ui/settings/tab";
 
@@ -176,21 +173,7 @@ export default class VaultEnginePlugin extends Plugin {
     registerWorkspaceExplorer(this);
     registerVaultSystemHost(this);
     registerPluginCommands(this);
-
-    this.registerEditorExtension(createInlineEditorExtension(this));
-    registerInlinePostProcessor(this);
-
-    addIcon(VAULT_ENGINE_ICON, VAULT_ENGINE_ICON_SVG);
-    this.addRibbonIcon(VAULT_ENGINE_ICON, "Vault Engine", () => {
-      this.openToolsSettings();
-    });
-
-    const status = this.addStatusBarItem();
-    status.setText("Vault Engine");
-    status.addClass("mod-clickable");
-    status.onClickEvent(() => {
-      this.openToolsSettings();
-    });
+    registerUiChrome(this);
 
     this.app.workspace.onLayoutReady(() => {
       if (this.settings.integrations["editing-toolbar"] === true) {
