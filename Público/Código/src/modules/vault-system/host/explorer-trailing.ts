@@ -1,12 +1,16 @@
-/** Clases DOM del cluster trailing del Project Vault (sin deps de Obsidian). */
+/** Clases DOM del Project Vault explorer (sin deps de Obsidian). */
 
 export const TAG_CLASS = "ve-nav-vault-tag";
 export const ROLE_TAG_CLASS = "ve-nav-vault-role";
 export const TRACK_CLASS = "ve-nav-track-tag";
 export const CONTROL_CLASS = "ve-nav-vault-control";
 export const TRAILING_CLASS = "ve-nav-vault-trailing";
+export const ROOT_CLASS = "ve-project-vault-root";
+export const MEMBER_CLASS = "ve-project-vault-member";
 export const ROLE_ATTR = "data-ve-vault-role";
 export const CONTROL_BOUND_ATTR = "data-ve-vault-control";
+export const ROOT_ATTR = "data-ve-project-root";
+export const BOUND_ATTR = "data-ve-project-bound";
 
 export function isHtmlElement(node: Element): node is HTMLElement {
   const view = node.ownerDocument.defaultView;
@@ -88,8 +92,9 @@ export function titleHasVaultChrome(title: HTMLElement): boolean {
 
 /** True si el nodo es ruido nuestro (tags/botones) o del + de Workspaces. */
 export function isOwnPaintNode(node: Node): boolean {
-  if (!(node instanceof Element)) return false;
-  const el = node as HTMLElement;
+  // nodeType evita `instanceof Element` entre ventanas / tests sin lib.dom.
+  if (node.nodeType !== 1) return false;
+  const el = node as Element;
   return (
     el.classList.contains(TRAILING_CLASS) ||
     el.classList.contains(TAG_CLASS) ||

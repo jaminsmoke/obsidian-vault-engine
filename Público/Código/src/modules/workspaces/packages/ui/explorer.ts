@@ -143,7 +143,7 @@ export function registerWorkspaceExplorer(plugin: Plugin): void {
     for (const doc of docs) {
       for (const root of Array.from(doc.querySelectorAll(".nav-files-container"))) {
         const observer = new MutationObserver(() => {
-          if (isExplorerPaintLocked()) return;
+          // Bajo lock: encolar retry (schedule ya reintenta); no droppear.
           schedule();
         });
         observer.observe(root, { childList: true, subtree: true });

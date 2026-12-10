@@ -27,8 +27,12 @@ export {
   TRACK_CLASS,
   CONTROL_CLASS,
   TRAILING_CLASS,
+  ROOT_CLASS,
+  MEMBER_CLASS,
   ROLE_ATTR,
   CONTROL_BOUND_ATTR,
+  ROOT_ATTR,
+  BOUND_ATTR,
   isHtmlElement,
   ensureTrailing,
   ensureTag,
@@ -38,13 +42,25 @@ export {
   isOwnPaintNode,
 } from "./explorer-trailing";
 
-export const ROOT_CLASS = "ve-project-vault-root";
-export const MEMBER_CLASS = "ve-project-vault-member";
-export const ROOT_ATTR = "data-ve-project-root";
-export const BOUND_ATTR = "data-ve-project-bound";
-
-/** Contenedor de hijos de primer nivel del file explorer (Obsidian actual). */
+/**
+ * Contenedor de ítems de primer nivel del file explorer.
+ * Prefiere el wrap cuyos hijos son carpetas/archivos del árbol (no un empty-state).
+ */
 export function rootItemContainer(navFiles: HTMLElement): HTMLElement | null {
+  const direct = Array.from(navFiles.children).filter(isHtmlElement);
+  for (const child of direct) {
+    if (
+      child.classList.contains("nav-folder-children") ||
+      child.classList.contains("tree-item-children")
+    ) {
+      return child;
+    }
+  }
+  for (const child of direct) {
+    if (child.querySelector(":scope > .nav-folder, :scope > .nav-file, :scope > .tree-item")) {
+      return child;
+    }
+  }
   const wrap = navFiles.firstElementChild;
   if (wrap && isHtmlElement(wrap)) return wrap;
   return navFiles;

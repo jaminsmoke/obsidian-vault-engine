@@ -1,11 +1,13 @@
 import type { Plugin } from "obsidian";
 import type VaultEnginePlugin from "../../../main";
-import { isHtmlElement, rootItemContainer } from "./explorer-dom";
+import { isHtmlElement, ROOT_CLASS, rootItemContainer } from "./explorer-dom";
 import {
   isExplorerPaintLocked,
+  onExplorerPaintUnlock,
   withExplorerPaintLock,
 } from "./explorer-paint-lock";
-import { mutationNeedsRepaint, paintExplorer } from "./explorer-paint";
+import { mutationNeedsRepaint } from "./explorer-mutations";
+import { paintExplorer } from "./explorer-paint";
 import { bindProjectVaultExplorerRefresh } from "./explorer-refresh";
 import {
   clearMemberMarks,
@@ -15,21 +17,57 @@ import {
 export { refreshProjectVaultExplorer } from "./explorer-refresh";
 export { isExplorerPaintLocked, withExplorerPaintLock } from "./explorer-paint-lock";
 
+/** True si falta el root sintético en algún file explorer visible. */
+function projectRootMissing(plugin: VaultEnginePlugin): boolean {
+  if (!plugin.projectVault) return false;
+  const docs = new Set<Document>([plugin.app.workspace.containerEl.ownerDocument]);
+  plugin.app.workspace.iterateAllLeaves((leaf) => {
+    docs.add(leaf.view.containerEl.ownerDocument);
+  });
+  for (const doc of docs) {
+    for (const container of Array.from(doc.querySelectorAll(".nav-files-container"))) {
+      if (!isHtmlElement(container)) continue;
+      const rootChildren = rootItemContainer(container);
+      if (!rootChildren) continue;
+      // Empty-state: aún no hay lista; no forzar.
+      if (!rootChildren.querySelector(":scope > .nav-folder, :scope > .nav-file")) continue;
+      if (!rootChildren.querySelector(`:scope > .${ROOT_CLASS}`)) return true;
+    }
+  }
+  return false;
+}
+
 /** Pinta root sintético + etiquetas de zona/subbóveda/trackeo en el file explorer. */
 export function registerProjectVaultExplorer(plugin: Plugin): void {
   const composio = plugin as VaultEnginePlugin;
   let scheduled = 0;
+
   const schedule = (): void => {
-    if (scheduled || isExplorerPaintLocked()) return;
+    if (scheduled) return;
+    // Bajo lock: reintentar (mismo patrón que Workspaces); no tirar el trabajo.
+    if (isExplorerPaintLocked()) {
+      scheduled = window.setTimeout(() => {
+        scheduled = 0;
+        schedule();
+      }, 120);
+      return;
+    }
     scheduled = window.setTimeout(() => {
       scheduled = 0;
-      if (isExplorerPaintLocked()) return;
+      if (isExplorerPaintLocked()) {
+        schedule();
+        return;
+      }
       withExplorerPaintLock(() => {
         paintExplorer(composio);
       });
     }, 50);
   };
+
   const unbindRefresh = bindProjectVaultExplorerRefresh(schedule);
+  const unbindUnlock = onExplorerPaintUnlock(() => {
+    if (projectRootMissing(composio)) schedule();
+  });
 
   const observers: MutationObserver[] = [];
   const watchExplorer = (): void => {
@@ -41,7 +79,11 @@ export function registerProjectVaultExplorer(plugin: Plugin): void {
     for (const doc of docs) {
       for (const root of Array.from(doc.querySelectorAll(".nav-files-container"))) {
         const observer = new MutationObserver((records) => {
-          if (isExplorerPaintLocked()) return;
+          if (isExplorerPaintLocked()) {
+            // Encolar ensure-alive al soltar; no droppear rebuilds de Obsidian.
+            schedule();
+            return;
+          }
           if (!mutationNeedsRepaint(records)) return;
           schedule();
         });
@@ -55,6 +97,7 @@ export function registerProjectVaultExplorer(plugin: Plugin): void {
     if (scheduled) window.clearTimeout(scheduled);
     for (const observer of observers) observer.disconnect();
     unbindRefresh();
+    unbindUnlock();
     const docs = new Set<Document>([plugin.app.workspace.containerEl.ownerDocument]);
     plugin.app.workspace.iterateAllLeaves((leaf) => {
       docs.add(leaf.view.containerEl.ownerDocument);

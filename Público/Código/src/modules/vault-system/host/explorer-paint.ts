@@ -12,12 +12,11 @@ import type { ControlPanelTarget } from "./control-panel";
 import {
   clearVaultTags,
   isHtmlElement,
-  isOwnPaintNode,
   paintFolderTitle,
+  ROOT_CLASS,
   rootItemContainer,
   titleHasVaultChrome,
 } from "./explorer-dom";
-import { ROOT_CLASS } from "./explorer-dom";
 import {
   clearMemberMarks,
   ensureSyntheticRoot,
@@ -26,27 +25,7 @@ import {
   teardownSyntheticRoot,
 } from "./explorer-synthetic-root";
 
-function isIgnorablePaintNode(node: Node): boolean {
-  if (isOwnPaintNode(node)) return true;
-  if (!(node instanceof Element)) return false;
-  return node.classList.contains(ROOT_CLASS);
-}
-
-/** Solo repintar si hay cambios estructurales reales del file explorer. */
-export function mutationNeedsRepaint(records: MutationRecord[]): boolean {
-  for (const record of records) {
-    if (record.type !== "childList") continue;
-    for (const node of Array.from(record.addedNodes)) {
-      if (isIgnorablePaintNode(node)) continue;
-      if (node instanceof Element) return true;
-    }
-    for (const node of Array.from(record.removedNodes)) {
-      if (isIgnorablePaintNode(node)) continue;
-      if (node instanceof Element) return true;
-    }
-  }
-  return false;
-}
+export { mutationNeedsRepaint } from "./explorer-mutations";
 
 export function paintExplorer(composio: VaultEnginePlugin): void {
   const snapshot = composio.projectVault;
@@ -64,11 +43,20 @@ export function paintExplorer(composio: VaultEnginePlugin): void {
       if (!snapshot) {
         teardownSyntheticRoot(rootChildren);
         clearMemberMarks(rootChildren);
-        for (const title of Array.from(doc.querySelectorAll(".nav-folder-title"))) {
+        for (const title of Array.from(
+          rootChildren.querySelectorAll(":scope .nav-folder-title"),
+        )) {
           if (!isHtmlElement(title)) continue;
           if (titleHasVaultChrome(title)) clearVaultTags(title);
         }
         continue;
+      }
+
+      // Huérfanos de un paint previo en contenedor equivocado.
+      for (const orphan of Array.from(container.querySelectorAll(`.${ROOT_CLASS}`))) {
+        if (!isHtmlElement(orphan)) continue;
+        if (orphan.parentElement === rootChildren) continue;
+        orphan.remove();
       }
 
       const synthetic = ensureSyntheticRoot(rootChildren, snapshot);
@@ -90,7 +78,9 @@ export function paintExplorer(composio: VaultEnginePlugin): void {
         );
       }
 
-      for (const title of Array.from(doc.querySelectorAll(".nav-folder-title[data-path]"))) {
+      for (const title of Array.from(
+        rootChildren.querySelectorAll(":scope .nav-folder-title[data-path]"),
+      )) {
         if (!isHtmlElement(title)) continue;
         const path = title.getAttribute("data-path") ?? "";
         const role = classifyVaultFolder(path, snapshot);

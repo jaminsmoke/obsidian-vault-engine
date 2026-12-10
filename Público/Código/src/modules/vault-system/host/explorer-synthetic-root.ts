@@ -9,7 +9,7 @@ import {
   ROOT_CLASS,
   TAG_CLASS,
   TRAILING_CLASS,
-} from "./explorer-dom";
+} from "./explorer-trailing";
 
 /** Estado de colapso del root sintético (sobrevive a repaints). */
 let projectCollapsed = false;
@@ -122,6 +122,13 @@ export function markProjectMembers(
       if (!isHtmlElement(child) || !isExplorerTreeItem(child)) continue;
       rootChildren.insertBefore(child, synthetic.nextSibling);
     }
+  }
+
+  // Quitar marcas stale de ítems reciclados por Obsidian.
+  for (const member of Array.from(rootChildren.querySelectorAll(`:scope > .${MEMBER_CLASS}`))) {
+    if (!isHtmlElement(member)) continue;
+    if (member === synthetic) continue;
+    if (!isExplorerTreeItem(member)) member.classList.remove(MEMBER_CLASS);
   }
 
   for (const child of Array.from(rootChildren.children)) {

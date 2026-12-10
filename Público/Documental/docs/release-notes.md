@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.27
+
+- **Project root sticky (P150).** Si Obsidian poda el root sintético, se vuelve a pintar: la eliminación ya no se ignora, el schedule reintenta bajo candado y al soltar se comprueba que el root siga vivo.
+
 ## 0.8.26
 
 - **Project root sin reparent (P149).** Las carpetas del primer nivel ya no se meten bajo el root sintético; el colapso oculta hermanos y el Project deja de desaparecer al expandir/colapsar.
