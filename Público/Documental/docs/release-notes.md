@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.52
+
+- **Nombres de zona fijos (P172).** Un `zones` distinto de `Privado`/`Público` se normaliza al descubrir y aparece como problema de contención, en vez de aplicarse a medias.
+
 ## 0.8.51
 
 - **Aviso en la etiqueta de la subbóveda con problemas.** El árbol muestra un ⚠ en las subbóvedas con problemas de contención; al pasar el ratón explica el motivo.

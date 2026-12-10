@@ -1,6 +1,10 @@
 import { describe, expect, test } from "bun:test";
 import { discoverProjectVault } from "./discover";
-import { subvaultProtocolPath } from "./model/paths";
+import { PROJECT_VAULT_PROTOCOL_NAME, subvaultProtocolPath } from "./model/paths";
+import {
+  defaultProjectVaultProtocol,
+  serializeProjectVaultProtocol,
+} from "./protocol/format";
 import { planEmptyProjectVault } from "./scaffold/scaffold-plan";
 
 describe("discoverProjectVault", () => {
@@ -50,6 +54,24 @@ describe("discoverProjectVault", () => {
       path: "Privado/Documental",
     });
     expect(snapshot!.issues[0].message).toContain("Privado/Documental");
+  });
+
+  test("normaliza nombres de zona no canónicos y avisa (P172)", () => {
+    const plan = planEmptyProjectVault({ id: "demo", title: "Demo" });
+    const files = new Map(plan.files.map((file) => [file.path, file.content]));
+    const protocol = defaultProjectVaultProtocol("demo", "Demo");
+    protocol.zones = { private: "Personal", public: "Compartido" };
+    files.set(PROJECT_VAULT_PROTOCOL_NAME, serializeProjectVaultProtocol(protocol));
+
+    const snapshot = discoverProjectVault({
+      exists: (path) => files.has(path),
+      readText: (path) => files.get(path),
+    });
+
+    expect(snapshot!.protocol.zones).toEqual({ private: "Privado", public: "Público" });
+    const issue = snapshot!.issues.find((entry) => entry.code === "zones_fixed");
+    expect(issue?.path).toBe(PROJECT_VAULT_PROTOCOL_NAME);
+    expect(issue?.message).toContain("Privado");
   });
 
   test("sin problemas el snapshot trae la lista vacía", () => {

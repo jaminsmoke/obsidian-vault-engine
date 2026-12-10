@@ -8,6 +8,7 @@ export const vaultSystemEs = {
   "vs.badType": "{file}: tipo desconocido {type}.",
   "vs.badZone": "{file}: zona desconocida {zone}.",
   "vs.badPublicAccess": "{file}: publicAccess debe ser deny o allow (recibido {value}).",
+  "vs.zonesFixed": "Los nombres de zona son fijos: se usarán «{private}» y «{public}».",
   "vs.publicUnderPrivate": "Una subbóveda pública no puede vivir bajo la zona privada ({path}).",
   "vs.zoneMismatch": "La subbóveda en {path} no coincide con la zona {zone}.",
   "vs.pathOutsideZone": "La subbóveda en {path} está fuera de Privado/ y Público/.",

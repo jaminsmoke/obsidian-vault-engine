@@ -56,7 +56,11 @@ export type SubVaultProtocol = {
 
 /** Problema de contención entre una subbóveda y su zona. */
 export type ContainmentIssue = {
-  code: "public_under_private" | "zone_mismatch" | "path_outside_zone";
+  code:
+    | "public_under_private"
+    | "zone_mismatch"
+    | "path_outside_zone"
+    | "zones_fixed";
   path: string;
   message: string;
 };

@@ -8,6 +8,7 @@ export const vaultSystemEn = {
   "vs.badType": "{file}: unknown type {type}.",
   "vs.badZone": "{file}: unknown zone {zone}.",
   "vs.badPublicAccess": "{file}: publicAccess must be deny or allow (got {value}).",
+  "vs.zonesFixed": "Zone names are fixed: “{private}” and “{public}” will be used.",
   "vs.publicUnderPrivate": "Public subvault cannot live under the private zone ({path}).",
   "vs.zoneMismatch": "Subvault at {path} does not match zone {zone}.",
   "vs.pathOutsideZone": "Subvault at {path} is outside Privado/ and Público/.",

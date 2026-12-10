@@ -1,16 +1,22 @@
 import { posix } from "../../core/data/paths/posix";
 import type { PathExists, ReadText } from "./git/presence";
 import { detectGitPresence } from "./git/presence";
+import { t } from "../../core/i18n";
 import {
   ALL_VAULT_TYPES,
   ALL_VAULT_ZONES,
   PROJECT_VAULT_PROTOCOL_NAME,
+  ZONE_FOLDER,
   subvaultFolder,
   subvaultProtocolPath,
 } from "./model/paths";
 import { parseProjectVaultProtocol, parseSubVaultProtocol } from "./protocol/format";
 import { validateContainment } from "./model/containment";
-import type { ProjectVaultSnapshot, SubVaultRef } from "./model/types";
+import type {
+  ContainmentIssue,
+  ProjectVaultSnapshot,
+  SubVaultRef,
+} from "./model/types";
 import { isZoneVisible, publicPublication } from "./model/visibility";
 
 export type DiscoverOptions = {
@@ -38,7 +44,27 @@ export function discoverProjectVault(options: DiscoverOptions): ProjectVaultSnap
   const raw = options.readText(protocolPath);
   if (raw === undefined) return null;
 
-  const protocol = parseProjectVaultProtocol(raw);
+  let protocol = parseProjectVaultProtocol(raw);
+
+  // Los nombres de zona son fijos por protocolo (P172).
+  const zoneIssues: ContainmentIssue[] = [];
+  if (
+    protocol.zones.private !== ZONE_FOLDER.private ||
+    protocol.zones.public !== ZONE_FOLDER.public
+  ) {
+    zoneIssues.push({
+      code: "zones_fixed",
+      path: protocolPath,
+      message: t("vs.zonesFixed", {
+        private: ZONE_FOLDER.private,
+        public: ZONE_FOLDER.public,
+      }),
+    });
+    protocol = {
+      ...protocol,
+      zones: { private: ZONE_FOLDER.private, public: ZONE_FOLDER.public },
+    };
+  }
   const existsAtRoot: PathExists = (relative) => options.exists(joinRoot(root, relative));
   const readAtRoot: ReadText = (relative) => options.readText(joinRoot(root, relative));
   const git = detectGitPresence(existsAtRoot, readAtRoot);
@@ -59,7 +85,7 @@ export function discoverProjectVault(options: DiscoverOptions): ProjectVaultSnap
   }
 
   const visible = subvaults.filter((sub) => isZoneVisible(sub.protocol.zone, git));
-  const issues = validateContainment(protocol, subvaults);
+  const issues = [...zoneIssues, ...validateContainment(protocol, subvaults)];
 
   return {
     root,
