@@ -1,5 +1,5 @@
 import { describe, expect, mock, test } from "bun:test";
-import { DEFAULT_SETTINGS } from "../integrations/others/composio/settings/default-settings";
+import { DEFAULT_SETTINGS } from "../core/plugin-settings";
 import type VaultEnginePlugin from "../main";
 import { disconnectAllLocal } from "./disconnect-all";
 

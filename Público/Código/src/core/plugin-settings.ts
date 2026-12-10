@@ -1,0 +1,111 @@
+/** Ajustes persistidos del plugin (producto + integración Composio). */
+export interface VaultEngineSettings {
+  baseUrl: string;
+  orgApiKey: string;
+  projectApiKey: string;
+  /** Legado: texto cifrado con safeStorage; se migra a SecretStorage y se borra. */
+  orgApiKeyEncrypted: string;
+  projectApiKeyEncrypted: string;
+  /** Nombre del secreto en `app.secretStorage` (no el valor). */
+  orgApiKeySecretId: string;
+  projectApiKeySecretId: string;
+  /** Sube al cambiar de clave; alimenta `accountScope` sin guardar secretos. */
+  keyRevision: number;
+  projectId: string;
+  projectName: string;
+  userId: string;
+  toolkits: string;
+  sessionId: string;
+  executionSessionId: string;
+  executionPolicyHash: string;
+  sessionVersion: number;
+  allowWriteActions: boolean;
+  blockCacheTtl: number;
+  /**
+   * Si está activo, los bloques de lectura fuera de `carpetasConfiables`
+   * no llaman a Composio hasta pulsar «Cargar».
+   */
+  modoSeguro: boolean;
+  /** Rutas de carpeta (desde la raíz del vault) donde sí se autoejecuta. */
+  carpetasConfiables: string[];
+  /** Permite que un bloque de escritura use `confirm: false`. */
+  permitirConfirmFalse: boolean;
+  /** Hosts https/http autorizados para `format: image` con modo seguro. */
+  dominiosImagenPermitidos: string[];
+  /**
+   * Si está activo (y hay Project API key), se usa la raíz `Workspaces/`
+   * y se puede crear family/workspace. Al desactivar no se borra la carpeta.
+   */
+  workspacesEnabled: boolean;
+  /**
+   * Legado: grupos plegados de Ajustes pre-P126. Se sigue cargando para no
+   * romper data.json; la UI navega por páginas (`settingsSection`).
+   */
+  gruposPlegados: Record<string, boolean>;
+  /**
+   * Sección activa de Ajustes (P126). Ids: general, status, connection, catalog,
+   * security, workspaces, integrations, advanced, tools.
+   */
+  settingsSection: string;
+  /**
+   * Idioma del plugin: seguir Obsidian, o forzar español / inglés (P134).
+   */
+  localeMode: "obsidian" | "es" | "en";
+  /** El asistente de primera vez se completó. */
+  onboardingDone: boolean;
+  /** El usuario saltó el asistente; no se vuelve a abrir solo. */
+  onboardingSkipped: boolean;
+  /** Ya se mostró el consentimiento de plugins recomendados. */
+  pluginsPrompted: boolean;
+  /** Plugins recomendados que el usuario rechazó explícitamente. */
+  pluginsSkipped: string[];
+  /** Opt-in por integración; sin `true`, no se usa el plugin aunque esté habilitado. */
+  integrations: Record<string, boolean>;
+  /** Instalación asistida con la API interna de Obsidian (experimental). */
+  assistedInstall: boolean;
+  /** Muestra la pestaña del inspector al abrir un workflow (por defecto, sí). */
+  inspectorOnOpen?: boolean;
+  /**
+   * El usuario omitió la oferta de inicializar Project Vault en una carpeta
+   * vacía (P136). El comando manual sigue disponible.
+   */
+  projectVaultInitSkipped: boolean;
+}
+
+export const DEFAULT_SETTINGS: VaultEngineSettings = {
+  baseUrl: "https://backend.composio.dev/api/v3.1",
+  orgApiKey: "",
+  projectApiKey: "",
+  orgApiKeyEncrypted: "",
+  projectApiKeyEncrypted: "",
+  orgApiKeySecretId: "",
+  projectApiKeySecretId: "",
+  keyRevision: 0,
+  projectId: "",
+  projectName: "",
+  userId: "obsidian-user",
+  toolkits: "",
+  sessionId: "",
+  executionSessionId: "",
+  executionPolicyHash: "",
+  sessionVersion: 1,
+  allowWriteActions: false,
+  blockCacheTtl: 60,
+  modoSeguro: false,
+  carpetasConfiables: [],
+  permitirConfirmFalse: false,
+  dominiosImagenPermitidos: [],
+  workspacesEnabled: true,
+  /** Legado pre-P126; la navegación usa `settingsSection`. */
+  gruposPlegados: {},
+  settingsSection: "status",
+  localeMode: "obsidian",
+  onboardingDone: false,
+  onboardingSkipped: false,
+  pluginsPrompted: false,
+  pluginsSkipped: [],
+  integrations: {},
+  assistedInstall: true,
+  inspectorOnOpen: true,
+  projectVaultInitSkipped: false,
+};

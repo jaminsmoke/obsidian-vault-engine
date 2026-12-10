@@ -1,7 +1,6 @@
 import { Notice } from "obsidian";
-import type { ComposioSettings } from "../integrations/others/composio/client";
 import { normalizeLocaleMode, setLocaleMode, t } from "../core/i18n";
-import { DEFAULT_SETTINGS } from "../integrations/others/composio/settings/default-settings";
+import { DEFAULT_SETTINGS, type VaultEngineSettings } from "../core/plugin-settings";
 import { isRecord } from "../core/data/guards";
 import { decryptSecret, encryptSecret } from "../core/security/keys/secure";
 import { hasLegacyOrgKey, resolveSecretOnLoad, writeSecret } from "../core/security/keys/secrets";
@@ -19,7 +18,7 @@ function normalizeGruposPlegados(value: unknown): Record<string, boolean> {
 }
 
 export async function loadSettings(this: VaultEnginePlugin): Promise<void> {
-  const data = (await this.loadData()) as Partial<ComposioSettings> | null;
+  const data = (await this.loadData()) as Partial<VaultEngineSettings> | null;
   this.settings = Object.assign({}, DEFAULT_SETTINGS, data ?? {});
   // Las sesiones anteriores se crearon con un allowlist de toolkits; se
   // renuevan una vez para que Conexiones muestre todas las apps.

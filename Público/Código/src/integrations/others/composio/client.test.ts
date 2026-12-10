@@ -3,11 +3,11 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join, relative } from "node:path";
 import type { App, RequestUrlParam } from "obsidian";
-import type { ComposioSettings, ComposioTool } from "./client";
+import type { ComposioTool } from "./client";
 import { withLocale } from "../../../core/i18n";
+import { DEFAULT_SETTINGS, type VaultEngineSettings } from "../../../core/plugin-settings";
 import { buildCatalogIndex, isVerified, lookupEntry } from "./catalog";
 import { buildBlockSnippet } from "./tools/snippet";
-import { DEFAULT_SETTINGS } from "./settings/default-settings";
 
 const requestUrl = mock(async (_request: RequestUrlParam) => ({ status: 200, json: {} }));
 void mock.module("obsidian", () => ({ requestUrl }));
@@ -87,7 +87,7 @@ test("una bóveda nueva conecta, resuelve el catálogo, inserta y ejecuta con la
     metadataCache: { getFileCache: () => null },
   } as unknown as App;
 
-  const settings: ComposioSettings = {
+  const settings: VaultEngineSettings = {
     baseUrl: "https://composio.example.test/api/v3.1", projectApiKey: "test-key",
     projectApiKeyEncrypted: "test-key-encrypted", orgApiKey: "", orgApiKeyEncrypted: "",
     orgApiKeySecretId: "", projectApiKeySecretId: "", keyRevision: 1,
@@ -160,7 +160,7 @@ test("una bóveda nueva conecta, resuelve el catálogo, inserta y ejecuta con la
 });
 
 test("una URL base inválida no envía la clave a la red", async () => {
-  const settings: ComposioSettings = {
+  const settings: VaultEngineSettings = {
     baseUrl: "http://composio.example.test/api/v3.1",
     projectApiKey: "test-key",
     projectApiKeyEncrypted: "test-key-encrypted",
@@ -204,7 +204,7 @@ test("una URL base inválida no envía la clave a la red", async () => {
 });
 
 test("la sesión de ejecución lleva la política y rechaza tools fuera de ella", async () => {
-  const settings: ComposioSettings = {
+  const settings: VaultEngineSettings = {
     baseUrl: "https://composio.example.test/api/v3.1",
     projectApiKey: "test-key",
     projectApiKeyEncrypted: "test-key-encrypted",
@@ -268,7 +268,7 @@ test("la sesión de ejecución lleva la política y rechaza tools fuera de ella"
 });
 
 test("cambiar la política renueva la sesión de ejecución y conserva la de conexiones", async () => {
-  const settings: ComposioSettings = {
+  const settings: VaultEngineSettings = {
     baseUrl: "https://composio.example.test/api/v3.1",
     projectApiKey: "test-key",
     projectApiKeyEncrypted: "test-key-encrypted",

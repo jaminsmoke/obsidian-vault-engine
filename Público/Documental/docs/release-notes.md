@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.22
+
+- **Settings de producto (P145).** `VaultEngineSettings` y `DEFAULT_SETTINGS` viven en `core/plugin-settings`; el client Composio los consume (alias deprecado `ComposioSettings`).
+
 ## 0.8.21
 
 - **Tipos de frames sin marca Composio (P144).** `VeColumn` / `Frame*` / `BaseFrame` sustituyen los tipos `Composio*` de documentos y datos (el client API sigue siendo Composio).

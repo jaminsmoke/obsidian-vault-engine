@@ -11,10 +11,10 @@ import { ComposioClient } from "./integrations/others/composio/client";
 import type {
   ComposioConnectedAccount,
   ComposioExecutionResult,
-  ComposioSettings,
   ComposioTool,
   ComposioToolkitStatus,
 } from "./integrations/others/composio/client";
+import type { VaultEngineSettings } from "./core/plugin-settings";
 import { createFrame } from "./modules/documents/frames/base/factory";
 import { setLanguageProvider, t } from "./core/i18n";
 import { createInlineEditorExtension } from "./modules/documents/frames/inline-editor";
@@ -81,7 +81,7 @@ import {
 import { VaultEngineSettingTab } from "./ui/settings/tab";
 
 export default class VaultEnginePlugin extends Plugin {
-  settings: ComposioSettings;
+  settings: VaultEngineSettings;
   client: ComposioClient;
   executionLog = new ExecutionLog();
   /** Snapshot Vault System si la raíz abierta es un Project Vault. */

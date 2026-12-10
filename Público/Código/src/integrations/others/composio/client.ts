@@ -1,5 +1,6 @@
 import { requestUrl } from "obsidian";
 import { t } from "../../../core/i18n";
+import type { VaultEngineSettings } from "../../../core/plugin-settings";
 import { explainComposioError, httpStatus } from "../../../core/runtime/errors";
 import {
   executionPolicy,
@@ -17,78 +18,8 @@ export const SESSION_VERSION = 4;
 /** Conexiones usa una sesión sin límites; ejecución, la sesión con política. */
 export type SessionKind = "connections" | "execution";
 
-export interface ComposioSettings {
-  baseUrl: string;
-  orgApiKey: string;
-  projectApiKey: string;
-  /** Legado: texto cifrado con safeStorage; se migra a SecretStorage y se borra. */
-  orgApiKeyEncrypted: string;
-  projectApiKeyEncrypted: string;
-  /** Nombre del secreto en `app.secretStorage` (no el valor). */
-  orgApiKeySecretId: string;
-  projectApiKeySecretId: string;
-  /** Sube al cambiar de clave; alimenta `accountScope` sin guardar secretos. */
-  keyRevision: number;
-  projectId: string;
-  projectName: string;
-  userId: string;
-  toolkits: string;
-  sessionId: string;
-  executionSessionId: string;
-  executionPolicyHash: string;
-  sessionVersion: number;
-  allowWriteActions: boolean;
-  blockCacheTtl: number;
-  /**
-   * Si está activo, los bloques de lectura fuera de `carpetasConfiables`
-   * no llaman a Composio hasta pulsar «Cargar».
-   */
-  modoSeguro: boolean;
-  /** Rutas de carpeta (desde la raíz del vault) donde sí se autoejecuta. */
-  carpetasConfiables: string[];
-  /** Permite que un bloque de escritura use `confirm: false`. */
-  permitirConfirmFalse: boolean;
-  /** Hosts https/http autorizados para `format: image` con modo seguro. */
-  dominiosImagenPermitidos: string[];
-  /**
-   * Si está activo (y hay Project API key), se usa la raíz `Workspaces/`
-   * y se puede crear family/workspace. Al desactivar no se borra la carpeta.
-   */
-  workspacesEnabled: boolean;
-  /**
-   * Legado: grupos plegados de Ajustes pre-P126. Se sigue cargando para no
-   * romper data.json; la UI navega por páginas (`settingsSection`).
-   */
-  gruposPlegados: Record<string, boolean>;
-  /**
-   * Sección activa de Ajustes (P126). Ids: general, status, connection, catalog,
-   * security, workspaces, integrations, advanced, tools.
-   */
-  settingsSection: string;
-  /**
-   * Idioma del plugin: seguir Obsidian, o forzar español / inglés (P134).
-   */
-  localeMode: "obsidian" | "es" | "en";
-  /** El asistente de primera vez se completó. */
-  onboardingDone: boolean;
-  /** El usuario saltó el asistente; no se vuelve a abrir solo. */
-  onboardingSkipped: boolean;
-  /** Ya se mostró el consentimiento de plugins recomendados. */
-  pluginsPrompted: boolean;
-  /** Plugins recomendados que el usuario rechazó explícitamente. */
-  pluginsSkipped: string[];
-  /** Opt-in por integración; sin `true`, no se usa el plugin aunque esté habilitado. */
-  integrations: Record<string, boolean>;
-  /** Instalación asistida con la API interna de Obsidian (experimental). */
-  assistedInstall: boolean;
-  /** Muestra la pestaña del inspector al abrir un workflow (por defecto, sí). */
-  inspectorOnOpen?: boolean;
-  /**
-   * El usuario omitió la oferta de inicializar Project Vault en una carpeta
-   * vacía (P136). El comando manual sigue disponible.
-   */
-  projectVaultInitSkipped: boolean;
-}
+/** @deprecated Usar {@link VaultEngineSettings} desde `core/plugin-settings`. */
+export type ComposioSettings = VaultEngineSettings;
 
 /**
  * Sobre de `POST …/tool_router/session/{id}/execute` (API v3.1).
@@ -197,11 +128,11 @@ export class ComposioClient {
   executionLog: ExecutionLog | null = null;
 
   constructor(
-    private getSettings: () => ComposioSettings,
+    private getSettings: () => VaultEngineSettings,
     private save: () => Promise<void>,
   ) {}
 
-  private settings(): ComposioSettings {
+  private settings(): VaultEngineSettings {
     return this.getSettings();
   }
 
@@ -324,7 +255,7 @@ export class ComposioClient {
   }
 
   private async requestSession(
-    settings: ComposioSettings,
+    settings: VaultEngineSettings,
     scope: string,
     kind: SessionKind,
     policy: ExecutionPolicy | null,
