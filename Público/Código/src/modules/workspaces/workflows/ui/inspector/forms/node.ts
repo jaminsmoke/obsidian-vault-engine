@@ -40,7 +40,7 @@ export function renderNodeForm(
     case "return":
       return renderReturnForm(parent, node, context.save);
     case "call":
-      return renderCallForm(parent, node, context.save);
+      return renderCallForm(parent, node, context.save, context.plugin);
     case "templater":
       return renderTemplaterForm(parent, node, context.save);
     case "print":

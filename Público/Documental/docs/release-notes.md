@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.31
+
+- **Contrato del destino en nodos call (P114).** El inspector muestra entradas/salidas del workflow llamado y valida `with`/`output` antes de guardar; si el destino falta, se explica y se conserva la referencia.
+
 ## 0.8.30
 
 - **Paleta única de colores de nodos (P117).** Familia (Canvas) y tipo (acento del editor) salen de `node-palette.ts`; el header wasm queda verificado contra esa tabla.

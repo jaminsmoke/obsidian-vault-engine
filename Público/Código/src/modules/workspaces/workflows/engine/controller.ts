@@ -18,6 +18,10 @@ import { canUseWorkspaces } from "../../packages/lifecycle/create";
 import { runDataviewQuery } from "../../../../integrations/obsidian/dataview";
 import { createNoteFromTemplate } from "../../../../integrations/obsidian/templater";
 import { enterCall, type CallFrame } from "./calls";
+import {
+  returnOutputsFromNodes,
+  type CallContract,
+} from "../nodes/call-contract";
 import type { WorkflowInput } from "../nodes/types";
 import { PageOpenGuard } from "./page-open";
 import { PendingRuns } from "./pending";
@@ -137,6 +141,55 @@ export class WorkflowController {
     const graph = await this.readGraph(path);
     const node = graph.nodes.get(eventId);
     return node?.type === "event" ? node.inputs : undefined;
+  }
+
+  /** Contrato del destino de un `call`: inputs del evento y nombres de `return`. */
+  async resolveCallContract(workflow: string): Promise<CallContract> {
+    const id = workflow.trim();
+    if (!id) {
+      return {
+        status: "missing",
+        workflow: id,
+        inputs: {},
+        outputs: [],
+        unnamedReturns: 0,
+        message: t("wf.insp.contractMissing"),
+      };
+    }
+    try {
+      const target = await this.locate(id);
+      const graph = await this.readGraph(target.path);
+      const eventNode = graph.nodes.get(target.event);
+      const inputs =
+        eventNode?.type === "event" ? (eventNode.inputs ?? {}) : {};
+      const { outputs, unnamedReturns } = returnOutputsFromNodes(graph.nodes.values());
+      return {
+        status: "ok",
+        workflow: id,
+        path: target.path,
+        event: target.event,
+        inputs,
+        outputs,
+        unnamedReturns,
+      };
+    } catch (error) {
+      const message = errorMessage(error);
+      const status =
+        /elige evento|choose an event|chooseEvent/i.test(message) ||
+        /varios|many files|manyFiles/i.test(message)
+          ? "ambiguous"
+          : /no encontrado|not found|workflowNotFound/i.test(message)
+            ? "missing"
+            : "unreadable";
+      return {
+        status,
+        workflow: id,
+        inputs: {},
+        outputs: [],
+        unnamedReturns: 0,
+        message,
+      };
+    }
   }
 
   /** Lanza un evento custom por nombre y deja el resultado en el snapshot. */
