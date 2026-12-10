@@ -21,6 +21,7 @@ import {
 } from "../../integrations/plugins";
 import { assistedHost } from "../../integrations/installer";
 import { removeEditingToolbarMenu, syncEditingToolbar } from "../../integrations/editing-toolbar";
+import { ICONIC_PLUGIN_ID, syncProjectVaultIcons } from "../../integrations/iconic";
 import { RecommendedPluginsModal } from "../recommended-plugins";
 import { promptAssistedInstall } from "../assisted-install";
 
@@ -273,6 +274,9 @@ export function getSettingDefinitions(this: ComposioSettingTab): SettingDefiniti
                       if (recommended.id === "editing-toolbar") {
                         if (value) void syncEditingToolbar(this.plugin.app);
                         else void removeEditingToolbarMenu(this.plugin.app);
+                      }
+                      if (recommended.id === ICONIC_PLUGIN_ID && value && this.plugin.projectVault) {
+                        syncProjectVaultIcons(this.plugin.app, settings);
                       }
                     }),
                 );

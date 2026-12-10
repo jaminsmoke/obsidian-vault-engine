@@ -10,6 +10,7 @@ import {
   type RecommendedPlugin,
 } from "../integrations/plugins";
 import { syncEditingToolbar } from "../integrations/editing-toolbar";
+import { ICONIC_PLUGIN_ID, syncProjectVaultIcons } from "../integrations/iconic";
 import type ComposioToolsPlugin from "../main";
 
 function openCommunityPlugin(id: string): void {
@@ -106,6 +107,9 @@ class AssistedInstallModal extends Modal {
       await this.plugin.saveSettings();
       if (this.recommended.id === "editing-toolbar") {
         await syncEditingToolbar(this.plugin.app);
+      }
+      if (this.recommended.id === ICONIC_PLUGIN_ID && this.plugin.projectVault) {
+        syncProjectVaultIcons(this.plugin.app, this.plugin.settings);
       }
       new Notice(t("integrations.installOk", { name: t(this.recommended.nameKey) }), 6000);
       return;

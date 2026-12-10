@@ -73,6 +73,7 @@ import { registerWorkspaceExplorer } from "./modules/workspaces/packages/ui/expl
 import { promptInsertFrame } from "./modules/documents/insertion/insert-frame-picker";
 import { FRAME_COMMANDS } from "./modules/documents/insertion/frame-commands";
 import { removeEditingToolbarMenu, syncEditingToolbar } from "./integrations/editing-toolbar";
+import { syncProjectVaultIcons } from "./integrations/iconic";
 import { promptCustomEvent } from "./modules/workspaces/workflows/ui/custom-event";
 import {
   applyProjectVaultHygiene,
@@ -175,6 +176,7 @@ export default class ComposioToolsPlugin extends Plugin {
       this.projectVault = snapshot;
       if (!snapshot) return;
       applyProjectVaultHygiene(this.app);
+      syncProjectVaultIcons(this.app, this.settings);
       this.registerEvent(
         this.app.metadataCache.on("resolved", () => {
           if (this.projectVault) applyProjectVaultHygiene(this.app, { syncFilters: false });
@@ -296,6 +298,9 @@ export default class ComposioToolsPlugin extends Plugin {
     this.app.workspace.onLayoutReady(() => {
       if (this.settings.integrations["editing-toolbar"] === true) {
         void syncEditingToolbar(this.app);
+      }
+      if (this.projectVault) {
+        syncProjectVaultIcons(this.app, this.settings);
       }
       const hasKey = Boolean(this.settings.projectApiKey.trim());
       const showOnboarding =

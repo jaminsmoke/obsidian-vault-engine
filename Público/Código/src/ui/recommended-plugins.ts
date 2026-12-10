@@ -9,6 +9,7 @@ import {
 } from "../integrations/plugins";
 import { assistedHost } from "../integrations/installer";
 import { removeEditingToolbarMenu, syncEditingToolbar } from "../integrations/editing-toolbar";
+import { ICONIC_PLUGIN_ID, syncProjectVaultIcons } from "../integrations/iconic";
 import { installRecommendedPlugin } from "./assisted-install";
 import type ComposioToolsPlugin from "../main";
 
@@ -75,6 +76,9 @@ export class RecommendedPluginsModal extends Modal {
               if (recommended.id === "editing-toolbar") {
                 if (value) void syncEditingToolbar(this.plugin.app);
                 else void removeEditingToolbarMenu(this.plugin.app);
+              }
+              if (recommended.id === ICONIC_PLUGIN_ID && value && this.plugin.projectVault) {
+                syncProjectVaultIcons(this.plugin.app, this.plugin.settings);
               }
             }),
         );
@@ -149,6 +153,9 @@ export class RecommendedPluginsModal extends Modal {
     await this.plugin.saveSettings();
     if (this.plugin.settings.integrations["editing-toolbar"]) {
       void syncEditingToolbar(this.plugin.app);
+    }
+    if (this.plugin.settings.integrations[ICONIC_PLUGIN_ID] && this.plugin.projectVault) {
+      syncProjectVaultIcons(this.plugin.app, this.plugin.settings);
     }
     new Notice(t("integrations.saved"));
   }

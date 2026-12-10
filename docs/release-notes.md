@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.7.47
+
+- **Iconos de subbóveda con Iconic (P123).** Integración opcional: al detectar Project Vault y con consentimiento, Vault Engine aplica iconos Lucide a `Público`/`Privado`, Documental · Código · Lógica y Workspaces vía [Iconic](https://github.com/gfxholo/iconic) (`iconic`). Iconize (`obsidian-icon-folder`) quedó fuera por fin de mantenimiento. Sin opt-in o sin plugin, cero cambios.
+
 ## 0.7.46
 
 - **Explorador del Project Vault (P122 + higiene).** Al detectar Project Vault se activa «Detect all file extensions» (`showUnsupportedFiles`) para listar `.ts`, `.css` y el resto de archivos en Código y demás subbóvedas. También se aseguran filtros de ruido (`node_modules`, `.git`, …) y se limpian unresolved de esos orígenes para que un repo abierto como bóveda no se llene de enlaces rotos de dependencias.

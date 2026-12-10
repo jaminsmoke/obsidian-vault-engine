@@ -33,7 +33,7 @@ tags:
 - **MCP**: segunda vía. Útil para lecturas estructuradas, parches con `ifMatch` y escuchar cambios; no sustituye al CLI para revisar la interfaz.
 - Las dos necesitan Obsidian abierto. El CLI acepta `vault=<nombre>` cuando hay más de una bóveda.
 - Para una revisión visual, usa el CLI en segundo plano y evita scripts de PowerShell que activen o minimicen ventanas.
-- **Project Vault** (raíz del repo): Vault Engine activa «Detect all file extensions» y filtra ruido (`node_modules`, `.git`). Bóveda CLI: `ObsidianComposioPlugin`.
+- **Project Vault** (raíz del repo): Vault Engine activa «Detect all file extensions» y filtra ruido (`node_modules`, `.git`). Con consentimiento de **Iconic**, aplica iconos Lucide a zonas/subbóvedas. Bóveda CLI: `ObsidianComposioPlugin`.
 
 ## Cómo funciona (probado)
 

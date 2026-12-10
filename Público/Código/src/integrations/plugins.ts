@@ -1,6 +1,10 @@
 import type { MessageKey } from "../core/i18n";
 
-export type RecommendedPluginId = "editing-toolbar" | "dataview" | "templater-obsidian";
+export type RecommendedPluginId =
+  | "editing-toolbar"
+  | "dataview"
+  | "templater-obsidian"
+  | "iconic";
 
 export type PluginState = "enabled" | "disabled" | "missing";
 
@@ -35,6 +39,12 @@ export const RECOMMENDED_PLUGINS: readonly RecommendedPlugin[] = [
     repo: "silentvoid13/Templater",
     nameKey: "integrations.templaterName",
     descKey: "integrations.templaterDesc",
+  },
+  {
+    id: "iconic",
+    repo: "gfxholo/iconic",
+    nameKey: "integrations.iconicName",
+    descKey: "integrations.iconicDesc",
   },
 ];
 
