@@ -31,8 +31,10 @@ value into the middle of a sentence. See
 
 ## The parts every block shares
 
-Every block is YAML inside a ```` ```composio ```` fence. A minimal block
-only needs a `type` and a `tool`:
+Every block is YAML inside a ```` ```composio ```` fence. That fence is the
+format identifier and stays as-is so existing notes keep working, even though
+the product is called Vault Engine. A minimal block only needs a `type` and a
+`tool`:
 
 ````markdown
 ```composio

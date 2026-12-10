@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.47
+
+- **Nombres de producto sin Composio (P168).** «Insertar bloque», «Lanzar un evento», «Abrir ajustes de Vault Engine» y «Ver el registro de ejecuciones»; la integración Composio (clave, conexión, panel, errores) mantiene su nombre. El resto de textos usa «bloque» en vez de «marco». La valla `composio` se queda como formato.
+
 ## 0.8.46
 
 - **Estado de Integraciones al instalar (P167).** Tras instalar un plugin recomendado, Ajustes → Integraciones se repinta y muestra el estado y el interruptor de consentimiento sin reabrir.

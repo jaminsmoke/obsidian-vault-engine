@@ -53,7 +53,7 @@ de permisos y almacenamiento de la clave está en [Seguridad](../security.md).
 El trabajo diario no ocurre en el panel, sino en las notas:
 
 - **Insertar un bloque.** Usa el submenú **Composio** de la barra de edición
-  (Editing Toolbar) o el comando *Insertar marco Composio*. Eliges la
+  (Editing Toolbar) o el comando *Insertar bloque*. Eliges la
   herramienta y el tipo; el bloque queda escrito en la nota, listo para usarse.
 - **Ejecutar.** Los bloques de lectura se actualizan al abrir la nota si su
   copia ha caducado, o con su botón de refrescar; los botones y formularios
@@ -78,8 +78,8 @@ Composio se apoya en **Editing Toolbar** para añadir su menú a la barra de
 formato de las notas, en lugar de mantener una barra propia. El submenú
 **Composio** ofrece:
 
-- **Insertar marco Composio**: selector genérico de herramienta y tipo.
-- **Insertar marco: valor / campos / lista / tabla / gráfico / cronología /
+- **Insertar bloque**: selector genérico de herramienta y tipo.
+- **Insertar bloque: valor / campos / lista / tabla / gráfico / cronología /
   formulario / acciones / botón**: inserta directamente cada tipo de bloque.
 
 Si Editing Toolbar no está disponible, los mismos comandos están en la

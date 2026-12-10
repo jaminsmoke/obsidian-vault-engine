@@ -140,7 +140,7 @@ va bien, verás el nombre y el número de estrellas ya actualizados.
 
 No hace falta escribir los bloques a mano: puedes insertarlos desde el
 submenú **Composio** de la barra de edición, o con el comando *Insertar
-marco Composio*, eligiendo la herramienta y el tipo de bloque. Los tipos
+bloque*, eligiendo la herramienta y el tipo de bloque. Los tipos
 disponibles son `value`, `fields`, `list`, `table`, `chart`, `timeline`,
 `button`, `actions` y `form`, más la variante en línea `composio:` para
 meter un valor dentro de una frase.

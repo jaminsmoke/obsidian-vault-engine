@@ -96,7 +96,7 @@ El nodo `event` decide el arranque. Los tres subtipos:
   carpetas de confianza. Las notas Markdown normales no se autoejecutan al
   abrirse: se ejecutan con su botón.
 - **Personalizado (`custom`):** se lanza por nombre con el comando
-  **Lanzar evento Composio**, que muestra un selector y, si el evento
+  **Lanzar un evento**, que muestra un selector y, si el evento
   declara parámetros, un formulario. Los nombres son únicos en la bóveda;
   si uno se repite, el selector indica las rutas afectadas y permite seguir
   con los demás. Un evento custom sin workflow no entra en el registro.
