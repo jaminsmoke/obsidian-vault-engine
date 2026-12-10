@@ -1072,6 +1072,15 @@ export const en = {
   "vs.protocol.publicPublishable": "Public zone is the publishable frontier (remote allowed when present).",
   "vs.protocol.subvaultType": "Subvault type (Documental / Código / Lógica) is fixed by protocol.",
   "vs.protocol.subvaultZone": "Subvault stays inside its zone (containment).",
+  "vs.tree.project": "project",
+  "vs.tree.zone": "zone",
+  "vs.tree.subvault": "subvault",
+  "vs.tree.documental": "documental",
+  "vs.tree.codigo": "codigo",
+  "vs.tree.logica": "logica",
+  "vs.tree.track.local": "local",
+  "vs.tree.track.git": "git",
+  "vs.tree.track.remote": "remote",
 } as const;
 
 export type MessageKey = keyof typeof en;

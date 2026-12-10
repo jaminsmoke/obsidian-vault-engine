@@ -4,10 +4,12 @@ import type ComposioToolsPlugin from "../../../main";
 import {
   classifyVaultFolder,
   findSubvault,
-  subvaultTypeLabel,
+  resolveFolderZone,
+  subvaultTypeDisplay,
+  vaultTrackDisplay,
   vaultTrackLabelForNode,
-  vaultTreeRoleLabel,
-  zoneOfFolder,
+  vaultTreeRoleDisplay,
+  type VaultTrackLabel,
   type VaultTreeRole,
 } from "../tree";
 import type { ProjectVaultSnapshot, VaultZone } from "../types";
@@ -44,7 +46,12 @@ function rootItemContainer(navFiles: HTMLElement): HTMLElement | null {
   return navFiles;
 }
 
-function ensureTag(title: HTMLElement, kindClass: string, text: string): void {
+function ensureTag(
+  title: HTMLElement,
+  kindClass: string,
+  text: string,
+  dataTrack?: string,
+): void {
   const tag = title.querySelector(`:scope > .${kindClass}`);
   let el = tag && isHtmlElement(tag) ? tag : null;
   if (!el) {
@@ -55,7 +62,9 @@ function ensureTag(title: HTMLElement, kindClass: string, text: string): void {
     }
   }
   if (el.textContent !== text) el.setText(text);
-  if (kindClass === TRACK_CLASS) el.setAttribute("data-track", text);
+  if (kindClass === TRACK_CLASS) {
+    el.setAttribute("data-track", dataTrack ?? text);
+  }
 }
 
 function clearVaultTags(title: HTMLElement): void {
@@ -134,12 +143,12 @@ function paintFolderTitle(
   plugin: ComposioToolsPlugin,
   role: VaultTreeRole,
   roleLabel: string,
-  track: string,
+  track: VaultTrackLabel,
   target: ControlPanelTarget,
 ): void {
   title.setAttribute(ROLE_ATTR, role);
   ensureTag(title, ROLE_TAG_CLASS, roleLabel);
-  ensureTag(title, TRACK_CLASS, track);
+  ensureTag(title, TRACK_CLASS, vaultTrackDisplay(track), track);
   ensureControlButton(title, plugin, target);
 }
 
@@ -310,7 +319,7 @@ function paintExplorer(composio: ComposioToolsPlugin): void {
           syntheticTitle,
           composio,
           "project",
-          vaultTreeRoleLabel("project"),
+          vaultTreeRoleDisplay("project"),
           vaultTrackLabelForNode(snapshot.git, "project"),
           { kind: "project" },
         );
@@ -330,8 +339,8 @@ function paintExplorer(composio: ComposioToolsPlugin): void {
           }
           continue;
         }
-        let roleLabel = vaultTreeRoleLabel(role);
-        let zone: VaultZone | undefined = zoneOfFolder(path, snapshot);
+        let roleLabel = vaultTreeRoleDisplay(role);
+        let zone: VaultZone | undefined = resolveFolderZone(path, snapshot);
         let target: ControlPanelTarget;
         if (role === "zone") {
           const resolvedZone = zone ?? "private";
@@ -340,7 +349,7 @@ function paintExplorer(composio: ComposioToolsPlugin): void {
         } else {
           const sub = findSubvault(path, snapshot);
           if (sub) {
-            roleLabel = subvaultTypeLabel(sub.protocol.type);
+            roleLabel = subvaultTypeDisplay(sub.protocol.type);
             zone = sub.protocol.zone;
           }
           target = { kind: "subvault", path };

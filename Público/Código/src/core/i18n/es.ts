@@ -1076,5 +1076,14 @@ export const es: Record<MessageKey, string> = {
   "vs.protocol.publicPublishable": "La zona pública es la frontera publicable (remoto permitido si existe).",
   "vs.protocol.subvaultType": "El tipo de subbóveda (Documental / Código / Lógica) es fijo en el protocolo.",
   "vs.protocol.subvaultZone": "La subbóveda permanece dentro de su zona (contención).",
+  "vs.tree.project": "proyecto",
+  "vs.tree.zone": "zona",
+  "vs.tree.subvault": "subbóveda",
+  "vs.tree.documental": "documental",
+  "vs.tree.codigo": "código",
+  "vs.tree.logica": "lógica",
+  "vs.tree.track.local": "local",
+  "vs.tree.track.git": "git local",
+  "vs.tree.track.remote": "remoto",
 };
 /* eslint-enable max-lines -- fin del catálogo */

@@ -1,4 +1,6 @@
 import { posix } from "../../core/data/paths/posix";
+import { t } from "../../core/i18n";
+import { isUnderPrivateZone, isUnderPublicZone } from "./paths";
 import type {
   GitPresence,
   ProjectVaultSnapshot,
@@ -49,8 +51,10 @@ export function vaultTrackLabel(git: GitPresence): VaultTrackLabel {
 }
 
 /**
- * Track por nodo: zona/subbóveda Privado nunca muestra `remote`
- * (protocolo: Git local OK, remoto prohibido en esa frontera).
+ * Track por nodo (opción B):
+ * - sin trackeo → `local`
+ * - Git local → `git`
+ * - remoto → `remote`, pero zona/subbóveda **Privado** nunca (baja a `git`)
  */
 export function vaultTrackLabelForNode(
   git: GitPresence,
@@ -62,6 +66,68 @@ export function vaultTrackLabelForNode(
     (role === "zone" || role === "subvault") && zone === "private";
   if (privateSide && base === "remote") return "git";
   return base;
+}
+
+/** Texto visible del rol (i18n). */
+export function vaultTreeRoleDisplay(role: VaultTreeRole): string {
+  switch (role) {
+    case "project":
+      return t("vs.tree.project");
+    case "zone":
+      return t("vs.tree.zone");
+    case "subvault":
+      return t("vs.tree.subvault");
+    default: {
+      const _exhaustive: never = role;
+      return _exhaustive;
+    }
+  }
+}
+
+/** Texto visible del tipo de subbóveda (i18n). */
+export function subvaultTypeDisplay(type: VaultType): string {
+  switch (type) {
+    case "documental":
+      return t("vs.tree.documental");
+    case "codigo":
+      return t("vs.tree.codigo");
+    case "logica":
+      return t("vs.tree.logica");
+    default: {
+      const _exhaustive: never = type;
+      return _exhaustive;
+    }
+  }
+}
+
+/** Texto visible del chip de track (i18n); la clave CSS sigue siendo VaultTrackLabel. */
+export function vaultTrackDisplay(track: VaultTrackLabel): string {
+  switch (track) {
+    case "local":
+      return t("vs.tree.track.local");
+    case "git":
+      return t("vs.tree.track.git");
+    case "remote":
+      return t("vs.tree.track.remote");
+    default: {
+      const _exhaustive: never = track;
+      return _exhaustive;
+    }
+  }
+}
+
+/** Zona efectiva de una carpeta tipada (zona o bajo zona). */
+export function resolveFolderZone(
+  path: string,
+  snapshot: ProjectVaultSnapshot,
+): VaultZone | undefined {
+  const direct = zoneOfFolder(path, snapshot);
+  if (direct) return direct;
+  const sub = findSubvault(path, snapshot);
+  if (sub) return sub.protocol.zone;
+  if (isUnderPrivateZone(path, snapshot.protocol.zones.private)) return "private";
+  if (isUnderPublicZone(path, snapshot.protocol.zones.public)) return "public";
+  return undefined;
 }
 
 /** True si `path` es exactamente una carpeta de zona del snapshot. */

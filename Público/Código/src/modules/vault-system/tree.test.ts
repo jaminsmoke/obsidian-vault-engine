@@ -1,11 +1,16 @@
 import { describe, expect, test } from "bun:test";
+import { withLocale } from "../../core/i18n";
 import {
   classifyVaultFolder,
   findSubvault,
   isVaultZoneFolder,
+  resolveFolderZone,
+  subvaultTypeDisplay,
   subvaultTypeLabel,
+  vaultTrackDisplay,
   vaultTrackLabel,
   vaultTrackLabelForNode,
+  vaultTreeRoleDisplay,
   vaultTreeRoleLabel,
   visibleZoneFolders,
   zoneOfFolder,
@@ -64,18 +69,36 @@ describe("vaultTrackLabel", () => {
     expect(vaultTrackLabel("remote")).toBe("remote");
   });
 
-  test("Privado nunca pinta remote", () => {
+  test("Privado nunca pinta remote (opción B)", () => {
+    expect(vaultTrackLabelForNode("none", "zone", "private")).toBe("local");
+    expect(vaultTrackLabelForNode("local", "zone", "private")).toBe("git");
     expect(vaultTrackLabelForNode("remote", "zone", "private")).toBe("git");
+    expect(vaultTrackLabelForNode("remote", "subvault", "private")).toBe("git");
     expect(vaultTrackLabelForNode("remote", "project")).toBe("remote");
+    expect(vaultTrackLabelForNode("remote", "zone", "public")).toBe("remote");
   });
 });
 
-describe("zoneOfFolder", () => {
+describe("vault tree i18n labels", () => {
+  test("español en roles y track", () => {
+    withLocale("es", () => {
+      expect(vaultTreeRoleDisplay("project")).toBe("proyecto");
+      expect(vaultTreeRoleDisplay("zone")).toBe("zona");
+      expect(subvaultTypeDisplay("codigo")).toBe("código");
+      expect(vaultTrackDisplay("remote")).toBe("remoto");
+      expect(vaultTrackDisplay("git")).toBe("git local");
+    });
+  });
+});
+
+describe("zoneOfFolder / resolveFolderZone", () => {
   test("resuelve zona privada/pública", () => {
     const snap = snapshot();
     expect(zoneOfFolder("Privado", snap)).toBe("private");
     expect(zoneOfFolder("Público", snap)).toBe("public");
     expect(zoneOfFolder("Privado/Documental", snap)).toBeUndefined();
+    expect(resolveFolderZone("Privado/Documental", snap)).toBe("private");
+    expect(resolveFolderZone("Público/Código", snap)).toBe("public");
   });
 });
 

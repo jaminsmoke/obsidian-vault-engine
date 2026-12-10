@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.10
+
+- **Chips Privado e i18n del árbol (P133).** Track opción B: Privado nunca `remote` (`data-track` estable); textos de rol/track localizados (es: proyecto, zona, git local, remoto).
+
 ## 0.8.9
 
 - **Panel de control y reglas (P132).** Icono de engranaje en Project / Zone / Subvault abre un modal con protocolo fijo y reglas opcionales en cascada (gana lo más específico). La zona Privado nunca muestra chip `remote` (Git local OK, remoto prohibido).
