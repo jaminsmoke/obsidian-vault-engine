@@ -18,7 +18,7 @@ cssclasses:
 # Documentar la arquitectura de workspaces y workflows
 
 > [!note] Estado 2026-12-10
-> Primera versión creada en `Arquitectura/Workspaces/`, con `Workflows/` y `Workpages/` dentro. Se documentan el paquete de workspace, el archivo `.workflow`, el editor, las cinco familias, sus cabeceras y las work pages. Falta la revisión del usuario y sustituir los esquemas por capturas reales cuando la muestra de los diez tipos esté estable.
+> En curso junto con [[Aplicar la meta Unreal del nodo base en el grafo|P120]]. Primera versión en `Arquitectura/Workspaces/` (workflows, familias, workpages). Meta de [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Nodo base|Nodo base]] cerrada en docs (cabecera + cuerpo = pines). Al aplicar P120 y comprobarlo, ambas fichas pasan a Hecho en el mismo release. Capturas reales de la muestra de diez tipos pueden quedar como seguimiento si no bloquean el cierre.
 
 ## Contexto / Problema
 
