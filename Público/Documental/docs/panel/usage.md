@@ -82,10 +82,10 @@ formato de las notas, en lugar de mantener una barra propia. El submenú
 - **Insertar bloque: valor / campos / lista / tabla / gráfico / cronología /
   formulario / acciones / botón**: inserta directamente cada tipo de bloque.
 
-Si Editing Toolbar no está disponible, los mismos comandos están en la
-paleta de comandos. Editing Toolbar es una dependencia que el plugin puede
-instalar con tu permiso desde el primer aviso y desde Integraciones en
-Ajustes; sin ella solo pierdes la barra, no las funciones.
+Editing Toolbar es una dependencia: su barra aporta las acciones de edición
+de texto y documentos, y el plugin añade ahí su menú. Puedes instalarla con
+tu permiso desde el primer aviso y desde Integraciones en Ajustes. Si no está
+disponible, los comandos de inserción siguen en la paleta de comandos.
 
 ## Lógica (automatización avanzada)
 
