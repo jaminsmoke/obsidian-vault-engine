@@ -61,10 +61,14 @@ export interface ComposioSettings {
    */
   gruposPlegados: Record<string, boolean>;
   /**
-   * Sección activa de Ajustes (P126). Ids: status, connection, catalog,
+   * Sección activa de Ajustes (P126). Ids: general, status, connection, catalog,
    * security, workspaces, integrations, advanced, tools.
    */
   settingsSection: string;
+  /**
+   * Idioma del plugin: seguir Obsidian, o forzar español / inglés (P134).
+   */
+  localeMode: "obsidian" | "es" | "en";
   /** El asistente de primera vez se completó. */
   onboardingDone: boolean;
   /** El usuario saltó el asistente; no se vuelve a abrir solo. */

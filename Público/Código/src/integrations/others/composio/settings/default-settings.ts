@@ -27,6 +27,7 @@ export const DEFAULT_SETTINGS: ComposioSettings = {
   /** Legado pre-P126; la navegación usa `settingsSection`. */
   gruposPlegados: {},
   settingsSection: "status",
+  localeMode: "obsidian",
   onboardingDone: false,
   onboardingSkipped: false,
   pluginsPrompted: false,

@@ -1,5 +1,6 @@
-/** Secciones de Ajustes (P126): una página navigable por dominio. */
+/** Secciones de Ajustes (P126/P134): una página navigable por dominio. */
 export const SETTINGS_SECTIONS = [
+  "general",
   "status",
   "connection",
   "catalog",
@@ -16,6 +17,7 @@ export const DEFAULT_SETTINGS_SECTION: SettingsSectionId = "status";
 
 /** Filas declarativas por sección (ids de setting), para tests y auditoría. */
 export const SECTION_ROW_IDS: Record<SettingsSectionId, readonly string[]> = {
+  general: ["locale-mode"],
   status: ["status-summary"],
   connection: ["project-key", "user-id", "store", "accounts-list", "disconnect-all"],
   catalog: [

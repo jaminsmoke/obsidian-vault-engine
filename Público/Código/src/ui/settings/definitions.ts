@@ -1,7 +1,8 @@
 import { Notice, type Setting, type SettingDefinitionItem } from "obsidian";
 import { asText } from "../../core/data";
 import { errorMessage } from "../../core/runtime/errors";
-import { t } from "../../core/i18n";
+import { normalizeLocaleMode, setLocaleMode, t, type LocaleMode } from "../../core/i18n";
+import { refreshProjectVaultExplorer } from "../../modules/vault-system";
 import { scopedKeySettingsHint } from "../../core/security/keys/scoped-key";
 import { encryptionBackend } from "../../core/security/keys/secure";
 import { validateBaseUrl } from "../../integrations/others/composio/settings/settings";
@@ -58,6 +59,38 @@ export function getSettingDefinitions(this: ComposioSettingTab): SettingDefiniti
   settings.settingsSection = normalizeSettingsSection(settings.settingsSection);
 
   const definitions: SettingDefinitionItem[] = [
+    {
+      type: "page",
+      id: "general",
+      name: t("settings.section.general"),
+      desc: t("settings.section.generalDesc"),
+      items: [
+        {
+          id: "locale-mode",
+          name: t("settings.localeMode"),
+          desc: t("settings.localeModeDesc"),
+          render: (setting) => {
+            rememberSection(this, "general");
+            settings.localeMode = normalizeLocaleMode(settings.localeMode);
+            setting.addDropdown((dropdown) =>
+              dropdown
+                .addOption("obsidian", t("settings.localeMode.obsidian"))
+                .addOption("es", t("settings.localeMode.es"))
+                .addOption("en", t("settings.localeMode.en"))
+                .setValue(settings.localeMode)
+                .onChange(async (value) => {
+                  const mode: LocaleMode = normalizeLocaleMode(value);
+                  settings.localeMode = mode;
+                  setLocaleMode(mode);
+                  await this.plugin.saveSettings();
+                  refreshProjectVaultExplorer();
+                  this.display();
+                }),
+            );
+          },
+        },
+      ],
+    },
     {
       type: "page",
       id: "status",

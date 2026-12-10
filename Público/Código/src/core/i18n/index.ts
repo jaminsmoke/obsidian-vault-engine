@@ -6,6 +6,9 @@ const catalogs: Record<string, Record<MessageKey, string>> = {
   es,
 };
 
+/** Preferencia de idioma del plugin (Ajustes → General). */
+export type LocaleMode = "obsidian" | "es" | "en";
+
 /**
  * Origen del idioma de Obsidian (`getLanguage`). Se inyecta desde `main.ts` para
  * que los módulos puros (y los tests) no importen `obsidian` en tiempo de ejecución.
@@ -17,7 +20,19 @@ export function setLanguageProvider(provider: (() => string) | null): void {
   languageProvider = provider;
 }
 
-/** Test-only override; null means follow Obsidian. */
+/** Modo persistido desde Ajustes (`obsidian` = seguir app). */
+let localeMode: LocaleMode = "obsidian";
+
+/** Aplica la preferencia de idioma del plugin. */
+export function setLocaleMode(mode: LocaleMode): void {
+  localeMode = mode === "es" || mode === "en" || mode === "obsidian" ? mode : "obsidian";
+}
+
+export function getLocaleMode(): LocaleMode {
+  return localeMode;
+}
+
+/** Test-only override; null means follow localeMode / Obsidian. */
 let localeOverride: string | null = null;
 
 /** Force a locale inside tests (`withLocale`) or clear with `null`. */
@@ -35,11 +50,21 @@ export function withLocale<T>(lang: string, fn: () => T): T {
   }
 }
 
-/** Active language code (`es` | `en`). Unknown Obsidian locales fall back to `en`. */
-export function activeLocale(): "en" | "es" {
-  const raw = localeOverride ?? languageProvider?.() ?? "en";
+function normalizeLang(raw: string): "en" | "es" {
   const base = String(raw).split(/[-_]/)[0]?.toLowerCase() ?? "en";
   return base === "es" ? "es" : "en";
+}
+
+/** Active language code (`es` | `en`). Unknown Obsidian locales fall back to `en`. */
+export function activeLocale(): "en" | "es" {
+  if (localeOverride) return normalizeLang(localeOverride);
+  if (localeMode === "es" || localeMode === "en") return localeMode;
+  return normalizeLang(languageProvider?.() ?? "en");
+}
+
+export function normalizeLocaleMode(value: unknown): LocaleMode {
+  if (value === "es" || value === "en" || value === "obsidian") return value;
+  return "obsidian";
 }
 
 export type { MessageKey };

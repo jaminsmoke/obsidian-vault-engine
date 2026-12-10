@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.11
+
+- **Ajustes → General (P134).** Nueva sección con idioma del plugin: igual que Obsidian, o forzar español / inglés.
+
 ## 0.8.10
 
 - **Chips Privado e i18n del árbol (P133).** Track opción B: Privado nunca `remote` (`data-track` estable); textos de rol/track localizados (es: proyecto, zona, git local, remoto).

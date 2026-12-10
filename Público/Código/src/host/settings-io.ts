@@ -1,6 +1,6 @@
 import { Notice } from "obsidian";
 import type { ComposioSettings } from "../integrations/others/composio/client";
-import { t } from "../core/i18n";
+import { normalizeLocaleMode, setLocaleMode, t } from "../core/i18n";
 import { DEFAULT_SETTINGS } from "../integrations/others/composio/settings/default-settings";
 import { isRecord } from "../core/data/guards";
 import { decryptSecret, encryptSecret } from "../core/security/keys/secure";
@@ -47,6 +47,8 @@ export async function loadSettings(this: ComposioToolsPlugin): Promise<void> {
   }
   this.settings.gruposPlegados = normalizeGruposPlegados(data?.gruposPlegados);
   this.settings.settingsSection = normalizeSettingsSection(data?.settingsSection);
+  this.settings.localeMode = normalizeLocaleMode(data?.localeMode ?? this.settings.localeMode);
+  setLocaleMode(this.settings.localeMode);
   this.settings.projectApiKey = "";
   this.settings.orgApiKey = "";
 
