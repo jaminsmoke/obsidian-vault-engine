@@ -1,40 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="340" viewBox="0 0 760 340" role="img" aria-label="Cuerpo del Nodo base: detalle nodeSummary, estado de ejecución y botón Inspeccionar">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" role="img" aria-label="Cuerpo con exec Unreal, pines relleno/hueco y etiquetas centradas">
   <defs>
-    <linearGradient id="nb-cuerpo-band" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="nb-cuerpo-pins-band" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#2f8fb0"/>
       <stop offset="1" stop-color="#17506a"/>
     </linearGradient>
+    <linearGradient id="nb-cuerpo-pins-event" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c03a47"/>
+      <stop offset="1" stop-color="#761a26"/>
+    </linearGradient>
   </defs>
-  <rect width="760" height="340" rx="16" fill="#171717"/>
+  <rect width="760" height="460" rx="16" fill="#191919"/>
 
-  <rect x="24" y="24" width="430" height="200" rx="12" fill="#101010" stroke="#5a5a5a"/>
-  <path d="M32 24h414a8 8 0 0 1 8 8v28H24v-28a8 8 0 0 1 8-8z" fill="url(#nb-cuerpo-band)"/>
+  <text x="24" y="36" fill="#f2f2f2" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700">Cuerpo = filas de pines</text>
+  <text x="24" y="56" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12">Relleno = conectado; hueco = suelto. Etiqueta al centro vertical del pin.</text>
+
+  <!-- Llamada: Entrada conectada, Salida conectada, Lista suelta a la izquierda, Lista conectada a la derecha -->
+  <rect x="48" y="80" width="300" height="168" rx="8" fill="#101010" stroke="#5a5a5a"/>
+  <path d="M56 80h284a8 8 0 0 1 8 8v48H48v-48a8 8 0 0 1 8-8z" fill="url(#nb-cuerpo-pins-band)"/>
   <g fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M40 29v5M50 29v5M36 34h18v4a9 9 0 0 1-18 0z"/>
+    <path d="M64 92v5M74 92v5M60 97h18v4a9 9 0 0 1-18 0z"/>
   </g>
-  <text x="64" y="48" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="15" font-weight="600">Listar repositorios</text>
-  <text x="36" y="78" fill="#a8a8a8" font-family="Segoe UI, sans-serif" font-size="12" font-style="italic">Llamada · Herramienta</text>
-  <text x="36" y="118" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="14">github · List repositories</text>
-  <text x="36" y="148" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="13">Completado</text>
-  <rect x="36" y="168" width="120" height="30" rx="8" fill="#1e1e1e" stroke="#3b3b3b"/>
-  <text x="56" y="188" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">Inspeccionar</text>
+  <text x="88" y="102" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="14" font-weight="600">Listar repositorios</text>
+  <text x="88" y="120" fill="#d7eef5" font-family="Segoe UI, sans-serif" font-size="11">Llamada · Herramienta</text>
 
-  <path d="M454 118 H486" stroke="#8f8f8f" stroke-width="2" fill="none"/>
-  <polygon points="486,118 478,113 478,123" fill="#8f8f8f"/>
-  <text x="502" y="113" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">detalle = nodeSummary</text>
-  <text x="502" y="129" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11">configuración visible, sin valores editables</text>
+  <!-- stubs: Entrada/Salida cableadas; Lista der cableada; Lista izq suelta -->
+  <path d="M24 155 H56" fill="none" stroke="#e8e8e8" stroke-width="2.5"/>
+  <path d="M56 148 h12 l8 7 l-8 7 h-12 z" fill="#f2f2f2"/>
+  <text x="84" y="155" fill="#e8e8e8" font-family="Segoe UI, sans-serif" font-size="12" dominant-baseline="central">Entrada</text>
+  <text x="312" y="155" fill="#e8e8e8" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="end" dominant-baseline="central">Salida</text>
+  <path d="M320 148 h12 l8 7 l-8 7 h-12 z" fill="#f2f2f2"/>
+  <path d="M340 155 H372" fill="none" stroke="#e8e8e8" stroke-width="2.5"/>
 
-  <path d="M454 148 H486" stroke="#8f8f8f" stroke-width="2" fill="none"/>
-  <polygon points="486,148 478,143 478,153" fill="#8f8f8f"/>
-  <text x="502" y="143" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">estado: describeNodeState</text>
-  <text x="502" y="159" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11">Por ejecutar · en curso · Completado · error</text>
+  <circle cx="64" cy="196" r="7" fill="none" stroke="#66bfd0" stroke-width="1.8"/>
+  <text x="84" y="196" fill="#c8c8c8" font-family="Segoe UI, sans-serif" font-size="12" dominant-baseline="central">Lista</text>
+  <text x="312" y="196" fill="#c8c8c8" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="end" dominant-baseline="central">Lista</text>
+  <circle cx="328" cy="196" r="7" fill="#66bfd0"/>
+  <path d="M335 196 H372" fill="none" stroke="#66bfd0" stroke-width="2"/>
 
-  <path d="M454 183 H486" stroke="#8f8f8f" stroke-width="2" fill="none"/>
-  <polygon points="486,183 478,178 478,188" fill="#8f8f8f"/>
-  <text x="502" y="178" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">Inspeccionar (solo en Canvas)</text>
-  <text x="502" y="194" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11">un print completado renderiza su salida aquí</text>
+  <!-- Evento: stub a Salida; dias suelto -->
+  <rect x="412" y="80" width="300" height="168" rx="8" fill="#101010" stroke="#5a5a5a"/>
+  <path d="M420 80h284a8 8 0 0 1 8 8v48H412v-48a8 8 0 0 1 8-8z" fill="url(#nb-cuerpo-pins-event)"/>
+  <polygon points="432,92 425,104 430,104 428,110 436,98 431,98" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="452" y="102" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="14" font-weight="600">Inicio</text>
+  <text x="452" y="120" fill="#f0c8cc" font-family="Segoe UI, sans-serif" font-size="11">Evento · Manual</text>
 
-  <path d="M24 252 H736" stroke="#3b3b3b" stroke-width="1" stroke-dasharray="4 4" fill="none"/>
-  <text x="380" y="280" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="middle">El cuerpo no guarda estado: detalle y estado se calculan al leer el nodo y su traza.</text>
-  <text x="380" y="302" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="middle">Valores editables viven en el inspector, no en la tarjeta.</text>
+  <text x="676" y="155" fill="#e8e8e8" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="end" dominant-baseline="central">Salida</text>
+  <path d="M684 148 h12 l8 7 l-8 7 h-12 z" fill="#f2f2f2"/>
+  <path d="M704 155 H736" fill="none" stroke="#e8e8e8" stroke-width="2.5"/>
+
+  <text x="676" y="196" fill="#c8c8c8" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="end" dominant-baseline="central">dias</text>
+  <circle cx="692" cy="196" r="7" fill="none" stroke="#eda870" stroke-width="1.8"/>
+
+  <text x="24" y="292" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">Meta cerrada</text>
+  <text x="24" y="318" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">· Regla: stub/cable visible ↔ relleno; sin cable ↔ hueco</text>
+  <text x="24" y="340" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">· Tool: Entrada/Salida + Lista der rellenas; Lista izq hueca</text>
+  <text x="24" y="362" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">· Evento: Salida rellena (stub); dias hueco</text>
+  <text x="24" y="384" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">· Sin Ejecutar / Inspeccionar / nodeSummary / estado en el cuerpo</text>
+
+  <path d="M24 408 H736" stroke="#3b3b3b" stroke-width="1" stroke-dasharray="4 4" fill="none"/>
+  <text x="380" y="434" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="middle">Meta documental cerrada — siguiente paso: aplicar en código.</text>
 </svg>

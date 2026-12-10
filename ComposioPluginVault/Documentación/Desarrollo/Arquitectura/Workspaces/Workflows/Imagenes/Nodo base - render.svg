@@ -8,7 +8,7 @@
       <stop offset="1" stop-color="#17506a"/>
     </linearGradient>
   </defs>
-  <rect width="760" height="360" rx="16" fill="#171717"/>
+  <rect width="760" height="360" rx="16" fill="#191919"/>
 
   <rect x="24" y="40" width="220" height="220" rx="12" fill="#1e1e1e" stroke="#3b3b3b"/>
   <text x="44" y="72" fill="#c6f0f8" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">bloque YAML</text>
@@ -22,31 +22,36 @@
     <text x="44" y="246" fill="#f2f2f2">```</text>
   </g>
 
-  <path d="M244 120 H272" stroke="#8f8f8f" stroke-width="2" fill="none" marker-end="url(#nb-render-flecha)"/>
-  <text x="258" y="111" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11" text-anchor="middle">parse</text>
-  <path d="M244 190 H272" stroke="#8f8f8f" stroke-width="2" fill="none" marker-end="url(#nb-render-flecha)"/>
-  <text x="258" y="181" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11" text-anchor="middle">scene</text>
+  <path d="M244 100 H272" stroke="#8f8f8f" stroke-width="2" fill="none" marker-end="url(#nb-render-flecha)"/>
+  <text x="258" y="91" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11" text-anchor="middle">parse</text>
+  <path d="M244 210 H272" stroke="#8f8f8f" stroke-width="2" fill="none" marker-end="url(#nb-render-flecha)"/>
+  <text x="258" y="201" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11" text-anchor="middle">scene</text>
 
-  <rect x="280" y="40" width="220" height="110" rx="12" fill="#101010" stroke="#5a5a5a"/>
-  <path d="M288 40h204a8 8 0 0 1 8 8v22H280v-22a8 8 0 0 1 8-8z" fill="url(#nb-render-band)"/>
-  <text x="296" y="58" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600">Tarjeta HTML</text>
-  <text x="296" y="88" fill="#a8a8a8" font-family="Segoe UI, sans-serif" font-size="11" font-style="italic">Llamada · Herramienta</text>
-  <text x="296" y="110" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11">appearance.ts · banda</text>
-  <text x="296" y="138" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="11">github · List repositories</text>
+  <rect x="280" y="40" width="220" height="120" rx="12" fill="#101010" stroke="#5a5a5a"/>
+  <path d="M288 40h204a8 8 0 0 1 8 8v36H280v-36a8 8 0 0 1 8-8z" fill="url(#nb-render-band)"/>
+  <text x="296" y="58" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600">Listar repositorios</text>
+  <text x="296" y="74" fill="#d7eef5" font-family="Segoe UI, sans-serif" font-size="10">Llamada · Herramienta</text>
+  <path d="M292 92 h8 l5 4.5 l-5 4.5 h-8 z" fill="#f2f2f2"/>
+  <text x="310" y="97" fill="#c8c8c8" font-family="Segoe UI, sans-serif" font-size="10" dominant-baseline="central">Entrada</text>
+  <circle cx="296" cy="122" r="5" fill="none" stroke="#66bfd0" stroke-width="1.5"/>
+  <text x="310" y="122" fill="#c8c8c8" font-family="Segoe UI, sans-serif" font-size="10" dominant-baseline="central">Lista</text>
+  <text x="490" y="148" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="10" text-anchor="end">HTML · appearance.ts</text>
 
-  <rect x="280" y="170" width="220" height="90" rx="12" fill="#101010" stroke="#5a5a5a"/>
-  <path d="M288 170h204a8 8 0 0 1 8 8v22H280v-22a8 8 0 0 1 8-8z" fill="url(#nb-render-band)"/>
-  <text x="296" y="188" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600">Editor integrado</text>
-  <text x="296" y="218" fill="#a8a8a8" font-family="Segoe UI, sans-serif" font-size="11" font-style="italic">Llamada · Herramienta</text>
-  <text x="296" y="240" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11">header.cpp · banda 28 px</text>
+  <rect x="280" y="180" width="220" height="80" rx="12" fill="#101010" stroke="#5a5a5a"/>
+  <path d="M288 180h204a8 8 0 0 1 8 8v28H280v-28a8 8 0 0 1 8-8z" fill="url(#nb-render-band)"/>
+  <text x="296" y="198" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600">Listar repositorios</text>
+  <text x="296" y="214" fill="#d7eef5" font-family="Segoe UI, sans-serif" font-size="10">Llamada · Herramienta</text>
+  <path d="M292 236 h8 l5 4.5 l-5 4.5 h-8 z" fill="#f2f2f2"/>
+  <text x="310" y="241" fill="#c8c8c8" font-family="Segoe UI, sans-serif" font-size="10" dominant-baseline="central">pines · graph.cpp</text>
 
-  <text x="516" y="110" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">La cabecera no es estado guardado:</text>
-  <text x="516" y="126" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11">se construye al leer el nodo</text>
-  <text x="516" y="155" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">label manda; sin label, título del tipo</text>
-  <text x="516" y="182" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11">y en la tarjeta HTML, name del evento</text>
-  <text x="516" y="218" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">El YAML es la fuente; la vista, su lectura.</text>
+  <text x="516" y="90" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">Misma meta en ambas lecturas:</text>
+  <text x="516" y="110" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11">cabecera (título + subtítulo)</text>
+  <text x="516" y="128" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11">+ cuerpo = filas de pines</text>
+  <text x="516" y="160" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">label manda; sin label, título del tipo</text>
+  <text x="516" y="178" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11">HTML: name del evento si aplica</text>
+  <text x="516" y="210" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">El YAML es la fuente; la vista, su lectura.</text>
 
   <path d="M24 292 H736" stroke="#3b3b3b" stroke-width="1" stroke-dasharray="4 4" fill="none"/>
   <text x="380" y="318" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="middle">Dos bloques en una tarjeta, un id duplicado o una salida sin nombre hacen fallar la lectura del grafo.</text>
-  <text x="380" y="340" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="middle">Por eso al ajustar cabeceras se actualizan estos esquemas junto al código.</text>
+  <text x="380" y="340" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="middle">Al aplicar la meta se actualizan HTML (`appearance.ts`) y editor (`graph.cpp` / `scene.ts`).</text>
 </svg>
