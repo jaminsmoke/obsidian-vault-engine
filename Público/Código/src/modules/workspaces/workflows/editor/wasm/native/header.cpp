@@ -26,6 +26,7 @@ struct HeaderLine {
     ImU32 color;
 };
 
+// Acentos RGB alineados con nodes/node-palette.ts (P117). No cambiar sin actualizar la tabla TS.
 // Line icons pair with the color of each type. Points use a common 16 × 16 grid.
 const HeaderStyle styles[] = {
     {"zap", kEventAccent, {{{9, 1}, {3, 9}, {7, 9}, {6, 15}, {13, 7}, {9, 7}, {9, 1}}}},

@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.30
+
+- **Paleta única de colores de nodos (P117).** Familia (Canvas) y tipo (acento del editor) salen de `node-palette.ts`; el header wasm queda verificado contra esa tabla.
+
 ## 0.8.29
 
 - **Búsqueda global en la paleta de nodos (P116).** El primer paso lista familias y tipos; escribir encuentra un nodo sin recorrer la familia. Cancelar un paso vuelve al anterior.

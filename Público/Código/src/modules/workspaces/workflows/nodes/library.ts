@@ -1,6 +1,7 @@
 import { t } from "../../../../core/i18n";
 import { openWorkflowFence } from "../document/fence";
 import type { EventKind, WorkflowNode } from "./types";
+import { canvasColorForFamily } from "./node-palette";
 
 export type NodeKind = WorkflowNode["type"];
 export type NodeFamily = "event" | "call" | "control" | "variable" | "output";
@@ -15,11 +16,11 @@ export type NodeDefinition = {
 };
 
 export const nodeFamilies: Record<NodeFamily, { label: string; color: string }> = {
-  event: { get label() { return t("wf.family.event"); }, color: "6" },
-  call: { get label() { return t("wf.family.call"); }, color: "5" },
-  control: { get label() { return t("wf.family.control"); }, color: "3" },
-  variable: { get label() { return t("wf.family.variable"); }, color: "2" },
-  output: { get label() { return t("wf.family.output"); }, color: "4" },
+  event: { get label() { return t("wf.family.event"); }, get color() { return canvasColorForFamily("event"); } },
+  call: { get label() { return t("wf.family.call"); }, get color() { return canvasColorForFamily("call"); } },
+  control: { get label() { return t("wf.family.control"); }, get color() { return canvasColorForFamily("control"); } },
+  variable: { get label() { return t("wf.family.variable"); }, get color() { return canvasColorForFamily("variable"); } },
+  output: { get label() { return t("wf.family.output"); }, get color() { return canvasColorForFamily("output"); } },
 };
 
 export const nodeLibrary: Record<NodeKind, NodeDefinition> = {
