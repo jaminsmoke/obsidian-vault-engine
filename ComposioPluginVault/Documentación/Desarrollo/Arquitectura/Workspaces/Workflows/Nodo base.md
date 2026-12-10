@@ -53,7 +53,7 @@ En el editor integrado el mismo orden lo prepara `scene.ts`/`events.ts` y lo dib
 
 ![[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Imagenes/Nodo base - cabecera escena.svg]]
 
-Cuatro nodos conectados sobre la rejilla, todos con la misma cabecera: dos de Evento (`Actualizar`, `Al abrir la página`), uno de Llamada (`Listar repositorios`) y uno de Control (`¿Hay repositorios activos?`). Para revisarlo en Obsidian abre [[Muestra cabeceras]] (diez tipos + variantes de Evento); los flujos reales de GitHub, Dataview y Templater no hace falta rehacerlos.
+Cuatro nodos conectados sobre la rejilla, todos con la misma cabecera: dos de Evento (`Actualizar`, `Al abrir la página`), uno de Llamada (`Listar repositorios`) y uno de Control (`¿Hay repositorios activos?`). En Obsidian se revisa sobre los flujos reales (`Workspaces/GitHub/Repositories List/Flujo.workflow` y el resto de workspaces).
 
 ## Cuerpo
 
