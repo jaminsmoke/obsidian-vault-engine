@@ -8,14 +8,14 @@ import {
   TextFileView,
   WorkspaceLeaf,
 } from "obsidian";
-import { ComposioClient } from "./core/composio/client";
+import { ComposioClient } from "./integrations/others/composio/client";
 import type {
   ComposioConnectedAccount,
   ComposioExecutionResult,
   ComposioSettings,
   ComposioTool,
   ComposioToolkitStatus,
-} from "./core/composio/client";
+} from "./integrations/others/composio/client";
 import { createComposioFrame } from "./modules/documents/frames/base/factory";
 import { setLanguageProvider, t } from "./core/i18n";
 import { createInlineEditorExtension } from "./modules/documents/frames/inline-editor";
@@ -23,7 +23,7 @@ import { ConnectModal } from "./ui/modals";
 import { OnboardingModal } from "./ui/onboarding";
 import { RecommendedPluginsModal } from "./ui/recommended-plugins";
 import { ExecutionLogModal } from "./ui/execution-log-modal";
-import { ExecutionLog } from "./core/composio/execution/execution-log";
+import { ExecutionLog } from "./integrations/others/composio/execution/execution-log";
 import { isInsertTarget } from "./modules/documents/insertion/insert-target";
 import { errorMessage } from "./core/runtime/errors";
 import {
@@ -72,8 +72,8 @@ import { registerWorkspaceCommands } from "./modules/workspaces/packages/ui/comm
 import { registerWorkspaceExplorer } from "./modules/workspaces/packages/ui/explorer";
 import { promptInsertFrame } from "./modules/documents/insertion/insert-frame-picker";
 import { FRAME_COMMANDS } from "./modules/documents/insertion/frame-commands";
-import { removeEditingToolbarMenu, syncEditingToolbar } from "./integrations/editing-toolbar";
-import { syncProjectVaultIcons } from "./integrations/iconic";
+import { removeEditingToolbarMenu, syncEditingToolbar } from "./integrations/obsidian/editing-toolbar";
+import { syncProjectVaultIcons } from "./integrations/obsidian/iconic";
 import { promptCustomEvent } from "./modules/workspaces/workflows/ui/custom-event";
 import {
   applyProjectVaultHygiene,

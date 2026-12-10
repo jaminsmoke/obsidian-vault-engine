@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, relative } from "node:path";
 import type { App, RequestUrlParam } from "obsidian";
 import type { ComposioSettings, ComposioTool } from "./client";
-import { withLocale } from "../i18n";
+import { withLocale } from "../../../core/i18n";
 import { buildCatalogIndex, isVerified, lookupEntry } from "./catalog";
 import { buildBlockSnippet } from "./tools/snippet";
 import { DEFAULT_SETTINGS } from "./settings/default-settings";

@@ -1,7 +1,7 @@
 import { Notice } from "obsidian";
-import type { ComposioSettings } from "../core/composio/client";
+import type { ComposioSettings } from "../integrations/others/composio/client";
 import { t } from "../core/i18n";
-import { DEFAULT_SETTINGS } from "../core/composio/settings/default-settings";
+import { DEFAULT_SETTINGS } from "../integrations/others/composio/settings/default-settings";
 import { isRecord } from "../core/data/guards";
 import { decryptSecret, encryptSecret } from "../core/security/keys/secure";
 import { hasLegacyOrgKey, resolveSecretOnLoad, writeSecret } from "../core/security/keys/secrets";

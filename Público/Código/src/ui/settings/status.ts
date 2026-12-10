@@ -8,7 +8,7 @@ import {
   overallSecurityLevel,
   securityLevelClass,
 } from "../../core/security/policy/security-card";
-import { validateBaseUrl } from "../../core/composio/settings/settings";
+import { validateBaseUrl } from "../../integrations/others/composio/settings/settings";
 import type { ComposioSettingTab } from "./tab";
 import { storeBadge } from "./helpers";
 

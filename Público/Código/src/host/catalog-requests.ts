@@ -1,4 +1,4 @@
-import type { ComposioTool, ComposioToolkitStatus } from "../core/composio/client";
+import type { ComposioTool, ComposioToolkitStatus } from "../integrations/others/composio/client";
 import { t } from "../core/i18n";
 
 export class CatalogRequest<Item> {

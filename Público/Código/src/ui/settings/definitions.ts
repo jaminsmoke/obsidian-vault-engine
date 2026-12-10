@@ -4,7 +4,7 @@ import { errorMessage } from "../../core/runtime/errors";
 import { t } from "../../core/i18n";
 import { scopedKeySettingsHint } from "../../core/security/keys/scoped-key";
 import { encryptionBackend } from "../../core/security/keys/secure";
-import { validateBaseUrl } from "../../core/composio/settings/settings";
+import { validateBaseUrl } from "../../integrations/others/composio/settings/settings";
 import type { ComposioSettingTab } from "./tab";
 import { decorateSettingIcons } from "./appearance";
 import { formatBytes, keyDesc, storeHintText } from "./helpers";
@@ -13,10 +13,10 @@ import {
   pluginSettingsUri,
   pluginState,
   type PluginState,
-} from "../../integrations/plugins";
-import { assistedHost } from "../../integrations/installer";
-import { removeEditingToolbarMenu, syncEditingToolbar } from "../../integrations/editing-toolbar";
-import { ICONIC_PLUGIN_ID, syncProjectVaultIcons } from "../../integrations/iconic";
+} from "../../integrations/obsidian/plugins";
+import { assistedHost } from "../../integrations/obsidian/installer";
+import { removeEditingToolbarMenu, syncEditingToolbar } from "../../integrations/obsidian/editing-toolbar";
+import { ICONIC_PLUGIN_ID, syncProjectVaultIcons } from "../../integrations/obsidian/iconic";
 import { RecommendedPluginsModal } from "../recommended-plugins";
 import { promptAssistedInstall } from "../assisted-install";
 import { normalizeSettingsSection, type SettingsSectionId } from "./sections";

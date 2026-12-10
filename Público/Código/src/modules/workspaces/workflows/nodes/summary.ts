@@ -1,4 +1,4 @@
-import type { ComposioTool } from "../../../../core/composio/client";
+import type { ComposioTool } from "../../../../integrations/others/composio/client";
 import { t } from "../../../../core/i18n";
 import { inputName } from "./inputs";
 import { ifOperatorLabels } from "./parse";

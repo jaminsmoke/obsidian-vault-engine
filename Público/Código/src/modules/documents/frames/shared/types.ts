@@ -1,7 +1,7 @@
 import type { ComposioColumn } from "../../../../core/data";
 
 export type { ComposioColumn } from "../../../../core/data";
-export { executionErrorMessage, isExecutionFailed } from "../../../../core/composio/execution/execution";
+export { executionErrorMessage, isExecutionFailed } from "../../../../integrations/others/composio/execution/execution";
 
 export type ComposioDataviewOptionsSource = {
   query: string;

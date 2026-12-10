@@ -21,7 +21,7 @@ export {
   type ScalarOptions,
 } from "../../../../core/data";
 
-export { actionResultValue } from "../../../../core/composio/execution/action-value";
+export { actionResultValue } from "../../../../integrations/others/composio/execution/action-value";
 
 /** Convierte el YAML del marco en configuración; cualquier error devuelve un objeto vacío. */
 export function parseFrameConfig<T extends object>(

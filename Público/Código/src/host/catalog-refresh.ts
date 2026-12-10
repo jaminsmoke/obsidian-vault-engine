@@ -1,8 +1,8 @@
 import { Notice } from "obsidian";
 import { t } from "../core/i18n";
 import { MEMORY_CACHE_TTL_MS } from "../core/runtime/time/limits";
-import { toolCatalogKey } from "../core/composio/tools/catalog-key";
-import type { ComposioTool, ComposioToolkitStatus } from "../core/composio/client";
+import { toolCatalogKey } from "../integrations/others/composio/tools/catalog-key";
+import type { ComposioTool, ComposioToolkitStatus } from "../integrations/others/composio/client";
 import type ComposioToolsPlugin from "../main";
 import { catalogRequests } from "./catalog-requests";
 

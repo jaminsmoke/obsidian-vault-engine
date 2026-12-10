@@ -3,7 +3,7 @@ import type ComposioToolsPlugin from "../main";
 import { t } from "../core/i18n";
 import { errorMessage } from "../core/runtime/errors";
 import { prettyJson } from "../core/data/json";
-import { type UserIdGroup } from "../core/composio/user-ids";
+import { type UserIdGroup } from "../integrations/others/composio/user-ids";
 
 export class ConnectModal extends Modal {
   plugin: ComposioToolsPlugin;

@@ -1,5 +1,5 @@
-import type { ComposioExecutionResult, ComposioTool } from "../../core/composio/client";
-import type { ExecutionOrigin } from "../../core/composio/execution/execution-log";
+import type { ComposioExecutionResult, ComposioTool } from "../../integrations/others/composio/client";
+import type { ExecutionOrigin } from "../../integrations/others/composio/execution/execution-log";
 
 export type BlockCacheHost = {
   settings: { blockCacheTtl: number };

@@ -1,8 +1,8 @@
-import type { ComposioTool, ComposioToolkitStatus } from "../core/composio/client";
+import type { ComposioTool, ComposioToolkitStatus } from "../integrations/others/composio/client";
 import { DiskCache, loadCacheItems } from "../core/runtime/cache/disk-cache";
 import { DISK_CACHE_TTL_MS } from "../core/runtime/time/limits";
-import { TOOL_CACHE_SHAPE, compactTool } from "../core/composio/tools/tool-cache";
-import { connectionKey, toolCatalogKey } from "../core/composio/tools/catalog-key";
+import { TOOL_CACHE_SHAPE, compactTool } from "../integrations/others/composio/tools/tool-cache";
+import { connectionKey, toolCatalogKey } from "../integrations/others/composio/tools/catalog-key";
 import type ComposioToolsPlugin from "../main";
 import { catalogRequests } from "./catalog-requests";
 

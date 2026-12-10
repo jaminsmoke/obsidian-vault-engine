@@ -1,7 +1,7 @@
 import { t } from "../../../../../../core/i18n";
 import { errorMessage } from "../../../../../../core/runtime/errors";
 import { DEFAULT_DATAVIEW_LIMIT } from "../../../../../../core/runtime/time/limits";
-import { runDataviewQuery } from "../../../../../../integrations/dataview";
+import { runDataviewQuery } from "../../../../../../integrations/obsidian/dataview";
 import type ComposioToolsPlugin from "../../../../../../main";
 import { resolveInputs } from "../../../engine/inputs";
 import { interpolateInputs } from "../../../engine/values";

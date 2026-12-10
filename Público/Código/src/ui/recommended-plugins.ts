@@ -6,10 +6,10 @@ import {
   pluginState,
   type PluginState,
   type RecommendedPluginId,
-} from "../integrations/plugins";
-import { assistedHost } from "../integrations/installer";
-import { removeEditingToolbarMenu, syncEditingToolbar } from "../integrations/editing-toolbar";
-import { ICONIC_PLUGIN_ID, syncProjectVaultIcons } from "../integrations/iconic";
+} from "../integrations/obsidian/plugins";
+import { assistedHost } from "../integrations/obsidian/installer";
+import { removeEditingToolbarMenu, syncEditingToolbar } from "../integrations/obsidian/editing-toolbar";
+import { ICONIC_PLUGIN_ID, syncProjectVaultIcons } from "../integrations/obsidian/iconic";
 import { installRecommendedPlugin } from "./assisted-install";
 import type ComposioToolsPlugin from "../main";
 

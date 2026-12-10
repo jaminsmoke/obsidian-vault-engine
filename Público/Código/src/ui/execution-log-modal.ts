@@ -1,7 +1,7 @@
 import { Modal, Notice } from "obsidian";
 import type ComposioToolsPlugin from "../main";
 import { t } from "../core/i18n";
-import { originLabel, type ExecutionLogEntry } from "../core/composio/execution/execution-log";
+import { originLabel, type ExecutionLogEntry } from "../integrations/others/composio/execution/execution-log";
 
 /** Visor del registro en memoria: tool, cuenta, origen y hora; copiar sin rutas. */
 export class ExecutionLogModal extends Modal {

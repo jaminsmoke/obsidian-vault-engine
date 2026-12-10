@@ -1,4 +1,4 @@
-import type { ComposioExecutionResult, ComposioTool } from "../../../../core/composio/client";
+import type { ComposioExecutionResult, ComposioTool } from "../../../../integrations/others/composio/client";
 import { t } from "../../../../core/i18n";
 import { clamp } from "../../../../core/runtime/time/limits";
 import { resolveCollection } from "../shared/helpers";

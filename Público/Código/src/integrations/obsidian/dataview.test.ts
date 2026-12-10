@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
-import { setLocaleOverride } from "../core/i18n";
+import { setLocaleOverride } from "../../core/i18n";
 import { dataviewRows, runDataviewQuery } from "./dataview";
 
 const consent = { integrations: { dataview: true } };

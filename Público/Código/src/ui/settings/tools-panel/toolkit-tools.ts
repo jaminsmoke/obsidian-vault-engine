@@ -1,7 +1,7 @@
 import { SearchComponent, setIcon } from "obsidian";
-import { isSupported, lookupEntry, type CatalogEntry } from "../../../core/composio/catalog";
-import type { ComposioTool } from "../../../core/composio/client";
-import { isWriteTool } from "../../../core/composio/tools/tool-kind";
+import { isSupported, lookupEntry, type CatalogEntry } from "../../../integrations/others/composio/catalog";
+import type { ComposioTool } from "../../../integrations/others/composio/client";
+import { isWriteTool } from "../../../integrations/others/composio/tools/tool-kind";
 import { t } from "../../../core/i18n";
 import { errorMessage } from "../../../core/runtime/errors";
 

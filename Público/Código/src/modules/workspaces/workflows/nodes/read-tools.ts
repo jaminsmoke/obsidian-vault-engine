@@ -1,4 +1,4 @@
-import type { ComposioTool } from "../../../../core/composio/client";
+import type { ComposioTool } from "../../../../integrations/others/composio/client";
 
 export function isWorkflowReadTool(tool: Pick<ComposioTool, "tags">): boolean {
   const tags = (tool.tags ?? []).map((tag) => tag.toLowerCase());

@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.7
+
+- **Composio como integración (P130).** `core/composio` pasa a `integrations/others/composio/`; los adaptadores de plugins Obsidian quedan en `integrations/obsidian/`. El core se reserva a producto transversal.
+
 ## 0.8.6
 
 - **Layout Herramientas (P129).** Se quita la caja anidada y el título duplicado; pestañas Todas/Conectadas y el buscador quedan fijos; solo scrollea la lista de apps.

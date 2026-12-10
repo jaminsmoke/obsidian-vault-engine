@@ -1,5 +1,5 @@
 import { t } from "../../core/i18n";
-import { isWriteTool } from "../../core/composio/tools/tool-kind";
+import { isWriteTool } from "../../integrations/others/composio/tools/tool-kind";
 import { loadCachedResult } from "./load-cache";
 import { parseInlineArgs } from "./frames/shared/helpers";
 import {
@@ -10,7 +10,7 @@ import {
 import {
   executionErrorMessage,
   isExecutionFailed,
-} from "../../core/composio/execution/execution";
+} from "../../integrations/others/composio/execution/execution";
 import { errorMessage } from "../../core/runtime/errors";
 import { INLINE_RERENDER_DELAY_MS } from "../../core/runtime/time/limits";
 import { isTrustedNotePath } from "../../core/security/policy/safe-mode";

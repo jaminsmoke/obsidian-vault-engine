@@ -4,13 +4,13 @@ import {
   installAssisted,
   resolveLatestManifest,
   type AssistedManifest,
-} from "../integrations/installer";
+} from "../integrations/obsidian/installer";
 import {
   pluginSettingsUri,
   type RecommendedPlugin,
-} from "../integrations/plugins";
-import { syncEditingToolbar } from "../integrations/editing-toolbar";
-import { ICONIC_PLUGIN_ID, syncProjectVaultIcons } from "../integrations/iconic";
+} from "../integrations/obsidian/plugins";
+import { syncEditingToolbar } from "../integrations/obsidian/editing-toolbar";
+import { ICONIC_PLUGIN_ID, syncProjectVaultIcons } from "../integrations/obsidian/iconic";
 import type ComposioToolsPlugin from "../main";
 
 function openCommunityPlugin(id: string): void {

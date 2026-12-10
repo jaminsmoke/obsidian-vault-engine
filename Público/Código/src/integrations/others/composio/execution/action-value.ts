@@ -1,4 +1,4 @@
-import { asText, getByPath } from "../../data/paths/path";
+import { asText, getByPath } from "../../../../core/data/paths/path";
 import { executionPayload } from "./execution";
 
 /** Valor que guarda un botón con `id`: el JSON completo o un campo concreto. */

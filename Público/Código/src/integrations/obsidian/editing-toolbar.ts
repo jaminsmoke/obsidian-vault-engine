@@ -1,6 +1,6 @@
-import { t } from "../core/i18n";
-import { commandId } from "../core/plugin-identity";
-import { FRAME_COMMANDS } from "../modules/documents/insertion/frame-commands";
+import { t } from "../../core/i18n";
+import { commandId } from "../../core/plugin-identity";
+import { FRAME_COMMANDS } from "../../modules/documents/insertion/frame-commands";
 
 export type ToolbarCommand = {
   id: string;

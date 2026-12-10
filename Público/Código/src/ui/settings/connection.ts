@@ -7,7 +7,7 @@ import {
   SCOPED_KEY_DASHBOARD_URL,
   SCOPED_KEY_DOCS_URL,
 } from "../../core/security/keys/scoped-key";
-import { groupUserIds } from "../../core/composio/user-ids";
+import { groupUserIds } from "../../integrations/others/composio/user-ids";
 import { ConfirmMessageModal, UserIdPickerModal } from "../modals";
 import type { ComposioSettingTab } from "./tab";
 

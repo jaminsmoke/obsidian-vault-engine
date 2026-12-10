@@ -3,9 +3,9 @@ import {
   ALL_VAULT_ZONES,
   ZONE_FOLDER,
   subvaultFolder,
-} from "../modules/vault-system/paths";
-import type { VaultType, VaultZone } from "../modules/vault-system/types";
-import { WORKSPACES_ROOT } from "../modules/workspaces/paths";
+} from "../../modules/vault-system/paths";
+import type { VaultType, VaultZone } from "../../modules/vault-system/types";
+import { WORKSPACES_ROOT } from "../../modules/workspaces/paths";
 
 /** Id de comunidad de Iconic (sustituto mantenido de Iconize). */
 export const ICONIC_PLUGIN_ID = "iconic";

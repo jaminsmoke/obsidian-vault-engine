@@ -1,10 +1,10 @@
-import { isRecord } from "../core/data/guards";
-import { t } from "../core/i18n";
-import { errorMessage } from "../core/runtime/errors";
+import { isRecord } from "../../core/data/guards";
+import { t } from "../../core/i18n";
+import { errorMessage } from "../../core/runtime/errors";
 import {
   DEFAULT_DATAVIEW_LIMIT,
   MAX_WORKFLOW_ITEMS,
-} from "../core/runtime/time/limits";
+} from "../../core/runtime/time/limits";
 import { pluginState } from "./plugins";
 
 /** Permisos mínimos que necesita el adaptador; el opt-in vive en integrations.dataview. */

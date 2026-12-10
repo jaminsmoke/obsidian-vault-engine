@@ -1,8 +1,8 @@
-import type { ComposioTool } from "../../../../core/composio/client";
+import type { ComposioTool } from "../../../../integrations/others/composio/client";
 import { t } from "../../../../core/i18n";
 import { errorMessage } from "../../../../core/runtime/errors";
 import { ConfirmActionModal } from "../../../../ui/modals";
-import { isWriteTool } from "../../../../core/composio/tools/tool-kind";
+import { isWriteTool } from "../../../../integrations/others/composio/tools/tool-kind";
 import { asText, formOptions, templateKeys } from "../shared/helpers";
 import type { FormOption } from "../shared/helpers";
 import { loadCachedResult } from "../../load-cache";
@@ -12,7 +12,7 @@ import {
   type ComposioFormField,
 } from "../shared/types";
 import type { BaseComposioFrame } from "../base/base";
-import { runDataviewQuery } from "../../../../integrations/dataview";
+import { runDataviewQuery } from "../../../../integrations/obsidian/dataview";
 import { dataviewFormOptions } from "./options";
 import { FormFieldError, formFieldValue } from "./values";
 

@@ -1,7 +1,7 @@
-import { asText, getByPath } from "../core/data";
-import { isRecord } from "../core/data/guards";
-import { t } from "../core/i18n";
-import { errorMessage } from "../core/runtime/errors";
+import { asText, getByPath } from "../../core/data";
+import { isRecord } from "../../core/data/guards";
+import { t } from "../../core/i18n";
+import { errorMessage } from "../../core/runtime/errors";
 import { pluginState } from "./plugins";
 
 /** Permisos mínimos; el opt-in vive en integrations.templater. */

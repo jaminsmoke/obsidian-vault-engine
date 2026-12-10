@@ -1,4 +1,4 @@
-import type { MessageKey } from "../core/i18n";
+import type { MessageKey } from "../../core/i18n";
 
 export type RecommendedPluginId =
   | "editing-toolbar"

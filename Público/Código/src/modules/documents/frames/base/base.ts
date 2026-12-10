@@ -3,7 +3,7 @@ import {
   MarkdownRenderChild,
   parseYaml,
 } from "obsidian";
-import type { ComposioTool } from "../../../../core/composio/client";
+import type { ComposioTool } from "../../../../integrations/others/composio/client";
 import { t } from "../../../../core/i18n";
 import { parseFrameConfig } from "../shared/helpers";
 import type { ComposioFrameConfig } from "../shared/types";

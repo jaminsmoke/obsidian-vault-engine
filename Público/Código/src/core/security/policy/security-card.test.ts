@@ -5,7 +5,7 @@ import {
   overallSecurityLevel,
   securityLevelClass,
 } from "./security-card";
-import type { BaseUrlCheck } from "../../composio/settings/settings";
+import type { BaseUrlCheck } from "../../../integrations/others/composio/settings/settings";
 
 const okUrl: BaseUrlCheck = {
   ok: true,

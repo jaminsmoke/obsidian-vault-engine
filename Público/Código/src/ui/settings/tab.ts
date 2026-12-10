@@ -9,7 +9,7 @@ import {
   applyBaseUrl,
   applyControlValue,
   readControlValue,
-} from "../../core/composio/settings/settings";
+} from "../../integrations/others/composio/settings/settings";
 import { applyWorkspacesEnabled } from "../../modules/workspaces/packages/ui/commands";
 import { refreshWorkspaceExplorer } from "../../modules/workspaces/packages/ui/explorer";
 import { ConfirmHostModal } from "../modals";

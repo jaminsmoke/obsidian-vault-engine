@@ -3,7 +3,7 @@ import {
   encryptionBackendLabel,
   type EncryptionStrength,
 } from "../keys/secure";
-import type { BaseUrlCheck } from "../../composio/settings/settings";
+import type { BaseUrlCheck } from "../../../integrations/others/composio/settings/settings";
 
 export type SecurityLevel = "ok" | "warn" | "bad";
 

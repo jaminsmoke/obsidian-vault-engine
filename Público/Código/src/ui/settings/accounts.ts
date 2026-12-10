@@ -6,7 +6,7 @@ import { SCOPED_KEY_DASHBOARD_URL } from "../../core/security/keys/scoped-key";
 import {
   groupAccountsByUser,
   type AccountSummary,
-} from "../../core/composio/user-ids";
+} from "../../integrations/others/composio/user-ids";
 import { ConfirmMessageModal } from "../modals";
 import type { ComposioSettingTab } from "./tab";
 

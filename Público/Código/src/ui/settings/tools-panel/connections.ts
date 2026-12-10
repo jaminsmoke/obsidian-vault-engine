@@ -3,7 +3,7 @@ import type {
   ComposioConnectedAccount,
   ComposioTool,
   ComposioToolkitStatus,
-} from "../../../core/composio/client";
+} from "../../../integrations/others/composio/client";
 import { t } from "../../../core/i18n";
 import { errorMessage } from "../../../core/runtime/errors";
 import type { ToolsPanel } from "./panel";

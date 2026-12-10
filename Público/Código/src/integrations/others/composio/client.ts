@@ -1,6 +1,6 @@
 import { requestUrl } from "obsidian";
-import { t } from "../i18n";
-import { explainComposioError, httpStatus } from "../runtime/errors";
+import { t } from "../../../core/i18n";
+import { explainComposioError, httpStatus } from "../../../core/runtime/errors";
 import {
   executionPolicy,
   isToolkitAllowed,

@@ -16,8 +16,8 @@ import {
 import {
   executionErrorMessage,
   isExecutionFailed,
-} from "../../../../core/composio/execution/execution";
-import { actionResultValue } from "../../../../core/composio/execution/action-value";
+} from "../../../../integrations/others/composio/execution/execution";
+import { actionResultValue } from "../../../../integrations/others/composio/execution/action-value";
 
 const parse = (text: string): unknown => YAML.parse(text);
 
