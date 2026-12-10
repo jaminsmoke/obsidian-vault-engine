@@ -4,7 +4,7 @@ Run the tools of your connected apps from [Composio](https://composio.dev) witho
 
 [Español](README.es.md) · English
 
-Detailed usage and security notes live in [`docs/`](docs/README.md). The development vault (`ComposioPluginVault/`) keeps internal design notes and the tool catalogue.
+Detailed usage and security notes live in [`docs/`](docs/README.md). The project vault (repo root: `Público/` / `Privado/`) keeps internal design notes and the tool catalogue.
 
 ## Requirements
 
@@ -52,7 +52,7 @@ Work page: runs a workflow and shows its named output, with a **Run workflow** b
 - Inserts the result into the note, at the cursor or at the end.
 - **Connections** tab: lists every app in the project (with **All** / **Connected** tabs and full-catalogue search), marks the connected ones and opens each Connect Link.
 - Caches the app catalogue and the compressed tool list on disk so the panel opens without waiting for the network; size and clearing live in Settings.
-- **Workspaces** (optional in Settings): packages under `Workspaces/` with `workspace.json`, `.workflow` files, work pages and Base publishing. Docs vault example: `Workspaces/GitHub/Repositories List/`.
+- **Workspaces** (optional in Settings): packages under `Público/Lógica/Workspaces/` with `workspace.json`, `.workflow` files, work pages and Base publishing. Example: `Público/Lógica/Workspaces/GitHub/Repositories List/`.
 
 ## Note blocks
 
@@ -115,7 +115,7 @@ bun test
 bun run lint
 ```
 
-Tests live beside the module they cover (`src/**/*.test.ts`), not in a separate `test/` folder.
+Tests live beside the module they cover (`Público/Código/src/**/*.test.ts`), not in a separate `test/` folder.
 
 Copy `main.js`, `manifest.json`, `styles.css` and `versions.json` to
 `<vault>/.obsidian/plugins/composio-tools/` and enable the plugin.

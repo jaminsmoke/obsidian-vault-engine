@@ -4,7 +4,7 @@ const prod = process.argv[2] === "production";
 
 await Promise.all([
   esbuild.build({
-    entryPoints: ["src/main.ts"],
+    entryPoints: ["Público/Código/src/main.ts"],
     bundle: true,
     external: ["obsidian", "@codemirror/state", "@codemirror/view"],
     format: "cjs",
@@ -17,7 +17,7 @@ await Promise.all([
     outfile: "main.js",
   }),
   esbuild.build({
-    entryPoints: ["src/styles.css"],
+    entryPoints: ["Público/Código/src/styles.css"],
     bundle: true,
     logLevel: "info",
     outfile: "styles.css",

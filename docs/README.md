@@ -20,8 +20,10 @@ En español; la ficha principal del repositorio está en inglés: [`README.md`](
 - [Ficha para el catálogo de Obsidian](community.md) — textos y checklist para community.obsidian.md.
 - [Capturas](images/) — imágenes enlazadas desde el README y este manual.
 
-> Internal design notes and the tool catalogue stay in the development vault (`ComposioPluginVault/`), not here. Spanish README: [`README.es.md`](../README.es.md).
+> Internal design notes and the tool catalogue stay in the project vault (`Público/Documental/`), not here. Spanish README: [`README.es.md`](../README.es.md).
+>
+> **Vault System:** the repo root is the Obsidian Project Vault (`.obsidian` + `project-vault.json`). Content is split into `Público/` and `Privado/` with Documental · Código · Lógica subvaults; Workspaces live under `Público/Lógica/Workspaces/`.
 
 ## Local tool catalogue
 
-`ComposioPluginVault/Documentación/Desarrollo/Conexiones/` is local development data and is not versioned. When present, it enriches the Connections view and block snippets with documented examples; listing, inserting and running tools work without it. There is no generator: the catalogue is maintained by hand from the Composio app catalogue, with one folder per app, a `Catálogo.base` and one note per tool. A fresh clone starts without it and can recreate the notes as needed.
+`Público/Documental/Documentación/Desarrollo/Conexiones/` is local development data and is not versioned. When present, it enriches the Connections view and block snippets with documented examples; listing, inserting and running tools work without it. There is no generator: the catalogue is maintained by hand from the Composio app catalogue, with one folder per app, a `Catálogo.base` and one note per tool. A fresh clone starts without it and can recreate the notes as needed.

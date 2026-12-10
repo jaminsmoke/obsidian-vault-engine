@@ -1,0 +1,10 @@
+{
+  "vaultSystemVersion": 1,
+  "kind": "project-vault",
+  "id": "obsidian-composio-plugin",
+  "title": "ObsidianComposioPlugin",
+  "zones": {
+    "private": "Privado",
+    "public": "Público"
+  }
+}

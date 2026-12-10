@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.7.45
+
+- **Vault System (P121).** El plugin reconoce un **Project Vault** en la raíz Obsidian (`project-vault.json` + subbóvedas tipadas). Primera separación `Público/` / `Privado/`; en cada lado Documental · Código · Lógica (carpetas + `vault.json`, no bóvedas Obsidian anidadas). La visibilidad del lado público sigue a git: sin repo solo Privado; con git local aparecen las públicas; con remoto se marcan como públicas en la nube. Contención y permiso del Logical privado → público (deny por defecto). Este repositorio migra a ese layout: código en `Público/Código/src/`, docs de vault en `Público/Documental/`, workspaces en `Público/Lógica/Workspaces/`; artefactos de release y `docs/` públicos siguen en la raíz.
+
 ## 0.7.44
 
 - **Coherencia del nombre Vault Engine.** Se alinean las referencias que aún decían «Composio Tools» en guías de instalación, panel de Issues, README del motor WASM y fichas internas, con el nombre visible del manifiesto. El `id` sigue siendo `composio-tools`.
@@ -963,7 +967,7 @@ Cuerpo publicado en cada release de GitHub.
 - Pages publicado en `https://jaminsmoke.github.io/PersonalBar/` con `build_type: legacy`, HTTPS obligatorio y 404 propio; un único build, `built`, de 25 s sobre el commit `76c4019`.
 - 13 despliegues desde `gh-pages` lanzados por `github-pages[bot]`; el último es `6077340196` con un estado `success` (`17287123457`).
 - Entorno `github-pages` con bypass de administradores y política de ramas personalizada, y su clave pública real (`key_id` 3380204578043523366).
-- La búsqueda de código devuelve resultados del propio vault (`ComposioPluginVault/Inicio.md`).
+- La búsqueda de código devuelve resultados del propio vault (`Público/Documental/Inicio.md`).
 - Parciales: sin claves de despliegue ni reglas personalizadas, entorno sin secretos ni variables, DNS sin dominio propio, y 404 reales en build por id (los legacy no publican `id`), secreto de Codespaces de la organización y registros por clúster (solo Enterprise Cloud).
 - La familia queda con **16 completadas, 9 parciales** y 23 escrituras pendientes.
 - Verificado el render de `GITHUB_LIST_DEPLOYMENTS` con los despliegues reales y 0 errores.

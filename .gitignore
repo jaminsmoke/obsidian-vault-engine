@@ -8,27 +8,30 @@ main.js
 Thumbs.db
 
 # Configuración local de Obsidian y credenciales de los plugins
-ComposioPluginVault/.obsidian/workspace.json
-ComposioPluginVault/.obsidian/plugins/*/data.json*
-ComposioPluginVault/.obsidian/plugins/*/main.js
-ComposioPluginVault/.obsidian/plugins/*/styles.css
-ComposioPluginVault/.obsidian/plugins/*/manifest.json
-ComposioPluginVault/.obsidian/plugins/*/versions.json
-ComposioPluginVault/.obsidian/plugins/*/toolkits-cache.json
-ComposioPluginVault/.obsidian/plugins/*/tools-cache.json
-ComposioPluginVault/.obsidian/plugins/*/tools-cache.json.gz
-ComposioPluginVault/Workflows/**/_datos/
-ComposioPluginVault/Workspaces/**/_datos/
+.obsidian/workspace.json
+.obsidian/plugins/*/data.json*
+.obsidian/plugins/*/main.js
+.obsidian/plugins/*/styles.css
+.obsidian/plugins/*/manifest.json
+.obsidian/plugins/*/versions.json
+.obsidian/plugins/*/toolkits-cache.json
+.obsidian/plugins/*/tools-cache.json
+.obsidian/plugins/*/tools-cache.json.gz
+
+# Resultados generados de workspaces
+Público/Lógica/Workspaces/**/_datos/
 
 # Catálogo local generado desde Composio (fichas y datos de cuenta)
-ComposioPluginVault/Documentación/Desarrollo/Conexiones/
+Público/Documental/Documentación/Desarrollo/Conexiones/
 
 # Trabajo interno de desarrollo: se mantiene local, no se versiona
-ComposioPluginVault/Documentación/Desarrollo/Backlog/
-ComposioPluginVault/Documentación/Desarrollo/Arquitectura/
+Público/Documental/Documentación/Desarrollo/Backlog/
+Público/Documental/Documentación/Desarrollo/Arquitectura/
 
-# Notas privadas del autor (entorno local, no documentación de usuario)
-ComposioPluginVault/Privado/
+# Zona privada del Project Vault (contenido solo local; sí se versionan los protocolos)
+Privado/**
+!Privado/*/
+!Privado/*/vault.json
 
 # Configuración local de agentes
 .agents/

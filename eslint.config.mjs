@@ -6,10 +6,13 @@ export default defineConfig([
     ignores: [
       "node_modules/**",
       "main.js",
-      "ComposioPluginVault/**",
+      ".obsidian/**",
+      "Privado/**",
+      "Público/Documental/**",
+      "Público/Lógica/**",
       // Sondas Node/bun (p. ej. OAuth); no son código del plugin.
       "scripts/**",
-      "src/modules/workspaces/workflows/editor/wasm/editor.mjs",
+      "Público/Código/src/modules/workspaces/workflows/editor/wasm/editor.mjs",
     ],
   },
   ...obsidianmd.configs.recommended,

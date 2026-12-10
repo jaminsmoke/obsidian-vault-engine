@@ -7,8 +7,9 @@ runs:
       shell: bash
       run: |
         local_files=$(git ls-files -- \
-          ':(glob)ComposioPluginVault/.obsidian/plugins/*/data.json*' \
-          ':(glob)ComposioPluginVault/**/_datos/**')
+          ':(glob).obsidian/plugins/*/data.json*' \
+          ':(glob)Público/Lógica/Workspaces/**/_datos/**' \
+          ':(glob)Privado/**')
         if [[ -n "$local_files" ]]; then
           echo '::error::Hay datos locales de Obsidian o resultados generados versionados.'
           exit 1

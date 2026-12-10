@@ -31,8 +31,8 @@ The pre-commit hook (`.githooks/pre-commit`) runs lint, tests and the build. CI 
 - **Files and folders:** kebab-case (`safe-mode.ts`, `settings-mapping.ts`).
 - **Types and classes:** PascalCase. **Functions and variables:** camelCase.
 - **Keep files small:** ESLint enforces an 800-line maximum per file (`max-lines`, counting non-blank, non-comment lines). Split rather than disabling the rule.
-- **Layout of `src/`:** `core/` holds shared building blocks (Composio client, data helpers, security, runtime, i18n), `modules/` holds product capabilities (documents/blocks, workspaces/workflows), `host/` extracts logic from the plugin entry point, and `ui/` holds views and settings. `src/main.ts` stays the plugin entry point.
-- **i18n:** user-visible strings live in `src/core/i18n/` (`es.ts` / `en.ts`) and are accessed with `t("key", { var })`. Both catalogues must keep exactly the same keys; English is the fallback.
+- **Layout of `Público/Código/src/`:** `core/` holds shared building blocks (Composio client, data helpers, security, runtime, i18n), `modules/` holds product capabilities (documents/blocks, workspaces/workflows, vault-system), `host/` extracts logic from the plugin entry point, and `ui/` holds views and settings. `main.ts` stays the plugin entry point. The Obsidian Project Vault is the repo root (`project-vault.json`, `Público/` / `Privado/`).
+- **i18n:** user-visible strings live in `Público/Código/src/core/i18n/` (`es.ts` / `en.ts`) and are accessed with `t("key", { var })`. Both catalogues must keep exactly the same keys; English is the fallback.
 
 ## Tests
 
@@ -45,7 +45,7 @@ Tests follow a **SourceSide + SourceMirror** policy:
 ## Documentation
 
 - Public, user-facing docs live in [`docs/`](docs/README.md) (usage, blocks, workflows, security, release notes).
-- The development vault (`ComposioPluginVault/`) keeps internal design notes. It is tracked in the repo, but private/local data stays out of git — never commit API keys, `data.json`, or local vault data such as the tool catalogue under `Conexiones/`.
+- The project vault (repo root) keeps internal design notes under `Público/Documental/`. Private/local data under `Privado/` stays out of git — never commit API keys, `data.json`, or the tool catalogue under `Conexiones/`.
 - Docs in `docs/` must render on GitHub: use standard Markdown links and images, not Obsidian wikilinks (`[[...]]`).
 
 ## Security

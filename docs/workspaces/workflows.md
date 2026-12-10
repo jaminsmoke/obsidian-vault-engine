@@ -208,7 +208,7 @@ consulta, porque una query devuelve varias filas. El inspector deja editar
 `query`, `limit` y `origin`, y el botón **Probar consulta** muestra una
 vista previa con los valores por defecto del evento sin lanzar el workflow.
 
-Ejemplo real: [Cobertura de herramientas](../../ComposioPluginVault/Workspaces/Dataview/Cobertura%20de%20herramientas/Cobertura%20de%20herramientas.workpage)
+Ejemplo real: [Cobertura de herramientas](../../Público/Lógica/Workspaces/Dataview/Cobertura%20de%20herramientas/Cobertura%20de%20herramientas.workpage)
 agrupa las fichas del catálogo por toolkit con `GROUP BY` y muestra el
 resultado en una work page. Las salidas con varias filas de registros se
 pintan como tabla; los arrays de escalares, como lista.
@@ -234,7 +234,7 @@ name: "{{item.titulo}}"
 open: false
 ```
 
-Ejemplo real: [Acta de reunión](../../ComposioPluginVault/Workspaces/Templater/Acta%20de%20reuni%C3%B3n/Acta%20de%20reuni%C3%B3n.workpage)
+Ejemplo real: [Acta de reunión](../../Público/Lógica/Workspaces/Templater/Acta%20de%20reuni%C3%B3n/Acta%20de%20reuni%C3%B3n.workpage)
 crea un acta desde su `Plantilla.md` y muestra la ruta creada.
 
 ## Workspaces, work pages y paneles
@@ -250,7 +250,7 @@ manifiesto más un `.workflow`.
 
 ![Work page con el botón Ejecutar workflow y el estado de la última ejecución](../images/workspaces/workpage.png)
 
-Ejemplo canónico: [Repositories List](../../ComposioPluginVault/Workspaces/GitHub/Repositories%20List/Flujo.workflow)
+Ejemplo canónico: [Repositories List](../../Público/Lógica/Workspaces/GitHub/Repositories%20List/Flujo.workflow)
 lista tus repos de GitHub y los muestra en su work page. Ahí pueden ir
 también la work page y, cuando haga falta persistir resultados, una Base
 `.base` nativa.
@@ -295,5 +295,5 @@ antes de la primera consulta, con el camino completo en el mensaje
 («Llamada circular: a → b → a»). Usa `for` para recorrer datos y conserva el
 grafo sin ciclos.
 
-[Abrir Repositories List](../../ComposioPluginVault/Workspaces/GitHub/Repositories%20List/Repositories%20List.workpage) ·
-[Abrir el workflow](../../ComposioPluginVault/Workspaces/GitHub/Repositories%20List/Flujo.workflow)
+[Abrir Repositories List](../../Público/Lógica/Workspaces/GitHub/Repositories%20List/Repositories%20List.workpage) ·
+[Abrir el workflow](../../Público/Lógica/Workspaces/GitHub/Repositories%20List/Flujo.workflow)

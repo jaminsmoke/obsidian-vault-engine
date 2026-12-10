@@ -4,7 +4,7 @@ Ejecuta las herramientas de tus apps conectadas a [Composio](https://composio.de
 
 Español · [English](README.md)
 
-La documentación de uso y seguridad vive en [`docs/`](docs/README.md). La bóveda de desarrollo (`ComposioPluginVault/`) guarda notas internas y el catálogo de tools.
+La documentación de uso y seguridad vive en [`docs/`](docs/README.md). La bóveda del proyecto (raíz del repo: `Público/` / `Privado/`) guarda notas internas y el catálogo de tools.
 
 ## Requisitos
 
@@ -52,7 +52,7 @@ Work page: ejecuta un workflow y muestra su salida nombrada, con un botón **Eje
 - Inserta el resultado en la nota actual o al final de ella.
 - Pestaña **Conexiones**: lista todas las apps del proyecto (con subpestañas **Todas** / **Conectadas** y búsqueda en el catálogo completo), marca las conectadas y abre el Connect Link de cada una.
 - Guarda en disco el catálogo de apps y las herramientas comprimidas para abrir el panel sin esperar a la red; el tamaño y el borrado están en Ajustes.
-- **Workspaces** (opcional en Ajustes): paquetes bajo `Workspaces/` con `workspace.json`, workflows `.workflow`, work pages y publicación de Bases. Ejemplo en la bóveda de docs: `Workspaces/GitHub/Repositories List/`.
+- **Workspaces** (opcional en Ajustes): paquetes bajo `Público/Lógica/Workspaces/` con `workspace.json`, workflows `.workflow`, work pages y publicación de Bases. Ejemplo: `Público/Lógica/Workspaces/GitHub/Repositories List/`.
 
 ## Bloques de nota
 
@@ -116,7 +116,7 @@ bun test
 bun run lint
 ```
 
-Los tests viven junto al módulo que cubren (`src/**/*.test.ts`), no en una carpeta `test/` aparte.
+Los tests viven junto al módulo que cubren (`Público/Código/src/**/*.test.ts`), no en una carpeta `test/` aparte.
 
 Copia `main.js`, `manifest.json`, `styles.css` y `versions.json` a
 `<bóveda>/.obsidian/plugins/composio-tools/` y activa el plugin.

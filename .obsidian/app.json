@@ -1,0 +1,14 @@
+{
+  "attachmentFolderPath": "Público/Documental/adjuntos",
+  "newFileLocation": "folder",
+  "newFileFolderPath": "Público/Documental",
+  "alwaysUpdateLinks": true,
+  "userIgnoreFilters": [
+    "node_modules",
+    ".git",
+    ".github",
+    ".githooks",
+    ".agents",
+    ".freebuff"
+  ]
+}

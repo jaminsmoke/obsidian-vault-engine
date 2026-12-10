@@ -1,0 +1,8 @@
+{
+  "vaultSystemVersion": 1,
+  "kind": "subvault",
+  "type": "logica",
+  "zone": "private",
+  "title": "Lógica",
+  "publicAccess": "deny"
+}

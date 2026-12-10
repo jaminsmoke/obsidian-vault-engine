@@ -1,8 +1,0 @@
-# Temporales de documentación (scripts y volcados de trabajo)
-gen-*.mjs
-gen-*.py
-slugs-*.txt
-schemas-*.json
-jobs-*.json
-out-*.json
-notes-*.md
