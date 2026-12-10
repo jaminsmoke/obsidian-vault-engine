@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360" role="img" aria-label="Cómo se renderiza un nodo: del bloque YAML a la tarjeta HTML y al editor integrado">
+  <defs>
+    <marker id="nb-render-flecha" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8z" fill="#8f8f8f"/>
+    </marker>
+    <linearGradient id="nb-render" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#56c8e0" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#56c8e0" stop-opacity=".16"/>
+    </linearGradient>
+  </defs>
+  <rect width="760" height="360" rx="16" fill="#171717"/>
+
+  <rect x="24" y="40" width="220" height="220" rx="12" fill="#1e1e1e" stroke="#3b3b3b"/>
+  <text x="44" y="72" fill="#c6f0f8" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">bloque YAML</text>
+  <g font-family="Consolas, monospace" font-size="12">
+    <text x="44" y="102" fill="#c6f0f8">```composio-workflow</text>
+    <text x="44" y="126" fill="#c6f0f8">type: tool</text>
+    <text x="44" y="150" fill="#c6f0f8">id: consulta</text>
+    <text x="44" y="174" fill="#c6f0f8">label: Listar repositorios</text>
+    <text x="44" y="198" fill="#b8b8b8">tool: GITHUB_LIST_…</text>
+    <text x="44" y="222" fill="#b8b8b8">args: {}</text>
+    <text x="44" y="246" fill="#f2f2f2">```</text>
+  </g>
+
+  <path d="M244 120 H272" stroke="#8f8f8f" stroke-width="2" fill="none" marker-end="url(#nb-render-flecha)"/>
+  <text x="258" y="111" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11" text-anchor="middle">parse</text>
+  <path d="M244 190 H272" stroke="#8f8f8f" stroke-width="2" fill="none" marker-end="url(#nb-render-flecha)"/>
+  <text x="258" y="181" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11" text-anchor="middle">scene</text>
+
+  <rect x="280" y="40" width="220" height="110" rx="12" fill="#242424" stroke="#3b3b3b"/>
+  <path d="M292 40h196a12 12 0 0 1 12 12v28H280V52a12 12 0 0 1 12-12z" fill="url(#nb-render)"/>
+  <text x="300" y="72" fill="#f2f2f2" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">Tarjeta HTML</text>
+  <text x="300" y="100" fill="#c6f0f8" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600">Llamada · Herramienta</text>
+  <text x="300" y="122" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">github · List repositories</text>
+  <text x="300" y="142" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11">appearance.ts · renderNodeHeading</text>
+
+  <rect x="280" y="170" width="220" height="90" rx="12" fill="#242424" stroke="#3b3b3b"/>
+  <text x="300" y="200" fill="#f2f2f2" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">Editor integrado</text>
+  <text x="300" y="224" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">Llamada · Herramienta</text>
+  <text x="300" y="244" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11">scene.ts · nodeHeader</text>
+
+  <text x="516" y="110" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">La cabecera no es estado guardado:</text>
+  <text x="516" y="126" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11">se construye al leer el nodo</text>
+  <text x="516" y="155" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">label manda; sin label, título del tipo</text>
+  <text x="516" y="182" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11">y en la tarjeta HTML, name del evento</text>
+  <text x="516" y="218" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">El YAML es la fuente; la vista, su lectura.</text>
+
+  <path d="M24 292 H736" stroke="#3b3b3b" stroke-width="1" stroke-dasharray="4 4" fill="none"/>
+  <text x="380" y="318" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="middle">Dos bloques en una tarjeta, un id duplicado o una salida sin nombre hacen fallar la lectura del grafo.</text>
+  <text x="380" y="340" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="middle">Por eso al ajustar cabeceras se actualizan estos esquemas junto al código.</text>
+</svg>

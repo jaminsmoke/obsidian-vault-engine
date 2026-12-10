@@ -29,9 +29,20 @@ id: consulta
 label: Listar repositorios
 ```
 
+> [!note] Esquema
+> Las imágenes de esta nota son esquemas con los textos, iconos y colores reales del nodo, como las de [[Familias de nodos]] y [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Workflows|Workflows]]. No son capturas de Obsidian; las capturas reales quedan para [[Documentación/Desarrollo/Backlog/Fichas/Documentar la arquitectura de workspaces y workflows|P119]]. Si se ajustan las cabeceras, se actualizan estos esquemas junto al código.
+
+![[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Imagenes/Nodo base - anatomía.svg]]
+
+La tarjeta de un nodo: cabecera con icono y línea de familia (aquí `Llamada · Herramienta`), título visible (`label`), detalle de la configuración (`nodeSummary`: `github · List repositories`) y los puertos `Entrada` / `Salida`. La cabecera se construye desde el bloque YAML; no es un estado guardado aparte.
+
 ## Qué añade cada tipo
 
 El `type` real se guarda en el archivo; la familia es solo presentación (ver [[Familias de nodos]]). Cada tipo añade sus campos propios:
+
+![[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Imagenes/Nodo base - render.svg]]
+
+Cómo se renderiza: el bloque `composio-workflow` se parsea a un `WorkflowNode` y de ahí nacen dos lecturas, la tarjeta HTML (`appearance.ts`) y el editor integrado (`scene.ts`). En ambas manda el `label`; sin `label`, el título del tipo.
 
 | Tipo | Familia | Campos propios | Salida |
 | --- | --- | --- | --- |
@@ -51,6 +62,10 @@ El `type` real se guarda en el archivo; la familia es solo presentación (ver [[
 - El bloque `composio-workflow` es la fuente. La cabecera HTML se construye desde él; no es un estado guardado aparte.
 - La posición (`x`, `y`, `width`, `height`) es del Canvas, no del nodo. Cambiar de destino conserva `id`, `label` y posición.
 - Un solo bloque por tarjeta: dos bloques `composio-workflow`, un `id` duplicado o una salida sin nombre hacen fallar la lectura del grafo.
+
+![[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Imagenes/Nodo base - puertos y estados.svg]]
+
+Puertos y estados que cualquier nodo puede tener: por defecto `Entrada` → `Salida` (sin entrada en `event`, sin salida en `print`); el `if` bifurca en `Sí` / `No`, con el puerto `Valor` salvo en `exists`, y su `Lista` va aparte. Los estados de ejecución son `Por ejecutar`, en curso, `Completado`, error (con su mensaje) y `Sin datos en esta rama`.
 
 ## Documentos por tipo
 

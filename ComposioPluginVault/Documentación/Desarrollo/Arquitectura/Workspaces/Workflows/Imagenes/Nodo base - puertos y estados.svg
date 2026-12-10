@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360" role="img" aria-label="Puertos y estados de ejecución de un nodo: casos por defecto, if, print y event">
+  <defs>
+    <marker id="nb-puertos-flecha" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8z" fill="#8f8f8f"/>
+    </marker>
+  </defs>
+  <rect width="760" height="360" rx="16" fill="#171717"/>
+
+  <rect x="24" y="32" width="712" height="70" rx="12" fill="#242424" stroke="#3b3b3b"/>
+  <text x="44" y="62" fill="#c6f0f8" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">defecto</text>
+  <text x="44" y="84" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">Entrada → Salida</text>
+  <text x="200" y="84" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12">solo `event` carece de entrada; solo `print` carece de salida</text>
+
+  <rect x="24" y="122" width="712" height="70" rx="12" fill="#242424" stroke="#3b3b3b"/>
+  <text x="44" y="152" fill="#c6f0f8" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">if</text>
+  <text x="44" y="174" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">Entrada · Sí / No (+ Valor si no es `exists`)</text>
+  <text x="340" y="174" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12">dos salidas de ejecución; Lista va aparte</text>
+
+  <rect x="24" y="212" width="712" height="70" rx="12" fill="#242424" stroke="#3b3b3b"/>
+  <text x="44" y="242" fill="#c6f0f8" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">estados</text>
+  <text x="44" y="264" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">Por ejecutar · En ejecución · Completado · error</text>
+  <text x="400" y="264" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12">Sin datos en esta rama · {count} cumplen / elementos</text>
+
+  <text x="380" y="322" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="middle">Las conexiones del nodo se leen por el id de la tarjeta; una lista no cuenta como conexión de ejecución.</text>
+  <path d="M380 292 V310" stroke="#8f8f8f" stroke-width="2" fill="none" marker-end="url(#nb-puertos-flecha)"/>
+</svg>
