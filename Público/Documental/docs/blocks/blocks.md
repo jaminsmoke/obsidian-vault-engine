@@ -190,6 +190,10 @@ without spaces; `true`/`false` are sent as booleans and numbers as numbers.
 Arguments are literal: they do not resolve variables. It does not accept
 `refresh` or `ttl`; it uses the general plugin cache.
 
+Write at least one `key=value`. A bare `composio:` (as used in this manual
+when talking about the prefix) stays as inline code, and an inline with
+options but no `tool` shows the “missing tool=” message instead of a value.
+
 > ```
 > Connected as `composio: tool=GITHUB_GET_THE_AUTHENTICATED_USER path=avatar_url format=image width=20 height=20`
 > ```
