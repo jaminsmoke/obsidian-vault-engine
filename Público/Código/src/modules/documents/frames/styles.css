@@ -441,6 +441,36 @@
   margin-inline-start: 4px;
 }
 
+/* Rol (project/zone/…): plano, como extensión. Track (local|git|remote): chip. */
+.nav-folder-title .composio-nav-track-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 6px;
+  border-radius: var(--radius-s);
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-medium);
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  background: var(--background-modifier-hover);
+  color: var(--text-muted);
+}
+
+.nav-folder-title .composio-nav-track-tag[data-track="local"] {
+  background: rgba(var(--color-orange-rgb), 0.18);
+  color: var(--color-orange);
+}
+
+.nav-folder-title .composio-nav-track-tag[data-track="git"] {
+  background: rgba(var(--color-blue-rgb), 0.18);
+  color: var(--color-blue);
+}
+
+.nav-folder-title .composio-nav-track-tag[data-track="remote"] {
+  background: rgba(var(--color-green-rgb), 0.18);
+  color: var(--color-green);
+}
+
 /* Root sintético Project Vault: encapsula zonas tipadas. */
 .nav-folder.composio-project-vault-root > .nav-folder-title {
   font-weight: var(--font-semibold);

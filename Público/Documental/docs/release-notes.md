@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.8
+
+- **Chips de trackeo (P131).** En el árbol Project Vault, `local` / `git` / `remote` van en chip con color de tema; las etiquetas de rol (project, zone, …) siguen planas.
+
 ## 0.8.7
 
 - **Composio como integración (P130).** `core/composio` pasa a `integrations/others/composio/`; los adaptadores de plugins Obsidian quedan en `integrations/obsidian/`. El core se reserva a producto transversal.

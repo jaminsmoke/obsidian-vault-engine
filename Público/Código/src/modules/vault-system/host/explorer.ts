@@ -46,6 +46,7 @@ function ensureTag(title: HTMLElement, kindClass: string, text: string): void {
     }
   }
   if (el.textContent !== text) el.setText(text);
+  if (kindClass === TRACK_CLASS) el.setAttribute("data-track", text);
 }
 
 function clearVaultTags(title: HTMLElement): void {
