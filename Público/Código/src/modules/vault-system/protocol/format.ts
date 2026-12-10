@@ -6,7 +6,9 @@ import {
   VAULT_SYSTEM_FORMAT_VERSION,
   ZONE_FOLDER,
 } from "../paths";
+import { parseOptionalVaultRules } from "../rules";
 import type {
+  OptionalVaultRules,
   ProjectVaultProtocol,
   PublicAccess,
   SubVaultProtocol,
@@ -51,7 +53,7 @@ export function parseProjectVaultProtocol(raw: string): ProjectVaultProtocol {
     throw new Error(t("vs.missingField", { file: PROJECT_VAULT_PROTOCOL_NAME, field: "zones" }));
   }
 
-  return {
+  const protocol: ProjectVaultProtocol = {
     vaultSystemVersion: VAULT_SYSTEM_FORMAT_VERSION,
     kind: "project-vault",
     id: requiredText(data.id, "id", PROJECT_VAULT_PROTOCOL_NAME),
@@ -61,6 +63,23 @@ export function parseProjectVaultProtocol(raw: string): ProjectVaultProtocol {
       public: requiredText(zonesRaw.public, "zones.public", PROJECT_VAULT_PROTOCOL_NAME),
     },
   };
+
+  const rules = parseOptionalVaultRules(data.rules);
+  if (rules) protocol.rules = rules;
+
+  const zoneRulesRaw = data.zoneRules;
+  if (isRecord(zoneRulesRaw)) {
+    const privateRules = parseOptionalVaultRules(zoneRulesRaw.private);
+    const publicRules = parseOptionalVaultRules(zoneRulesRaw.public);
+    if (privateRules || publicRules) {
+      const zoneRules: NonNullable<ProjectVaultProtocol["zoneRules"]> = {};
+      if (privateRules) zoneRules.private = privateRules;
+      if (publicRules) zoneRules.public = publicRules;
+      protocol.zoneRules = zoneRules;
+    }
+  }
+
+  return protocol;
 }
 
 export function serializeProjectVaultProtocol(protocol: ProjectVaultProtocol): string {
@@ -118,6 +137,15 @@ export function parseSubVaultProtocol(raw: string): SubVaultProtocol {
       throw new Error(t("vs.badPublicAccess", { file: SUBVAULT_PROTOCOL_NAME, value: access }));
     }
     protocol.publicAccess = access as PublicAccess;
+  }
+
+  const rules = parseOptionalVaultRules(data.rules);
+  if (rules) {
+    const cleaned: OptionalVaultRules = { ...rules };
+    // publicAccess tipado manda; no duplicar en rules si ya está en el campo.
+    if (protocol.publicAccess !== undefined) delete cleaned.publicAccess;
+    if (cleaned.title === protocol.title) delete cleaned.title;
+    if (Object.keys(cleaned).length > 0) protocol.rules = cleaned;
   }
 
   return protocol;

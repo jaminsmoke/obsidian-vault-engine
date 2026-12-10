@@ -491,7 +491,8 @@
   padding-inline-start: 24px !important;
 }
 
-.nav-folder-title .composio-nav-folder-add {
+.nav-folder-title .composio-nav-folder-add,
+.nav-folder-title .composio-nav-vault-control {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -509,15 +510,29 @@
 }
 
 .nav-folder-title:hover .composio-nav-folder-add,
-.nav-folder-title .composio-nav-folder-add:focus-visible {
+.nav-folder-title .composio-nav-folder-add:focus-visible,
+.nav-folder-title:hover .composio-nav-vault-control,
+.nav-folder-title .composio-nav-vault-control:focus-visible {
   opacity: 1;
   color: var(--text-normal);
   background: var(--background-modifier-hover);
 }
 
-.nav-folder-title .composio-nav-folder-add svg {
+.nav-folder-title .composio-nav-folder-add svg,
+.nav-folder-title .composio-nav-vault-control svg {
   width: 14px;
   height: 14px;
+}
+
+.composio-vault-protocol-list {
+  margin: 0 0 1rem;
+  padding-inline-start: 1.2rem;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.composio-vault-protocol-list li + li {
+  margin-top: 0.35rem;
 }
 
 .composio-modal-hint {

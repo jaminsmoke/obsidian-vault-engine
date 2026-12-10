@@ -13,6 +13,17 @@ export type VaultType = "documental" | "codigo" | "logica";
 /** Acceso del Logical privado sobre lo público. */
 export type PublicAccess = "deny" | "allow";
 
+/**
+ * Reglas opcionales (editables / en cascada).
+ * El protocolo fijo vive en código; esto solo guarda overrides del usuario.
+ */
+export type OptionalVaultRules = {
+  /** Título visible opcional a nivel zona (project/subvault ya tienen `title`). */
+  title?: string;
+  /** Default de publicAccess para hijos (solo tiene efecto en Lógica privada). */
+  publicAccess?: PublicAccess;
+};
+
 export type ProjectVaultProtocol = {
   vaultSystemVersion: number;
   kind: "project-vault";
@@ -21,6 +32,13 @@ export type ProjectVaultProtocol = {
   zones: {
     private: string;
     public: string;
+  };
+  /** Opcionales del Project Vault (además de `title`). */
+  rules?: OptionalVaultRules;
+  /** Opcionales por zona (Privado / Público). */
+  zoneRules?: {
+    private?: OptionalVaultRules;
+    public?: OptionalVaultRules;
   };
 };
 
@@ -32,6 +50,8 @@ export type SubVaultProtocol = {
   title: string;
   /** Solo aplica a subbóvedas `logica` en zona `private`. */
   publicAccess?: PublicAccess;
+  /** Opcionales extra del baut (reservado; title/publicAccess siguen en campos tipados). */
+  rules?: OptionalVaultRules;
 };
 
 export type SubVaultRef = {

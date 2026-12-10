@@ -1,5 +1,6 @@
 export type {
   GitPresence,
+  OptionalVaultRules,
   ProjectVaultProtocol,
   ProjectVaultSnapshot,
   PublicAccess,
@@ -55,6 +56,8 @@ export {
   refreshProjectVaultExplorer,
   registerProjectVaultExplorer,
 } from "./host/explorer";
+export { openVaultControlPanel } from "./host/control-panel";
+export type { ControlPanelTarget } from "./host/control-panel";
 
 export {
   classifyVaultFolder,
@@ -62,10 +65,25 @@ export {
   isVaultZoneFolder,
   subvaultTypeLabel,
   vaultTrackLabel,
+  vaultTrackLabelForNode,
   vaultTreeRoleLabel,
   visibleZoneFolders,
+  zoneOfFolder,
 } from "./tree";
 export type { VaultTrackLabel, VaultTreeRole } from "./tree";
+
+export {
+  allowsPublicAccessRule,
+  clampOptionalRules,
+  optionalLayersForTarget,
+  protocolFactsFor,
+  resolveOptionalRules,
+} from "./rules";
+export type {
+  ProtocolFact,
+  ResolvedOptionalRules,
+  RuleLayer,
+} from "./rules";
 export {
   PROJECT_VAULT_IGNORE_FILTERS,
   SHOW_UNSUPPORTED_FILES_CONFIG_KEY,

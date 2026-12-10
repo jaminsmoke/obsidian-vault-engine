@@ -5,8 +5,10 @@ import {
   isVaultZoneFolder,
   subvaultTypeLabel,
   vaultTrackLabel,
+  vaultTrackLabelForNode,
   vaultTreeRoleLabel,
   visibleZoneFolders,
+  zoneOfFolder,
 } from "./tree";
 import type { ProjectVaultSnapshot } from "./types";
 
@@ -60,6 +62,20 @@ describe("vaultTrackLabel", () => {
     expect(vaultTrackLabel("none")).toBe("local");
     expect(vaultTrackLabel("local")).toBe("git");
     expect(vaultTrackLabel("remote")).toBe("remote");
+  });
+
+  test("Privado nunca pinta remote", () => {
+    expect(vaultTrackLabelForNode("remote", "zone", "private")).toBe("git");
+    expect(vaultTrackLabelForNode("remote", "project")).toBe("remote");
+  });
+});
+
+describe("zoneOfFolder", () => {
+  test("resuelve zona privada/pública", () => {
+    const snap = snapshot();
+    expect(zoneOfFolder("Privado", snap)).toBe("private");
+    expect(zoneOfFolder("Público", snap)).toBe("public");
+    expect(zoneOfFolder("Privado/Documental", snap)).toBeUndefined();
   });
 });
 

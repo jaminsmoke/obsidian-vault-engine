@@ -1,5 +1,10 @@
 import { posix } from "../../core/data/paths/posix";
-import type { GitPresence, ProjectVaultSnapshot, VaultType } from "./types";
+import type {
+  GitPresence,
+  ProjectVaultSnapshot,
+  VaultType,
+  VaultZone,
+} from "./types";
 
 /** Rol de una carpeta en el árbol Vault System (explorer). */
 export type VaultTreeRole = "project" | "zone" | "subvault";
@@ -43,12 +48,39 @@ export function vaultTrackLabel(git: GitPresence): VaultTrackLabel {
   }
 }
 
+/**
+ * Track por nodo: zona/subbóveda Privado nunca muestra `remote`
+ * (protocolo: Git local OK, remoto prohibido en esa frontera).
+ */
+export function vaultTrackLabelForNode(
+  git: GitPresence,
+  role: VaultTreeRole,
+  zone?: VaultZone,
+): VaultTrackLabel {
+  const base = vaultTrackLabel(git);
+  const privateSide =
+    (role === "zone" || role === "subvault") && zone === "private";
+  if (privateSide && base === "remote") return "git";
+  return base;
+}
+
 /** True si `path` es exactamente una carpeta de zona del snapshot. */
 export function isVaultZoneFolder(path: string, snapshot: ProjectVaultSnapshot): boolean {
   const folder = posix(path);
   const privateZone = posix(snapshot.protocol.zones.private);
   const publicZone = posix(snapshot.protocol.zones.public);
   return folder === privateZone || folder === publicZone;
+}
+
+/** Zona tipada de una carpeta de zona exacta, si aplica. */
+export function zoneOfFolder(
+  path: string,
+  snapshot: ProjectVaultSnapshot,
+): VaultZone | undefined {
+  const folder = posix(path);
+  if (folder === posix(snapshot.protocol.zones.private)) return "private";
+  if (folder === posix(snapshot.protocol.zones.public)) return "public";
+  return undefined;
 }
 
 /** Subbóveda tipada del snapshot cuya carpeta coincide con `path`, si hay. */

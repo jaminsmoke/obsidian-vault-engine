@@ -1,24 +1,33 @@
 import { setIcon, type Plugin } from "obsidian";
+import { t } from "../../../core/i18n";
 import type ComposioToolsPlugin from "../../../main";
 import {
   classifyVaultFolder,
   findSubvault,
   subvaultTypeLabel,
-  vaultTrackLabel,
+  vaultTrackLabelForNode,
   vaultTreeRoleLabel,
+  zoneOfFolder,
   type VaultTreeRole,
 } from "../tree";
-import type { ProjectVaultSnapshot } from "../types";
+import type { ProjectVaultSnapshot, VaultZone } from "../types";
+import {
+  openVaultControlPanel,
+  type ControlPanelTarget,
+} from "./control-panel";
+import { bindProjectVaultExplorerRefresh } from "./explorer-refresh";
 
 /** Clase propia: no reutilizar composio-nav-folder-tag (Workspaces la borra). */
 const TAG_CLASS = "composio-nav-vault-tag";
 const ROLE_TAG_CLASS = "composio-nav-vault-role";
 const TRACK_CLASS = "composio-nav-track-tag";
+const CONTROL_CLASS = "composio-nav-vault-control";
 const ROOT_CLASS = "composio-project-vault-root";
 const MEMBER_CLASS = "composio-project-vault-member";
 const ROOT_ATTR = "data-composio-project-root";
 const ROLE_ATTR = "data-composio-vault-role";
 const BOUND_ATTR = "data-composio-project-bound";
+const CONTROL_BOUND_ATTR = "data-composio-vault-control";
 
 /** Estado de colapso del root sintético (sobrevive a repaints). */
 let projectCollapsed = false;
@@ -52,18 +61,86 @@ function ensureTag(title: HTMLElement, kindClass: string, text: string): void {
 function clearVaultTags(title: HTMLElement): void {
   title.querySelector(`:scope > .${ROLE_TAG_CLASS}`)?.remove();
   title.querySelector(`:scope > .${TRACK_CLASS}`)?.remove();
+  title.querySelector(`:scope > .${CONTROL_CLASS}`)?.remove();
   title.removeAttribute(ROLE_ATTR);
+  title.removeAttribute(CONTROL_BOUND_ATTR);
+}
+
+function writeControlTarget(el: HTMLElement, target: ControlPanelTarget): void {
+  el.setAttribute("data-control-kind", target.kind);
+  el.removeAttribute("data-control-zone");
+  el.removeAttribute("data-control-path");
+  if (target.kind === "zone") {
+    el.setAttribute("data-control-zone", target.zone);
+    el.setAttribute("data-control-path", target.path);
+  } else if (target.kind === "subvault") {
+    el.setAttribute("data-control-path", target.path);
+  }
+}
+
+function readControlTarget(el: HTMLElement): ControlPanelTarget | undefined {
+  const kind = el.getAttribute("data-control-kind");
+  if (kind === "project") return { kind: "project" };
+  if (kind === "zone") {
+    const zone = el.getAttribute("data-control-zone");
+    const path = el.getAttribute("data-control-path") ?? "";
+    if (zone === "private" || zone === "public") {
+      return { kind: "zone", zone, path };
+    }
+    return undefined;
+  }
+  if (kind === "subvault") {
+    return { kind: "subvault", path: el.getAttribute("data-control-path") ?? "" };
+  }
+  return undefined;
+}
+
+function ensureControlButton(
+  title: HTMLElement,
+  plugin: ComposioToolsPlugin,
+  target: ControlPanelTarget,
+): void {
+  const label = t("vs.panel.open");
+  let button = title.querySelector(`:scope > .${CONTROL_CLASS}`);
+  let el = button && isHtmlElement(button) ? button : null;
+  if (!el) {
+    el = title.createEl("button", {
+      cls: CONTROL_CLASS,
+      attr: {
+        type: "button",
+        "aria-label": label,
+        title: label,
+      },
+    });
+    setIcon(el, "settings");
+  } else {
+    el.setAttribute("aria-label", label);
+    el.setAttribute("title", label);
+  }
+  writeControlTarget(el, target);
+
+  if (el.getAttribute(CONTROL_BOUND_ATTR) === "1") return;
+  el.setAttribute(CONTROL_BOUND_ATTR, "1");
+  el.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    const current = readControlTarget(el);
+    if (current) openVaultControlPanel(plugin, current);
+  });
 }
 
 function paintFolderTitle(
   title: HTMLElement,
+  plugin: ComposioToolsPlugin,
   role: VaultTreeRole,
   roleLabel: string,
   track: string,
+  target: ControlPanelTarget,
 ): void {
   title.setAttribute(ROLE_ATTR, role);
   ensureTag(title, ROLE_TAG_CLASS, roleLabel);
   ensureTag(title, TRACK_CLASS, track);
+  ensureControlButton(title, plugin, target);
 }
 
 function isExplorerTreeItem(el: HTMLElement): boolean {
@@ -89,7 +166,12 @@ function bindProjectToggle(folder: HTMLElement, title: HTMLElement): void {
   if (collapse && isHtmlElement(collapse)) collapse.addEventListener("click", toggle);
   title.addEventListener("click", (event) => {
     const target = event.target;
-    if (target instanceof Element && target.closest(`.${TAG_CLASS}`)) return;
+    if (
+      target instanceof Element &&
+      (target.closest(`.${TAG_CLASS}`) || target.closest(`.${CONTROL_CLASS}`))
+    ) {
+      return;
+    }
     toggle(event);
   });
 }
@@ -186,10 +268,10 @@ function clearMemberMarks(rootChildren: HTMLElement): void {
   }
 }
 
-function paintExplorer(plugin: ComposioToolsPlugin): void {
-  const snapshot = plugin.projectVault;
-  const docs = new Set<Document>([plugin.app.workspace.containerEl.ownerDocument]);
-  plugin.app.workspace.iterateAllLeaves((leaf) => {
+function paintExplorer(composio: ComposioToolsPlugin): void {
+  const snapshot = composio.projectVault;
+  const docs = new Set<Document>([composio.app.workspace.containerEl.ownerDocument]);
+  composio.app.workspace.iterateAllLeaves((leaf) => {
     docs.add(leaf.view.containerEl.ownerDocument);
   });
 
@@ -202,16 +284,19 @@ function paintExplorer(plugin: ComposioToolsPlugin): void {
       if (!snapshot) {
         teardownSyntheticRoot(rootChildren);
         clearMemberMarks(rootChildren);
-        for (const title of Array.from(doc.querySelectorAll(".nav-folder-title[data-path]"))) {
+        for (const title of Array.from(doc.querySelectorAll(".nav-folder-title"))) {
           if (!isHtmlElement(title)) continue;
-          if (title.hasAttribute(ROLE_ATTR) || title.querySelector(`:scope > .${TRACK_CLASS}`)) {
+          if (
+            title.hasAttribute(ROLE_ATTR) ||
+            title.querySelector(`:scope > .${TRACK_CLASS}`) ||
+            title.querySelector(`:scope > .${CONTROL_CLASS}`)
+          ) {
             clearVaultTags(title);
           }
         }
         continue;
       }
 
-      const track = vaultTrackLabel(snapshot.git);
       const synthetic = ensureSyntheticRoot(rootChildren, snapshot);
       // Root siempre el primero entre los ítems del vault.
       if (rootChildren.firstElementChild !== synthetic) {
@@ -223,9 +308,11 @@ function paintExplorer(plugin: ComposioToolsPlugin): void {
       if (syntheticTitle && isHtmlElement(syntheticTitle)) {
         paintFolderTitle(
           syntheticTitle,
+          composio,
           "project",
           vaultTreeRoleLabel("project"),
-          track,
+          vaultTrackLabelForNode(snapshot.git, "project"),
+          { kind: "project" },
         );
       }
 
@@ -234,29 +321,46 @@ function paintExplorer(plugin: ComposioToolsPlugin): void {
         const path = title.getAttribute("data-path") ?? "";
         const role = classifyVaultFolder(path, snapshot);
         if (!role) {
-          if (title.hasAttribute(ROLE_ATTR) || title.querySelector(`:scope > .${TRACK_CLASS}`)) {
+          if (
+            title.hasAttribute(ROLE_ATTR) ||
+            title.querySelector(`:scope > .${TRACK_CLASS}`) ||
+            title.querySelector(`:scope > .${CONTROL_CLASS}`)
+          ) {
             clearVaultTags(title);
           }
           continue;
         }
         let roleLabel = vaultTreeRoleLabel(role);
-        if (role === "subvault") {
+        let zone: VaultZone | undefined = zoneOfFolder(path, snapshot);
+        let target: ControlPanelTarget;
+        if (role === "zone") {
+          const resolvedZone = zone ?? "private";
+          zone = resolvedZone;
+          target = { kind: "zone", zone: resolvedZone, path };
+        } else {
           const sub = findSubvault(path, snapshot);
-          if (sub) roleLabel = subvaultTypeLabel(sub.protocol.type);
+          if (sub) {
+            roleLabel = subvaultTypeLabel(sub.protocol.type);
+            zone = sub.protocol.zone;
+          }
+          target = { kind: "subvault", path };
         }
-        paintFolderTitle(title, role, roleLabel, track);
+        paintFolderTitle(
+          title,
+          composio,
+          role,
+          roleLabel,
+          vaultTrackLabelForNode(snapshot.git, role, zone),
+          target,
+        );
       }
     }
   }
 }
 
-let refreshExplorer: (() => void) | undefined;
 let painting = false;
 
-/** Repinta el árbol Vault System tras rediscover / ajustes. */
-export function refreshProjectVaultExplorer(): void {
-  refreshExplorer?.();
-}
+export { refreshProjectVaultExplorer } from "./explorer-refresh";
 
 /** Pinta root sintético + etiquetas de zona/subbóveda/trackeo en el file explorer. */
 export function registerProjectVaultExplorer(plugin: Plugin): void {
@@ -275,7 +379,7 @@ export function registerProjectVaultExplorer(plugin: Plugin): void {
       }
     }, 50);
   };
-  refreshExplorer = schedule;
+  const unbindRefresh = bindProjectVaultExplorerRefresh(schedule);
 
   const observers: MutationObserver[] = [];
   const watchExplorer = (): void => {
@@ -299,7 +403,7 @@ export function registerProjectVaultExplorer(plugin: Plugin): void {
   plugin.register(() => {
     if (scheduled) window.clearTimeout(scheduled);
     for (const observer of observers) observer.disconnect();
-    if (refreshExplorer === schedule) refreshExplorer = undefined;
+    unbindRefresh();
     // Restaurar árbol nativo al descargar el plugin.
     const docs = new Set<Document>([plugin.app.workspace.containerEl.ownerDocument]);
     plugin.app.workspace.iterateAllLeaves((leaf) => {

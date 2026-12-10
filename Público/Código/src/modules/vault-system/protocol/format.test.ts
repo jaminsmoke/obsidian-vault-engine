@@ -28,6 +28,26 @@ describe("project-vault protocol", () => {
       ),
     ).toThrow();
   });
+
+  test("parsea rules y zoneRules opcionales", () => {
+    const again = parseProjectVaultProtocol(
+      JSON.stringify({
+        vaultSystemVersion: 1,
+        kind: "project-vault",
+        id: "demo",
+        title: "Demo",
+        zones: { private: "Privado", public: "Público" },
+        rules: { title: "Override" },
+        zoneRules: {
+          private: { title: "Priv" },
+          public: { publicAccess: "allow" },
+        },
+      }),
+    );
+    expect(again.rules).toEqual({ title: "Override" });
+    expect(again.zoneRules?.private).toEqual({ title: "Priv" });
+    expect(again.zoneRules?.public).toEqual({ publicAccess: "allow" });
+  });
 });
 
 describe("subvault protocol", () => {
