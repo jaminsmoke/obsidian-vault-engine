@@ -62,3 +62,23 @@ test("un conflicto custom muestra sus rutas sin bloquear otros nombres ni invali
   expect(() => lookup.locateCustomEvent("repetido")).toThrow(second.path);
   expect(() => lookup.locateWorkflow("alias")).toThrow();
 });
+
+test("lista eventos file-open con match (P155)", async () => {
+  const open = workflow(`${root}/Abrir.workflow`, "al-abrir", {
+    event: "file-open", name: undefined, match: "Notas/**",
+  });
+  const manual = workflow(`${root}/Manual.workflow`, "manual");
+  const registry = new WorkflowRegistry({
+    getFiles: () => [manifest, open, manual],
+    cachedRead: (file) => Promise.resolve(file.raw),
+  }, (source) => JSON.parse(source) as unknown);
+  const lookup = await registry.lookup(true);
+  expect(lookup.listFileOpenEvents()).toEqual([{
+    workflow: "al-abrir",
+    event: "inicio",
+    path: open.path,
+    kind: "file-open",
+    name: undefined,
+    match: "Notas/**",
+  }]);
+});

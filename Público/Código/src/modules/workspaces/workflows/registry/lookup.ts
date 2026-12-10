@@ -37,6 +37,14 @@ export class WorkflowLookup {
     return { events, conflicts };
   }
 
+  /** Eventos `file-open` con `match` y `workflow` válidos. */
+  listFileOpenEvents(): WorkflowEntry[] {
+    return [...this.workflows.values()]
+      .flat()
+      .filter((entry) => entry.kind === "file-open" && Boolean(entry.match))
+      .sort((a, b) => a.workflow.localeCompare(b.workflow) || a.event.localeCompare(b.event));
+  }
+
   locateCustomEvent(name: string): WorkflowEntry {
     const matches = this.custom.get(name) ?? [];
     if (!matches.length) throw new Error(t("wfe.customNotFound", { name }));

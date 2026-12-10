@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { allowsPageOpen, assertExplicitTemplateRun } from "./trigger-policy";
+import { allowsFileOpen, allowsPageOpen, assertExplicitTemplateRun } from "./trigger-policy";
 
 const trusted = "Workspaces/Piloto";
 const target = `${trusted}/Flujo.workflow`;
@@ -26,5 +26,15 @@ describe("page-open policy", () => {
   test("requires an explicit run before invoking Templater", () => {
     expect(() => assertExplicitTemplateRun(opening)).toThrow();
     expect(() => assertExplicitTemplateRun(undefined)).not.toThrow();
+    expect(() => assertExplicitTemplateRun(undefined, "file-open")).toThrow();
+    expect(() => assertExplicitTemplateRun(undefined, "manual")).not.toThrow();
+  });
+});
+
+describe("file-open policy (P155)", () => {
+  test("exige nota y workflow confiables", () => {
+    expect(allowsFileOpen(`${trusted}/Nota.md`, target, settings)).toBe(true);
+    expect(allowsFileOpen("Descargas/Nota.md", target, settings)).toBe(false);
+    expect(allowsFileOpen(`${trusted}/Nota.md`, "Descargas/Flujo.workflow", settings)).toBe(false);
   });
 });

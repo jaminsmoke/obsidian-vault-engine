@@ -22,12 +22,18 @@ export function renderEventForm(parent: HTMLElement, node: EventNode, save: Save
   }
   const name = formRow(form, "name").row.createEl("input", { type: "text", placeholder: "mi-evento" });
   name.value = node.name ?? "";
+  const match = formRow(form, "match").row.createEl("input", {
+    type: "text",
+    placeholder: t("wf.event.matchPlaceholder"),
+  });
+  match.value = node.match ?? "";
   const workflow = formRow(form, "workflow").row.createEl("input", { type: "text", placeholder: "mi.workflow" });
   workflow.value = node.workflow ?? "";
   const value = formRow(form, "value").row.createEl("textarea");
   value.value = asText(node.value);
   value.placeholder = t("wf.event.valuePlaceholder");
   value.rows = 3;
+  form.createEl("p", { text: t("wf.event.matchHelp"), cls: "ve-hint" });
   if (node.inputs) form.createEl("p", { text: t("wf.event.inputsReadOnly"), cls: "ve-hint" });
 
   const varsBox = form.createDiv({ cls: "ve-workflow-inspector-section" });
@@ -96,6 +102,7 @@ export function renderEventForm(parent: HTMLElement, node: EventNode, save: Save
       workflow: workflow.value.trim() || undefined,
       value: raw ? parseYaml(raw) as unknown : undefined,
       name: name.value.trim() || undefined,
+      match: match.value.trim() || undefined,
       vars: declared,
     };
     parseWorkflowNode({ id: node.id, ...patch });

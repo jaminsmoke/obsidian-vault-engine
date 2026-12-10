@@ -1,4 +1,4 @@
-import { parseYaml, type TextFileView } from "obsidian";
+import { getAllTags, parseYaml, type TFile, type TextFileView } from "obsidian";
 import type { ComposioTool } from "../../../../integrations/others/composio/client";
 import { executionErrorMessage, isExecutionFailed } from "../../../../integrations/others/composio/execution/execution";
 import { t } from "../../../../core/i18n";
@@ -25,9 +25,11 @@ import {
   type CallContract,
 } from "../nodes/call-contract";
 import type { WorkflowInput } from "../nodes/types";
+import { FileOpenGuard } from "./file-open";
+import { noteMatchesFileOpen } from "./file-open-match";
 import { PageOpenGuard } from "./page-open";
 import { PendingRuns } from "./pending";
-import { allowsPageOpen, assertExplicitTemplateRun } from "./trigger-policy";
+import { allowsFileOpen, allowsPageOpen, assertExplicitTemplateRun } from "./trigger-policy";
 import type { WorkpageOpening } from "../../workpages/open-context";
 import { runKey, usesOnlyDefaults } from "./inputs";
 import {
@@ -42,6 +44,8 @@ type RunOptions = {
   /** Nota desde la que se lanza; Dataview la usa como `this` y para rutas relativas. */
   origin?: string;
   opening?: WorkpageOpening;
+  /** Ejecución automática al abrir una nota (P155). */
+  fileOpen?: boolean;
   /** Confirmación explícita de esta ejecución para tools de escritura (P118). */
   confirmWrite?: boolean;
 };
@@ -82,8 +86,10 @@ export class WorkflowController {
   private readonly listeners = new Set<(path?: string) => void>();
   private readonly manualRuns = new PendingRuns<WorkflowSnapshot>();
   private readonly automaticRuns = new WeakMap<WorkpageOpening, PendingRuns<WorkflowSnapshot>>();
+  private readonly fileOpenRuns = new PendingRuns<WorkflowSnapshot>();
   private readonly customEvents = new PendingRuns<WorkflowSnapshot>();
   private readonly pageOpen = new PageOpenGuard();
+  private readonly fileOpen = new FileOpenGuard();
 
   constructor(private readonly plugin: VaultEnginePlugin) {}
 
@@ -123,6 +129,28 @@ export class WorkflowController {
   /** Reclama una ejecución page-open; false si ya se lanzó en esta vista. */
   claimPageOpen(opening: WorkpageOpening, path: string, event: string, params?: Record<string, unknown>): boolean {
     return this.pageOpen.claim(opening, runKey(path, event, params, opening.path));
+  }
+
+  /**
+   * Dispara eventos `file-open` cuyo `match` encaja con la nota abierta.
+   * Dedup por leaf + workflow/evento/nota; sin escritura automática.
+   */
+  async onFileOpen(file: TFile): Promise<void> {
+    if (!canUseWorkspaces(this.plugin.settings)) return;
+    const settings = this.plugin.settings;
+    if (!allowsFileOpen(file.path, file.path, settings)) return;
+    const leaf = this.plugin.app.workspace.getMostRecentLeaf();
+    if (!leaf) return;
+    const cache = this.plugin.app.metadataCache.getFileCache(file);
+    const tags = (cache ? getAllTags(cache) : null) ?? [];
+    const events = (await this.workflowLookup()).listFileOpenEvents();
+    for (const entry of events) {
+      if (!entry.match || !noteMatchesFileOpen(file.path, entry.match, tags)) continue;
+      if (!allowsFileOpen(file.path, entry.path, settings)) continue;
+      const key = runKey(entry.path, entry.event, undefined, file.path);
+      if (!this.fileOpen.claim(leaf, key)) continue;
+      void this.run(entry.path, entry.event, { origin: file.path, fileOpen: true });
+    }
   }
 
   async locate(workflow: string, event?: string): Promise<WorkflowTarget> {
@@ -240,7 +268,9 @@ export class WorkflowController {
     const key = runKey(path, eventId, options.params, options.opening?.path ?? options.origin);
     const scope = this.plugin.client.accountScope;
     let pending = this.manualRuns;
-    if (options.opening) {
+    if (options.fileOpen) {
+      pending = this.fileOpenRuns;
+    } else if (options.opening) {
       pending = this.automaticRuns.get(options.opening) ?? new PendingRuns<WorkflowSnapshot>();
       this.automaticRuns.set(options.opening, pending);
     }
@@ -297,6 +327,10 @@ export class WorkflowController {
       if (options.opening && (event.event !== "page-open"
         || !allowsPageOpen(options.opening, path, this.plugin.settings))) {
         throw new Error(t("wfe.pageOpenDenied"));
+      }
+      if (options.fileOpen && (event.event !== "file-open"
+        || !allowsFileOpen(options.origin ?? "", path, this.plugin.settings))) {
+        throw new Error(t("wfe.fileOpenDenied"));
       }
       execution.stack = [{ key: `${path}#${eventId}`, name: event.workflow ?? path }];
       const results = await this.runGraph(graph, eventId, options.params, execution);
@@ -361,7 +395,7 @@ export class WorkflowController {
           if (!this.plugin.settings.allowWriteActions) {
             throw new Error(t("wfe.writeDisabled", { tool: node.tool }));
           }
-          if (execution.opening || execution.startKind === "page-open") {
+          if (execution.opening || execution.startKind === "page-open" || execution.startKind === "file-open") {
             throw new Error(t("wfe.writeNoPageOpen", { tool: node.tool }));
           }
           if (execution.startKind !== "manual") {
@@ -392,7 +426,7 @@ export class WorkflowController {
       },
       templater: async (node, item, inputs) => {
         execution.assertScope();
-        assertExplicitTemplateRun(execution.opening);
+        assertExplicitTemplateRun(execution.opening, execution.startKind);
         return createNoteFromTemplate(this.plugin.app, this.plugin.settings, {
           template: node.template,
           folder: node.folder,

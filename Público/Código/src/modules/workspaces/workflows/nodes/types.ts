@@ -6,7 +6,7 @@ export type WorkflowInput =
   | { type: "text"; default?: string; options?: string[] }
   | { type: "number"; default?: number; min?: number; max?: number }
   | { type: "boolean"; default?: boolean };
-export type EventKind = "manual" | "page-open" | "custom";
+export type EventKind = "manual" | "page-open" | "file-open" | "custom";
 export type EventNode = NamedNode & {
   type: "event";
   event: EventKind;
@@ -17,6 +17,11 @@ export type EventNode = NamedNode & {
   vars?: Record<string, WorkflowInput>;
   /** Nombre global del evento custom. */
   name?: string;
+  /**
+   * Filtro de notas para `file-open`: prefijo de ruta, glob simple (`Carpeta/**`)
+   * o etiqueta (`tag:#nombre`). Obligatorio en file-open.
+   */
+  match?: string;
   /** El YAML venía de `type: start`; la tarjeta puede ofrecer migración. */
   legacyStart?: boolean;
 };

@@ -14,6 +14,11 @@ export const eventKinds: Record<EventKind, EventPresentation> = {
     get help() { return t("wf.event.pageOpenHelp"); },
     icon: "file-clock",
   },
+  "file-open": {
+    get title() { return t("wf.event.fileOpen"); },
+    get help() { return t("wf.event.fileOpenHelp"); },
+    icon: "file-input",
+  },
   custom: {
     get title() { return t("wf.event.custom"); },
     get help() { return t("wf.event.customHelp"); },

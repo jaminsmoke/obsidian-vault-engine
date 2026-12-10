@@ -49,6 +49,9 @@ test("cada opción del catálogo crea una tarjeta que el motor reconoce", () => 
   });
   expect(createNodeText("event", "abrir", undefined, undefined, "page-open"))
     .toContain("event: page-open");
+  const fileOpen = createNodeText("event", "al-abrir", undefined, undefined, "file-open");
+  expect(fileOpen).toContain("event: file-open");
+  expect(fileOpen).toContain('match: "Notas/**"');
 });
 
 test("añadir nodos evita IDs existentes incluso cuando el Canvas tiene borradores", () => {

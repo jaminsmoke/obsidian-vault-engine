@@ -5,7 +5,7 @@ import { parseWorkflowNode } from "../nodes/parse";
 import type { EventKind } from "../nodes/types";
 
 export type WorkflowTarget = { path: string; event: string; kind: EventKind };
-export type WorkflowEntry = WorkflowTarget & { workflow: string; name?: string };
+export type WorkflowEntry = WorkflowTarget & { workflow: string; name?: string; match?: string };
 
 export function extractWorkflowEntries(path: string, raw: string, parseYaml: (source: string) => unknown): WorkflowEntry[] {
   let nodes: unknown[];
@@ -25,7 +25,14 @@ export function extractWorkflowEntries(path: string, raw: string, parseYaml: (so
       if (!isRecord(config) || (config.type !== "event" && config.type !== "start")) continue;
       const node = parseWorkflowNode(config);
       if (node.type === "event" && node.workflow) {
-        entries.push({ workflow: node.workflow, event: node.id, path, kind: node.event, name: node.name });
+        entries.push({
+          workflow: node.workflow,
+          event: node.id,
+          path,
+          kind: node.event,
+          name: node.name,
+          match: node.match,
+        });
       }
     } catch {
       // Un nodo a medio editar no debe ocultar eventos válidos de otros archivos.

@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.35
+
+- **Evento file-open (P155).** Nodo de evento que corre al abrir una nota según `match` (ruta, glob o `tag:#`). Una vez por vista; sin escritura ni Templater automáticos.
+
 ## 0.8.34
 
 - **Plantillas al crear workflows (P152–P154).** Al añadir un `.workflow` se elige plantilla: en blanco, listado de lectura, condición con dos ramas o evento con salida.

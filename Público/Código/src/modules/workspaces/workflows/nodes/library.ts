@@ -82,6 +82,7 @@ export function createNodeText(
   if (type === "event") {
     body.push(`event: ${eventKind}`);
     if (eventKind === "custom") body.push(`name: ${id.toLowerCase()}`);
+    if (eventKind === "file-open") body.push('match: "Notas/**"');
   }
   if (type === "call") {
     if (!workflow) throw new Error(t("wf.chooseWorkflow"));

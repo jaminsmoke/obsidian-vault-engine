@@ -138,7 +138,7 @@ describe("parseWorkflowNode", () => {
     });
   });
 
-  test("parsea un evento manual, page-open y custom; rechaza otros", () => {
+  test("parsea un evento manual, page-open, file-open y custom; rechaza otros", () => {
     expect(parseWorkflowNode({ id: "e", type: "event", event: "manual" })).toMatchObject({
       type: "event",
       event: "manual",
@@ -149,6 +149,9 @@ describe("parseWorkflowNode", () => {
       event: "page-open",
     });
     expect(parseWorkflowNode({
+      id: "e", type: "event", event: "file-open", match: "Notas/**",
+    })).toMatchObject({ type: "event", event: "file-open", match: "Notas/**" });
+    expect(parseWorkflowNode({
       id: "e", type: "event", event: "custom", name: "revision-semanal",
     })).toMatchObject({ type: "event", event: "custom", name: "revision-semanal" });
     withLocale("es", () => {
@@ -157,6 +160,8 @@ describe("parseWorkflowNode", () => {
       );
       expect(() => parseWorkflowNode({ id: "e", type: "event", event: "custom" }))
         .toThrow("El evento custom e necesita un name válido.");
+      expect(() => parseWorkflowNode({ id: "e", type: "event", event: "file-open" }))
+        .toThrow("El evento file-open e necesita un match");
       expect(() => parseWorkflowNode({ id: "e", type: "event", event: "schedule" }))
         .toThrow("El evento «schedule» no está soportado en e.");
     });
