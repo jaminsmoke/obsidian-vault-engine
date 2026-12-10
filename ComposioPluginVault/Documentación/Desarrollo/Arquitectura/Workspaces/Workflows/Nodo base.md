@@ -56,7 +56,7 @@ En el editor integrado (`editor/scene.ts`) la cabecera es título + detalle + l�
 
 ![[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Imagenes/Nodo base - cabecera propuesta.svg]]
 
-Cuatro nodos conectados sobre la rejilla, todos con la misma cabecera: dos de Evento (`Actualizar`, `Al abrir la página`), uno de Llamada (`Listar repositorios`) y uno de Control (`¿Hay repositorios activos?`). La banda lleva el color de su familia (morado, cyan, naranja), el icono y el nombre en una línea, y debajo el subtítulo en cursiva atenuada (`Evento · Manual`, `Llamada · Herramienta`, `Control · Condición`) y el detalle real (`Entradas · dias`, `github · List repositories`, `elementos · es mayor que · 0`).
+Cuatro nodos conectados sobre la rejilla, todos con la misma cabecera: dos de Evento (`Actualizar`, `Al abrir la página`), uno de Llamada (`Listar repositorios`) y uno de Control (`¿Hay repositorios activos?`). La banda lleva el color de su familia — **rojo en Evento**, como los nodos de entrada de Unreal, cyan en Llamada y naranja en Control —, con iconos de tamaño uniforme centrados en la banda para que ninguno se salga de la cabecera. Encima va el icono y el nombre en una línea, y debajo el subtítulo en cursiva atenuada (`Evento · Manual`, `Llamada · Herramienta`, `Control · Condición`) y el detalle real (`Entradas · dias`, `github · List repositories`, `elementos · es mayor que · 0`).
 
 ## Cuerpo
 
