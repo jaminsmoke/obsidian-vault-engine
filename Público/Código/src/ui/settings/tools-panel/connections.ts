@@ -384,7 +384,7 @@ export async function connectToolkit(
     };
   } catch (error) {
     const message = errorMessage(error);
-    new Notice(t("common.composioNotice", { message }));
+    new Notice(t("common.pluginNotice", { message }));
     action.empty();
     action.createSpan({ text: message, cls: "ve-block-error" });
   }

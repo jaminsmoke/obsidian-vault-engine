@@ -55,7 +55,7 @@ class CreateFamilyModal extends Modal {
       this.close();
     } catch (error) {
       new Notice(
-        t("common.composioNotice", {
+        t("common.pluginNotice", {
           message: error instanceof Error ? error.message : String(error),
         }),
       );
@@ -129,7 +129,7 @@ class CreateWorkspaceModal extends Modal {
       this.close();
     } catch (error) {
       new Notice(
-        t("common.composioNotice", {
+        t("common.pluginNotice", {
           message: error instanceof Error ? error.message : String(error),
         }),
       );
@@ -217,7 +217,7 @@ class CreateNamedFileModal extends Modal {
       this.close();
     } catch (error) {
       new Notice(
-        t("common.composioNotice", {
+        t("common.pluginNotice", {
           message: error instanceof Error ? error.message : String(error),
         }),
       );

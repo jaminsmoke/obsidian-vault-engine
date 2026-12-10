@@ -72,7 +72,7 @@ export async function loadSettings(this: VaultEnginePlugin): Promise<void> {
   this.settings.projectApiKeySecretId = project.secretId;
   if (project.clearEncrypted) this.settings.projectApiKeyEncrypted = "";
   if (project.dirty) dirty = true;
-  if (project.warning) new Notice(t("common.composioNotice", { message: project.warning }));
+  if (project.warning) new Notice(t("common.pluginNotice", { message: project.warning }));
 
   // Org key retirada en 0.5.12; se limpia al cargar hasta 0.6 (por si data.json aún la trae).
   if (hasLegacyOrgKey(data) || hasLegacyOrgKey(this.settings)) {
@@ -132,7 +132,7 @@ export async function setProjectApiKey(this: VaultEnginePlugin, value: string): 
     // Respaldo legado mientras SecretStorage no está: no perder la clave.
     const encrypted = encryptSecret(trimmed);
     if (!encrypted) {
-      new Notice(t("common.composioNotice", { message: wrote.warning }));
+      new Notice(t("common.pluginNotice", { message: wrote.warning }));
       return false;
     }
     this.settings.projectApiKey = trimmed;

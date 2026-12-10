@@ -60,7 +60,7 @@ export class VaultEngineSettingTab extends PluginSettingTab {
     if (key === "workspacesEnabled") {
       const result = await applyWorkspacesEnabled(this.plugin, Boolean(value));
       if (!result.ok) {
-        new Notice(t("common.composioNotice", { message: result.error ?? "" }));
+        new Notice(t("common.pluginNotice", { message: result.error ?? "" }));
         this.update();
         return;
       }
@@ -74,7 +74,7 @@ export class VaultEngineSettingTab extends PluginSettingTab {
     const update = applyControlValue(this.plugin.settings, key, value);
 
     if (update.error) {
-      new Notice(t("common.composioNotice", { message: update.error }));
+      new Notice(t("common.pluginNotice", { message: update.error }));
       this.update();
       return;
     }

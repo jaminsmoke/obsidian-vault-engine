@@ -51,7 +51,7 @@ export function renderKeyRow(
           text: t("settings.keySavedAnyway", { message }),
         };
       }
-      new Notice(t("common.composioNotice", { message }));
+      new Notice(t("common.pluginNotice", { message }));
     }
     this.update();
   };
@@ -59,7 +59,7 @@ export function renderKeyRow(
   const bindLinkedSecret = async (id: string, value: string): Promise<void> => {
     const shape = checkKeyShape(value, "project");
     if (!shape.ok) {
-      new Notice(t("common.composioNotice", { message: shape.motivo ?? t("settings.keyInvalid") }));
+      new Notice(t("common.pluginNotice", { message: shape.motivo ?? t("settings.keyInvalid") }));
       return;
     }
     const previous = this.plugin.settings.projectApiKey;
@@ -79,7 +79,7 @@ export function renderKeyRow(
   const applyPlaintext = async (value: string): Promise<void> => {
     const shape = checkKeyShape(value, "project");
     if (!shape.ok) {
-      new Notice(t("common.composioNotice", { message: shape.motivo ?? t("settings.keyInvalid") }));
+      new Notice(t("common.pluginNotice", { message: shape.motivo ?? t("settings.keyInvalid") }));
       return;
     }
     const previous = this.plugin.settings.projectApiKey;
@@ -200,7 +200,7 @@ export function renderUserRow(this: VaultEngineSettingTab, setting: Setting): vo
             void this.commitUserId(captured);
           }).open();
         } catch (error) {
-          new Notice(t("common.composioNotice", { message: errorMessage(error) }));
+          new Notice(t("common.pluginNotice", { message: errorMessage(error) }));
         } finally {
           button.setDisabled(false);
         }

@@ -173,7 +173,7 @@ export async function executeAction(
       const message = executionErrorMessage(result);
       resultEl.setText(message);
       resultEl.addClass("ve-block-error");
-      new Notice(t("common.composioNotice", { message }));
+      new Notice(t("common.pluginNotice", { message }));
       return;
     }
     const pretty = JSON.stringify(result.data ?? result, null, 2);
@@ -195,7 +195,7 @@ export async function executeAction(
     const message = errorMessage(error);
     resultEl.setText(message);
     resultEl.addClass("ve-block-error");
-    new Notice(t("common.composioNotice", { message }));
+    new Notice(t("common.pluginNotice", { message }));
   } finally {
     button.disabled = false;
   }

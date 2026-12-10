@@ -63,7 +63,7 @@ export function registerPluginCommands(plugin: VaultEnginePlugin): void {
     name: t("cmd.refreshTools"),
     callback: () => {
       void plugin.refreshTools(true).catch((error) => {
-        new Notice(t("common.composioNotice", { message: errorMessage(error) }));
+        new Notice(t("common.pluginNotice", { message: errorMessage(error) }));
       });
     },
   });

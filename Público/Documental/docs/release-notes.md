@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.20
+
+- **Notices sin prefijo Composio (P143).** Los avisos de producto dejan el tono «Composio: …»; la clave pasa a `common.pluginNotice`. Queda Composio solo en textos de Connect / API.
+
 ## 0.8.19
 
 - **Limpieza de código muerto (P142).** Se retira CSS del panel lateral antiguo y el alias `activateView`; `detachLegacyToolLeaves` se documenta y se conserva para workspaces viejos.

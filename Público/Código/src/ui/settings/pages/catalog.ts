@@ -55,7 +55,7 @@ export function buildCatalogSettingsPage(
                       await tab.plugin.refreshTools(true);
                       tab.update();
                     } catch (error) {
-                      new Notice(t("common.composioNotice", { message: errorMessage(error) }));
+                      new Notice(t("common.pluginNotice", { message: errorMessage(error) }));
                       button.setDisabled(false);
                     }
                   }),

@@ -169,7 +169,7 @@ function paintAccountRow(
         await tab.plugin.startToolkitConnection(account.toolkit);
         new Notice(t("settings.reconnectOpened", { toolkit: account.toolkit }));
       } catch (error) {
-        new Notice(t("common.composioNotice", { message: errorMessage(error) }));
+        new Notice(t("common.pluginNotice", { message: errorMessage(error) }));
       } finally {
         reconnect.removeAttribute("disabled");
       }
