@@ -2,12 +2,12 @@ import { Modal, Notice, Setting } from "obsidian";
 import { t } from "../../../core/i18n";
 import { syncProjectVaultIcons } from "../../../integrations/obsidian/iconic";
 import type VaultEnginePlugin from "../../../main";
-import { PROJECT_VAULT_PROTOCOL_NAME } from "../paths";
+import { PROJECT_VAULT_PROTOCOL_NAME } from "../model/paths";
 import {
   isEligibleForProjectVaultInit,
   projectVaultIdFromName,
-} from "../init-eligibility";
-import { scaffoldEmptyProjectVault } from "../scaffold";
+} from "../scaffold/init-eligibility";
+import { scaffoldEmptyProjectVault } from "../scaffold/scaffold";
 import { applyProjectVaultHygiene } from "./hygiene";
 import { discoverProjectVaultFromAppAsync } from "./obsidian";
 import { refreshProjectVaultExplorer } from "./explorer-refresh";

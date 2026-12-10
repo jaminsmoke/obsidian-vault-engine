@@ -9,7 +9,7 @@ export type {
   SubVaultRef,
   VaultType,
   VaultZone,
-} from "./types";
+} from "./model/types";
 
 export {
   ALL_VAULT_TYPES,
@@ -23,7 +23,7 @@ export {
   isUnderPublicZone,
   subvaultFolder,
   subvaultProtocolPath,
-} from "./paths";
+} from "./model/paths";
 
 export {
   canUseLogicalWorkflows,
@@ -46,22 +46,26 @@ export {
 export { detectGitPresence } from "./git/presence";
 export type { PathExists, ReadText } from "./git/presence";
 
-export { isZoneVisible, publicPublication } from "./visibility";
-export { validateContainment } from "./containment";
-export type { ContainmentIssue } from "./containment";
-export { canLogicalActOn, publicAccessFromProtocol } from "./permissions";
-export type { LogicalActor, VaultTarget } from "./permissions";
+export { isZoneVisible, publicPublication } from "./model/visibility";
+export { validateContainment } from "./model/containment";
+export type { ContainmentIssue } from "./model/containment";
+export { canLogicalActOn, publicAccessFromProtocol } from "./model/permissions";
+export type { LogicalActor, VaultTarget } from "./model/permissions";
 
 export { discoverProjectVault } from "./discover";
 export type { DiscoverOptions } from "./discover";
 
-export { planEmptyProjectVault } from "./scaffold-plan";
-export type { ScaffoldFile, ScaffoldPlan, ScaffoldProjectOptions } from "./scaffold-plan";
-export { scaffoldEmptyProjectVault } from "./scaffold";
+export { planEmptyProjectVault } from "./scaffold/scaffold-plan";
+export type {
+  ScaffoldFile,
+  ScaffoldPlan,
+  ScaffoldProjectOptions,
+} from "./scaffold/scaffold-plan";
+export { scaffoldEmptyProjectVault } from "./scaffold/scaffold";
 export {
   defaultProjectVaultGitignore,
   privateZoneGitignoreBlock,
-} from "./gitignore-template";
+} from "./scaffold/gitignore-template";
 
 export { discoverProjectVaultFromAppAsync } from "./host/obsidian";
 export { applyProjectVaultHygiene } from "./host/hygiene";
@@ -81,7 +85,7 @@ export {
 export {
   isEligibleForProjectVaultInit,
   projectVaultIdFromName,
-} from "./init-eligibility";
+} from "./scaffold/init-eligibility";
 
 export {
   classifyVaultFolder,
@@ -97,8 +101,8 @@ export {
   vaultTreeRoleLabel,
   visibleZoneFolders,
   zoneOfFolder,
-} from "./tree";
-export type { VaultTrackLabel, VaultTreeRole } from "./tree";
+} from "./model/tree";
+export type { VaultTrackLabel, VaultTreeRole } from "./model/tree";
 
 export {
   allowsPublicAccessRule,
@@ -106,12 +110,12 @@ export {
   optionalLayersForTarget,
   protocolFactsFor,
   resolveOptionalRules,
-} from "./rules";
+} from "./protocol/rules";
 export type {
   ProtocolFact,
   ResolvedOptionalRules,
   RuleLayer,
-} from "./rules";
+} from "./protocol/rules";
 export {
   PROJECT_VAULT_IGNORE_FILTERS,
   SHOW_UNSUPPORTED_FILES_CONFIG_KEY,
@@ -119,4 +123,4 @@ export {
   mergeIgnoreFilters,
   needsShowUnsupportedFiles,
   pruneIgnoredUnresolvedLinks,
-} from "./hygiene";
+} from "./hygiene/hygiene";

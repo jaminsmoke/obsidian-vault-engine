@@ -1,5 +1,5 @@
 import { normalizePath, type App } from "obsidian";
-import { ensureFolderTree } from "../../core/runtime/vault-path";
+import { ensureFolderTree } from "../../../core/runtime/vault-path";
 import {
   planEmptyProjectVault,
   type ScaffoldPlan,

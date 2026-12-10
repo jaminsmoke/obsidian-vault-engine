@@ -7,10 +7,10 @@ import {
   PROJECT_VAULT_PROTOCOL_NAME,
   subvaultFolder,
   subvaultProtocolPath,
-} from "./paths";
+} from "./model/paths";
 import { parseProjectVaultProtocol, parseSubVaultProtocol } from "./protocol/format";
-import type { ProjectVaultSnapshot, SubVaultRef } from "./types";
-import { isZoneVisible, publicPublication } from "./visibility";
+import type { ProjectVaultSnapshot, SubVaultRef } from "./model/types";
+import { isZoneVisible, publicPublication } from "./model/visibility";
 
 export type DiscoverOptions = {
   /** Raíz del Project Vault (ruta vault Obsidian; "" = raíz). */

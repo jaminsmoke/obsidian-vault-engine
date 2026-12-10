@@ -1,5 +1,5 @@
-import { posix } from "../../core/data/paths/posix";
-import { t } from "../../core/i18n";
+import { posix } from "../../../core/data/paths/posix";
+import { t } from "../../../core/i18n";
 import { isUnderPrivateZone, isUnderPublicZone } from "./paths";
 import type {
   GitPresence,

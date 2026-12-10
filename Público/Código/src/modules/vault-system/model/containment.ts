@@ -1,4 +1,4 @@
-import { t } from "../../core/i18n";
+import { t } from "../../../core/i18n";
 import { isUnderPrivateZone, isUnderPublicZone } from "./paths";
 import type { ProjectVaultProtocol, SubVaultRef } from "./types";
 

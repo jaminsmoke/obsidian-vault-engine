@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { canLogicalActOn, publicAccessFromProtocol } from "./permissions";
-import { defaultSubVaultProtocol } from "./protocol/format";
+import { defaultSubVaultProtocol } from "../protocol/format";
 
 describe("canLogicalActOn", () => {
   test("public logical only touches public", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { PROJECT_VAULT_PROTOCOL_NAME, SUBVAULT_PROTOCOL_NAME } from "./paths";
+import { PROJECT_VAULT_PROTOCOL_NAME, SUBVAULT_PROTOCOL_NAME } from "../model/paths";
 import { planEmptyProjectVault } from "./scaffold-plan";
 
 describe("planEmptyProjectVault", () => {

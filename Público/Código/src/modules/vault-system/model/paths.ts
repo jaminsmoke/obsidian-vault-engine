@@ -1,4 +1,4 @@
-import { posix } from "../../core/data/paths/posix";
+import { posix } from "../../../core/data/paths/posix";
 import type { VaultType, VaultZone } from "./types";
 
 /** Protocolo del Project Vault en la raíz. */

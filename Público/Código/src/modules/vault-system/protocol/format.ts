@@ -5,8 +5,8 @@ import {
   SUBVAULT_PROTOCOL_NAME,
   VAULT_SYSTEM_FORMAT_VERSION,
   ZONE_FOLDER,
-} from "../paths";
-import { parseOptionalVaultRules } from "../rules";
+} from "../model/paths";
+import { parseOptionalVaultRules } from "./rules";
 import type {
   OptionalVaultRules,
   ProjectVaultProtocol,
@@ -14,7 +14,7 @@ import type {
   SubVaultProtocol,
   VaultType,
   VaultZone,
-} from "../types";
+} from "../model/types";
 
 const VAULT_TYPES = new Set<VaultType>(["documental", "codigo", "logica"]);
 const VAULT_ZONES = new Set<VaultZone>(["private", "public"]);

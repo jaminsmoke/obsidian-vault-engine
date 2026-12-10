@@ -6,8 +6,8 @@ import {
   subvaultTypeDisplay,
   vaultTrackLabelForNode,
   vaultTreeRoleDisplay,
-} from "../tree";
-import type { VaultZone } from "../types";
+} from "../model/tree";
+import type { VaultZone } from "../model/types";
 import type { ControlPanelTarget } from "./control-panel";
 import {
   clearVaultTags,

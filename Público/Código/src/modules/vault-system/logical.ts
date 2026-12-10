@@ -1,6 +1,6 @@
 import { posix } from "../../core/data/paths/posix";
-import { subvaultFolder } from "./paths";
-import type { VaultZone } from "./types";
+import { subvaultFolder } from "./model/paths";
+import type { VaultZone } from "./model/types";
 
 /** Raíces de subbóveda Lógica (pública y privada). */
 export function logicalRoots(): readonly string[] {

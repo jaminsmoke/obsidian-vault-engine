@@ -1,8 +1,8 @@
 import { setIcon } from "obsidian";
 import { t } from "../../../core/i18n";
 import type VaultEnginePlugin from "../../../main";
-import type { VaultTrackLabel, VaultTreeRole } from "../tree";
-import { vaultTrackDisplay } from "../tree";
+import type { VaultTrackLabel, VaultTreeRole } from "../model/tree";
+import { vaultTrackDisplay } from "../model/tree";
 import {
   openVaultControlPanel,
   type ControlPanelTarget,

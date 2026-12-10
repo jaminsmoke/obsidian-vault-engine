@@ -7,7 +7,7 @@ import {
   isUnderLogical,
   logicalRoot,
 } from "../../vault-system/logical";
-import type { VaultZone } from "../../vault-system/types";
+import type { VaultZone } from "../../vault-system/model/types";
 import {
   WORKPAGE_FORMAT_VERSION,
   serializeWorkpageDocument,

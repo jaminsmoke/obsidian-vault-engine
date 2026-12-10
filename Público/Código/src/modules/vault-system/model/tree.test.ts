@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { withLocale } from "../../core/i18n";
+import { withLocale } from "../../../core/i18n";
 import {
   classifyVaultFolder,
   findSubvault,

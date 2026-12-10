@@ -1,12 +1,12 @@
-import type { MessageKey } from "../../core/i18n/en";
-import type { VaultTreeRole } from "./tree";
+import type { MessageKey } from "../../../core/i18n/en";
+import type { VaultTreeRole } from "../model/tree";
 import type {
   OptionalVaultRules,
   ProjectVaultSnapshot,
   PublicAccess,
   VaultType,
   VaultZone,
-} from "./types";
+} from "../model/types";
 
 /** Hecho de protocolo fijo (solo lectura en el panel). */
 export type ProtocolFact = {

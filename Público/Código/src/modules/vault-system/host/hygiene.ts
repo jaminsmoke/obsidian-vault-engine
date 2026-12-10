@@ -6,7 +6,7 @@ import {
   pruneIgnoredUnresolvedLinks,
   PROJECT_VAULT_IGNORE_FILTERS,
   SHOW_UNSUPPORTED_FILES_CONFIG_KEY,
-} from "../hygiene";
+} from "../hygiene/hygiene";
 
 type VaultConfigApi = {
   getConfig?: (key: string) => unknown;

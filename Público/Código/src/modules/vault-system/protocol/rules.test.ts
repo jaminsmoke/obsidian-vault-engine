@@ -6,8 +6,8 @@ import {
   protocolFactsFor,
   resolveOptionalRules,
 } from "./rules";
-import { vaultTrackLabelForNode } from "./tree";
-import type { ProjectVaultSnapshot } from "./types";
+import { vaultTrackLabelForNode } from "../model/tree";
+import type { ProjectVaultSnapshot } from "../model/types";
 
 function snapshot(): ProjectVaultSnapshot {
   return {

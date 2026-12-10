@@ -1,5 +1,5 @@
 import { setIcon } from "obsidian";
-import type { ProjectVaultSnapshot } from "../types";
+import type { ProjectVaultSnapshot } from "../model/types";
 import {
   BOUND_ATTR,
   CONTROL_CLASS,

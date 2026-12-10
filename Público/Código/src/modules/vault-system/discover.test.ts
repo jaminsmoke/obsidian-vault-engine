@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { discoverProjectVault } from "./discover";
-import { planEmptyProjectVault } from "./scaffold-plan";
+import { planEmptyProjectVault } from "./scaffold/scaffold-plan";
 
 describe("discoverProjectVault", () => {
   test("returns null without project-vault.json", () => {

@@ -1,4 +1,4 @@
-import { ZONE_FOLDER } from "./paths";
+import { ZONE_FOLDER } from "../model/paths";
 
 /**
  * Bloque canónico: la zona privada nunca se publica al remoto.

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { validateContainment } from "./containment";
-import { defaultProjectVaultProtocol, defaultSubVaultProtocol } from "./protocol/format";
+import { defaultProjectVaultProtocol, defaultSubVaultProtocol } from "../protocol/format";
 
 describe("validateContainment", () => {
   const project = defaultProjectVaultProtocol("demo", "Demo");

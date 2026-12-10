@@ -5,14 +5,14 @@ import {
   TYPE_FOLDER,
   subvaultFolder,
   subvaultProtocolPath,
-} from "./paths";
+} from "../model/paths";
 import { defaultProjectVaultGitignore } from "./gitignore-template";
 import {
   defaultProjectVaultProtocol,
   defaultSubVaultProtocol,
   serializeProjectVaultProtocol,
   serializeSubVaultProtocol,
-} from "./protocol/format";
+} from "../protocol/format";
 export type ScaffoldFile = {
   path: string;
   content: string;

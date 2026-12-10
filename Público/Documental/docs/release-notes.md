@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.37
+
+- **Layout de carpetas Vault System (P156–P157).** El módulo queda en `model/`, `protocol/`, `scaffold/` e `hygiene/` (más `host/` y `git/`); un solo barrel público, sin cambiar comportamiento.
+
 ## 0.8.36
 
 - **Lógica plana sin Workspaces.** Los workflows y work pages viven bajo `Público/Lógica` y `Privado/Lógica` (sin `workspace.json` ni módulo Workspaces). Runtime en `modules/workflows` y `modules/workpages`; creación e índice en Vault System.

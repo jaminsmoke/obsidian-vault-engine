@@ -2,19 +2,19 @@ import { Modal, Notice, Setting } from "obsidian";
 import { t } from "../../../core/i18n";
 import { syncProjectVaultIcons } from "../../../integrations/obsidian/iconic";
 import type VaultEnginePlugin from "../../../main";
-import { PROJECT_VAULT_PROTOCOL_NAME, SUBVAULT_PROTOCOL_NAME } from "../paths";
+import { PROJECT_VAULT_PROTOCOL_NAME, SUBVAULT_PROTOCOL_NAME } from "../model/paths";
 import {
   allowsPublicAccessRule,
   optionalLayersForTarget,
   protocolFactsFor,
   resolveOptionalRules,
-} from "../rules";
+} from "../protocol/rules";
 import {
   serializeProjectVaultProtocol,
   serializeSubVaultProtocol,
 } from "../protocol/format";
-import { findSubvault } from "../tree";
-import type { PublicAccess, VaultZone } from "../types";
+import { findSubvault } from "../model/tree";
+import type { PublicAccess, VaultZone } from "../model/types";
 import { discoverProjectVaultFromAppAsync } from "./obsidian";
 import { refreshProjectVaultExplorer } from "./explorer-refresh";
 import { applyProjectVaultHygiene } from "./hygiene";

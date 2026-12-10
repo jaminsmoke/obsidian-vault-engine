@@ -1,4 +1,4 @@
-import type { GitPresence } from "../types";
+import type { GitPresence } from "../model/types";
 
 export type PathExists = (relativePath: string) => boolean;
 export type ReadText = (relativePath: string) => string | undefined;

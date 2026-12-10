@@ -1,13 +1,13 @@
 import type { App } from "obsidian";
-import { validateContainment } from "../containment";
+import { validateContainment } from "../model/containment";
 import { discoverProjectVault } from "../discover";
 import {
   ALL_VAULT_TYPES,
   ALL_VAULT_ZONES,
   PROJECT_VAULT_PROTOCOL_NAME,
   subvaultProtocolPath,
-} from "../paths";
-import type { ProjectVaultSnapshot } from "../types";
+} from "../model/paths";
+import type { ProjectVaultSnapshot } from "../model/types";
 
 function protocolCandidates(): string[] {
   const paths = [PROJECT_VAULT_PROTOCOL_NAME, ".git", ".git/HEAD", ".git/config"];
