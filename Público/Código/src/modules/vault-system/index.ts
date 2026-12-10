@@ -57,8 +57,10 @@ export {
 export { discoverProjectVaultFromAppAsync } from "./host/obsidian";
 export { applyProjectVaultHygiene } from "./host/hygiene";
 export {
+  isExplorerPaintLocked,
   refreshProjectVaultExplorer,
   registerProjectVaultExplorer,
+  withExplorerPaintLock,
 } from "./host/explorer";
 export { openVaultControlPanel } from "./host/control-panel";
 export type { ControlPanelTarget } from "./host/control-panel";

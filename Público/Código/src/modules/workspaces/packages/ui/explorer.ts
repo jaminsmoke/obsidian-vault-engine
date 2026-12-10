@@ -13,6 +13,7 @@ import {
   type WorkspaceTreeRole,
 } from "../../families/format";
 import { workspaceCheck } from "../manifest/package";
+import { isExplorerPaintLocked } from "../../../vault-system/host/explorer-paint-lock";
 
 const TAG_CLASS = "composio-nav-folder-tag";
 const ADD_CLASS = "composio-nav-folder-add";
@@ -113,8 +114,20 @@ export function registerWorkspaceExplorer(plugin: Plugin): void {
   let scheduled = 0;
   const schedule = (): void => {
     if (scheduled) return;
+    // Si el Project Vault está pintando, reintentar tras el enfriamiento.
+    if (isExplorerPaintLocked()) {
+      scheduled = window.setTimeout(() => {
+        scheduled = 0;
+        schedule();
+      }, 120);
+      return;
+    }
     scheduled = window.setTimeout(() => {
       scheduled = 0;
+      if (isExplorerPaintLocked()) {
+        schedule();
+        return;
+      }
       paintExplorer(composio);
     }, 50);
   };
@@ -129,7 +142,10 @@ export function registerWorkspaceExplorer(plugin: Plugin): void {
     });
     for (const doc of docs) {
       for (const root of Array.from(doc.querySelectorAll(".nav-files-container"))) {
-        const observer = new MutationObserver(schedule);
+        const observer = new MutationObserver(() => {
+          if (isExplorerPaintLocked()) return;
+          schedule();
+        });
         observer.observe(root, { childList: true, subtree: true });
         observers.push(observer);
       }

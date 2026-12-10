@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.14
+
+- **Árbol Project Vault estable (P137).** Se corta el bucle MutationObserver ↔ reparent al colapsar/expandir; candado de paint, filtro de mutaciones propias y un solo handler de colapso en el root sintético.
+
 ## 0.8.13
 
 - **Inicializar Project Vault (P136).** En carpeta vacía (o casi) se ofrece crear un Project Vault; también hay comando «Inicializar Project Vault». Incluye scaffold con `.gitignore` que deja Privado fuera del remoto.

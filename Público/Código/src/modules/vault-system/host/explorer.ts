@@ -18,6 +18,10 @@ import {
   type ControlPanelTarget,
 } from "./control-panel";
 import { bindProjectVaultExplorerRefresh } from "./explorer-refresh";
+import {
+  isExplorerPaintLocked,
+  withExplorerPaintLock,
+} from "./explorer-paint-lock";
 
 /** Clase propia: no reutilizar composio-nav-folder-tag (Workspaces la borra). */
 const TAG_CLASS = "composio-nav-vault-tag";
@@ -166,13 +170,8 @@ function setProjectCollapsed(folder: HTMLElement, collapsed: boolean): void {
 function bindProjectToggle(folder: HTMLElement, title: HTMLElement): void {
   if (title.getAttribute(BOUND_ATTR) === "1") return;
   title.setAttribute(BOUND_ATTR, "1");
-  const toggle = (event: Event): void => {
-    event.preventDefault();
-    event.stopPropagation();
-    setProjectCollapsed(folder, !folder.classList.contains("is-collapsed"));
-  };
-  const collapse = title.querySelector(":scope > .collapse-icon");
-  if (collapse && isHtmlElement(collapse)) collapse.addEventListener("click", toggle);
+  // Un solo listener en el title: el icono de colapso está dentro y no hace
+  // falta un segundo handler (evita toggles dobles).
   title.addEventListener("click", (event) => {
     const target = event.target;
     if (
@@ -181,7 +180,9 @@ function bindProjectToggle(folder: HTMLElement, title: HTMLElement): void {
     ) {
       return;
     }
-    toggle(event);
+    event.preventDefault();
+    event.stopPropagation();
+    setProjectCollapsed(folder, !folder.classList.contains("is-collapsed"));
   });
 }
 
@@ -240,9 +241,8 @@ function ensureSyntheticRoot(
 }
 
 /**
- * Encapsula bajo el Project Vault todo el primer nivel del vault
- * (zonas + scripts + ficheros de raíz). Deja fuera el root sintético
- * y espaciadores vacíos de Obsidian/Iconic.
+ * Encapsula bajo el Project Vault todo el primer nivel del vault.
+ * Idempotente: no mueve nodos que ya están en el bucket.
  */
 function wrapProjectMembers(
   rootChildren: HTMLElement,
@@ -251,17 +251,12 @@ function wrapProjectMembers(
   const bucket = synthetic.querySelector(":scope > .nav-folder-children");
   if (!bucket || !isHtmlElement(bucket)) return;
 
-  const toWrap: HTMLElement[] = [];
   for (const child of Array.from(rootChildren.children)) {
     if (!isHtmlElement(child) || child === synthetic) continue;
     if (!isExplorerTreeItem(child)) continue;
     if (child.classList.contains(ROOT_CLASS)) continue;
-    toWrap.push(child);
-  }
-
-  for (const el of toWrap) {
-    el.classList.add(MEMBER_CLASS);
-    if (el.parentElement !== bucket) bucket.appendChild(el);
+    child.classList.add(MEMBER_CLASS);
+    if (child.parentElement !== bucket) bucket.appendChild(child);
   }
 
   for (const child of Array.from(bucket.children)) {
@@ -275,6 +270,36 @@ function clearMemberMarks(rootChildren: HTMLElement): void {
     if (!isHtmlElement(member)) continue;
     member.classList.remove(MEMBER_CLASS);
   }
+}
+
+/** True si el nodo es ruido nuestro (tags/botones) o del + de Workspaces. */
+function isOwnPaintNode(node: Node): boolean {
+  if (!(node instanceof Element)) return false;
+  const el = node as HTMLElement;
+  return (
+    el.classList.contains(TAG_CLASS) ||
+    el.classList.contains(ROLE_TAG_CLASS) ||
+    el.classList.contains(TRACK_CLASS) ||
+    el.classList.contains(CONTROL_CLASS) ||
+    el.classList.contains("composio-nav-folder-tag") ||
+    el.classList.contains("composio-nav-folder-add")
+  );
+}
+
+/** Solo repintar si hay cambios estructurales reales del file explorer. */
+function mutationNeedsRepaint(records: MutationRecord[]): boolean {
+  for (const record of records) {
+    if (record.type !== "childList") continue;
+    for (const node of Array.from(record.addedNodes)) {
+      if (isOwnPaintNode(node)) continue;
+      if (node instanceof Element) return true;
+    }
+    for (const node of Array.from(record.removedNodes)) {
+      if (isOwnPaintNode(node)) continue;
+      if (node instanceof Element) return true;
+    }
+  }
+  return false;
 }
 
 function paintExplorer(composio: ComposioToolsPlugin): void {
@@ -307,7 +332,6 @@ function paintExplorer(composio: ComposioToolsPlugin): void {
       }
 
       const synthetic = ensureSyntheticRoot(rootChildren, snapshot);
-      // Root siempre el primero entre los ítems del vault.
       if (rootChildren.firstElementChild !== synthetic) {
         rootChildren.insertBefore(synthetic, rootChildren.firstChild);
       }
@@ -367,25 +391,21 @@ function paintExplorer(composio: ComposioToolsPlugin): void {
   }
 }
 
-let painting = false;
-
 export { refreshProjectVaultExplorer } from "./explorer-refresh";
+export { isExplorerPaintLocked, withExplorerPaintLock } from "./explorer-paint-lock";
 
 /** Pinta root sintético + etiquetas de zona/subbóveda/trackeo en el file explorer. */
 export function registerProjectVaultExplorer(plugin: Plugin): void {
   const composio = plugin as ComposioToolsPlugin;
   let scheduled = 0;
   const schedule = (): void => {
-    if (scheduled) return;
+    if (scheduled || isExplorerPaintLocked()) return;
     scheduled = window.setTimeout(() => {
       scheduled = 0;
-      if (painting) return;
-      painting = true;
-      try {
+      if (isExplorerPaintLocked()) return;
+      withExplorerPaintLock(() => {
         paintExplorer(composio);
-      } finally {
-        painting = false;
-      }
+      });
     }, 50);
   };
   const unbindRefresh = bindProjectVaultExplorerRefresh(schedule);
@@ -399,8 +419,9 @@ export function registerProjectVaultExplorer(plugin: Plugin): void {
     });
     for (const doc of docs) {
       for (const root of Array.from(doc.querySelectorAll(".nav-files-container"))) {
-        const observer = new MutationObserver(() => {
-          if (painting) return;
+        const observer = new MutationObserver((records) => {
+          if (isExplorerPaintLocked()) return;
+          if (!mutationNeedsRepaint(records)) return;
           schedule();
         });
         observer.observe(root, { childList: true, subtree: true });
@@ -413,7 +434,6 @@ export function registerProjectVaultExplorer(plugin: Plugin): void {
     if (scheduled) window.clearTimeout(scheduled);
     for (const observer of observers) observer.disconnect();
     unbindRefresh();
-    // Restaurar árbol nativo al descargar el plugin.
     const docs = new Set<Document>([plugin.app.workspace.containerEl.ownerDocument]);
     plugin.app.workspace.iterateAllLeaves((leaf) => {
       docs.add(leaf.view.containerEl.ownerDocument);
