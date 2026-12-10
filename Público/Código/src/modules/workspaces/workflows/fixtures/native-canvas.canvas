@@ -1,0 +1,14 @@
+{
+	"nodes": [
+		{
+			"id": "nota",
+			"type": "text",
+			"text": "Canvas nativo de prueba (sin composioWorkflowVersion).",
+			"x": 0,
+			"y": 0,
+			"width": 320,
+			"height": 120
+		}
+	],
+	"edges": []
+}
