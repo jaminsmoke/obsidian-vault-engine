@@ -521,7 +521,7 @@ export default class VaultEnginePlugin extends Plugin {
       setting?: {
         open(): void;
         openTabById(id: string): void;
-        openPagePath?: (path: string[]) => void;
+        openPagePath?: (tabId: string, path: string[]) => void;
         getNavigableSettingItems?: () => HTMLElement[];
       };
     }).setting;
@@ -568,7 +568,7 @@ export default class VaultEnginePlugin extends Plugin {
 
     window.setTimeout(() => {
       try {
-        setting.openPagePath?.(path);
+        setting.openPagePath?.(this.manifest.id, path);
       } catch {
         /* API interna variable entre builds */
       }

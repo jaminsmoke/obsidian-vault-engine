@@ -97,11 +97,36 @@ Esto es la parte avanzada del manual: empieza por
 
 ![Ajustes de Composio](../images/getting-started/ajustes.png)
 
+## Ajustes del plugin
+
+Ajustes → Vault Engine Tools se organiza por páginas:
+
+- **General**: idioma del plugin y subpágina **Bóvedas**. Ahí ves el Project
+  Vault (raíz, git y publicación), las zonas **Privada** y **Pública** con su
+  número de subbóvedas, cada subbóveda con tipo y acceso público, y los avisos
+  de contención. Cada nodo tiene **Abrir panel**; también puedes organizar
+  documentos o inicializar el proyecto. Si la bóveda aún no es un Project
+  Vault, la página ofrece crearlo.
+- **Estado**: resumen de conexión y semáforo de seguridad.
+- **Conexión**: Project API key, User ID y cuentas conectadas.
+- **Catálogo**: toolkits permitidos, política de escritura, cachés y tools.
+- **Seguridad**: modo seguro, carpetas de confianza y hosts de imagen.
+- **Integraciones**: se divide en tres subpáginas:
+  - **Composio**: resumen de la clave y el User ID, con accesos a Conexión,
+    Catálogo y Herramientas.
+  - **Plugins de Obsidian**: instalación asistida, plugins recomendados y
+    revisión de integraciones.
+  - **Obsidian**: inspector al abrir un workflow y enlace a los ajustes de
+    Obsidian.
+- **Avanzado**: URL base de la API.
+- **Herramientas**: panel de conexiones y catálogo de apps.
+
 ## Integraciones opcionales
 
 Tres plugins de Obsidian amplían Composio. Son opcionales y nunca se
-instalan sin tu permiso: en Ajustes → Integraciones ves su estado y decides
-qué permites (comando *Revisar integraciones opcionales*).
+instalan sin tu permiso: en Ajustes → Integraciones → **Plugins de Obsidian**
+ves su estado y decides qué permites (comando *Revisar integraciones
+opcionales*).
 
 - **Editing Toolbar** (arriba): añade el menú Composio a la barra de
   edición. Sin él, los comandos de inserción siguen en la paleta.
@@ -113,10 +138,12 @@ qué permites (comando *Revisar integraciones opcionales*).
   usando los datos que obtiene. Solo crea notas nuevas; no añade texto a
   notas existentes ni sobrescribe ninguna.
 
-Si activas la **instalación automática (experimental)**, el plugin puede
-instalar y habilitar los plugins que marques; usa una interfaz interna de
-Obsidian que puede cambiar entre versiones. Desactívala para hacerlo a mano
-desde el catálogo de la comunidad.
+Si activas la **instalación automática (experimental)**, el plugin consulta
+las versiones y te enseña la lista exacta (nombre, repositorio y versión)
+antes de descargar nada; al aceptar los instala y habilita, y si algo falla te
+dice qué plugin y por qué. Usa una interfaz interna de Obsidian que puede
+cambiar entre versiones. Desactívala para hacerlo a mano desde el catálogo de
+la comunidad.
 
 Un ejemplo breve con Dataview: un desplegable cuyos valores salen de tus
 notas en vez de escribirlos a mano.

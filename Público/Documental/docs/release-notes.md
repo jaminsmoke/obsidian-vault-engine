@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.66
+
+- **Bóvedas lee el estado al abrirse (P186).** La subpágina ya no se queda en «no es un Project Vault» si el plugin aún no había descubierto la bóveda; además, las rutas anidadas de `openSettingsSection` navegan de verdad.
+
 ## 0.8.65
 
 - **Ajustes reorganizados (P186).** General gana la subpágina **Bóvedas** (proyecto, zonas, subbóvedas y avisos). Integraciones se divide en **Composio**, **Plugins de Obsidian** y **Obsidian**; el inspector de workflows sale de Avanzado.

@@ -178,7 +178,7 @@ derecho, sin abrir ventana nueva ni quitarte el foco. El panel sigue tu selecci�
 el lienzo cambia a ese nodo, y al pulsarlo en la lista se marca la tarjeta.
 Sin nodo elegido muestra la lista y el estado del workflow. Al pasar a una
 nota, la pestaña se pospone o se cierra; el ajuste **Abrir el inspector con
-el workflow** (Ajustes → Vista) lo desactiva, y si cierras la pestaña no
+el workflow** (Ajustes → Integraciones → Obsidian) lo desactiva, y si cierras la pestaña no
 vuelve sola para ese workflow hasta que abras otro. También se abre con el
 comando **Inspeccionar el workflow activo**.
 
