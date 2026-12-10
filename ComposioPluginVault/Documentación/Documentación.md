@@ -19,7 +19,7 @@ tags:
 ## Proyecto
 
 - [[Desarrollo]] — estructura del código, API y bóvedas.
-- [[Documentación/Desarrollo/Arquitectura/Arquitectura|Arquitectura]] — capas, dependencias y política de tests.
+- [[Documentación/Desarrollo/Arquitectura/Arquitectura|Arquitectura]] — capas, dependencias y política de tests. Nota local: `Desarrollo/Backlog/` y `Desarrollo/Arquitectura/` ya no se versionan (quedan en disco); un clon nuevo no los trae.
 - [[Seguridad]] — stub → [`docs/security.md`](https://github.com/jaminsmoke/obsidian-composio-tools/blob/main/docs/security.md).
 - [[Agents]] — CLI primero y MCP como alternativa.
 

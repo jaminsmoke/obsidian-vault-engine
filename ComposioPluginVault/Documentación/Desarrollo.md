@@ -135,7 +135,7 @@ El plugin está instalado en las dos. La key cifrada se copió con la bóveda; f
 - [[Documentación/Desarrollo/Arquitectura/Arquitectura|Arquitectura]] — capas, dependencias y decisiones estructurales.
 - [[Documentación/Desarrollo/Arquitectura/Tests/Tests|Tests]] — política SourceSide + SourceMirror, fixtures y herramientas.
 - [[Documentación/Desarrollo/Arquitectura/Tests/Cobertura actual|Cobertura actual]] — mapa de tests y módulos sin test hermano.
-- [[Documentación/Desarrollo/Backlog/Backlog.base|Backlog]] — tablero único de trabajo. Cada ítem tiene una nota en `Backlog/Fichas/`; al mover la tarjeta se actualiza su estado.
+- [[Documentación/Desarrollo/Backlog/Backlog.base|Backlog]] — tablero único de trabajo. Cada ítem tiene una nota en `Backlog/Fichas/`; al mover la tarjeta se actualiza su estado. (Local: `Backlog/` y `Arquitectura/` no se versionan; un clon nuevo arranca sin ellas.)
 - `Documentación/Desarrollo/Marcos/` — tipos de marco (alias histórico: Bloques), variables y revisión.
 - `Documentación/Desarrollo/Conexiones/` — apps conectadas; cada una guarda su catálogo por familias. La carpeta Notion `Catálogo/Bloques/` es la familia de tools de Notion, no los marcos del plugin.
 - `Documentación/Desarrollo/images/` — copia local de capturas (sandbox/fixtures); canónico público en `docs/images/`.

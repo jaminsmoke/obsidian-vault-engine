@@ -23,6 +23,10 @@ ComposioPluginVault/Workspaces/**/_datos/
 # Catálogo local generado desde Composio (fichas y datos de cuenta)
 ComposioPluginVault/Documentación/Desarrollo/Conexiones/
 
+# Trabajo interno de desarrollo: se mantiene local, no se versiona
+ComposioPluginVault/Documentación/Desarrollo/Backlog/
+ComposioPluginVault/Documentación/Desarrollo/Arquitectura/
+
 # Notas privadas del autor (entorno local, no documentación de usuario)
 ComposioPluginVault/Privado/
 

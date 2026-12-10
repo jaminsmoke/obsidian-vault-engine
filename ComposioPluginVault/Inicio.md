@@ -128,6 +128,6 @@ args:
 - [[Escritura]] — estado y roadmap de las tools de escritura.
 - [[Panel y uso]] — panel, conexiones y ejecución.
 - [[Desarrollo]] — arquitectura y publicación.
-- [[Documentación/Desarrollo/Arquitectura/Arquitectura|Arquitectura]] — capas y política de tests.
+- [[Documentación/Desarrollo/Arquitectura/Arquitectura|Arquitectura]] — capas y política de tests (nota local: `Desarrollo/Backlog/` y `Desarrollo/Arquitectura/` no se versionan).
 - [[Seguridad]] — API key, permisos y escritura.
 - [[Agents]] — cómo trabajan los agentes con la bóveda.
