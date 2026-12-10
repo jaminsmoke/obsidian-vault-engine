@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="560" viewBox="0 0 760 560" role="img" aria-label="Prototipo de cabecera compacta en rejilla uniforme para las cinco familias">
+  <rect width="760" height="560" rx="16" fill="#171717"/>
+  <text x="24" y="36" fill="#f2f2f2" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700">Prototipo de cabecera — rejilla uniforme</text>
+  <text x="24" y="56" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12">Mismo alto, icono, familia, título y detalle en las cinco familias. No implementado.</text>
+
+  <!-- Evento -->
+  <rect x="24" y="72" width="430" height="64" rx="10" fill="#242424" stroke="#3b3b3b"/>
+  <rect x="40" y="87" width="34" height="34" rx="17" fill="#1e1e1e" stroke="#b18cff"/>
+  <polygon points="59,94 49,110 57,110 54,120 66,104 58,104" fill="none" stroke="#d9c7ff" stroke-width="2" stroke-linejoin="round"/>
+  <text x="88" y="95" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700">EVENTO · MANUAL</text>
+  <text x="88" y="114" fill="#f2f2f2" font-family="Segoe UI, sans-serif" font-size="15" font-weight="600">Actualizar</text>
+  <text x="88" y="130" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11">Entradas · dias</text>
+  <text x="438" y="130" fill="#b18cff" font-family="Consolas, monospace" font-size="11" text-anchor="end">event</text>
+
+  <!-- Llamada -->
+  <rect x="24" y="148" width="430" height="64" rx="10" fill="#242424" stroke="#3b3b3b"/>
+  <rect x="40" y="163" width="34" height="34" rx="8" fill="#1e1e1e" stroke="#56c8e0"/>
+  <g fill="none" stroke="#c6f0f8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M51 171v8M63 171v8M45 179h24v5a12 12 0 0 1-24 0zM57 196v6"/>
+  </g>
+  <text x="88" y="171" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700">LLAMADA · HERRAMIENTA</text>
+  <text x="88" y="190" fill="#f2f2f2" font-family="Segoe UI, sans-serif" font-size="15" font-weight="600">Listar repositorios</text>
+  <text x="88" y="206" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11">github · List repositories</text>
+  <text x="438" y="206" fill="#56c8e0" font-family="Consolas, monospace" font-size="11" text-anchor="end">tool</text>
+
+  <!-- Control -->
+  <rect x="24" y="224" width="430" height="64" rx="10" fill="#242424" stroke="#3b3b3b"/>
+  <rect x="40" y="239" width="34" height="34" rx="8" fill="#1e1e1e" stroke="#e08a3c"/>
+  <g fill="none" stroke="#ffd2a8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M50 247v8l7 7v11M64 247v8l-7 7"/>
+    <circle cx="50" cy="247" r="2.5"/>
+    <circle cx="64" cy="247" r="2.5"/>
+    <circle cx="57" cy="267" r="2.5"/>
+  </g>
+  <text x="88" y="247" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700">CONTROL · CONDICIÓN</text>
+  <text x="88" y="266" fill="#f2f2f2" font-family="Segoe UI, sans-serif" font-size="15" font-weight="600">¿Hay repositorios activos?</text>
+  <text x="88" y="282" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11">elementos · es mayor que · 0</text>
+  <text x="438" y="282" fill="#e08a3c" font-family="Consolas, monospace" font-size="11" text-anchor="end">if</text>
+
+  <!-- Variable -->
+  <rect x="24" y="300" width="430" height="64" rx="10" fill="#242424" stroke="#3b3b3b"/>
+  <rect x="40" y="315" width="34" height="34" rx="8" fill="#1e1e1e" stroke="#d8bf4a"/>
+  <text x="57" y="339" fill="#ffeeb0" font-family="Consolas, monospace" font-size="17" font-weight="700" text-anchor="middle">x</text>
+  <text x="88" y="323" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700">VARIABLE · ASIGNAR</text>
+  <text x="88" y="342" fill="#f2f2f2" font-family="Segoe UI, sans-serif" font-size="15" font-weight="600">dias</text>
+  <text x="88" y="358" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11">dias · Número</text>
+  <text x="438" y="358" fill="#d8bf4a" font-family="Consolas, monospace" font-size="11" text-anchor="end">set</text>
+
+  <!-- Salida -->
+  <rect x="24" y="376" width="430" height="64" rx="10" fill="#242424" stroke="#3b3b3b"/>
+  <rect x="40" y="391" width="34" height="34" rx="8" fill="#1e1e1e" stroke="#72c98a"/>
+  <g fill="none" stroke="#c9f0d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M50 408h18M62 402l6 6-6 6M66 397v22"/>
+  </g>
+  <text x="88" y="399" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700">SALIDA · DEVOLVER</text>
+  <text x="88" y="418" fill="#f2f2f2" font-family="Segoe UI, sans-serif" font-size="15" font-weight="600">Devolver repositorios</text>
+  <text x="88" y="434" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11">Salida repositorios · Base</text>
+  <text x="438" y="434" fill="#72c98a" font-family="Consolas, monospace" font-size="11" text-anchor="end">return</text>
+
+  <text x="474" y="92" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">alto fijo: 64 px</text>
+  <text x="474" y="110" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11">ninguna cabecera crece por su texto</text>
+  <text x="474" y="168" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">rejilla: icono 34 · textos</text>
+  <text x="474" y="186" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11">familia, título y detalle alineados</text>
+  <text x="474" y="244" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">contexto siempre presente</text>
+  <text x="474" y="262" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11">también en Control, Variable y Salida</text>
+  <text x="474" y="320" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">type monospaciado a la derecha</text>
+  <text x="474" y="338" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11">color de familia, misma línea</text>
+  <text x="474" y="396" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">detalle en una sola línea</text>
+  <text x="474" y="414" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11">atenuado; el inspector conserva el editable</text>
+
+  <path d="M24 470 H736" stroke="#3b3b3b" stroke-width="1" stroke-dasharray="4 4" fill="none"/>
+  <text x="380" y="496" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="middle">Objetivo: cabecera compacta y plana con estructura fija, frente a la actual más alta y variable.</text>
+  <text x="380" y="518" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="middle">Si el prototipo convence, se lleva a appearance.ts/scene.ts y este esquema sustituye al actual.</text>
+</svg>

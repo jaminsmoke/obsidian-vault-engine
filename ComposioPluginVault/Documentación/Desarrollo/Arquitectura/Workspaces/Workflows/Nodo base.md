@@ -51,6 +51,13 @@ La cabecera (`renderNodeHeading` en `ui/card/appearance.ts`) lleva, de arriba ab
 
 En el editor integrado (`editor/scene.ts`) la cabecera es título + detalle + línea de anotación, y la línea de familia solo aparece en Llamada. Unificarla en el editor integrado es una mejora de presentación pendiente.
 
+> [!warning] Prototipo — no implementado
+> La imagen siguiente es una propuesta para compactar la cabecera en una rejilla uniforme (alto fijo, icono, familia, título y detalle alineados, `type` a la derecha). Todavía no está en el código: si convence, se lleva a `appearance.ts`/`scene.ts` y sustituye al esquema actual de esta sección.
+
+![[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Imagenes/Nodo base - cabecera prototipo.svg]]
+
+Las cinco familias con la misma estructura: `EVENTO · MANUAL`, `LLAMADA · HERRAMIENTA`, `CONTROL · CONDICIÓN`, `VARIABLE · ASIGNAR` y `SALIDA · DEVOLVER`, cada una con su detalle real (`Entradas · dias`, `github · List repositories`, `elementos · es mayor que · 0`, `dias · Número`, `Salida repositorios · Base`).
+
 ## Cuerpo
 
 ![[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Imagenes/Nodo base - cuerpo.svg]]
