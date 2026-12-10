@@ -441,7 +441,7 @@
   margin-inline-start: 4px;
 }
 
-/* Root sintético Project Vault: cabecera visual (no reparenta carpetas reales). */
+/* Root sintético Project Vault: encapsula zonas tipadas. */
 .nav-folder.composio-project-vault-root > .nav-folder-title {
   font-weight: var(--font-semibold);
 }
@@ -450,13 +450,15 @@
   color: var(--text-normal);
 }
 
-.nav-folder.composio-project-vault-root {
-  margin-block-end: 2px;
+.nav-folder.composio-project-vault-root.is-collapsed > .nav-folder-children {
+  display: none;
 }
 
-/* Zonas protocolizadas: indentación bajo el root sintético. */
-.nav-folder.composio-project-vault-member > .nav-folder-title {
-  padding-inline-start: calc(var(--size-4-2) + var(--size-4-2));
+/* Miembros bajo el Project Vault: sangrado uniforme frente a Iconic/Obsidian. */
+.nav-folder.composio-project-vault-root > .nav-folder-children > .composio-project-vault-member > .nav-folder-title,
+.nav-folder.composio-project-vault-root > .nav-folder-children > .composio-project-vault-member > .nav-file-title {
+  margin-inline-start: 0 !important;
+  padding-inline-start: 24px !important;
 }
 
 .nav-folder-title .composio-nav-folder-add {

@@ -6,7 +6,6 @@ import {
   subvaultTypeLabel,
   vaultTrackLabel,
   vaultTreeRoleLabel,
-  visibleZoneFolders,
   type VaultTreeRole,
 } from "../tree";
 import type { ProjectVaultSnapshot } from "../types";
@@ -19,6 +18,10 @@ const ROOT_CLASS = "composio-project-vault-root";
 const MEMBER_CLASS = "composio-project-vault-member";
 const ROOT_ATTR = "data-composio-project-root";
 const ROLE_ATTR = "data-composio-vault-role";
+const BOUND_ATTR = "data-composio-project-bound";
+
+/** Estado de colapso del root sintético (sobrevive a repaints). */
+let projectCollapsed = false;
 
 function isHtmlElement(node: Element): node is HTMLElement {
   const view = node.ownerDocument.defaultView;
@@ -62,20 +65,50 @@ function paintFolderTitle(
   ensureTag(title, TRACK_CLASS, track);
 }
 
-function folderElForPath(children: HTMLElement, path: string): HTMLElement | null {
-  for (const child of Array.from(children.children)) {
-    if (!isHtmlElement(child) || !child.classList.contains("nav-folder")) continue;
-    const title = child.querySelector(":scope > .nav-folder-title");
-    if (!title || !isHtmlElement(title)) continue;
-    if ((title.getAttribute("data-path") ?? "") === path) return child;
+function isExplorerTreeItem(el: HTMLElement): boolean {
+  return el.classList.contains("nav-folder") || el.classList.contains("nav-file");
+}
+
+function setProjectCollapsed(folder: HTMLElement, collapsed: boolean): void {
+  projectCollapsed = collapsed;
+  folder.classList.toggle("is-collapsed", collapsed);
+  const icon = folder.querySelector(":scope > .nav-folder-title .collapse-icon");
+  if (icon && isHtmlElement(icon)) icon.classList.toggle("is-collapsed", collapsed);
+}
+
+function bindProjectToggle(folder: HTMLElement, title: HTMLElement): void {
+  if (title.getAttribute(BOUND_ATTR) === "1") return;
+  title.setAttribute(BOUND_ATTR, "1");
+  const toggle = (event: Event): void => {
+    event.preventDefault();
+    event.stopPropagation();
+    setProjectCollapsed(folder, !folder.classList.contains("is-collapsed"));
+  };
+  const collapse = title.querySelector(":scope > .collapse-icon");
+  if (collapse && isHtmlElement(collapse)) collapse.addEventListener("click", toggle);
+  title.addEventListener("click", (event) => {
+    const target = event.target;
+    if (target instanceof Element && target.closest(`.${TAG_CLASS}`)) return;
+    toggle(event);
+  });
+}
+
+/** Devuelve las zonas al contenedor raíz y elimina el Project Vault sintético. */
+function teardownSyntheticRoot(rootChildren: HTMLElement): void {
+  const orphanRoot = rootChildren.querySelector(`:scope > .${ROOT_CLASS}`);
+  if (!orphanRoot || !isHtmlElement(orphanRoot)) return;
+  const bucket = orphanRoot.querySelector(":scope > .nav-folder-children");
+  if (bucket && isHtmlElement(bucket)) {
+    for (const child of Array.from(bucket.children)) {
+      rootChildren.insertBefore(child, orphanRoot);
+    }
   }
-  return null;
+  orphanRoot.remove();
 }
 
 /**
- * Cabecera sintética del Project Vault.
- * No reparenta carpetas reales (Obsidian destruye el árbol si se mueven).
- * Las zonas se marcan como miembros visuales debajo.
+ * Root sintético del Project Vault con hijos = zonas tipadas.
+ * Reparenta solo Privado/Público bajo su `nav-folder-children` (no el ruido del repo).
  */
 function ensureSyntheticRoot(
   rootChildren: HTMLElement,
@@ -87,6 +120,9 @@ function ensureSyntheticRoot(
     if (name && isHtmlElement(name) && name.textContent !== snapshot.protocol.title) {
       name.setText(snapshot.protocol.title);
     }
+    const title = root.querySelector(":scope > .nav-folder-title");
+    if (title && isHtmlElement(title)) bindProjectToggle(root, title);
+    setProjectCollapsed(root, projectCollapsed);
     return root;
   }
 
@@ -94,40 +130,58 @@ function ensureSyntheticRoot(
     cls: `tree-item nav-folder ${ROOT_CLASS}`,
   });
   const title = folder.createDiv({
-    cls: "tree-item-self nav-folder-title is-clickable",
+    cls: "tree-item-self nav-folder-title is-clickable mod-collapsible",
     attr: { [ROOT_ATTR]: "1" },
   });
-  const icon = title.createDiv({ cls: "tree-item-icon" });
-  setIcon(icon, "vault");
+  const collapse = title.createDiv({ cls: "tree-item-icon collapse-icon" });
+  setIcon(collapse, "right-triangle");
   title.createDiv({
     cls: "tree-item-inner nav-folder-title-content",
     text: snapshot.protocol.title,
   });
+  folder.createDiv({ cls: "tree-item-children nav-folder-children" });
+  bindProjectToggle(folder, title);
 
-  // No capturar clics de forma agresiva: solo evita navegación a path inexistente.
-  title.addEventListener("click", (event) => {
-    event.preventDefault();
-    event.stopPropagation();
-  });
-
-  const firstReal = Array.from(rootChildren.children).find((child) => {
-    if (!isHtmlElement(child) || child.classList.contains(ROOT_CLASS)) return false;
-    return child.classList.contains("nav-folder") || child.classList.contains("nav-file");
-  });
-  if (firstReal) rootChildren.insertBefore(folder, firstReal);
-  else rootChildren.appendChild(folder);
+  setProjectCollapsed(folder, projectCollapsed);
+  rootChildren.insertBefore(folder, rootChildren.firstChild);
   return folder;
 }
 
-function markZoneMembers(rootChildren: HTMLElement, zones: string[]): void {
+/**
+ * Encapsula bajo el Project Vault todo el primer nivel del vault
+ * (zonas + scripts + ficheros de raíz). Deja fuera el root sintético
+ * y espaciadores vacíos de Obsidian/Iconic.
+ */
+function wrapProjectMembers(
+  rootChildren: HTMLElement,
+  synthetic: HTMLElement,
+): void {
+  const bucket = synthetic.querySelector(":scope > .nav-folder-children");
+  if (!bucket || !isHtmlElement(bucket)) return;
+
+  const toWrap: HTMLElement[] = [];
   for (const child of Array.from(rootChildren.children)) {
-    if (!isHtmlElement(child) || !child.classList.contains("nav-folder")) continue;
+    if (!isHtmlElement(child) || child === synthetic) continue;
+    if (!isExplorerTreeItem(child)) continue;
     if (child.classList.contains(ROOT_CLASS)) continue;
-    const title = child.querySelector(":scope > .nav-folder-title");
-    if (!title || !isHtmlElement(title)) continue;
-    const path = title.getAttribute("data-path") ?? "";
-    if (zones.includes(path)) child.classList.add(MEMBER_CLASS);
-    else child.classList.remove(MEMBER_CLASS);
+    toWrap.push(child);
+  }
+
+  for (const el of toWrap) {
+    el.classList.add(MEMBER_CLASS);
+    if (el.parentElement !== bucket) bucket.appendChild(el);
+  }
+
+  for (const child of Array.from(bucket.children)) {
+    if (!isHtmlElement(child) || !isExplorerTreeItem(child)) continue;
+    child.classList.add(MEMBER_CLASS);
+  }
+}
+
+function clearMemberMarks(rootChildren: HTMLElement): void {
+  for (const member of Array.from(rootChildren.querySelectorAll(`.${MEMBER_CLASS}`))) {
+    if (!isHtmlElement(member)) continue;
+    member.classList.remove(MEMBER_CLASS);
   }
 }
 
@@ -145,10 +199,8 @@ function paintExplorer(plugin: ComposioToolsPlugin): void {
       if (!rootChildren) continue;
 
       if (!snapshot) {
-        rootChildren.querySelector(`:scope > .${ROOT_CLASS}`)?.remove();
-        for (const member of Array.from(rootChildren.querySelectorAll(`.${MEMBER_CLASS}`))) {
-          member.classList.remove(MEMBER_CLASS);
-        }
+        teardownSyntheticRoot(rootChildren);
+        clearMemberMarks(rootChildren);
         for (const title of Array.from(doc.querySelectorAll(".nav-folder-title[data-path]"))) {
           if (!isHtmlElement(title)) continue;
           if (title.hasAttribute(ROLE_ATTR) || title.querySelector(`:scope > .${TRACK_CLASS}`)) {
@@ -159,17 +211,12 @@ function paintExplorer(plugin: ComposioToolsPlugin): void {
       }
 
       const track = vaultTrackLabel(snapshot.git);
-      const zones = visibleZoneFolders(snapshot);
       const synthetic = ensureSyntheticRoot(rootChildren, snapshot);
-      markZoneMembers(rootChildren, zones);
-
-      // Colocar el root justo antes de la primera zona visible.
-      const firstZone = zones
-        .map((zone) => folderElForPath(rootChildren, zone))
-        .find((el): el is HTMLElement => Boolean(el));
-      if (firstZone && synthetic.nextElementSibling !== firstZone) {
-        rootChildren.insertBefore(synthetic, firstZone);
+      // Root siempre el primero entre los ítems del vault.
+      if (rootChildren.firstElementChild !== synthetic) {
+        rootChildren.insertBefore(synthetic, rootChildren.firstChild);
       }
+      wrapProjectMembers(rootChildren, synthetic);
 
       const syntheticTitle = synthetic.querySelector(":scope > .nav-folder-title");
       if (syntheticTitle && isHtmlElement(syntheticTitle)) {
@@ -252,6 +299,20 @@ export function registerProjectVaultExplorer(plugin: Plugin): void {
     if (scheduled) window.clearTimeout(scheduled);
     for (const observer of observers) observer.disconnect();
     if (refreshExplorer === schedule) refreshExplorer = undefined;
+    // Restaurar árbol nativo al descargar el plugin.
+    const docs = new Set<Document>([plugin.app.workspace.containerEl.ownerDocument]);
+    plugin.app.workspace.iterateAllLeaves((leaf) => {
+      docs.add(leaf.view.containerEl.ownerDocument);
+    });
+    for (const doc of docs) {
+      for (const container of Array.from(doc.querySelectorAll(".nav-files-container"))) {
+        if (!isHtmlElement(container)) continue;
+        const rootChildren = rootItemContainer(container);
+        if (!rootChildren) continue;
+        teardownSyntheticRoot(rootChildren);
+        clearMemberMarks(rootChildren);
+      }
+    }
   });
 
   plugin.app.workspace.onLayoutReady(() => {

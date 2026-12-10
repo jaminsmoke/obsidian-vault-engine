@@ -2,9 +2,14 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.3
+
+- **Project Vault encapsula el árbol.** El root sintético agrupa zonas (`Privado`/`Público`) y también carpetas/ficheros de la raíz del vault; al colapsar se ocultan todos; al expandir comparten el mismo sangrado.
+
 ## 0.8.2
 
 - **Árbol Project Vault (P128).** Cabecera sintética del Project Vault en el file explorer (sin reparentar carpetas reales) y etiquetas de rol/trackeo (project / zone / documental|codigo|logica + local|git|remote) en zonas y subbóvedas. Agents.md pasa a la raíz del vault; el Backlog apunta a Privado/Documental/Documentación/.../Fichas.
+
 ## 0.8.1
 
 - **Nombre Community: Vault Engine Tools.** El listing archivado `composio-tools` sigue ocupando el nombre «Vault Engine», así que el manifiesto publica **Vault Engine Tools** con id `vault-engine` en el repo `obsidian-vault-engine`. El listing antiguo no se desarchiva.
