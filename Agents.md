@@ -32,9 +32,21 @@ tags:
 - **CLI oficial**: vía principal. Cubre contenido, búsqueda, comandos, ajustes, historial, sync, consola, DOM, CSS, capturas y `eval`.
 - **MCP**: segunda vía. Útil para lecturas estructuradas, parches con `ifMatch` y escuchar cambios; no sustituye al CLI para revisar la interfaz.
 - Las dos necesitan Obsidian abierto. El CLI acepta `vault=<nombre>` cuando hay más de una bóveda.
-- Para una revisión visual, usa el CLI en segundo plano y evita scripts de PowerShell que activen o minimicen ventanas.
+- Para una revisión visual, usa el CLI en segundo plano; en Windows, evita scripts de PowerShell que activen o minimicen ventanas.
 - **Project Vault** (raíz del repo): Vault Engine activa «Detect all file extensions» y filtra ruido (`node_modules`, `.git`). Con consentimiento de **Iconic**, aplica iconos Lucide a zonas/subbóvedas. Bóveda CLI: `ObsidianVaultEngine`.
 - **Raíces:** bóveda/git = raíz del repo; programa/npm = `Público/Código/`; manual público = `Público/Documental/docs/`; lógica = `Público/Lógica/` y `Privado/Lógica/`; sandbox = `Privado/Código/`. Comandos: `bun run --cwd Público/Código <script>`.
+
+## Convenciones de shell
+
+Los ejemplos están en `bash` (macOS, Linux y Git Bash en Windows). Los comandos del CLI son los mismos en PowerShell o `cmd`; allí solo cambian las comillas y la ruta del temporal. Ajusta el nombre de la bóveda si el tuyo no es el del repo:
+
+```bash
+VAULT=ObsidianVaultEngine
+```
+
+```powershell
+$VAULT = "ObsidianVaultEngine"
+```
 
 ## Cómo funciona (probado)
 
@@ -45,7 +57,7 @@ tags:
 - La salida empieza con `\r\n`; `read` devuelve el markdown tal cual.
 - Valores con espacios, entre comillas: `name="Mi Nota"`; `\n` y `\t` se interpretan.
 - `eval` devuelve `=> <json>` y es fiable para consultar `app` (notas, vista activa, workspace).
-- `dev:screenshot` escribe en `%TEMP%` como `obsidian-screenshot-<n>.png`, donde `<n>` lleva **espacios duros (U+00A0)** como separador de miles. La opción `path=` se ignora: hay que copiar con glob, no con la ruta impresa.
+- `dev:screenshot` escribe en el temporal del sistema (`%TEMP%` en Windows; `/tmp` o `$TMPDIR` en POSIX) como `obsidian-screenshot-<n>.png`, donde `<n>` lleva **espacios duros (U+00A0)** como separador de miles. La opción `path=` se ignora: hay que copiar con glob, no con la ruta impresa.
 - `dev:dom` devuelve vacío, aunque `dev:errors` y `dev:console` sí responden.
 - `dev:console` y `dev:errors` sirven para comprobar que un bloque no dejó errores tras renderizar.
 
@@ -61,22 +73,33 @@ tags:
 Secuencia preferida, sin traer la ventana al frente ni usar el ratón:
 
 ```bash
+VAULT=ObsidianVaultEngine
+SHOT_DIR="${TMPDIR:-/tmp}"   # Git Bash monta /tmp sobre %TEMP%
+
 # 1. Abrir la nota que se quiere revisar (mejor en pestaña nueva)
-obsidian vault=ObsidianVaultEngine open file=Público/Documental/Inicio newtab
+obsidian vault="$VAULT" open file=Público/Documental/Inicio newtab
 
 # 2. Esperar a que rendericen los bloques y capturar desde Obsidian
-obsidian vault=ObsidianVaultEngine dev:screenshot
+obsidian vault="$VAULT" dev:screenshot
 
 # 3. Copiar la captura más reciente
-cp "$(ls -t /c/Users/<usuario>/AppData/Local/Temp/obsidian-screenshot-*.png | head -1)" .tmp-visual/inicio.png
+mkdir -p .tmp-visual
+cp "$(ls -t "$SHOT_DIR"/obsidian-screenshot-*.png | head -1)" .tmp-visual/inicio.png
+```
+
+En PowerShell, el paso 3 equivalente:
+
+```powershell
+Copy-Item (Get-ChildItem "$env:TEMP\obsidian-screenshot-*.png" |
+  Sort-Object LastWriteTime -Descending | Select-Object -First 1) .tmp-visual\inicio.png
 ```
 
 Para comprobar un elemento concreto sin captura:
 
 ```bash
-obsidian vault=ObsidianVaultEngine dev:dom selector=".composio-block" total
-obsidian vault=ObsidianVaultEngine dev:console level=error limit=20
-obsidian vault=ObsidianVaultEngine eval code="app.workspace.activeLeaf?.view?.getViewType()"
+obsidian vault="$VAULT" dev:dom selector=".composio-block" total
+obsidian vault="$VAULT" dev:console level=error limit=20
+obsidian vault="$VAULT" eval code="app.workspace.activeLeaf?.view?.getViewType()"
 ```
 
 Si no hace falta abrir otra nota, `dev:screenshot` captura la vista actual y no cambia la navegación. Para revisar una nota distinta, usa `newtab` y cierra la pestaña al terminar.
@@ -87,24 +110,30 @@ Si no hace falta abrir otra nota, `dev:screenshot` captura la vista actual y no 
 
 Esta consulta usa el índice de Obsidian para comprobar los destinos de las notas activas. El catálogo y el historial de fichas se revisan aparte.
 
-```powershell
-obsidian vault=ObsidianVaultEngine eval 'code=Object.entries(app.metadataCache.unresolvedLinks).filter(([path, links]) => path.startsWith("P\u00fablico/Documental/Documentaci\u00f3n/") && path.endsWith(".md") && !path.includes("/Cat\u00e1logo/") && !path.includes("/Backlog/") && Object.keys(links).length)'
+```bash
+VAULT=ObsidianVaultEngine
+obsidian vault="$VAULT" eval 'code=Object.entries(app.metadataCache.unresolvedLinks).filter(([path, links]) => path.startsWith("P\u00fablico/Documental/Documentaci\u00f3n/") && path.endsWith(".md") && !path.includes("/Cat\u00e1logo/") && !path.includes("/Backlog/") && Object.keys(links).length)'
 ```
+
+En PowerShell, ese `eval` va con comillas dobles por fuera y simples por dentro; el resto del comando no cambia.
 
 El índice puede marcar como pendientes referencias de archivos `.canvas` que sí abren. Comprueba los nodos `file` directamente con `app.vault.getFileByPath(node.file)` y los wikilinks del Canvas con `app.metadataCache.getFirstLinkpathDest(link, canvas.path)`.
 
 ```bash
+VAULT=ObsidianVaultEngine
+SHOT_DIR="${TMPDIR:-/tmp}"
+
 # leer, buscar, contar
-obsidian vault=ObsidianVaultEngine read file=Agents
-obsidian vault=ObsidianVaultEngine search query="MCP" limit=5
-obsidian vault=ObsidianVaultEngine eval code="app.vault.getMarkdownFiles().length"
+obsidian vault="$VAULT" read file=Agents
+obsidian vault="$VAULT" search query="MCP" limit=5
+obsidian vault="$VAULT" eval code="app.vault.getMarkdownFiles().length"
 
 # añadir dentro de una sección
-obsidian vault=ObsidianVaultEngine append file=Agents content="- nota" heading="En corto"
+obsidian vault="$VAULT" append file=Agents content="- nota" heading="En corto"
 
 # captura: copiar la más reciente, no la ruta impresa
-obsidian vault=ObsidianVaultEngine dev:screenshot
-cp "$(ls -t /c/Users/<usuario>/AppData/Local/Temp/obsidian-screenshot-*.png | head -1)" shot.png
+obsidian vault="$VAULT" dev:screenshot
+cp "$(ls -t "$SHOT_DIR"/obsidian-screenshot-*.png | head -1)" shot.png
 ```
 
 ## Ver también
