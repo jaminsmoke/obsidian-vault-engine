@@ -87,7 +87,7 @@ CI y el workflow de release revisan los archivos versionados de la revisión con
 
 ## Registro de ejecuciones
 
-En memoria (no en disco): cada `execute` anota tool, origen (panel, bloque, inline, workflow), alias de cuenta si se conoce y hora. No guarda argumentos ni resultados. Comando *Ver el registro de ejecuciones de Composio* o el botón en Ajustes; «Copiar» omite rutas de notas. Se vacía al cambiar de cuenta o de clave, y al cerrar Obsidian.
+En memoria (no en disco): cada `execute` de Composio anota tool, origen (panel, bloque, inline, workflow), alias de cuenta si se conoce y hora. Los nodos locales de un workflow (Dataview y Templater) también se anotan, con su tipo y estado ok/error. No guarda argumentos, consultas ni resultados. Comando *Ver el registro de ejecuciones* o el botón en Ajustes; «Copiar» omite rutas de notas. Se vacía al cambiar de cuenta o de clave, y al cerrar Obsidian.
 
 ## Rotación
 

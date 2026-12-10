@@ -306,6 +306,7 @@ export const es: Record<MessageKey, string> = {
   "execLog.copied": "registro copiado (sin rutas de notas).",
   "execLog.copyFail": "no se pudo copiar el registro.",
   "execLog.noAccount": "sin cuenta",
+  "execLog.local": "local",
   "execLog.note": "nota: {path}",
   "execLog.originPanel": "panel",
   "execLog.originBlock": "bloque",

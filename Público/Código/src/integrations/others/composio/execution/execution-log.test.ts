@@ -40,6 +40,26 @@ describe("ExecutionLog", () => {
     });
   });
 
+  test("registra nodos locales con tipo y estado, sin rutas ni consultas", () => {
+    withLocale("es", () => {
+      const log = new ExecutionLog();
+      log.record({
+        tool: "Actas",
+        kind: "templater",
+        status: "error",
+        origin: "workflow",
+        notePath: "Privado/Actas/Reunión.md",
+        at: Date.parse("2026-12-08T12:00:00.000Z"),
+      });
+      log.record({ tool: "dataview", kind: "dataview", origin: "workflow", at: 2 });
+      const text = log.toCopyText();
+      expect(text).toContain("\ttemplater\tActas\tlocal\tworkflow\terror");
+      expect(text).toContain("\tdataview\tdataview\tlocal\tworkflow\tok");
+      expect(text).not.toContain("Reunión");
+      expect(text).not.toContain("LIST");
+    });
+  });
+
   test("sin alias usa el marcador de sin cuenta", () => {
     withLocale("en", () => {
       const log = new ExecutionLog();

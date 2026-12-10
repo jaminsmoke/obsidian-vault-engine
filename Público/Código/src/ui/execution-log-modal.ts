@@ -1,7 +1,12 @@
 import { Modal, Notice } from "obsidian";
 import type VaultEnginePlugin from "../main";
 import { t } from "../core/i18n";
-import { originLabel, type ExecutionLogEntry } from "../integrations/others/composio/execution/execution-log";
+import {
+  kindLabel,
+  originLabel,
+  statusLabel,
+  type ExecutionLogEntry,
+} from "../integrations/others/composio/execution/execution-log";
 
 /** Visor del registro en memoria: tool, cuenta, origen y hora; copiar sin rutas. */
 export class ExecutionLogModal extends Modal {
@@ -59,9 +64,13 @@ export class ExecutionLogModal extends Modal {
     row.createEl("strong", { text: entry.tool });
     const meta = [
       new Date(entry.at).toLocaleString(),
+      kindLabel(entry.kind),
       originLabel(entry.origin),
-      entry.accountAlias || t("execLog.noAccount"),
+      entry.kind === "composio"
+        ? entry.accountAlias || t("execLog.noAccount")
+        : t("execLog.local"),
     ];
+    if (entry.status === "error") meta.push(statusLabel(entry.status));
     if (entry.notePath) meta.push(t("execLog.note", { path: entry.notePath }));
     row.createDiv({ cls: "ve-hint", text: meta.join(" · ") });
   }

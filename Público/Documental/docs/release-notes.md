@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.55
+
+- **Dataview y Templater en el registro de ejecuciones (P175).** Los nodos locales de un workflow aparecen con su tipo y estado ok/error; el texto copiado sigue sin consultas ni rutas.
+
 ## 0.8.54
 
 - **El User ID ya no se presenta como proyecto (P174).** En Herramientas la línea superior dice «User ID de Composio», con un tooltip que aclara que no es el Project Vault ni un proyecto de Composio.

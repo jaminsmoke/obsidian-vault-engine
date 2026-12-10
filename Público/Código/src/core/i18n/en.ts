@@ -301,6 +301,7 @@ export const en = {
   "execLog.copied": "execution log copied (without note paths).",
   "execLog.copyFail": "could not copy the execution log.",
   "execLog.noAccount": "no account",
+  "execLog.local": "local",
   "execLog.note": "note: {path}",
   "execLog.originPanel": "panel",
   "execLog.originBlock": "block",

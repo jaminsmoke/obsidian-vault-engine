@@ -420,24 +420,54 @@ export class WorkflowController {
       call: (workflow, inputs) => this.callWorkflow(workflow, inputs, execution),
       dataview: async (query, limit, origin) => {
         execution.assertScope();
-        return runDataviewQuery(this.plugin.app, this.plugin.settings, query, {
-          limit,
-          origin: origin ?? execution.origin,
-        });
+        try {
+          const rows = await runDataviewQuery(this.plugin.app, this.plugin.settings, query, {
+            limit,
+            origin: origin ?? execution.origin,
+          });
+          this.recordLocal("dataview", "ok", execution.path);
+          return rows;
+        } catch (error) {
+          this.recordLocal("dataview", "error", execution.path);
+          throw error;
+        }
       },
       templater: async (node, item, inputs) => {
         execution.assertScope();
         assertExplicitTemplateRun(execution.opening, execution.startKind);
-        return createNoteFromTemplate(this.plugin.app, this.plugin.settings, {
-          template: node.template,
-          folder: node.folder,
-          name: node.name,
-          open: node.open,
-          item,
-          vars: inputs,
-        });
+        try {
+          const path = await createNoteFromTemplate(this.plugin.app, this.plugin.settings, {
+            template: node.template,
+            folder: node.folder,
+            name: node.name,
+            open: node.open,
+            item,
+            vars: inputs,
+          });
+          this.recordLocal("templater", "ok", execution.path, node.label);
+          return path;
+        } catch (error) {
+          this.recordLocal("templater", "error", execution.path, node.label);
+          throw error;
+        }
       },
     }, params);
+  }
+
+  /** Registra un nodo local (Dataview/Templater); sin consultas ni rutas en el texto copiado. */
+  private recordLocal(
+    kind: "dataview" | "templater",
+    status: "ok" | "error",
+    notePath: string,
+    label?: string,
+  ): void {
+    this.plugin.executionLog.record({
+      tool: label?.trim() || kind,
+      kind,
+      status,
+      origin: "workflow",
+      notePath,
+    });
   }
 
   private async callWorkflow(
