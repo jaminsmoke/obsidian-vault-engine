@@ -8,11 +8,11 @@ Datos para [community.obsidian.md](https://community.obsidian.md/). El alta se h
 | ID | `composio-tools` |
 | Autor | JaminSmoke |
 | Repositorio | https://github.com/jaminsmoke/obsidian-composio-tools |
-| Versión | 0.7.42 |
-| Release | https://github.com/jaminsmoke/obsidian-composio-tools/releases/tag/0.7.42 |
+| Versión | 0.7.43 |
+| Release | https://github.com/jaminsmoke/obsidian-composio-tools/releases/tag/0.7.43 |
 | Ficha pública | https://community.obsidian.md/plugins/composio-tools |
 | Perfil | https://community.obsidian.md/users/jaminsmoke |
-| Descripción (manifiesto) | Run your Composio tools without leaving your notes, from a side panel or embedded blocks. |
+| Descripción (manifiesto) | Turn your vault into a workflow engine: run Composio tools, blocks and automations from a side panel or embedded in your notes. |
 | Versión mínima de Obsidian | 1.15.1 |
 | Licencia | MIT |
 | Plataforma | Solo escritorio |

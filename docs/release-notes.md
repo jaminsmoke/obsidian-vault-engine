@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.7.43
+
+- **Renombre a Vault Engine.** El plugin pasa a llamarse **Vault Engine** (nombre visible e icono propio bóveda + núcleo): el producto ya es un motor de workflows sobre la bóveda —panel, bloques, workflows en Canvas, workspaces/workpages y DataView—, no solo herramientas de Composio. El `id` se mantiene en `composio-tools`, así que no hay que reinstalar ni se pierden ajustes ni descargas; los comandos y la ruta de instalación no cambian. La descripción del manifiesto pasa a presentarlo como workflow engine. Incluye también la revisión completa del manual público (portada, guías por secciones, lenguaje de usuario y capturas reales redactadas) y la limpieza de documentación interna que ya no se versiona.
+
 ## 0.7.42
 
 - **Nodo base Unreal (P119 + P120).** Documentada y aplicada la meta del nodo: cabecera con banda, título y subtítulo `Familia · Contexto`; cuerpo = filas de pines (exec en chevron →, datos en círculo); relleno si hay cable y hueco si no; estado solo en el borde. Sin Ejecutar, Inspeccionar ni `nodeSummary` en el cuerpo del nodo del grafo. Regenerado el motor WASM.
