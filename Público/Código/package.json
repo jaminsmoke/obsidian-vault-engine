@@ -1,6 +1,6 @@
 {
-  "name": "obsidian-composio-tools",
-  "version": "0.7.48",
+  "name": "obsidian-vault-engine",
+  "version": "0.8.0",
   "private": true,
   "author": "JaminSmoke",
   "license": "MIT",

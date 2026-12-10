@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { withLocale } from "../../i18n";
 import {
+  LEGACY_PROJECT_API_KEY_SECRET_ID,
   ORG_API_KEY_SECRET_ID,
   PROJECT_API_KEY_SECRET_ID,
   createMemorySecretStore,
@@ -61,7 +62,7 @@ describe("resolveSecretOnLoad", () => {
     expect(store.listSecrets()).toEqual([]);
   });
 
-  test("lee un secreto ya vinculado sin tocar el almacén", () => {
+  test("lee un secreto ya vinculado y limpia el cifrado legado", () => {
     const store = createMemorySecretStore({
       [PROJECT_API_KEY_SECRET_ID]: "ak_ya",
     });
@@ -75,6 +76,22 @@ describe("resolveSecretOnLoad", () => {
     expect(outcome.secretId).toBe(PROJECT_API_KEY_SECRET_ID);
     expect(outcome.clearEncrypted).toBe(true);
     expect(outcome.dirty).toBe(true);
+  });
+
+  test("migra el secreto del id composio-tools al id vault-engine", () => {
+    const store = createMemorySecretStore({
+      [LEGACY_PROJECT_API_KEY_SECRET_ID]: "ak_legacy",
+    });
+    const outcome = resolveSecretOnLoad(
+      "project",
+      { encrypted: "", secretId: LEGACY_PROJECT_API_KEY_SECRET_ID, plaintext: "" },
+      store,
+      () => null,
+    );
+    expect(outcome.value).toBe("ak_legacy");
+    expect(outcome.secretId).toBe(PROJECT_API_KEY_SECRET_ID);
+    expect(outcome.dirty).toBe(true);
+    expect(store.getSecret(PROJECT_API_KEY_SECRET_ID)).toBe("ak_legacy");
   });
 
   test("sin SecretStorage conserva la clave descifrada y avisa", () => {

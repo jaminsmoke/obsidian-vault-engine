@@ -2,8 +2,11 @@ import type { App } from "obsidian";
 import { t } from "../../i18n";
 
 /** IDs fijos (minúsculas y guiones) para no chocar con otros plugins. */
-export const PROJECT_API_KEY_SECRET_ID = "composio-tools-project-api-key";
-export const ORG_API_KEY_SECRET_ID = "composio-tools-org-api-key";
+export const PROJECT_API_KEY_SECRET_ID = "vault-engine-project-api-key";
+export const ORG_API_KEY_SECRET_ID = "vault-engine-org-api-key";
+/** Secret ids del plugin `composio-tools` (migración). */
+export const LEGACY_PROJECT_API_KEY_SECRET_ID = "composio-tools-project-api-key";
+export const LEGACY_ORG_API_KEY_SECRET_ID = "composio-tools-org-api-key";
 
 /** Subconjunto de `app.secretStorage` que usamos (simulable en tests). */
 export type SecretStore = {
@@ -91,14 +94,33 @@ export function resolveSecretOnLoad(
   const id = secretIdFor(kind);
   const label = kind === "project" ? "Project" : "Organization";
 
-  if (input.secretId && store) {
-    const fromStore = store.getSecret(input.secretId);
-    if (fromStore != null && fromStore !== "") {
+  if (store) {
+    const candidates = [input.secretId, id];
+    if (kind === "project") candidates.push(LEGACY_PROJECT_API_KEY_SECRET_ID);
+    if (kind === "org") candidates.push(LEGACY_ORG_API_KEY_SECRET_ID);
+    for (const candidate of candidates) {
+      if (!candidate) continue;
+      const fromStore = store.getSecret(candidate);
+      if (fromStore == null || fromStore === "") continue;
+      const dirty = Boolean(input.encrypted) || candidate !== id;
+      if (candidate !== id) {
+        try {
+          store.setSecret(id, fromStore);
+        } catch {
+          return {
+            value: fromStore,
+            secretId: candidate,
+            clearEncrypted: Boolean(input.encrypted),
+            dirty: Boolean(input.encrypted),
+            warning: "",
+          };
+        }
+      }
       return {
         value: fromStore,
-        secretId: input.secretId,
+        secretId: id,
         clearEncrypted: Boolean(input.encrypted),
-        dirty: Boolean(input.encrypted),
+        dirty,
         warning: "",
       };
     }
@@ -202,10 +224,14 @@ export function writeSecret(
 
   if (!trimmed) {
     if (store) {
-      try {
-        store.setSecret(id, "");
-      } catch {
-        // Sin deleteSecret en la API: desvincular basta.
+      const legacy =
+        kind === "project" ? LEGACY_PROJECT_API_KEY_SECRET_ID : LEGACY_ORG_API_KEY_SECRET_ID;
+      for (const key of [id, legacy]) {
+        try {
+          store.setSecret(key, "");
+        } catch {
+          // Sin deleteSecret en la API: desvincular basta.
+        }
       }
     }
     return { ok: true, secretId: "", warning: "" };

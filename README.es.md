@@ -18,8 +18,10 @@ La documentación de uso y seguridad vive en [`Público/Documental/docs/`](Públ
 **Manual**:
 
 1. Descarga `main.js`, `manifest.json` y `styles.css` del [último release](https://github.com/jaminsmoke/obsidian-composio-tools/releases/latest).
-2. Cópialos a `<bóveda>/.obsidian/plugins/composio-tools/`.
+2. Cópialos a `<bóveda>/.obsidian/plugins/vault-engine/`.
 3. Activa **Vault Engine** en Ajustes → Plugins de la comunidad.
+
+> Si venías de **Composio Tools** (`composio-tools`): instala Vault Engine (`vault-engine`). En el primer arranque copia tus ajustes si existen. Después desactiva o elimina el plugin antiguo.
 
 ## Capturas
 
@@ -124,7 +126,7 @@ O desde la raíz del repo: `bun run --cwd Público/Código <script>`.
 Los tests viven junto al módulo que cubren (`Público/Código/src/**/*.test.ts`), no en una carpeta `test/` aparte. El build deja `main.js` y `styles.css` en la raíz del repo.
 
 Copia `main.js`, `manifest.json`, `styles.css` y `versions.json` a
-`<bóveda>/.obsidian/plugins/composio-tools/` y activa el plugin.
+`<bóveda>/.obsidian/plugins/vault-engine/` y activa el plugin.
 
 Activa una vez por clon el hook de pre-commit (lint, pruebas y build):
 

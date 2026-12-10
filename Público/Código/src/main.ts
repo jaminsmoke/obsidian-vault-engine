@@ -80,7 +80,14 @@ import {
   discoverProjectVaultFromAppAsync,
   type ProjectVaultSnapshot,
 } from "./modules/vault-system";
-import { ComposioView, VAULT_ENGINE_ICON, VAULT_ENGINE_ICON_SVG, VIEW_TYPE } from "./ui/view/tab";
+import { migrateLegacyPluginData } from "./host/migrate-legacy-plugin-data";
+import {
+  ComposioView,
+  LEGACY_PANEL_VIEW_TYPE,
+  VAULT_ENGINE_ICON,
+  VAULT_ENGINE_ICON_SVG,
+  VIEW_TYPE,
+} from "./ui/view/tab";
 import { ComposioSettingTab } from "./ui/settings/tab";
 
 export default class ComposioToolsPlugin extends Plugin {
@@ -135,6 +142,7 @@ export default class ComposioToolsPlugin extends Plugin {
 
   async onload(): Promise<void> {
     setLanguageProvider(getLanguage);
+    await migrateLegacyPluginData(this);
     await this.loadSettings();
     this.client = new ComposioClient(
       () => this.settings,
@@ -146,6 +154,8 @@ export default class ComposioToolsPlugin extends Plugin {
     await this.loadToolsCache();
 
     this.registerView(VIEW_TYPE, (leaf) => new ComposioView(leaf, this));
+    // Workspaces antiguos pueden seguir abriendo la view con el id legado.
+    this.registerView(LEGACY_PANEL_VIEW_TYPE, (leaf) => new ComposioView(leaf, this));
     this.registerView(INSPECTOR_VIEW_TYPE, (leaf) => new WorkflowInspectorView(leaf, this, this.inspectorDrafts));
     this.registerEvent(this.app.workspace.on("active-leaf-change", (leaf) => {
       void this.autoShowInspector(leaf);

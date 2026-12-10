@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.0
+
+- **Identidad Vault Engine (P125).** El `manifest.id` pasa de `composio-tools` a **`vault-engine`**. La view del panel es `vault-engine-view` (se sigue registrando el id legado para workspaces antiguos). Los comandos del menú Editing Toolbar usan el prefijo `vault-engine:`. Al primer arranque se copian ajustes desde `.obsidian/plugins/composio-tools/data.json` si el plugin nuevo aún no tiene datos; los secretos en SecretStorage se reasignan al id nuevo. **Composio Tools** queda congelado: instala Vault Engine y desactiva el plugin antiguo. Ruta de instalación: `.obsidian/plugins/vault-engine/`.
+
 ## 0.7.48
 
 - **Raíz del programa y docs en el Project Vault (P124).** El paquete npm (`package.json`, ESLint, TypeScript, esbuild, lockfile) pasa a `Público/Código/`; el manual público `docs/` a `Público/Documental/docs/`. La raíz del repo sigue siendo la bóveda/git (artefactos `main.js`/`styles.css`, `manifest.json`, README, `.github`). `Privado/Código` queda como sandbox local. CI, hooks y CONTRIBUTING usan `Público/Código` como cwd.

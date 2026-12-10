@@ -1,7 +1,7 @@
 {
-  "id": "composio-tools",
+  "id": "vault-engine",
   "name": "Vault Engine",
-  "version": "0.7.48",
+  "version": "0.8.0",
   "minAppVersion": "1.15.1",
   "description": "Turn your vault into a workflow engine: run Composio tools, blocks and automations from a side panel or embedded in your notes.",
   "author": "JaminSmoke",

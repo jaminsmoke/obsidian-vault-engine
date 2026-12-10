@@ -111,7 +111,7 @@ CI y Release fijan **bun 1.4.0** (`.github/workflows`). Para subirla: cambia `bu
 Los comandos están en la sección [Development del README](https://github.com/jaminsmoke/obsidian-composio-tools#development). Copia `main.js`, `manifest.json` y `styles.css` a:
 
 ```text
-<vault>/.obsidian/plugins/composio-tools/
+<vault>/.obsidian/plugins/vault-engine/
 ```
 
 ## Bóvedas

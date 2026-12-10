@@ -6,6 +6,7 @@ import type {
 } from "../../core/composio/client";
 import { t } from "../../core/i18n";
 import { buildCatalogIndex, type CatalogEntry } from "../../core/composio/catalog";
+import { LEGACY_PANEL_VIEW_TYPE, PANEL_VIEW_TYPE } from "../../core/plugin-identity";
 import type ComposioToolsPlugin from "../../main";
 import {
   accountLabel,
@@ -24,7 +25,8 @@ import {
 } from "./connections";
 import { iconButton } from "./helpers";
 
-export const VIEW_TYPE = "composio-tools-view";
+export const VIEW_TYPE = PANEL_VIEW_TYPE;
+export { LEGACY_PANEL_VIEW_TYPE };
 
 /** Icono propio de Vault Engine (bóveda + núcleo), registrado con addIcon en main.ts. */
 export const VAULT_ENGINE_ICON = "vault-engine";
@@ -71,7 +73,7 @@ export class ComposioView extends ItemView {
   }
 
   getDisplayText(): string {
-    return "Composio";
+    return "Vault Engine";
   }
 
   getIcon(): string {

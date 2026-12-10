@@ -27,9 +27,9 @@ describe("composioMenu", () => {
     const menu = composioMenu();
     expect(menu.id).toBe("SubmenuCommands-composio");
     const ids = (menu.SubmenuCommands ?? []).map((command) => command.id);
-    expect(ids).toContain("composio-tools:insert-frame");
-    expect(ids).toContain("composio-tools:insert-frame-table");
-    expect(ids).toContain("composio-tools:insert-frame-form");
+    expect(ids).toContain("vault-engine:insert-frame");
+    expect(ids).toContain("vault-engine:insert-frame-table");
+    expect(ids).toContain("vault-engine:insert-frame-form");
     expect(ids).toHaveLength(10);
   });
 });

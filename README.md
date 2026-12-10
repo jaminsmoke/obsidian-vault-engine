@@ -18,8 +18,10 @@ Detailed usage and security notes live in [`Público/Documental/docs/`](Público
 **Manual**:
 
 1. Download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/jaminsmoke/obsidian-composio-tools/releases/latest).
-2. Copy them to `<vault>/.obsidian/plugins/composio-tools/`.
+2. Copy them to `<vault>/.obsidian/plugins/vault-engine/`.
 3. Enable **Vault Engine** in Settings → Community plugins.
+
+> Migrating from **Composio Tools** (`composio-tools`): install Vault Engine (`vault-engine`). On first launch it copies your previous settings if present. Then disable or remove the old plugin.
 
 ## Screenshots
 
@@ -123,7 +125,7 @@ Or from the repo root: `bun run --cwd Público/Código <script>`.
 Tests live beside the module they cover (`Público/Código/src/**/*.test.ts`), not in a separate `test/` folder. Build outputs `main.js` and `styles.css` at the repo root.
 
 Copy `main.js`, `manifest.json`, `styles.css` and `versions.json` to
-`<vault>/.obsidian/plugins/composio-tools/` and enable the plugin.
+`<vault>/.obsidian/plugins/vault-engine/` and enable the plugin.
 
 Enable the pre-commit hook (lint, tests and build) once per clone:
 

@@ -1,4 +1,5 @@
 import { t } from "../core/i18n";
+import { commandId } from "../core/plugin-identity";
 import { FRAME_COMMANDS } from "../modules/documents/insertion/frame-commands";
 
 export type ToolbarCommand = {
@@ -45,12 +46,12 @@ export function composioMenu(): ToolbarCommand {
     icon: "puzzle",
     SubmenuCommands: [
       {
-        id: "composio-tools:insert-frame",
+        id: commandId("insert-frame"),
         name: t("cmd.insertFrame"),
         icon: "puzzle",
       },
       ...FRAME_COMMANDS.map((command) => ({
-        id: `composio-tools:insert-frame-${command.type}`,
+        id: commandId(`insert-frame-${command.type}`),
         name: t("cmd.insertFrameType", { type: t(command.nameKey) }),
         icon: command.icon,
       })),

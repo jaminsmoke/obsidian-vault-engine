@@ -1,8 +1,8 @@
 [
-  "composio-tools",
   "obsidian-local-rest-api",
   "dataview",
   "templater-obsidian",
   "editing-toolbar",
-  "iconic"
+  "iconic",
+  "vault-engine"
 ]
