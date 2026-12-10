@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.16
+
+- **Prefijo CSS `ve-` en el árbol (P139).** Clases y attrs del Project Vault dejan el prefijo `composio-` (`ve-nav-*`, `ve-project-vault-*`, `data-ve-*`).
+
 ## 0.8.15
 
 - **Refactor explorer Project Vault (P138).** `explorer.ts` se parte en dom / synthetic-root / paint / registro; estilos del árbol salen de frames a `vault-explorer.css`.

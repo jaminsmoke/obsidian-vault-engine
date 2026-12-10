@@ -8,16 +8,16 @@ import {
   type ControlPanelTarget,
 } from "./control-panel";
 
-export const TAG_CLASS = "composio-nav-vault-tag";
-export const ROLE_TAG_CLASS = "composio-nav-vault-role";
-export const TRACK_CLASS = "composio-nav-track-tag";
-export const CONTROL_CLASS = "composio-nav-vault-control";
-export const ROOT_CLASS = "composio-project-vault-root";
-export const MEMBER_CLASS = "composio-project-vault-member";
-export const ROOT_ATTR = "data-composio-project-root";
-export const ROLE_ATTR = "data-composio-vault-role";
-export const BOUND_ATTR = "data-composio-project-bound";
-export const CONTROL_BOUND_ATTR = "data-composio-vault-control";
+export const TAG_CLASS = "ve-nav-vault-tag";
+export const ROLE_TAG_CLASS = "ve-nav-vault-role";
+export const TRACK_CLASS = "ve-nav-track-tag";
+export const CONTROL_CLASS = "ve-nav-vault-control";
+export const ROOT_CLASS = "ve-project-vault-root";
+export const MEMBER_CLASS = "ve-project-vault-member";
+export const ROOT_ATTR = "data-ve-project-root";
+export const ROLE_ATTR = "data-ve-vault-role";
+export const BOUND_ATTR = "data-ve-project-bound";
+export const CONTROL_BOUND_ATTR = "data-ve-vault-control";
 
 export function isHtmlElement(node: Element): node is HTMLElement {
   const view = node.ownerDocument.defaultView;

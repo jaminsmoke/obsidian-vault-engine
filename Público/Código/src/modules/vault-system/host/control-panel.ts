@@ -131,7 +131,7 @@ class VaultControlPanelModal extends Modal {
 
     contentEl.createEl("h3", { text: t("vs.panel.protocol") });
     const protocolList = contentEl.createEl("ul", {
-      cls: "composio-vault-protocol-list",
+      cls: "ve-vault-protocol-list",
     });
     for (const fact of protocolFactsFor(this.protocolTarget())) {
       protocolList.createEl("li", { text: t(fact.messageKey) });
