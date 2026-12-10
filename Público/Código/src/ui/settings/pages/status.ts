@@ -1,10 +1,10 @@
 import type { SettingDefinitionItem } from "obsidian";
 import { t } from "../../../core/i18n";
-import type { ComposioSettingTab } from "../tab";
+import type { VaultEngineSettingTab } from "../tab";
 import { rememberSection } from "./remember-section";
 
 /** Página Ajustes → Estado. */
-export function buildStatusSettingsPage(tab: ComposioSettingTab): SettingDefinitionItem {
+export function buildStatusSettingsPage(tab: VaultEngineSettingTab): SettingDefinitionItem {
   return {
     type: "page",
     id: "status",

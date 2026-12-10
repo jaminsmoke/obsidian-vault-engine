@@ -8,11 +8,11 @@ import type { ComposioFrameConfig } from "../shared/types";
 import { ValuesFrame } from "../entrypoints/values";
 import { CollectionsFrame } from "../entrypoints/collections";
 import { ActionsFrame } from "../entrypoints/actions";
-import type ComposioToolsPlugin from "../../../../main";
+import type VaultEnginePlugin from "../../../../main";
 
 export function createComposioFrame(
   el: HTMLElement,
-  plugin: ComposioToolsPlugin,
+  plugin: VaultEnginePlugin,
   ctx: MarkdownPostProcessorContext,
   source: string,
 ): MarkdownRenderChild {

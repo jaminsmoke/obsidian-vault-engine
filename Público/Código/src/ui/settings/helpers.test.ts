@@ -17,7 +17,7 @@ describe("storeBadge", () => {
   test("SecretStorage gana y sale en verde", () => {
     withLocale("es", () => {
       expect(storeBadge(true, "ninguno")).toEqual({
-        cls: "composio-badge is-green",
+        cls: "ve-badge is-green",
         text: t("settings.secretStorage"),
       });
     });
@@ -25,20 +25,20 @@ describe("storeBadge", () => {
 
   test("el cifrado legado fuerte sale en verde", () => {
     expect(storeBadge(false, "fuerte")).toEqual({
-      cls: "composio-badge is-green",
+      cls: "ve-badge is-green",
       text: encryptionBackendLabel("fuerte"),
     });
   });
 
   test("débil y desconocido salen en amarillo", () => {
-    expect(storeBadge(false, "débil").cls).toBe("composio-badge is-yellow");
-    expect(storeBadge(false, "desconocido").cls).toBe("composio-badge is-yellow");
+    expect(storeBadge(false, "débil").cls).toBe("ve-badge is-yellow");
+    expect(storeBadge(false, "desconocido").cls).toBe("ve-badge is-yellow");
   });
 
   test("sin almacén sale en rojo", () => {
     withLocale("es", () => {
       expect(storeBadge(false, "ninguno")).toEqual({
-        cls: "composio-badge is-red",
+        cls: "ve-badge is-red",
         text: t("settings.noStore"),
       });
     });

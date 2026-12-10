@@ -62,7 +62,7 @@ describe("appendDataTable", () => {
 
     const table = first(root);
     expect(table.tag).toBe("table");
-    expect(table.cls).toBe("composio-table");
+    expect(table.cls).toBe("ve-table");
 
     const headRow = first(first(table));
     expect(headRow.children.map((cell) => cell.text)).toEqual([

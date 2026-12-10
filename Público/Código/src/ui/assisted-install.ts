@@ -11,7 +11,7 @@ import {
 } from "../integrations/obsidian/plugins";
 import { syncEditingToolbar } from "../integrations/obsidian/editing-toolbar";
 import { ICONIC_PLUGIN_ID, syncProjectVaultIcons } from "../integrations/obsidian/iconic";
-import type ComposioToolsPlugin from "../main";
+import type VaultEnginePlugin from "../main";
 
 function openCommunityPlugin(id: string): void {
   window.open(pluginSettingsUri(id), "_blank");
@@ -19,7 +19,7 @@ function openCommunityPlugin(id: string): void {
 
 /** Confirma y ejecuta la instalación asistida con la API interna de Obsidian. */
 export async function promptAssistedInstall(
-  plugin: ComposioToolsPlugin,
+  plugin: VaultEnginePlugin,
   recommended: RecommendedPlugin,
 ): Promise<void> {
   new Notice(t("integrations.resolving"));
@@ -37,7 +37,7 @@ export async function promptAssistedInstall(
 
 /** Instala y habilita sin segunda confirmación; el consentimiento ya se dio. */
 export async function installRecommendedPlugin(
-  plugin: ComposioToolsPlugin,
+  plugin: VaultEnginePlugin,
   recommended: RecommendedPlugin,
 ): Promise<boolean> {
   new Notice(t("integrations.resolving"));
@@ -61,7 +61,7 @@ export async function installRecommendedPlugin(
 
 class AssistedInstallModal extends Modal {
   constructor(
-    private readonly plugin: ComposioToolsPlugin,
+    private readonly plugin: VaultEnginePlugin,
     private readonly recommended: RecommendedPlugin,
     private readonly manifest: AssistedManifest,
   ) {
@@ -80,7 +80,7 @@ class AssistedInstallModal extends Modal {
     });
     contentEl.createEl("p", {
       text: t("integrations.installWarning"),
-      cls: "composio-hint",
+      cls: "ve-hint",
     });
     const footer = contentEl.createDiv({ cls: "modal-button-container" });
     const cancel = footer.createEl("button", {

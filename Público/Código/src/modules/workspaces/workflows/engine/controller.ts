@@ -3,7 +3,7 @@ import type { ComposioTool } from "../../../../integrations/others/composio/clie
 import { executionErrorMessage, isExecutionFailed } from "../../../../integrations/others/composio/execution/execution";
 import { t } from "../../../../core/i18n";
 import { errorMessage } from "../../../../core/runtime/errors";
-import type ComposioToolsPlugin from "../../../../main";
+import type VaultEnginePlugin from "../../../../main";
 import {
   isWorkflowSourceExtension,
   parseWorkflowDocument,
@@ -75,7 +75,7 @@ export class WorkflowController {
   private readonly customEvents = new PendingRuns<WorkflowSnapshot>();
   private readonly pageOpen = new PageOpenGuard();
 
-  constructor(private readonly plugin: ComposioToolsPlugin) {}
+  constructor(private readonly plugin: VaultEnginePlugin) {}
 
   snapshot(
     path: string | undefined,

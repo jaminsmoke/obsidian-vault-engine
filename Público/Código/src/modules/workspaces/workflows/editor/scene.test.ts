@@ -8,7 +8,7 @@ const parse = Bun.YAML.parse;
 const stringify = (config: Record<string, unknown>) => JSON.stringify(config, null, 2);
 const card = (fileId: string, config: Record<string, unknown>) => ({
   id: fileId, type: "text", x: 0, y: 0, width: 220, height: 110,
-  text: ["```composio-workflow", stringify(config), "```"].join("\n"),
+  text: ["```ve-workflow", stringify(config), "```"].join("\n"),
 });
 
 function surface(draft: Draft, findTool?: Parameters<typeof createScene>[1]) {

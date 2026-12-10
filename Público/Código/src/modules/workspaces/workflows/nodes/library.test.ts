@@ -54,8 +54,8 @@ test("cada opción del catálogo crea una tarjeta que el motor reconoce", () => 
 test("añadir nodos evita IDs existentes incluso cuando el Canvas tiene borradores", () => {
   const nodes = [
     { type: "text", text: createNodeText("event", "inicio") },
-    { type: "text", text: "\n```composio-workflow\nid: \"inicio-2\"\ntype: start\n```" },
-    { type: "text", text: "```composio-workflow\nid: [\n```" },
+    { type: "text", text: "\n```ve-workflow\nid: \"inicio-2\"\ntype: start\n```" },
+    { type: "text", text: "```ve-workflow\nid: [\n```" },
     { type: "text", text: "Nota con la palabra inicio-3" },
   ];
   const taken = existingNodeIds({ nodes }, Bun.YAML.parse);

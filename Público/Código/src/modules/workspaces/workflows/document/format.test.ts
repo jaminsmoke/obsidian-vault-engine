@@ -90,7 +90,7 @@ describe("parse/serialize .workflow", () => {
         {
           id: "c1",
           type: "text",
-          text: "```composio-workflow\ntype: start\nid: inicio\nworkflow: demo.canvas\n```",
+          text: "```ve-workflow\ntype: start\nid: inicio\nworkflow: demo.canvas\n```",
         },
       ],
       edges: [],
@@ -147,7 +147,7 @@ describe("parse/serialize .workflow", () => {
           y: 0,
           width: 100,
           height: 80,
-          text: "```composio-workflow\ntype: start\nid: inicio\nworkflow: demo.test\n```",
+          text: "```ve-workflow\ntype: start\nid: inicio\nworkflow: demo.test\n```",
         },
         {
           id: "c2",
@@ -156,7 +156,7 @@ describe("parse/serialize .workflow", () => {
           y: 0,
           width: 100,
           height: 80,
-          text: "```composio-workflow\ntype: print\nid: salida\nlabel: Salida\nformat: list\n```",
+          text: "```ve-workflow\ntype: print\nid: salida\nlabel: Salida\nformat: list\n```",
         },
       ],
       edges: [

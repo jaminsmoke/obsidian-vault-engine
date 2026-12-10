@@ -8,7 +8,7 @@ import { t } from "../../../../core/i18n";
 import { parseFrameConfig } from "../shared/helpers";
 import type { ComposioFrameConfig } from "../shared/types";
 import { isTrustedNotePath } from "../../../../core/security/policy/safe-mode";
-import type ComposioToolsPlugin from "../../../../main";
+import type VaultEnginePlugin from "../../../../main";
 import {
   bindDynamicOptions,
   collectForm,
@@ -57,7 +57,7 @@ export type BlockInternals = {
 
 /** Lógica compartida por todas las familias de bloques; cada familia implementa `render`. */
 export abstract class BaseComposioFrame extends MarkdownRenderChild {
-  protected plugin: ComposioToolsPlugin;
+  protected plugin: VaultEnginePlugin;
   protected ctx: MarkdownPostProcessorContext;
   protected config: ComposioFrameConfig;
   protected valueEl: HTMLElement | null = null;
@@ -67,7 +67,7 @@ export abstract class BaseComposioFrame extends MarkdownRenderChild {
 
   constructor(
     containerEl: HTMLElement,
-    plugin: ComposioToolsPlugin,
+    plugin: VaultEnginePlugin,
     ctx: MarkdownPostProcessorContext,
     source: string,
   ) {
@@ -87,14 +87,14 @@ export abstract class BaseComposioFrame extends MarkdownRenderChild {
     const root = this.containerEl;
     const plain = this.config.plain === true;
     root.empty();
-    root.addClass(plain ? "composio-block-plain" : "composio-block");
+    root.addClass(plain ? "ve-block-plain" : "ve-block");
 
     let header: HTMLElement | null = null;
     if (!plain) {
-      header = root.createDiv({ cls: "composio-block-header" });
+      header = root.createDiv({ cls: "ve-block-header" });
       header.createSpan({
         text: this.config.label || this.config.tool,
-        cls: "composio-block-label",
+        cls: "ve-block-label",
       });
     }
     return { root, header, plain };
@@ -104,15 +104,15 @@ export abstract class BaseComposioFrame extends MarkdownRenderChild {
     if (!header) return;
     const refresh = header.createEl("button", {
       text: "↻",
-      cls: "composio-block-refresh",
+      cls: "ve-block-refresh",
     });
     refresh.title = title;
     refresh.onclick = load;
   }
 
   protected createValueStatus(plain: boolean): void {
-    this.valueEl = this.containerEl.createDiv({ cls: "composio-block-value" });
-    this.statusEl = plain ? null : this.containerEl.createDiv({ cls: "composio-block-status" });
+    this.valueEl = this.containerEl.createDiv({ cls: "ve-block-value" });
+    this.statusEl = plain ? null : this.containerEl.createDiv({ cls: "ve-block-status" });
   }
 
   protected scheduleRefresh(callback: () => void): void {
@@ -133,11 +133,11 @@ export abstract class BaseComposioFrame extends MarkdownRenderChild {
   protected renderManualLoadGate(onLoad: () => void): void {
     if (!this.valueEl) return;
     this.valueEl.empty();
-    this.valueEl.removeClass("composio-block-error");
-    const gate = this.valueEl.createDiv({ cls: "composio-safe-gate" });
+    this.valueEl.removeClass("ve-block-error");
+    const gate = this.valueEl.createDiv({ cls: "ve-safe-gate" });
     gate.createDiv({
       text: t("block.safeGate"),
-      cls: "composio-safe-gate-text",
+      cls: "ve-safe-gate-text",
     });
     const button = gate.createEl("button", { text: t("block.load"), cls: "mod-cta" });
     button.onclick = () => onLoad();
@@ -150,7 +150,7 @@ export abstract class BaseComposioFrame extends MarkdownRenderChild {
     alt: string,
     size?: { width?: number; height?: number },
   ): void {
-    this.plugin.mountExternalImage(parent, src, alt, "composio-image", {
+    this.plugin.mountExternalImage(parent, src, alt, "ve-image", {
       width: size?.width != null ? String(size.width) : undefined,
       height: size?.height != null ? String(size.height) : undefined,
     });

@@ -5,22 +5,22 @@ export type SaveNode = (patch: Record<string, unknown>, notice?: string) => Prom
 export type RenderedEditor = { setRunning: (running: boolean) => void };
 
 export function formRow(form: HTMLElement, title: string) {
-  const row = form.createEl("label", { cls: "composio-workflow-inspector-row" });
-  const name = row.createSpan({ cls: "composio-workflow-inspector-label", text: title });
+  const row = form.createEl("label", { cls: "ve-workflow-inspector-row" });
+  const name = row.createSpan({ cls: "ve-workflow-inspector-label", text: title });
   return { row, name };
 }
 
 export function formCheck(form: HTMLElement, title: string, checked: boolean) {
-  const row = form.createEl("label", { cls: "composio-workflow-inspector-row" });
+  const row = form.createEl("label", { cls: "ve-workflow-inspector-row" });
   const input = row.createEl("input", { type: "checkbox" });
   input.checked = checked;
-  row.createSpan({ cls: "composio-workflow-inspector-label", text: title });
+  row.createSpan({ cls: "ve-workflow-inspector-label", text: title });
   return { row, input };
 }
 
 export function formActions(form: HTMLElement, buildExtra?: (actions: HTMLElement, status: HTMLElement) => void) {
-  const actions = form.createDiv({ cls: "composio-workflow-inspector-actions" });
-  const status = form.createDiv({ cls: "composio-workflow-status" });
+  const actions = form.createDiv({ cls: "ve-workflow-inspector-actions" });
+  const status = form.createDiv({ cls: "ve-workflow-status" });
   const buttons: HTMLButtonElement[] = [];
   let running = false;
   let saving = false;

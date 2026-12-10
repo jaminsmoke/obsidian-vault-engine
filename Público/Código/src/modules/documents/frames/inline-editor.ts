@@ -8,14 +8,14 @@ import {
   type ViewUpdate,
 } from "@codemirror/view";
 import type { EditorState, Range } from "@codemirror/state";
-import type ComposioToolsPlugin from "../../../main";
+import type VaultEnginePlugin from "../../../main";
 
 const INLINE_PATTERN = /`composio:[^`\n]*=[^`\n]*`/g;
 
 class InlineWidget extends WidgetType {
   constructor(
     readonly source: string,
-    readonly plugin: ComposioToolsPlugin,
+    readonly plugin: VaultEnginePlugin,
   ) {
     super();
   }
@@ -25,7 +25,7 @@ class InlineWidget extends WidgetType {
   }
 
   toDOM(): HTMLElement {
-    const span = createSpan({ cls: "composio-inline", text: "…" });
+    const span = createSpan({ cls: "ve-inline", text: "…" });
     void this.plugin.renderInline(span, this.source);
     return span;
   }
@@ -45,7 +45,7 @@ function insideFence(state: EditorState, pos: number): boolean {
 
 function buildDecorations(
   view: EditorView,
-  plugin: ComposioToolsPlugin,
+  plugin: VaultEnginePlugin,
 ): DecorationSet {
   if (!view.state.field(editorLivePreviewField, false)) return Decoration.none;
 
@@ -72,7 +72,7 @@ function buildDecorations(
 
 function safeBuild(
   view: EditorView,
-  plugin: ComposioToolsPlugin,
+  plugin: VaultEnginePlugin,
 ): DecorationSet {
   try {
     return buildDecorations(view, plugin);
@@ -82,7 +82,7 @@ function safeBuild(
 }
 
 /** Pinta `composio:` inline mientras el cursor no esté dentro del código. */
-export function createInlineEditorExtension(plugin: ComposioToolsPlugin) {
+export function createInlineEditorExtension(plugin: VaultEnginePlugin) {
   return ViewPlugin.fromClass(
     class {
       decorations: DecorationSet;

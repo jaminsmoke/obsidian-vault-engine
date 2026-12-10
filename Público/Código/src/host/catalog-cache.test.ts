@@ -2,7 +2,7 @@ import { describe, expect, mock, test } from "bun:test";
 import type { ComposioTool, ComposioToolkitStatus } from "../integrations/others/composio/client";
 import type { DiskAdapter } from "../core/runtime/cache/disk-cache";
 import { DISK_CACHE_TTL_MS } from "../core/runtime/time/limits";
-import type ComposioToolsPlugin from "../main";
+import type VaultEnginePlugin from "../main";
 import {
   clearCaches,
   getCacheInfo,
@@ -66,7 +66,7 @@ function fakePlugin(adapter: DiskAdapter) {
     toolkitsAt: 0,
     notifyToolsChanged,
     notifyToolkitsChanged,
-  } as unknown as ComposioToolsPlugin & {
+  } as unknown as VaultEnginePlugin & {
     tools: ComposioTool[];
     toolsLoaded: boolean;
     toolsAt: number;

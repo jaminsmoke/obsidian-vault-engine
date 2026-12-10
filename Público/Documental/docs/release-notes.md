@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.18
+
+- **Superficie Vault Engine (P141).** Host `VaultEnginePlugin` / `VaultEngineSettingTab`; clases UI `ve-*`. View types y secretos legacy `composio-*` se conservan; fences `composio-workflow` y `ve-workflow` coexisten.
+
 ## 0.8.17
 
 - **Partir main / settings / i18n (P140).** Registradores de Vault System y comandos fuera de `main`; Ajustes por páginas; catálogo `vs.*` en dominio i18n (mismas claves).

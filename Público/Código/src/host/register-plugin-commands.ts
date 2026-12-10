@@ -7,10 +7,10 @@ import { promptInsertFrame } from "../modules/documents/insertion/insert-frame-p
 import { isWorkflowSourceExtension } from "../modules/workspaces/workflows/document/format";
 import { promptCustomEvent } from "../modules/workspaces/workflows/ui/custom-event";
 import { ConnectModal } from "../ui/modals";
-import type ComposioToolsPlugin from "../main";
+import type VaultEnginePlugin from "../main";
 
 /** Comandos del host (frames, tools, settings, inspector). */
-export function registerPluginCommands(plugin: ComposioToolsPlugin): void {
+export function registerPluginCommands(plugin: VaultEnginePlugin): void {
   plugin.addCommand({
     id: "open-view",
     name: t("cmd.openView"),

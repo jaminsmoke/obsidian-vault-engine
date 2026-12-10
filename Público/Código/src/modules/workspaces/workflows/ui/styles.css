@@ -1,4 +1,4 @@
-.composio-workflow-card {
+.ve-workflow-card {
   display: grid;
   min-width: 0;
   grid-template-columns: minmax(0, 1fr);
@@ -6,35 +6,35 @@
   --workflow-color: var(--text-accent);
 }
 
-.composio-workflow-card[data-family="event"] { --workflow-color: var(--color-red); }
-.composio-workflow-card[data-family="call"] { --workflow-color: var(--color-cyan); }
-.composio-workflow-card[data-family="control"] { --workflow-color: var(--color-orange); }
-.composio-workflow-card[data-family="variable"] { --workflow-color: var(--color-yellow); }
-.composio-workflow-card[data-family="output"] { --workflow-color: var(--color-green); }
+.ve-workflow-card[data-family="event"] { --workflow-color: var(--color-red); }
+.ve-workflow-card[data-family="call"] { --workflow-color: var(--color-cyan); }
+.ve-workflow-card[data-family="control"] { --workflow-color: var(--color-orange); }
+.ve-workflow-card[data-family="variable"] { --workflow-color: var(--color-yellow); }
+.ve-workflow-card[data-family="output"] { --workflow-color: var(--color-green); }
 
-.composio-workflow-card :is(h2, h3) {
+.ve-workflow-card :is(h2, h3) {
   margin: 0;
   font-size: var(--font-ui-large);
   overflow-wrap: anywhere;
 }
 
-.composio-workflow-card button {
+.ve-workflow-card button {
   justify-self: start;
 }
 
-.composio-workflow-picker-row {
+.ve-workflow-picker-row {
   display: flex;
   align-items: flex-start;
   gap: var(--size-4-3);
 }
 
 /* Banda Unreal: icono + título + subtítulo Familia · Contexto dentro de la banda. */
-.composio-workflow-node-heading {
+.ve-workflow-node-heading {
   display: grid;
   min-width: 0;
 }
 
-.composio-workflow-node-band {
+.ve-workflow-node-band {
   display: flex;
   align-items: center;
   gap: var(--size-4-2);
@@ -48,7 +48,7 @@
   );
 }
 
-.composio-workflow-node-band .composio-workflow-icon {
+.ve-workflow-node-band .ve-workflow-icon {
   width: 20px;
   height: 20px;
   color: #fff;
@@ -57,18 +57,18 @@
   border-radius: 0;
 }
 
-.composio-workflow-node-band .composio-workflow-icon svg {
+.ve-workflow-node-band .ve-workflow-icon svg {
   width: 18px;
   height: 18px;
 }
 
-.composio-workflow-node-titles {
+.ve-workflow-node-titles {
   display: grid;
   gap: 2px;
   min-width: 0;
 }
 
-.composio-workflow-node-title {
+.ve-workflow-node-title {
   min-width: 0;
   overflow: hidden;
   color: #fff;
@@ -78,7 +78,7 @@
   white-space: nowrap;
 }
 
-.composio-workflow-node-band .composio-workflow-node-subtitle {
+.ve-workflow-node-band .ve-workflow-node-subtitle {
   color: color-mix(in srgb, #fff 78%, transparent);
   font-size: var(--font-ui-smaller);
   font-style: normal;
@@ -87,19 +87,19 @@
   white-space: nowrap;
 }
 
-.composio-workflow-card[data-state="running"] {
+.ve-workflow-card[data-state="running"] {
   box-shadow: inset 0 0 0 2px color-mix(in srgb, #f5b856 80%, transparent);
 }
 
-.composio-workflow-card[data-state="done"] {
+.ve-workflow-card[data-state="done"] {
   box-shadow: inset 0 0 0 2px color-mix(in srgb, #5cc78a 80%, transparent);
 }
 
-.composio-workflow-card[data-state="error"] {
+.ve-workflow-card[data-state="error"] {
   box-shadow: inset 0 0 0 2px color-mix(in srgb, #e85c6d 80%, transparent);
 }
 
-.composio-workflow-icon {
+.ve-workflow-icon {
   display: grid;
   place-items: center;
   flex: 0 0 auto;
@@ -111,13 +111,13 @@
   border-radius: var(--radius-s);
 }
 
-.composio-workflow-ports {
+.ve-workflow-ports {
   display: grid;
   gap: 2px;
   padding: 6px 4px 8px;
 }
 
-.composio-workflow-pin-row {
+.ve-workflow-pin-row {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -126,7 +126,7 @@
   align-items: center;
 }
 
-.composio-workflow-pin {
+.ve-workflow-pin {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -135,17 +135,17 @@
   font-size: var(--font-ui-smaller);
 }
 
-.composio-workflow-pin.is-out {
+.ve-workflow-pin.is-out {
   margin-inline-start: auto;
   flex-direction: row-reverse;
 }
 
-.composio-workflow-pin-glyph {
+.ve-workflow-pin-glyph {
   flex: 0 0 auto;
   box-sizing: border-box;
 }
 
-.composio-workflow-pin.is-exec .composio-workflow-pin-glyph {
+.ve-workflow-pin.is-exec .ve-workflow-pin-glyph {
   width: 12px;
   height: 10px;
   background: transparent;
@@ -153,8 +153,8 @@
   clip-path: polygon(0 0, 55% 0, 100% 50%, 55% 100%, 0 100%);
 }
 
-.composio-workflow-pin.is-list .composio-workflow-pin-glyph,
-.composio-workflow-pin.is-value .composio-workflow-pin-glyph {
+.ve-workflow-pin.is-list .ve-workflow-pin-glyph,
+.ve-workflow-pin.is-value .ve-workflow-pin-glyph {
   width: 10px;
   height: 10px;
   border-radius: 50%;
@@ -162,62 +162,62 @@
   background: transparent;
 }
 
-.composio-workflow-pin.is-value .composio-workflow-pin-glyph {
+.ve-workflow-pin.is-value .ve-workflow-pin-glyph {
   border-color: #eda870;
 }
 
-.composio-workflow-pin.is-yes { color: var(--color-green); }
-.composio-workflow-pin.is-no { color: var(--color-red); }
+.ve-workflow-pin.is-yes { color: var(--color-green); }
+.ve-workflow-pin.is-no { color: var(--color-red); }
 
-.composio-workflow-pin-label {
+.ve-workflow-pin-label {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.composio-workflow-status,
-.composio-workflow-detail,
-.composio-workflow-footer {
+.ve-workflow-status,
+.ve-workflow-detail,
+.ve-workflow-footer {
   color: var(--text-muted);
   font-size: var(--font-ui-small);
   overflow-wrap: anywhere;
 }
 
-.composio-workflow-payload {
+.ve-workflow-payload {
   max-width: 100%;
   overflow: auto;
 }
 
-.composio-workflow-table-scroll {
+.ve-workflow-table-scroll {
   overflow: auto;
   max-inline-size: 100%;
   max-block-size: min(24rem, 55vh);
   outline-offset: -2px;
 }
 
-.composio-workflow-table-scroll:focus-visible { outline: 2px solid var(--interactive-accent); }
+.ve-workflow-table-scroll:focus-visible { outline: 2px solid var(--interactive-accent); }
 
-.composio-workflow-table-scroll .composio-table {
+.ve-workflow-table-scroll .ve-table {
   inline-size: max-content;
   min-inline-size: 100%;
   max-inline-size: none;
   margin: 0;
 }
 
-.composio-workflow-table-scroll :is(th, td) {
+.ve-workflow-table-scroll :is(th, td) {
   min-inline-size: 8rem;
   max-inline-size: 22rem;
   overflow-wrap: anywhere;
   vertical-align: top;
 }
 
-.composio-workflow-table-scroll th {
+.ve-workflow-table-scroll th {
   position: sticky;
   top: 0;
   background: var(--background-primary);
 }
 
-.composio-table-long-value > summary {
+.ve-table-long-value > summary {
   cursor: pointer;
   max-inline-size: 18rem;
   overflow: hidden;
@@ -225,21 +225,21 @@
   white-space: nowrap;
 }
 
-.composio-table-full-value {
+.ve-table-full-value {
   max-inline-size: 18rem;
   margin-block-start: var(--size-4-1);
   overflow-wrap: anywhere;
   white-space: pre-wrap;
 }
 
-.composio-workflow-footer {
+.ve-workflow-footer {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--size-4-2);
 }
 
-.composio-workflow-inspector {
+.ve-workflow-inspector {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   container-type: inline-size;
@@ -247,19 +247,19 @@
   padding-bottom: var(--size-4-6);
 }
 
-.composio-workflow-inspector h4,
-.composio-workflow-inspector h5,
-.composio-workflow-inspector h6 {
+.ve-workflow-inspector h4,
+.ve-workflow-inspector h5,
+.ve-workflow-inspector h6 {
   margin: 0;
   overflow-wrap: anywhere;
 }
 
-.composio-workflow-inspector-list {
+.ve-workflow-inspector-list {
   display: grid;
   gap: 2px;
 }
 
-.composio-workflow-inspector-node {
+.ve-workflow-inspector-node {
   display: grid;
   gap: 2px;
   justify-items: start;
@@ -274,57 +274,57 @@
   box-shadow: none;
 }
 
-.composio-workflow-inspector-node:hover { background-color: var(--background-modifier-hover); }
-.composio-workflow-inspector-node.is-active { background-color: var(--background-modifier-hover); border-color: var(--background-modifier-border); }
-.composio-workflow-inspector-node[aria-pressed="true"] { border-inline-start: 2px solid var(--interactive-accent); }
+.ve-workflow-inspector-node:hover { background-color: var(--background-modifier-hover); }
+.ve-workflow-inspector-node.is-active { background-color: var(--background-modifier-hover); border-color: var(--background-modifier-border); }
+.ve-workflow-inspector-node[aria-pressed="true"] { border-inline-start: 2px solid var(--interactive-accent); }
 
-.composio-workflow-inspector-node-name {
+.ve-workflow-inspector-node-name {
   font-weight: var(--font-semibold);
   overflow-wrap: anywhere;
 }
 
-.composio-workflow-inspector-node-state {
+.ve-workflow-inspector-node-state {
   color: var(--text-muted);
   font-size: var(--font-ui-smaller);
   overflow-wrap: anywhere;
 }
 
-.composio-workflow-inspector-node[data-state="error"] .composio-workflow-inspector-node-state { color: var(--text-error); }
+.ve-workflow-inspector-node[data-state="error"] .ve-workflow-inspector-node-state { color: var(--text-error); }
 
-.composio-workflow-inspector-section {
+.ve-workflow-inspector-section {
   display: grid;
   gap: var(--size-4-2);
   padding-top: var(--size-4-2);
   border-top: 1px solid var(--background-modifier-border);
 }
 
-.composio-workflow-inspector-table {
+.ve-workflow-inspector-table {
   display: grid;
   gap: 2px;
   font-size: var(--font-ui-small);
 }
 
-.composio-workflow-inspector-table tr {
+.ve-workflow-inspector-table tr {
   display: grid;
   grid-template-columns: minmax(70px, auto) 1fr;
   gap: var(--size-4-2);
 }
 
-.composio-workflow-inspector-table th {
+.ve-workflow-inspector-table th {
   color: var(--text-muted);
   font-weight: var(--font-normal);
   text-align: left;
 }
 
-.composio-workflow-inspector-table td { overflow-wrap: anywhere; }
+.ve-workflow-inspector-table td { overflow-wrap: anywhere; }
 
-.composio-workflow-inspector .composio-workflow-payload {
+.ve-workflow-inspector .ve-workflow-payload {
   max-height: 220px;
   margin: 0;
   font-size: var(--font-ui-smaller);
 }
 
-.composio-workflow-inspector-nested {
+.ve-workflow-inspector-nested {
   display: grid;
   gap: var(--size-4-1);
   padding: var(--size-4-2);
@@ -332,118 +332,118 @@
   border-radius: var(--radius-s);
 }
 
-.composio-workflow-inspector-nested-node {
+.ve-workflow-inspector-nested-node {
   display: grid;
   gap: 2px;
   padding-top: var(--size-4-1);
   border-top: 1px solid var(--background-modifier-border);
 }
 
-.composio-workflow-inspector-error {
+.ve-workflow-inspector-error {
   color: var(--text-error);
   font-size: var(--font-ui-small);
   overflow-wrap: anywhere;
 }
 
-.composio-workflow-inspector-form {
+.ve-workflow-inspector-form {
   display: grid;
   gap: var(--size-4-2);
 }
 
-.composio-workflow-node-editor,
-.composio-workflow-graph-controls,
-.composio-workflow-node-editor details[open],
-.composio-workflow-graph-controls details[open] {
+.ve-workflow-node-editor,
+.ve-workflow-graph-controls,
+.ve-workflow-node-editor details[open],
+.ve-workflow-graph-controls details[open] {
   display: grid;
   gap: 8px;
   min-width: 0;
 }
 
-.composio-workflow-graph-controls {
+.ve-workflow-graph-controls {
   border: 0;
   margin: 0;
   padding: 0;
 }
 
-.composio-workflow-editor-connections { display: grid; gap: 6px; }
-.composio-workflow-graph-controls button { text-align: start; white-space: normal; overflow-wrap: anywhere; }
-.composio-workflow-graph-controls label { display: grid; gap: 3px; }
-.composio-workflow-graph-controls select, .composio-workflow-advanced textarea { min-width: 0; width: 100%; }
-.composio-workflow-advanced textarea { resize: vertical; font-family: var(--font-monospace); }
-.composio-workflow-editor-result { min-width: 0; overflow-x: auto; }
-.composio-workflow-inspector [hidden] { display: none; }
+.ve-workflow-editor-connections { display: grid; gap: 6px; }
+.ve-workflow-graph-controls button { text-align: start; white-space: normal; overflow-wrap: anywhere; }
+.ve-workflow-graph-controls label { display: grid; gap: 3px; }
+.ve-workflow-graph-controls select, .ve-workflow-advanced textarea { min-width: 0; width: 100%; }
+.ve-workflow-advanced textarea { resize: vertical; font-family: var(--font-monospace); }
+.ve-workflow-editor-result { min-width: 0; overflow-x: auto; }
+.ve-workflow-inspector [hidden] { display: none; }
 
-.composio-workflow-inspector-row {
+.ve-workflow-inspector-row {
   display: grid;
   grid-template-columns: minmax(70px, auto) minmax(0, 1fr);
   gap: var(--size-4-2);
   align-items: center;
 }
 
-.composio-workflow-var-row {
+.ve-workflow-var-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 6.5rem minmax(0, 1fr) auto;
   gap: var(--size-4-1);
   align-items: center;
 }
 
-.composio-workflow-var-row input,
-.composio-workflow-var-row select { width: 100%; }
+.ve-workflow-var-row input,
+.ve-workflow-var-row select { width: 100%; }
 
 @container (max-width: 32rem) {
-  .composio-workflow-var-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .ve-workflow-var-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
 
-.composio-workflow-inspector-label {
+.ve-workflow-inspector-label {
   color: var(--text-muted);
   font-size: var(--font-ui-small);
 }
 
-.composio-workflow-inspector-row input,
-.composio-workflow-inspector-row select,
-.composio-workflow-inspector-row textarea {
+.ve-workflow-inspector-row input,
+.ve-workflow-inspector-row select,
+.ve-workflow-inspector-row textarea {
   width: 100%;
 }
 
-.composio-workflow-inspector-row .composio-workflow-query {
+.ve-workflow-inspector-row .ve-workflow-query {
   min-block-size: 9.5em;
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
 
 @container (max-width: 32rem) {
-  .composio-workflow-inspector-row {
+  .ve-workflow-inspector-row {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--size-4-1);
   }
 }
 
-.composio-workflow-inspector-row textarea {
+.ve-workflow-inspector-row textarea {
   min-height: 88px;
   resize: vertical;
   font-family: var(--font-monospace);
 }
 
-.composio-workflow-inspector-actions {
+.ve-workflow-inspector-actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: var(--size-4-2);
 }
 
-.composio-workflow-dataview-preview {
+.ve-workflow-dataview-preview {
   margin-top: var(--size-4-2);
 }
 
-.composio-workflow-dataview-preview:empty { display: none; }
+.ve-workflow-dataview-preview:empty { display: none; }
 
-.composio-workflow-params,
-.composio-workflow-param-field {
+.ve-workflow-params,
+.ve-workflow-param-field {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
 }
 
-.composio-workflow-params { gap: var(--size-4-3); }
-.composio-workflow-param-field { gap: var(--size-4-1); }
-.composio-workflow-param-field input { width: 100%; }
-.composio-workflow-param-field .composio-block-error:empty { display: none; }
+.ve-workflow-params { gap: var(--size-4-3); }
+.ve-workflow-param-field { gap: var(--size-4-1); }
+.ve-workflow-param-field input { width: 100%; }
+.ve-workflow-param-field .ve-block-error:empty { display: none; }

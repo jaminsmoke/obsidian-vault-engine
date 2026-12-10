@@ -1,12 +1,12 @@
 /* ---------- Ajustes del plugin ---------- */
 
-.composio-status-card-row {
+.ve-status-card-row {
   display: block;
   padding: 0;
   border: 0;
 }
 
-.composio-status-card {
+.ve-status-card {
   width: 100%;
   padding: 12px;
   border: 1px solid var(--background-modifier-border);
@@ -14,18 +14,18 @@
   background: var(--background-secondary);
 }
 
-.composio-status-head {
+.ve-status-head {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
 }
 
-.composio-status-head strong {
+.ve-status-head strong {
   font-size: 13px;
 }
 
-.composio-dot {
+.ve-dot {
   display: inline-block;
   width: 8px;
   height: 8px;
@@ -33,51 +33,51 @@
   background: var(--text-faint);
 }
 
-.composio-dot.is-ok {
+.ve-dot.is-ok {
   background: var(--color-green);
   box-shadow: 0 0 0 3px rgba(var(--color-green-rgb), 0.2);
 }
 
-.composio-dot.is-warn {
+.ve-dot.is-warn {
   background: var(--color-yellow);
   box-shadow: 0 0 0 3px rgba(var(--color-yellow-rgb), 0.2);
 }
 
-.composio-dot.is-bad {
+.ve-dot.is-bad {
   background: var(--color-red);
   box-shadow: 0 0 0 3px rgba(var(--color-red-rgb), 0.2);
 }
 
-.composio-security-section {
+.ve-security-section {
   margin: 10px 0;
   padding-top: 8px;
   border-top: 1px solid var(--background-modifier-border);
 }
 
-.composio-security-title {
+.ve-security-title {
   display: block;
   margin-bottom: 8px;
   font-size: 12px;
 }
 
-.composio-security-rows {
+.ve-security-rows {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.composio-security-row {
+.ve-security-row {
   display: flex;
   align-items: flex-start;
   gap: 8px;
 }
 
-.composio-security-row .composio-dot {
+.ve-security-row .ve-dot {
   margin-top: 5px;
   flex-shrink: 0;
 }
 
-.composio-security-body {
+.ve-security-body {
   flex: 1;
   min-width: 0;
   display: flex;
@@ -85,66 +85,66 @@
   gap: 2px;
 }
 
-.composio-security-label {
+.ve-security-label {
   font-size: 12px;
   font-weight: 600;
 }
 
-.composio-security-detail {
+.ve-security-detail {
   font-size: 12px;
   color: var(--text-muted);
   line-height: 1.35;
 }
 
-.composio-security-action {
+.ve-security-action {
   flex-shrink: 0;
   height: auto;
   padding: 2px 8px;
   font-size: 11px;
 }
 
-.composio-onboarding-modal .composio-onboarding-footer {
+.ve-onboarding-modal .ve-onboarding-footer {
   margin-top: 12px;
   padding-top: 8px;
   border-top: 1px solid var(--background-modifier-border);
 }
 
-.composio-status-card .composio-hint {
+.ve-status-card .ve-hint {
   margin: 6px 0 10px;
 }
 
-.composio-status-card .composio-actions {
+.ve-status-card .ve-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
 
-.composio-status-card button {
+.ve-status-card button {
   height: auto;
   padding: 4px 10px;
   font-size: 12px;
 }
 
-.composio-status-feedback {
+.ve-status-feedback {
   margin-top: 8px;
   font-size: 12px;
   line-height: 1.4;
 }
 
-.composio-status-feedback.is-ok {
+.ve-status-feedback.is-ok {
   color: var(--text-success);
 }
 
-.composio-status-feedback.is-error {
+.ve-status-feedback.is-error {
   color: var(--text-error);
 }
 
-.composio-secret-input {
+.ve-secret-input {
   width: 100%;
   min-width: 200px;
 }
 
-.composio-user-id-list {
+.ve-user-id-list {
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -153,7 +153,7 @@
   overflow: auto;
 }
 
-.composio-user-id-row {
+.ve-user-id-row {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -163,31 +163,31 @@
   border-radius: var(--radius-s);
 }
 
-.composio-user-id-value {
+.ve-user-id-value {
   font-family: var(--font-monospace);
   font-size: 12px;
   word-break: break-all;
 }
 
-.composio-accounts-section .setting-item-control {
+.ve-accounts-section .setting-item-control {
   width: 100%;
   justify-content: stretch;
 }
 
-.composio-accounts-panel {
+.ve-accounts-panel {
   width: 100%;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.composio-accounts-toolbar {
+.ve-accounts-toolbar {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
 
-.composio-accounts-list {
+.ve-accounts-list {
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -195,7 +195,7 @@
   overflow: auto;
 }
 
-.composio-account-row {
+.ve-account-row {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -205,25 +205,25 @@
   border-radius: var(--radius-s);
 }
 
-.composio-account-toolkit {
+.ve-account-toolkit {
   font-weight: 600;
   font-size: 13px;
 }
 
-.composio-setting-icon {
+.ve-setting-icon {
   display: inline-flex;
   margin-right: 6px;
   vertical-align: -2px;
   color: var(--text-muted);
 }
 
-.composio-setting-icon svg {
+.ve-setting-icon svg {
   width: 16px;
   height: 16px;
 }
 
 /* Panel de tools en Ajustes → Herramientas (P127 + layout P129). */
-.composio-tools-settings-page {
+.ve-tools-settings-page {
   display: flex;
   flex-direction: column;
   min-height: 0;
@@ -231,7 +231,7 @@
   padding-bottom: 8px;
 }
 
-.composio-tools-panel {
+.ve-tools-panel {
   display: flex;
   flex-direction: column;
   flex: 1 1 auto;
@@ -242,14 +242,14 @@
   background: transparent;
 }
 
-.composio-tools-chrome {
+.ve-tools-chrome {
   flex: 0 0 auto;
   padding-bottom: 8px;
   border-bottom: 1px solid var(--background-modifier-border);
   background: var(--background-primary);
 }
 
-.composio-tools-meta {
+.ve-tools-meta {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -257,26 +257,26 @@
   margin-bottom: 6px;
 }
 
-.composio-tools-meta .composio-subtitle {
+.ve-tools-meta .ve-subtitle {
   margin: 0;
   flex: 1 1 auto;
 }
 
-.composio-tools-panel .composio-search-wrap {
+.ve-tools-panel .ve-search-wrap {
   position: static;
   padding: 0;
   background: transparent;
 }
 
-.composio-tools-panel .composio-summary {
+.ve-tools-panel .ve-summary {
   margin-bottom: 6px;
 }
 
-.composio-tools-panel .composio-subtabs {
+.ve-tools-panel .ve-subtabs {
   margin-bottom: 8px;
 }
 
-.composio-tools-list {
+.ve-tools-list {
   flex: 1 1 auto;
   min-height: 0;
   overflow: auto;
@@ -284,7 +284,7 @@
   margin: 0;
 }
 
-.composio-execution-log-list {
+.ve-execution-log-list {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -293,14 +293,14 @@
   overflow: auto;
 }
 
-.composio-execution-log-row {
+.ve-execution-log-row {
   padding: 8px 10px;
   border: 1px solid var(--background-modifier-border);
   border-radius: var(--radius-s);
   background: var(--background-secondary);
 }
 
-.composio-execution-log-row strong {
+.ve-execution-log-row strong {
   display: block;
   font-size: 12px;
   word-break: break-all;

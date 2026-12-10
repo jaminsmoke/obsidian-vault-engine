@@ -1,13 +1,13 @@
 import { Notice, type SettingDefinitionItem } from "obsidian";
 import { errorMessage } from "../../../core/runtime/errors";
 import { t } from "../../../core/i18n";
-import type { ComposioSettingTab } from "../tab";
+import type { VaultEngineSettingTab } from "../tab";
 import { formatBytes } from "../helpers";
 import { rememberSection } from "./remember-section";
 
 /** Página Ajustes → Catálogo. */
 export function buildCatalogSettingsPage(
-  tab: ComposioSettingTab,
+  tab: VaultEngineSettingTab,
   opts: { hasProjectKey: boolean; toolsText: string; sessionText: string },
 ): SettingDefinitionItem {
   return {

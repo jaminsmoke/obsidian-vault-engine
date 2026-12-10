@@ -9,10 +9,10 @@ import {
 } from "../../core/security/keys/scoped-key";
 import { groupUserIds } from "../../integrations/others/composio/user-ids";
 import { ConfirmMessageModal, UserIdPickerModal } from "../modals";
-import type { ComposioSettingTab } from "./tab";
+import type { VaultEngineSettingTab } from "./tab";
 
 export function renderKeyRow(
-  this: ComposioSettingTab,
+  this: VaultEngineSettingTab,
   setting: Setting,
   saved: boolean,
 ): void {
@@ -117,7 +117,7 @@ export function renderKeyRow(
       captured = text;
       text.inputEl.type = "password";
       text.inputEl.autocomplete = "off";
-      text.inputEl.addClass("composio-secret-input");
+      text.inputEl.addClass("ve-secret-input");
       text.setPlaceholder(saved ? t("settings.keyPlaceholderSaved") : t("settings.keyPlaceholder"));
     });
     setting.addButton((button) =>
@@ -164,7 +164,7 @@ export function renderKeyRow(
   }
 }
 
-export function renderUserRow(this: ComposioSettingTab, setting: Setting): void {
+export function renderUserRow(this: VaultEngineSettingTab, setting: Setting): void {
   let captured: TextComponent | null = null;
 
   setting.addText((text) => {
@@ -209,7 +209,7 @@ export function renderUserRow(this: ComposioSettingTab, setting: Setting): void 
 }
 
 export async function commitUserId(
-  this: ComposioSettingTab,
+  this: VaultEngineSettingTab,
   input: TextComponent | null,
 ): Promise<void> {
   if (!input) return;

@@ -3,10 +3,10 @@ import { t } from "../core/i18n";
 import { MEMORY_CACHE_TTL_MS } from "../core/runtime/time/limits";
 import { toolCatalogKey } from "../integrations/others/composio/tools/catalog-key";
 import type { ComposioTool, ComposioToolkitStatus } from "../integrations/others/composio/client";
-import type ComposioToolsPlugin from "../main";
+import type VaultEnginePlugin from "../main";
 import { catalogRequests } from "./catalog-requests";
 
-function fetchTools(plugin: ComposioToolsPlugin): Promise<ComposioTool[]> {
+function fetchTools(plugin: VaultEnginePlugin): Promise<ComposioTool[]> {
   return catalogRequests(plugin).tools.load(() => toolCatalogKey(plugin.settings), async (assertCurrent) => {
     const tools = await plugin.client.listTools();
     assertCurrent();
@@ -20,7 +20,7 @@ function fetchTools(plugin: ComposioToolsPlugin): Promise<ComposioTool[]> {
   });
 }
 
-export async function refreshTools(this: ComposioToolsPlugin, force = false): Promise<ComposioTool[]> {
+export async function refreshTools(this: VaultEnginePlugin, force = false): Promise<ComposioTool[]> {
   if (force) this.settings.sessionId = "";
   const tools = await fetchTools(this);
   await this.saveSettings();
@@ -28,13 +28,13 @@ export async function refreshTools(this: ComposioToolsPlugin, force = false): Pr
   return tools;
 }
 
-export async function refreshToolsSilently(this: ComposioToolsPlugin): Promise<void> {
+export async function refreshToolsSilently(this: VaultEnginePlugin): Promise<void> {
   await fetchTools(this).catch(() => {
     // Si sigue vigente, la copia cacheada se puede mostrar mientras falla la red.
   });
 }
 
-export async function loadToolkits(this: ComposioToolsPlugin, force = false): Promise<ComposioToolkitStatus[]> {
+export async function loadToolkits(this: VaultEnginePlugin, force = false): Promise<ComposioToolkitStatus[]> {
   const fetch = () => catalogRequests(this).toolkits.load(() => this.client.accountScope, async (assertCurrent) => {
     const toolkits = await this.client.listToolkits();
     assertCurrent();

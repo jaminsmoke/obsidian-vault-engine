@@ -1,11 +1,11 @@
 import type { SettingDefinitionItem } from "obsidian";
 import { normalizeLocaleMode, setLocaleMode, t, type LocaleMode } from "../../../core/i18n";
 import { refreshProjectVaultExplorer } from "../../../modules/vault-system";
-import type { ComposioSettingTab } from "../tab";
+import type { VaultEngineSettingTab } from "../tab";
 import { rememberSection } from "./remember-section";
 
 /** Página Ajustes → General (idioma, etc.). */
-export function buildGeneralSettingsPage(tab: ComposioSettingTab): SettingDefinitionItem {
+export function buildGeneralSettingsPage(tab: VaultEngineSettingTab): SettingDefinitionItem {
   const settings = tab.plugin.settings;
   return {
     type: "page",

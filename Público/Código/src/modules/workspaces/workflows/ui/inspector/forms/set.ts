@@ -10,7 +10,7 @@ export function renderSetForm(
   save: SaveNode,
   variables?: Record<string, WorkflowInput>,
 ) {
-  const form = parent.createDiv({ cls: "composio-workflow-inspector-form" });
+  const form = parent.createDiv({ cls: "ve-workflow-inspector-form" });
   const names = Object.keys(variables ?? {});
   if (!names.includes(node.name)) names.unshift(node.name);
   const name = formRow(form, "name").row.createEl("select");
@@ -18,13 +18,13 @@ export function renderSetForm(
     name.createEl("option", { value, text: value }).selected = value === node.name;
   }
   if (!variables || Object.keys(variables).length === 0) {
-    form.createEl("p", { text: t("wf.insp.varsHint"), cls: "composio-hint" });
+    form.createEl("p", { text: t("wf.insp.varsHint"), cls: "ve-hint" });
   }
   const value = formRow(form, t("wf.insp.setValue")).row.createEl("textarea");
   value.value = node.value === undefined ? "" : stringifyYaml(node.value);
   value.rows = 4;
   value.spellcheck = false;
-  form.createEl("p", { text: t("wf.summary.setNext"), cls: "composio-hint" });
+  form.createEl("p", { text: t("wf.summary.setNext"), cls: "ve-hint" });
 
   const editor = formActions(form);
   editor.addSave(t("wf.insp.save"), async () => {

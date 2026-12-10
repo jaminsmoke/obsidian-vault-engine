@@ -12,7 +12,9 @@ export type WorkflowGraph = {
 };
 
 export function workflowSource(text: string): string | undefined {
-  const found = [...text.matchAll(/^ {0,3}```composio-workflow[ \t]*\r?\n([\s\S]*?)^ {0,3}```[ \t]*\r?$/gm)];
+  const found = [
+    ...text.matchAll(/^ {0,3}```(?:composio|ve)-workflow[ \t]*\r?\n([\s\S]*?)^ {0,3}```[ \t]*\r?$/gm),
+  ];
   if (found.length > 1) throw new Error(t("wfe.oneNodePerCard"));
   return found[0]?.[1];
 }

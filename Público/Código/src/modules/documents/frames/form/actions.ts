@@ -14,12 +14,12 @@ import {
 import type { BaseComposioFrame } from "../base/base";
 
 export function createResultArea(this: BaseComposioFrame, root: HTMLElement): HTMLElement {
-  const wrap = root.createDiv({ cls: "composio-block-result-wrap" });
-  const resultEl = wrap.createEl("pre", { cls: "composio-block-result" });
+  const wrap = root.createDiv({ cls: "ve-block-result-wrap" });
+  const resultEl = wrap.createEl("pre", { cls: "ve-block-result" });
   resultEl.setText("");
   const copy = wrap.createEl("button", {
     text: t("common.copy"),
-    cls: "composio-block-copy",
+    cls: "ve-block-copy",
   });
   copy.title = t("block.copyResult");
   copy.onclick = () => {
@@ -43,17 +43,17 @@ export async function renderButton(this: BaseComposioFrame, root: HTMLElement): 
   if (this.config.description) {
     root.createDiv({
       text: this.config.description,
-      cls: "composio-block-desc",
+      cls: "ve-block-desc",
     });
   }
 
-  const actions = root.createDiv({ cls: "composio-block-actions" });
+  const actions = root.createDiv({ cls: "ve-block-actions" });
   const resultEl = this.createResultArea(root);
   const writeDisabled = await this.renderAction(actions, this.config, resultEl);
   if (writeDisabled) {
     root.createDiv({
       text: t("block.writeDisabled"),
-      cls: "composio-hint",
+      cls: "ve-hint",
     });
   }
 }
@@ -63,18 +63,18 @@ export async function renderActions(this: BaseComposioFrame, root: HTMLElement):
   if (configs.length === 0) {
     root.createDiv({
       text: t("block.actionsNeedButtons"),
-      cls: "composio-block-error",
+      cls: "ve-block-error",
     });
     return;
   }
   if (this.config.description) {
     root.createDiv({
       text: this.config.description,
-      cls: "composio-block-desc",
+      cls: "ve-block-desc",
     });
   }
 
-  const actions = root.createDiv({ cls: "composio-block-actions" });
+  const actions = root.createDiv({ cls: "ve-block-actions" });
   const resultEl = this.createResultArea(root);
   let writeDisabled = false;
   for (const config of configs) {
@@ -85,7 +85,7 @@ export async function renderActions(this: BaseComposioFrame, root: HTMLElement):
   if (writeDisabled) {
     root.createDiv({
       text: t("block.writeDisabledSome"),
-      cls: "composio-hint",
+      cls: "ve-hint",
     });
   }
 }
@@ -100,7 +100,7 @@ export async function renderAction(
   try {
     tool = await this.getTool(config.tool);
   } catch (error) {
-    parent.createDiv({ text: errorMessage(error), cls: "composio-block-error" });
+    parent.createDiv({ text: errorMessage(error), cls: "ve-block-error" });
     return false;
   }
   const button = parent.createEl("button", {
@@ -172,12 +172,12 @@ export async function executeAction(
     if (isExecutionFailed(result)) {
       const message = executionErrorMessage(result);
       resultEl.setText(message);
-      resultEl.addClass("composio-block-error");
+      resultEl.addClass("ve-block-error");
       new Notice(t("common.composioNotice", { message }));
       return;
     }
     const pretty = JSON.stringify(result.data ?? result, null, 2);
-    resultEl.removeClass("composio-block-error");
+    resultEl.removeClass("ve-block-error");
     const mode = config.result ?? "inline";
     resultEl.setText(mode === "notice" ? "" : pretty);
     if (mode === "notice" || mode === "both") {
@@ -194,7 +194,7 @@ export async function executeAction(
   } catch (error) {
     const message = errorMessage(error);
     resultEl.setText(message);
-    resultEl.addClass("composio-block-error");
+    resultEl.addClass("ve-block-error");
     new Notice(t("common.composioNotice", { message }));
   } finally {
     button.disabled = false;

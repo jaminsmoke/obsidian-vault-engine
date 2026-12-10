@@ -7,7 +7,7 @@ export function iconButton(
   label: string,
   onClick: () => void,
 ): HTMLButtonElement {
-  const button = parent.createEl("button", { cls: "composio-icon-button" });
+  const button = parent.createEl("button", { cls: "ve-icon-button" });
   setIcon(button, icon);
   button.setAttribute("aria-label", label);
   button.setAttribute("title", label);

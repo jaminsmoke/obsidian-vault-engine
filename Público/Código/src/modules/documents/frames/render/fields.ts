@@ -40,7 +40,7 @@ export function renderFields(
 ): void {
   if (!this.valueEl) return;
   this.valueEl.empty();
-  this.valueEl.removeClass("composio-block-error");
+  this.valueEl.removeClass("ve-block-error");
 
   if (isExecutionFailed(result)) {
     this.renderError(executionErrorMessage(result));
@@ -54,16 +54,16 @@ export function renderFields(
   }
 
   const data = result.data ?? result;
-  const list = this.valueEl.createDiv({ cls: "composio-fields" });
+  const list = this.valueEl.createDiv({ cls: "ve-fields" });
 
   for (const prop of props) {
     if (!prop?.path && !prop?.template) continue;
-    const row = list.createDiv({ cls: "composio-field-row" });
+    const row = list.createDiv({ cls: "ve-field-row" });
     row.createSpan({
       text: prop.label || prop.path || "",
-      cls: "composio-field-name",
+      cls: "ve-field-name",
     });
-    const valueEl = row.createSpan({ cls: "composio-field-value" });
+    const valueEl = row.createSpan({ cls: "ve-field-value" });
 
     const display = fieldDisplay(prop, data);
     if (display.empty) {
@@ -81,7 +81,7 @@ export function renderFields(
         valueEl.setText(display.text);
       }
     } else if (format === "badge") {
-      const badge = valueEl.createSpan({ text: display.text, cls: "composio-badge" });
+      const badge = valueEl.createSpan({ text: display.text, cls: "ve-badge" });
       const color = prop.map?.[asText(display.raw)];
       if (color) badge.addClass(`is-${color}`);
     } else if (format === "link") {

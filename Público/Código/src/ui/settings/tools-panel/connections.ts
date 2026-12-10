@@ -24,7 +24,7 @@ export function renderConnections(
     this.toolkitsLoaded = true;
   }
   const connected = this.connectedCount();
-  const summary = chrome.createDiv({ cls: "composio-summary" });
+  const summary = chrome.createDiv({ cls: "ve-summary" });
   if (this.toolkitsLoaded) {
     const updated = formatCatalogTime(this.plugin.toolkitsUpdatedAt);
     summary.setText(
@@ -35,9 +35,9 @@ export function renderConnections(
     summary.setText(t("conn.loadingSummary"));
   }
 
-  const subtabs = chrome.createDiv({ cls: "composio-subtabs" });
+  const subtabs = chrome.createDiv({ cls: "ve-subtabs" });
   const allTab = subtabs.createEl("button", {
-    cls: "composio-subtab" + (this.toolkitFilter === "all" ? " is-active" : ""),
+    cls: "ve-subtab" + (this.toolkitFilter === "all" ? " is-active" : ""),
     text: this.toolkitsLoaded
       ? t("conn.tabAllCount", { count: this.toolkits.length })
       : t("conn.tabAll"),
@@ -48,7 +48,7 @@ export function renderConnections(
     void this.render();
   };
   const connectedTab = subtabs.createEl("button", {
-    cls: "composio-subtab" + (this.toolkitFilter === "connected" ? " is-active" : ""),
+    cls: "ve-subtab" + (this.toolkitFilter === "connected" ? " is-active" : ""),
     text:
       this.connectedLoaded || this.toolkitsLoaded
         ? t("conn.tabConnectedCount", { count: connected })
@@ -60,7 +60,7 @@ export function renderConnections(
     void this.render();
   };
 
-  const searchWrap = chrome.createDiv({ cls: "composio-search-wrap" });
+  const searchWrap = chrome.createDiv({ cls: "ve-search-wrap" });
   const search = new SearchComponent(searchWrap);
   search.setPlaceholder(t("conn.searchPlaceholder"));
   search.inputEl.setAttribute("aria-label", t("conn.searchLabel"));
@@ -71,31 +71,31 @@ export function renderConnections(
     paint();
     this.scheduleRemoteSearch();
   });
-  this.connectionStatusEl = searchWrap.createDiv({ cls: "composio-list-status" });
+  this.connectionStatusEl = searchWrap.createDiv({ cls: "ve-list-status" });
 
-  const list = root.createDiv({ cls: "composio-connections composio-tools-list" });
+  const list = root.createDiv({ cls: "ve-connections ve-tools-list" });
 
   const paint = (): void => {
     this.repaintConnections = paint;
     list.empty();
     if (this.toolkitError) {
-      list.createDiv({ text: this.toolkitError, cls: "composio-block-error" });
+      list.createDiv({ text: this.toolkitError, cls: "ve-block-error" });
       const retry = list.createEl("button", { text: t("conn.retry") });
       retry.onclick = () => void this.refreshToolkits();
       return;
     }
     if (this.toolkitFilter === "connected" && !this.connectedLoaded) {
       if (this.connectedError) {
-        list.createDiv({ text: this.connectedError, cls: "composio-block-error" });
+        list.createDiv({ text: this.connectedError, cls: "ve-block-error" });
         const retry = list.createEl("button", { text: t("conn.retry") });
         retry.onclick = () => void this.ensureConnectedToolkits(true);
       } else {
-        list.createDiv({ text: t("conn.checkingConnected"), cls: "composio-hint" });
+        list.createDiv({ text: t("conn.checkingConnected"), cls: "ve-hint" });
       }
       return;
     }
     if (this.toolkitFilter === "all" && !this.toolkitsLoaded) {
-      list.createDiv({ text: t("conn.loadingApps"), cls: "composio-hint" });
+      list.createDiv({ text: t("conn.loadingApps"), cls: "ve-hint" });
       return;
     }
 
@@ -119,13 +119,13 @@ export function renderConnections(
     const filtered = [...local, ...remoteExtra];
     if (filtered.length === 0) {
       if (this.remoteLoading) {
-        list.createDiv({ text: t("conn.searchingCatalog"), cls: "composio-hint" });
+        list.createDiv({ text: t("conn.searchingCatalog"), cls: "ve-hint" });
         return;
       }
       if (this.toolkitFilter === "connected" && !query) {
         list.createDiv({
           text: t("conn.noneConnected"),
-          cls: "composio-empty-inline",
+          cls: "ve-empty-inline",
         });
         const browse = list.createEl("button", { text: t("conn.browseAll") });
         browse.onclick = () => {
@@ -133,7 +133,7 @@ export function renderConnections(
           void this.render();
         };
       } else {
-        list.createDiv({ text: t("common.noResults"), cls: "composio-empty-inline" });
+        list.createDiv({ text: t("common.noResults"), cls: "ve-empty-inline" });
       }
       return;
     }
@@ -165,7 +165,7 @@ export function renderConnections(
         text: t("conn.showing", { shown: visible.length, total: sorted.length }),
       });
       const more = this.connectionStatusEl.createEl("button", {
-        cls: "composio-ghost-button",
+        cls: "ve-ghost-button",
         text: t("conn.showMore"),
       });
       more.onclick = () => {
@@ -182,7 +182,7 @@ export function renderConnections(
           ? t("conn.fromFullCatalog", { count: remoteExtra.length })
           : "";
       if (remoteLabel) {
-        this.connectionStatusEl.createSpan({ text: remoteLabel, cls: "composio-hint" });
+        this.connectionStatusEl.createSpan({ text: remoteLabel, cls: "ve-hint" });
       }
     }
   };
@@ -257,26 +257,26 @@ export function renderToolkit(
   repaint: () => void,
   toolkitTools: ComposioTool[],
 ): void {
-  const item = parent.createDiv({ cls: "composio-toolkit-item" });
-  const row = item.createDiv({ cls: "composio-toolkit" });
+  const item = parent.createDiv({ cls: "ve-toolkit-item" });
+  const row = item.createDiv({ cls: "ve-toolkit" });
   const toolkitName = toolkit.name || toolkit.slug;
-  const bodyId = `composio-toolkit-tools-${crypto.randomUUID()}`;
+  const bodyId = `ve-toolkit-tools-${crypto.randomUUID()}`;
   const toggle = row.createEl("button", {
-    cls: "composio-toolkit-toggle",
+    cls: "ve-toolkit-toggle",
     attr: { type: "button", "aria-controls": bodyId, "aria-label": t("conn.toolsForApp", { app: toolkitName }) },
   });
-  const caret = toggle.createSpan({ cls: "composio-toolkit-caret", attr: { "aria-hidden": "true" } });
+  const caret = toggle.createSpan({ cls: "ve-toolkit-caret", attr: { "aria-hidden": "true" } });
   const logo = toolkit.meta?.logo;
   const initial = toolkitName.slice(0, 1).toUpperCase();
   const placeholder = (): HTMLSpanElement => {
     const box = toggle.ownerDocument.createElement("span");
-    box.className = "composio-toolkit-logo is-placeholder";
+    box.className = "ve-toolkit-logo is-placeholder";
     box.setText(initial);
     box.setAttribute("aria-hidden", "true");
     return box;
   };
   if (logo) {
-    const img = toggle.createEl("img", { cls: "composio-toolkit-logo" });
+    const img = toggle.createEl("img", { cls: "ve-toolkit-logo" });
     img.src = logo;
     img.alt = "";
     img.loading = "lazy";
@@ -286,32 +286,32 @@ export function renderToolkit(
     toggle.appendChild(placeholder());
   }
 
-  const info = toggle.createSpan({ cls: "composio-toolkit-info" });
-  info.createSpan({ text: toolkitName, cls: "composio-toolkit-name" });
+  const info = toggle.createSpan({ cls: "ve-toolkit-info" });
+  info.createSpan({ text: toolkitName, cls: "ve-toolkit-name" });
   const meta = [toolkit.slug];
   if (toolkit.is_no_auth) meta.push(t("conn.noAuthMeta"));
   if (toolkitTools.length > 0) {
     meta.push(t("conn.toolsCount", { count: toolkitTools.length }));
   }
-  info.createSpan({ text: meta.join(" · "), cls: "composio-tool-meta" });
+  info.createSpan({ text: meta.join(" · "), cls: "ve-tool-meta" });
   const accounts = this.accountsFor(toolkit.slug);
   if (accounts.length > 0) {
     info.createSpan({
       text: accounts.map((account) => this.accountLabel(account)).join(" · "),
-      cls: "composio-toolkit-accounts",
+      cls: "ve-toolkit-accounts",
     });
   }
 
-  const action = row.createDiv({ cls: "composio-toolkit-action" });
+  const action = row.createDiv({ cls: "ve-toolkit-action" });
   if (toolkit.is_no_auth) {
-    action.createSpan({ text: t("conn.noAuthBadge"), cls: "composio-badge is-gray" });
+    action.createSpan({ text: t("conn.noAuthBadge"), cls: "ve-badge is-gray" });
   } else if (this.isConnected(toolkit) || accounts.length > 0) {
     action.createSpan({
       text:
         accounts.length > 1
           ? t("conn.accountsCount", { count: accounts.length })
           : t("view.connectedBadge"),
-      cls: "composio-badge is-green",
+      cls: "ve-badge is-green",
     });
     const add = action.createEl("button", { text: t("detail.addAccount") });
     add.setAttribute("title", t("detail.addAccountTitle"));
@@ -329,7 +329,7 @@ export function renderToolkit(
     };
   }
 
-  const body = item.createDiv({ cls: "composio-toolkit-tools", attr: { id: bodyId } });
+  const body = item.createDiv({ cls: "ve-toolkit-tools", attr: { id: bodyId } });
   const paintOpen = () => {
     const open = this.expandedToolkits.has(toolkit.slug);
     toggle.setAttribute("aria-expanded", String(open));
@@ -356,11 +356,11 @@ export async function connectToolkit(
   repaint: () => void,
 ): Promise<void> {
   action.empty();
-  action.createSpan({ text: t("conn.opening"), cls: "composio-hint" });
+  action.createSpan({ text: t("conn.opening"), cls: "ve-hint" });
   try {
     const accountId = await this.plugin.startToolkitConnection(toolkit.slug);
     action.empty();
-    action.createSpan({ text: t("detail.waitingAuth"), cls: "composio-hint" });
+    action.createSpan({ text: t("detail.waitingAuth"), cls: "ve-hint" });
     const result = await this.plugin.waitForConnection(accountId);
     if (result === "ACTIVE") {
       await this.plugin.includeToolkit(toolkit.slug);
@@ -386,7 +386,7 @@ export async function connectToolkit(
     const message = errorMessage(error);
     new Notice(t("common.composioNotice", { message }));
     action.empty();
-    action.createSpan({ text: message, cls: "composio-block-error" });
+    action.createSpan({ text: message, cls: "ve-block-error" });
   }
 }
 

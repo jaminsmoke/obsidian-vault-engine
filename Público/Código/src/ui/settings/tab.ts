@@ -13,7 +13,7 @@ import {
 import { applyWorkspacesEnabled } from "../../modules/workspaces/packages/ui/commands";
 import { refreshWorkspaceExplorer } from "../../modules/workspaces/packages/ui/explorer";
 import { ConfirmHostModal } from "../modals";
-import type ComposioToolsPlugin from "../../main";
+import type VaultEnginePlugin from "../../main";
 import { decorateSettingIcons } from "./appearance";
 import {
   renderAccountsSection,
@@ -24,14 +24,14 @@ import { commitUserId, renderKeyRow, renderUserRow } from "./connection";
 import { getSettingDefinitions } from "./definitions";
 import { copyDiagnostic, renderStatusCard, testConnection } from "./status";
 
-export class ComposioSettingTab extends PluginSettingTab {
-  plugin: ComposioToolsPlugin;
+export class VaultEngineSettingTab extends PluginSettingTab {
+  plugin: VaultEnginePlugin;
   /** Feedback de la última prueba/validación de Project API key. */
   protected keyFeedback: { kind: "project"; text: string; ok: boolean } | null = null;
   accountsLoadState: AccountsLoadState = { kind: "idle" };
   accountsShowNames = false;
 
-  constructor(app: App, plugin: ComposioToolsPlugin) {
+  constructor(app: App, plugin: VaultEnginePlugin) {
     super(app, plugin);
     this.plugin = plugin;
   }

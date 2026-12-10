@@ -1,5 +1,5 @@
 import type { Plugin } from "obsidian";
-import type ComposioToolsPlugin from "../../../main";
+import type VaultEnginePlugin from "../../../main";
 import { isHtmlElement, rootItemContainer } from "./explorer-dom";
 import {
   isExplorerPaintLocked,
@@ -17,7 +17,7 @@ export { isExplorerPaintLocked, withExplorerPaintLock } from "./explorer-paint-l
 
 /** Pinta root sintético + etiquetas de zona/subbóveda/trackeo en el file explorer. */
 export function registerProjectVaultExplorer(plugin: Plugin): void {
-  const composio = plugin as ComposioToolsPlugin;
+  const composio = plugin as VaultEnginePlugin;
   let scheduled = 0;
   const schedule = (): void => {
     if (scheduled || isExplorerPaintLocked()) return;

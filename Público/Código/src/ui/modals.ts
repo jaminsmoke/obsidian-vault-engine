@@ -1,16 +1,16 @@
 import { App, Modal, Notice } from "obsidian";
-import type ComposioToolsPlugin from "../main";
+import type VaultEnginePlugin from "../main";
 import { t } from "../core/i18n";
 import { errorMessage } from "../core/runtime/errors";
 import { prettyJson } from "../core/data/json";
 import { type UserIdGroup } from "../integrations/others/composio/user-ids";
 
 export class ConnectModal extends Modal {
-  plugin: ComposioToolsPlugin;
+  plugin: VaultEnginePlugin;
   private toolkit = "gmail";
   private statusEl: HTMLElement | null = null;
 
-  constructor(app: App, plugin: ComposioToolsPlugin) {
+  constructor(app: App, plugin: VaultEnginePlugin) {
     super(app);
     this.plugin = plugin;
   }
@@ -21,10 +21,10 @@ export class ConnectModal extends Modal {
     contentEl.createEl("p", { text: t("modal.connect.body") });
 
     let input: HTMLInputElement | null = null;
-    const status = contentEl.createEl("p", { cls: "composio-hint" });
+    const status = contentEl.createEl("p", { cls: "ve-hint" });
     this.statusEl = status;
 
-    const row = contentEl.createDiv({ cls: "composio-actions" });
+    const row = contentEl.createDiv({ cls: "ve-actions" });
     const field = row.createEl("input", {
       type: "text",
       placeholder: "gmail",
@@ -47,7 +47,7 @@ export class ConnectModal extends Modal {
 
   private async connect(): Promise<void> {
     if (!this.statusEl) return;
-    this.statusEl.removeClass("composio-block-error");
+    this.statusEl.removeClass("ve-block-error");
     this.statusEl.setText(t("modal.connect.opening"));
     try {
       const accountId = await this.plugin.startToolkitConnection(this.toolkit);
@@ -63,7 +63,7 @@ export class ConnectModal extends Modal {
       }
       this.statusEl.setText(t("modal.connect.ended", { status: result }));
     } catch (error) {
-      this.statusEl.addClass("composio-block-error");
+      this.statusEl.addClass("ve-block-error");
       this.statusEl.setText(errorMessage(error));
     }
   }
@@ -90,8 +90,8 @@ export class ConfirmHostModal extends Modal {
     const { contentEl } = this;
     contentEl.createEl("h3", { text: t("modal.host.title") });
     contentEl.createEl("p", { text: t("modal.host.body", { host: this.host }) });
-    contentEl.createEl("pre", { text: this.baseUrl, cls: "composio-block-result" });
-    const actions = contentEl.createDiv({ cls: "composio-actions" });
+    contentEl.createEl("pre", { text: this.baseUrl, cls: "ve-block-result" });
+    const actions = contentEl.createDiv({ cls: "ve-actions" });
     const cancel = actions.createEl("button", { text: t("common.cancel") });
     cancel.onclick = () => this.close();
     const confirm = actions.createEl("button", {
@@ -134,7 +134,7 @@ export class ConfirmActionModal extends Modal {
     contentEl.createEl("h3", { text: t("modal.action.title", { name: this.title }) });
     contentEl.createEl("p", {
       text: t("modal.action.body"),
-      cls: "composio-hint",
+      cls: "ve-hint",
     });
     if (this.account) {
       contentEl.createEl("p", {
@@ -143,9 +143,9 @@ export class ConfirmActionModal extends Modal {
     }
     contentEl.createEl("pre", {
       text: prettyJson(this.args),
-      cls: "composio-block-result",
+      cls: "ve-block-result",
     });
-    const actions = contentEl.createDiv({ cls: "composio-actions" });
+    const actions = contentEl.createDiv({ cls: "ve-actions" });
     const cancel = actions.createEl("button", { text: t("common.cancel") });
     cancel.onclick = () => this.close();
     const confirm = actions.createEl("button", {
@@ -179,8 +179,8 @@ export class ConfirmMessageModal extends Modal {
   onOpen(): void {
     const { contentEl } = this;
     contentEl.createEl("h3", { text: this.title });
-    contentEl.createEl("p", { text: this.body, cls: "composio-hint" });
-    const actions = contentEl.createDiv({ cls: "composio-actions" });
+    contentEl.createEl("p", { text: this.body, cls: "ve-hint" });
+    const actions = contentEl.createDiv({ cls: "ve-actions" });
     const cancel = actions.createEl("button", { text: t("common.cancel") });
     cancel.onclick = () => this.close();
     const confirm = actions.createEl("button", {
@@ -220,7 +220,7 @@ export class UserIdPickerModal extends Modal {
     contentEl.createEl("h3", { text: t("modal.userIds.title") });
     contentEl.createEl("p", {
       text: t("modal.userIds.body"),
-      cls: "composio-hint",
+      cls: "ve-hint",
     });
 
     if (!this.groups.length) {
@@ -232,29 +232,29 @@ export class UserIdPickerModal extends Modal {
 
     const toggle = contentEl.createEl("button", {
       text: this.showNames ? t("modal.userIds.hideNames") : t("modal.userIds.showNames"),
-      cls: "composio-ghost-button",
+      cls: "ve-ghost-button",
     });
     toggle.onclick = () => {
       this.showNames = !this.showNames;
       this.render();
     };
 
-    const list = contentEl.createDiv({ cls: "composio-user-id-list" });
+    const list = contentEl.createDiv({ cls: "ve-user-id-list" });
     for (const group of this.groups) {
-      const row = list.createDiv({ cls: "composio-user-id-row" });
+      const row = list.createDiv({ cls: "ve-user-id-row" });
       const main = row.createDiv();
-      main.createDiv({ text: group.userId, cls: "composio-user-id-value" });
+      main.createDiv({ text: group.userId, cls: "ve-user-id-value" });
       main.createDiv({
         text: t("modal.userIds.accounts", { count: group.accountCount }),
-        cls: "composio-hint",
+        cls: "ve-hint",
       });
       if (this.showNames && group.displayNames.length) {
         main.createDiv({
           text: group.displayNames.join(" · "),
-          cls: "composio-hint",
+          cls: "ve-hint",
         });
       }
-      const actions = row.createDiv({ cls: "composio-actions" });
+      const actions = row.createDiv({ cls: "ve-actions" });
       const use = actions.createEl("button", {
         text: t("modal.userIds.use"),
         cls: "mod-cta",

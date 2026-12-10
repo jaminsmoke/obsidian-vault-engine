@@ -37,7 +37,7 @@ export function renderTableData(
 ): void {
   if (!this.valueEl) return;
   this.valueEl.empty();
-  this.valueEl.removeClass("composio-block-error");
+  this.valueEl.removeClass("ve-block-error");
 
   if (isExecutionFailed(result)) {
     this.renderError(executionErrorMessage(result));
@@ -72,25 +72,25 @@ export function renderTableData(
   }
 
   if (pageSize > 0 && pageCount > 1) {
-    const pager = this.valueEl.createDiv({ cls: "composio-table-pager" });
+    const pager = this.valueEl.createDiv({ cls: "ve-table-pager" });
     const go = (page: number) => {
       this.tablePage = page;
       this.renderTableData(tool, result, at, rawOverride, pagesLoaded);
     };
     const prev = pager.createEl("button", {
       text: t("block.pagerPrev"),
-      cls: "composio-pager-button",
+      cls: "ve-pager-button",
     });
     prev.type = "button";
     prev.disabled = currentPage <= 1;
     prev.addEventListener("click", () => go(currentPage - 1));
     pager.createSpan({
       text: t("block.pagerStatus", { page: currentPage, pages: pageCount }),
-      cls: "composio-pager-status",
+      cls: "ve-pager-status",
     });
     const next = pager.createEl("button", {
       text: t("block.pagerNext"),
-      cls: "composio-pager-button",
+      cls: "ve-pager-button",
     });
     next.type = "button";
     next.disabled = currentPage >= pageCount;

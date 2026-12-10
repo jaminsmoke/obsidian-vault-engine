@@ -1,12 +1,12 @@
 import { LEGACY_PLUGIN_ID, PLUGIN_ID } from "../core/plugin-identity";
 import { isRecord } from "../core/data/guards";
-import type ComposioToolsPlugin from "../main";
+import type VaultEnginePlugin from "../main";
 
 /**
  * Si `vault-engine` aún no tiene data.json y queda el de `composio-tools`,
  * copia los ajustes al plugin nuevo (una sola vez).
  */
-export async function migrateLegacyPluginData(plugin: ComposioToolsPlugin): Promise<boolean> {
+export async function migrateLegacyPluginData(plugin: VaultEnginePlugin): Promise<boolean> {
   const current: unknown = await plugin.loadData();
   if (isRecord(current) && Object.keys(current).length > 0) return false;
 

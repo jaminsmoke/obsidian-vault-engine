@@ -1,7 +1,7 @@
 import { Notice } from "obsidian";
 import { t } from "../../../../core/i18n";
 import { errorMessage } from "../../../../core/runtime/errors";
-import type ComposioToolsPlugin from "../../../../main";
+import type VaultEnginePlugin from "../../../../main";
 import { pickWorkflowNode } from "../ui/node-picker";
 import { WorkflowFileView } from "../editor/view";
 import { insertWorkflowNode } from "./insert";
@@ -10,7 +10,7 @@ import type { NodePlacement } from "./placement";
 
 const commandName = (): string => t("wf.cmdAddNode");
 
-export function registerWorkflowCommands(plugin: ComposioToolsPlugin): void {
+export function registerWorkflowCommands(plugin: VaultEnginePlugin): void {
   const { workspace } = plugin.app;
   plugin.addCommand({
     id: "add-workflow-node",
@@ -51,7 +51,7 @@ export function registerWorkflowCommands(plugin: ComposioToolsPlugin): void {
   plugin.registerEvent(workspace.on("window-open", (_workspace, win) => bindMenu(win.document)));
 }
 
-function chooseNode(plugin: ComposioToolsPlugin, target: CanvasSurface, placement: NodePlacement): void {
+function chooseNode(plugin: VaultEnginePlugin, target: CanvasSurface, placement: NodePlacement): void {
   pickWorkflowNode(plugin, ({ definition, tool, workflow, event }) => {
     try {
       insertWorkflowNode(target, placement, definition, tool, workflow, event);

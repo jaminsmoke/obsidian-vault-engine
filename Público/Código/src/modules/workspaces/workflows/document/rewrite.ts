@@ -7,7 +7,7 @@ export type Yaml = {
   stringify: (value: unknown) => string;
 };
 
-const fence = /^( {0,3}```composio-workflow[ \t]*\r?\n)([\s\S]*?)^( {0,3}```[ \t]*\r?)$/m;
+const fence = /^( {0,3}```(?:composio|ve)-workflow[ \t]*\r?\n)([\s\S]*?)^( {0,3}```[ \t]*\r?)$/m;
 
 /** Id del nodo que declara una tarjeta, si tiene uno. */
 export function cardNodeId(text: string, yaml: Yaml): string | undefined {

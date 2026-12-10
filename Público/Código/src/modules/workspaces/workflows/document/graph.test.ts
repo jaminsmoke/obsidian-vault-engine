@@ -5,14 +5,14 @@ import { existingNodeIds, readWorkflowGraph, workflowSource } from "./graph";
 const card = (id: string, config: unknown) => ({
   id,
   type: "text",
-  text: `\`\`\`composio-workflow\n${JSON.stringify(config)}\n\`\`\``,
+  text: `\`\`\`ve-workflow\n${JSON.stringify(config)}\n\`\`\``,
 });
 
 const parse = (source: string): unknown => JSON.parse(source);
 
 describe("workflowSource", () => {
   test("extrae el bloque de una tarjeta", () => {
-    const text = "antes\n```composio-workflow\n{ \"id\": \"a\" }\n```\ndespués";
+    const text = "antes\n```ve-workflow\n{ \"id\": \"a\" }\n```\ndespués";
     expect(workflowSource(text)).toBe('{ "id": "a" }\n');
   });
 
@@ -21,7 +21,7 @@ describe("workflowSource", () => {
   });
 
   test("rechaza más de un bloque en la misma tarjeta", () => {
-    const block = "```composio-workflow\n{ \"id\": \"a\" }\n```";
+    const block = "```ve-workflow\n{ \"id\": \"a\" }\n```";
     withLocale("es", () => {
       expect(() => workflowSource(`${block}\n${block}`)).toThrow(
         "Cada tarjeta admite un solo nodo de workflow.",
@@ -47,7 +47,7 @@ describe("existingNodeIds", () => {
         { id: "c0", type: "text", text: "sin bloque" },
         { id: "c1", type: "file", text: "x" },
         card("c2", { id: "  inicio  ", type: "start" }),
-        { id: "c3", type: "text", text: "```composio-workflow\n{ roto\n```" },
+        { id: "c3", type: "text", text: "```ve-workflow\n{ roto\n```" },
       ],
     };
     expect([...existingNodeIds(data, parse)]).toEqual(["inicio"]);

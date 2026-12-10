@@ -9,7 +9,7 @@ export class ValuesFrame extends BaseComposioFrame {
     if (!this.config.tool && this.config.type !== "actions") {
       root.createDiv({
         text: t("block.noTool"),
-        cls: "composio-block-error",
+        cls: "ve-block-error",
       });
       return;
     }
@@ -35,7 +35,7 @@ export class ValuesFrame extends BaseComposioFrame {
     if (this.config.type !== "value") {
       root.createDiv({
         text: t("block.unsupportedTypeValues"),
-        cls: "composio-block-error",
+        cls: "ve-block-error",
       });
       return;
     }

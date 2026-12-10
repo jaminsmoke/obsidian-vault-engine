@@ -1,7 +1,7 @@
 import { parseYaml, stringifyYaml } from "obsidian";
 import { isRecord } from "../../../../../../core/data/guards";
 import { t } from "../../../../../../core/i18n";
-import type ComposioToolsPlugin from "../../../../../../main";
+import type VaultEnginePlugin from "../../../../../../main";
 import { parseWorkflowNode } from "../../../nodes/parse";
 import { isWorkflowReadTool } from "../../../nodes/read-tools";
 import type { ToolNode } from "../../../nodes/types";
@@ -11,9 +11,9 @@ export function renderToolForm(
   parent: HTMLElement,
   node: ToolNode,
   save: SaveNode,
-  plugin: ComposioToolsPlugin,
+  plugin: VaultEnginePlugin,
 ) {
-  const form = parent.createDiv({ cls: "composio-workflow-inspector-form" });
+  const form = parent.createDiv({ cls: "ve-workflow-inspector-form" });
 
   const tools = new Map<string, string>();
   for (const tool of plugin.tools) {
@@ -26,7 +26,7 @@ export function renderToolForm(
     tool.createEl("option", { value: slug, text: label }).selected = slug === node.tool;
   }
   if (plugin.tools.length === 0) {
-    form.createEl("p", { text: t("wf.insp.toolsHint"), cls: "composio-hint" });
+    form.createEl("p", { text: t("wf.insp.toolsHint"), cls: "ve-hint" });
   }
 
   const account = formRow(form, t("wf.insp.account")).row.createEl("input", { type: "text" });
@@ -38,7 +38,7 @@ export function renderToolForm(
   args.spellcheck = false;
 
   const paginate = formCheck(form, t("wf.insp.paginate"), Boolean(node.paginate));
-  const fields = form.createDiv({ cls: "composio-workflow-inspector-form" });
+  const fields = form.createDiv({ cls: "ve-workflow-inspector-form" });
   fields.hidden = !paginate.input.checked;
   const path = formRow(fields, "path").row.createEl("input", {
     type: "text", placeholder: t("wf.insp.paginatePath"),

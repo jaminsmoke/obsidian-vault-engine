@@ -1,6 +1,6 @@
 import { describe, expect, mock, test } from "bun:test";
 import { DEFAULT_SETTINGS } from "../integrations/others/composio/settings/default-settings";
-import type ComposioToolsPlugin from "../main";
+import type VaultEnginePlugin from "../main";
 import { disconnectAllLocal } from "./disconnect-all";
 
 function fakePlugin(cleared = true) {
@@ -29,7 +29,7 @@ function fakePlugin(cleared = true) {
     invalidateToolkits,
     invalidateTools,
     saveSettings,
-  } as unknown as ComposioToolsPlugin;
+  } as unknown as VaultEnginePlugin;
   return {
     plugin,
     tool,

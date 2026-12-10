@@ -188,7 +188,7 @@ export function serializeWorkpageDocument(data: WorkpageDocument): string {
   return `${JSON.stringify(document, null, "\t")}\n`;
 }
 
-/** YAML de un bloque `composio-workflow` tipo view, para reutilizar WorkflowCard. */
+/** YAML de un bloque `ve-workflow` tipo view, para reutilizar WorkflowCard. */
 export function workpageRefToPanelSource(ref: WorkpageWorkflowRef): string {
   const lines = ["type: view", `workflow: ${ref.workflow}`];
   const event = ref.event ?? ref.start;

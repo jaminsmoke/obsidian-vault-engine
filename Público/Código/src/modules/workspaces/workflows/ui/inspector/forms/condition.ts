@@ -5,7 +5,7 @@ import type { WorkflowNode } from "../../../nodes/types";
 import { formActions, formRow, type SaveNode } from "./form";
 
 export function renderIfForm(parent: HTMLElement, node: Extract<WorkflowNode, { type: "if" }>, save: SaveNode) {
-  const form = parent.createDiv({ cls: "composio-workflow-inspector-form" });
+  const form = parent.createDiv({ cls: "ve-workflow-inspector-form" });
   const path = formRow(form, "path").row.createEl("input", { type: "text", placeholder: t("wf.insp.pathPlaceholder") });
   path.value = node.path ?? "";
   const op = formRow(form, "op").row.createEl("select");

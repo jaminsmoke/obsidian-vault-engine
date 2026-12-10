@@ -30,7 +30,7 @@ export async function loadListInner(this: BaseComposioFrame, force: boolean): Pr
   const tool = await this.getTool();
   if (isWriteTool(tool)) {
     this.valueEl.setText(t("block.collectionReadOnly", { kind }));
-    this.valueEl.addClass("composio-block-error");
+    this.valueEl.addClass("ve-block-error");
     return;
   }
 
@@ -150,7 +150,7 @@ export async function loadFieldsInner(this: BaseComposioFrame, force: boolean): 
   const tool = await this.getTool();
   if (isWriteTool(tool)) {
     this.valueEl.setText(t("block.fieldsReadOnly"));
-    this.valueEl.addClass("composio-block-error");
+    this.valueEl.addClass("ve-block-error");
     return;
   }
 

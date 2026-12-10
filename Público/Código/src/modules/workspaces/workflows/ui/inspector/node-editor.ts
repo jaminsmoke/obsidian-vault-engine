@@ -18,7 +18,7 @@ export function createNodeEditor(
   doc: Document, node: WorkflowNode, source: string, context: Omit<NodeFormContext, "save">,
 ) {
   const panel = doc.createElement("section");
-  panel.className = "composio-workflow-node-editor";
+  panel.className = "ve-workflow-node-editor";
   let bindings: Bindings | undefined;
   const form = panel.createDiv();
   const editor = renderNodeForm(form, node, { ...context, save: async (patch, notice) => {
@@ -28,7 +28,7 @@ export function createNodeEditor(
   const initialForm = formValues(form);
   const formDirty = () => formValues(form) !== initialForm;
 
-  const advanced = panel.createEl("details", { cls: "composio-workflow-advanced" });
+  const advanced = panel.createEl("details", { cls: "ve-workflow-advanced" });
   advanced.createEl("summary", { text: t("wf.editor.config") });
   const yaml = formRow(advanced, t("wf.editor.config")).row.createEl("textarea", { attr: { rows: "7" } });
   yaml.spellcheck = false;
@@ -49,8 +49,8 @@ export function createNodeEditor(
     if (yamlDirty() && bindings) await bindings.save(yaml.value);
   });
 
-  const draft = panel.createDiv({ cls: "composio-workflow-inspector-actions" });
-  const message = draft.createSpan({ cls: "composio-workflow-status" });
+  const draft = panel.createDiv({ cls: "ve-workflow-inspector-actions" });
+  const message = draft.createSpan({ cls: "ve-workflow-status" });
   const discard = draft.createEl("button", { text: t("wf.insp.discardDraft"), attr: { type: "button" } });
   discard.onclick = () => bindings?.discard();
   let stale = false;

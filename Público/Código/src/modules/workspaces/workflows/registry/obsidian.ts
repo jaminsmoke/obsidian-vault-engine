@@ -1,8 +1,8 @@
 import { TFile, TFolder, parseYaml, type TAbstractFile } from "obsidian";
-import type ComposioToolsPlugin from "../../../../main";
+import type VaultEnginePlugin from "../../../../main";
 import { isInWorkspaces, WorkflowRegistry } from "./registry";
 
-export function createWorkflowRegistry(plugin: ComposioToolsPlugin): WorkflowRegistry<TFile> {
+export function createWorkflowRegistry(plugin: VaultEnginePlugin): WorkflowRegistry<TFile> {
   const { vault } = plugin.app;
   const registry = new WorkflowRegistry(vault, (source) => parseYaml(source) as unknown);
   const track = (item: TAbstractFile): void => {

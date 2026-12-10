@@ -11,8 +11,8 @@ export function renderGraphControls(
 ) {
   const { draft, pins, selection, wires } = state;
   const ui = controls(root.ownerDocument);
-  const fieldset = root.createEl("fieldset", { cls: "composio-workflow-graph-controls" });
-  const status = root.createDiv({ cls: "composio-workflow-status", attr: { role: "status" } });
+  const fieldset = root.createEl("fieldset", { cls: "ve-workflow-graph-controls" });
+  const status = root.createDiv({ cls: "ve-workflow-status", attr: { role: "status" } });
   const display = (id: string) => draft.cards.get(id)?.node.label ?? id;
   const wire = selection && "wire" in selection ? selection.wire : undefined;
 
@@ -33,7 +33,7 @@ export function renderGraphControls(
   if (node) {
     const connections = fieldset.createEl("details");
     connections.createEl("summary", { text: t("wf.editor.connections") });
-    const list = connections.createDiv({ cls: "composio-workflow-editor-connections" });
+    const list = connections.createDiv({ cls: "ve-workflow-editor-connections" });
     for (const edge of draft.graph.outgoing.get(node) ?? []) {
       const port = t(edge.port === "true" ? "wf.editor.yes" : edge.port === "false" ? "wf.editor.no" : "wf.editor.output");
       list.append(button(t("wf.editor.disconnectOut", { port, target: display(edge.to) }), () => session.disconnect(edge)));

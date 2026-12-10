@@ -1,6 +1,6 @@
 import { Modal, Notice, Setting, type App } from "obsidian";
 import { t } from "../../../../core/i18n";
-import type ComposioToolsPlugin from "../../../../main";
+import type VaultEnginePlugin from "../../../../main";
 import {
   canUseWorkspaces,
   createWorkspaceFamily,
@@ -31,7 +31,7 @@ class CreateFamilyModal extends Modal {
     contentEl.createEl("h2", { text: t("ws.createFamilyTitle") });
     contentEl.createEl("p", {
       text: t("ws.familyHint"),
-      cls: "composio-modal-hint",
+      cls: "ve-modal-hint",
     });
     new Setting(contentEl)
       .setName(t("ws.name"))
@@ -86,7 +86,7 @@ class CreateWorkspaceModal extends Modal {
     contentEl.createEl("h2", { text: t("ws.createWorkspaceTitle") });
     contentEl.createEl("p", {
       text: t("ws.workspaceHint"),
-      cls: "composio-modal-hint",
+      cls: "ve-modal-hint",
     });
 
     new Setting(contentEl)
@@ -152,7 +152,7 @@ class ChooseRootCreateModal extends Modal {
     contentEl.createEl("h2", { text: t("ws.addInRoot") });
     contentEl.createEl("p", {
       text: t("ws.whatInRoot"),
-      cls: "composio-modal-hint",
+      cls: "ve-modal-hint",
     });
     new Setting(contentEl).addButton((button) => {
       button.setButtonText("Family").onClick(() => {
@@ -192,7 +192,7 @@ class CreateNamedFileModal extends Modal {
     contentEl.createEl("h2", { text: this.options.heading });
     contentEl.createEl("p", {
       text: this.options.hint,
-      cls: "composio-modal-hint",
+      cls: "ve-modal-hint",
     });
     new Setting(contentEl)
       .setName(t("ws.name"))
@@ -240,7 +240,7 @@ class ChooseWorkspaceContentModal extends Modal {
     contentEl.createEl("h2", { text: t("ws.addToWorkspace") });
     contentEl.createEl("p", {
       text: t("ws.whatInPackage"),
-      cls: "composio-modal-hint",
+      cls: "ve-modal-hint",
     });
     new Setting(contentEl).addButton((button) => {
       button.setButtonText("Workflow").setCta().onClick(() => {
@@ -257,7 +257,7 @@ class ChooseWorkspaceContentModal extends Modal {
   }
 }
 
-function requireActive(plugin: ComposioToolsPlugin): boolean {
+function requireActive(plugin: VaultEnginePlugin): boolean {
   if (canUseWorkspaces(plugin.settings)) return true;
   if (!plugin.settings.workspacesEnabled) {
     new Notice(t("ws.needEnable"));
@@ -267,7 +267,7 @@ function requireActive(plugin: ComposioToolsPlugin): boolean {
   return false;
 }
 
-export function openCreateFamilyModal(plugin: ComposioToolsPlugin): void {
+export function openCreateFamilyModal(plugin: VaultEnginePlugin): void {
   if (!requireActive(plugin)) return;
   new CreateFamilyModal(plugin.app, async (name) => {
     const path = await createWorkspaceFamily(plugin.app, name);
@@ -276,7 +276,7 @@ export function openCreateFamilyModal(plugin: ComposioToolsPlugin): void {
 }
 
 export function openCreateWorkspaceModal(
-  plugin: ComposioToolsPlugin,
+  plugin: VaultEnginePlugin,
   lockedFamily?: string,
 ): void {
   if (!requireActive(plugin)) return;
@@ -293,7 +293,7 @@ export function openCreateWorkspaceModal(
   }).open();
 }
 
-export function openRootCreateChooser(plugin: ComposioToolsPlugin): void {
+export function openRootCreateChooser(plugin: VaultEnginePlugin): void {
   if (!requireActive(plugin)) return;
   new ChooseRootCreateModal(plugin.app, (kind) => {
     if (kind === "family") openCreateFamilyModal(plugin);
@@ -303,7 +303,7 @@ export function openRootCreateChooser(plugin: ComposioToolsPlugin): void {
 
 /** Abre el modal para añadir un `.workflow` dentro de la carpeta del workspace. */
 export function openCreateWorkflowModal(
-  plugin: ComposioToolsPlugin,
+  plugin: VaultEnginePlugin,
   workspaceFolder: string,
 ): void {
   if (!requireActive(plugin)) return;
@@ -326,7 +326,7 @@ export function openCreateWorkflowModal(
 
 /** Abre el modal para añadir un `.workpage` mínimo dentro del workspace. */
 export function openCreateWorkpageModal(
-  plugin: ComposioToolsPlugin,
+  plugin: VaultEnginePlugin,
   workspaceFolder: string,
 ): void {
   if (!requireActive(plugin)) return;
@@ -349,7 +349,7 @@ export function openCreateWorkpageModal(
 
 /** Chooser Workflow / Work page desde el «+» del workspace. */
 export function openWorkspaceContentChooser(
-  plugin: ComposioToolsPlugin,
+  plugin: VaultEnginePlugin,
   workspaceFolder: string,
 ): void {
   if (!requireActive(plugin)) return;
@@ -360,7 +360,7 @@ export function openWorkspaceContentChooser(
 }
 
 /** Sincroniza la raíz Workspaces/ con el ajuste y registra comandos. */
-export function registerWorkspaceCommands(plugin: ComposioToolsPlugin): void {
+export function registerWorkspaceCommands(plugin: VaultEnginePlugin): void {
   const syncRoot = (): void => {
     if (!canUseWorkspaces(plugin.settings)) return;
     void ensureWorkspacesRoot(plugin.app).catch(() => {});
@@ -417,7 +417,7 @@ export function registerWorkspaceCommands(plugin: ComposioToolsPlugin): void {
   );
 }
 
-function workspaceFolderFromActiveFile(plugin: ComposioToolsPlugin): string | undefined {
+function workspaceFolderFromActiveFile(plugin: VaultEnginePlugin): string | undefined {
   const file = plugin.app.workspace.getActiveFile();
   if (!file) return undefined;
   return workspaceFolderForFile(file.path, workspaceCheck(plugin.app.vault));
@@ -425,7 +425,7 @@ function workspaceFolderFromActiveFile(plugin: ComposioToolsPlugin): string | un
 
 /** Activa Workspaces (crea la raíz) o solo desactiva el uso; no borra la carpeta. */
 export async function applyWorkspacesEnabled(
-  plugin: ComposioToolsPlugin,
+  plugin: VaultEnginePlugin,
   enabled: boolean,
 ): Promise<{ ok: boolean; error?: string }> {
   if (enabled) {

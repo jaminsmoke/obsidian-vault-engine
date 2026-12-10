@@ -34,7 +34,7 @@ export function renderChartData(
 ): void {
   if (!this.valueEl) return;
   this.valueEl.empty();
-  this.valueEl.removeClass("composio-block-error");
+  this.valueEl.removeClass("ve-block-error");
 
   if (isExecutionFailed(result)) {
     this.renderError(executionErrorMessage(result));
@@ -60,7 +60,7 @@ export function renderChartData(
     const svg = createSvg("svg");
     svg.setAttribute("viewBox", "0 0 100 30");
     svg.setAttribute("preserveAspectRatio", "none");
-    svg.addClass("composio-chart-line");
+    svg.addClass("ve-chart-line");
     const polyline = createSvg("polyline");
     polyline.setAttribute("points", coords);
     polyline.setAttribute("fill", "none");
@@ -68,19 +68,19 @@ export function renderChartData(
     polyline.setAttribute("stroke-width", "1.5");
     svg.appendChild(polyline);
     this.valueEl.appendChild(svg);
-    const labels = this.valueEl.createDiv({ cls: "composio-chart-labels" });
+    const labels = this.valueEl.createDiv({ cls: "ve-chart-labels" });
     labels.createSpan({ text: points[0]?.label ?? "" });
     labels.createSpan({ text: points[points.length - 1]?.label ?? "" });
   } else {
     const max = Math.max(...points.map((point) => point.value), 0);
-    const chart = this.valueEl.createDiv({ cls: "composio-chart" });
+    const chart = this.valueEl.createDiv({ cls: "ve-chart" });
     for (const point of points) {
       const pct = barPercent(point.value, max);
-      const row = chart.createDiv({ cls: "composio-chart-row" });
-      row.createSpan({ text: point.label, cls: "composio-chart-name" });
-      const track = row.createSpan({ cls: "composio-chart-track" });
+      const row = chart.createDiv({ cls: "ve-chart-row" });
+      row.createSpan({ text: point.label, cls: "ve-chart-name" });
+      const track = row.createSpan({ cls: "ve-chart-track" });
       track.createSpan({
-        cls: "composio-chart-bar",
+        cls: "ve-chart-bar",
         attr: { style: `width:${pct.toFixed(1)}%` },
       });
       row.createSpan({
@@ -88,7 +88,7 @@ export function renderChartData(
           format: "number",
           decimals: this.config.decimals,
         }),
-        cls: "composio-chart-num",
+        cls: "ve-chart-num",
       });
     }
   }

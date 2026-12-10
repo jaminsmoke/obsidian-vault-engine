@@ -14,7 +14,7 @@ import {
 import { errorMessage } from "../../core/runtime/errors";
 import { INLINE_RERENDER_DELAY_MS } from "../../core/runtime/time/limits";
 import { isTrustedNotePath } from "../../core/security/policy/safe-mode";
-import type ComposioToolsPlugin from "../../main";
+import type VaultEnginePlugin from "../../main";
 
 export function parseInlineConfig(source: string): Record<string, string> {
   const config: Record<string, string> = {};
@@ -27,7 +27,7 @@ export function parseInlineConfig(source: string): Record<string, string> {
 }
 
 /** Registra el pintado de `composio:` en vista de lectura (dos pasadas: el DOM tarda en montarse). */
-export function registerInlinePostProcessor(plugin: ComposioToolsPlugin): void {
+export function registerInlinePostProcessor(plugin: VaultEnginePlugin): void {
   plugin.registerMarkdownPostProcessor((element, ctx) => {
     const processInline = (): void => {
       for (const code of Array.from(element.querySelectorAll("code"))) {
@@ -36,7 +36,7 @@ export function registerInlinePostProcessor(plugin: ComposioToolsPlugin): void {
         if (!source.startsWith("composio:")) continue;
         // `composio:` a secas se menciona en la documentación; solo se pinta con opciones.
         if (!/^composio:\s*\S+=/.test(source)) continue;
-        const span = createSpan({ cls: "composio-inline", text: "…" });
+        const span = createSpan({ cls: "ve-inline", text: "…" });
         code.replaceWith(span);
         void plugin.renderInline(span, source, ctx.sourcePath);
       }
@@ -48,7 +48,7 @@ export function registerInlinePostProcessor(plugin: ComposioToolsPlugin): void {
 
 /** Variante `composio:` en código inline; solo lecturas, con `args.*` literales. */
 export async function renderInline(
-  this: ComposioToolsPlugin,
+  this: VaultEnginePlugin,
   el: HTMLElement,
   source: string,
   sourcePath = "",
@@ -56,13 +56,13 @@ export async function renderInline(
   const config = parseInlineConfig(source);
   if (!config.tool) {
     el.setText(t("main.inlineNoTool"));
-    el.addClass("composio-inline-error");
+    el.addClass("ve-inline-error");
     return;
   }
   if (!isTrustedNotePath(sourcePath, this.settings)) {
     el.empty();
-    el.removeClass("composio-inline-error");
-    const gate = el.createSpan({ cls: "composio-safe-gate composio-inline-safe-gate" });
+    el.removeClass("ve-inline-error");
+    const gate = el.createSpan({ cls: "ve-safe-gate ve-inline-safe-gate" });
     gate.createSpan({ text: t("main.inlineSafe") });
     const button = gate.createEl("button", { text: t("block.load"), cls: "mod-cta" });
     button.onclick = () => {
@@ -74,7 +74,7 @@ export async function renderInline(
 }
 
 async function renderInlineLoaded(
-  plugin: ComposioToolsPlugin,
+  plugin: VaultEnginePlugin,
   el: HTMLElement,
   config: Record<string, string>,
   notePath = "",
@@ -104,7 +104,7 @@ async function renderInlineLoaded(
       const src = safeHref(getByPath(data, config.path));
       if (!src) throw new Error(t("main.noImageUrl"));
       el.empty();
-      plugin.mountExternalImage(el, src, tool.name || tool.slug, "composio-inline-image", {
+      plugin.mountExternalImage(el, src, tool.name || tool.slug, "ve-inline-image", {
         width: config.width,
         height: config.height,
       });
@@ -113,7 +113,7 @@ async function renderInlineLoaded(
 
     const raw = config.path ? getByPath(data, config.path) : data;
     el.empty();
-    el.removeClass("composio-inline-error");
+    el.removeClass("ve-inline-error");
     el.setText(
       formatScalar(raw, {
         format: config.format,
@@ -125,6 +125,6 @@ async function renderInlineLoaded(
   } catch (error) {
     el.empty();
     el.setText(errorMessage(error));
-    el.addClass("composio-inline-error");
+    el.addClass("ve-inline-error");
   }
 }

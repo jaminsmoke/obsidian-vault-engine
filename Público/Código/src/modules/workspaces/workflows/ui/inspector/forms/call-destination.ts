@@ -1,7 +1,7 @@
 import { Notice } from "obsidian";
 import { t } from "../../../../../../core/i18n";
 import { errorMessage } from "../../../../../../core/runtime/errors";
-import type ComposioToolsPlugin from "../../../../../../main";
+import type VaultEnginePlugin from "../../../../../../main";
 import { ConfirmMessageModal } from "../../../../../../ui/modals";
 import { destinationPatch, type DestinationChoice } from "../../../nodes/call-destination";
 import {
@@ -18,11 +18,11 @@ import { formRow, type SaveNode } from "./form";
  * y posición. P114 añade aquí el contrato de entradas y salidas.
  */
 export function renderCallDestination(
-  parent: HTMLElement, node: WorkflowNode, save: SaveNode, plugin: ComposioToolsPlugin,
+  parent: HTMLElement, node: WorkflowNode, save: SaveNode, plugin: VaultEnginePlugin,
 ): void {
   if (!isCallNode(node)) return;
   const current = node.type;
-  const form = parent.createDiv({ cls: "composio-workflow-inspector-form" });
+  const form = parent.createDiv({ cls: "ve-workflow-inspector-form" });
   const select = formRow(form, t("wf.insp.callDestination")).row.createEl("select");
   for (const destination of callDestinationList) {
     select.createEl("option", {

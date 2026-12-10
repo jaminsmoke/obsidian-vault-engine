@@ -1,5 +1,5 @@
 import { setIcon, type Plugin } from "obsidian";
-import type ComposioToolsPlugin from "../../../../main";
+import type VaultEnginePlugin from "../../../../main";
 import {
   openCreateWorkspaceModal,
   openRootCreateChooser,
@@ -15,16 +15,16 @@ import {
 import { workspaceCheck } from "../manifest/package";
 import { isExplorerPaintLocked } from "../../../vault-system/host/explorer-paint-lock";
 
-const TAG_CLASS = "composio-nav-folder-tag";
-const ADD_CLASS = "composio-nav-folder-add";
-const ROLE_ATTR = "data-composio-workspace-role";
+const TAG_CLASS = "ve-nav-folder-tag";
+const ADD_CLASS = "ve-nav-folder-add";
+const ROLE_ATTR = "data-ve-workspace-role";
 
 function isHtmlElement(node: Element): node is HTMLElement {
   const view = node.ownerDocument.defaultView;
   return Boolean(view && node instanceof view.HTMLElement);
 }
 
-function paintExplorer(plugin: ComposioToolsPlugin): void {
+function paintExplorer(plugin: VaultEnginePlugin): void {
   const check = workspaceCheck(plugin.app.vault);
   const active = canUseWorkspaces(plugin.settings);
   const docs = new Set<Document>([plugin.app.workspace.containerEl.ownerDocument]);
@@ -110,7 +110,7 @@ export function refreshWorkspaceExplorer(): void {
 
 /** Pinta etiquetas y botones «+» en el explorador de archivos. */
 export function registerWorkspaceExplorer(plugin: Plugin): void {
-  const composio = plugin as ComposioToolsPlugin;
+  const composio = plugin as VaultEnginePlugin;
   let scheduled = 0;
   const schedule = (): void => {
     if (scheduled) return;

@@ -9,10 +9,10 @@ import {
   securityLevelClass,
 } from "../../core/security/policy/security-card";
 import { validateBaseUrl } from "../../integrations/others/composio/settings/settings";
-import type { ComposioSettingTab } from "./tab";
+import type { VaultEngineSettingTab } from "./tab";
 import { storeBadge } from "./helpers";
 
-export function renderStatusCard(this: ComposioSettingTab, setting: Setting): void {
+export function renderStatusCard(this: VaultEngineSettingTab, setting: Setting): void {
   const settings = this.plugin.settings;
   const urlCheck = validateBaseUrl(settings.baseUrl);
   const urlInvalid = !urlCheck.ok && !urlCheck.pideConfirmar;
@@ -31,11 +31,11 @@ export function renderStatusCard(this: ComposioSettingTab, setting: Setting): vo
   const overall = overallSecurityLevel(rows);
 
   setting.settingEl.empty();
-  setting.settingEl.addClass("composio-status-card-row");
+  setting.settingEl.addClass("ve-status-card-row");
 
-  const card = setting.settingEl.createDiv({ cls: "composio-status-card" });
-  const head = card.createDiv({ cls: "composio-status-head" });
-  head.createSpan({ cls: `composio-dot ${securityLevelClass(overall)}` });
+  const card = setting.settingEl.createDiv({ cls: "ve-status-card" });
+  const head = card.createDiv({ cls: "ve-status-head" });
+  head.createSpan({ cls: `ve-dot ${securityLevelClass(overall)}` });
   head.createEl("strong", {
     text: urlInvalid
       ? t("settings.urlInvalid")
@@ -46,12 +46,12 @@ export function renderStatusCard(this: ComposioSettingTab, setting: Setting): vo
   head.createSpan({ cls: badge.cls, text: badge.text });
   if (!secrets && (strength === "débil" || strength === "desconocido")) {
     head.createSpan({
-      cls: "composio-badge is-yellow",
+      cls: "ve-badge is-yellow",
       text: strength === "débil" ? "basic_text" : t("settings.unknownBackend"),
     });
   }
   if (configured && settings.sessionId) {
-    head.createSpan({ cls: "composio-badge is-blue", text: t("settings.sessionActive") });
+    head.createSpan({ cls: "ve-badge is-blue", text: t("settings.sessionActive") });
   }
 
   const summary: string[] = [];
@@ -67,7 +67,7 @@ export function renderStatusCard(this: ComposioSettingTab, setting: Setting): vo
     if (!settings.sessionId) summary.push(t("settings.noSession"));
   }
   card.createDiv({
-    cls: "composio-hint",
+    cls: "ve-hint",
     text: urlInvalid
       ? t("settings.statusHintUrl", { reason: urlCheck.motivo })
       : configured
@@ -75,22 +75,22 @@ export function renderStatusCard(this: ComposioSettingTab, setting: Setting): vo
         : t("settings.statusHintMissing"),
   });
 
-  const security = card.createDiv({ cls: "composio-security-section" });
+  const security = card.createDiv({ cls: "ve-security-section" });
   security.createEl("strong", {
-    cls: "composio-security-title",
+    cls: "ve-security-title",
     text: t("security.sectionTitle"),
   });
-  const list = security.createDiv({ cls: "composio-security-rows" });
+  const list = security.createDiv({ cls: "ve-security-rows" });
   for (const row of rows) {
-    const line = list.createDiv({ cls: "composio-security-row" });
-    line.createSpan({ cls: `composio-dot ${securityLevelClass(row.level)}` });
-    const body = line.createDiv({ cls: "composio-security-body" });
-    body.createSpan({ cls: "composio-security-label", text: row.label });
-    body.createSpan({ cls: "composio-security-detail", text: row.detail });
+    const line = list.createDiv({ cls: "ve-security-row" });
+    line.createSpan({ cls: `ve-dot ${securityLevelClass(row.level)}` });
+    const body = line.createDiv({ cls: "ve-security-body" });
+    body.createSpan({ cls: "ve-security-label", text: row.label });
+    body.createSpan({ cls: "ve-security-detail", text: row.detail });
     if (row.actionLabel && row.actionId) {
       const action = line.createEl("button", {
         text: row.actionLabel,
-        cls: "composio-security-action",
+        cls: "ve-security-action",
       });
       const actionId = row.actionId;
       action.onclick = () => {
@@ -107,7 +107,7 @@ export function renderStatusCard(this: ComposioSettingTab, setting: Setting): vo
     }
   }
 
-  const actions = card.createDiv({ cls: "composio-actions" });
+  const actions = card.createDiv({ cls: "ve-actions" });
   const test = actions.createEl("button", { text: t("settings.testConnection") });
   test.disabled = !configured;
   const openView = actions.createEl("button", { text: t("settings.openView"), cls: "mod-cta" });
@@ -119,12 +119,12 @@ export function renderStatusCard(this: ComposioSettingTab, setting: Setting): vo
   const copy = actions.createEl("button", { text: t("settings.copyDiagnostics") });
   copy.onclick = () => void this.copyDiagnostic();
 
-  const feedback = card.createDiv({ cls: "composio-status-feedback" });
+  const feedback = card.createDiv({ cls: "ve-status-feedback" });
   test.onclick = () => void this.testConnection(test, feedback);
 }
 
 export async function testConnection(
-  this: ComposioSettingTab,
+  this: VaultEngineSettingTab,
   button: HTMLButtonElement,
   feedback: HTMLElement,
 ): Promise<void> {
@@ -143,7 +143,7 @@ export async function testConnection(
   }
 }
 
-export async function copyDiagnostic(this: ComposioSettingTab): Promise<void> {
+export async function copyDiagnostic(this: VaultEngineSettingTab): Promise<void> {
   const settings = this.plugin.settings;
   const strength = encryptionBackend();
   const secrets = Boolean(this.plugin.secretStore());

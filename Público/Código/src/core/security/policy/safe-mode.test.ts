@@ -105,7 +105,7 @@ describe("shouldConfirmWriteAction", () => {
 
 describe("workflows siguen siendo manuales", () => {
   test("el modo seguro no inventa autoejecución de workflows", () => {
-    // Los paneles `composio-workflow` localizan el Canvas al abrir y solo
+    // Los paneles `ve-workflow` localizan el Canvas al abrir y solo
     // ejecutan tras el botón (card.ts resolvePanel(..., false) en onload).
     // Esta garantía no depende de isTrustedNotePath.
     expect(

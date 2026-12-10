@@ -9,7 +9,7 @@ export class CollectionsFrame extends BaseComposioFrame {
     if (!this.config.tool) {
       root.createDiv({
         text: t("block.noTool"),
-        cls: "composio-block-error",
+        cls: "ve-block-error",
       });
       return;
     }
@@ -18,7 +18,7 @@ export class CollectionsFrame extends BaseComposioFrame {
     if (!supported.includes(this.config.type ?? "value")) {
       root.createDiv({
         text: t("block.unsupportedType"),
-        cls: "composio-block-error",
+        cls: "ve-block-error",
       });
       return;
     }

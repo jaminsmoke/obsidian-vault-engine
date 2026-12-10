@@ -7,7 +7,7 @@ import {
 } from "obsidian";
 import { t } from "../../../core/i18n";
 import { errorMessage } from "../../../core/runtime/errors";
-import type ComposioToolsPlugin from "../../../main";
+import type VaultEnginePlugin from "../../../main";
 import { WorkflowCard } from "../workflows/ui/card/card";
 import { registerWorkpageOpening, type WorkpageOpening } from "./open-context";
 import {
@@ -21,11 +21,12 @@ import {
 
 export { workpageFileExtensions };
 
+/** Id estable en workspace.json (legado `composio-*`; no renombrar). */
 export const WORKPAGE_VIEW_TYPE = "composio-workpage";
 
 /**
  * Vista de work page: `.workpage` puede ser JSON (protocolo) o Markdown
- * (texto + bloques `composio` / `composio-workflow` vía el render de Obsidian).
+ * (texto + bloques `composio` / `ve-workflow` vía el render de Obsidian).
  */
 export class WorkpageView extends TextFileView {
   private rootEl: HTMLElement | null = null;
@@ -35,7 +36,7 @@ export class WorkpageView extends TextFileView {
 
   constructor(
     leaf: WorkspaceLeaf,
-    private readonly plugin: ComposioToolsPlugin,
+    private readonly plugin: VaultEnginePlugin,
   ) {
     super(leaf);
   }
@@ -54,8 +55,8 @@ export class WorkpageView extends TextFileView {
 
   async onOpen(): Promise<void> {
     this.contentEl.empty();
-    this.contentEl.addClass("composio-workpage-view");
-    this.rootEl = this.contentEl.createDiv({ cls: "composio-workpage-root" });
+    this.contentEl.addClass("ve-workpage-view");
+    this.rootEl = this.contentEl.createDiv({ cls: "ve-workpage-root" });
     void this.render();
   }
 
@@ -129,7 +130,7 @@ export class WorkpageView extends TextFileView {
 
   private async renderMarkdown(token: number): Promise<void> {
     if (!this.rootEl) return;
-    const host = this.rootEl.createDiv({ cls: "composio-workpage-markdown markdown-preview-view" });
+    const host = this.rootEl.createDiv({ cls: "ve-workpage-markdown markdown-preview-view" });
     const path = this.file?.path ?? "";
     try {
       await MarkdownRenderer.render(
@@ -143,12 +144,12 @@ export class WorkpageView extends TextFileView {
       if (token !== this.renderToken) return;
       host.empty();
       host.createDiv({
-        cls: "composio-block-error",
+        cls: "ve-block-error",
         text: errorMessage(error),
       });
     }
     if (token === this.renderToken) {
-      const workflows = Array.from(host.querySelectorAll(".composio-workflow-card[data-workflow]"))
+      const workflows = Array.from(host.querySelectorAll(".ve-workflow-card[data-workflow]"))
         .flatMap((card) => {
           const id = card.getAttribute("data-workflow");
           return id ? [id] : [];
@@ -165,23 +166,23 @@ export class WorkpageView extends TextFileView {
       document = parseWorkpageDocument(this.data || "{}");
     } catch (error) {
       this.rootEl.createDiv({
-        cls: "composio-block-error",
+        cls: "ve-block-error",
         text: errorMessage(error),
       });
       return;
     }
 
-    const header = this.rootEl.createDiv({ cls: "composio-workpage-header" });
+    const header = this.rootEl.createDiv({ cls: "ve-workpage-header" });
     if (document.header?.banner) {
       const url = this.bannerUrl(document.header.banner);
       if (url) {
         header.createEl("img", {
-          cls: "composio-workpage-banner",
+          cls: "ve-workpage-banner",
           attr: { src: url, alt: "" },
         });
       } else {
         header.createDiv({
-          cls: "composio-workpage-banner-missing",
+          cls: "ve-workpage-banner-missing",
           text: t("wp.bannerMissing", { path: document.header.banner }),
         });
       }
@@ -190,21 +191,21 @@ export class WorkpageView extends TextFileView {
     const lead = document.header?.subtitle ?? document.description;
     if (lead) {
       header.createEl("p", {
-        cls: "composio-workpage-description",
+        cls: "ve-workpage-description",
         text: lead,
       });
     }
     if (document.description && document.header?.subtitle) {
       header.createEl("p", {
-        cls: "composio-workpage-description",
+        cls: "ve-workpage-description",
         text: document.description,
       });
     }
 
     if (document.sections?.length) {
-      const sections = this.rootEl.createDiv({ cls: "composio-workpage-sections" });
+      const sections = this.rootEl.createDiv({ cls: "ve-workpage-sections" });
       for (const section of document.sections) {
-        const block = sections.createDiv({ cls: "composio-workpage-section" });
+        const block = sections.createDiv({ cls: "ve-workpage-section" });
         block.createEl("h2", { text: section.title });
         if (section.body) {
           block.createEl("p", { text: section.body });
@@ -214,17 +215,17 @@ export class WorkpageView extends TextFileView {
 
     if (!document.workflows.length) {
       this.rootEl.createDiv({
-        cls: "composio-workpage-empty",
+        cls: "ve-workpage-empty",
         text: t("wp.noWorkflows"),
       });
       this.renderDetails("json");
       return;
     }
 
-    const list = this.rootEl.createDiv({ cls: "composio-workpage-workflows" });
+    const list = this.rootEl.createDiv({ cls: "ve-workpage-workflows" });
     const ctx = this.panelContext();
     for (const ref of document.workflows) {
-      const section = list.createDiv({ cls: "composio-workpage-workflow" });
+      const section = list.createDiv({ cls: "ve-workpage-workflow" });
       const host = section.createDiv();
       const card = new WorkflowCard(
         host,
@@ -241,7 +242,7 @@ export class WorkpageView extends TextFileView {
 
   private renderDetails(kind: "json" | "markdown", workflows: string[] = []): void {
     if (!this.rootEl) return;
-    const details = this.rootEl.createEl("details", { cls: "composio-workpage-details" });
+    const details = this.rootEl.createEl("details", { cls: "ve-workpage-details" });
     details.createEl("summary", { text: t("wp.details") });
     details.createEl("p", { text: t(kind === "json" ? "wp.formatJson" : "wp.formatMarkdown") });
     if (workflows.length) {

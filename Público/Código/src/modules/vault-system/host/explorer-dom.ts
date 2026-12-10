@@ -1,6 +1,6 @@
 import { setIcon } from "obsidian";
 import { t } from "../../../core/i18n";
-import type ComposioToolsPlugin from "../../../main";
+import type VaultEnginePlugin from "../../../main";
 import type { VaultTrackLabel, VaultTreeRole } from "../tree";
 import { vaultTrackDisplay } from "../tree";
 import {
@@ -91,7 +91,7 @@ function readControlTarget(el: HTMLElement): ControlPanelTarget | undefined {
 
 export function ensureControlButton(
   title: HTMLElement,
-  plugin: ComposioToolsPlugin,
+  plugin: VaultEnginePlugin,
   target: ControlPanelTarget,
 ): void {
   const label = t("vs.panel.open");
@@ -125,7 +125,7 @@ export function ensureControlButton(
 
 export function paintFolderTitle(
   title: HTMLElement,
-  plugin: ComposioToolsPlugin,
+  plugin: VaultEnginePlugin,
   role: VaultTreeRole,
   roleLabel: string,
   track: VaultTrackLabel,
@@ -146,7 +146,7 @@ export function isOwnPaintNode(node: Node): boolean {
     el.classList.contains(ROLE_TAG_CLASS) ||
     el.classList.contains(TRACK_CLASS) ||
     el.classList.contains(CONTROL_CLASS) ||
-    el.classList.contains("composio-nav-folder-tag") ||
-    el.classList.contains("composio-nav-folder-add")
+    el.classList.contains("ve-nav-folder-tag") ||
+    el.classList.contains("ve-nav-folder-add")
   );
 }

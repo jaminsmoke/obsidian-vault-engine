@@ -1,6 +1,6 @@
 import { setIcon, type IconName } from "obsidian";
 import { t } from "../../core/i18n";
-import type { ComposioSettingTab } from "./tab";
+import type { VaultEngineSettingTab } from "./tab";
 
 /** Icono Lucide por `id` de fila (declarativo). */
 const ROW_ICONS: Record<string, IconName> = {
@@ -33,19 +33,19 @@ const ROW_ICONS: Record<string, IconName> = {
 };
 
 /** Tras el render declarativo, añade iconos Lucide a cada fila con `id`. */
-export function decorateSettingIcons(tab: ComposioSettingTab): void {
+export function decorateSettingIcons(tab: VaultEngineSettingTab): void {
   const items = tab.containerEl.querySelectorAll(".setting-item");
   for (const item of Array.from(items)) {
     if (item.classList.contains("setting-item-heading")) continue;
     const nameEl = asHtml(item.querySelector(".setting-item-name"));
     if (!nameEl) continue;
-    if (nameEl.querySelector(".composio-setting-icon")) continue;
+    if (nameEl.querySelector(".ve-setting-icon")) continue;
 
     const settingId = resolveSettingId(item, nameEl);
     const iconId = settingId ? ROW_ICONS[settingId] : undefined;
     if (!iconId) continue;
 
-    const icon = nameEl.createSpan({ cls: "composio-setting-icon" });
+    const icon = nameEl.createSpan({ cls: "ve-setting-icon" });
     icon.setAttribute("aria-hidden", "true");
     nameEl.prepend(icon);
     setIcon(icon, iconId);

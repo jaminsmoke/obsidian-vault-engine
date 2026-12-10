@@ -6,12 +6,12 @@ import { errorMessage } from "../../../core/runtime/errors";
 import { insertFrameIntoNote } from "./insert-frame";
 import { blockOptions } from "../../../integrations/others/composio/tools/snippet";
 import { frameChoice } from "./frame-commands";
-import type ComposioToolsPlugin from "../../../main";
+import type VaultEnginePlugin from "../../../main";
 import { WorkflowPicker, type WorkflowChoice } from "../../workspaces/workflows/ui/picker";
 
 /** Abre suggesters tool → tipo de marco e inserta en la nota activa. */
 export async function promptInsertFrame(
-  plugin: ComposioToolsPlugin,
+  plugin: VaultEnginePlugin,
   preferredType?: string,
 ): Promise<void> {
   try {
@@ -50,7 +50,7 @@ export async function promptInsertFrame(
 }
 
 async function chooseTypeAndInsert(
-  plugin: ComposioToolsPlugin,
+  plugin: VaultEnginePlugin,
   tool: ComposioTool,
   catalog: Awaited<ReturnType<typeof buildCatalogIndex>>,
   preferredType?: string,
@@ -107,7 +107,7 @@ async function chooseTypeAndInsert(
 }
 
 async function resolveAccountId(
-  plugin: ComposioToolsPlugin,
+  plugin: VaultEnginePlugin,
   tool: ComposioTool,
   catalogToolkit?: string,
 ): Promise<string | undefined> {

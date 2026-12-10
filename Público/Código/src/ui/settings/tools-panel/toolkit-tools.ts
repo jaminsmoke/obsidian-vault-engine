@@ -12,7 +12,7 @@ export function renderToolkitToolList(
   loaded: boolean, load: () => Promise<void>,
 ): void {
   if (!tools.length) {
-    const status = parent.createDiv({ cls: "composio-hint", attr: { role: "status" },
+    const status = parent.createDiv({ cls: "ve-hint", attr: { role: "status" },
       text: t(loaded ? "conn.noToolsForApp" : "conn.toolsLoading") });
     if (!loaded) {
       const button = parent.createEl("button", { text: t("conn.loadTools"), cls: "mod-cta" });
@@ -27,9 +27,9 @@ export function renderToolkitToolList(
   const search = new SearchComponent(parent.createDiv());
   search.setPlaceholder(t("conn.searchTools"));
   search.inputEl.setAttribute("aria-label", t("conn.searchToolsInApp", { app }));
-  const status = parent.createDiv({ cls: "composio-hint", attr: { role: "status" } });
-  const results = parent.createDiv({ cls: "composio-toolkit-tool-results" });
-  const more = parent.createEl("button", { text: t("conn.showMore"), cls: "composio-ghost-button" });
+  const status = parent.createDiv({ cls: "ve-hint", attr: { role: "status" } });
+  const results = parent.createDiv({ cls: "ve-toolkit-tool-results" });
+  const more = parent.createEl("button", { text: t("conn.showMore"), cls: "ve-ghost-button" });
   const reading = tools.filter((tool) => !isWriteTool(tool));
   const writing = tools.filter(isWriteTool);
   let visible = pageSize;
@@ -46,8 +46,8 @@ export function renderToolkitToolList(
       remaining -= shown.length;
       total += filtered.length;
       if (!shown.length) continue;
-      const section = results.createDiv({ cls: "composio-toolkit-tool-kind" });
-      section.createDiv({ cls: "composio-toolkit-tool-kind-title", text: `${label} (${filtered.length})` });
+      const section = results.createDiv({ cls: "ve-toolkit-tool-kind" });
+      section.createDiv({ cls: "ve-toolkit-tool-kind-title", text: `${label} (${filtered.length})` });
       for (const tool of shown) renderTool(section, tool, catalog);
     }
     status.setText(total ? t("conn.showing", { shown: Math.min(visible, total), total }) : t("common.noResults"));
@@ -61,17 +61,17 @@ export function renderToolkitToolList(
 }
 
 function renderTool(parent: HTMLElement, tool: ComposioTool, catalog: Map<string, CatalogEntry>): void {
-  const row = parent.createDiv({ cls: "composio-toolkit-tool-row" });
-  const text = row.createDiv({ cls: "composio-tool-text" });
-  const nameRow = text.createDiv({ cls: "composio-tool-name" });
+  const row = parent.createDiv({ cls: "ve-toolkit-tool-row" });
+  const text = row.createDiv({ cls: "ve-tool-text" });
+  const nameRow = text.createDiv({ cls: "ve-tool-name" });
   const name = tool.name || tool.slug;
   nameRow.createSpan({ text: name, attr: { title: name } });
   if (isSupported(lookupEntry(catalog, tool))) {
-    nameRow.createSpan({ cls: "composio-badge is-gray", text: t("view.documentedBadge") });
+    nameRow.createSpan({ cls: "ve-badge is-gray", text: t("view.documentedBadge") });
   }
-  text.createDiv({ text: tool.slug, cls: "composio-tool-meta", attr: { title: tool.slug } });
+  text.createDiv({ text: tool.slug, cls: "ve-tool-meta", attr: { title: tool.slug } });
   if (isWriteTool(tool)) {
-    const flag = row.createSpan({ cls: "composio-tool-flag", attr: { title: t("view.writeAction"), "aria-label": t("view.writeAction") } });
+    const flag = row.createSpan({ cls: "ve-tool-flag", attr: { title: t("view.writeAction"), "aria-label": t("view.writeAction") } });
     setIcon(flag, "pencil");
   }
 }

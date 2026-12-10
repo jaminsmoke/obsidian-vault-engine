@@ -23,7 +23,7 @@ describe("renderError", () => {
     renderError.call(frame, "algo falló");
 
     expect(element.empty).toHaveBeenCalledTimes(1);
-    expect(element.addClass).toHaveBeenCalledWith("composio-block-error");
+    expect(element.addClass).toHaveBeenCalledWith("ve-block-error");
     expect(element.setText).toHaveBeenCalledWith("algo falló");
     expect(statusEl.setText).toHaveBeenCalledWith(t("common.error"));
   });

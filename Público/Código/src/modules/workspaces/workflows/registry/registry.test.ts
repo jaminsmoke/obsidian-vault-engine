@@ -9,7 +9,7 @@ function workflow(path: string, id: string, config: Record<string, unknown> = {}
   return {
     path,
     extension: path.endsWith(".canvas") ? "canvas" : "workflow",
-    raw: JSON.stringify({ nodes: [{ id: "card", type: "text", text: `\`\`\`composio-workflow\n${JSON.stringify(event)}\n\`\`\`` }] }),
+    raw: JSON.stringify({ nodes: [{ id: "card", type: "text", text: `\`\`\`ve-workflow\n${JSON.stringify(event)}\n\`\`\`` }] }),
   };
 }
 

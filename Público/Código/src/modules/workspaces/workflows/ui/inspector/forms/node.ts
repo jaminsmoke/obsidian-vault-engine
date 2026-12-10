@@ -1,4 +1,4 @@
-import type ComposioToolsPlugin from "../../../../../../main";
+import type VaultEnginePlugin from "../../../../../../main";
 import type { EventNode, WorkflowNode } from "../../../nodes/types";
 import { renderCallForm } from "./call";
 import { renderCallDestination } from "./call-destination";
@@ -14,7 +14,7 @@ import { renderTemplaterForm } from "./templater";
 import { renderToolForm } from "./tool";
 
 export type NodeFormContext = {
-  plugin: ComposioToolsPlugin;
+  plugin: VaultEnginePlugin;
   path: string;
   start?: EventNode;
   save: SaveNode;

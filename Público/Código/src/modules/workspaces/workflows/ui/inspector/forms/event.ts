@@ -15,7 +15,7 @@ type VarRow = {
 };
 
 export function renderEventForm(parent: HTMLElement, node: EventNode, save: SaveNode) {
-  const form = parent.createDiv({ cls: "composio-workflow-inspector-form" });
+  const form = parent.createDiv({ cls: "ve-workflow-inspector-form" });
   const event = formRow(form, "event").row.createEl("select");
   for (const value of eventKindList) {
     event.createEl("option", { value, text: eventKinds[value].title }).selected = node.event === value;
@@ -28,14 +28,14 @@ export function renderEventForm(parent: HTMLElement, node: EventNode, save: Save
   value.value = asText(node.value);
   value.placeholder = t("wf.event.valuePlaceholder");
   value.rows = 3;
-  if (node.inputs) form.createEl("p", { text: t("wf.event.inputsReadOnly"), cls: "composio-hint" });
+  if (node.inputs) form.createEl("p", { text: t("wf.event.inputsReadOnly"), cls: "ve-hint" });
 
-  const varsBox = form.createDiv({ cls: "composio-workflow-inspector-section" });
+  const varsBox = form.createDiv({ cls: "ve-workflow-inspector-section" });
   varsBox.createEl("h5", { text: t("wf.insp.variables") });
-  const rowsBox = varsBox.createDiv({ cls: "composio-workflow-inspector-form" });
+  const rowsBox = varsBox.createDiv({ cls: "ve-workflow-inspector-form" });
   const rows: VarRow[] = [];
   const addRow = (varName = "", varType: WorkflowInput["type"] = "text", fallback = "") => {
-    const row = rowsBox.createDiv({ cls: "composio-workflow-var-row" });
+    const row = rowsBox.createDiv({ cls: "ve-workflow-var-row" });
     const name = row.createEl("input", { type: "text", placeholder: t("wf.insp.varName") });
     name.value = varName;
     const type = row.createEl("select");

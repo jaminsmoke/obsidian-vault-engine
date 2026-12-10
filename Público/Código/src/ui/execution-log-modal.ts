@@ -1,16 +1,16 @@
 import { Modal, Notice } from "obsidian";
-import type ComposioToolsPlugin from "../main";
+import type VaultEnginePlugin from "../main";
 import { t } from "../core/i18n";
 import { originLabel, type ExecutionLogEntry } from "../integrations/others/composio/execution/execution-log";
 
 /** Visor del registro en memoria: tool, cuenta, origen y hora; copiar sin rutas. */
 export class ExecutionLogModal extends Modal {
-  constructor(private plugin: ComposioToolsPlugin) {
+  constructor(private plugin: VaultEnginePlugin) {
     super(plugin.app);
   }
 
   onOpen(): void {
-    this.modalEl.addClass("composio-execution-log-modal");
+    this.modalEl.addClass("ve-execution-log-modal");
     this.render();
   }
 
@@ -23,11 +23,11 @@ export class ExecutionLogModal extends Modal {
     contentEl.empty();
     contentEl.createEl("h3", { text: t("execLog.title") });
     contentEl.createEl("p", {
-      cls: "composio-hint",
+      cls: "ve-hint",
       text: t("execLog.hint", { count: this.plugin.executionLog.size() }),
     });
 
-    const actions = contentEl.createDiv({ cls: "composio-actions" });
+    const actions = contentEl.createDiv({ cls: "ve-actions" });
     const copy = actions.createEl("button", {
       text: t("execLog.copy"),
       cls: "mod-cta",
@@ -43,10 +43,10 @@ export class ExecutionLogModal extends Modal {
     const refresh = actions.createEl("button", { text: t("execLog.refresh") });
     refresh.onclick = () => this.render();
 
-    const list = contentEl.createDiv({ cls: "composio-execution-log-list" });
+    const list = contentEl.createDiv({ cls: "ve-execution-log-list" });
     const entries = this.plugin.executionLog.list();
     if (entries.length === 0) {
-      list.createEl("p", { cls: "composio-hint", text: t("execLog.empty") });
+      list.createEl("p", { cls: "ve-hint", text: t("execLog.empty") });
       return;
     }
     for (const entry of entries) {
@@ -55,7 +55,7 @@ export class ExecutionLogModal extends Modal {
   }
 
   private renderRow(parent: HTMLElement, entry: ExecutionLogEntry): void {
-    const row = parent.createDiv({ cls: "composio-execution-log-row" });
+    const row = parent.createDiv({ cls: "ve-execution-log-row" });
     row.createEl("strong", { text: entry.tool });
     const meta = [
       new Date(entry.at).toLocaleString(),
@@ -63,7 +63,7 @@ export class ExecutionLogModal extends Modal {
       entry.accountAlias || t("execLog.noAccount"),
     ];
     if (entry.notePath) meta.push(t("execLog.note", { path: entry.notePath }));
-    row.createDiv({ cls: "composio-hint", text: meta.join(" · ") });
+    row.createDiv({ cls: "ve-hint", text: meta.join(" · ") });
   }
 
   private async copy(): Promise<void> {

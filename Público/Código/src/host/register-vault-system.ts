@@ -1,7 +1,7 @@
 import { Notice } from "obsidian";
 import { t } from "../core/i18n";
 import { syncProjectVaultIcons } from "../integrations/obsidian/iconic";
-import type ComposioToolsPlugin from "../main";
+import type VaultEnginePlugin from "../main";
 import {
   applyProjectVaultHygiene,
   discoverProjectVaultFromAppAsync,
@@ -13,7 +13,7 @@ import {
 } from "../modules/vault-system";
 
 /** Registra explorer, oferta de init, discover y comando Project Vault. */
-export function registerVaultSystemHost(plugin: ComposioToolsPlugin): void {
+export function registerVaultSystemHost(plugin: VaultEnginePlugin): void {
   registerProjectVaultExplorer(plugin);
   registerProjectVaultInitOffer(plugin);
 

@@ -18,7 +18,7 @@ export async function loadValueInner(this: BaseComposioFrame, force: boolean): P
   const tool = await this.getTool();
   if (isWriteTool(tool)) {
     this.valueEl.setText(t("block.valueReadOnly"));
-    this.valueEl.addClass("composio-block-error");
+    this.valueEl.addClass("ve-block-error");
     return;
   }
 

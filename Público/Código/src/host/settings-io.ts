@@ -6,7 +6,7 @@ import { isRecord } from "../core/data/guards";
 import { decryptSecret, encryptSecret } from "../core/security/keys/secure";
 import { hasLegacyOrgKey, resolveSecretOnLoad, writeSecret } from "../core/security/keys/secrets";
 import { normalizeSettingsSection } from "../ui/settings/sections";
-import type ComposioToolsPlugin from "../main";
+import type VaultEnginePlugin from "../main";
 
 function normalizeGruposPlegados(value: unknown): Record<string, boolean> {
   const base = { ...DEFAULT_SETTINGS.gruposPlegados };
@@ -18,7 +18,7 @@ function normalizeGruposPlegados(value: unknown): Record<string, boolean> {
   return next;
 }
 
-export async function loadSettings(this: ComposioToolsPlugin): Promise<void> {
+export async function loadSettings(this: VaultEnginePlugin): Promise<void> {
   const data = (await this.loadData()) as Partial<ComposioSettings> | null;
   this.settings = Object.assign({}, DEFAULT_SETTINGS, data ?? {});
   // Las sesiones anteriores se crearon con un allowlist de toolkits; se
@@ -96,7 +96,7 @@ export async function loadSettings(this: ComposioToolsPlugin): Promise<void> {
   if (dirty) await this.saveSettings();
 }
 
-export async function saveSettings(this: ComposioToolsPlugin): Promise<void> {
+export async function saveSettings(this: VaultEnginePlugin): Promise<void> {
   const persisted = {
     ...this.settings,
     projectApiKey: "",
@@ -105,7 +105,7 @@ export async function saveSettings(this: ComposioToolsPlugin): Promise<void> {
   await this.saveData(persisted);
 }
 
-export async function setProjectApiKey(this: ComposioToolsPlugin, value: string): Promise<boolean> {
+export async function setProjectApiKey(this: VaultEnginePlugin, value: string): Promise<boolean> {
   const trimmed = value.trim();
   const store = this.secretStore();
   const previous = this.settings.projectApiKey;

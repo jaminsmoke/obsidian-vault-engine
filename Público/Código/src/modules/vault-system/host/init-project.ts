@@ -1,7 +1,7 @@
 import { Modal, Notice, Setting } from "obsidian";
 import { t } from "../../../core/i18n";
 import { syncProjectVaultIcons } from "../../../integrations/obsidian/iconic";
-import type ComposioToolsPlugin from "../../../main";
+import type VaultEnginePlugin from "../../../main";
 import { PROJECT_VAULT_PROTOCOL_NAME } from "../paths";
 import {
   isEligibleForProjectVaultInit,
@@ -13,7 +13,7 @@ import { discoverProjectVaultFromAppAsync } from "./obsidian";
 import { refreshProjectVaultExplorer } from "./explorer-refresh";
 
 /** Lista nombres de primer nivel del vault (archivos y carpetas). */
-async function listRootEntryNames(plugin: ComposioToolsPlugin): Promise<string[]> {
+async function listRootEntryNames(plugin: VaultEnginePlugin): Promise<string[]> {
   const adapter = plugin.app.vault.adapter;
   try {
     const listed = await adapter.list("");
@@ -30,7 +30,7 @@ async function listRootEntryNames(plugin: ComposioToolsPlugin): Promise<string[]
 
 /** True si conviene ofrecer el init (sin protocolo + raíz casi vacía). */
 export async function shouldOfferProjectVaultInit(
-  plugin: ComposioToolsPlugin,
+  plugin: VaultEnginePlugin,
 ): Promise<boolean> {
   if (plugin.settings.projectVaultInitSkipped) return false;
   if (plugin.projectVault) return false;
@@ -45,12 +45,12 @@ export async function shouldOfferProjectVaultInit(
 }
 
 /** Abre el modal de inicialización (comando o oferta automática). */
-export function openInitProjectVaultModal(plugin: ComposioToolsPlugin): void {
+export function openInitProjectVaultModal(plugin: VaultEnginePlugin): void {
   new InitProjectVaultModal(plugin).open();
 }
 
 /** Tras layout ready: ofrece init si la carpeta es elegible. */
-export function registerProjectVaultInitOffer(plugin: ComposioToolsPlugin): void {
+export function registerProjectVaultInitOffer(plugin: VaultEnginePlugin): void {
   plugin.app.workspace.onLayoutReady(() => {
     void (async () => {
       if (!(await shouldOfferProjectVaultInit(plugin))) return;
@@ -64,7 +64,7 @@ class InitProjectVaultModal extends Modal {
   private draftTitle = "";
   private busy = false;
 
-  constructor(private readonly plugin: ComposioToolsPlugin) {
+  constructor(private readonly plugin: VaultEnginePlugin) {
     super(plugin.app);
   }
 
@@ -85,7 +85,7 @@ class InitProjectVaultModal extends Modal {
     this.titleEl.setText(t("vs.init.title"));
     contentEl.createEl("p", {
       text: t("vs.init.body"),
-      cls: "composio-modal-hint",
+      cls: "ve-modal-hint",
     });
 
     new Setting(contentEl)

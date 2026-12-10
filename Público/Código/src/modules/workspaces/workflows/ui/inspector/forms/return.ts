@@ -6,7 +6,7 @@ import type { ReturnNode } from "../../../nodes/types";
 import { formActions, formRow, type SaveNode } from "./form";
 
 export function renderReturnForm(parent: HTMLElement, node: ReturnNode, save: SaveNode) {
-  const form = parent.createDiv({ cls: "composio-workflow-inspector-form" });
+  const form = parent.createDiv({ cls: "ve-workflow-inspector-form" });
   const name = formRow(form, "name").row.createEl("input", { type: "text" });
   name.value = node.name;
   const base = formRow(form, t("wf.insp.base")).row.createEl("textarea");

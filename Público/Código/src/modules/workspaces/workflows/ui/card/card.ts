@@ -1,7 +1,7 @@
 import { MarkdownRenderChild, TextFileView, type MarkdownPostProcessorContext } from "obsidian";
 import { t } from "../../../../../core/i18n";
 import { errorMessage } from "../../../../../core/runtime/errors";
-import type ComposioToolsPlugin from "../../../../../main";
+import type VaultEnginePlugin from "../../../../../main";
 import { isWorkflowSourcePath } from "../../document/format";
 import type { WorkflowTarget } from "../../registry/entries";
 import { nodeLibrary } from "../../nodes/library";
@@ -29,7 +29,7 @@ export class WorkflowCard extends MarkdownRenderChild {
 
   constructor(
     el: HTMLElement,
-    private readonly plugin: ComposioToolsPlugin,
+    private readonly plugin: VaultEnginePlugin,
     private readonly ctx: MarkdownPostProcessorContext,
     private readonly source: string,
     private readonly panelHeading: "h2" | "h3" = "h3",
@@ -42,7 +42,7 @@ export class WorkflowCard extends MarkdownRenderChild {
     try {
       this.config = parseCard(this.source);
     } catch (error) {
-      this.containerEl.createDiv({ cls: "composio-block-error", text: errorMessage(error) });
+      this.containerEl.createDiv({ cls: "ve-block-error", text: errorMessage(error) });
       return;
     }
     if (this.config.type === "view" && this.config.base) {
@@ -145,7 +145,7 @@ export class WorkflowCard extends MarkdownRenderChild {
     const controls = this.controls ?? this.containerEl;
     controls.empty();
     const root = controls.createDiv({
-      cls: "composio-workflow-card",
+      cls: "ve-workflow-card",
       attr: { "data-kind": config.type, "data-family": panel ? "output" : nodeLibrary[config.type].family },
     });
     if (panel) {
@@ -172,7 +172,7 @@ export class WorkflowCard extends MarkdownRenderChild {
         : error ?? (snapshot?.status === "done" ? t("wf.card.done")
           : launchesOnOpen ? t("wf.card.automatic") : t("wf.card.pending"));
       const message = root.createDiv({
-        cls: messageIsError ? "composio-block-error" : "composio-workflow-status",
+        cls: messageIsError ? "ve-block-error" : "ve-workflow-status",
         text: status,
         attr: { role: "status" },
       });

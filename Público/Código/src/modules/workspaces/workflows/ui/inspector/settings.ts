@@ -4,7 +4,7 @@ import { nodeLibrary } from "../../nodes/library";
 import type { WorkflowNode } from "../../nodes/types";
 
 export function section(parent: HTMLElement, title: string): HTMLElement {
-  const box = parent.createDiv({ cls: "composio-workflow-inspector-section" });
+  const box = parent.createDiv({ cls: "ve-workflow-inspector-section" });
   box.createEl("h5", { text: title });
   return box;
 }
@@ -59,7 +59,7 @@ export function renderSettings(parent: HTMLElement, node: WorkflowNode): HTMLEle
       if (node.legacyStart) rows.push(["formato", t("wf.event.legacy")]);
       break;
   }
-  const table = box.createEl("table", { cls: "composio-workflow-inspector-table" });
+  const table = box.createEl("table", { cls: "ve-workflow-inspector-table" });
   for (const [key, text] of rows) {
     const row = table.createEl("tr");
     row.createEl("th", { text: key, attr: { scope: "row" } });

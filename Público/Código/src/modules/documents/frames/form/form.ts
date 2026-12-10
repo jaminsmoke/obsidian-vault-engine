@@ -24,14 +24,14 @@ export type DynamicFormField = {
 
 export async function renderForm(this: BaseComposioFrame, root: HTMLElement): Promise<void> {
   if (this.config.description) {
-    root.createDiv({ text: this.config.description, cls: "composio-block-desc" });
+    root.createDiv({ text: this.config.description, cls: "ve-block-desc" });
   }
 
   let tool: ComposioTool;
   try {
     tool = await this.getTool();
   } catch (error) {
-    root.createDiv({ text: errorMessage(error), cls: "composio-block-error" });
+    root.createDiv({ text: errorMessage(error), cls: "ve-block-error" });
     return;
   }
 
@@ -39,7 +39,7 @@ export async function renderForm(this: BaseComposioFrame, root: HTMLElement): Pr
   if (write && !this.plugin.settings.allowWriteActions) {
     root.createDiv({
       text: t("block.writeDisabled"),
-      cls: "composio-hint",
+      cls: "ve-hint",
     });
     return;
   }
@@ -48,12 +48,12 @@ export async function renderForm(this: BaseComposioFrame, root: HTMLElement): Pr
   if (fields.length === 0) {
     root.createDiv({
       text: t("block.formNeedFields"),
-      cls: "composio-block-error",
+      cls: "ve-block-error",
     });
     return;
   }
 
-  const form = root.createDiv({ cls: "composio-block-form" });
+  const form = root.createDiv({ cls: "ve-block-form" });
   const inputs: Record<
     string,
     HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
@@ -62,8 +62,8 @@ export async function renderForm(this: BaseComposioFrame, root: HTMLElement): Pr
 
   for (const field of fields) {
     if (!field?.key) continue;
-    const wrapper = form.createDiv({ cls: "composio-field" });
-    const id = `composio-form-${crypto.randomUUID()}`;
+    const wrapper = form.createDiv({ cls: "ve-field" });
+    const id = `ve-form-${crypto.randomUUID()}`;
     const label = wrapper.createEl("label", { text: field.label || field.key, attr: { for: id } });
     const type = field.type ?? "text";
     const description = [`${id}-error`];
@@ -79,7 +79,7 @@ export async function renderForm(this: BaseComposioFrame, root: HTMLElement): Pr
       if (field.optionsFrom?.tool || field.optionsFrom?.dataview) {
         const status = wrapper.createSpan({
           text: t("block.loadingOptions"),
-          cls: "composio-field-status",
+          cls: "ve-field-status",
           attr: { id: `${id}-options`, role: "status" },
         });
         description.push(status.id);
@@ -111,11 +111,11 @@ export async function renderForm(this: BaseComposioFrame, root: HTMLElement): Pr
       if (field.default !== undefined) text.value = asText(field.default);
       input = text;
     }
-    input.addClass("composio-form-input");
+    input.addClass("ve-form-input");
     input.id = id;
     input.required = type !== "checkbox" && field.required === true;
     if (input.required) label.createSpan({ text: " *", attr: { "aria-hidden": "true" } });
-    const error = wrapper.createSpan({ cls: "composio-field-error", attr: { id: `${id}-error`, role: "status" } });
+    const error = wrapper.createSpan({ cls: "ve-field-error", attr: { id: `${id}-error`, role: "status" } });
     input.setAttribute("aria-describedby", description.join(" "));
     input.addEventListener("input", () => {
       input.removeAttribute("aria-invalid");
@@ -129,7 +129,7 @@ export async function renderForm(this: BaseComposioFrame, root: HTMLElement): Pr
     void this.loadDynamicOptions(item, inputs);
   }
 
-  const actions = root.createDiv({ cls: "composio-block-actions" });
+  const actions = root.createDiv({ cls: "ve-block-actions" });
   const submit = actions.createEl("button", {
     text: this.config.submit || t("block.submit"),
     cls: "mod-cta",
@@ -337,7 +337,7 @@ export async function runForm(
   } catch (error) {
     if (error instanceof FormFieldError) {
       const input = inputs[error.key];
-      const fieldError = input?.parentElement?.querySelector(".composio-field-error");
+      const fieldError = input?.parentElement?.querySelector(".ve-field-error");
       if (fieldError) {
         resultEl.empty();
         input.setAttribute("aria-invalid", "true");
@@ -347,7 +347,7 @@ export async function runForm(
       }
     }
     resultEl.setText(errorMessage(error));
-    resultEl.addClass("composio-block-error");
+    resultEl.addClass("ve-block-error");
     return;
   }
 

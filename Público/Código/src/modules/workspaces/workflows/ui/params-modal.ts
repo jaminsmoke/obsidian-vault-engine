@@ -25,7 +25,7 @@ export class WorkflowParamsModal extends Modal {
 
   onOpen(): void {
     this.titleEl.setText(this.options.title);
-    const form = this.contentEl.createEl("form", { cls: "composio-workflow-params" });
+    const form = this.contentEl.createEl("form", { cls: "ve-workflow-params" });
     form.noValidate = true;
     const params: WorkflowInputs = {};
     const fields = Object.entries(this.options.inputs).map(([name, spec]) => ({
@@ -65,8 +65,8 @@ export class WorkflowParamsModal extends Modal {
 }
 
 function renderField(parent: HTMLElement, name: string, spec: WorkflowInput, initial: unknown): Field {
-  const id = `composio-workflow-param-${crypto.randomUUID()}`;
-  const row = parent.createDiv({ cls: "composio-workflow-param-field" });
+  const id = `ve-workflow-param-${crypto.randomUUID()}`;
+  const row = parent.createDiv({ cls: "ve-workflow-param-field" });
   row.createEl("label", { text: name, attr: { for: id } });
   const choices = spec.type === "boolean" ? [["true", t("block.yes")], ["false", t("block.no")]]
     : spec.type === "text" ? spec.options?.map((value) => [value, value]) : undefined;
@@ -96,11 +96,11 @@ function renderField(parent: HTMLElement, name: string, spec: WorkflowInput, ini
       : min !== undefined ? t("wf.params.atLeast", { min })
       : max !== undefined ? t("wf.params.atMost", { max }) : undefined;
     if (hint) {
-      const description = row.createDiv({ cls: "composio-hint", text: hint, attr: { id: `${id}-range` } });
+      const description = row.createDiv({ cls: "ve-hint", text: hint, attr: { id: `${id}-range` } });
       describedBy.push(description.id);
     }
   }
-  const feedback = row.createDiv({ cls: "composio-block-error", attr: { id: `${id}-error`, role: "status" } });
+  const feedback = row.createDiv({ cls: "ve-block-error", attr: { id: `${id}-error`, role: "status" } });
   input.setAttribute("aria-describedby", describedBy.join(" "));
   const read = () => {
     if (spec.type === "number" && input.validity.badInput) return Number.NaN;

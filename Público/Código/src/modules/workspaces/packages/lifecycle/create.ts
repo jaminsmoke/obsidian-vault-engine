@@ -47,7 +47,7 @@ function minimalWorkflow(id: string): string {
         y: 0,
         width: 260,
         height: 120,
-        text: "```composio-workflow\ntype: start\nid: inicio\nworkflow: "
+        text: "```ve-workflow\ntype: start\nid: inicio\nworkflow: "
           + id
           + `\nlabel: ${t("wf.node.start.title")}\n` + "```",
       },

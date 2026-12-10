@@ -9,7 +9,7 @@ export function appendDataTable(
   linkTemplate?: string,
   longValueLabel?: string,
 ): void {
-  const table = root.createEl("table", { cls: "composio-table" });
+  const table = root.createEl("table", { cls: "ve-table" });
   const head = table.createEl("thead").createEl("tr");
   for (const column of columns) {
     head.createEl("th", { text: column.label || column.path, attr: { scope: "col" } });
@@ -23,12 +23,12 @@ export function appendDataTable(
       const href = column.link && linkTemplate ? safeHref(renderTemplate(linkTemplate, item)) : null;
       let value: HTMLElement = cell;
       if (longValueLabel && text.length > 100) {
-        const details = cell.createEl("details", { cls: "composio-table-long-value" });
+        const details = cell.createEl("details", { cls: "ve-table-long-value" });
         details.createEl("summary", {
           text: `${text.slice(0, 72).trimEnd()}…`,
           attr: { title: longValueLabel },
         });
-        value = details.createDiv({ cls: "composio-table-full-value" });
+        value = details.createDiv({ cls: "ve-table-full-value" });
       }
       if (href) {
         const link = value.createEl("a", { text, href });

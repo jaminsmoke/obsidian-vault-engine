@@ -3,27 +3,27 @@ import { DiskCache, loadCacheItems } from "../core/runtime/cache/disk-cache";
 import { DISK_CACHE_TTL_MS } from "../core/runtime/time/limits";
 import { TOOL_CACHE_SHAPE, compactTool } from "../integrations/others/composio/tools/tool-cache";
 import { connectionKey, toolCatalogKey } from "../integrations/others/composio/tools/catalog-key";
-import type ComposioToolsPlugin from "../main";
+import type VaultEnginePlugin from "../main";
 import { catalogRequests } from "./catalog-requests";
 
 type ToolsMeta = { shape?: number; at?: number; key?: string; items?: ComposioTool[] };
 type ToolkitsMeta = { at?: number; sessionId?: string; key?: string; items?: ComposioToolkitStatus[] };
 
 type CacheSpec<T, M extends { at?: number; items?: T[] }> = {
-  disk: (plugin: ComposioToolsPlugin) => DiskCache;
-  accepts: (plugin: ComposioToolsPlugin, meta: M) => boolean;
-  apply: (plugin: ComposioToolsPlugin, items: T[], at: number) => void;
-  build: (plugin: ComposioToolsPlugin) => M;
-  reset: (plugin: ComposioToolsPlugin) => void;
-  notify: (plugin: ComposioToolsPlugin) => void;
-  changes: WeakMap<ComposioToolsPlugin, Promise<void>>;
+  disk: (plugin: VaultEnginePlugin) => DiskCache;
+  accepts: (plugin: VaultEnginePlugin, meta: M) => boolean;
+  apply: (plugin: VaultEnginePlugin, items: T[], at: number) => void;
+  build: (plugin: VaultEnginePlugin) => M;
+  reset: (plugin: VaultEnginePlugin) => void;
+  notify: (plugin: VaultEnginePlugin) => void;
+  changes: WeakMap<VaultEnginePlugin, Promise<void>>;
 };
 
-function toolsDisk(plugin: ComposioToolsPlugin): DiskCache {
+function toolsDisk(plugin: VaultEnginePlugin): DiskCache {
   return new DiskCache(plugin.app.vault.adapter, plugin.manifest.dir, "tools-cache.json", true);
 }
 
-function toolkitsDisk(plugin: ComposioToolsPlugin): DiskCache {
+function toolkitsDisk(plugin: VaultEnginePlugin): DiskCache {
   return new DiskCache(plugin.app.vault.adapter, plugin.manifest.dir, "toolkits-cache.json");
 }
 
@@ -77,7 +77,7 @@ const toolkitsCache: CacheSpec<ComposioToolkitStatus, ToolkitsMeta> = {
 };
 
 async function loadCache<T, M extends { at?: number; items?: T[] }>(
-  plugin: ComposioToolsPlugin,
+  plugin: VaultEnginePlugin,
   spec: CacheSpec<T, M>,
 ): Promise<void> {
   const cached = await loadCacheItems<T, M>(
@@ -91,7 +91,7 @@ async function loadCache<T, M extends { at?: number; items?: T[] }>(
 }
 
 function persistCache<T, M extends { at?: number; items?: T[] }>(
-  plugin: ComposioToolsPlugin,
+  plugin: VaultEnginePlugin,
   spec: CacheSpec<T, M>,
 ): Promise<void> {
   const document = JSON.stringify(spec.build(plugin));
@@ -99,7 +99,7 @@ function persistCache<T, M extends { at?: number; items?: T[] }>(
 }
 
 function queueDiskChange<T, M extends { at?: number; items?: T[] }>(
-  plugin: ComposioToolsPlugin,
+  plugin: VaultEnginePlugin,
   spec: CacheSpec<T, M>,
   change: (disk: DiskCache) => Promise<void>,
 ): Promise<void> {
@@ -109,37 +109,37 @@ function queueDiskChange<T, M extends { at?: number; items?: T[] }>(
   return next;
 }
 
-export async function loadToolsCache(this: ComposioToolsPlugin): Promise<void> {
+export async function loadToolsCache(this: VaultEnginePlugin): Promise<void> {
   await loadCache(this, toolsCache);
 }
 
-export async function persistTools(this: ComposioToolsPlugin): Promise<void> {
+export async function persistTools(this: VaultEnginePlugin): Promise<void> {
   await persistCache(this, toolsCache);
 }
 
-export function invalidateTools(this: ComposioToolsPlugin): void {
+export function invalidateTools(this: VaultEnginePlugin): void {
   catalogRequests(this).tools.invalidate();
   toolsCache.reset(this);
   void queueDiskChange(this, toolsCache, (disk) => disk.remove());
   toolsCache.notify(this);
 }
 
-export async function loadToolkitsCache(this: ComposioToolsPlugin): Promise<void> {
+export async function loadToolkitsCache(this: VaultEnginePlugin): Promise<void> {
   await loadCache(this, toolkitsCache);
 }
 
-export async function persistToolkits(this: ComposioToolsPlugin): Promise<void> {
+export async function persistToolkits(this: VaultEnginePlugin): Promise<void> {
   await persistCache(this, toolkitsCache);
 }
 
-export function invalidateToolkits(this: ComposioToolsPlugin): void {
+export function invalidateToolkits(this: VaultEnginePlugin): void {
   catalogRequests(this).toolkits.invalidate();
   toolkitsCache.reset(this);
   void queueDiskChange(this, toolkitsCache, (disk) => disk.remove());
   toolkitsCache.notify(this);
 }
 
-export async function getCacheInfo(this: ComposioToolsPlugin): Promise<{
+export async function getCacheInfo(this: VaultEnginePlugin): Promise<{
   toolkitsBytes: number;
   toolsBytes: number;
   toolkitsAt: number;
@@ -154,7 +154,7 @@ export async function getCacheInfo(this: ComposioToolsPlugin): Promise<{
 }
 
 /** Borra las copias en disco; la sesión del panel sigue en memoria. */
-export async function clearCaches(this: ComposioToolsPlugin): Promise<void> {
+export async function clearCaches(this: VaultEnginePlugin): Promise<void> {
   const pending = catalogRequests(this);
   pending.tools.invalidate();
   pending.toolkits.invalidate();

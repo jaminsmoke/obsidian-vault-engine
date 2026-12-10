@@ -1,11 +1,11 @@
 import type { SettingDefinitionItem } from "obsidian";
 import { t } from "../../../core/i18n";
-import type { ComposioSettingTab } from "../tab";
+import type { VaultEngineSettingTab } from "../tab";
 import { rememberSection } from "./remember-section";
 
 /** Página Ajustes → Conexión. */
 export function buildConnectionSettingsPage(
-  tab: ComposioSettingTab,
+  tab: VaultEngineSettingTab,
   opts: {
     hasProjectKey: boolean;
     projectFeedbackDesc: string | DocumentFragment;

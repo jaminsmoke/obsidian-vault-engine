@@ -15,7 +15,7 @@ export function renderListData(
 ): void {
   if (!this.valueEl) return;
   this.valueEl.empty();
-  this.valueEl.removeClass("composio-block-error");
+  this.valueEl.removeClass("ve-block-error");
 
   if (isExecutionFailed(result)) {
     this.renderError(executionErrorMessage(result));
@@ -33,7 +33,7 @@ export function renderListData(
   if (items.length === 0) {
     this.valueEl.setText(this.config.empty ?? t("block.empty"));
   } else {
-    const list = this.valueEl.createEl("ul", { cls: "composio-list-block" });
+    const list = this.valueEl.createEl("ul", { cls: "ve-list-block" });
     for (const item of items) {
       const li = list.createEl("li");
       let title = this.config.item
@@ -51,7 +51,7 @@ export function renderListData(
       if (this.config.subtitle) {
         li.createDiv({
           text: renderTemplate(this.config.subtitle, item),
-          cls: "composio-list-sub",
+          cls: "ve-list-sub",
         });
       }
     }

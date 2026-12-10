@@ -1,5 +1,5 @@
 import { MarkdownView, Modal, Notice, Setting } from "obsidian";
-import type ComposioToolsPlugin from "../main";
+import type VaultEnginePlugin from "../main";
 import { t } from "../core/i18n";
 import { errorMessage } from "../core/runtime/errors";
 import { checkKeyShape } from "../core/security/keys/key-shape";
@@ -32,13 +32,13 @@ export class OnboardingModal extends Modal {
   private keyValue = "";
 
   constructor(
-    private plugin: ComposioToolsPlugin,
+    private plugin: VaultEnginePlugin,
   ) {
     super(plugin.app);
   }
 
   onOpen(): void {
-    this.modalEl.addClass("composio-onboarding-modal");
+    this.modalEl.addClass("ve-onboarding-modal");
     this.render();
   }
 
@@ -51,10 +51,10 @@ export class OnboardingModal extends Modal {
     contentEl.empty();
     contentEl.createEl("h3", { text: t("onboarding.title") });
     contentEl.createEl("p", {
-      cls: "composio-hint",
+      cls: "ve-hint",
       text: t("onboarding.stepOf", { step: this.step + 1, total: 4 }),
     });
-    this.statusEl = contentEl.createEl("p", { cls: "composio-hint" });
+    this.statusEl = contentEl.createEl("p", { cls: "ve-hint" });
 
     switch (this.step) {
       case 0:
@@ -75,7 +75,7 @@ export class OnboardingModal extends Modal {
       }
     }
 
-    const footer = contentEl.createDiv({ cls: "composio-actions composio-onboarding-footer" });
+    const footer = contentEl.createDiv({ cls: "ve-actions ve-onboarding-footer" });
     const skip = footer.createEl("button", { text: t("onboarding.skip") });
     skip.onclick = () => void this.skip();
     if (this.step > 0) {
@@ -91,10 +91,10 @@ export class OnboardingModal extends Modal {
     const { contentEl } = this;
     contentEl.createEl("p", { text: t("onboarding.createBody") });
     contentEl.createEl("p", {
-      cls: "composio-hint",
+      cls: "ve-hint",
       text: scopedKeySettingsHint(),
     });
-    const actions = contentEl.createDiv({ cls: "composio-actions" });
+    const actions = contentEl.createDiv({ cls: "ve-actions" });
     const openDash = actions.createEl("button", {
       text: t("onboarding.openDashboard"),
       cls: "mod-cta",
@@ -118,7 +118,7 @@ export class OnboardingModal extends Modal {
       .addText((text) => {
         text.inputEl.type = "password";
         text.inputEl.autocomplete = "off";
-        text.inputEl.addClass("composio-secret-input");
+        text.inputEl.addClass("ve-secret-input");
         text.setPlaceholder(t("settings.keyPlaceholder"));
         text.onChange((value) => {
           this.keyValue = value;
@@ -135,7 +135,7 @@ export class OnboardingModal extends Modal {
         });
       });
 
-    const actions = contentEl.createDiv({ cls: "composio-actions" });
+    const actions = contentEl.createDiv({ cls: "ve-actions" });
     const save = actions.createEl("button", {
       text: t("onboarding.saveAndTest"),
       cls: "mod-cta",
@@ -148,17 +148,17 @@ export class OnboardingModal extends Modal {
     const value = this.keyValue.trim();
     const shape = checkKeyShape(value, "project");
     if (!shape.ok) {
-      this.statusEl.addClass("composio-block-error");
+      this.statusEl.addClass("ve-block-error");
       this.statusEl.setText(shape.motivo ?? t("settings.keyInvalid"));
       return;
     }
     button.disabled = true;
-    this.statusEl.removeClass("composio-block-error");
+    this.statusEl.removeClass("ve-block-error");
     this.statusEl.setText(t("settings.testing"));
     try {
       const ok = await this.plugin.setProjectApiKey(value);
       if (!ok) {
-        this.statusEl.addClass("composio-block-error");
+        this.statusEl.addClass("ve-block-error");
         this.statusEl.setText(t("settings.keyInvalid"));
         return;
       }
@@ -169,7 +169,7 @@ export class OnboardingModal extends Modal {
       this.step = 2;
       this.render();
     } catch (error) {
-      this.statusEl.addClass("composio-block-error");
+      this.statusEl.addClass("ve-block-error");
       this.statusEl.setText(errorMessage(error));
     } finally {
       button.disabled = false;
@@ -189,7 +189,7 @@ export class OnboardingModal extends Modal {
         });
       });
 
-    const actions = contentEl.createDiv({ cls: "composio-actions" });
+    const actions = contentEl.createDiv({ cls: "ve-actions" });
     const connect = actions.createEl("button", {
       text: t("onboarding.connect"),
       cls: "mod-cta",
@@ -205,12 +205,12 @@ export class OnboardingModal extends Modal {
   private async connectToolkit(toolkit: string, button: HTMLButtonElement): Promise<void> {
     if (!this.statusEl) return;
     if (!toolkit) {
-      this.statusEl.addClass("composio-block-error");
+      this.statusEl.addClass("ve-block-error");
       this.statusEl.setText(t("modal.connect.needSlug"));
       return;
     }
     button.disabled = true;
-    this.statusEl.removeClass("composio-block-error");
+    this.statusEl.removeClass("ve-block-error");
     this.statusEl.setText(t("modal.connect.opening"));
     try {
       const accountId = await this.plugin.startToolkitConnection(toolkit);
@@ -224,10 +224,10 @@ export class OnboardingModal extends Modal {
         this.render();
         return;
       }
-      this.statusEl.addClass("composio-block-error");
+      this.statusEl.addClass("ve-block-error");
       this.statusEl.setText(t("modal.connect.ended", { status: result }));
     } catch (error) {
-      this.statusEl.addClass("composio-block-error");
+      this.statusEl.addClass("ve-block-error");
       this.statusEl.setText(errorMessage(error));
     } finally {
       button.disabled = false;
@@ -237,8 +237,8 @@ export class OnboardingModal extends Modal {
   private renderInsertBlock(): void {
     const { contentEl } = this;
     contentEl.createEl("p", { text: t("onboarding.insertBody") });
-    contentEl.createEl("pre", { text: EXAMPLE_BLOCK, cls: "composio-block-result" });
-    const actions = contentEl.createDiv({ cls: "composio-actions" });
+    contentEl.createEl("pre", { text: EXAMPLE_BLOCK, cls: "ve-block-result" });
+    const actions = contentEl.createDiv({ cls: "ve-actions" });
     const insert = actions.createEl("button", {
       text: t("onboarding.insert"),
       cls: "mod-cta",

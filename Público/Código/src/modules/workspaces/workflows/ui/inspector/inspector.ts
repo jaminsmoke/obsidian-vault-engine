@@ -1,7 +1,7 @@
 import { ItemView, Notice, parseYaml, type WorkspaceLeaf } from "obsidian";
 import { t } from "../../../../../core/i18n";
 import { errorMessage } from "../../../../../core/runtime/errors";
-import type ComposioToolsPlugin from "../../../../../main";
+import type VaultEnginePlugin from "../../../../../main";
 import { updateCanvasNode } from "../../canvas/edit";
 import { isWorkflowSourceExtension } from "../../document/format";
 import { read, type Card, type Draft } from "../../editor/document";
@@ -16,6 +16,7 @@ import { paintResults } from "./results";
 import { renderSettings, section } from "./settings";
 import { renderTrace, stateTrace } from "./trace";
 
+/** Id estable en workspace.json (legado `composio-*`; no renombrar). */
 export const INSPECTOR_VIEW_TYPE = "composio-workflow-inspector";
 
 type RunParts = {
@@ -41,7 +42,7 @@ export class WorkflowInspectorView extends ItemView {
   private editing?: { key: string; card: Card; editor: NodeEditor };
 
   constructor(
-    leaf: WorkspaceLeaf, private readonly plugin: ComposioToolsPlugin,
+    leaf: WorkspaceLeaf, private readonly plugin: VaultEnginePlugin,
     private readonly drafts: Map<string, NodeEditor>,
   ) {
     super(leaf);
@@ -152,27 +153,27 @@ export class WorkflowInspectorView extends ItemView {
     const previous = this.retainEditor();
     this.runParts = undefined;
     root.empty();
-    const wrap = root.createDiv({ cls: "composio-workflow-inspector" });
+    const wrap = root.createDiv({ cls: "ve-workflow-inspector" });
     const { path, draft } = this;
     if (!path) {
-      wrap.createDiv({ cls: "composio-workflow-status", text: t("wf.insp.empty") });
+      wrap.createDiv({ cls: "ve-workflow-status", text: t("wf.insp.empty") });
       return;
     }
     wrap.createEl("h4", { text: path.split("/").pop() ?? path });
-    wrap.createDiv({ cls: "composio-workflow-detail", text: path });
-    if (this.loadError) wrap.createDiv({ cls: "composio-workflow-inspector-error", text: this.loadError });
+    wrap.createDiv({ cls: "ve-workflow-detail", text: path });
+    if (this.loadError) wrap.createDiv({ cls: "ve-workflow-inspector-error", text: this.loadError });
     if (!draft) return;
     const { graph } = draft;
-    const status = wrap.createDiv({ cls: "composio-workflow-status" });
-    const list = wrap.createDiv({ cls: "composio-workflow-inspector-list" });
+    const status = wrap.createDiv({ cls: "ve-workflow-status" });
+    const list = wrap.createDiv({ cls: "ve-workflow-inspector-list" });
     const rows: RunParts["rows"] = new Map();
     for (const [id, node] of graph.nodes) {
       const button = list.createEl("button", {
-        cls: "composio-workflow-inspector-node", attr: { "aria-pressed": String(id === this.selected) },
+        cls: "ve-workflow-inspector-node", attr: { "aria-pressed": String(id === this.selected) },
       });
       button.toggleClass("is-active", id === this.selected);
-      button.createSpan({ cls: "composio-workflow-inspector-node-name", text: node.label ?? nodeLibrary[node.type].title });
-      rows.set(id, { button, status: button.createSpan({ cls: "composio-workflow-inspector-node-state" }) });
+      button.createSpan({ cls: "ve-workflow-inspector-node-name", text: node.label ?? nodeLibrary[node.type].title });
+      rows.set(id, { button, status: button.createSpan({ cls: "ve-workflow-inspector-node-state" }) });
       button.onclick = () => {
         if (this.selected === id) return;
         // La misma selección en el workflow: el panel y el grafo no se separan.
@@ -200,10 +201,10 @@ export class WorkflowInspectorView extends ItemView {
     }
     const connections = this.live && renderGraphControls(wrap, this.live, this.live.inspectorState(), this.selected);
     const outcome = wrap.createDiv();
-    const results = wrap.createEl("details", { cls: "composio-workflow-inspector-section" });
+    const results = wrap.createEl("details", { cls: "ve-workflow-inspector-section" });
     results.createEl("summary", { text: t("wf.editor.outputTitle") });
     results.open = true;
-    const output = results.createDiv({ cls: "composio-workflow-editor-result" });
+    const output = results.createDiv({ cls: "ve-workflow-editor-result" });
     this.runParts = { status, rows, connections, outcome, results, output };
     this.renderRun();
   }
@@ -283,9 +284,9 @@ export class WorkflowInspectorView extends ItemView {
     const run = section(parts.outcome, t("wf.insp.lastRun"));
     const trace = stateTrace(state);
     if (trace) renderTrace(run, trace, 0);
-    else run.createDiv({ cls: "composio-workflow-status", text: t("wf.insp.noTrace") });
+    else run.createDiv({ cls: "ve-workflow-status", text: t("wf.insp.noTrace") });
     if (state?.status === "error") {
-      section(parts.outcome, t("common.error")).createDiv({ cls: "composio-workflow-inspector-error", text: state.message });
+      section(parts.outcome, t("common.error")).createDiv({ cls: "ve-workflow-inspector-error", text: state.message });
     }
   }
 }

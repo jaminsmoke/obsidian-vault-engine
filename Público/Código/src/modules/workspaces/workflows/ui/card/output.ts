@@ -53,38 +53,38 @@ export class WorkflowOutput {
     const format = node.format === "auto" ? automaticFormat(data) : node.format;
     if (format === "text" || format === "json") {
       root.createEl("pre", {
-        cls: "composio-workflow-payload",
+        cls: "ve-workflow-payload",
         text: format === "json" ? prettyJson(data) : asText(data) || t("wf.out.noValue"),
       });
       return;
     }
     if (!Array.isArray(data)) {
-      root.createDiv({ cls: "composio-block-error", text: t("wf.out.needList", { format }) });
+      root.createDiv({ cls: "ve-block-error", text: t("wf.out.needList", { format }) });
       return;
     }
     const rows: unknown[] = data;
     if (!rows.length) {
       const copy = emptyPrintCopy(node);
       const empty = root.createDiv({
-        cls: "composio-empty",
+        cls: "ve-empty",
         attr: { role: "status" },
       });
       empty.createEl("p", { text: copy.title });
-      empty.createEl("p", { cls: "composio-hint", text: copy.hint });
+      empty.createEl("p", { cls: "ve-hint", text: copy.hint });
       return;
     }
     const pageSize = 10;
     const pages = Math.ceil(rows.length / pageSize);
-    const toolbar = root.createDiv({ cls: "composio-workflow-footer" });
+    const toolbar = root.createDiv({ cls: "ve-workflow-footer" });
     const count = toolbar.createSpan({ attr: { role: "status" } });
     const previous = pages > 1 ? toolbar.createEl("button", { text: t("wf.out.prev") }) : undefined;
     const next = pages > 1 ? toolbar.createEl("button", { text: t("wf.out.next") }) : undefined;
     const container = format === "table"
       ? root.createDiv({
-        cls: "composio-workflow-table-scroll",
+        cls: "ve-workflow-table-scroll",
         attr: { tabindex: "0", role: "region", "aria-label": t("wf.out.tableRegion") },
       })
-      : root.createEl("ul", { cls: "composio-workflow-payload" });
+      : root.createEl("ul", { cls: "ve-workflow-payload" });
 
     const paint = () => {
       count.setText(pages > 1

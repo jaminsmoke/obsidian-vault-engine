@@ -11,7 +11,7 @@ import {
 } from "../../../integrations/obsidian/plugins";
 import { RecommendedPluginsModal } from "../../recommended-plugins";
 import { promptAssistedInstall } from "../../assisted-install";
-import type { ComposioSettingTab } from "../tab";
+import type { VaultEngineSettingTab } from "../tab";
 import { rememberSection } from "./remember-section";
 
 function integrationStatus(state: PluginState): string {
@@ -21,7 +21,7 @@ function integrationStatus(state: PluginState): string {
 }
 
 /** Página Ajustes → Integraciones. */
-export function buildIntegrationsSettingsPage(tab: ComposioSettingTab): SettingDefinitionItem {
+export function buildIntegrationsSettingsPage(tab: VaultEngineSettingTab): SettingDefinitionItem {
   const settings = tab.plugin.settings;
   return {
     type: "page",

@@ -8,7 +8,7 @@ import {
   type AccountSummary,
 } from "../../integrations/others/composio/user-ids";
 import { ConfirmMessageModal } from "../modals";
-import type { ComposioSettingTab } from "./tab";
+import type { VaultEngineSettingTab } from "./tab";
 
 export type AccountsLoadState =
   | { kind: "idle" }
@@ -16,9 +16,9 @@ export type AccountsLoadState =
   | { kind: "error"; message: string }
   | { kind: "ready"; accounts: AccountSummary[] };
 
-export function renderAccountsSection(this: ComposioSettingTab, setting: Setting): void {
-  setting.settingEl.addClass("composio-accounts-section");
-  const host = setting.controlEl.createDiv({ cls: "composio-accounts-panel" });
+export function renderAccountsSection(this: VaultEngineSettingTab, setting: Setting): void {
+  setting.settingEl.addClass("ve-accounts-section");
+  const host = setting.controlEl.createDiv({ cls: "ve-accounts-panel" });
   paintAccountsPanel(this, host);
 
   if (this.accountsLoadState.kind === "idle" && this.plugin.settings.projectApiKey.trim()) {
@@ -26,7 +26,7 @@ export function renderAccountsSection(this: ComposioSettingTab, setting: Setting
   }
 }
 
-export function renderDisconnectAllRow(this: ComposioSettingTab, setting: Setting): void {
+export function renderDisconnectAllRow(this: VaultEngineSettingTab, setting: Setting): void {
   setting.addButton((button) =>
     button
       .setButtonText(t("settings.disconnectAll"))
@@ -56,11 +56,11 @@ export function renderDisconnectAllRow(this: ComposioSettingTab, setting: Settin
   );
 }
 
-function accountsHost(tab: ComposioSettingTab): HTMLElement | null {
-  return tab.containerEl.querySelector(".composio-accounts-panel");
+function accountsHost(tab: VaultEngineSettingTab): HTMLElement | null {
+  return tab.containerEl.querySelector(".ve-accounts-panel");
 }
 
-async function refreshAccounts(tab: ComposioSettingTab): Promise<void> {
+async function refreshAccounts(tab: VaultEngineSettingTab): Promise<void> {
   tab.accountsLoadState = { kind: "loading" };
   const loadingHost = accountsHost(tab);
   if (loadingHost) paintAccountsPanel(tab, loadingHost);
@@ -77,26 +77,26 @@ async function refreshAccounts(tab: ComposioSettingTab): Promise<void> {
   if (host) paintAccountsPanel(tab, host);
 }
 
-function paintAccountsPanel(tab: ComposioSettingTab, host: HTMLElement): void {
+function paintAccountsPanel(tab: VaultEngineSettingTab, host: HTMLElement): void {
   if (!host.isConnected) return;
   host.empty();
   const hasKey = Boolean(tab.plugin.settings.projectApiKey.trim());
   if (!hasKey) {
     host.createDiv({
       text: t("settings.accountsNeedKey"),
-      cls: "composio-hint",
+      cls: "ve-hint",
     });
     return;
   }
 
-  const toolbar = host.createDiv({ cls: "composio-accounts-toolbar" });
+  const toolbar = host.createDiv({ cls: "ve-accounts-toolbar" });
   const refresh = toolbar.createEl("button", { text: t("common.refresh") });
   refresh.onclick = () => void refreshAccounts(tab);
   const toggle = toolbar.createEl("button", {
     text: tab.accountsShowNames
       ? t("settings.hideDisplayNames")
       : t("settings.showDisplayNames"),
-    cls: "composio-ghost-button",
+    cls: "ve-ghost-button",
   });
   toggle.onclick = () => {
     tab.accountsShowNames = !tab.accountsShowNames;
@@ -108,14 +108,14 @@ function paintAccountsPanel(tab: ComposioSettingTab, host: HTMLElement): void {
   if (loadState.kind === "idle" || loadState.kind === "loading") {
     host.createDiv({
       text: t("settings.accountsLoading"),
-      cls: "composio-hint",
+      cls: "ve-hint",
     });
     return;
   }
   if (loadState.kind === "error") {
     host.createDiv({
       text: loadState.message,
-      cls: "composio-block-error",
+      cls: "ve-block-error",
     });
     return;
   }
@@ -123,42 +123,42 @@ function paintAccountsPanel(tab: ComposioSettingTab, host: HTMLElement): void {
   if (!loadState.accounts.length) {
     host.createDiv({
       text: t("settings.accountsEmpty"),
-      cls: "composio-hint",
+      cls: "ve-hint",
     });
     return;
   }
 
-  const list = host.createDiv({ cls: "composio-accounts-list" });
+  const list = host.createDiv({ cls: "ve-accounts-list" });
   for (const account of loadState.accounts) {
     paintAccountRow(tab, list, account);
   }
 }
 
 function paintAccountRow(
-  tab: ComposioSettingTab,
+  tab: VaultEngineSettingTab,
   parent: HTMLElement,
   account: AccountSummary,
 ): void {
-  const row = parent.createDiv({ cls: "composio-account-row" });
+  const row = parent.createDiv({ cls: "ve-account-row" });
   const main = row.createDiv();
   main.createDiv({
     text: account.toolkit,
-    cls: "composio-account-toolkit",
+    cls: "ve-account-toolkit",
   });
   const meta: string[] = [account.status];
   if (account.alias) meta.push(account.alias);
   meta.push(account.userId);
-  main.createDiv({ text: meta.join(" · "), cls: "composio-hint" });
+  main.createDiv({ text: meta.join(" · "), cls: "ve-hint" });
   if (tab.accountsShowNames && account.displayName) {
-    main.createDiv({ text: account.displayName, cls: "composio-hint" });
+    main.createDiv({ text: account.displayName, cls: "ve-hint" });
   } else if (account.displayName) {
     main.createDiv({
       text: t("settings.displayNameHidden"),
-      cls: "composio-hint",
+      cls: "ve-hint",
     });
   }
 
-  const actions = row.createDiv({ cls: "composio-actions" });
+  const actions = row.createDiv({ cls: "ve-actions" });
   const reconnect = actions.createEl("button", {
     text: t("settings.reconnectAccount"),
   });

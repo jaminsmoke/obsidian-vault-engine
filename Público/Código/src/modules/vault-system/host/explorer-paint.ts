@@ -1,4 +1,4 @@
-import type ComposioToolsPlugin from "../../../main";
+import type VaultEnginePlugin from "../../../main";
 import {
   classifyVaultFolder,
   findSubvault,
@@ -42,7 +42,7 @@ export function mutationNeedsRepaint(records: MutationRecord[]): boolean {
   return false;
 }
 
-export function paintExplorer(composio: ComposioToolsPlugin): void {
+export function paintExplorer(composio: VaultEnginePlugin): void {
   const snapshot = composio.projectVault;
   const docs = new Set<Document>([composio.app.workspace.containerEl.ownerDocument]);
   composio.app.workspace.iterateAllLeaves((leaf) => {

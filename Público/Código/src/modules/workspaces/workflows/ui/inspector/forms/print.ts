@@ -8,7 +8,7 @@ import { formActions, formRow, type SaveNode } from "./form";
 const formats = ["auto", "text", "json", "list", "table"] as const;
 
 export function renderPrintForm(parent: HTMLElement, node: PrintNode, save: SaveNode) {
-  const form = parent.createDiv({ cls: "composio-workflow-inspector-form" });
+  const form = parent.createDiv({ cls: "ve-workflow-inspector-form" });
   const format = formRow(form, "format").row.createEl("select");
   for (const value of formats) {
     format.createEl("option", { value, text: value }).selected = value === node.format;

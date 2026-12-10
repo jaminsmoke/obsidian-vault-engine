@@ -76,7 +76,7 @@ describe("loadValueInner", () => {
     const spies = fakeFrame(writeTool);
     await loadValueInner.call(spies.frame, false);
     expect(spies.valueEl.setText).toHaveBeenCalledWith(t("block.valueReadOnly"));
-    expect(spies.valueEl.addClass).toHaveBeenCalledWith("composio-block-error");
+    expect(spies.valueEl.addClass).toHaveBeenCalledWith("ve-block-error");
     expect(spies.execute).not.toHaveBeenCalled();
   });
 

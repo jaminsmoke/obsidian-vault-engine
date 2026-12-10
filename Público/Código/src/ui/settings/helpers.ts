@@ -10,16 +10,16 @@ export function storeBadge(
   secrets: boolean,
   strength: EncryptionStrength,
 ): { cls: string; text: string } {
-  if (secrets) return { cls: "composio-badge is-green", text: t("settings.secretStorage") };
+  if (secrets) return { cls: "ve-badge is-green", text: t("settings.secretStorage") };
   switch (strength) {
     case "fuerte":
-      return { cls: "composio-badge is-green", text: encryptionBackendLabel(strength) };
+      return { cls: "ve-badge is-green", text: encryptionBackendLabel(strength) };
     case "débil":
-      return { cls: "composio-badge is-yellow", text: encryptionBackendLabel(strength) };
+      return { cls: "ve-badge is-yellow", text: encryptionBackendLabel(strength) };
     case "desconocido":
-      return { cls: "composio-badge is-yellow", text: encryptionBackendLabel(strength) };
+      return { cls: "ve-badge is-yellow", text: encryptionBackendLabel(strength) };
     case "ninguno":
-      return { cls: "composio-badge is-red", text: t("settings.noStore") };
+      return { cls: "ve-badge is-red", text: t("settings.noStore") };
     default: {
       const _exhaustive: never = strength;
       return _exhaustive;
@@ -65,7 +65,7 @@ export function keyDesc(desc: string, feedback: KeyFeedback | null): string | Do
   const fragment = createFragment();
   fragment.createSpan({ text: desc });
   fragment.createDiv({
-    cls: `composio-status-feedback ${feedback.ok ? "is-ok" : "is-error"}`,
+    cls: `ve-status-feedback ${feedback.ok ? "is-ok" : "is-error"}`,
     text: feedback.text,
   });
   return fragment;

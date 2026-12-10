@@ -1,17 +1,17 @@
-/* ---------- ItemView (right split); clases .composio-view estables ---------- */
+/* ---------- ItemView (right split); clases .ve-view estables ---------- */
 
-.composio-view {
+.ve-view {
   padding: 10px 12px 20px;
 }
 
-.composio-header {
+.ve-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
 }
 
-.composio-title {
+.ve-title {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -20,18 +20,18 @@
   letter-spacing: -0.01em;
 }
 
-.composio-title-icon {
+.ve-title-icon {
   display: flex;
   color: var(--interactive-accent);
 }
 
-.composio-header-actions {
+.ve-header-actions {
   display: flex;
   align-items: center;
   gap: 2px;
 }
 
-.composio-icon-button {
+.ve-icon-button {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -47,19 +47,19 @@
   cursor: pointer;
 }
 
-.composio-icon-button:hover {
+.ve-icon-button:hover {
   background: var(--background-modifier-hover);
   color: var(--text-normal);
 }
 
-.composio-subtitle {
+.ve-subtitle {
   margin: 2px 0 10px;
   color: var(--text-muted);
   font-size: 11.5px;
   line-height: 1.4;
 }
 
-.composio-tabs {
+.ve-tabs {
   display: flex;
   gap: 2px;
   margin: 0 0 10px;
@@ -69,7 +69,7 @@
   background: var(--background-secondary);
 }
 
-.composio-tab {
+.ve-tab {
   flex: 1 1 0;
   height: auto;
   padding: 5px 6px;
@@ -84,29 +84,29 @@
   cursor: pointer;
 }
 
-.composio-tab:hover {
+.ve-tab:hover {
   background: var(--background-modifier-hover);
   color: var(--text-normal);
 }
 
-.composio-tab.is-active {
+.ve-tab.is-active {
   background: var(--background-primary);
   color: var(--text-normal);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
 }
 
-.composio-tab-count {
+.ve-tab-count {
   margin-left: 4px;
   color: var(--text-faint);
   font-size: 10.5px;
   font-variant-numeric: tabular-nums;
 }
 
-.composio-tab.is-active .composio-tab-count {
+.ve-tab.is-active .ve-tab-count {
   color: var(--text-muted);
 }
 
-.composio-search-wrap {
+.ve-search-wrap {
   position: sticky;
   top: 0;
   z-index: 2;
@@ -114,11 +114,11 @@
   background: var(--background-primary);
 }
 
-.composio-search-wrap .search-input-container {
+.ve-search-wrap .search-input-container {
   width: 100%;
 }
 
-.composio-list-status {
+.ve-list-status {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -128,23 +128,23 @@
   font-size: 11px;
 }
 
-.composio-list-status:empty {
+.ve-list-status:empty {
   display: none;
 }
 
-.composio-summary {
+.ve-summary {
   margin: 0 0 8px;
   color: var(--text-muted);
   font-size: 12px;
 }
 
-.composio-subtabs {
+.ve-subtabs {
   display: flex;
   gap: 4px;
   margin: 0 0 8px;
 }
 
-.composio-subtab {
+.ve-subtab {
   flex: 1 1 0;
   height: auto;
   margin: 0;
@@ -158,24 +158,24 @@
   cursor: pointer;
 }
 
-.composio-subtab:hover {
+.ve-subtab:hover {
   color: var(--text-normal);
   background: var(--background-modifier-hover);
 }
 
-.composio-subtab.is-active {
+.ve-subtab.is-active {
   border-color: var(--interactive-accent);
   background: var(--background-modifier-hover);
   color: var(--text-normal);
 }
 
-.composio-tool-list {
+.ve-tool-list {
   display: flex;
   flex-direction: column;
   gap: 1px;
 }
 
-.composio-group-label {
+.ve-group-label {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -188,17 +188,17 @@
   text-transform: uppercase;
 }
 
-.composio-group-label:first-child {
+.ve-group-label:first-child {
   margin-top: 0;
 }
 
-.composio-app-group {
+.ve-app-group {
   margin: 2px 0 6px;
   border: 1px solid var(--background-modifier-border);
   border-radius: 6px;
 }
 
-.composio-app-summary {
+.ve-app-summary {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -210,12 +210,12 @@
   cursor: pointer;
 }
 
-.composio-app-summary:hover {
+.ve-app-summary:hover {
   background: var(--background-modifier-hover);
   border-radius: 6px;
 }
 
-.composio-app-logo {
+.ve-app-logo {
   width: 16px;
   height: 16px;
   flex: 0 0 auto;
@@ -223,15 +223,15 @@
   object-fit: contain;
 }
 
-.composio-app-summary::-webkit-details-marker,
-.composio-tool-subgroup-summary::-webkit-details-marker,
-.composio-function-summary::-webkit-details-marker {
+.ve-app-summary::-webkit-details-marker,
+.ve-tool-subgroup-summary::-webkit-details-marker,
+.ve-function-summary::-webkit-details-marker {
   display: none;
 }
 
-.composio-app-summary::before,
-.composio-tool-subgroup-summary::before,
-.composio-function-summary::before {
+.ve-app-summary::before,
+.ve-tool-subgroup-summary::before,
+.ve-function-summary::before {
   content: "";
   flex: 0 0 auto;
   width: 0;
@@ -242,13 +242,13 @@
   transition: transform 0.12s ease;
 }
 
-.composio-app-group[open] > .composio-app-summary::before,
-.composio-tool-subgroup[open] > .composio-tool-subgroup-summary::before,
-.composio-function-group[open] > .composio-function-summary::before {
+.ve-app-group[open] > .ve-app-summary::before,
+.ve-tool-subgroup[open] > .ve-tool-subgroup-summary::before,
+.ve-function-group[open] > .ve-function-summary::before {
   transform: rotate(90deg);
 }
 
-.composio-app-count {
+.ve-app-count {
   margin-left: auto;
   color: var(--text-faint);
   font-size: 10.5px;
@@ -256,16 +256,16 @@
   font-variant-numeric: tabular-nums;
 }
 
-.composio-app-summary .composio-badge {
+.ve-app-summary .ve-badge {
   padding: 1px 6px;
   font-size: 9.5px;
 }
 
-.composio-tool-subgroup {
+.ve-tool-subgroup {
   margin: 0 6px 6px;
 }
 
-.composio-tool-subgroup-summary {
+.ve-tool-subgroup-summary {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -279,18 +279,18 @@
   cursor: pointer;
 }
 
-.composio-tool-subgroup-count {
+.ve-tool-subgroup-count {
   margin-left: auto;
   color: var(--text-faint);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 
-.composio-function-group {
+.ve-function-group {
   margin: 1px 0 2px 6px;
 }
 
-.composio-function-summary {
+.ve-function-summary {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -303,18 +303,18 @@
   cursor: pointer;
 }
 
-.composio-function-summary:hover {
+.ve-function-summary:hover {
   background: var(--background-modifier-hover);
 }
 
-.composio-function-count {
+.ve-function-count {
   margin-left: auto;
   color: var(--text-faint);
   font-size: 10px;
   font-variant-numeric: tabular-nums;
 }
 
-.composio-tool-item {
+.ve-tool-item {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -333,11 +333,11 @@
   cursor: pointer;
 }
 
-.composio-tool-item:hover {
+.ve-tool-item:hover {
   background: var(--background-modifier-hover);
 }
 
-.composio-tool-text {
+.ve-tool-text {
   display: flex;
   flex-direction: column;
   gap: 1px;
@@ -345,7 +345,7 @@
   min-width: 0;
 }
 
-.composio-tool-name {
+.ve-tool-name {
   display: block;
   width: 100%;
   overflow: hidden;
@@ -356,7 +356,7 @@
   white-space: nowrap;
 }
 
-.composio-tool-meta {
+.ve-tool-meta {
   display: block;
   width: 100%;
   overflow: hidden;
@@ -367,29 +367,29 @@
   white-space: nowrap;
 }
 
-.composio-tool-flag {
+.ve-tool-flag {
   display: flex;
   flex: 0 0 auto;
   color: var(--text-faint);
 }
 
-.composio-tool-flag svg {
+.ve-tool-flag svg {
   width: 12px;
   height: 12px;
 }
 
-.composio-tool-chevron {
+.ve-tool-chevron {
   display: flex;
   flex: 0 0 auto;
   color: var(--text-faint);
 }
 
-.composio-tool-chevron svg {
+.ve-tool-chevron svg {
   width: 14px;
   height: 14px;
 }
 
-.composio-back {
+.ve-back {
   display: inline-flex;
   align-items: center;
   gap: 2px;
@@ -405,46 +405,46 @@
   cursor: pointer;
 }
 
-.composio-back:hover {
+.ve-back:hover {
   background: transparent;
   color: var(--text-normal);
 }
 
-.composio-back-icon {
+.ve-back-icon {
   display: flex;
 }
 
-.composio-back-icon svg {
+.ve-back-icon svg {
   width: 14px;
   height: 14px;
 }
 
-.composio-detail {
+.ve-detail {
   width: 100%;
   min-width: 0;
 }
 
-.composio-detail-title {
+.ve-detail-title {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 8px;
 }
 
-.composio-detail h3 {
+.ve-detail h3 {
   margin: 0 0 2px;
   font-size: 15px;
   line-height: 1.3;
 }
 
-.composio-detail-desc {
+.ve-detail-desc {
   margin: 8px 0 10px;
   color: var(--text-muted);
   font-size: 12px;
   line-height: 1.45;
 }
 
-.composio-connect-banner {
+.ve-connect-banner {
   display: none;
   align-items: center;
   justify-content: space-between;
@@ -458,60 +458,60 @@
   line-height: 1.35;
 }
 
-.composio-connect-banner.is-visible {
+.ve-connect-banner.is-visible {
   display: flex;
 }
 
-.composio-connect-banner .mod-cta {
+.ve-connect-banner .mod-cta {
   flex: 0 0 auto;
   height: auto;
   padding: 2px 8px;
   font-size: 11px;
 }
 
-.composio-connect-banner .composio-hint {
+.ve-connect-banner .ve-hint {
   color: inherit;
 }
 
-.composio-field {
+.ve-field {
   margin-bottom: 9px;
 }
 
-.composio-field label {
+.ve-field label {
   display: block;
   margin-bottom: 2px;
   font-size: 12px;
   font-weight: 600;
 }
 
-.composio-field-desc {
+.ve-field-desc {
   margin-bottom: 3px;
   color: var(--text-muted);
   font-size: 11px;
   line-height: 1.4;
 }
 
-.composio-field input[type="text"],
-.composio-field input[type="number"],
-.composio-field textarea,
-.composio-field select {
+.ve-field input[type="text"],
+.ve-field input[type="number"],
+.ve-field textarea,
+.ve-field select {
   width: 100%;
 }
 
-.composio-detail-actions {
+.ve-detail-actions {
   display: flex;
   gap: 6px;
   margin: 12px 0 4px;
 }
 
-.composio-detail-actions button {
+.ve-detail-actions button {
   flex: 1 1 0;
   height: auto;
   padding: 5px 8px;
   font-size: 12px;
 }
 
-.composio-result-head {
+.ve-result-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -519,7 +519,7 @@
   margin-top: 12px;
 }
 
-.composio-result-label {
+.ve-result-label {
   color: var(--text-muted);
   font-size: 10.5px;
   font-weight: 600;
@@ -527,12 +527,12 @@
   text-transform: uppercase;
 }
 
-.composio-result-actions {
+.ve-result-actions {
   display: flex;
   gap: 4px;
 }
 
-.composio-ghost-button {
+.ve-ghost-button {
   height: auto;
   margin: 0;
   padding: 2px 8px;
@@ -545,17 +545,17 @@
   cursor: pointer;
 }
 
-.composio-ghost-button:hover:not(:disabled) {
+.ve-ghost-button:hover:not(:disabled) {
   background: var(--background-modifier-hover);
   color: var(--text-normal);
 }
 
-.composio-ghost-button:disabled {
+.ve-ghost-button:disabled {
   opacity: 0.4;
   cursor: default;
 }
 
-.composio-result {
+.ve-result {
   max-height: 280px;
   margin: 4px 0 0;
   padding: 8px;
@@ -568,27 +568,27 @@
   word-break: break-word;
 }
 
-.composio-result.is-error {
+.ve-result.is-error {
   color: var(--text-error);
   background: rgba(239, 68, 68, 0.1);
 }
 
-.composio-connections {
+.ve-connections {
   display: flex;
   flex-direction: column;
   gap: 2px;
   padding-bottom: 8px;
 }
 
-.composio-toolkit-item {
+.ve-toolkit-item {
   border-radius: 6px;
 }
 
-.composio-toolkit-item.is-open {
+.ve-toolkit-item.is-open {
   background: var(--background-modifier-hover);
 }
 
-.composio-toolkit {
+.ve-toolkit {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -596,11 +596,11 @@
   border-radius: 6px;
 }
 
-.composio-toolkit-toggle:hover {
+.ve-toolkit-toggle:hover {
   background: var(--background-modifier-hover);
 }
 
-button.composio-toolkit-toggle {
+button.ve-toolkit-toggle {
   display: flex;
   flex: 1 1 auto;
   align-items: center;
@@ -613,34 +613,34 @@ button.composio-toolkit-toggle {
   text-align: start;
 }
 
-button.composio-toolkit-toggle:focus-visible { outline: 2px solid var(--interactive-accent); }
+button.ve-toolkit-toggle:focus-visible { outline: 2px solid var(--interactive-accent); }
 
-.composio-toolkit-caret {
+.ve-toolkit-caret {
   display: flex;
   flex: 0 0 auto;
   color: var(--text-muted);
 }
 
-.composio-toolkit-caret svg { width: 14px; height: 14px; }
+.ve-toolkit-caret svg { width: 14px; height: 14px; }
 
-.composio-toolkit-tools {
+.ve-toolkit-tools {
   display: flex;
   flex-direction: column;
   gap: 8px;
   padding: 0 8px 10px 38px;
 }
 
-.composio-toolkit-tools[hidden],
-.composio-toolkit-tools button[hidden] { display: none; }
+.ve-toolkit-tools[hidden],
+.ve-toolkit-tools button[hidden] { display: none; }
 
-.composio-toolkit-tool-results {
+.ve-toolkit-tool-results {
   display: grid;
   gap: var(--size-4-2);
   max-block-size: 24rem;
   overflow: auto;
 }
 
-.composio-toolkit-tool-kind-title {
+.ve-toolkit-tool-kind-title {
   margin-bottom: 4px;
   color: var(--text-muted);
   font-size: 11px;
@@ -649,14 +649,14 @@ button.composio-toolkit-toggle:focus-visible { outline: 2px solid var(--interact
   letter-spacing: 0.02em;
 }
 
-.composio-toolkit-tool-row {
+.ve-toolkit-tool-row {
   display: flex;
   align-items: center;
   gap: 6px;
   padding: 3px 0;
 }
 
-.composio-toolkit-logo {
+.ve-toolkit-logo {
   box-sizing: border-box;
   width: 22px;
   height: 22px;
@@ -668,7 +668,7 @@ button.composio-toolkit-toggle:focus-visible { outline: 2px solid var(--interact
   flex: 0 0 auto;
 }
 
-.composio-toolkit-logo.is-placeholder {
+.ve-toolkit-logo.is-placeholder {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -677,14 +677,14 @@ button.composio-toolkit-toggle:focus-visible { outline: 2px solid var(--interact
   font-size: 11px;
 }
 
-.composio-toolkit-info {
+.ve-toolkit-info {
   flex: 1 1 auto;
   min-width: 0;
 }
 
-.composio-toolkit-info > span { display: block; }
+.ve-toolkit-info > span { display: block; }
 
-.composio-toolkit-name {
+.ve-toolkit-name {
   overflow: hidden;
   font-size: 12.5px;
   font-weight: 600;
@@ -692,14 +692,14 @@ button.composio-toolkit-toggle:focus-visible { outline: 2px solid var(--interact
   white-space: nowrap;
 }
 
-.composio-toolkit-action {
+.ve-toolkit-action {
   display: flex;
   flex: 0 0 auto;
   align-items: center;
   gap: 6px;
 }
 
-.composio-toolkit-accounts {
+.ve-toolkit-accounts {
   overflow: hidden;
   color: var(--text-faint);
   font-size: 11px;
@@ -707,34 +707,34 @@ button.composio-toolkit-toggle:focus-visible { outline: 2px solid var(--interact
   white-space: nowrap;
 }
 
-.composio-toolkit-action button {
+.ve-toolkit-action button {
   height: auto;
   padding: 2px 8px;
   font-size: 11px;
 }
 
-.composio-empty {
+.ve-empty {
   padding: 16px 12px;
   color: var(--text-muted);
   font-size: 12.5px;
   line-height: 1.5;
 }
 
-.composio-empty p {
+.ve-empty p {
   margin: 0 0 6px;
 }
 
-.composio-empty button {
+.ve-empty button {
   margin-top: 8px;
 }
 
-.composio-empty-inline {
+.ve-empty-inline {
   padding: 12px 4px;
   color: var(--text-muted);
   font-size: 12px;
 }
 
-.composio-hint {
+.ve-hint {
   color: var(--text-muted);
   font-size: 12px;
 }

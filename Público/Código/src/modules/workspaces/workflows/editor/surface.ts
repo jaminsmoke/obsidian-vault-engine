@@ -1,7 +1,7 @@
 import { Menu, parseYaml, stringifyYaml } from "obsidian";
 import { t } from "../../../../core/i18n";
 import { errorMessage } from "../../../../core/runtime/errors";
-import type ComposioToolsPlugin from "../../../../main";
+import type VaultEnginePlugin from "../../../../main";
 import type { WorkflowDocument } from "../document/format";
 import type { WorkflowEdge } from "../document/graph";
 import type { WorkflowSnapshot } from "../engine/controller";
@@ -17,7 +17,7 @@ import { createRenderer } from "./native";
 import { createScene, type Selection } from "./scene";
 
 type Host = {
-  plugin: ComposioToolsPlugin;
+  plugin: VaultEnginePlugin;
   path: string;
   source: string;
   changed: (source: string) => void;
@@ -37,11 +37,11 @@ const stringify = (config: Record<string, unknown>) => stringifyYaml(config);
 export async function mountWorkflowSurface(host: HTMLElement, actions: Host, signal: AbortSignal) {
   const ui = controls(host.ownerDocument);
   const root = ui.element("section");
-  root.className = "composio-workflow-editor";
+  root.className = "ve-workflow-editor";
   const bar = ui.element("div");
-  bar.className = "composio-workflow-editor-toolbar";
+  bar.className = "ve-workflow-editor-toolbar";
   const canvas = ui.element("canvas");
-  canvas.id = "composio-workflow-editor-canvas-" + ++canvasId;
+  canvas.id = "ve-workflow-editor-canvas-" + ++canvasId;
   canvas.tabIndex = 0;
   canvas.ariaLabel = t("wf.editor.canvas");
   const status = ui.element("p", t("wf.editor.loading"));

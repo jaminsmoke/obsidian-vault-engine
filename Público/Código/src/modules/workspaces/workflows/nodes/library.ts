@@ -95,5 +95,5 @@ export function createNodeText(
   if (type === "templater") body.push('template: "Plantillas/Nota.md"');
   if (type === "print") body.push("format: auto");
   if (type === "return") body.push(`name: ${id}`);
-  return ["```composio-workflow", ...body, "```"].join("\n");
+  return ["```ve-workflow", ...body, "```"].join("\n");
 }

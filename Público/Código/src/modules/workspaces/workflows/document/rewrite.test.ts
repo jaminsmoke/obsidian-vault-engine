@@ -13,7 +13,7 @@ const yaml: Yaml = {
 const cardText = [
   "Nota de la tarjeta",
   "",
-  "```composio-workflow",
+  "```ve-workflow",
   "id: contar",
   "type: if",
   "label: Archivados",
@@ -26,7 +26,7 @@ const cardText = [
 ].join("\n");
 
 function source(text: string): string {
-  return text.split("```composio-workflow\n")[1]?.split("\n```")[0] ?? "";
+  return text.split("```ve-workflow\n")[1]?.split("\n```")[0] ?? "";
 }
 
 describe("ajustes del nodo if", () => {
@@ -75,7 +75,7 @@ describe("guardar la tarjeta", () => {
     expect(node).toMatchObject({ id: "contar", label: "Archivados", type: "if", path: "pushed_at", op: "older-than-days", value: 60 });
     expect(next.startsWith("Nota de la tarjeta")).toBe(true);
     expect(next.endsWith("Pie de la tarjeta")).toBe(true);
-    expect(next.match(/```composio-workflow/g)).toHaveLength(1);
+    expect(next.match(/```ve-workflow/g)).toHaveLength(1);
   });
 
   test("un valor indefinido borra la clave", () => {
@@ -94,9 +94,9 @@ describe("guardar la tarjeta", () => {
   test("no toca las demás tarjetas ni las flechas", () => {
     const canvas = {
       nodes: [
-        { id: "a", type: "text", text: "```composio-workflow\nid: inicio\ntype: start\n```", x: 0, y: 0 },
+        { id: "a", type: "text", text: "```ve-workflow\nid: inicio\ntype: start\n```", x: 0, y: 0 },
         { id: "b", type: "text", text: cardText, x: 200, y: 0 },
-        { id: "c", type: "text", text: "```composio-workflow\nid: salida\ntype: return\nname: datos\n```", x: 400, y: 0 },
+        { id: "c", type: "text", text: "```ve-workflow\nid: salida\ntype: return\nname: datos\n```", x: 400, y: 0 },
         { id: "d", type: "text", text: "Tarjeta normal", x: 0, y: 200 },
       ],
       edges: [{ id: "e", fromNode: "a", toNode: "b" }, { id: "f", fromNode: "b", toNode: "c", label: "sí" }],
@@ -123,7 +123,7 @@ describe("guardar la tarjeta", () => {
   test("conserva el formato del resto del Canvas", () => {
     const json = JSON.stringify({
       nodes: [
-        { id: "a", type: "text", text: "```composio-workflow\nid: inicio\ntype: start\n```", x: 0, y: 0 },
+        { id: "a", type: "text", text: "```ve-workflow\nid: inicio\ntype: start\n```", x: 0, y: 0 },
         { id: "b", type: "text", text: cardText, x: 200, y: 0 },
       ],
       edges: [{ id: "e", fromNode: "a", toNode: "b" }],

@@ -1,12 +1,13 @@
 import { TextFileView, type WorkspaceLeaf } from "obsidian";
 import { t } from "../../../../core/i18n";
 import { errorMessage } from "../../../../core/runtime/errors";
-import type ComposioToolsPlugin from "../../../../main";
+import type VaultEnginePlugin from "../../../../main";
 import { isWorkflowExtension, workflowFileExtensions } from "../document/format";
 import type { WorkflowSnapshot } from "../engine/controller";
 import type { WorkflowInputs } from "../engine/inputs";
 import { mountWorkflowSurface, type WorkflowSurface } from "./surface";
 
+/** Id estable en workspace.json (legado `composio-*`; no renombrar). */
 export const WORKFLOW_EDITOR_VIEW = "composio-workflow-editor";
 const canvasFallbacks = new WeakSet<WorkspaceLeaf>();
 
@@ -16,7 +17,7 @@ export class WorkflowFileView extends TextFileView {
   private source?: string;
   private opened = false;
 
-  constructor(leaf: WorkspaceLeaf, private readonly plugin: ComposioToolsPlugin) { super(leaf); }
+  constructor(leaf: WorkspaceLeaf, private readonly plugin: VaultEnginePlugin) { super(leaf); }
 
   getViewType() { return WORKFLOW_EDITOR_VIEW; }
   getDisplayText() { return this.file?.basename ?? t("wf.editor.canvas"); }
@@ -24,7 +25,7 @@ export class WorkflowFileView extends TextFileView {
 
   async onOpen() {
     this.opened = true;
-    this.contentEl.addClass("composio-workflow-file-view");
+    this.contentEl.addClass("ve-workflow-file-view");
     await this.mount();
   }
 
@@ -111,7 +112,7 @@ export class WorkflowFileView extends TextFileView {
     } catch (error) {
       if (scope.signal.aborted) return;
       this.contentEl.empty();
-      this.contentEl.createDiv({ cls: "composio-block-error", text: errorMessage(error) });
+      this.contentEl.createDiv({ cls: "ve-block-error", text: errorMessage(error) });
       const fallback = this.contentEl.createEl("button", { text: t("wf.editor.openCanvas") });
       fallback.onclick = () => {
         canvasFallbacks.add(this.leaf);
@@ -121,7 +122,7 @@ export class WorkflowFileView extends TextFileView {
   }
 }
 
-export function registerWorkflowEditor(plugin: ComposioToolsPlugin): void {
+export function registerWorkflowEditor(plugin: VaultEnginePlugin): void {
   const { workspace } = plugin.app;
   plugin.registerView(WORKFLOW_EDITOR_VIEW, (leaf) => new WorkflowFileView(leaf, plugin));
   plugin.registerExtensions(workflowFileExtensions(), WORKFLOW_EDITOR_VIEW);

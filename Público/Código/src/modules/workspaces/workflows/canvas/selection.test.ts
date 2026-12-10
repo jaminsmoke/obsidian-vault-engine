@@ -14,7 +14,7 @@ const yaml: Yaml = {
 };
 
 const card = (text: string) => ({ getData: () => ({ id: "card-1", type: "text", text }) });
-const nodeText = (id: string) => "```composio-workflow\ntype: tool\nid: " + id + "\n```";
+const nodeText = (id: string) => "```ve-workflow\ntype: tool\nid: " + id + "\n```";
 
 describe("selectedWorkflowNodeId", () => {
   test("devuelve el nodo de la única tarjeta seleccionada", () => {
@@ -31,8 +31,8 @@ describe("selectedWorkflowNodeId", () => {
   });
 
   test("un nodo sin id o con YAML roto no rompe el Canvas", () => {
-    expect(selectedWorkflowNodeId([card("```composio-workflow\ntype: tool\n```")], yaml)).toBeUndefined();
-    expect(selectedWorkflowNodeId([card("```composio-workflow\nroto\n```")], yaml)).toBeUndefined();
+    expect(selectedWorkflowNodeId([card("```ve-workflow\ntype: tool\n```")], yaml)).toBeUndefined();
+    expect(selectedWorkflowNodeId([card("```ve-workflow\nroto\n```")], yaml)).toBeUndefined();
   });
 
   test("ignora elementos que no son nodos del Canvas", () => {

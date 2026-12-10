@@ -12,7 +12,7 @@ export function renderValue(
 ): void {
   if (!this.valueEl) return;
   this.valueEl.empty();
-  this.valueEl.removeClass("composio-block-error");
+  this.valueEl.removeClass("ve-block-error");
 
   if (isExecutionFailed(result)) {
     this.renderError(executionErrorMessage(result));
@@ -120,7 +120,7 @@ export function renderBadge(this: BaseComposioFrame, text: string, raw: string):
   if (!this.valueEl) return;
   const badge = this.valueEl.createSpan({
     text,
-    cls: "composio-badge",
+    cls: "ve-badge",
   });
   const color = this.config.map?.[raw];
   if (color) badge.addClass(`is-${color}`);

@@ -1,7 +1,7 @@
 import { Modal, Notice, Setting } from "obsidian";
 import { t } from "../../../core/i18n";
 import { syncProjectVaultIcons } from "../../../integrations/obsidian/iconic";
-import type ComposioToolsPlugin from "../../../main";
+import type VaultEnginePlugin from "../../../main";
 import { PROJECT_VAULT_PROTOCOL_NAME, SUBVAULT_PROTOCOL_NAME } from "../paths";
 import {
   allowsPublicAccessRule,
@@ -26,7 +26,7 @@ export type ControlPanelTarget =
 
 /** Abre el panel de control del nodo Project / Zone / Subvault. */
 export function openVaultControlPanel(
-  plugin: ComposioToolsPlugin,
+  plugin: VaultEnginePlugin,
   target: ControlPanelTarget,
 ): void {
   if (!plugin.projectVault) {
@@ -42,7 +42,7 @@ class VaultControlPanelModal extends Modal {
   private saving = false;
 
   constructor(
-    private readonly plugin: ComposioToolsPlugin,
+    private readonly plugin: VaultEnginePlugin,
     private readonly target: ControlPanelTarget,
   ) {
     super(plugin.app);
@@ -126,7 +126,7 @@ class VaultControlPanelModal extends Modal {
 
     contentEl.createEl("p", {
       text: t("vs.panel.intro"),
-      cls: "composio-modal-hint",
+      cls: "ve-modal-hint",
     });
 
     contentEl.createEl("h3", { text: t("vs.panel.protocol") });
@@ -171,7 +171,7 @@ class VaultControlPanelModal extends Modal {
     if (!hasEditable) {
       contentEl.createEl("p", {
         text: t("vs.panel.noEditable"),
-        cls: "composio-modal-hint",
+        cls: "ve-modal-hint",
       });
     }
 

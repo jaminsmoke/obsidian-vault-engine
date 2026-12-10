@@ -21,7 +21,7 @@ export class ActionsFrame extends BaseComposioFrame {
 
     root.createDiv({
       text: t("block.unsupportedTypeActions"),
-      cls: "composio-block-error",
+      cls: "ve-block-error",
     });
   }
 }

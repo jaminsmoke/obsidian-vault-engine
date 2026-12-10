@@ -78,9 +78,9 @@ import {
   VAULT_ENGINE_ICON,
   VAULT_ENGINE_ICON_SVG,
 } from "./core/plugin-identity";
-import { ComposioSettingTab } from "./ui/settings/tab";
+import { VaultEngineSettingTab } from "./ui/settings/tab";
 
-export default class ComposioToolsPlugin extends Plugin {
+export default class VaultEnginePlugin extends Plugin {
   settings: ComposioSettings;
   client: ComposioClient;
   executionLog = new ExecutionLog();
@@ -110,7 +110,7 @@ export default class ComposioToolsPlugin extends Plugin {
   /** Canvas cuya selección se está siguiendo, para restaurarlo al salir. */
   private canvasWatch?: { leaf: WorkspaceLeaf; off: () => void };
 
-  // Implementaciones en `src/plugin/`: funciones con `this: ComposioToolsPlugin`.
+  // Implementaciones en `src/plugin/`: funciones con `this: VaultEnginePlugin`.
   loadSettings = loadSettings;
   saveSettings = saveSettings;
   setProjectApiKey = setProjectApiKey;
@@ -158,13 +158,17 @@ export default class ComposioToolsPlugin extends Plugin {
     registerWorkflowEditor(this);
     this.registerView(WORKPAGE_VIEW_TYPE, (leaf) => new WorkpageView(leaf, this));
     this.registerExtensions(workpageFileExtensions(), WORKPAGE_VIEW_TYPE);
-    this.addSettingTab(new ComposioSettingTab(this.app, this));
+    this.addSettingTab(new VaultEngineSettingTab(this.app, this));
 
     this.registerMarkdownCodeBlockProcessor("composio", (source, el, ctx) => {
       const child = createComposioFrame(el, this, ctx, source);
       ctx.addChild(child);
     });
+    // Legado `composio-workflow` + nuevo `ve-workflow`.
     this.registerMarkdownCodeBlockProcessor("composio-workflow", (source, el, ctx) => {
+      ctx.addChild(new WorkflowCard(el, this, ctx, source));
+    });
+    this.registerMarkdownCodeBlockProcessor("ve-workflow", (source, el, ctx) => {
       ctx.addChild(new WorkflowCard(el, this, ctx, source));
     });
     registerWorkflowCommands(this);

@@ -6,7 +6,7 @@ import type { CallNode } from "../../../nodes/types";
 import { formActions, formRow, type SaveNode } from "./form";
 
 export function renderCallForm(parent: HTMLElement, node: CallNode, save: SaveNode) {
-  const form = parent.createDiv({ cls: "composio-workflow-inspector-form" });
+  const form = parent.createDiv({ cls: "ve-workflow-inspector-form" });
   const workflow = formRow(form, t("wf.insp.workflow")).row.createEl("input", {
     type: "text", placeholder: "familia.workflow",
   });

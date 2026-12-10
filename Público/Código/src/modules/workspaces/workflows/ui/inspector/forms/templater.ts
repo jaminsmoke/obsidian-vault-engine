@@ -4,7 +4,7 @@ import type { TemplaterNode } from "../../../nodes/types";
 import { formActions, formCheck, formRow, type SaveNode } from "./form";
 
 export function renderTemplaterForm(parent: HTMLElement, node: TemplaterNode, save: SaveNode) {
-  const form = parent.createDiv({ cls: "composio-workflow-inspector-form" });
+  const form = parent.createDiv({ cls: "ve-workflow-inspector-form" });
   const template = formRow(form, "template").row.createEl("input", {
     type: "text", placeholder: "Plantillas/Nota.md",
   });

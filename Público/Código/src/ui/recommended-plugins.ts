@@ -11,7 +11,7 @@ import { assistedHost } from "../integrations/obsidian/installer";
 import { removeEditingToolbarMenu, syncEditingToolbar } from "../integrations/obsidian/editing-toolbar";
 import { ICONIC_PLUGIN_ID, syncProjectVaultIcons } from "../integrations/obsidian/iconic";
 import { installRecommendedPlugin } from "./assisted-install";
-import type ComposioToolsPlugin from "../main";
+import type VaultEnginePlugin from "../main";
 
 function statusLabel(state: PluginState): string {
   if (state === "enabled") return t("integrations.statusEnabled");
@@ -24,7 +24,7 @@ export class RecommendedPluginsModal extends Modal {
   private readonly pending = new Set<RecommendedPluginId>();
   private canInstall = false;
 
-  constructor(private readonly plugin: ComposioToolsPlugin) {
+  constructor(private readonly plugin: VaultEnginePlugin) {
     super(plugin.app);
   }
 
@@ -50,11 +50,11 @@ export class RecommendedPluginsModal extends Modal {
   private render(): void {
     const { contentEl } = this;
     contentEl.empty();
-    contentEl.createEl("p", { text: t("integrations.intro"), cls: "composio-hint" });
+    contentEl.createEl("p", { text: t("integrations.intro"), cls: "ve-hint" });
     if (RECOMMENDED_PLUGINS.some((recommended) => recommended.required)) {
       contentEl.createEl("p", {
         text: t("integrations.dependencyNote"),
-        cls: "composio-hint",
+        cls: "ve-hint",
       });
     }
 
@@ -107,12 +107,12 @@ export class RecommendedPluginsModal extends Modal {
     if (this.pending.size > 0) {
       contentEl.createEl("p", {
         text: t("integrations.installWarning"),
-        cls: "composio-hint",
+        cls: "ve-hint",
       });
     }
     contentEl.createEl("p", {
       text: t("integrations.consentNote"),
-      cls: "composio-hint",
+      cls: "ve-hint",
     });
 
     const footer = contentEl.createDiv({ cls: "modal-button-container" });

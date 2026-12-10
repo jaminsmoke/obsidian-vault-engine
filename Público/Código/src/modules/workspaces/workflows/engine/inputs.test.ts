@@ -18,7 +18,7 @@ const repositories = [
 ];
 
 function card(id: string, lines: string[]) {
-  return { id: `canvas-${id}`, type: "text", text: ["```composio-workflow", `id: ${id}`, ...lines, "```"].join("\n") };
+  return { id: `canvas-${id}`, type: "text", text: ["```ve-workflow", `id: ${id}`, ...lines, "```"].join("\n") };
 }
 
 function edge(from: string, to: string, label?: string): Edge {

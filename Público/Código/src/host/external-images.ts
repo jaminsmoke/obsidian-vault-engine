@@ -4,10 +4,10 @@ import {
   imageHostFromUrl,
   parseImageHosts,
 } from "../core/security/policy/safe-mode";
-import type ComposioToolsPlugin from "../main";
+import type VaultEnginePlugin from "../main";
 
 /** Añade un host a la lista blanca de imágenes externas. */
-export async function allowImageHost(this: ComposioToolsPlugin, host: string): Promise<void> {
+export async function allowImageHost(this: VaultEnginePlugin, host: string): Promise<void> {
   const parsed = parseImageHosts(host);
   if (parsed.length === 0) return;
   const next = [...this.settings.dominiosImagenPermitidos];
@@ -22,7 +22,7 @@ export async function allowImageHost(this: ComposioToolsPlugin, host: string): P
  * Monta una imagen externa o un marcador si el modo seguro no permite el host.
  */
 export function mountExternalImage(
-  this: ComposioToolsPlugin,
+  this: VaultEnginePlugin,
   parent: HTMLElement,
   src: string,
   alt: string,
@@ -46,10 +46,10 @@ export function mountExternalImage(
     return;
   }
   const host = imageHostFromUrl(src) ?? t("main.unknownHost");
-  const gate = parent.createDiv({ cls: "composio-safe-gate" });
+  const gate = parent.createDiv({ cls: "ve-safe-gate" });
   gate.createDiv({
     text: t("main.imageBlocked", { host }),
-    cls: "composio-safe-gate-text",
+    cls: "ve-safe-gate-text",
   });
   const button = gate.createEl("button", {
     text: t("main.allowHost", { host }),

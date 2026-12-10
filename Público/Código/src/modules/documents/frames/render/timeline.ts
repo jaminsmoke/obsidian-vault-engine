@@ -20,7 +20,7 @@ export function renderTimelineData(
 ): void {
   if (!this.valueEl) return;
   this.valueEl.empty();
-  this.valueEl.removeClass("composio-block-error");
+  this.valueEl.removeClass("ve-block-error");
 
   if (isExecutionFailed(result)) {
     this.renderError(executionErrorMessage(result));
@@ -38,12 +38,12 @@ export function renderTimelineData(
   if (items.length === 0) {
     this.valueEl.setText(this.config.empty ?? t("block.empty"));
   } else {
-    const list = this.valueEl.createEl("ul", { cls: "composio-timeline" });
+    const list = this.valueEl.createEl("ul", { cls: "ve-timeline" });
     for (const item of items) {
-      const li = list.createEl("li", { cls: "composio-timeline-item" });
-      const dot = li.createSpan({ cls: "composio-timeline-dot" });
+      const li = list.createEl("li", { cls: "ve-timeline-item" });
+      const dot = li.createSpan({ cls: "ve-timeline-dot" });
       dot.setAttribute("aria-hidden", "true");
-      const body = li.createDiv({ cls: "composio-timeline-body" });
+      const body = li.createDiv({ cls: "ve-timeline-body" });
       let title = this.config.item
         ? renderTemplate(this.config.item, item)
         : summarizeItem(item);
@@ -72,7 +72,7 @@ export function renderTimelineData(
         meta.push(renderTemplate(this.config.subtitle, item));
       }
       if (meta.length > 0) {
-        body.createDiv({ text: meta.join(" · "), cls: "composio-timeline-meta" });
+        body.createDiv({ text: meta.join(" · "), cls: "ve-timeline-meta" });
       }
     }
   }

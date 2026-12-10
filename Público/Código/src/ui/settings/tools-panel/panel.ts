@@ -5,7 +5,7 @@ import type {
 } from "../../../integrations/others/composio/client";
 import { t } from "../../../core/i18n";
 import { buildCatalogIndex, type CatalogEntry } from "../../../integrations/others/composio/catalog";
-import type ComposioToolsPlugin from "../../../main";
+import type VaultEnginePlugin from "../../../main";
 import {
   accountLabel,
   accountSelectionKey,
@@ -28,7 +28,7 @@ import { iconButton } from "./helpers";
  * Se monta en Ajustes → Herramientas (P127).
  */
 export class ToolsPanel {
-  plugin: ComposioToolsPlugin;
+  plugin: VaultEnginePlugin;
   private host: HTMLElement | null = null;
   private mounted = false;
 
@@ -61,7 +61,7 @@ export class ToolsPanel {
   private unsubscribeTools: (() => void) | null = null;
   catalog = new Map<string, CatalogEntry>();
 
-  constructor(plugin: ComposioToolsPlugin) {
+  constructor(plugin: VaultEnginePlugin) {
     this.plugin = plugin;
   }
 
@@ -131,7 +131,7 @@ export class ToolsPanel {
     const root = this.host;
     if (!root || !this.mounted) return;
     root.empty();
-    root.addClass("composio-view", "composio-tools-panel");
+    root.addClass("ve-view", "ve-tools-panel");
     this.connectionStatusEl = null;
     this.repaintConnections = null;
 
@@ -141,15 +141,15 @@ export class ToolsPanel {
     }
 
     // Chrome fijo (meta + tabs + buscador); la lista scrollea aparte (P129).
-    const chrome = root.createDiv({ cls: "composio-tools-chrome" });
+    const chrome = root.createDiv({ cls: "ve-tools-chrome" });
     this.renderMetaBar(chrome);
     this.renderConnections(root, chrome);
   }
 
   /** Proyecto / user / refresh — sin título (lo pone el SettingPage). */
   private renderMetaBar(chrome: HTMLElement): void {
-    const bar = chrome.createDiv({ cls: "composio-tools-meta" });
-    const subtitle = bar.createDiv({ cls: "composio-subtitle" });
+    const bar = chrome.createDiv({ cls: "ve-tools-meta" });
+    const subtitle = bar.createDiv({ cls: "ve-subtitle" });
     const project =
       this.plugin.settings.projectName ||
       this.plugin.settings.projectId ||
@@ -164,16 +164,16 @@ export class ToolsPanel {
       );
     }
     subtitle.setText(parts.join(" · "));
-    const actions = bar.createDiv({ cls: "composio-header-actions" });
+    const actions = bar.createDiv({ cls: "ve-header-actions" });
     iconButton(actions, "refresh-cw", t("common.refresh"), () => {
       void this.refreshToolkits();
     });
   }
 
   private renderSetup(root: HTMLElement): void {
-    const empty = root.createDiv({ cls: "composio-empty" });
+    const empty = root.createDiv({ cls: "ve-empty" });
     empty.createEl("p", { text: t("view.setupBody") });
-    empty.createEl("p", { text: t("view.setupHint"), cls: "composio-hint" });
+    empty.createEl("p", { text: t("view.setupHint"), cls: "ve-hint" });
     const button = empty.createEl("button", {
       text: t("view.openConnectionSettings"),
       cls: "mod-cta",

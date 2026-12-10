@@ -1,7 +1,7 @@
 import { Notice } from "obsidian";
 import { t } from "../../../../core/i18n";
 import { errorMessage } from "../../../../core/runtime/errors";
-import type ComposioToolsPlugin from "../../../../main";
+import type VaultEnginePlugin from "../../../../main";
 import { eventKindList, eventKinds } from "../nodes/event-presentation";
 import { nodeFamilies, nodeLibrary, type NodeDefinition, type NodeFamily } from "../nodes/library";
 import { isWorkflowReadTool } from "../nodes/read-tools";
@@ -23,7 +23,7 @@ const familyIcons: Record<NodeFamily, string> = {
   output: "list-tree",
 };
 
-export function pickWorkflowNode(plugin: ComposioToolsPlugin, pick: (choice: NodeChoice) => void): void {
+export function pickWorkflowNode(plugin: VaultEnginePlugin, pick: (choice: NodeChoice) => void): void {
   const families = Object.keys(nodeFamilies) as NodeFamily[];
   new WorkflowPicker(plugin.app, t("wf.pickFamily"), families.map((family) => ({
     value: family,
@@ -45,7 +45,7 @@ export function pickWorkflowNode(plugin: ComposioToolsPlugin, pick: (choice: Nod
   }).open();
 }
 
-async function pickSettings(plugin: ComposioToolsPlugin, definition: NodeDefinition, pick: (choice: NodeChoice) => void) {
+async function pickSettings(plugin: VaultEnginePlugin, definition: NodeDefinition, pick: (choice: NodeChoice) => void) {
   switch (definition.type) {
     case "event":
       new WorkflowPicker(plugin.app, t("wf.pickEvent"), eventKindList.map((value) => {

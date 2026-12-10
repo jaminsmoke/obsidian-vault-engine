@@ -2,7 +2,7 @@ import { t } from "../../../../../../core/i18n";
 import { errorMessage } from "../../../../../../core/runtime/errors";
 import { DEFAULT_DATAVIEW_LIMIT } from "../../../../../../core/runtime/time/limits";
 import { runDataviewQuery } from "../../../../../../integrations/obsidian/dataview";
-import type ComposioToolsPlugin from "../../../../../../main";
+import type VaultEnginePlugin from "../../../../../../main";
 import { resolveInputs } from "../../../engine/inputs";
 import { interpolateInputs } from "../../../engine/values";
 import { parseDataviewSettings } from "../../../nodes/parse";
@@ -10,11 +10,11 @@ import type { EventNode, WorkflowNode } from "../../../nodes/types";
 import { WorkflowOutput } from "../../card/output";
 import { formActions, formRow, type SaveNode } from "./form";
 
-type Context = { plugin: ComposioToolsPlugin; start?: EventNode; path: string; save: SaveNode };
+type Context = { plugin: VaultEnginePlugin; start?: EventNode; path: string; save: SaveNode };
 
 export function renderDataviewForm(parent: HTMLElement, node: Extract<WorkflowNode, { type: "dataview" }>, context: Context) {
-  const form = parent.createDiv({ cls: "composio-workflow-inspector-form" });
-  const query = formRow(form, t("wf.insp.query")).row.createEl("textarea", { cls: "composio-workflow-query" });
+  const form = parent.createDiv({ cls: "ve-workflow-inspector-form" });
+  const query = formRow(form, t("wf.insp.query")).row.createEl("textarea", { cls: "ve-workflow-query" });
   query.value = node.query;
   query.placeholder = t("wf.insp.queryPlaceholder");
   query.rows = 6;
@@ -27,7 +27,7 @@ export function renderDataviewForm(parent: HTMLElement, node: Extract<WorkflowNo
     query: query.value.trim(), limit: Number(limit.value), origin: origin.value.trim() || undefined,
   }, node.id);
 
-  const preview = form.createDiv({ cls: "composio-workflow-dataview-preview" });
+  const preview = form.createDiv({ cls: "ve-workflow-dataview-preview" });
   const editor = formActions(form, (actions, status) => {
     const test = actions.createEl("button", { text: t("wf.insp.testQuery") });
     const run = async () => {

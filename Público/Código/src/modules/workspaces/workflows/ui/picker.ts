@@ -27,12 +27,12 @@ export class WorkflowPicker<T> extends FuzzySuggestModal<WorkflowChoice<T>> {
   }
 
   renderSuggestion(match: FuzzyMatch<WorkflowChoice<T>>, el: HTMLElement): void {
-    const row = el.createDiv({ cls: "composio-workflow-picker-row" });
-    const icon = row.createSpan({ cls: "composio-workflow-icon", attr: { "aria-hidden": "true" } });
+    const row = el.createDiv({ cls: "ve-workflow-picker-row" });
+    const icon = row.createSpan({ cls: "ve-workflow-icon", attr: { "aria-hidden": "true" } });
     setIcon(icon, match.item.icon);
     const text = row.createDiv();
     text.createDiv({ text: match.item.title });
-    text.createDiv({ cls: "composio-workflow-detail", text: match.item.detail });
+    text.createDiv({ cls: "ve-workflow-detail", text: match.item.detail });
   }
 
   onChooseItem(choice: WorkflowChoice<T>): void {
