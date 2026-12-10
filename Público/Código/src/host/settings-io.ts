@@ -85,6 +85,11 @@ export async function loadSettings(this: VaultEnginePlugin): Promise<void> {
       "orgApiKeySecretId" in legacyOrg)
   ) {
     if (hasLegacyOrgKey(legacyOrg)) writeSecret("org", "", store);
+    // `Object.assign` copió los restos del JSON; hay que quitarlos del objeto vivo.
+    const stale = this.settings as unknown as Record<string, unknown>;
+    delete stale.orgApiKey;
+    delete stale.orgApiKeyEncrypted;
+    delete stale.orgApiKeySecretId;
     dirty = true;
   }
 

@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.61
+
+- **Limpieza real de la Organization API key (P182).** 0.8.60 quitó los campos de los valores por defecto, pero `Object.assign` aún los copiaba del `data.json`; ahora se borran del objeto cargado y el guardado los elimina.
+
 ## 0.8.60
 
 - **Sin restos de la Organization API key (P182).** `data.json` ya no guarda `orgApiKey`, `orgApiKeyEncrypted` ni `orgApiKeySecretId`; si vienen de una instalación anterior, se limpian al cargar.
