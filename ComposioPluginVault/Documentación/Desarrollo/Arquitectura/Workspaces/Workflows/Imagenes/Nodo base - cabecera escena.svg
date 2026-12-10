@@ -33,7 +33,7 @@
   <text x="72" y="142" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="14" font-weight="600">Actualizar</text>
   <text x="72" y="160" fill="#f0c8cc" font-family="Segoe UI, sans-serif" font-size="11">Evento · Manual</text>
   <text x="300" y="196" fill="#e8e8e8" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="end" dominant-baseline="middle">Salida</text>
-  <path d="M326 185 h-11 l-7 7 l7 7 h11 z" fill="#f2f2f2"/>
+  <path d="M316 185 h11 l7 7 l-7 7 h-11 z" fill="#f2f2f2"/>
   <text x="300" y="228" fill="#c8c8c8" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="end" dominant-baseline="middle">dias</text>
   <circle cx="318" cy="228" r="6" fill="#eda870"/>
 
@@ -48,7 +48,7 @@
   <path d="M434 185 h11 l7 7 l-7 7 h-11 z" fill="#f2f2f2"/>
   <text x="460" y="196" fill="#e8e8e8" font-family="Segoe UI, sans-serif" font-size="12" dominant-baseline="middle">Entrada</text>
   <text x="682" y="196" fill="#e8e8e8" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="end" dominant-baseline="middle">Salida</text>
-  <path d="M708 185 h-11 l-7 7 l7 7 h11 z" fill="#f2f2f2"/>
+  <path d="M698 185 h11 l7 7 l-7 7 h-11 z" fill="#f2f2f2"/>
   <circle cx="442" cy="228" r="6" fill="#66bfd0"/>
   <text x="460" y="228" fill="#c8c8c8" font-family="Segoe UI, sans-serif" font-size="12" dominant-baseline="middle">Lista</text>
   <text x="682" y="228" fill="#c8c8c8" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="end" dominant-baseline="middle">Lista</text>
@@ -63,7 +63,7 @@
   <text x="72" y="302" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="14" font-weight="600">Al abrir la página</text>
   <text x="72" y="320" fill="#f0c8cc" font-family="Segoe UI, sans-serif" font-size="11">Evento · Al abrir la página</text>
   <text x="300" y="356" fill="#e8e8e8" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="end" dominant-baseline="middle">Salida</text>
-  <path d="M326 345 h-11 l-7 7 l7 7 h11 z" fill="#f2f2f2"/>
+  <path d="M316 345 h11 l7 7 l-7 7 h-11 z" fill="#f2f2f2"/>
 
   <!-- Control if -->
   <rect x="426" y="280" width="290" height="148" rx="8" fill="#101010" stroke="#5a5a5a"/>
@@ -79,9 +79,9 @@
   <path d="M434 345 h11 l7 7 l-7 7 h-11 z" fill="#f2f2f2"/>
   <text x="460" y="356" fill="#e8e8e8" font-family="Segoe UI, sans-serif" font-size="12" dominant-baseline="middle">Entrada</text>
   <text x="682" y="356" fill="#8fd29a" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="end" dominant-baseline="middle">Sí</text>
-  <path d="M708 345 h-11 l-7 7 l7 7 h11 z" fill="#f2f2f2"/>
+  <path d="M698 345 h11 l7 7 l-7 7 h-11 z" fill="#f2f2f2"/>
   <text x="682" y="388" fill="#e88a8a" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="end" dominant-baseline="middle">No</text>
-  <path d="M708 377 h-11 l-7 7 l7 7 h11 z" fill="#f2f2f2"/>
+  <path d="M698 377 h11 l7 7 l-7 7 h-11 z" fill="#f2f2f2"/>
   <circle cx="442" cy="412" r="6" fill="#eda870"/>
   <text x="460" y="412" fill="#c8c8c8" font-family="Segoe UI, sans-serif" font-size="12" dominant-baseline="middle">Valor</text>
 

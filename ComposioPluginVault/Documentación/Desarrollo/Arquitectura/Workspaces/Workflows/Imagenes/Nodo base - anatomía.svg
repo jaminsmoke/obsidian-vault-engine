@@ -18,7 +18,7 @@
   <path d="M48 112 h11 l7 7 l-7 7 h-11 z" fill="#f2f2f2"/>
   <text x="74" y="123" fill="#e8e8e8" font-family="Segoe UI, sans-serif" font-size="12" dominant-baseline="middle">Entrada</text>
   <text x="306" y="123" fill="#e8e8e8" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="end" dominant-baseline="middle">Salida</text>
-  <path d="M332 112 h-11 l-7 7 l7 7 h11 z" fill="#f2f2f2"/>
+  <path d="M322 112 h11 l7 7 l-7 7 h-11 z" fill="#f2f2f2"/>
 
   <circle cx="56" cy="164" r="6" fill="#66bfd0"/>
   <text x="74" y="164" fill="#c8c8c8" font-family="Segoe UI, sans-serif" font-size="12" dominant-baseline="middle">Lista</text>

@@ -28,9 +28,10 @@
   <rect x="396" y="108" width="340" height="280" rx="10" fill="#151515" stroke="#3b3b3b"/>
 
   <text x="412" y="136" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">Flujo (exec)</text>
-  <!-- chevron / arrow like Unreal exec pin -->
+  <!-- Ambos lados apuntan con el flujo (→), como Unreal -->
   <path d="M412 148 h10 l8 8 l-8 8 h-10 z" fill="#f2f2f2"/>
-  <text x="444" y="162" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12">flecha blanca en fila del cuerpo</text>
+  <path d="M520 148 h10 l8 8 l-8 8 h-10 z" fill="#f2f2f2"/>
+  <text x="412" y="180" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12">entrada y salida: punta a la derecha (sentido del flujo)</text>
 
   <text x="412" y="200" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">Datos · lista</text>
   <circle cx="420" cy="220" r="7" fill="#66bfd0"/>
@@ -42,7 +43,7 @@
 
   <text x="412" y="332" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">Etiquetas</text>
   <text x="412" y="354" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12">dentro del cuerpo, junto al pin</text>
-  <text x="412" y="372" fill="#6f6f6f" font-family="Segoe UI, sans-serif" font-size="11">entrada ← izquierda · salida → derecha</text>
+  <text x="412" y="372" fill="#6f6f6f" font-family="Segoe UI, sans-serif" font-size="11">lado izq/der; punta del exec siempre → (flujo)</text>
 
   <text x="24" y="420" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">Quién lleva qué (resumen)</text>
   <text x="24" y="444" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">· Evento: solo flujo salida (+ datos de inputs si aplica)</text>
