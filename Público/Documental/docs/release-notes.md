@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.49
+
+- **Panel del Project Vault más fácil de abrir (P170).** Además del engranaje del árbol, «Abrir panel de control» está en el menú contextual de zonas y subbóvedas y hay un comando para el nivel de proyecto.
+
 ## 0.8.48
 
 - **Idioma coherente (P169).** Las plantillas de workflow generan sus etiquetas en el idioma activo y el motor acepta `yes` además de `sí`/`si`, así que los workflows creados en inglés siguen siendo válidos. Los fallos de ejecución conocidos (clave inválida, cuenta sin conectar) se explican traducidos y conservan el texto original.

@@ -16,6 +16,7 @@ export const vaultSystemEn = {
   "vs.panel.protocol": "Protocol",
   "vs.panel.rules": "Rules",
   "vs.panel.open": "Open control panel",
+  "cmd.openVaultPanel": "Open the Project Vault panel",
   "vs.panel.save": "Save",
   "vs.panel.saved": "Vault rules saved.",
   "vs.panel.noSnapshot": "No Project Vault is loaded.",
