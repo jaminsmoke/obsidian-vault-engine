@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.46
+
+- **Estado de Integraciones al instalar (P167).** Tras instalar un plugin recomendado, Ajustes → Integraciones se repinta y muestra el estado y el interruptor de consentimiento sin reabrir.
+
 ## 0.8.45
 
 - **Modo seguro en bloques de acción (P166).** Fuera de las carpetas de confianza, `button`, `actions` y `form` muestran «Cargar» y no resuelven la herramienta hasta pulsarlo.

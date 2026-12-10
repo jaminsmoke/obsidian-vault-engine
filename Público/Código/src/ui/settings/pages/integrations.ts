@@ -69,7 +69,7 @@ export function buildIntegrationsSettingsPage(tab: VaultEngineSettingTab): Setti
                   .setButtonText(t("integrations.install"))
                   .setCta()
                   .onClick(() => {
-                    void promptAssistedInstall(tab.plugin, recommended);
+                    void promptAssistedInstall(tab.plugin, recommended, () => tab.display());
                   }),
               );
             }

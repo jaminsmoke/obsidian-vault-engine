@@ -21,6 +21,7 @@ function openCommunityPlugin(id: string): void {
 export async function promptAssistedInstall(
   plugin: VaultEnginePlugin,
   recommended: RecommendedPlugin,
+  onInstalled?: () => void,
 ): Promise<void> {
   new Notice(t("integrations.resolving"));
   const manifest = await resolveLatestManifest(
@@ -32,7 +33,7 @@ export async function promptAssistedInstall(
     openCommunityPlugin(recommended.id);
     return;
   }
-  new AssistedInstallModal(plugin, recommended, manifest).open();
+  new AssistedInstallModal(plugin, recommended, manifest, onInstalled).open();
 }
 
 /** Instala y habilita sin segunda confirmación; el consentimiento ya se dio. */
@@ -64,6 +65,7 @@ class AssistedInstallModal extends Modal {
     private readonly plugin: VaultEnginePlugin,
     private readonly recommended: RecommendedPlugin,
     private readonly manifest: AssistedManifest,
+    private readonly onInstalled?: () => void,
   ) {
     super(plugin.app);
   }
@@ -112,6 +114,7 @@ class AssistedInstallModal extends Modal {
         syncProjectVaultIcons(this.plugin.app, this.plugin.settings);
       }
       new Notice(t("integrations.installOk", { name: t(this.recommended.nameKey) }), 6000);
+      this.onInstalled?.();
       return;
     }
     new Notice(t("integrations.installFailed", { name: t(this.recommended.nameKey) }), 8000);
