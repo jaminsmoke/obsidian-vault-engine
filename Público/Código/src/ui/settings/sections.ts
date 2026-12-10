@@ -31,6 +31,9 @@ export const SECTION_ROW_IDS: Record<SettingsSectionId, readonly string[]> = {
   ],
   security: ["safe-mode", "trusted", "image-domains"],
   integrations: [
+    "composio",
+    "plugins",
+    "obsidian-core",
     "integrations-assisted",
     "integration-editing-toolbar",
     "integration-dataview",
@@ -38,7 +41,7 @@ export const SECTION_ROW_IDS: Record<SettingsSectionId, readonly string[]> = {
     "integration-iconic",
     "integrations-review",
   ],
-  advanced: ["inspector-open", "base-url"],
+  advanced: ["base-url"],
   tools: ["tools-panel"],
 };
 

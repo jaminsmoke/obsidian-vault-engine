@@ -508,12 +508,13 @@ export default class VaultEnginePlugin extends Plugin {
   }
 
   /**
-   * Abre la pestaña de Ajustes del plugin y, si se indica, navega a una sección
-   * (`status` | `connection` | `catalog` | … | `tools`).
+   * Abre la pestaña de Ajustes del plugin y navega a una sección. Acepta rutas
+   * anidadas con `/` (`integrations/composio`, `general/vaults`, …).
    */
   openSettingsSection(section?: string): void {
-    if (section) {
-      this.settings.settingsSection = section;
+    const path = section ? section.split("/").filter(Boolean) : [];
+    if (path.length) {
+      this.settings.settingsSection = path[0];
       void this.saveSettings();
     }
     const setting = (this.app as unknown as {
@@ -530,7 +531,7 @@ export default class VaultEnginePlugin extends Plugin {
     }
     setting.open();
     setting.openTabById(this.manifest.id);
-    if (!section) return;
+    if (!path.length) return;
 
     const sectionLabel = (id: string): string => {
       switch (id) {
@@ -550,6 +551,14 @@ export default class VaultEnginePlugin extends Plugin {
           return t("settings.section.tools");
         case "general":
           return t("settings.section.general");
+        case "vaults":
+          return t("settings.vaults.title");
+        case "composio":
+          return t("settings.integrations.composio");
+        case "plugins":
+          return t("settings.integrations.plugins");
+        case "obsidian-core":
+          return t("settings.integrations.obsidian");
         default: {
           const _exhaustive: never = id as never;
           return String(_exhaustive);
@@ -559,11 +568,11 @@ export default class VaultEnginePlugin extends Plugin {
 
     window.setTimeout(() => {
       try {
-        setting.openPagePath?.([section]);
+        setting.openPagePath?.(path);
       } catch {
         /* API interna variable entre builds */
       }
-      const label = sectionLabel(section);
+      const label = sectionLabel(path[path.length - 1]);
       const target = (setting.getNavigableSettingItems?.() ?? []).find((el) => {
         const name = el.querySelector(".setting-item-name")?.textContent?.trim() ?? "";
         return name === label;

@@ -27,7 +27,8 @@ describe("settings sections (P126)", () => {
     expect(SECTION_ROW_IDS.tools).toEqual(["tools-panel"]);
     expect(SECTION_ROW_IDS.general).toEqual(["locale-mode"]);
     expect(SECTION_ROW_IDS.status).toEqual(["status-summary"]);
-    expect(SECTION_ROW_IDS.advanced).toEqual(["inspector-open", "base-url"]);
+    expect(SECTION_ROW_IDS.advanced).toEqual(["base-url"]);
+    expect(SECTION_ROW_IDS.integrations.slice(0, 3)).toEqual(["composio", "plugins", "obsidian-core"]);
   });
 
   test("normaliza valores inválidos al default", () => {

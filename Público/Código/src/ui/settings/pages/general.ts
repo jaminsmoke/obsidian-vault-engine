@@ -3,6 +3,7 @@ import { normalizeLocaleMode, setLocaleMode, t, type LocaleMode } from "../../..
 import { refreshProjectVaultExplorer } from "../../../modules/vault-system";
 import type { VaultEngineSettingTab } from "../tab";
 import { rememberSection } from "./remember-section";
+import { buildVaultsSettingsPage } from "./vaults";
 
 /** Página Ajustes → General (idioma, etc.). */
 export function buildGeneralSettingsPage(tab: VaultEngineSettingTab): SettingDefinitionItem {
@@ -39,6 +40,7 @@ export function buildGeneralSettingsPage(tab: VaultEngineSettingTab): SettingDef
           );
         },
       },
+      buildVaultsSettingsPage(tab),
     ],
   };
 }

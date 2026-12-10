@@ -12,12 +12,6 @@ export function buildAdvancedSettingsPage(baseUrlDesc: string): SettingDefinitio
     desc: t("settings.section.advancedDesc"),
     items: [
       {
-        id: "inspector-open",
-        name: t("settings.inspectorOnOpenName"),
-        desc: t("settings.inspectorOnOpenDesc"),
-        control: { type: "toggle", key: "inspectorOnOpen" },
-      },
-      {
         id: "base-url",
         name: t("settings.baseUrlName"),
         desc: baseUrlDesc,
