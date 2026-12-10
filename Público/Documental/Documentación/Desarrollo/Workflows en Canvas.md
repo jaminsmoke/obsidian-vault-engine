@@ -10,7 +10,7 @@ alias:
 # Workflows en Canvas
 
 > [!info] Canónico público
-> Esta guía vive en el repo: [`docs/workflows.md`](https://github.com/jaminsmoke/obsidian-composio-tools/blob/main/docs/workspaces/workflows.md).
+> Esta guía vive en el repo: [`docs/workflows.md`](https://github.com/jaminsmoke/obsidian-composio-tools/blob/main/P%C3%BAblico/Documental/docs/workspaces/workflows.md).
 > Stub en la bóveda para conservar wikilinks internos (`[[Workflows en Canvas]]`).
 
 > [!note] Editor de workflows

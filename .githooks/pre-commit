@@ -1,13 +1,15 @@
 #!/bin/sh
 set -e
 
+PKG="Público/Código"
+
 echo "pre-commit: lint"
-bun run lint
+bun run --cwd "$PKG" lint
 
 echo "pre-commit: pruebas"
-bun test
+bun test --cwd "$PKG"
 
 echo "pre-commit: build"
-bun run build
+bun run --cwd "$PKG" build
 
 echo "pre-commit: ok"

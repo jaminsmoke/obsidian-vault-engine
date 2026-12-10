@@ -29,6 +29,7 @@ jobs:
           bun-version: 1.4.0
 
       - name: Instalar dependencias
+        working-directory: Público/Código
         run: bun install --frozen-lockfile
 
       - name: Comprobar que el tag coincide con la versión
@@ -42,7 +43,7 @@ jobs:
           fi
           MAPPED=$(node -e "const v=require('./versions.json'); process.stdout.write(v[process.argv[1]] ?? '')" "$VERSION")
           if [ -z "$MAPPED" ]; then
-            echo "::error::versions.json no incluye la version $VERSION. Ejecuta: bun run bump $VERSION"
+            echo "::error::versions.json no incluye la version $VERSION. Ejecuta: bun run --cwd Público/Código bump $VERSION"
             exit 1
           fi
           echo "Publicando $VERSION"
@@ -50,6 +51,7 @@ jobs:
           echo "TAG=$TAG" >> "$GITHUB_ENV"
 
       - name: Compilar
+        working-directory: Público/Código
         run: bun run build
 
       - name: Extraer notas de la versión

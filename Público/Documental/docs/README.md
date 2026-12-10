@@ -12,7 +12,7 @@ Documentación pública de [Vault Engine for Obsidian](https://github.com/jamins
 | 4 | [Workflows](workspaces/workflows.md) | Workspaces, workflows (`.workflow`), work pages y paneles: nodos, eventos, inspector y publicación en Bases. |
 | 5 | [Seguridad](security.md) | Almacenamiento de la clave (SecretStorage), clave acotada recomendada, superficie de red y modo seguro de bloques. |
 
-En español; la ficha principal del repositorio está en inglés: [`README.md`](../README.md) · [`README.es.md`](../README.es.md).
+En español; la ficha principal del repositorio está en inglés: [`README.md`](../../../README.md) · [`README.es.md`](../../../README.es.md).
 
 ## Referencia del repositorio
 
@@ -20,9 +20,9 @@ En español; la ficha principal del repositorio está en inglés: [`README.md`](
 - [Ficha para el catálogo de Obsidian](community.md) — textos y checklist para community.obsidian.md.
 - [Capturas](images/) — imágenes enlazadas desde el README y este manual.
 
-> Internal design notes and the tool catalogue stay in the project vault (`Público/Documental/`), not here. Spanish README: [`README.es.md`](../README.es.md).
+> Internal design notes and the tool catalogue stay alongside this manual under `Público/Documental/`. Spanish README: [`README.es.md`](../../../README.es.md).
 >
-> **Vault System:** the repo root is the Obsidian Project Vault (`.obsidian` + `project-vault.json`). Content is split into `Público/` and `Privado/` with Documental · Código · Lógica subvaults; Workspaces live under `Público/Lógica/Workspaces/`.
+> **Vault System:** the repo root is the Obsidian Project Vault (`.obsidian` + `project-vault.json`). Content is split into `Público/` and `Privado/` with Documental · Código · Lógica subvaults; the npm package root is `Público/Código/`; Workspaces live under `Público/Lógica/Workspaces/`; this manual is `Público/Documental/docs/`.
 
 ## Local tool catalogue
 

@@ -4,7 +4,7 @@ Run the tools of your connected apps from [Composio](https://composio.dev) witho
 
 [Español](README.es.md) · English
 
-Detailed usage and security notes live in [`docs/`](docs/README.md). The project vault (repo root: `Público/` / `Privado/`) keeps internal design notes and the tool catalogue.
+Detailed usage and security notes live in [`Público/Documental/docs/`](Público/Documental/docs/README.md). The project vault (repo root: `Público/` / `Privado/`) keeps internal design notes; the npm package root is `Público/Código/`.
 
 ## Requirements
 
@@ -25,23 +25,23 @@ Detailed usage and security notes live in [`docs/`](docs/README.md). The project
 
 Connections panel: every app in the project, with search, **All / Connected** tabs and a Connect Link for each app.
 
-![Composio connections panel](docs/images/panel/panel.png)
+![Composio connections panel](Público/Documental/docs/images/panel/panel.png)
 
 Settings: connection status, encrypted keys and behaviour controls. The identifying text is hidden in this capture.
 
-![Composio settings](docs/images/getting-started/ajustes.png)
+![Composio settings](Público/Documental/docs/images/getting-started/ajustes.png)
 
 `fields` block in a note: several values from a single call.
 
-![Note block](docs/images/blocks/bloque.png)
+![Note block](Público/Documental/docs/images/blocks/bloque.png)
 
 Workflow in Canvas: an event, a tool call and a published output, connected by execution and data lines.
 
-![Workflow in Canvas](docs/images/workspaces/workflow.png)
+![Workflow in Canvas](Público/Documental/docs/images/workspaces/workflow.png)
 
 Work page: runs a workflow and shows its named output, with a **Run workflow** button.
 
-![Work page](docs/images/workspaces/workpage.png)
+![Work page](Público/Documental/docs/images/workspaces/workpage.png)
 
 ## What it does
 
@@ -74,7 +74,7 @@ args:
 ```
 ````
 
-Available types: `value`, `fields`, `list`, `table`, `chart`, `timeline`, `form`, `button` and `actions`, plus the inline `composio:` variant. See [`docs/blocks/blocks.md`](docs/blocks/blocks.md) for fields, formats, variables and cache. All of them share a cache keyed by `tool + args`, TTL, refresh on open or on an interval, variables (`{{title}}`, `{{content}}`, `{{selection}}`…), confirmation before writing and the global write permission.
+Available types: `value`, `fields`, `list`, `table`, `chart`, `timeline`, `form`, `button` and `actions`, plus the inline `composio:` variant. See [`Público/Documental/docs/blocks/blocks.md`](Público/Documental/docs/blocks/blocks.md) for fields, formats, variables and cache. All of them share a cache keyed by `tool + args`, TTL, refresh on open or on an interval, variables (`{{title}}`, `{{content}}`, `{{selection}}`…), confirmation before writing and the global write permission.
 
 ## Configuration
 
@@ -108,14 +108,19 @@ If you want to support development: [GitHub Sponsors](https://github.com/sponsor
 
 ## Development
 
+The npm package lives under `Público/Código/` (Project Vault root stays the repo root):
+
 ```bash
+cd Público/Código
 bun install
 bun run build
 bun test
 bun run lint
 ```
 
-Tests live beside the module they cover (`Público/Código/src/**/*.test.ts`), not in a separate `test/` folder.
+Or from the repo root: `bun run --cwd Público/Código <script>`.
+
+Tests live beside the module they cover (`Público/Código/src/**/*.test.ts`), not in a separate `test/` folder. Build outputs `main.js` and `styles.css` at the repo root.
 
 Copy `main.js`, `manifest.json`, `styles.css` and `versions.json` to
 `<vault>/.obsidian/plugins/composio-tools/` and enable the plugin.
@@ -123,7 +128,7 @@ Copy `main.js`, `manifest.json`, `styles.css` and `versions.json` to
 Enable the pre-commit hook (lint, tests and build) once per clone:
 
 ```bash
-bun run setup:hooks
+bun run --cwd Público/Código setup:hooks
 ```
 
 ## Releasing a version
@@ -131,7 +136,7 @@ bun run setup:hooks
 1. Bump the version in the three files at once:
 
 ```bash
-bun run bump 0.4.0
+bun run --cwd Público/Código bump 0.4.0
 ```
 
 2. Create and push the tag:

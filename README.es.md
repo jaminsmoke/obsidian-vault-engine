@@ -4,7 +4,7 @@ Ejecuta las herramientas de tus apps conectadas a [Composio](https://composio.de
 
 Español · [English](README.md)
 
-La documentación de uso y seguridad vive en [`docs/`](docs/README.md). La bóveda del proyecto (raíz del repo: `Público/` / `Privado/`) guarda notas internas y el catálogo de tools.
+La documentación de uso y seguridad vive en [`Público/Documental/docs/`](Público/Documental/docs/README.md). La bóveda del proyecto (raíz del repo: `Público/` / `Privado/`) guarda notas internas; la raíz npm del plugin es `Público/Código/`.
 
 ## Requisitos
 
@@ -25,23 +25,23 @@ La documentación de uso y seguridad vive en [`docs/`](docs/README.md). La bóve
 
 Panel de Conexiones: todas las apps del proyecto, con búsqueda, pestañas **Todas / Conectadas** y Connect Link en cada una.
 
-![Panel de Conexiones de Composio](docs/images/panel/panel.png)
+![Panel de Conexiones de Composio](Público/Documental/docs/images/panel/panel.png)
 
 Ajustes: estado de la conexión, claves cifradas y controles de comportamiento. El texto identificativo está oculto en esta captura.
 
-![Ajustes de Composio](docs/images/getting-started/ajustes.png)
+![Ajustes de Composio](Público/Documental/docs/images/getting-started/ajustes.png)
 
 Bloque `fields` en una nota: varios datos de una sola llamada.
 
-![Bloque de nota](docs/images/blocks/bloque.png)
+![Bloque de nota](Público/Documental/docs/images/blocks/bloque.png)
 
 Workflow en Canvas: un evento, una llamada a herramienta y una salida publicada, conectados por líneas de ejecución y de datos.
 
-![Workflow en Canvas](docs/images/workspaces/workflow.png)
+![Workflow en Canvas](Público/Documental/docs/images/workspaces/workflow.png)
 
 Work page: ejecuta un workflow y muestra su salida nombrada, con un botón **Ejecutar workflow**.
 
-![Work page](docs/images/workspaces/workpage.png)
+![Work page](Público/Documental/docs/images/workspaces/workpage.png)
 
 ## Qué hace
 
@@ -74,7 +74,7 @@ args:
 ```
 ````
 
-Tipos disponibles: `value`, `fields`, `list`, `table`, `chart`, `timeline`, `form`, `button` y `actions`, más la variante en línea `composio:`. Consulta [`docs/blocks/blocks.md`](docs/blocks/blocks.md) para campos, formatos, variables y caché. Todos comparten caché por `tool + args`, TTL, refresco al abrir o por intervalo, variables (`{{title}}`, `{{content}}`, `{{selection}}`…), confirmación antes de escribir y el permiso global de escritura.
+Tipos disponibles: `value`, `fields`, `list`, `table`, `chart`, `timeline`, `form`, `button` y `actions`, más la variante en línea `composio:`. Consulta [`Público/Documental/docs/blocks/blocks.md`](Público/Documental/docs/blocks/blocks.md) para campos, formatos, variables y caché. Todos comparten caché por `tool + args`, TTL, refresco al abrir o por intervalo, variables (`{{title}}`, `{{content}}`, `{{selection}}`…), confirmación antes de escribir y el permiso global de escritura.
 
 ## Configuración
 
@@ -109,14 +109,19 @@ Si quieres apoyar el desarrollo: [GitHub Sponsors](https://github.com/sponsors/j
 
 ## Desarrollo
 
+El paquete npm vive en `Público/Código/` (la raíz del Project Vault sigue siendo la del repo):
+
 ```bash
+cd Público/Código
 bun install
 bun run build
 bun test
 bun run lint
 ```
 
-Los tests viven junto al módulo que cubren (`Público/Código/src/**/*.test.ts`), no en una carpeta `test/` aparte.
+O desde la raíz del repo: `bun run --cwd Público/Código <script>`.
+
+Los tests viven junto al módulo que cubren (`Público/Código/src/**/*.test.ts`), no en una carpeta `test/` aparte. El build deja `main.js` y `styles.css` en la raíz del repo.
 
 Copia `main.js`, `manifest.json`, `styles.css` y `versions.json` a
 `<bóveda>/.obsidian/plugins/composio-tools/` y activa el plugin.
@@ -124,7 +129,7 @@ Copia `main.js`, `manifest.json`, `styles.css` y `versions.json` a
 Activa una vez por clon el hook de pre-commit (lint, pruebas y build):
 
 ```bash
-bun run setup:hooks
+bun run --cwd Público/Código setup:hooks
 ```
 
 ## Publicar una versión
@@ -132,7 +137,7 @@ bun run setup:hooks
 1. Sube la versión en los tres ficheros de una vez:
 
 ```bash
-bun run bump 0.4.0
+bun run --cwd Público/Código bump 0.4.0
 ```
 
 2. Crea y sube el tag:

@@ -12,7 +12,7 @@ tags:
 
 `composio: tool=GITHUB_GET_THE_AUTHENTICATED_USER path=avatar_url format=image width=40 height=40` **`composio: tool=GITHUB_GET_THE_AUTHENTICATED_USER path=name`** · @`composio: tool=GITHUB_GET_THE_AUTHENTICATED_USER path=login`
 
-Repo en desarrollo: **`jaminsmoke/obsidian-composio-tools`**. Project Vault en la raíz: código en `Público/Código/src/`, docs en `Público/Documental/`, lógica en `Público/Lógica/Workspaces/`. Pruebas: `bun test`.
+Repo en desarrollo: **`jaminsmoke/obsidian-composio-tools`**. Project Vault en la raíz: programa/npm en `Público/Código/`, manual en `Público/Documental/docs/`, lógica en `Público/Lógica/Workspaces/`. Pruebas: `bun test --cwd Público/Código`.
 
 ## Repositorio
 

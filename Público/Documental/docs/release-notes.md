@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.7.48
+
+- **Raíz del programa y docs en el Project Vault (P124).** El paquete npm (`package.json`, ESLint, TypeScript, esbuild, lockfile) pasa a `Público/Código/`; el manual público `docs/` a `Público/Documental/docs/`. La raíz del repo sigue siendo la bóveda/git (artefactos `main.js`/`styles.css`, `manifest.json`, README, `.github`). `Privado/Código` queda como sandbox local. CI, hooks y CONTRIBUTING usan `Público/Código` como cwd.
+
 ## 0.7.47
 
 - **Iconos de subbóveda con Iconic (P123).** Integración opcional: al detectar Project Vault y con consentimiento, Vault Engine aplica iconos Lucide a `Público`/`Privado`, Documental · Código · Lógica y Workspaces vía [Iconic](https://github.com/gfxholo/iconic) (`iconic`). Iconize (`obsidian-icon-folder`) quedó fuera por fin de mantenimiento. Sin opt-in o sin plugin, cero cambios.

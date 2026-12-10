@@ -5,14 +5,15 @@ export default defineConfig([
   {
     ignores: [
       "node_modules/**",
-      "main.js",
-      ".obsidian/**",
-      "Privado/**",
-      "Público/Documental/**",
-      "Público/Lógica/**",
-      // Sondas Node/bun (p. ej. OAuth); no son código del plugin.
-      "scripts/**",
-      "Público/Código/src/modules/workspaces/workflows/editor/wasm/editor.mjs",
+      // Artefactos de release en la raíz del repo.
+      "../../main.js",
+      "../../.obsidian/**",
+      "../../Privado/**",
+      "../Documental/**",
+      "../Lógica/**",
+      // Sondas Node/bun en la raíz del repo; no son código del plugin.
+      "../../scripts/**",
+      "src/modules/workspaces/workflows/editor/wasm/editor.mjs",
     ],
   },
   ...obsidianmd.configs.recommended,

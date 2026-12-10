@@ -11,6 +11,9 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Público/Código
     steps:
       - uses: actions/checkout@v7
 
@@ -36,6 +39,7 @@ jobs:
         run: bunx eslint .
 
       - name: Comprobar artefactos
+        working-directory: .
         run: |
           for file in main.js manifest.json styles.css; do
             if [ ! -s "$file" ]; then

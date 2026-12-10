@@ -13,6 +13,6 @@ Do not include API keys, tokens or other secrets in your report. Redact them fir
 
 ## Scope notes
 
-This plugin runs Composio tools inside Obsidian with your own Project API key. The [security guide](docs/security.md) explains how the key is stored (Obsidian SecretStorage), how to create a scoped key with only the permissions the plugin needs, what network surface the plugin touches, and how write actions and safe mode are gated. It is the canonical reference for the plugin's security model.
+This plugin runs Composio tools inside Obsidian with your own Project API key. The [security guide](Público/Documental/docs/security.md) explains how the key is stored (Obsidian SecretStorage), how to create a scoped key with only the permissions the plugin needs, what network surface the plugin touches, and how write actions and safe mode are gated. It is the canonical reference for the plugin's security model.
 
 Only the latest release is supported with security fixes; please reproduce issues on an up-to-date version when reporting.

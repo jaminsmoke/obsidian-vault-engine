@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { extractReleaseNotes } from "../src/core/runtime/release-notes";
+import { extractReleaseNotes } from "../Público/Código/src/core/runtime/release-notes";
 
 const args = process.argv.slice(2);
 const version = args.find((arg) => !arg.startsWith("--"));
@@ -16,11 +16,12 @@ if (!version) {
   process.exit(1);
 }
 
-const markdown = readFileSync("docs/release-notes.md", "utf8");
+const notesPath = "Público/Documental/docs/release-notes.md";
+const markdown = readFileSync(notesPath, "utf8");
 const notes = extractReleaseNotes(markdown, version);
 if (!notes) {
   console.error(
-    `No hay notas para ${version} en docs/release-notes.md. Añade una sección "## ${version}".`,
+    `No hay notas para ${version} en ${notesPath}. Añade una sección "## ${version}".`,
   );
   process.exit(1);
 }

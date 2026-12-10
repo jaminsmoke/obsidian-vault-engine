@@ -1,10 +1,14 @@
 import esbuild from "esbuild";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const prod = process.argv[2] === "production";
+const codigoRoot = dirname(fileURLToPath(import.meta.url));
+const repoRoot = join(codigoRoot, "../..");
 
 await Promise.all([
   esbuild.build({
-    entryPoints: ["Público/Código/src/main.ts"],
+    entryPoints: [join(codigoRoot, "src/main.ts")],
     bundle: true,
     external: ["obsidian", "@codemirror/state", "@codemirror/view"],
     format: "cjs",
@@ -14,12 +18,12 @@ await Promise.all([
     logLevel: "info",
     sourcemap: prod ? false : "inline",
     treeShaking: true,
-    outfile: "main.js",
+    outfile: join(repoRoot, "main.js"),
   }),
   esbuild.build({
-    entryPoints: ["Público/Código/src/styles.css"],
+    entryPoints: [join(codigoRoot, "src/styles.css")],
     bundle: true,
     logLevel: "info",
-    outfile: "styles.css",
+    outfile: join(repoRoot, "styles.css"),
   }),
 ]);

@@ -15,5 +15,5 @@
     "skipLibCheck": true,
     "lib": ["DOM", "ES2018"]
   },
-  "include": ["Público/Código/src/**/*.ts"]
+  "include": ["src/**/*.ts"]
 }

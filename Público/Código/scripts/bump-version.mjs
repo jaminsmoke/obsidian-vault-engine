@@ -1,4 +1,6 @@
 import { readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
@@ -9,10 +11,13 @@ if (!version || !/^\d+\.\d+\.\d+$/.test(version)) {
   process.exit(1);
 }
 
+const codigoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
+const repoRoot = join(codigoRoot, "../..");
+
 const read = (path) => JSON.parse(readFileSync(path, "utf8"));
-const manifest = read("manifest.json");
-const pkg = read("package.json");
-const versions = read("versions.json");
+const manifest = read(join(repoRoot, "manifest.json"));
+const pkg = read(join(codigoRoot, "package.json"));
+const versions = read(join(repoRoot, "versions.json"));
 
 const minAppVersion = manifest.minAppVersion;
 manifest.version = version;
@@ -24,9 +29,9 @@ const write = (path, data) => {
   if (!dryRun) writeFileSync(path, JSON.stringify(data, null, 2) + "\n");
 };
 
-write("manifest.json", manifest);
-write("package.json", pkg);
-write("versions.json", versions);
+write(join(repoRoot, "manifest.json"), manifest);
+write(join(codigoRoot, "package.json"), pkg);
+write(join(repoRoot, "versions.json"), versions);
 console.log(
   `${dryRun ? "Simulado" : "Listo"}: ${version} (minAppVersion ${minAppVersion}). Crea el tag ${version} para publicar.`,
 );

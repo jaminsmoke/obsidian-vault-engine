@@ -9,29 +9,34 @@ Thanks for your interest in Vault Engine for Obsidian. This plugin is written in
 
 ## Getting started
 
+The npm package root is `Público/Código/` (the Obsidian Project Vault / git clone root stays the repo root):
+
 ```bash
+cd Público/Código
 bun install --frozen-lockfile
 bun run setup:hooks   # optional: enables the pre-commit hook
 bun run dev           # watch build while developing
 ```
 
-Common commands:
+From the repo root you can use `bun run --cwd Público/Código <script>`.
+
+Common commands (run inside `Público/Código` unless noted):
 
 | Command | What it does |
 | --- | --- |
-| `bun run build` | Type-check (`tsc`) and production build |
-| `bun run lint` | ESLint over the whole repo |
+| `bun run build` | Type-check (`tsc`) and production build (writes `main.js` / `styles.css` at the repo root) |
+| `bun run lint` | ESLint over the package |
 | `bun test` | Run the test suite |
-| `bun run bump <version>` | Bump the version in the manifest files |
+| `bun run bump <version>` | Bump the version in package, root `manifest.json` and `versions.json` |
 
-The pre-commit hook (`.githooks/pre-commit`) runs lint, tests and the build. CI runs the same checks plus `bun audit --audit-level=high` and a secret scan.
+The pre-commit hook (`.githooks/pre-commit`) runs lint, tests and the build against `Público/Código`. CI runs the same checks plus `bun audit --audit-level=high` and a secret scan.
 
 ## Conventions
 
 - **Files and folders:** kebab-case (`safe-mode.ts`, `settings-mapping.ts`).
 - **Types and classes:** PascalCase. **Functions and variables:** camelCase.
 - **Keep files small:** ESLint enforces an 800-line maximum per file (`max-lines`, counting non-blank, non-comment lines). Split rather than disabling the rule.
-- **Layout of `Público/Código/src/`:** `core/` holds shared building blocks (Composio client, data helpers, security, runtime, i18n), `modules/` holds product capabilities (documents/blocks, workspaces/workflows, vault-system), `host/` extracts logic from the plugin entry point, and `ui/` holds views and settings. `main.ts` stays the plugin entry point. The Obsidian Project Vault is the repo root (`project-vault.json`, `Público/` / `Privado/`).
+- **Layout of `Público/Código/src/`:** `core/` holds shared building blocks (Composio client, data helpers, security, runtime, i18n), `modules/` holds product capabilities (documents/blocks, workspaces/workflows, vault-system), `host/` extracts logic from the plugin entry point, and `ui/` holds views and settings. `main.ts` stays the plugin entry point. The Obsidian Project Vault is the repo root (`project-vault.json`, `Público/` / `Privado/`); `Público/Código/` is the program/npm root; `Privado/Código/` is the local sandbox for prototypes.
 - **i18n:** user-visible strings live in `Público/Código/src/core/i18n/` (`es.ts` / `en.ts`) and are accessed with `t("key", { var })`. Both catalogues must keep exactly the same keys; English is the fallback.
 
 ## Tests
@@ -44,9 +49,9 @@ Tests follow a **SourceSide + SourceMirror** policy:
 
 ## Documentation
 
-- Public, user-facing docs live in [`docs/`](docs/README.md) (usage, blocks, workflows, security, release notes).
+- Public, user-facing docs live in [`Público/Documental/docs/`](Público/Documental/docs/README.md) (usage, blocks, workflows, security, release notes).
 - The project vault (repo root) keeps internal design notes under `Público/Documental/`. Private/local data under `Privado/` stays out of git — never commit API keys, `data.json`, or the tool catalogue under `Conexiones/`.
-- Docs in `docs/` must render on GitHub: use standard Markdown links and images, not Obsidian wikilinks (`[[...]]`).
+- Docs in `Público/Documental/docs/` must render on GitHub: use standard Markdown links and images, not Obsidian wikilinks (`[[...]]`).
 
 ## Security
 
@@ -54,6 +59,6 @@ Please do not commit secrets. For vulnerability reports, see [SECURITY.md](SECUR
 
 ## Pull requests
 
-1. Run `bun run lint`, `bun test` and `bun run build` — all should pass.
+1. Run `bun run lint`, `bun test` and `bun run build` from `Público/Código` — all should pass.
 2. Update the sibling test when you change a module (SourceMirror).
 3. Keep commits focused; when several people work in parallel on `main`, commit only your own files (for example with an explicit pathspec) so unrelated work in progress is not swept in.
