@@ -6,12 +6,15 @@ runs:
     - name: Comprobar archivos locales versionados
       shell: bash
       run: |
+        # Privado/*/vault.json son protocolos del Project Vault (sí se versionan).
         local_files=$(git ls-files -- \
           ':(glob).obsidian/plugins/*/data.json*' \
           ':(glob)Público/Lógica/Workspaces/**/_datos/**' \
-          ':(glob)Privado/**')
+          ':(glob)Privado/**' \
+          | grep -v -E '^Privado/[^/]+/vault\.json$' || true)
         if [[ -n "$local_files" ]]; then
           echo '::error::Hay datos locales de Obsidian o resultados generados versionados.'
+          printf '%s\n' "$local_files"
           exit 1
         fi
     - name: Ejecutar Gitleaks
