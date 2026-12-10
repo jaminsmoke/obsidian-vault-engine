@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.29
+
+- **Búsqueda global en la paleta de nodos (P116).** El primer paso lista familias y tipos; escribir encuentra un nodo sin recorrer la familia. Cancelar un paso vuelve al anterior.
+
 ## 0.8.28
 
 - **Sin cascada al colapsar zonas (P151).** Expandir/colapsar Privado/Público ya no dispara repaint estructural; si Obsidian quita el root, se restaura en el mismo tick.

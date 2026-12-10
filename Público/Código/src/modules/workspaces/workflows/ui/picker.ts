@@ -5,14 +5,19 @@ export type WorkflowChoice<T> = {
   title: string;
   detail: string;
   icon: string;
+  /** Si existe, sustituye title+detail en el fuzzy. */
+  searchText?: string;
 };
 
 export class WorkflowPicker<T> extends FuzzySuggestModal<WorkflowChoice<T>> {
+  private settled = false;
+
   constructor(
     app: App,
     title: string,
     private readonly choices: WorkflowChoice<T>[],
     private readonly choose: (value: T) => void,
+    private readonly onCancel?: () => void,
   ) {
     super(app);
     this.setPlaceholder(title);
@@ -23,7 +28,7 @@ export class WorkflowPicker<T> extends FuzzySuggestModal<WorkflowChoice<T>> {
   }
 
   getItemText(choice: WorkflowChoice<T>): string {
-    return `${choice.title} ${choice.detail}`;
+    return choice.searchText ?? `${choice.title} ${choice.detail}`;
   }
 
   renderSuggestion(match: FuzzyMatch<WorkflowChoice<T>>, el: HTMLElement): void {
@@ -36,6 +41,12 @@ export class WorkflowPicker<T> extends FuzzySuggestModal<WorkflowChoice<T>> {
   }
 
   onChooseItem(choice: WorkflowChoice<T>): void {
+    this.settled = true;
     this.choose(choice.value);
+  }
+
+  onClose(): void {
+    super.onClose();
+    if (!this.settled) this.onCancel?.();
   }
 }
