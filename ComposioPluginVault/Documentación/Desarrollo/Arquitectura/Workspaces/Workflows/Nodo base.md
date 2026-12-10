@@ -51,12 +51,12 @@ La cabecera (`renderNodeHeading` en `ui/card/appearance.ts`) lleva, de arriba ab
 
 En el editor integrado (`editor/scene.ts`) la cabecera es título + detalle + línea de anotación, y la línea de familia solo aparece en Llamada. Unificarla en el editor integrado es una mejora de presentación pendiente.
 
-> [!warning] Prototipo — no implementado
-> La imagen siguiente es una propuesta para compactar la cabecera en una rejilla uniforme (alto fijo, icono, familia, título y detalle alineados, `type` a la derecha). Todavía no está en el código: si convence, se lleva a `appearance.ts`/`scene.ts` y sustituye al esquema actual de esta sección.
+> [!warning] Propuesta — no implementada
+> La imagen siguiente es la propuesta compacta de la cabecera, comparada con la actual a su izquierda: conserva el color de familia y deja solo tres elementos (icono, familia y subfamilia, y nombre del nodo), con espacio a la derecha para futuros elementos. El detalle y el estado no desaparecen: quedan en el cuerpo. Todavía no está en el código: si convence, se lleva a `appearance.ts`/`scene.ts` y sustituye al esquema actual de esta sección.
 
-![[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Imagenes/Nodo base - cabecera prototipo.svg]]
+![[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Imagenes/Nodo base - cabecera propuesta.svg]]
 
-Las cinco familias con la misma estructura: `EVENTO · MANUAL`, `LLAMADA · HERRAMIENTA`, `CONTROL · CONDICIÓN`, `VARIABLE · ASIGNAR` y `SALIDA · DEVOLVER`, cada una con su detalle real (`Entradas · dias`, `github · List repositories`, `elementos · es mayor que · 0`, `dias · Número`, `Salida repositorios · Base`).
+A la derecha, la cabecera propuesta: misma tarjeta `tool` de `Listar repositorios` con el gradiente cyan de Llamada y el punto de familia, pero sin el detalle `github · List repositories` dentro de la cabecera — ese detalle baja al cuerpo, donde ya se muestra como `nodeSummary`.
 
 ## Cuerpo
 
