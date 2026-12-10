@@ -2,11 +2,11 @@ import type { ComposioExecutionResult, ComposioTool } from "../../../../integrat
 import { t } from "../../../../core/i18n";
 import { renderTemplate, resolveCollection, safeHref, summarizeItem } from "../shared/helpers";
 import { executionErrorMessage, isExecutionFailed } from "../shared/types";
-import type { BaseComposioFrame } from "../base/base";
+import type { BaseFrame } from "../base/base";
 import { collectionWindow } from "./window";
 
 export function renderListData(
-  this: BaseComposioFrame,
+  this: BaseFrame,
   tool: ComposioTool,
   result: ComposioExecutionResult,
   at: number,

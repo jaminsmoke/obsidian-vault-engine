@@ -5,9 +5,9 @@ import { isWriteTool } from "../../../../integrations/others/composio/tools/tool
 import { getByPath } from "../shared/helpers";
 import { isExecutionFailed } from "../shared/types";
 import { loadCachedResult } from "../../load-cache";
-import type { BaseComposioFrame } from "../base/base";
+import type { BaseFrame } from "../base/base";
 
-export async function loadList(this: BaseComposioFrame, force: boolean): Promise<void> {
+export async function loadList(this: BaseFrame, force: boolean): Promise<void> {
   if (!this.valueEl) return;
   try {
     await this.loadListInner(force);
@@ -16,7 +16,7 @@ export async function loadList(this: BaseComposioFrame, force: boolean): Promise
   }
 }
 
-export async function loadListInner(this: BaseComposioFrame, force: boolean): Promise<void> {
+export async function loadListInner(this: BaseFrame, force: boolean): Promise<void> {
   if (!this.valueEl) return;
   if (force) this.tablePage = 1;
   const kind =
@@ -70,7 +70,7 @@ export async function loadListInner(this: BaseComposioFrame, force: boolean): Pr
 }
 
 export async function loadPagedCollection(
-  this: BaseComposioFrame,
+  this: BaseFrame,
   tool: ComposioTool,
   baseArgs: Record<string, unknown>,
   ttl: number,
@@ -136,7 +136,7 @@ export async function loadPagedCollection(
   this.renderCollection(tool, firstResult, latestAt, combined, loadedPages);
 }
 
-export async function loadFields(this: BaseComposioFrame, force: boolean): Promise<void> {
+export async function loadFields(this: BaseFrame, force: boolean): Promise<void> {
   if (!this.valueEl) return;
   try {
     await this.loadFieldsInner(force);
@@ -145,7 +145,7 @@ export async function loadFields(this: BaseComposioFrame, force: boolean): Promi
   }
 }
 
-export async function loadFieldsInner(this: BaseComposioFrame, force: boolean): Promise<void> {
+export async function loadFieldsInner(this: BaseFrame, force: boolean): Promise<void> {
   if (!this.valueEl) return;
   const tool = await this.getTool();
   if (isWriteTool(tool)) {

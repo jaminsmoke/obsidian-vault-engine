@@ -1,8 +1,8 @@
 import { t } from "../../../../core/i18n";
-import { BaseComposioFrame } from "../base/base";
+import { BaseFrame } from "../base/base";
 
 /** Bloques de lectura `value` y `fields`. */
-export class ValuesFrame extends BaseComposioFrame {
+export class ValuesFrame extends BaseFrame {
   protected async render(): Promise<void> {
     const { root, header, plain } = this.setupRoot();
 

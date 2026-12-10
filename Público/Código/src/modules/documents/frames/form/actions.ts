@@ -9,11 +9,11 @@ import { actionResultValue } from "../shared/helpers";
 import {
   executionErrorMessage,
   isExecutionFailed,
-  type ComposioButtonConfig,
+  type FrameButtonConfig,
 } from "../shared/types";
-import type { BaseComposioFrame } from "../base/base";
+import type { BaseFrame } from "../base/base";
 
-export function createResultArea(this: BaseComposioFrame, root: HTMLElement): HTMLElement {
+export function createResultArea(this: BaseFrame, root: HTMLElement): HTMLElement {
   const wrap = root.createDiv({ cls: "ve-block-result-wrap" });
   const resultEl = wrap.createEl("pre", { cls: "ve-block-result" });
   resultEl.setText("");
@@ -39,7 +39,7 @@ export function createResultArea(this: BaseComposioFrame, root: HTMLElement): HT
   return resultEl;
 }
 
-export async function renderButton(this: BaseComposioFrame, root: HTMLElement): Promise<void> {
+export async function renderButton(this: BaseFrame, root: HTMLElement): Promise<void> {
   if (this.config.description) {
     root.createDiv({
       text: this.config.description,
@@ -58,7 +58,7 @@ export async function renderButton(this: BaseComposioFrame, root: HTMLElement): 
   }
 }
 
-export async function renderActions(this: BaseComposioFrame, root: HTMLElement): Promise<void> {
+export async function renderActions(this: BaseFrame, root: HTMLElement): Promise<void> {
   const configs = Array.isArray(this.config.buttons) ? this.config.buttons : [];
   if (configs.length === 0) {
     root.createDiv({
@@ -91,9 +91,9 @@ export async function renderActions(this: BaseComposioFrame, root: HTMLElement):
 }
 
 export async function renderAction(
-  this: BaseComposioFrame,
+  this: BaseFrame,
   parent: HTMLElement,
-  config: ComposioButtonConfig,
+  config: FrameButtonConfig,
   resultEl: HTMLElement,
 ): Promise<boolean> {
   let tool: ComposioTool;
@@ -121,9 +121,9 @@ export async function renderAction(
 }
 
 export async function runAction(
-  this: BaseComposioFrame,
+  this: BaseFrame,
   tool: ComposioTool,
-  config: ComposioButtonConfig,
+  config: FrameButtonConfig,
   button: HTMLButtonElement,
   resultEl: HTMLElement,
 ): Promise<void> {
@@ -152,10 +152,10 @@ export async function runAction(
 }
 
 export async function executeAction(
-  this: BaseComposioFrame,
+  this: BaseFrame,
   tool: ComposioTool,
   args: Record<string, unknown>,
-  config: ComposioButtonConfig,
+  config: FrameButtonConfig,
   button: HTMLButtonElement,
   resultEl: HTMLElement,
   scope: string,
@@ -201,7 +201,7 @@ export async function executeAction(
   }
 }
 
-export function insertPayload(this: BaseComposioFrame, payload: string, config: ComposioButtonConfig): void {
+export function insertPayload(this: BaseFrame, payload: string, config: FrameButtonConfig): void {
   const text =
     config.insertFormat === "text" ? payload : "```json\n" + payload + "\n```\n";
   if (config.insert === "end") {

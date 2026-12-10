@@ -1,5 +1,5 @@
 import { t } from "../../../../core/i18n";
-import type { ComposioFormField } from "../shared/types";
+import type { FrameFormField } from "../shared/types";
 
 export class FormFieldError extends Error {
   constructor(readonly key: string, message: string) {
@@ -8,7 +8,7 @@ export class FormFieldError extends Error {
 }
 
 /** Valor de un campo no-checkbox; `undefined` si está vacío y no es obligatorio. */
-export function formFieldValue(raw: string, field: ComposioFormField): unknown {
+export function formFieldValue(raw: string, field: FrameFormField): unknown {
   const value = raw.trim();
   if (!value) {
     if (field.required) {

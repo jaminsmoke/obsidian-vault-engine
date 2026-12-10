@@ -4,19 +4,19 @@ import {
   parseYaml,
 } from "obsidian";
 import { parseFrameConfig } from "../shared/helpers";
-import type { ComposioFrameConfig } from "../shared/types";
+import type { FrameConfig } from "../shared/types";
 import { ValuesFrame } from "../entrypoints/values";
 import { CollectionsFrame } from "../entrypoints/collections";
 import { ActionsFrame } from "../entrypoints/actions";
 import type VaultEnginePlugin from "../../../../main";
 
-export function createComposioFrame(
+export function createFrame(
   el: HTMLElement,
   plugin: VaultEnginePlugin,
   ctx: MarkdownPostProcessorContext,
   source: string,
 ): MarkdownRenderChild {
-  const config = parseFrameConfig<ComposioFrameConfig>(source, parseYaml);
+  const config = parseFrameConfig<FrameConfig>(source, parseYaml);
   if (
     config.type === "button" ||
     config.type === "actions" ||

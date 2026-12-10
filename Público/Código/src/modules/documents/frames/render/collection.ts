@@ -1,8 +1,8 @@
 import type { ComposioExecutionResult, ComposioTool } from "../../../../integrations/others/composio/client";
-import type { BaseComposioFrame } from "../base/base";
+import type { BaseFrame } from "../base/base";
 
 export function renderCollection(
-  this: BaseComposioFrame,
+  this: BaseFrame,
   tool: ComposioTool,
   result: ComposioExecutionResult,
   at: number,

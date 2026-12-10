@@ -2,7 +2,7 @@ import type { ComposioExecutionResult, ComposioTool } from "../../../../integrat
 import { t } from "../../../../core/i18n";
 import { asText, formatScalar, getByPath, renderTemplate, safeHref } from "../shared/helpers";
 import { executionErrorMessage, isExecutionFailed } from "../shared/types";
-import type { BaseComposioFrame } from "../base/base";
+import type { BaseFrame } from "../base/base";
 
 export type FieldProp = {
   path?: string;
@@ -33,7 +33,7 @@ export function fieldDisplay(prop: FieldProp, data: unknown): FieldDisplay {
 }
 
 export function renderFields(
-  this: BaseComposioFrame,
+  this: BaseFrame,
   tool: ComposioTool,
   result: ComposioExecutionResult,
   at: number,

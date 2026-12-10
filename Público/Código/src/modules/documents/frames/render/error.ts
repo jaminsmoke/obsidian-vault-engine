@@ -1,7 +1,7 @@
 import { t } from "../../../../core/i18n";
-import type { BaseComposioFrame } from "../base/base";
+import type { BaseFrame } from "../base/base";
 
-export function renderError(this: BaseComposioFrame, message: string): void {
+export function renderError(this: BaseFrame, message: string): void {
   if (this.valueEl) {
     this.valueEl.empty();
     this.valueEl.addClass("ve-block-error");

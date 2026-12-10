@@ -1,9 +1,9 @@
-import type { ComposioColumn } from "../../../../core/data";
+import type { VeColumn } from "../../../../core/data";
 
-export type { ComposioColumn } from "../../../../core/data";
+export type { VeColumn } from "../../../../core/data";
 export { executionErrorMessage, isExecutionFailed } from "../../../../integrations/others/composio/execution/execution";
 
-export type ComposioDataviewOptionsSource = {
+export type FrameDataviewOptionsSource = {
   query: string;
   labelPath?: string;
   valuePath?: string;
@@ -11,9 +11,9 @@ export type ComposioDataviewOptionsSource = {
   limit?: number;
 };
 
-export type ComposioFormOptionsSource = {
+export type FrameFormOptionsSource = {
   tool?: string;
-  dataview?: ComposioDataviewOptionsSource;
+  dataview?: FrameDataviewOptionsSource;
   account?: string;
   args?: Record<string, unknown>;
   path?: string;
@@ -25,18 +25,18 @@ export type ComposioFormOptionsSource = {
   pageParam?: string;
 };
 
-export type ComposioFormField = {
+export type FrameFormField = {
   key: string;
   label?: string;
   type?: string;
   placeholder?: string;
   default?: unknown;
   options?: unknown[];
-  optionsFrom?: ComposioFormOptionsSource;
+  optionsFrom?: FrameFormOptionsSource;
   required?: boolean;
 };
 
-export type ComposioValueProp = {
+export type FrameValueProp = {
   path?: string;
   label?: string;
   template?: string;
@@ -48,7 +48,7 @@ export type ComposioValueProp = {
   map?: Record<string, string>;
 };
 
-export type ComposioButtonConfig = {
+export type FrameButtonConfig = {
   id?: string;
   idPath?: string;
   tool?: string;
@@ -64,7 +64,7 @@ export type ComposioButtonConfig = {
   insertFormat?: string;
 };
 
-export type ComposioFrameConfig = ComposioButtonConfig & {
+export type FrameConfig = FrameButtonConfig & {
   type?: string;
   plain?: boolean;
   imageWidth?: number;
@@ -90,11 +90,11 @@ export type ComposioFrameConfig = ComposioButtonConfig & {
   map?: Record<string, string>;
   refresh?: string;
   ttl?: number;
-  columns?: ComposioColumn[];
-  fields?: ComposioFormField[];
-  props?: ComposioValueProp[];
+  columns?: VeColumn[];
+  fields?: FrameFormField[];
+  props?: FrameValueProp[];
   submit?: string;
-  buttons?: ComposioButtonConfig[];
+  buttons?: FrameButtonConfig[];
   chartType?: string;
   labelPath?: string;
   valuePath?: string;

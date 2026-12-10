@@ -1,4 +1,4 @@
-import type { ComposioColumn } from "../../../../core/data";
+import type { VeColumn } from "../../../../core/data";
 
 type NamedNode = { id: string; label?: string };
 
@@ -52,7 +52,7 @@ export type PrintNode = NamedNode & {
   format: "auto" | "text" | "json" | "list" | "table";
   item?: string;
   link?: string;
-  columns: ComposioColumn[];
+  columns: VeColumn[];
   sort?: { path: string; direction: "asc" | "desc"; as: "text" | "number" | "date" };
 };
 export type ReturnNode = NamedNode & { type: "return"; name: string; base?: Record<string, string> };

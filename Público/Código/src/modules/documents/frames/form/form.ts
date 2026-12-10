@@ -9,20 +9,20 @@ import { loadCachedResult } from "../../load-cache";
 import {
   executionErrorMessage,
   isExecutionFailed,
-  type ComposioFormField,
+  type FrameFormField,
 } from "../shared/types";
-import type { BaseComposioFrame } from "../base/base";
+import type { BaseFrame } from "../base/base";
 import { runDataviewQuery } from "../../../../integrations/obsidian/dataview";
 import { dataviewFormOptions } from "./options";
 import { FormFieldError, formFieldValue } from "./values";
 
 export type DynamicFormField = {
-  field: ComposioFormField;
+  field: FrameFormField;
   select: HTMLSelectElement;
   status: HTMLElement;
 };
 
-export async function renderForm(this: BaseComposioFrame, root: HTMLElement): Promise<void> {
+export async function renderForm(this: BaseFrame, root: HTMLElement): Promise<void> {
   if (this.config.description) {
     root.createDiv({ text: this.config.description, cls: "ve-block-desc" });
   }
@@ -142,8 +142,8 @@ export async function renderForm(this: BaseComposioFrame, root: HTMLElement): Pr
 }
 
 export function collectForm(
-  this: BaseComposioFrame,
-  fields: ComposioFormField[],
+  this: BaseFrame,
+  fields: FrameFormField[],
   inputs: Record<string, HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
 ): Record<string, unknown> {
   const values: Record<string, unknown> = {};
@@ -162,7 +162,7 @@ export function collectForm(
 }
 
 export function bindDynamicOptions(
-  this: BaseComposioFrame,
+  this: BaseFrame,
   item: DynamicFormField,
   inputs: Record<string, HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
 ): void {
@@ -179,7 +179,7 @@ export function bindDynamicOptions(
 }
 
 export async function formContext(
-  this: BaseComposioFrame,
+  this: BaseFrame,
   inputs: Record<string, HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
 ): Promise<Record<string, unknown>> {
   const fixed = (await this.resolveValue(this.config.args ?? {})) as Record<
@@ -201,7 +201,7 @@ export async function formContext(
 }
 
 export async function loadDynamicOptions(
-  this: BaseComposioFrame,
+  this: BaseFrame,
   item: DynamicFormField,
   inputs: Record<string, HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
   preserve = true,
@@ -318,10 +318,10 @@ export async function loadDynamicOptions(
 }
 
 export async function runForm(
-  this: BaseComposioFrame,
+  this: BaseFrame,
   tool: ComposioTool,
   write: boolean,
-  fields: ComposioFormField[],
+  fields: FrameFormField[],
   inputs: Record<string, HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
   button: HTMLButtonElement,
   resultEl: HTMLElement,

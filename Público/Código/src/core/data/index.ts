@@ -1,4 +1,4 @@
-export type { ComposioColumn } from "./format/column";
+export type { VeColumn } from "./format/column";
 export {
   chartSeries,
   formOptions,

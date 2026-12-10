@@ -1,7 +1,7 @@
 import { describe, expect, mock, test } from "bun:test";
 import type { ComposioExecutionResult, ComposioTool } from "../../../../integrations/others/composio/client";
 import { t } from "../../../../core/i18n";
-import type { BaseComposioFrame } from "../base/base";
+import type { BaseFrame } from "../base/base";
 import { loadValue, loadValueInner } from "./value";
 
 const readTool: ComposioTool = {
@@ -49,7 +49,7 @@ function fakeFrame(tool: ComposioTool = readTool) {
       getCachedBlock,
       setCachedBlock,
     },
-  } as unknown as BaseComposioFrame;
+  } as unknown as BaseFrame;
   return {
     frame,
     valueEl,
@@ -67,7 +67,7 @@ function fakeFrame(tool: ComposioTool = readTool) {
 describe("loadValueInner", () => {
   test("sin valueEl no hace nada", async () => {
     const spies = fakeFrame();
-    const frame = { ...spies.frame, valueEl: null } as unknown as BaseComposioFrame;
+    const frame = { ...spies.frame, valueEl: null } as unknown as BaseFrame;
     await loadValueInner.call(frame, false);
     expect(spies.getTool).not.toHaveBeenCalled();
   });
@@ -109,7 +109,7 @@ describe("loadValueInner", () => {
     const frame = {
       ...spies.frame,
       config: { args: {} },
-    } as unknown as BaseComposioFrame;
+    } as unknown as BaseFrame;
     await loadValueInner.call(frame, false);
     expect(spies.getCachedBlock).toHaveBeenCalledWith("clave", 60);
   });

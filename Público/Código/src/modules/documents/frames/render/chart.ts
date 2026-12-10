@@ -2,7 +2,7 @@ import type { ComposioExecutionResult, ComposioTool } from "../../../../integrat
 import { t } from "../../../../core/i18n";
 import { chartSeries, formatScalar } from "../shared/helpers";
 import { executionErrorMessage, isExecutionFailed } from "../shared/types";
-import type { BaseComposioFrame } from "../base/base";
+import type { BaseFrame } from "../base/base";
 
 export type ChartPointLike = { label: string; value: number };
 
@@ -27,7 +27,7 @@ export function barPercent(value: number, max: number): number {
 }
 
 export function renderChartData(
-  this: BaseComposioFrame,
+  this: BaseFrame,
   tool: ComposioTool,
   result: ComposioExecutionResult,
   at: number,

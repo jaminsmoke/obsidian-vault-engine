@@ -15,7 +15,7 @@ import type {
   ComposioTool,
   ComposioToolkitStatus,
 } from "./integrations/others/composio/client";
-import { createComposioFrame } from "./modules/documents/frames/base/factory";
+import { createFrame } from "./modules/documents/frames/base/factory";
 import { setLanguageProvider, t } from "./core/i18n";
 import { createInlineEditorExtension } from "./modules/documents/frames/inline-editor";
 import { OnboardingModal } from "./ui/onboarding";
@@ -161,7 +161,7 @@ export default class VaultEnginePlugin extends Plugin {
     this.addSettingTab(new VaultEngineSettingTab(this.app, this));
 
     this.registerMarkdownCodeBlockProcessor("composio", (source, el, ctx) => {
-      const child = createComposioFrame(el, this, ctx, source);
+      const child = createFrame(el, this, ctx, source);
       ctx.addChild(child);
     });
     // Legado `composio-workflow` + nuevo `ve-workflow`.

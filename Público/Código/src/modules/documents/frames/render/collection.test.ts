@@ -1,12 +1,12 @@
 import { describe, expect, mock, test } from "bun:test";
 import type { ComposioExecutionResult, ComposioTool } from "../../../../integrations/others/composio/client";
-import type { BaseComposioFrame } from "../base/base";
+import type { BaseFrame } from "../base/base";
 import { renderCollection } from "./collection";
 
 const tool = { slug: "GMAIL_GET" } as ComposioTool;
 const result: ComposioExecutionResult = { data: [] };
 
-function fakeFrame(type: BaseComposioFrame["config"]["type"]) {
+function fakeFrame(type: BaseFrame["config"]["type"]) {
   const renderTableData = mock(() => {});
   const renderChartData = mock(() => {});
   const renderTimelineData = mock(() => {});
@@ -17,7 +17,7 @@ function fakeFrame(type: BaseComposioFrame["config"]["type"]) {
     renderChartData,
     renderTimelineData,
     renderListData,
-  } as unknown as BaseComposioFrame;
+  } as unknown as BaseFrame;
   return { frame, renderTableData, renderChartData, renderTimelineData, renderListData };
 }
 

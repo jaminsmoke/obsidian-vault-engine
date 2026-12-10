@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import type { ComposioColumn } from "./column";
+import type { VeColumn } from "./column";
 import { appendDataTable } from "./table";
 
 type FakeElement = {
@@ -45,7 +45,7 @@ function first(element: FakeElement): FakeElement {
   return child;
 }
 
-const columns: ComposioColumn[] = [
+const columns: VeColumn[] = [
   { label: "Nombre", path: "name" },
   { path: "age", format: "number" },
   { label: "Abrir", path: "name", link: true },

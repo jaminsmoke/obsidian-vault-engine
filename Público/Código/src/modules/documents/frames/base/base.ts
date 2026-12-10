@@ -6,7 +6,7 @@ import {
 import type { ComposioTool } from "../../../../integrations/others/composio/client";
 import { t } from "../../../../core/i18n";
 import { parseFrameConfig } from "../shared/helpers";
-import type { ComposioFrameConfig } from "../shared/types";
+import type { FrameConfig } from "../shared/types";
 import { isTrustedNotePath } from "../../../../core/security/policy/safe-mode";
 import type VaultEnginePlugin from "../../../../main";
 import {
@@ -56,10 +56,10 @@ export type BlockInternals = {
 };
 
 /** Lógica compartida por todas las familias de bloques; cada familia implementa `render`. */
-export abstract class BaseComposioFrame extends MarkdownRenderChild {
+export abstract class BaseFrame extends MarkdownRenderChild {
   protected plugin: VaultEnginePlugin;
   protected ctx: MarkdownPostProcessorContext;
-  protected config: ComposioFrameConfig;
+  protected config: FrameConfig;
   protected valueEl: HTMLElement | null = null;
   protected statusEl: HTMLElement | null = null;
   protected dynamicOptionsRequest = 0;
@@ -74,7 +74,7 @@ export abstract class BaseComposioFrame extends MarkdownRenderChild {
     super(containerEl);
     this.plugin = plugin;
     this.ctx = ctx;
-    this.config = parseFrameConfig<ComposioFrameConfig>(source, parseYaml);
+    this.config = parseFrameConfig<FrameConfig>(source, parseYaml);
   }
 
   onload(): void {

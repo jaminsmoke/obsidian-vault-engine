@@ -1,7 +1,7 @@
 import { describe, expect, mock, test } from "bun:test";
 import type { ComposioExecutionResult, ComposioTool } from "../../../../integrations/others/composio/client";
 import { t } from "../../../../core/i18n";
-import type { BaseComposioFrame } from "../base/base";
+import type { BaseFrame } from "../base/base";
 import {
   loadFieldsInner,
   loadList,
@@ -23,7 +23,7 @@ const writeTool: ComposioTool = {
 };
 const result = (data: unknown): ComposioExecutionResult => ({ data });
 
-function configOf(frame: BaseComposioFrame, extra: Record<string, unknown>) {
+function configOf(frame: BaseFrame, extra: Record<string, unknown>) {
   const current = (frame as unknown as { config: Record<string, unknown> }).config;
   return { config: { ...current, ...extra } };
 }
@@ -65,7 +65,7 @@ function fakeFrame(tool: ComposioTool = readTool, type = "list") {
       getCachedBlock,
       setCachedBlock,
     },
-  } as unknown as BaseComposioFrame;
+  } as unknown as BaseFrame;
   return {
     frame,
     valueEl,
@@ -86,7 +86,7 @@ function fakeFrame(tool: ComposioTool = readTool, type = "list") {
 describe("loadListInner", () => {
   test("sin valueEl no hace nada", async () => {
     const spies = fakeFrame();
-    const frame = { ...spies.frame, valueEl: null } as unknown as BaseComposioFrame;
+    const frame = { ...spies.frame, valueEl: null } as unknown as BaseFrame;
     await loadListInner.call(frame, false);
     expect(spies.getTool).not.toHaveBeenCalled();
   });
@@ -140,7 +140,7 @@ describe("loadListInner", () => {
     const frame = {
       ...spies.frame,
       ...configOf(spies.frame, { pages: 2 }),
-    } as unknown as BaseComposioFrame;
+    } as unknown as BaseFrame;
     await loadListInner.call(frame, false);
     expect(spies.paged).toHaveBeenCalledWith(readTool, { per_page: 1 }, 30, false);
     expect(spies.execute).not.toHaveBeenCalled();
@@ -158,7 +158,7 @@ describe("loadPagedCollection", () => {
     const frame = {
       ...spies.frame,
       ...configOf(spies.frame, { pages: 5, pageParam: "page" }),
-    } as unknown as BaseComposioFrame;
+    } as unknown as BaseFrame;
     await loadPagedCollection.call(frame, readTool, { per_page: 1 }, 30, false);
     expect(spies.execute).toHaveBeenCalledTimes(3);
     expect(spies.renderCollection).toHaveBeenCalledWith(
@@ -176,7 +176,7 @@ describe("loadPagedCollection", () => {
     const frame = {
       ...spies.frame,
       ...configOf(spies.frame, { pages: 4 }),
-    } as unknown as BaseComposioFrame;
+    } as unknown as BaseFrame;
     await loadPagedCollection.call(frame, readTool, { per_page: 2 }, 30, false);
     expect(spies.execute).toHaveBeenCalledTimes(1);
   });
@@ -188,7 +188,7 @@ describe("loadPagedCollection", () => {
     const frame = {
       ...spies.frame,
       ...configOf(spies.frame, { pages: 2 }),
-    } as unknown as BaseComposioFrame;
+    } as unknown as BaseFrame;
     await loadPagedCollection.call(frame, readTool, { per_page: 1 }, 30, false);
     expect(spies.execute).not.toHaveBeenCalled();
     expect(spies.renderCollection).toHaveBeenCalledWith(
@@ -207,7 +207,7 @@ describe("loadPagedCollection", () => {
     const frame = {
       ...spies.frame,
       ...configOf(spies.frame, { pages: 2 }),
-    } as unknown as BaseComposioFrame;
+    } as unknown as BaseFrame;
     await loadPagedCollection.call(frame, readTool, {}, 30, false);
     expect(spies.renderCollection).toHaveBeenCalledWith(readTool, failed, expect.any(Number));
   });
@@ -218,7 +218,7 @@ describe("loadPagedCollection", () => {
     const frame = {
       ...spies.frame,
       ...configOf(spies.frame, { pages: 2 }),
-    } as unknown as BaseComposioFrame;
+    } as unknown as BaseFrame;
     let failure: unknown = null;
     try {
       await loadPagedCollection.call(frame, readTool, {}, 30, false);
@@ -235,7 +235,7 @@ describe("loadPagedCollection", () => {
     const frame = {
       ...spies.frame,
       ...configOf(spies.frame, { pages: 1 }),
-    } as unknown as BaseComposioFrame;
+    } as unknown as BaseFrame;
     await loadPagedCollection.call(frame, readTool, {}, 30, false);
     expect(spies.renderCollection).toHaveBeenCalledWith(
       readTool,

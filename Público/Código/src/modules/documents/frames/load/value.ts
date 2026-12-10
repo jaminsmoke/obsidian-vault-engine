@@ -2,9 +2,9 @@ import { errorMessage } from "../../../../core/runtime/errors";
 import { t } from "../../../../core/i18n";
 import { isWriteTool } from "../../../../integrations/others/composio/tools/tool-kind";
 import { loadCachedResult } from "../../load-cache";
-import type { BaseComposioFrame } from "../base/base";
+import type { BaseFrame } from "../base/base";
 
-export async function loadValue(this: BaseComposioFrame, force: boolean): Promise<void> {
+export async function loadValue(this: BaseFrame, force: boolean): Promise<void> {
   if (!this.valueEl) return;
   try {
     await this.loadValueInner(force);
@@ -13,7 +13,7 @@ export async function loadValue(this: BaseComposioFrame, force: boolean): Promis
   }
 }
 
-export async function loadValueInner(this: BaseComposioFrame, force: boolean): Promise<void> {
+export async function loadValueInner(this: BaseFrame, force: boolean): Promise<void> {
   if (!this.valueEl) return;
   const tool = await this.getTool();
   if (isWriteTool(tool)) {

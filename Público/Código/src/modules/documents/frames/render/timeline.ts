@@ -9,11 +9,11 @@ import {
   summarizeItem,
 } from "../shared/helpers";
 import { executionErrorMessage, isExecutionFailed } from "../shared/types";
-import type { BaseComposioFrame } from "../base/base";
+import type { BaseFrame } from "../base/base";
 import { collectionWindow } from "./window";
 
 export function renderTimelineData(
-  this: BaseComposioFrame,
+  this: BaseFrame,
   tool: ComposioTool,
   result: ComposioExecutionResult,
   at: number,

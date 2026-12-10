@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.21
+
+- **Tipos de frames sin marca Composio (P144).** `VeColumn` / `Frame*` / `BaseFrame` sustituyen los tipos `Composio*` de documentos y datos (el client API sigue siendo Composio).
+
 ## 0.8.20
 
 - **Notices sin prefijo Composio (P143).** Los avisos de producto dejan el tono «Composio: …»; la clave pasa a `common.pluginNotice`. Queda Composio solo en textos de Connect / API.

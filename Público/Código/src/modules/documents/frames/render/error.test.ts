@@ -1,6 +1,6 @@
 import { describe, expect, mock, test } from "bun:test";
 import { t, withLocale } from "../../../../core/i18n";
-import type { BaseComposioFrame } from "../base/base";
+import type { BaseFrame } from "../base/base";
 import { renderError } from "./error";
 
 function fakeFrame(value = true, status = true) {
@@ -13,7 +13,7 @@ function fakeFrame(value = true, status = true) {
   const frame = {
     valueEl: value ? element : null,
     statusEl: status ? statusEl : null,
-  } as unknown as BaseComposioFrame;
+  } as unknown as BaseFrame;
   return { frame, element, statusEl };
 }
 

@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import { t } from "../../../../core/i18n";
-import type { ComposioFormField } from "../shared/types";
+import type { FrameFormField } from "../shared/types";
 import { formFieldValue } from "./values";
 
-const field = (extra: Partial<ComposioFormField> = {}): ComposioFormField => ({
+const field = (extra: Partial<FrameFormField> = {}): FrameFormField => ({
   key: "campo",
   ...extra,
 });

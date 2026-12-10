@@ -1,8 +1,8 @@
 import { MarkdownView, TFile } from "obsidian";
 import { asText, isRecord } from "../shared/helpers";
-import type { BaseComposioFrame } from "./base";
+import type { BaseFrame } from "./base";
 
-export async function resolveValue(this: BaseComposioFrame, value: unknown): Promise<unknown> {
+export async function resolveValue(this: BaseFrame, value: unknown): Promise<unknown> {
   if (typeof value === "string") return this.resolveVariables(value);
   if (Array.isArray(value)) {
     return Promise.all(value.map((item) => this.resolveValue(item)));
@@ -18,7 +18,7 @@ export async function resolveValue(this: BaseComposioFrame, value: unknown): Pro
 }
 
 export async function resolveValueWithContext(
-  this: BaseComposioFrame,
+  this: BaseFrame,
   value: unknown,
   context: Record<string, unknown>,
 ): Promise<unknown> {
@@ -37,7 +37,7 @@ export async function resolveValueWithContext(
 }
 
 export async function resolveVariablesWithContext(
-  this: BaseComposioFrame,
+  this: BaseFrame,
   text: string,
   context: Record<string, unknown>,
 ): Promise<string> {
@@ -50,7 +50,7 @@ export async function resolveVariablesWithContext(
   return this.resolveVariables(withContext);
 }
 
-export async function resolveVariables(this: BaseComposioFrame, text: string): Promise<string> {
+export async function resolveVariables(this: BaseFrame, text: string): Promise<string> {
   const file = this.plugin.app.vault.getAbstractFileByPath(this.ctx.sourcePath);
   const tfile = file instanceof TFile ? file : null;
   const content = tfile ? await this.plugin.app.vault.cachedRead(tfile) : "";

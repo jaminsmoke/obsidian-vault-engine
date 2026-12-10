@@ -1,11 +1,11 @@
-import type { ComposioColumn } from "./column";
+import type { VeColumn } from "./column";
 import { formatScalar } from "./format";
 import { getByPath, renderTemplate, safeHref } from "../paths/path";
 
 export function appendDataTable(
   root: HTMLElement,
   rows: unknown[],
-  columns: ComposioColumn[],
+  columns: VeColumn[],
   linkTemplate?: string,
   longValueLabel?: string,
 ): void {

@@ -1,5 +1,5 @@
 import { isRecord } from "../../../../core/data/guards";
-import type { ComposioColumn } from "../../../../core/data";
+import type { VeColumn } from "../../../../core/data";
 import { t } from "../../../../core/i18n";
 import { MAX_WORKFLOW_ITEMS, DEFAULT_DATAVIEW_LIMIT } from "../../../../core/runtime/time/limits";
 import type { WorkflowNode } from "./types";
@@ -172,7 +172,7 @@ export function parseWorkflowNode(data: unknown): WorkflowNode {
     case "print": {
       const format = option(data.format ?? "auto", formats);
       if (!format) throw new Error(t("wfe.printFormat", { id }));
-      const columns: ComposioColumn[] = [];
+      const columns: VeColumn[] = [];
       if (data.columns !== undefined && !Array.isArray(data.columns)) {
         throw new Error(t("wfe.columnsList", { id }));
       }

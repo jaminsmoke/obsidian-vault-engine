@@ -1,5 +1,5 @@
 /** Columna de proyección tabular (frames `table` y nodo `print`). */
-export type ComposioColumn = {
+export type VeColumn = {
   label?: string;
   path: string;
   format?: string;

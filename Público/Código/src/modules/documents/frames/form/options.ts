@@ -1,6 +1,6 @@
 import { asText, getByPath } from "../shared/helpers";
 import type { FormOption } from "../shared/helpers";
-import type { ComposioDataviewOptionsSource } from "../shared/types";
+import type { FrameDataviewOptionsSource } from "../shared/types";
 
 const defaultValuePaths = ["value", "File", "path"] as const;
 
@@ -16,7 +16,7 @@ function pick(row: Record<string, unknown>, path?: string): unknown {
 /** Convierte filas de Dataview en opciones de un `select`, sin duplicados. */
 export function dataviewFormOptions(
   rows: ReadonlyArray<Record<string, unknown>>,
-  source: ComposioDataviewOptionsSource,
+  source: FrameDataviewOptionsSource,
 ): FormOption[] {
   const seen = new Set<string>();
   const options: FormOption[] = [];

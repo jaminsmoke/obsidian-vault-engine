@@ -4,7 +4,7 @@ import { clamp } from "../../../../core/runtime/time/limits";
 import { resolveCollection } from "../shared/helpers";
 import { appendDataTable } from "../shared/table";
 import { executionErrorMessage, isExecutionFailed } from "../shared/types";
-import type { BaseComposioFrame } from "../base/base";
+import type { BaseFrame } from "../base/base";
 import { collectionWindow } from "./window";
 
 export type TableConfig = { pages?: number; pageSize?: number };
@@ -28,7 +28,7 @@ export function tableWindow<T>(
 }
 
 export function renderTableData(
-  this: BaseComposioFrame,
+  this: BaseFrame,
   tool: ComposioTool,
   result: ComposioExecutionResult,
   at: number,
