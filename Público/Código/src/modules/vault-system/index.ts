@@ -50,3 +50,12 @@ export type { ScaffoldFile, ScaffoldPlan, ScaffoldProjectOptions } from "./scaff
 export { scaffoldEmptyProjectVault } from "./scaffold";
 
 export { discoverProjectVaultFromAppAsync } from "./host/obsidian";
+export { applyProjectVaultHygiene } from "./host/hygiene";
+export {
+  PROJECT_VAULT_IGNORE_FILTERS,
+  SHOW_UNSUPPORTED_FILES_CONFIG_KEY,
+  isBuildNoisePath,
+  mergeIgnoreFilters,
+  needsShowUnsupportedFiles,
+  pruneIgnoredUnresolvedLinks,
+} from "./hygiene";

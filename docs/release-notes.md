@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.7.46
+
+- **Explorador del Project Vault (P122 + higiene).** Al detectar Project Vault se activa «Detect all file extensions» (`showUnsupportedFiles`) para listar `.ts`, `.css` y el resto de archivos en Código y demás subbóvedas. También se aseguran filtros de ruido (`node_modules`, `.git`, …) y se limpian unresolved de esos orígenes para que un repo abierto como bóveda no se llene de enlaces rotos de dependencias.
+
 ## 0.7.45
 
 - **Vault System (P121).** El plugin reconoce un **Project Vault** en la raíz Obsidian (`project-vault.json` + subbóvedas tipadas). Primera separación `Público/` / `Privado/`; en cada lado Documental · Código · Lógica (carpetas + `vault.json`, no bóvedas Obsidian anidadas). La visibilidad del lado público sigue a git: sin repo solo Privado; con git local aparecen las públicas; con remoto se marcan como públicas en la nube. Contención y permiso del Logical privado → público (deny por defecto). Este repositorio migra a ese layout: código en `Público/Código/src/`, docs de vault en `Público/Documental/`, workspaces en `Público/Lógica/Workspaces/`; artefactos de release y `docs/` públicos siguen en la raíz.

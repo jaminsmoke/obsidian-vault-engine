@@ -75,6 +75,7 @@ import { FRAME_COMMANDS } from "./modules/documents/insertion/frame-commands";
 import { removeEditingToolbarMenu, syncEditingToolbar } from "./integrations/editing-toolbar";
 import { promptCustomEvent } from "./modules/workspaces/workflows/ui/custom-event";
 import {
+  applyProjectVaultHygiene,
   discoverProjectVaultFromAppAsync,
   type ProjectVaultSnapshot,
 } from "./modules/vault-system";
@@ -172,6 +173,13 @@ export default class ComposioToolsPlugin extends Plugin {
 
     void discoverProjectVaultFromAppAsync(this.app).then((snapshot) => {
       this.projectVault = snapshot;
+      if (!snapshot) return;
+      applyProjectVaultHygiene(this.app);
+      this.registerEvent(
+        this.app.metadataCache.on("resolved", () => {
+          if (this.projectVault) applyProjectVaultHygiene(this.app, { syncFilters: false });
+        }),
+      );
     });
 
     this.registerEditorExtension(createInlineEditorExtension(this));
