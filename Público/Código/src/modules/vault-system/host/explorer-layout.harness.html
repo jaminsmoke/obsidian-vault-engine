@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>P148 Explorer layout harness</title>
+    <title>P149 Explorer siblings harness</title>
     <style>
       :root {
         --radius-s: 4px;
@@ -111,93 +111,100 @@
                 <button type="button" class="ve-nav-vault-control" aria-label="Control">⚙</button>
               </span>
             </div>
-            <div class="tree-item-children nav-folder-children" id="project-bucket">
-              <div class="tree-item nav-folder ve-project-vault-member" data-row="zone-private">
-                <div
-                  class="tree-item-self nav-folder-title"
-                  data-path="Privado"
-                  data-ve-vault-role="zone"
+            <div class="tree-item-children nav-folder-children" id="project-bucket"></div>
+          </div>
+          <div class="tree-item nav-folder ve-project-vault-member" data-row="zone-private">
+            <div
+              class="tree-item-self nav-folder-title"
+              data-path="Privado"
+              data-ve-vault-role="zone"
+            >
+              <div class="tree-item-icon collapse-icon"></div>
+              <div class="tree-item-inner nav-folder-title-content">Privado</div>
+              <span class="ve-nav-vault-trailing">
+                <span class="nav-file-tag ve-nav-vault-tag ve-nav-vault-role">ZONA LOCAL</span>
+                <span class="nav-file-tag ve-nav-vault-tag ve-nav-track-tag" data-track="git"
+                  >GIT LOCAL</span
                 >
-                  <div class="tree-item-icon collapse-icon"></div>
-                  <div class="tree-item-inner nav-folder-title-content">Privado</div>
-                  <span class="ve-nav-vault-trailing">
-                    <span class="nav-file-tag ve-nav-vault-tag ve-nav-vault-role">ZONA LOCAL</span>
-                    <span class="nav-file-tag ve-nav-vault-tag ve-nav-track-tag" data-track="git"
-                      >GIT LOCAL</span
-                    >
-                    <button type="button" class="ve-nav-vault-control" aria-label="Control">⚙</button>
-                  </span>
-                </div>
-              </div>
-              <div class="tree-item nav-folder ve-project-vault-member" data-row="zone-public">
-                <div
-                  class="tree-item-self nav-folder-title"
-                  data-path="Público"
-                  data-ve-vault-role="zone"
+                <button type="button" class="ve-nav-vault-control" aria-label="Control">⚙</button>
+              </span>
+            </div>
+          </div>
+          <div class="tree-item nav-folder ve-project-vault-member" data-row="zone-public">
+            <div
+              class="tree-item-self nav-folder-title"
+              data-path="Público"
+              data-ve-vault-role="zone"
+            >
+              <div class="tree-item-icon collapse-icon"></div>
+              <div class="tree-item-inner nav-folder-title-content">Público</div>
+              <span class="ve-nav-vault-trailing">
+                <span class="nav-file-tag ve-nav-vault-tag ve-nav-vault-role">ZONA REMOTO</span>
+                <span class="nav-file-tag ve-nav-vault-tag ve-nav-track-tag" data-track="remote"
+                  >REMOTO</span
                 >
-                  <div class="tree-item-icon collapse-icon"></div>
-                  <div class="tree-item-inner nav-folder-title-content">Público</div>
-                  <span class="ve-nav-vault-trailing">
-                    <span class="nav-file-tag ve-nav-vault-tag ve-nav-vault-role">ZONA REMOTO</span>
-                    <span class="nav-file-tag ve-nav-vault-tag ve-nav-track-tag" data-track="remote"
-                      >REMOTO</span
-                    >
-                    <button type="button" class="ve-nav-vault-control" aria-label="Control">⚙</button>
-                  </span>
-                </div>
-              </div>
-              <div class="tree-item nav-folder ve-project-vault-member" data-row="codigo">
-                <div
-                  class="tree-item-self nav-folder-title"
-                  data-path="Público/Código"
-                  data-ve-vault-role="subvault"
+                <button type="button" class="ve-nav-vault-control" aria-label="Control">⚙</button>
+              </span>
+            </div>
+          </div>
+          <div class="tree-item nav-folder ve-project-vault-member" data-row="codigo">
+            <div
+              class="tree-item-self nav-folder-title"
+              data-path="Público/Código"
+              data-ve-vault-role="subvault"
+            >
+              <div class="tree-item-icon collapse-icon"></div>
+              <div class="tree-item-inner nav-folder-title-content">Código</div>
+              <span class="ve-nav-vault-trailing">
+                <span class="nav-file-tag ve-nav-vault-tag ve-nav-vault-role">CÓDIGO</span>
+                <span class="nav-file-tag ve-nav-vault-tag ve-nav-track-tag" data-track="git"
+                  >GIT LOCAL</span
                 >
-                  <div class="tree-item-icon collapse-icon"></div>
-                  <div class="tree-item-inner nav-folder-title-content">Código</div>
-                  <span class="ve-nav-vault-trailing">
-                    <span class="nav-file-tag ve-nav-vault-tag ve-nav-vault-role">CÓDIGO</span>
-                    <span class="nav-file-tag ve-nav-vault-tag ve-nav-track-tag" data-track="git"
-                      >GIT LOCAL</span
-                    >
-                    <button type="button" class="ve-nav-vault-control" aria-label="Control">⚙</button>
-                  </span>
-                </div>
-              </div>
-              <div class="tree-item nav-file ve-project-vault-member" data-row="readme">
-                <div class="tree-item-self nav-file-title">
-                  <div class="tree-item-inner nav-file-title-content">README</div>
-                </div>
-              </div>
+                <button type="button" class="ve-nav-vault-control" aria-label="Control">⚙</button>
+              </span>
+            </div>
+          </div>
+          <div class="tree-item nav-file ve-project-vault-member" data-row="readme">
+            <div class="tree-item-self nav-file-title">
+              <div class="tree-item-inner nav-file-title-content">README</div>
             </div>
           </div>
         </div>
       </div>
       <div class="panel">
-        <h1>Harness P148</h1>
-        <p>Clic en el título del Project (no en chips/gear) para colapsar/expandir.</p>
+        <h1>Harness P149</h1>
+        <p>
+          Miembros son <strong>hermanos</strong> del root (sin reparent). Clic en el título del
+          Project para colapsar/expandir.
+        </p>
         <pre class="status" id="status">listo</pre>
       </div>
     </div>
     <script>
       const root = document.getElementById("project-root");
       const title = document.getElementById("project-title");
+      const rootChildren = document.getElementById("root-children");
       const bucket = document.getElementById("project-bucket");
       const status = document.getElementById("status");
 
       function report() {
         const collapsed = root.classList.contains("is-collapsed");
-        const members = [...bucket.querySelectorAll("[data-row]")].map((el) => el.getAttribute("data-row"));
-        const trailings = [...document.querySelectorAll(".nav-folder-title > .ve-nav-vault-trailing")].length;
-        const loose = [...document.querySelectorAll(".nav-folder-title > .ve-nav-vault-tag")].length;
-        const style = getComputedStyle(bucket);
+        const members = [...rootChildren.querySelectorAll(":scope > .ve-project-vault-member")];
+        const nested = bucket.children.length;
+        const visible = members.filter((el) => getComputedStyle(el).display !== "none");
         status.textContent = JSON.stringify(
           {
             collapsed,
-            bucketDisplay: style.display,
-            membersVisible: !collapsed,
-            members,
-            trailingClusters: trailings,
-            looseTagsOnTitle: loose,
+            rootVisible: getComputedStyle(root).display !== "none",
+            siblingMembers: members.map((el) => el.getAttribute("data-row")),
+            visibleMembers: visible.map((el) => el.getAttribute("data-row")),
+            nestedInBucket: nested,
+            trailingClusters: document.querySelectorAll(
+              ".nav-folder-title > .ve-nav-vault-trailing",
+            ).length,
+            looseTagsOnTitle: document.querySelectorAll(
+              ".nav-folder-title > .ve-nav-vault-tag",
+            ).length,
           },
           null,
           2,
@@ -213,7 +220,10 @@
       for (const btn of document.querySelectorAll(".ve-nav-vault-control")) {
         btn.addEventListener("click", (event) => {
           event.stopPropagation();
-          status.textContent = "control-click:" + (btn.closest("[data-path],#project-title")?.id || btn.closest("[data-path]")?.getAttribute("data-path"));
+          status.textContent =
+            "control-click:" +
+            (btn.closest("#project-title")?.id ||
+              btn.closest("[data-path]")?.getAttribute("data-path"));
         });
       }
 

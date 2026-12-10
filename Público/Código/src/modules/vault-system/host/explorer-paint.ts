@@ -17,24 +17,31 @@ import {
   rootItemContainer,
   titleHasVaultChrome,
 } from "./explorer-dom";
+import { ROOT_CLASS } from "./explorer-dom";
 import {
   clearMemberMarks,
   ensureSyntheticRoot,
+  markProjectMembers,
   reapplyProjectCollapsed,
   teardownSyntheticRoot,
-  wrapProjectMembers,
 } from "./explorer-synthetic-root";
+
+function isIgnorablePaintNode(node: Node): boolean {
+  if (isOwnPaintNode(node)) return true;
+  if (!(node instanceof Element)) return false;
+  return node.classList.contains(ROOT_CLASS);
+}
 
 /** Solo repintar si hay cambios estructurales reales del file explorer. */
 export function mutationNeedsRepaint(records: MutationRecord[]): boolean {
   for (const record of records) {
     if (record.type !== "childList") continue;
     for (const node of Array.from(record.addedNodes)) {
-      if (isOwnPaintNode(node)) continue;
+      if (isIgnorablePaintNode(node)) continue;
       if (node instanceof Element) return true;
     }
     for (const node of Array.from(record.removedNodes)) {
-      if (isOwnPaintNode(node)) continue;
+      if (isIgnorablePaintNode(node)) continue;
       if (node instanceof Element) return true;
     }
   }
@@ -68,7 +75,7 @@ export function paintExplorer(composio: VaultEnginePlugin): void {
       if (rootChildren.firstElementChild !== synthetic) {
         rootChildren.insertBefore(synthetic, rootChildren.firstChild);
       }
-      wrapProjectMembers(rootChildren, synthetic);
+      markProjectMembers(rootChildren, synthetic);
       reapplyProjectCollapsed(synthetic);
 
       const syntheticTitle = synthetic.querySelector(":scope > .nav-folder-title");

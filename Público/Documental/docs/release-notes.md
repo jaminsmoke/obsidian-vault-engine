@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.26
+
+- **Project root sin reparent (P149).** Las carpetas del primer nivel ya no se meten bajo el root sintético; el colapso oculta hermanos y el Project deja de desaparecer al expandir/colapsar.
+
 ## 0.8.25
 
 - **Layout estable del árbol Project Vault (P148).** Rol, track y engranaje viven en un cluster trailing; el colapso del root sintético deja de dejar chips flotando.

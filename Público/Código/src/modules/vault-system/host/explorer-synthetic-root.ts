@@ -29,7 +29,7 @@ export function setProjectCollapsed(folder: HTMLElement, collapsed: boolean): vo
   if (icon && isHtmlElement(icon)) icon.classList.toggle("is-collapsed", collapsed);
 }
 
-/** Reaplica el estado de colapso tras wrap/reparent. */
+/** Reaplica el estado de colapso tras paint. */
 export function reapplyProjectCollapsed(folder: HTMLElement): void {
   setProjectCollapsed(folder, projectCollapsed);
 }
@@ -53,7 +53,10 @@ function bindProjectToggle(folder: HTMLElement, title: HTMLElement): void {
   });
 }
 
-/** Devuelve las zonas al contenedor raíz y elimina el Project Vault sintético. */
+/**
+ * Saca cualquier hijo que quedara anidado en el bucket (layout antiguo con reparent)
+ * y elimina el Project Vault sintético.
+ */
 export function teardownSyntheticRoot(rootChildren: HTMLElement): void {
   const orphanRoot = rootChildren.querySelector(`:scope > .${ROOT_CLASS}`);
   if (!orphanRoot || !isHtmlElement(orphanRoot)) return;
@@ -66,7 +69,7 @@ export function teardownSyntheticRoot(rootChildren: HTMLElement): void {
   orphanRoot.remove();
 }
 
-/** Root sintético del Project Vault. */
+/** Root sintético del Project Vault (cabecera; no aloja hijos de Obsidian). */
 export function ensureSyntheticRoot(
   rootChildren: HTMLElement,
   snapshot: ProjectVaultSnapshot,
@@ -96,6 +99,7 @@ export function ensureSyntheticRoot(
     cls: "tree-item-inner nav-folder-title-content",
     text: snapshot.protocol.title,
   });
+  // Bucket vacío a propósito: los miembros reales son hermanos, no hijos.
   folder.createDiv({ cls: "tree-item-children nav-folder-children" });
   bindProjectToggle(folder, title);
 
@@ -104,27 +108,32 @@ export function ensureSyntheticRoot(
   return folder;
 }
 
-/** Encapsula el primer nivel bajo el Project Vault (idempotente). */
-export function wrapProjectMembers(
+/**
+ * Marca el primer nivel como miembros del Project Vault **sin reparentar**.
+ * Migración: si aún hay ítems dentro del bucket (versiones ≤0.8.25), los saca.
+ */
+export function markProjectMembers(
   rootChildren: HTMLElement,
   synthetic: HTMLElement,
 ): void {
   const bucket = synthetic.querySelector(":scope > .nav-folder-children");
-  if (!bucket || !isHtmlElement(bucket)) return;
+  if (bucket && isHtmlElement(bucket)) {
+    for (const child of Array.from(bucket.children)) {
+      if (!isHtmlElement(child) || !isExplorerTreeItem(child)) continue;
+      rootChildren.insertBefore(child, synthetic.nextSibling);
+    }
+  }
 
   for (const child of Array.from(rootChildren.children)) {
     if (!isHtmlElement(child) || child === synthetic) continue;
     if (!isExplorerTreeItem(child)) continue;
     if (child.classList.contains(ROOT_CLASS)) continue;
     child.classList.add(MEMBER_CLASS);
-    if (child.parentElement !== bucket) bucket.appendChild(child);
-  }
-
-  for (const child of Array.from(bucket.children)) {
-    if (!isHtmlElement(child) || !isExplorerTreeItem(child)) continue;
-    child.classList.add(MEMBER_CLASS);
   }
 }
+
+/** @deprecated Alias: el layout nuevo ya no reparenta; solo marca. */
+export const wrapProjectMembers = markProjectMembers;
 
 export function clearMemberMarks(rootChildren: HTMLElement): void {
   for (const member of Array.from(rootChildren.querySelectorAll(`.${MEMBER_CLASS}`))) {

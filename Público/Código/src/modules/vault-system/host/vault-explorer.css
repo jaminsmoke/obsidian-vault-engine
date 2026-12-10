@@ -65,13 +65,16 @@
   color: var(--text-normal);
 }
 
-.nav-folder.ve-project-vault-root.is-collapsed > .nav-folder-children,
-.nav-folder.ve-project-vault-root.is-collapsed > .tree-item-children {
-  display: none;
+/*
+ * Miembros = hermanos del root sintético (sin reparent).
+ * Colapsar oculta esos hermanos; el root permanece visible.
+ */
+.ve-project-vault-root.is-collapsed ~ .ve-project-vault-member {
+  display: none !important;
 }
 
-.nav-folder.ve-project-vault-root > .nav-folder-children > .ve-project-vault-member > .nav-folder-title,
-.nav-folder.ve-project-vault-root > .nav-folder-children > .ve-project-vault-member > .nav-file-title {
+.ve-project-vault-root ~ .ve-project-vault-member > .nav-folder-title,
+.ve-project-vault-root ~ .ve-project-vault-member > .nav-file-title {
   margin-inline-start: 0 !important;
   padding-inline-start: 24px !important;
 }
