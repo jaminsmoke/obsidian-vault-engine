@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.17
+
+- **Partir main / settings / i18n (P140).** Registradores de Vault System y comandos fuera de `main`; Ajustes por páginas; catálogo `vs.*` en dominio i18n (mismas claves).
+
 ## 0.8.16
 
 - **Prefijo CSS `ve-` en el árbol (P139).** Clases y attrs del Project Vault dejan el prefijo `composio-` (`ve-nav-*`, `ve-project-vault-*`, `data-ve-*`).

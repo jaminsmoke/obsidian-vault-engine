@@ -1,7 +1,6 @@
 import {
   addIcon,
   getLanguage,
-  MarkdownView,
   Notice,
   parseYaml,
   Plugin,
@@ -19,13 +18,10 @@ import type {
 import { createComposioFrame } from "./modules/documents/frames/base/factory";
 import { setLanguageProvider, t } from "./core/i18n";
 import { createInlineEditorExtension } from "./modules/documents/frames/inline-editor";
-import { ConnectModal } from "./ui/modals";
 import { OnboardingModal } from "./ui/onboarding";
 import { RecommendedPluginsModal } from "./ui/recommended-plugins";
 import { ExecutionLogModal } from "./ui/execution-log-modal";
 import { ExecutionLog } from "./integrations/others/composio/execution/execution-log";
-import { isInsertTarget } from "./modules/documents/insertion/insert-target";
-import { errorMessage } from "./core/runtime/errors";
 import {
   CONNECTION_POLL_INTERVAL_MS,
   CONNECTION_WAIT_TIMEOUT_MS,
@@ -70,22 +66,12 @@ import {
 } from "./modules/workspaces/workpages/view";
 import { registerWorkspaceCommands } from "./modules/workspaces/packages/ui/commands";
 import { registerWorkspaceExplorer } from "./modules/workspaces/packages/ui/explorer";
-import { promptInsertFrame } from "./modules/documents/insertion/insert-frame-picker";
-import { FRAME_COMMANDS } from "./modules/documents/insertion/frame-commands";
 import { removeEditingToolbarMenu, syncEditingToolbar } from "./integrations/obsidian/editing-toolbar";
 import { syncProjectVaultIcons } from "./integrations/obsidian/iconic";
-import { promptCustomEvent } from "./modules/workspaces/workflows/ui/custom-event";
-import {
-  applyProjectVaultHygiene,
-  discoverProjectVaultFromAppAsync,
-  openInitProjectVaultModal,
-  PROJECT_VAULT_PROTOCOL_NAME,
-  refreshProjectVaultExplorer,
-  registerProjectVaultExplorer,
-  registerProjectVaultInitOffer,
-  type ProjectVaultSnapshot,
-} from "./modules/vault-system";
+import type { ProjectVaultSnapshot } from "./modules/vault-system";
 import { migrateLegacyPluginData } from "./host/migrate-legacy-plugin-data";
+import { registerPluginCommands } from "./host/register-plugin-commands";
+import { registerVaultSystemHost } from "./host/register-vault-system";
 import {
   LEGACY_PANEL_VIEW_TYPE,
   PANEL_VIEW_TYPE,
@@ -184,21 +170,8 @@ export default class ComposioToolsPlugin extends Plugin {
     registerWorkflowCommands(this);
     registerWorkspaceCommands(this);
     registerWorkspaceExplorer(this);
-    registerProjectVaultExplorer(this);
-    registerProjectVaultInitOffer(this);
-
-    void discoverProjectVaultFromAppAsync(this.app).then((snapshot) => {
-      this.projectVault = snapshot;
-      refreshProjectVaultExplorer();
-      if (!snapshot) return;
-      applyProjectVaultHygiene(this.app);
-      syncProjectVaultIcons(this.app, this.settings);
-      this.registerEvent(
-        this.app.metadataCache.on("resolved", () => {
-          if (this.projectVault) applyProjectVaultHygiene(this.app, { syncFilters: false });
-        }),
-      );
-    });
+    registerVaultSystemHost(this);
+    registerPluginCommands(this);
 
     this.registerEditorExtension(createInlineEditorExtension(this));
     registerInlinePostProcessor(this);
@@ -213,117 +186,6 @@ export default class ComposioToolsPlugin extends Plugin {
     status.addClass("mod-clickable");
     status.onClickEvent(() => {
       this.openToolsSettings();
-    });
-
-    this.addCommand({
-      id: "open-view",
-      name: t("cmd.openView"),
-      callback: () => {
-        this.openToolsSettings();
-      },
-    });
-
-    this.addCommand({
-      id: "init-project-vault",
-      name: t("cmd.initProjectVault"),
-      callback: () => {
-        if (
-          this.projectVault ||
-          this.app.vault.getAbstractFileByPath(PROJECT_VAULT_PROTOCOL_NAME)
-        ) {
-          new Notice(t("vs.init.already"));
-          return;
-        }
-        openInitProjectVaultModal(this);
-      },
-    });
-
-    const canInsertFrame = (): boolean => {
-      const view = this.app.workspace.getActiveViewOfType(MarkdownView);
-      return !!view?.file &&
-        isInsertTarget({
-          viewType: view.getViewType(),
-          fileExtension: view.file.extension,
-          mode: view.getMode(),
-        });
-    };
-    const addFrameCommand = (id: string, name: string, type?: string): void => {
-      this.addCommand({
-        id,
-        name,
-        checkCallback: (checking) => {
-          if (!canInsertFrame()) return false;
-          if (!checking) void promptInsertFrame(this, type);
-          return true;
-        },
-      });
-    };
-    addFrameCommand("insert-frame", t("cmd.insertFrame"));
-    for (const command of FRAME_COMMANDS) {
-      addFrameCommand(
-        `insert-frame-${command.type}`,
-        t("cmd.insertFrameType", { type: t(command.nameKey) }),
-        command.type,
-      );
-    }
-
-    this.addCommand({
-      id: "trigger-event",
-      name: t("cmd.triggerEvent"),
-      callback: () => {
-        void promptCustomEvent(this);
-      },
-    });
-
-    this.addCommand({
-      id: "refresh-tools",
-      name: t("cmd.refreshTools"),
-      callback: () => {
-        void this.refreshTools(true).catch((error) => {
-          new Notice(t("common.composioNotice", { message: errorMessage(error) }));
-        });
-      },
-    });
-
-    this.addCommand({
-      id: "connect-toolkit",
-      name: t("modal.connect.title"),
-      callback: () => new ConnectModal(this.app, this).open(),
-    });
-
-    this.addCommand({
-      id: "open-settings",
-      name: t("cmd.openSettings"),
-      callback: () => this.openSettings(),
-    });
-
-    this.addCommand({
-      id: "open-onboarding",
-      name: t("cmd.openOnboarding"),
-      callback: () => this.openOnboarding(),
-    });
-
-    this.addCommand({
-      id: "review-integrations",
-      name: t("integrations.command"),
-      callback: () => this.promptRecommendedPlugins(true),
-    });
-
-    this.addCommand({
-      id: "open-execution-log",
-      name: t("cmd.openExecutionLog"),
-      callback: () => this.openExecutionLog(),
-    });
-
-    this.addCommand({
-      id: "inspect-workflow",
-      name: t("cmd.inspectWorkflow"),
-      checkCallback: (checking) => {
-        const file = this.app.workspace.getActiveFile();
-        if (!file || !isWorkflowSourceExtension(file.extension)) return false;
-        if (!checking) void this.inspectWorkflow(file.path);
-        return true;
-      },
     });
 
     this.app.workspace.onLayoutReady(() => {

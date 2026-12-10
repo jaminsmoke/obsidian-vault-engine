@@ -1,0 +1,139 @@
+import { Notice, type SettingDefinitionItem } from "obsidian";
+import { errorMessage } from "../../../core/runtime/errors";
+import { t } from "../../../core/i18n";
+import type { ComposioSettingTab } from "../tab";
+import { formatBytes } from "../helpers";
+import { rememberSection } from "./remember-section";
+
+/** Página Ajustes → Catálogo. */
+export function buildCatalogSettingsPage(
+  tab: ComposioSettingTab,
+  opts: { hasProjectKey: boolean; toolsText: string; sessionText: string },
+): SettingDefinitionItem {
+  return {
+    type: "page",
+    id: "catalog",
+    name: t("settings.section.catalog"),
+    desc: t("settings.section.catalogDesc"),
+    items: [
+      {
+        type: "group",
+        id: "catalog-policy",
+        heading: t("settings.groupCatalogPolicy"),
+        items: [
+          {
+            id: "toolkits",
+            name: t("settings.toolkitsName"),
+            desc: t("settings.toolkitsDesc"),
+            control: { type: "text", key: "toolkits", placeholder: "gmail, github, slack" },
+          },
+          {
+            id: "write",
+            name: t("settings.writeName"),
+            desc: t("settings.writeDesc"),
+            control: { type: "toggle", key: "allowWriteActions" },
+          },
+          {
+            id: "confirm-false",
+            name: t("settings.confirmFalseName"),
+            desc: t("settings.confirmFalseDesc"),
+            control: { type: "toggle", key: "permitirConfirmFalse" },
+          },
+          {
+            id: "tools",
+            name: t("settings.toolsName"),
+            desc: opts.toolsText,
+            render: (setting) => {
+              rememberSection(tab, "catalog");
+              setting.addButton((button) =>
+                button
+                  .setButtonText(t("common.refresh"))
+                  .setDisabled(!opts.hasProjectKey)
+                  .onClick(async () => {
+                    button.setDisabled(true);
+                    try {
+                      await tab.plugin.refreshTools(true);
+                      tab.update();
+                    } catch (error) {
+                      new Notice(t("common.composioNotice", { message: errorMessage(error) }));
+                      button.setDisabled(false);
+                    }
+                  }),
+              );
+            },
+          },
+          {
+            id: "session",
+            name: t("settings.sessionName"),
+            desc: opts.sessionText,
+            render: (setting) => {
+              setting.addButton((button) =>
+                button.setButtonText(t("settings.deleteSession")).onClick(async () => {
+                  tab.plugin.settings.sessionId = "";
+                  await tab.plugin.saveSettings();
+                  new Notice(t("settings.sessionCleared"));
+                  tab.update();
+                }),
+              );
+            },
+          },
+        ],
+      },
+      {
+        type: "group",
+        id: "catalog-cache",
+        heading: t("settings.groupCatalogCache"),
+        items: [
+          {
+            id: "ttl",
+            name: t("settings.ttlName"),
+            desc: t("settings.ttlDesc"),
+            control: { type: "number", key: "blockCacheTtl", min: 0, step: 1 },
+          },
+          {
+            id: "block-cache",
+            name: t("settings.blockCacheName"),
+            desc: t("settings.blockCacheDesc"),
+            render: (setting) => {
+              setting.addButton((button) =>
+                button.setButtonText(t("settings.clearCache")).onClick(() => {
+                  tab.plugin.clearBlockCache();
+                  new Notice(t("settings.blockCacheCleared"));
+                }),
+              );
+            },
+          },
+          {
+            id: "catalog-cache",
+            name: t("settings.catalogCacheName"),
+            desc: t("settings.catalogCacheDesc"),
+            render: (setting) => {
+              const refreshDesc = async (): Promise<void> => {
+                const info = await tab.plugin.getCacheInfo();
+                const total = info.toolkitsBytes + info.toolsBytes;
+                const text = total
+                  ? t("settings.diskCopy", {
+                      total: formatBytes(total),
+                      apps: formatBytes(info.toolkitsBytes),
+                      tools: formatBytes(info.toolsBytes),
+                    })
+                  : t("settings.noDiskCopy");
+                if (setting.descEl.isConnected) setting.descEl.setText(text);
+              };
+              void refreshDesc();
+              setting.addButton((button) =>
+                button.setButtonText(t("settings.emptyCache")).onClick(async () => {
+                  button.setDisabled(true);
+                  await tab.plugin.clearCaches();
+                  new Notice(t("settings.catalogCacheCleared"));
+                  await refreshDesc();
+                  button.setDisabled(false);
+                }),
+              );
+            },
+          },
+        ],
+      },
+    ],
+  };
+}

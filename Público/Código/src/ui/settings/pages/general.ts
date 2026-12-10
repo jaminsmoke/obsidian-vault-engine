@@ -1,0 +1,42 @@
+import type { SettingDefinitionItem } from "obsidian";
+import { normalizeLocaleMode, setLocaleMode, t, type LocaleMode } from "../../../core/i18n";
+import { refreshProjectVaultExplorer } from "../../../modules/vault-system";
+import type { ComposioSettingTab } from "../tab";
+import { rememberSection } from "./remember-section";
+
+/** Página Ajustes → General (idioma, etc.). */
+export function buildGeneralSettingsPage(tab: ComposioSettingTab): SettingDefinitionItem {
+  const settings = tab.plugin.settings;
+  return {
+    type: "page",
+    id: "general",
+    name: t("settings.section.general"),
+    desc: t("settings.section.generalDesc"),
+    items: [
+      {
+        id: "locale-mode",
+        name: t("settings.localeMode"),
+        desc: t("settings.localeModeDesc"),
+        render: (setting) => {
+          rememberSection(tab, "general");
+          settings.localeMode = normalizeLocaleMode(settings.localeMode);
+          setting.addDropdown((dropdown) =>
+            dropdown
+              .addOption("obsidian", t("settings.localeMode.obsidian"))
+              .addOption("es", t("settings.localeMode.es"))
+              .addOption("en", t("settings.localeMode.en"))
+              .setValue(settings.localeMode)
+              .onChange(async (value) => {
+                const mode: LocaleMode = normalizeLocaleMode(value);
+                settings.localeMode = mode;
+                setLocaleMode(mode);
+                await tab.plugin.saveSettings();
+                refreshProjectVaultExplorer();
+                tab.display();
+              }),
+          );
+        },
+      },
+    ],
+  };
+}
