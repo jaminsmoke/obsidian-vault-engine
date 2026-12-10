@@ -1,77 +1,127 @@
----
-tags:
-  - composio
-  - plugin
-  - uso
----
-
 # 🖥️ Panel y uso
 
-## Barra de documento
-
-En notas `.md` en modo edición, **Editing Toolbar** aporta la barra de formato. Composio añade a esa barra un submenú **Composio** para insertar sus bloques, sin mantener una segunda barra propia.
+El panel lateral es tu centro de control: desde aquí conectas apps, revisas
+cuentas y compruebas que todo está bien antes de ejecutar herramientas en
+tus notas. Los bloques que consultas en las notas se explican en
+[Bloques](../blocks/blocks.md); conectar una app por primera vez está en
+[Primeros pasos](../getting-started/getting-started.md#4-conectar-tu-primera-app).
 
 ## Abrir el panel
 
-- Icono de puzzle en la barra lateral.
-- Comando **Abrir panel de Composio**.
-- Elemento **Composio** de la barra de estado.
+Puedes abrir el panel de tres formas equivalentes:
 
-![Panel de Composio](../images/panel/panel.png)
+- Con el **icono de puzzle** de la barra lateral.
+- Con el comando **Abrir panel de Composio**.
+- Desde el elemento **Composio** de la barra de estado.
 
-## Configuración
+Si todavía no has guardado la clave del proyecto, el panel te muestra un
+aviso con un botón para ir a Ajustes; no verás la lista de conexiones hasta
+completar ese paso.
 
-La instalación y los ajustes comunes están en la sección [Configuration del README](https://github.com/jaminsmoke/obsidian-composio-tools#configuration). Usa la clave de tu proyecto y el User ID con el que vinculaste tus cuentas. Si es tu primera conexión, puedes empezar con `obsidian-user`.
-
-Sin clave guardada, el **asistente de configuración** se abre solo (comando *Abrir el asistente de configuración de Composio*, o el botón en Ajustes). Guía crear la clave, probarla, conectar una app e insertar un bloque de ejemplo; se puede saltar y volver a abrir. La tarjeta de estado incluye un **semáforo de seguridad** (almacén, alcance, escritura, toolkits, URL base).
-
-Al guardar la Project API key, el plugin la prueba contra Composio y muestra el resultado bajo el campo. Si Composio la rechaza (401 o 403) se conserva la clave anterior; un fallo de red no descarta la nueva.
-
-![Ajustes de Composio](../images/getting-started/ajustes.png)
 
 ## Conexiones (vista lateral)
 
-La vista derecha es solo **Conexiones**:
+La vista derecha es **Conexiones**: la lista de apps de tu proyecto y de las
+cuentas vinculadas bajo el User ID activo.
 
-- Lista las apps del proyecto. Las cuentas visibles corresponden al User ID activo.
-- Subpestañas **Todas** / **Conectadas**, búsqueda local y búsqueda en el catálogo completo.
-- **Conectar** abre el Connect Link en el navegador del sistema y espera hasta que la cuenta queda `ACTIVE`.
-- Una app conectada muestra sus cuentas y **Añadir cuenta** (varias cuentas por app).
-- Al expandir una app verás sus tools (Lectura / Escritura) de forma informativa, con badge **Documentada** si hay ficha en la bóveda. La vista **no** ejecuta ni inserta bloques.
+- **Todas / Conectadas.** Dos pestañas para ver todas las apps del proyecto
+  o solo las que ya tienen cuenta bajo el User ID actual.
+- **Buscar.** Escribe para filtrar por nombre en lo ya cargado; si buscas
+  una app que no aparece, la búsqueda en el catálogo completo la encuentra.
+- **Conectar.** Abre la página de autorización de Composio en el navegador
+  del sistema y espera hasta que la cuenta queda activa.
+- **Varias cuentas por app.** Una app conectada muestra sus cuentas; con
+  **Añadir cuenta** sumas otra (por ejemplo, dos cuentas de GitHub) y
+  eliges cuál manda en cada ejecución.
+- **Herramientas de la app.** Al desplegar una app ves, a modo informativo,
+  qué herramientas ofrece agrupadas por lectura y escritura. Esta vista no
+  ejecuta herramientas ni inserta bloques: para eso están los bloques en
+  tus notas y el menú de inserción.
 
-El comando **Conectar una app con Composio** sigue disponible y usa el mismo flujo.
+El comando **Conectar una app con Composio** hace lo mismo sin abrir el
+panel antes.
 
 ![Conexiones de Composio](../images/panel/conexiones.png)
 
-## Ejecutar e insertar
+La instalación y los ajustes comunes (clave del proyecto y User ID) están
+paso a paso en [Primeros pasos](../getting-started/getting-started.md). Sin
+clave guardada, este panel te lo recuerda y te lleva a Ajustes; el detalle
+de permisos y almacenamiento de la clave está en [Seguridad](../security.md).
 
-- **Insertar marco:** submenú Composio de Editing Toolbar o comando *Insertar marco Composio*.
-- **Ejecutar:** bloques `composio` en la nota, workflows, o el formulario de un marco ya insertado.
+## Ejecutar e insertar desde tus notas
 
-El bloque insertado puede incluir la cuenta en `account`. Al compartir, quita ese campo y usa datos de ejemplo. Sustituye `RECURSO_EJEMPLO_…` y correos de `example.com` por los de tu entorno. Con **modo seguro** activo, fuera de carpetas de confianza los bloques de lectura muestran «Cargar». Detalle en [Seguridad](../security.md).
+El trabajo diario no ocurre en el panel, sino en las notas:
 
-### Editing Toolbar
+- **Insertar un bloque.** Usa el submenú **Composio** de la barra de edición
+  (Editing Toolbar) o el comando *Insertar marco Composio*. Eliges la
+  herramienta y el tipo; el bloque queda escrito en la nota, listo para usarse.
+- **Ejecutar.** Los bloques de lectura se actualizan al abrir la nota si su
+  copia ha caducado, o con su botón de refrescar; los botones y formularios
+  se ejecutan al pulsarlos. En workflows, la ejecución se lanza desde el
+  propio workflow o su work page (ver [Workflows](../workspaces/workflows.md)).
 
-**Editing Toolbar** es una dependencia de Composio: se ofrece en el primer aviso y en Ajustes → Integraciones, y la instalación automática puede dejarla lista con el consentimiento. Composio añade a su barra un submenú **Composio** con:
+El bloque insertado puede recordar qué cuenta usar. Al compartir una nota,
+quita ese campo y usa datos de ejemplo: una nota compartida no debería
+llevar tus cuentas ni tus recursos reales. Sustituye también los nombres de
+ejemplo (`RECURSO_EJEMPLO_…`, correos `example.com`) por los de tu entorno
+antes de ejecutar.
 
-- **Insertar marco Composio** (selector genérico de tool y tipo).
-- **Insertar marco: valor / campos / lista / tabla / gráfico / cronología / formulario / acciones / botón**.
+**Modo seguro.** Con el modo seguro activo, fuera de las carpetas de
+confianza los bloques de lectura no se autoejecutan al abrir la nota:
+muestran un botón para cargarlos a mano. Es una protección para notas
+descargadas o compartidas por otros. El detalle está en
+[Seguridad](../security.md).
 
-Si Editing Toolbar no está disponible, los mismos comandos siguen en la paleta de comandos. No hay una barra propia de Composio.
+### Barra de edición (Editing Toolbar)
 
-## Workspaces
+Composio se apoya en **Editing Toolbar** para añadir su menú a la barra de
+formato de las notas, en lugar de mantener una barra propia. El submenú
+**Composio** ofrece:
 
-En Ajustes, **Usar Workspaces** (con Project API key) activa la raíz `Workspaces/`: paquetes con `workspace.json`, workflows `.workflow` y work pages. El explorador muestra etiquetas y un «+» para crear family, workspace, workflow o work page. Detalle y nodos en [Workflows](../workspaces/workflows.md).
+- **Insertar marco Composio**: selector genérico de herramienta y tipo.
+- **Insertar marco: valor / campos / lista / tabla / gráfico / cronología /
+  formulario / acciones / botón**: inserta directamente cada tipo de bloque.
+
+Si Editing Toolbar no está disponible, los mismos comandos están en la
+paleta de comandos. Editing Toolbar es una dependencia que el plugin puede
+instalar con tu permiso desde el primer aviso y desde Integraciones en
+Ajustes; sin ella solo pierdes la barra, no las funciones.
+
+## Workspaces (automatización avanzada)
+
+En Ajustes, la opción **Usar Workspaces** (requiere la Project API key)
+activa la carpeta `Workspaces/` de tu bóveda: ahí viven los paquetes con
+`workspace.json`, los workflows `.workflow` y las work pages. Desde el
+explorador puedes crear una family, un workspace, un workflow o una work
+page con el botón «+». Esto es la parte avanzada del manual: empieza por
+[Workflows](../workspaces/workflows.md) cuando ya uses bloques con
+soltura.
+
+![Ajustes de Composio](../images/getting-started/ajustes.png)
 
 ## Integraciones opcionales
 
-Composio usa **Editing Toolbar** como dependencia para la barra de edición, y puede trabajar con **Dataview** y **Templater** si los tienes instalados y habilitados. Son opcionales: en Ajustes → **Integraciones** (o con el comando *Revisar integraciones opcionales*) ves su estado y decides qué permisos das. Al guardar el consentimiento, **Instalación automática (experimental)** instala y habilita los plugins marcados; puedes desactivar ese ajuste para usar el flujo manual de Complementos. Usa una API interna de Obsidian y puede cambiar entre versiones. Sin Dataview/Templater, todo lo demás funciona igual; sin Editing Toolbar no hay barra, pero los comandos de inserción siguen disponibles.
+Tres plugins de Obsidian amplían Composio. Son opcionales y nunca se
+instalan sin tu permiso: en Ajustes → Integraciones ves su estado y decides
+qué permites (comando *Revisar integraciones opcionales*).
 
-Con Dataview permitido, los workflows tienen un nodo **Consulta de Dataview**: `query` acepta DQL `LIST` o `TABLE` y `limit` recorta las filas. Sirve para usar notas de la bóveda como entrada de un flujo; el detalle está en [Workflows](../workspaces/workflows.md).
+- **Editing Toolbar** (arriba): añade el menú Composio a la barra de
+  edición. Sin él, los comandos de inserción siguen en la paleta.
+- **Dataview**: permite que los workflows consulten tus notas (un nodo de
+  consulta) y que un desplegable de formulario se llene con tus notas en
+  vez de con una herramienta. Sin Dataview, el resto funciona igual y solo
+  fallan esas funciones concretas, con un aviso claro.
+- **Templater**: permite que un workflow cree notas desde una plantilla
+  usando los datos que obtiene. Solo crea notas nuevas; no añade texto a
+  notas existentes ni sobrescribe ninguna.
 
-Con Templater permitido, el nodo **Crear nota con Templater** genera notas desde una plantilla con los datos del workflow. Solo crea notas; no añade ni sobrescribe. Detalle y placeholders en la misma guía.
+Si activas la **instalación automática (experimental)**, el plugin puede
+instalar y habilitar los plugins que marques; usa una interfaz interna de
+Obsidian que puede cambiar entre versiones. Desactívala para hacerlo a mano
+desde el catálogo de la comunidad.
 
-En un bloque `form`, un `select` puede llenar sus opciones con Dataview en vez de una tool:
+Un ejemplo breve con Dataview: un desplegable cuyos valores salen de tus
+notas en vez de escribirlos a mano.
 
 ```composio
 type: form
@@ -86,8 +136,15 @@ fields:
         labelPath: File
 ```
 
-`valuePath` elige el valor y `labelPath` la etiqueta; si se omiten, se usan `value`, `File` o `path`. Requiere el opt-in de Dataview y falla solo en ese campo si falta.
+`valuePath` elige qué valor se envía y `labelPath` qué etiqueta se muestra;
+si los omites se usan `value`, `File` o `path`. El detalle de este nodo y
+del de Templater está en [Workflows](../workspaces/workflows.md).
 
-## Estado actual
+## Siguiente paso
 
-- Panel con pestañas **Herramientas** y **Conexiones**, con caché en disco para abrir sin red.
+- [Bloques](../blocks/blocks.md): qué pinta cada tipo de bloque y cómo se
+  actualizan los datos.
+- [Workflows](../workspaces/workflows.md): automatizar con workspaces,
+  workflows y work pages.
+- [Seguridad](../security.md): clave acotada, modo seguro y acciones de
+  escritura.

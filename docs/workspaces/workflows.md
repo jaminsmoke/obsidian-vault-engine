@@ -1,29 +1,104 @@
 # Workflows
 
-Los workflows del plugin viven en archivos **`.workflow`**. Ábrelos en Obsidian para editar y ejecutar el grafo desde el propio archivo. El documento conserva la estructura de tarjetas y flechas de Canvas. Los archivos `.canvas` siguen abriéndose en Canvas. Si WebGL falla al cargar el editor, la vista ofrece abrir el workflow en Canvas.
+Un workflow es una automatización visual: una cadena de pasos (un evento que
+arranca, herramientas que consultan tus apps, condiciones que deciden, y una
+salida que muestra o publica el resultado). En lugar de copiar un bloque en
+cada nota, defines el flujo una vez y lo reutilizas desde una work page, un
+panel o el propio editor.
 
-Haz clic derecho en un nodo y elige **Editar nodo** para abrir la pestaña derecha. Ahí puedes usar el formulario del nodo o abrir **Configuración YAML**. Cada nodo tiene un `id` único y puede tener un `label`. Arrastra una conexión del puerto de salida al de entrada. Las flechas muestran el flujo de ejecución, los cuadrados azules las listas y los círculos ámbar permiten vincular un parámetro numérico del evento al valor de una condición. El editor valida los enlaces, guarda los cambios en el archivo y ofrece deshacer, rehacer y encuadrar.
+Los workflows viven en archivos **`.workflow`** dentro de tu carpeta
+`Workspaces/`. Ábrelos en Obsidian para editarlos y ejecutarlos desde el
+propio archivo: el documento conserva la estructura de tarjetas y flechas de
+Canvas. Los archivos `.canvas` siguen abriéndose en Canvas.
 
-Haz **clic derecho en una zona vacía del workflow → Añadir nodo de workflow**, elige una familia y después un nodo o un destino. El nodo aparece en el punto del clic, con un ID único. Desde la paleta de comandos, **Añadir nodo de workflow** busca un hueco cerca del centro. Al elegir una herramienta se abre un selector con las herramientas de lectura del catálogo, y al elegir **Llamar workflow** otro con los workflows que declaran un identificador en un **workspace** bajo `Workspaces/` (carpeta con `workspace.json`).
+> **Empieza simple.** Si es tu primera vez, crea primero un workspace mínimo
+> (un `workspace.json` y un `.workflow`), conéctale una salida y ejecútalo.
+> Los ejemplos reales enlazados en esta guía ya hacen ese papel.
 
-Cada nodo pertenece a una de cinco familias: **Evento**, **Llamada**, **Control**, **Variable** o **Salida**. La familia **Llamada** reúne cuatro destinos: herramienta de Composio, workflow, consulta de Dataview y creación con Templater. La paleta pide primero la familia y después el tipo o el destino.
+## Crear y conectar nodos
 
-En el inspector, el selector **Destino de la llamada** cambia entre esos cuatro tipos. El cambio reescribe el `type` de esa tarjeta, borra los campos del destino anterior y conserva el `id`, la etiqueta y la posición. Los tipos guardados no cambian. Las tarjetas muestran **Entrada** y **Salida** según su función, un resumen de configuración y el estado de la última ejecución (`En curso`, `Completado`, `Sin resultados` o `Error`). El lienzo adapta fondo, tarjetas, rejilla y selección al tema claro u oscuro de Obsidian. En un `if`, usa las conexiones nativas y etiqueta las flechas `sí` y `no` para indicar qué rama debe seguir cada elemento.
+Cada tarjeta es un **nodo** con un `id` único y, opcionalmente, una etiqueta.
+Arrastra una conexión del puerto de salida al de entrada: las flechas
+muestran el flujo de ejecución, los cuadrados azules marcan las listas que
+viajan entre nodos, y los círculos ámbar permiten vincular un parámetro
+numérico del evento al valor de una condición.
+
+Para añadir un nodo hay dos caminos:
+
+- **Clic derecho en una zona vacía → Añadir nodo de workflow.** Eliges una
+  familia y después un nodo o un destino; la tarjeta aparece donde hiciste
+  clic, con un ID único.
+- **Comando «Añadir nodo de workflow»** desde la paleta: busca un hueco cerca
+  del centro. Al elegir una herramienta se abre un selector con las
+  herramientas de lectura del catálogo; al elegir **Llamar workflow**, otro
+  con los workflows que declaran identificador en un workspace.
+
+
+Haz clic derecho en un nodo y elige **Editar nodo** para abrir el inspector
+en la pestaña derecha: ahí editas los ajustes con un formulario, o abres la
+**Configuración YAML** si prefieres el texto. El editor valida los enlaces,
+guarda los cambios en el archivo y ofrece deshacer, rehacer y encuadrar.
+
+## Las cinco familias de nodos
+
+| Familia | Qué reúne |
+| --- | --- |
+| **Evento** | El arranque: manual, al abrir una página o personalizado. |
+| **Llamada** | Cuatro destinos: herramienta de Composio, otro workflow, consulta de Dataview y creación de nota con Templater. |
+| **Control** | Recorrer listas y decidir con condiciones. |
+| **Variable** | Asignar un valor reutilizable en la ejecución. |
+| **Salida** | Mostrar dentro del workflow o publicar con nombre para otros. |
+
+En el inspector, el selector **Destino de la llamada** cambia entre los
+cuatro tipos de la familia Llamada. El cambio reescribe la tarjeta, borra
+los campos del destino anterior y conserva `id`, etiqueta y posición. Las
+tarjetas muestran Entrada y Salida según su función, un resumen de su
+configuración y el estado de su última ejecución (En curso, Completado, Sin
+resultados o Error). En un `if`, usa las conexiones nativas y etiqueta las
+flechas `sí` y `no` para indicar qué rama debe seguir cada elemento.
 
 | Nodo | Qué hace | Dato que continúa |
 | --- | --- | --- |
-| Evento (`event`) | Arranca el workflow manualmente, al abrir una página o mediante un evento personalizado. Puede declarar parámetros en `inputs` y variables en `vars`. El antiguo `type: start` se lee como evento manual. | El dato inicial configurado en `value`. |
-| Acción de Composio (`tool`) | Ejecuta una acción de lectura con `tool`, `args` y una cuenta opcional. Con un lote recibido, ejecuta una acción por elemento. | La respuesta de la acción o la lista que reúne `paginate`. |
-| Consulta de Dataview (`dataview`) | Consulta la bóveda con `query` en DQL. Admite `origin` y `limit` (100 por defecto, hasta 2000). | Un lote de filas. |
-| Crear nota con Templater (`templater`) | Crea notas con `template` y, opcionalmente, `folder` y `name`. `open` permite abrir la nota creada. | La ruta de la nota o un lote de rutas. |
-| Recorrer lista (`for`) | Lee la lista o busca la lista anidada indicada por `path`. | Un lote con los elementos de la lista. |
-| Asignar variable (`set`) | Asigna `value` a la variable `name` declarada en el evento para esa ejecución. | El valor asignado. |
-| Condición (`if`) | Evalúa `path`, `op` y `value` y elige «Sí» o «No». | El dato en la rama correspondiente o un lote de elementos por rama. |
-| Llamar workflow (`call`) | Ejecuta otro workflow por su identificador y pasa sus entradas en `with`. Con un lote recibido, llama una vez por elemento. | El valor de `output` o el objeto de salidas por nombre si se omite. |
-| Mostrar en el workflow (`print`) | Presenta el dato dentro del workflow. `format: auto` elige texto, JSON, lista o tabla según el dato. | Nodo terminal. |
-| Publicar salida del workflow (`return`) | Registra el dato con `name` para otros workflows y paneles. Con `base`, asigna los campos de la lista a las columnas de la Base. | El mismo dato recibido. |
+| Evento (`event`) | Arranca el workflow. Puede declarar parámetros y variables. | El dato inicial configurado. |
+| Herramienta (`tool`) | Ejecuta una acción de lectura. Con una lista recibida, ejecuta una acción por elemento. | La respuesta o la lista reunida por `paginate`. |
+| Consulta Dataview (`dataview`) | Consulta tus notas con una query DQL. | Un lote de filas. |
+| Crear nota Templater (`templater`) | Crea notas desde una plantilla. Solo crea; no añade ni sobrescribe. | La ruta creada, o una por elemento. |
+| Recorrer lista (`for`) | Trabaja elemento a elemento sobre una lista. | Un lote con los elementos. |
+| Asignar variable (`set`) | Guarda un valor con nombre para esta ejecución. | El valor asignado. |
+| Condición (`if`) | Elige la rama «Sí» o «No» según una comparación. | El dato de la rama elegida. |
+| Llamar workflow (`call`) | Ejecuta otro workflow por su identificador. | La salida elegida, o todas por nombre. |
+| Mostrar (`print`) | Presenta el dato **dentro** del workflow. | Nada: es el final del flujo. |
+| Publicar salida (`return`) | Registra el dato **con nombre** para work pages y paneles. | El mismo dato, ya publicado. |
 
-El nodo `event` inicia el workflow. Selecciona el evento en el editor, pulsa **Ejecutar workflow** y consulta el resultado en el inspector derecho. Un evento manual se declara así:
+> **No confundas `print` con `return`.** `print` solo sirve para inspeccionar
+> dentro del workflow; no llega a ninguna work page ni panel. La work page
+> pide datos por **salida nombrada** (el nodo `return`). Si tu página sale
+> vacía, revisa primero que el flujo termina en `return` con nombre y no en
+> `print`.
+
+Para recorrer listas usa `for`; para reunir páginas de una API, `paginate`
+en el nodo `tool`. En un nodo `tool`, `"{{item.id}}"` como valor completo de
+un argumento toma el ID del elemento actual.
+
+### Eventos: cuándo arranca el workflow
+
+El nodo `event` decide el arranque. Los tres subtipos:
+
+- **Manual:** pulsas Ejecutar workflow. El antiguo `type: start` se sigue
+  leyendo como manual; el inspector lo marca como **Formato antiguo** y
+  ofrece **Migrar a evento**.
+- **Al abrir la página (`page-open`):** se ejecuta **una vez por apertura**
+  de la work page que lo referencia (dos pestañas son dos aperturas). Con
+  modo seguro activo, la página y los workflows que ejecuta deben estar en
+  carpetas de confianza. Las notas Markdown normales no se autoejecutan al
+  abrirse: se ejecutan con su botón.
+- **Personalizado (`custom`):** se lanza por nombre con el comando
+  **Lanzar evento Composio**, que muestra un selector y, si el evento
+  declara parámetros, un formulario. Los nombres son únicos en la bóveda;
+  si uno se repite, el selector indica las rutas afectadas y permite seguir
+  con los demás. Un evento custom sin workflow no entra en el registro.
+
+Un evento manual se declara así:
 
 ```yaml
 type: event
@@ -34,7 +109,7 @@ value: ...
 inputs: ...
 ```
 
-El `type: start` antiguo se sigue leyendo como evento manual. El inspector lo marca como **Formato antiguo** y ofrece **Migrar a evento**, que reescribe solo la tarjeta. El subtipo `page-open` se elige al crear el evento o en el inspector:
+Y uno que arranca al abrir su work page:
 
 ```yaml
 type: event
@@ -43,38 +118,110 @@ event: page-open
 workflow: mi.workflow
 ```
 
-`page-open` se ejecuta **una vez por apertura de la work page** que lo referencia. Dos pestañas de la misma página tienen aperturas independientes. Con Modo seguro activo, tanto la work page como los workflows que ejecuta deben estar en carpetas de confianza. Los bloques de una nota Markdown normal se ejecutan con el botón **Ejecutar**. La apertura automática puede usar tools de lectura, consultar Dataview y publicar las filas de una Base según las reglas normales de publicación. Para un paso de Templater, pulsa **Ejecutar**. El requisito se aplica también si el paso está en un workflow llamado.
+Como alternativa programática también puedes lanzar el evento desde la API
+del plugin; no es lo habitual para uso diario.
 
-El subtipo `custom` se lanza por nombre desde el comando **Lanzar evento Composio** o desde la API:
+### Parámetros (`inputs`)
 
-```yaml
-type: event
-id: lanzar
-event: custom
-name: revision-semanal
-workflow: mi.workflow
-inputs:
-  dias: { type: number, default: 7 }
-```
+El evento puede pedir datos cada vez que se ejecuta: texto, números o
+sí/no, con valor por defecto y, según el tipo, mínimo/máximo u opciones.
+Los usas como `{{input.nombre}}` dentro de los argumentos de un nodo, en el
+valor de una condición o en una consulta. Antes de la primera consulta el
+plugin comprueba nombres, tipos, rangos y opciones, y si algo falla te dice
+qué parámetro es. Sin parámetros declarados, el workflow se ejecuta igual
+que siempre.
 
-- El comando muestra un picker de eventos y, si el evento declara `inputs`, un formulario de parámetros.
-- La API pública es `app.plugins.plugins["composio-tools"].triggerEvent("revision-semanal", { dias: 9 })`. Las invocaciones equivalentes simultáneas esperan el mismo resultado final. Al terminar se emite una vez `composio:event` en el workspace con `{ name, params, snapshot }`.
-- Los nombres custom son únicos en la bóveda. Si se repite un nombre, el selector indica las rutas afectadas y permite seguir lanzando los demás eventos.
-- Un evento custom sin `workflow` no entra en el registro.
+### Condiciones
 
-Un workflow puede declarar `inputs` en el nodo de evento, con `type` (`text`, `number` o `boolean`), `default` y, según el tipo, `min`/`max` u `options`. Escribe `{{input.dias}}` como valor completo de un argumento o en el `value` de un `if`; el motor valida nombres, tipos, rangos y opciones antes de la primera consulta, con un mensaje que nombra el parámetro. Sin `inputs`, el workflow se ejecuta igual que antes.
+El nodo `if` admite `eq`, `neq`, `gt`, `gte`, `lt`, `lte`, `exists` y
+`older-than-days` (esta última compara una fecha con un número de días).
+En el inspector puedes editar ruta, operador y valor; el valor se convierte
+al tipo que toca (sí/no, números o texto) y acepta referencias
+`{{input.nombre}}`.
 
-En un nodo `tool`, escribe `"{{item.id}}"` como valor completo de un argumento para tomar el ID del elemento actual. Para APIs con `page` y `per_page`, `paginate` acepta `path`, `pageSize` (hasta 100) y `maxPages` (hasta 20). Si se llega al límite con una página llena, se muestra un error para evitar un resultado incompleto.
+### Llamadas entre workflows
 
-El nodo `dataview` usa el plugin **Dataview** para leer la bóveda: `query` es una consulta DQL (`LIST FROM #libro`, `TABLE file.mtime FROM "Notas"`, `TASK FROM "Diario"`, etc.) y `limit` recorta las filas (100 por defecto, máximo 2000). Una consulta `TABLE` produce filas con las cabeceras como claves (incluida la columna de archivo); una `LIST`, filas `{ value }`; una `TASK`, filas con `text`, `completed`, `path`, `line`, `tags`, `due` y `link` (las subtareas no se expanden: cada fila es una tarea de primer nivel). Los enlaces y fechas se entregan como texto para que `print`, `if` y `return` los usen sin conversiones. Antes hay que permitir Dataview en Ajustes → Integraciones; sin permiso o sin el plugin, solo falla ese nodo con un mensaje claro.
+En un nodo `call`, `workflow` es el identificador del flujo que se ejecuta y
+`with` sus entradas, con valores literales o `"{{item.campo}}"`. `output`
+elige qué salida sigue; sin `output` llegan todas por nombre. El flujo
+llamado usa sus propias cuentas y solo herramientas de lectura, no publica
+Bases y comparte el presupuesto de consultas con quien lo llama.
 
-`query` acepta `{{input.nombre}}` dentro del texto; los parámetros se validan en el nodo de evento antes de ejecutar. Por ejemplo, con `inputs: { carpeta: { type: text } }`, `TABLE file.mtime FROM "{{input.carpeta}}"` consulta la carpeta recibida. `origin` es opcional y fija la nota que Dataview usa para `this` y las rutas relativas: acepta una ruta, un wikilink o `{{input.nombre}}`. Sin `origin`, se usa la nota que lanza el panel y, si no hay, el propio `.workflow`. No se admite `{{item.*}}` en `query`: una consulta devuelve varias filas y el significado no sería único.
+Para organizar: en la paleta, **Llamar workflow** ofrece solo los workflows
+con identificador declarado en un workspace bajo `Workspaces/`.
 
-El inspector del nodo deja editar `query`, `limit` y `origin` y guarda el cambio en la tarjeta, con la misma validación que usa el motor al leer el Canvas. El botón **Probar consulta** ejecuta la DQL actual con los valores predeterminados del nodo de evento y muestra una vista previa sin lanzar el workflow.
+### Mostrar y publicar
 
-Ejemplo real: [Cobertura de herramientas](../../ComposioPluginVault/Workspaces/Dataview/Cobertura%20de%20herramientas/Cobertura%20de%20herramientas.workpage) agrupa las fichas del catálogo por toolkit con `GROUP BY` y muestra el resultado en una work page. Las salidas con varias filas de registros se pintan como tabla; los arrays de escalares, como lista.
+- `print` presenta el dato dentro del workflow. Con `format: auto` elige
+  texto, JSON, lista o tabla según el dato. Una tabla puede usar las mismas
+  `columns` y `link` que un bloque de tabla; una lista acepta la plantilla
+  `item`; para ordenar, `sort.path`, `sort.direction` (`asc`/`desc`) y
+  `sort.as` (`text`/`number`/`date`).
+- `return` registra el dato con `name` para otros workflows y paneles. Con
+  `base`, asigna los campos de la lista a las columnas de la Base.
 
-El nodo `templater` crea una nota desde una plantilla del vault. Usa `template` (ruta), `folder` y `name` opcionales, y `open` (false por defecto). Si la entrada es una lista, crea una nota por elemento y devuelve las rutas; si es un objeto, crea una. En el contenido y el nombre se sustituyen `{{item.campo}}`, `{{input.nombre}}` y `{{data}}` (JSON); después Templater procesa su propio `<% ... %>`. Los valores sustituidos neutralizan `<%` para que la respuesta de una tool no se ejecute como plantilla. Requiere Templater habilitado y su opt-in en Ajustes → Integraciones; solo crea notas, no añade ni sobrescribe.
+## Inspector y traza
+
+Al abrir un workflow, su **inspector** aparece en una pestaña del sidebar
+derecho, junto al panel de Composio, sin abrir ventana nueva ni quitarte el
+foco. El panel sigue tu selección en los dos sentidos: al elegir un nodo en
+el lienzo cambia a ese nodo, y al pulsarlo en la lista se marca la tarjeta.
+Sin nodo elegido muestra la lista y el estado del workflow. Al pasar a una
+nota, la pestaña se pospone o se cierra; el ajuste **Abrir el inspector con
+el workflow** (Ajustes → Vista) lo desactiva, y si cierras la pestaña no
+vuelve sola para ese workflow hasta que abras otro. También se abre con el
+comando **Inspeccionar el workflow activo**.
+
+Ahí ves los ajustes del nodo, su última ejecución —entrada, salidas por
+puerto y tiempo— y el error si lo hubo. En un nodo `call` verás además lo
+que hizo cada workflow llamado, nodo a nodo. La traza vive en memoria: se
+descarta al cerrar Obsidian o al cambiar de cuenta, y los valores sensibles
+(token, contraseña, clave…) se muestran ocultos.
+
+En un `.workflow` abierto, Deshacer y Rehacer incluyen las ediciones del
+inspector. Si dejas una configuración sin guardar y cambias de nodo o de
+workflow, el borrador queda vinculado a ese nodo durante la sesión.
+
+## Dataview y Templater en workflows
+
+Estos dos nodos implican a otros plugins de tu bóveda, y cada uno necesita
+su permiso en Ajustes → Integraciones (ver [Panel y uso](../panel/usage.md)).
+Sin permiso o sin el plugin, solo falla ese nodo, con un mensaje claro; el
+resto del workflow se comporta igual.
+
+### Consulta de Dataview
+
+El nodo `dataview` lee tus notas con una consulta DQL (`LIST`, `TABLE`,
+`TASK`…) y recorta las filas con `limit` (100 por defecto, hasta 2000). Una
+`TABLE` entrega filas con las cabeceras como claves; una `LIST`, filas
+sencillas con un valor; una `TASK`, tareas de primer nivel con su texto,
+estado, ruta y fechas. Los enlaces y fechas llegan como texto para que
+`print`, `if` y `return` los usen sin conversiones.
+
+Puedes usar `{{input.nombre}}` dentro del texto de la consulta, y el campo
+opcional `origin` fija la nota de referencia para rutas relativas (una
+ruta, un wikilink o un parámetro); sin `origin` se usa la nota que lanza el
+panel, o el propio `.workflow`. No se admite `{{item.*}}` dentro de la
+consulta, porque una query devuelve varias filas. El inspector deja editar
+`query`, `limit` y `origin`, y el botón **Probar consulta** muestra una
+vista previa con los valores por defecto del evento sin lanzar el workflow.
+
+Ejemplo real: [Cobertura de herramientas](../../ComposioPluginVault/Workspaces/Dataview/Cobertura%20de%20herramientas/Cobertura%20de%20herramientas.workpage)
+agrupa las fichas del catálogo por toolkit con `GROUP BY` y muestra el
+resultado en una work page. Las salidas con varias filas de registros se
+pintan como tabla; los arrays de escalares, como lista.
+
+### Crear nota con Templater
+
+El nodo `templater` crea una nota desde una plantilla de tu bóveda:
+`template` (ruta), `folder` y `name` opcionales (admite
+`{{item.titulo}}`-style placeholders), y `open` para abrir la nota creada.
+Si la entrada es una lista crea una nota por elemento y devuelve las rutas;
+si es un objeto, una sola. En el contenido y el nombre se sustituyen
+`{{item.campo}}`, `{{input.nombre}}` y `{{data}}` (el JSON recibido), y
+después Templater procesa su propio `<% … %>`. Los valores sustituidos
+neutralizan `<%` para que la respuesta de una herramienta no se ejecute
+como plantilla.
 
 ```yaml
 type: templater
@@ -85,30 +232,65 @@ name: "{{item.titulo}}"
 open: false
 ```
 
-Ejemplo real: [Acta de reunión](../../ComposioPluginVault/Workspaces/Templater/Acta%20de%20reuni%C3%B3n/Acta%20de%20reuni%C3%B3n.workpage) crea un acta desde su `Plantilla.md` y muestra la ruta creada.
+Ejemplo real: [Acta de reunión](../../ComposioPluginVault/Workspaces/Templater/Acta%20de%20reuni%C3%B3n/Acta%20de%20reuni%C3%B3n.workpage)
+crea un acta desde su `Plantilla.md` y muestra la ruta creada.
 
-El nodo `if` admite `eq`, `neq`, `gt`, `gte`, `lt`, `lte`, `exists` y `older-than-days`. En este último, `value` es un número de días y `path` apunta a una fecha.
+## Workspaces, work pages y paneles
 
-En un nodo `call`, `workflow` es el identificador del flujo que se ejecuta y `with` sus entradas, con literales o `"{{item.campo}}"`. `output` elige la salida que sigue al nodo; sin `output`, entrega todas las salidas por su nombre. El flujo llamado usa sus propias cuentas y solo herramientas de lectura, no publica Base y comparte el presupuesto de consultas con el flujo que lo llama.
+Los paquetes viven bajo `Workspaces/`: cada **workspace** es una carpeta con
+`workspace.json` (directa o dentro de una *family*). En Ajustes, **Usar
+Workspaces** (con Project API key) activa esa raíz; al desactivar se deja la
+carpeta intacta y deja de usarse. En el explorador verás las etiquetas
+`workspaces` / `family` / `workspace` y un «+» para crear una family o un
+workspace en la raíz, y en cada family o workspace un selector (workflow o
+work page mínima; sin Base automática). El mínimo de un paquete es el
+manifiesto más un `.workflow`.
 
-En un `print` de tipo `table` puedes usar las mismas `columns` y `link` que en un bloque de tabla. Un `print` de tipo `list` acepta una plantilla `item`. Para ordenar, usa `sort.path`, `sort.direction` (`asc` o `desc`) y `sort.as` (`text`, `number` o `date`).
 
-Al abrir un workflow, su **inspector** aparece en una pestaña del sidebar derecho, junto al panel de Composio, sin abrir ventana ni pestaña nueva y sin quitar el foco al workflow. El panel sigue la selección en los dos sentidos: al elegir un nodo en el workflow cambia a ese nodo, y al pulsarlo en la lista del panel se marca la tarjeta. Sin nodo elegido muestra la lista y el estado del workflow. Al pasar a una nota, la pestaña se cierra. El ajuste **Abrir el inspector con el workflow** (Ajustes → Vista) lo desactiva; si cierras la pestaña, no vuelve sola para ese workflow hasta que abras otro.
+Ejemplo canónico: [Repositories List](../../ComposioPluginVault/Workspaces/GitHub/Repositories%20List/Flujo.workflow)
+lista tus repos de GitHub y los muestra en su work page. Ahí pueden ir
+también la work page y, cuando haga falta persistir resultados, una Base
+`.base` nativa.
 
-El panel también se abre con el comando **Inspeccionar el workflow activo** y muestra los ajustes del nodo, su última ejecución —entrada, salidas por puerto y tiempo— y el error si lo hubo. En un nodo `call`, el panel añade lo que hizo cada flujo llamado, nodo a nodo. La traza vive en memoria: se descarta al cerrar Obsidian o al cambiar de cuenta, y los valores con nombres sensibles (`token`, `secret`, `password`, `authorization`, `api_key`) se muestran como `••••`.
+### Work pages
 
-En un nodo `if`, el panel deja editar `path`, `op` y `value` y guardar el cambio en la tarjeta. El valor se convierte al tipo que toca (`true`, `false`, números o texto) y acepta referencias `{{input.nombre}}`; la validación es la misma que usa el motor al leer el workflow, así que un umbral que no sea número se rechaza con el mensaje del nodo. El inspector derecho reúne la configuración, las conexiones, la traza y los resultados. En un `.workflow` abierto, **Deshacer** y **Rehacer** incluyen las ediciones del inspector. Si dejas una configuración sin guardar y cambias de nodo o de workflow, el borrador queda vinculado al nodo durante la sesión.
+La **work page** pide datos por **salida nombrada** del workflow (el nodo
+`return`, por ejemplo `repositorios`); `print` no es el puente hacia la
+página. Declara un identificador estable con `workflow` en el nodo de
+evento. En `workflows` puedes indicar `event` para elegir el evento; si es
+`page-open`, la página lo ejecuta al abrirse. El plugin genera sus filas
+técnicas en `_datos/` y las excluye de Git en esta bóveda. Sin
+`workspace.json`, la carpeta no se trata como workspace.
 
-## Workspaces y paneles
+Comandos útiles: **Crear workspace…**, **Crear family de workspace…**,
+**Crear workflow…** y **Crear work page en el workspace activo…**.
 
-Los paquetes viven bajo `Workspaces/`: cada **workspace** es una carpeta con `workspace.json` (plano o dentro de una *family*). En Ajustes, *Usar Workspaces* (con Project API key) activa la raíz; al desactivar se deja la carpeta intacta y deja de usarse. En el explorador verás las etiquetas `workspaces` / `family` / `workspace` y un «+» en la raíz (family o workspace), en cada family y en cada workspace (chooser: workflow o work page mínima; sin Base automática). El mínimo de un paquete es el manifiesto más un `.workflow`. Ejemplo canónico: [Repositories List](../../ComposioPluginVault/Workspaces/GitHub/Repositories%20List/Flujo.workflow) (lista repos de GitHub y los muestra en su work page). Ahí pueden ir también work page y una Base `.base` nativa cuando haga falta persistir resultados.
+Al pulsar **Ejecutar workflow** en una work page, los eventos con
+parámetros abren un formulario: los valores de `with` aparecen primero y el
+resto se rellena con los predeterminados del evento. Lo que escribas se usa
+solo en esa ejecución; `page-open` sigue tomando los valores del archivo.
 
-La **work page** pide datos por **salida nombrada** del workflow (nodo `return`, p. ej. `repositorios`). El nodo `print` solo sirve para inspeccionar en el workflow; no es el puente hacia la página. Declara un identificador estable con `workflow` en el nodo de evento. En `workflows` puedes indicar `event` para elegir el evento; si el evento es `page-open`, la página lo ejecuta al abrirse. El plugin genera las filas técnicas en `_datos/` y las excluye de Git en esta bóveda. Sin `workspace.json`, el plugin no trata la carpeta como workspace. Comandos: **Crear workspace…**, **Crear family de workspace…**, **Crear workflow…** / **Crear work page en el workspace activo…**.
+### Paneles
 
-Al pulsar **Ejecutar workflow** en una work page, los eventos con `inputs` abren un formulario. Los valores de `with` se muestran primero y el resto se rellena con los predeterminados del evento. Lo que escribas se usa en esa ejecución. `page-open` sigue tomando los valores del archivo.
+Los paneles viven en `Paneles/`. Un bloque `type: view` usa el identificador
+`workflow` para ejecutar desde cualquier nota y puede mostrar una salida
+nombrada con `output`. Acepta `with: { dias: 60 }` para pasar parámetros, y
+cada conjunto de valores guarda su propia ejecución en memoria. La Base solo
+la publica la ejecución con valores predeterminados; añade `publish: true`
+para publicar también desde un panel con parámetros. Si quieres filtros y
+vistas nativas, indica por ejemplo `base: "Resultados.base#Repositorios"`:
+el bloque incrusta la Base del paquete y actualiza la vista al publicar. Las
+referencias antiguas por `canvas` y `start` siguen disponibles; el campo
+nuevo es `event`.
 
-Los paneles viven en `Paneles/`. Un bloque `type: view` usa el identificador `workflow` para ejecutar desde cualquier nota y puede mostrar una salida nombrada con `output`. También acepta `with: { dias: 60 }` para pasar parámetros, y cada conjunto de valores guarda su propia ejecución en memoria. La Base solo la publica la ejecución que usa los valores predeterminados; añade `publish: true` al bloque para publicar desde un panel con parámetros. Si quieres filtros y vistas nativas, indica por ejemplo `base: "Resultados.base#Repositorios"`. El bloque incrusta la Base del paquete y actualiza la vista al publicar. Las referencias antiguas por `canvas` y `start` siguen disponibles; el campo nuevo es `event`. Las salidas estructuradas de la ejecución viven en memoria y la proyección tabular queda guardada en la bóveda.
+### Límites
 
-Esta primera versión admite una entrada por nodo, varias salidas y hasta 50 consultas por ejecución, contando las de los workflows llamados. Una llamada encadena hasta 3 workflows y las llamadas circulares se rechazan antes de la primera consulta, con el camino completo en el mensaje («Llamada circular: a → b → a»). Usa `for` para recorrer datos y conserva el grafo sin ciclos.
+Esta primera versión admite una entrada por nodo, varias salidas y hasta 50
+consultas por ejecución, contando las de los workflows llamados. Una
+llamada encadena hasta 3 workflows y las llamadas circulares se rechazan
+antes de la primera consulta, con el camino completo en el mensaje
+(«Llamada circular: a → b → a»). Usa `for` para recorrer datos y conserva el
+grafo sin ciclos.
 
-[Abrir Repositories List](../../ComposioPluginVault/Workspaces/GitHub/Repositories%20List/Repositories%20List.workpage) · [Abrir el workflow](../../ComposioPluginVault/Workspaces/GitHub/Repositories%20List/Flujo.workflow)
+[Abrir Repositories List](../../ComposioPluginVault/Workspaces/GitHub/Repositories%20List/Repositories%20List.workpage) ·
+[Abrir el workflow](../../ComposioPluginVault/Workspaces/GitHub/Repositories%20List/Flujo.workflow)

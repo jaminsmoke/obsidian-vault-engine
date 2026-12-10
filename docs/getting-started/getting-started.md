@@ -1,67 +1,123 @@
 # Primeros pasos
 
-Esta página deja el plugin listo para usar: instalar, conectar con Composio y ejecutar tu primer bloque en una nota. El resto del manual sigue a partir de aquí: [Panel y uso](../panel/usage.md), [Bloques](../blocks/blocks.md) y [Workflows](../workspaces/workflows.md).
+En esta página dejas el plugin listo para usar: instalarlo, guardar tu clave,
+conectar una app y ver tu primer bloque funcionando en una nota.
+
+Al terminar tendrás una app conectada (por ejemplo GitHub) y un bloque que
+consulta un dato real. Después puedes seguir con [Panel y uso](../panel/usage.md),
+[Bloques](../blocks/blocks.md) y [Workflows](../workspaces/workflows.md).
 
 ## Antes de empezar
 
+Necesitas:
+
 - Obsidian **1.15.1** o superior, en escritorio.
-- Una cuenta de [Composio](https://composio.dev) con al menos una app conectada (por ejemplo, GitHub) y su **Project API key**.
-- La clave se guarda en el **SecretStorage** de Obsidian, nunca en claro en `data.json`. Para el detalle de cifrado, permisos y rotación, ver [Seguridad](../security.md).
+- Una cuenta de [Composio](https://composio.dev) con acceso a su panel.
+- La **Project API key** de tu proyecto de Composio. La encontrarás en
+  **Settings → Project Settings → API Keys**.
+
+El plugin guarda la clave en el almacén seguro de Obsidian (SecretStorage),
+nunca como texto sin proteger en los ajustes del plugin. El detalle de
+encriptación, permisos y rotación está en [Seguridad](../security.md).
+
+**Permisos y escritura.** Por defecto, el plugin arranca en modo de solo
+lectura. Las acciones que escriben en tus apps (crear, actualizar o borrar
+algo) necesitan además tu permiso expreso en Ajustes y, normalmente, una
+confirmación justo antes de ejecutarse. Puedes empezar conectando una app y
+probando con lecturas; la escritura se activa cuando tú decidas.
 
 ## 1. Instalar el plugin
 
-**Desde el catálogo de la comunidad** (forma habitual):
+**Desde el catálogo de la comunidad** (la forma habitual):
 
 1. Ajustes → Plugins de la comunidad → Explorar.
 2. Busca «Composio Tools», instálalo y actívalo.
 
-**Manual**, si lo descargas de las releases de GitHub:
+**A mano**, si lo descargas de las releases de GitHub:
 
-1. Descarga `main.js`, `manifest.json` y `styles.css` del [último release](https://github.com/jaminsmoke/obsidian-composio-tools/releases/latest).
-2. Cópialos a `<bóveda>/.obsidian/plugins/composio-tools/`.
+1. Descarga `main.js`, `manifest.json` y `styles.css` del
+   [último release](https://github.com/jaminsmoke/obsidian-composio-tools/releases/latest).
+2. Cópialos en la carpeta de plugins de tu bóveda:
+   `<tu bóveda>/.obsidian/plugins/composio-tools/`.
 3. Activa **Composio Tools** en Ajustes → Plugins de la comunidad.
 
 ## 2. Guardar la clave del proyecto
 
-Sin clave guardada, el **asistente de configuración** se abre solo (también puedes abrirlo con el comando *Abrir el asistente de configuración de Composio* o desde el botón en Ajustes). Te guía para crear la clave, probarla, conectar una app e insertar un bloque de ejemplo; puedes saltarlo y volver cuando quieras.
+Sin clave guardada, el **asistente de configuración** se abre solo al activar
+el plugin. Te guía paso a paso: crear la clave, probarla, conectar una app e
+insertar un bloque de ejemplo. Puedes saltarlo y volver cuando quieras,
+desde el comando *Abrir el asistente de configuración de Composio* o desde el
+botón en Ajustes.
 
-Automáticamente, en Ajustes → Composio Tools:
+Para hacerlo a mano, en Ajustes → Composio Tools:
 
-1. Pega la **Project API key** de tu proyecto de Composio.
-   - En Composio: Settings → Project Settings → API Keys.
-2. Opcional: limita los toolkits con una lista separada por comas (`gmail, github, slack`).
+1. Pega la **Project API key** de tu proyecto.
+2. Opcional: limita el plugin a unas apps concretas escribiendo sus nombres
+   separados por comas (por ejemplo `github, gmail, slack`). Si lo dejas
+   vacío, el plugin puede usar todas las apps del proyecto.
 3. Pulsa **Probar conexión**.
 
-> Recomendado: crea una **clave acotada (scoped)** con solo los permisos que usa el plugin, en vez de una clave con acceso total. Los cuatro permisos están listados en [Seguridad](../security.md#clave-acotada-recomendada).
+> **Recomendado:** crea una **clave acotada** con solo los permisos que usa el
+> plugin, en vez de una clave con acceso total al proyecto. Los cuatro
+> permisos mínimos están en [Seguridad](../security.md#clave-acotada-recomendada).
 
-Al guardar, el plugin prueba la clave contra Composio y muestra el resultado bajo el campo. Si Composio la rechaza (401 o 403) se conserva la clave anterior; un fallo de red no descarta la nueva. La tarjeta de estado incluye un **semáforo de seguridad** (almacén, alcance, escritura, toolkits, URL base).
+Al guardar, el plugin prueba la clave contra Composio y te muestra el
+resultado bajo el campo:
+
+- Si la clave es válida, queda guardada y la tarjeta de estado lo refleja.
+- Si Composio la rechaza, se conserva la clave anterior (si la había): no se
+  sustituye por una clave que no funciona.
+- Si falla la red, la nueva clave se conserva igualmente; podrás comprobarla
+  al recuperar la conexión.
+
+La **tarjeta de estado** incluye un resumen de seguridad (cómo se guarda la
+clave, alcance, escritura, apps permitidas y dirección del servidor). Si
+algo aparece en aviso, pulsa su acción para ir directamente a corregirlo.
 
 ![Ajustes de Composio](../images/getting-started/ajustes.png)
 
 ## 3. Elegir un User ID
 
-El **User ID** es tu identificador dentro del proyecto de Composio (por ejemplo `mi-usuario` o `obsidian-user` si es tu primera conexión). No es un login: es el `user_id` con el que el plugin crea la sesión y bajo el que se ven las cuentas conectadas.
+El **User ID** es el identificador con el que el plugin se presenta dentro de
+tu proyecto de Composio. No es tu contraseña ni tu email: es una etiqueta,
+como `mi-usuario` o `obsidian-user`, bajo la que quedan registradas las
+cuentas conectadas.
 
-- Si ya conectaste apps en Composio, usa el mismo User ID con el que las vinculaste.
-- Si cambias el User ID, se crea una sesión nueva; las cuentas visibles pasan a ser las de ese identificador.
-- Puedes cambiarlo cuando quieras desde Ajustes (con confirmación).
+- Si ya conectaste apps en Composio, usa el **mismo User ID** con el que las
+  vinculaste; si no, verás las cuentas de otro identificador.
+- Si es tu primera conexión, puedes empezar con `obsidian-user`.
+- Puedes cambiarlo cuando quieras desde Ajustes (te pedirá confirmación).
+  Al cambiarlo se crea una sesión nueva y pasan a verse las cuentas de ese
+  identificador; las conexiones anteriores no se borran, solo cambian de
+  User ID. Vuelve al identificador anterior para verlas de nuevo.
 
 ## 4. Conectar tu primera app
 
-Con la clave guardada, en la vista derecha **Conexiones** (o con el comando *Conectar una app con Composio*):
+Con la clave guardada, abre la vista derecha **Conexiones**
+(o usa el comando *Conectar una app con Composio*):
 
-1. Busca la app (por ejemplo, GitHub) en la lista del proyecto.
-2. Pulsa **Conectar**: se abre el Connect Link en el navegador del sistema.
-3. Autoriza en Composio y espera a que la cuenta quede **ACTIVE**; el plugin espera hasta entonces.
-4. Una app puede tener varias cuentas: usa **Añadir cuenta** para sumar otra y elige la cuenta al ejecutar una tool.
+1. Busca la app que quieres conectar (por ejemplo, GitHub). Puedes filtrar
+   por las que ya están conectadas con la pestaña **Conectadas**.
+2. Pulsa **Conectar**. Se abre una página de Composio en tu navegador del
+   sistema (el Connect Link).
+3. Autoriza el acceso en esa página y vuelve a Obsidian. El plugin espera
+   hasta que la cuenta aparece como **activa**; puede tardar unos segundos.
+4. Una app puede tener **varias cuentas** (por ejemplo, dos cuentas de
+   GitHub): usa **Añadir cuenta** para sumar otra y elige cuál usar al
+   ejecutar cada herramienta, desde el selector de cuenta del panel o en el
+   propio bloque.
 
-El detalle de subpestañas, búsqueda y cuentas está en [Panel y uso](../panel/usage.md#conexiones-vista-lateral).
+El detalle de pestañas, búsqueda y cuentas está en
+[Panel y uso](../panel/usage.md#conexiones-vista-lateral).
 
 ![Conexiones de Composio](../images/panel/conexiones.png)
 
 ## 5. Tu primer bloque
 
-Abre una nota y pega un bloque `composio`. Este muestra, en una sola llamada, el nombre y las estrellas de un repositorio público de ejemplo:
+Un **bloque** es un fragmento de nota que consulta tu app conectada y pinta
+el resultado ahí mismo. Abre una nota nueva y pega este bloque `composio`;
+muestra el nombre y las estrellas de un repositorio público de ejemplo en
+una sola consulta:
 
 ````markdown
 ```composio
@@ -79,12 +135,28 @@ args:
 ```
 ````
 
-Sustituye `owner` y `repo` por un repositorio de tu cuenta conectada. Los tipos disponibles son `value`, `fields`, `list`, `table`, `chart`, `timeline`, `button`, `actions` y `form`, más la variante en línea `composio:` dentro de una frase. Cada tipo, sus campos, las variables (`{{title}}`, `{{content}}`, `{{selection}}`…) y la caché están en [Bloques](../blocks/blocks.md); también puedes insertarlo desde el submenú **Composio** de Editing Toolbar o con el comando *Insertar marco Composio*.
+Cambia `owner` y `repo` por un repositorio de tu cuenta conectada. Si todo
+va bien, verás el nombre y el número de estrellas ya actualizados.
+
+No hace falta escribir los bloques a mano: puedes insertarlos desde el
+submenú **Composio** de la barra de edición, o con el comando *Insertar
+marco Composio*, eligiendo la herramienta y el tipo de bloque. Los tipos
+disponibles son `value`, `fields`, `list`, `table`, `chart`, `timeline`,
+`button`, `actions` y `form`, más la variante en línea `composio:` para
+meter un valor dentro de una frase.
+
+Cada tipo, sus campos, las variables (por ejemplo `{{title}}` o
+`{{selection}}`) y la actualización de datos están explicados en
+[Bloques](../blocks/blocks.md).
 
 ![Bloque en una nota](../images/blocks/bloque.png)
 
 ## Siguiente paso
 
-- [Panel y uso](../panel/usage.md): abrir el panel, herramientas y conexiones, ejecutar e insertar.
-- [Workflows](../workspaces/workflows.md): automatizar con workspaces, workflows y work pages.
-- [Seguridad](../security.md): clave acotada, modo seguro y acciones de escritura.
+- [Panel y uso](../panel/usage.md): abrir el panel, herramientas y
+  conexiones, ejecutar e insertar.
+- [Bloques](../blocks/blocks.md): los nueve tipos de bloque, con ejemplos.
+- [Workflows](../workspaces/workflows.md): automatizar con workspaces,
+  workflows y work pages.
+- [Seguridad](../security.md): clave acotada, modo seguro y acciones de
+  escritura.
