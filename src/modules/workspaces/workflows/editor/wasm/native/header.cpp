@@ -2,7 +2,6 @@
 #include "graph.hpp"
 #include <imgui_internal.h>
 #include <imgui_node_editor.h>
-#include <algorithm>
 #include <initializer_list>
 
 struct HeaderStyle {
@@ -13,10 +12,17 @@ struct HeaderStyle {
 
 namespace {
 constexpr unsigned kEventAccent = 0xe8757b;
-constexpr float kLineGap = 4.0f;
+constexpr float kHeaderHeight = 62.0f;
+constexpr float kTitleTop = 10.0f;
+constexpr float kTitleSize = 14.0f;
+constexpr float kDetailSize = 13.0f;
+constexpr float kLineGap = 3.0f;
+constexpr float kDetailTop = kTitleTop + kTitleSize + kLineGap;
+constexpr float kAnnotationTop = kDetailTop + kDetailSize + kLineGap;
 
 struct HeaderLine {
     const std::string& value;
+    float offset;
     float size;
     ImU32 color;
 };
@@ -110,20 +116,8 @@ void drawHeader(const Node& node, float contentWidth) {
     auto* ink = ImGui::GetWindowDrawList();
     const ImVec4 padding = ax::NodeEditor::GetStyle().NodePadding;
     const ImVec2 origin = ImGui::GetCursorScreenPos();
-    const float fontSize = ImGui::GetFontSize();
-    const ImU32 secondary = ImColor(ImLerp(gTheme.text, gTheme.muted, 0.38f));
-    const HeaderLine lines[] = {
-        {node.title, fontSize + 1.0f, ImColor(gTheme.text)},
-        {node.detail, fontSize, secondary},
-        {node.annotation, fontSize, secondary},
-    };
-    float textHeight = 0.0f;
-    for (const HeaderLine& line : lines) {
-        if (!line.value.empty()) textHeight += line.size + (textHeight > 0.0f ? kLineGap : 0.0f);
-    }
-    const float height = std::max(fontSize + 23.0f, textHeight + 16.0f);
     const ImVec2 top(origin.x - padding.x + 1.0f, origin.y - padding.y + 1.0f);
-    const ImVec2 bottom(origin.x + contentWidth + padding.z - 1.0f, top.y + height);
+    const ImVec2 bottom(origin.x + contentWidth + padding.z - 1.0f, top.y + kHeaderHeight);
     ImGui::Dummy(ImVec2(contentWidth, bottom.y - origin.y));
 
     const ImVec4 accent = accentColor(node.header->accent);
@@ -137,8 +131,7 @@ void drawHeader(const Node& node, float contentWidth) {
     const ImU32 divider = ImColor(ImLerp(gTheme.border, accent, gTheme.light ? 0.39f : 0.54f));
     ink->AddLine(ImVec2(top.x, bottom.y - 0.5f), ImVec2(bottom.x, bottom.y - 0.5f), divider);
 
-    const float mid = (top.y + bottom.y) * 0.5f;
-    const ImVec2 icon(origin.x + 12.0f, mid);
+    const ImVec2 icon(origin.x + 12.0f, top.y + kTitleTop + kTitleSize * 0.5f);
     const ImU32 glyph = ImColor(ImLerp(accent, gTheme.text, gTheme.light ? 0.71f : 0.49f));
     const ImU32 chip = ImColor(ImLerp(gTheme.nodeBg, accent, gTheme.light ? 0.10f : 0.16f));
     ink->AddRectFilled(ImVec2(icon.x - 12, icon.y - 12), ImVec2(icon.x + 12, icon.y + 12), chip, 5.0f);
@@ -148,14 +141,18 @@ void drawHeader(const Node& node, float contentWidth) {
     const float textWidth = contentWidth - 33.0f;
     const ImVec2 mouse = ImGui::GetMousePos();
     const bool hoverText = ImGui::IsItemHovered() && mouse.x >= textX;
-    float y = mid - textHeight * 0.5f;
+    const ImU32 secondary = ImColor(ImLerp(gTheme.text, gTheme.muted, 0.38f));
+    const HeaderLine lines[] = {
+        {node.title, kTitleTop, kTitleSize, ImColor(gTheme.text)},
+        {node.detail, kDetailTop, kDetailSize, secondary},
+        {node.annotation, kAnnotationTop, kDetailSize, secondary},
+    };
     for (const HeaderLine& line : lines) {
         if (line.value.empty()) continue;
+        const float y = top.y + line.offset;
         const bool clipped = drawText(ink, ImVec2(textX, y), line.size, textWidth, line.color, line.value);
-        const float nextY = y + line.size + kLineGap;
-        if (clipped && hoverText && mouse.y >= y - kLineGap * 0.5f && mouse.y < nextY - kLineGap * 0.5f) {
+        if (clipped && hoverText && mouse.y >= y && mouse.y < y + line.size) {
             showFullText(line.value);
         }
-        y = nextY;
     }
 }
