@@ -23,25 +23,25 @@ Detailed usage and security notes live in [`docs/`](docs/README.md). The develop
 
 ## Screenshots
 
-Side panel: tools grouped by app and by function (read/write), with list → detail navigation and a warning when an app is not connected.
+Connections panel: every app in the project, with search, **All / Connected** tabs and a Connect Link for each app.
 
-![Composio panel](docs/images/panel/panel.png)
+![Composio connections panel](docs/images/panel/panel.png)
 
-Tools inside a functional group under Read, with its count and every tool's detail.
-
-![Functional tool groups](docs/images/panel/panel-grupos.png)
-
-Connections: every app in the project, connected ones first, with search and a Connect Link for each.
-
-![Composio connections](docs/images/panel/conexiones.png)
-
-Settings: connection status, encrypted keys and behaviour controls.
+Settings: connection status, encrypted keys and behaviour controls. The identifying text is hidden in this capture.
 
 ![Composio settings](docs/images/getting-started/ajustes.png)
 
 `fields` block in a note: several values from a single call.
 
 ![Note block](docs/images/blocks/bloque.png)
+
+Workflow in Canvas: an event, a tool call and a published output, connected by execution and data lines.
+
+![Workflow in Canvas](docs/images/workspaces/workflow.png)
+
+Work page: runs a workflow and shows its named output, with a **Run workflow** button.
+
+![Work page](docs/images/workspaces/workpage.png)
 
 ## What it does
 

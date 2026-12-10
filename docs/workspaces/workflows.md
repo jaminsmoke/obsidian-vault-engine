@@ -15,6 +15,8 @@ Canvas. Los archivos `.canvas` siguen abriéndose en Canvas.
 > (un `workspace.json` y un `.workflow`), conéctale una salida y ejecútalo.
 > Los ejemplos reales enlazados en esta guía ya hacen ese papel.
 
+![Workflow en Canvas con tres nodos conectados: evento, herramienta y salida](../images/workspaces/workflow.png)
+
 ## Crear y conectar nodos
 
 Cada tarjeta es un **nodo** con un `id` único y, opcionalmente, una etiqueta.
@@ -246,6 +248,7 @@ workspace en la raíz, y en cada family o workspace un selector (workflow o
 work page mínima; sin Base automática). El mínimo de un paquete es el
 manifiesto más un `.workflow`.
 
+![Work page con el botón Ejecutar workflow y el estado de la última ejecución](../images/workspaces/workpage.png)
 
 Ejemplo canónico: [Repositories List](../../ComposioPluginVault/Workspaces/GitHub/Repositories%20List/Flujo.workflow)
 lista tus repos de GitHub y los muestra en su work page. Ahí pueden ir

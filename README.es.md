@@ -23,25 +23,25 @@ La documentación de uso y seguridad vive en [`docs/`](docs/README.md). La bóve
 
 ## Capturas
 
-Panel lateral: tools agrupadas por app y por función (lectura/escritura), navegación lista → detalle y aviso cuando una app no está conectada.
+Panel de Conexiones: todas las apps del proyecto, con búsqueda, pestañas **Todas / Conectadas** y Connect Link en cada una.
 
-![Panel de Composio](docs/images/panel/panel.png)
+![Panel de Conexiones de Composio](docs/images/panel/panel.png)
 
-Herramientas de un grupo funcional dentro de Lectura, con su contador y el detalle de cada tool.
-
-![Grupos funcionales de herramientas](docs/images/panel/panel-grupos.png)
-
-Conexiones: todas las apps del proyecto, con las conectadas primero, búsqueda y Connect Link en cada una.
-
-![Conexiones de Composio](docs/images/panel/conexiones.png)
-
-Ajustes: estado de la conexión, claves cifradas y controles de comportamiento.
+Ajustes: estado de la conexión, claves cifradas y controles de comportamiento. El texto identificativo está oculto en esta captura.
 
 ![Ajustes de Composio](docs/images/getting-started/ajustes.png)
 
 Bloque `fields` en una nota: varios datos de una sola llamada.
 
 ![Bloque de nota](docs/images/blocks/bloque.png)
+
+Workflow en Canvas: un evento, una llamada a herramienta y una salida publicada, conectados por líneas de ejecución y de datos.
+
+![Workflow en Canvas](docs/images/workspaces/workflow.png)
+
+Work page: ejecuta un workflow y muestra su salida nombrada, con un botón **Ejecutar workflow**.
+
+![Work page](docs/images/workspaces/workpage.png)
 
 ## Qué hace
 
