@@ -49,11 +49,11 @@ La cabecera es una banda fina al estilo de Unreal Engine (`renderNodeHeading` en
 - **Subtítulo bajo la banda**, atenuado en cursiva: `Familia · Contexto` siempre presente (`Evento · Manual`, `Llamada · Herramienta`, `Control · Condición`); en eventos, el legado o el `name` registrado se añaden ahí, nunca dentro de la banda.
 - **Detalle fuera**: el `nodeSummary` (`github · List repositories`, `Entradas · dias`, `elementos · es mayor que · 0`) va en el cuerpo, no en la cabecera.
 
-En el editor integrado el mismo orden lo prepara `scene.ts`/`events.ts` y lo dibuja el motor nativo (`header.cpp`, banda de 28 px). El `editor.wasm` versionado aún no incluye esa banda: hay que regenerarlo con `scripts/workflow-wasm/build.ps1` cuando Docker/Emscripten estén activos.
+En el editor integrado el mismo orden lo prepara `scene.ts`/`events.ts` y lo dibuja el motor nativo (`header.cpp`, banda de 28 px).
 
 ![[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Imagenes/Nodo base - cabecera escena.svg]]
 
-Cuatro nodos conectados sobre la rejilla, todos con la misma cabecera: dos de Evento (`Actualizar`, `Al abrir la página`), uno de Llamada (`Listar repositorios`) y uno de Control (`¿Hay repositorios activos?`).
+Cuatro nodos conectados sobre la rejilla, todos con la misma cabecera: dos de Evento (`Actualizar`, `Al abrir la página`), uno de Llamada (`Listar repositorios`) y uno de Control (`¿Hay repositorios activos?`). Para revisarlo en Obsidian abre [[Muestra cabeceras]] (diez tipos + variantes de Evento); los flujos reales de GitHub, Dataview y Templater no hace falta rehacerlos.
 
 ## Cuerpo
 
