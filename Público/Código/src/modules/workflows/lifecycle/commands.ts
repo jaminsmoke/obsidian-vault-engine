@@ -6,9 +6,11 @@ import type { VaultZone } from "../../vault-system";
 import { workflowTemplateChoices } from "../templates/catalog";
 import { WorkflowPicker } from "../ui/picker";
 import {
+  resolveLogicalFolder,
   validateWorkflowCreation,
   workflowFilePreview,
   workflowTitleChanges,
+  workpageFileFromTitle,
 } from "./validation";
 import {
   canUseLogicalWorkflows,
@@ -33,6 +35,8 @@ class CreateWorkflowModal extends Modal {
   private busy = false;
   private errorEl: HTMLElement | undefined;
   private previewEl: HTMLElement | undefined;
+  private targetEl: HTMLElement | undefined;
+  private readonly initialFolder: string;
 
   constructor(
     app: App,
@@ -47,6 +51,7 @@ class CreateWorkflowModal extends Modal {
     super(app);
     this.zone = initial.zone;
     this.folderValue = initial.folder;
+    this.initialFolder = initial.folder;
   }
 
   onOpen(): void {
@@ -79,17 +84,42 @@ class CreateWorkflowModal extends Modal {
         drop.addOption("public", t("ws.zonePublic"));
         drop.addOption("private", t("ws.zonePrivate"));
         drop.setValue(this.zone);
-        drop.onChange((value) => { this.zone = value === "private" ? "private" : "public"; });
+        drop.onChange((value) => {
+          this.zone = value === "private" ? "private" : "public";
+          this.updateTargetPreview();
+        });
       });
 
+    let folderInput: { setValue(value: string): unknown } | null = null;
     new Setting(contentEl)
       .setName(t("ws.folderOptional"))
-      .setDesc(t("ws.folderOptionalDesc"))
+      .setDesc(
+        this.initialFolder
+          ? `${t("ws.folderOptionalDesc")} ${t("ws.folderFromActive")}`
+          : t("ws.folderOptionalDesc"),
+      )
       .addText((text) => {
+        folderInput = text;
         text.setValue(this.folderValue);
         text.setPlaceholder("GitHub");
-        text.onChange((value) => { this.folderValue = value; });
+        text.onChange((value) => {
+          this.folderValue = value;
+          this.updateTargetPreview();
+        });
+      })
+      .addExtraButton((button) => {
+        button.setIcon("x").setTooltip(t("ws.clearFolder")).onClick(() => {
+          this.folderValue = "";
+          folderInput?.setValue("");
+          this.updateTargetPreview();
+        });
       });
+
+    this.targetEl = contentEl.createEl("p", {
+      cls: "ve-workflow-file-preview",
+      attr: { "aria-live": "polite" },
+    });
+    this.updateTargetPreview();
 
     this.errorEl = contentEl.createEl("p", { cls: "mod-warning", attr: { role: "alert", "aria-live": "polite" } });
     new Setting(contentEl).addButton((button) => {
@@ -109,6 +139,23 @@ class CreateWorkflowModal extends Modal {
     el.setText(
       t(changes ? "ws.workflowFilePreviewChanged" : "ws.workflowFilePreview", { file }),
     );
+    this.updateTargetPreview();
+  }
+
+  private updateTargetPreview(): void {
+    const el = this.targetEl;
+    if (!el) return;
+    const file = workflowFilePreview(this.titleValue);
+    if (!file) {
+      el.setText("");
+      return;
+    }
+    try {
+      const folder = resolveLogicalFolder(this.zone, this.folderValue);
+      el.setText(t("ws.targetPreview", { path: `${folder}/${file}` }));
+    } catch (error) {
+      el.setText(error instanceof Error ? error.message : String(error));
+    }
   }
 
   private async submit(): Promise<void> {
@@ -152,6 +199,8 @@ class CreateWorkpageModal extends Modal {
   private folderValue = "";
   private zone: VaultZone = "public";
   private busy = false;
+  private targetEl: HTMLElement | undefined;
+  private readonly initialFolder: string;
 
   constructor(
     app: App,
@@ -165,6 +214,7 @@ class CreateWorkpageModal extends Modal {
     super(app);
     this.zone = initial.zone;
     this.folderValue = initial.folder;
+    this.initialFolder = initial.folder;
   }
 
   onOpen(): void {
@@ -177,7 +227,10 @@ class CreateWorkpageModal extends Modal {
       .setName(t("ws.name"))
       .addText((text) => {
         text.setPlaceholder(t("ws.workpagePlaceholder"));
-        text.onChange((value) => { this.titleValue = value; });
+        text.onChange((value) => {
+          this.titleValue = value;
+          this.updateTargetPreview();
+        });
         text.inputEl.addEventListener("keydown", (event) => {
           if (event.key === "Enter") void this.submit();
         });
@@ -189,21 +242,64 @@ class CreateWorkpageModal extends Modal {
         drop.addOption("public", t("ws.zonePublic"));
         drop.addOption("private", t("ws.zonePrivate"));
         drop.setValue(this.zone);
-        drop.onChange((value) => { this.zone = value === "private" ? "private" : "public"; });
+        drop.onChange((value) => {
+          this.zone = value === "private" ? "private" : "public";
+          this.updateTargetPreview();
+        });
       });
 
+    let folderInput: { setValue(value: string): unknown } | null = null;
     new Setting(contentEl)
       .setName(t("ws.folderOptional"))
-      .setDesc(t("ws.folderOptionalDesc"))
+      .setDesc(
+        this.initialFolder
+          ? `${t("ws.folderOptionalDesc")} ${t("ws.folderFromActive")}`
+          : t("ws.folderOptionalDesc"),
+      )
       .addText((text) => {
+        folderInput = text;
         text.setValue(this.folderValue);
         text.setPlaceholder("GitHub");
-        text.onChange((value) => { this.folderValue = value; });
+        text.onChange((value) => {
+          this.folderValue = value;
+          this.updateTargetPreview();
+        });
+      })
+      .addExtraButton((button) => {
+        button.setIcon("x").setTooltip(t("ws.clearFolder")).onClick(() => {
+          this.folderValue = "";
+          folderInput?.setValue("");
+          this.updateTargetPreview();
+        });
       });
+
+    this.targetEl = contentEl.createEl("p", {
+      cls: "ve-workflow-file-preview",
+      attr: { "aria-live": "polite" },
+    });
+    this.updateTargetPreview();
 
     new Setting(contentEl).addButton((button) => {
       button.setButtonText(t("ws.create")).setCta().onClick(() => void this.submit());
     });
+  }
+
+  private updateTargetPreview(): void {
+    const el = this.targetEl;
+    if (!el) return;
+    let file: string;
+    try {
+      file = workpageFileFromTitle(this.titleValue);
+    } catch {
+      el.setText("");
+      return;
+    }
+    try {
+      const folder = resolveLogicalFolder(this.zone, this.folderValue);
+      el.setText(t("ws.targetPreview", { path: `${folder}/${file}` }));
+    } catch (error) {
+      el.setText(error instanceof Error ? error.message : String(error));
+    }
   }
 
   private async submit(): Promise<void> {

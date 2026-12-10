@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.57
+
+- **Ruta final y carpeta explicada al crear (P177).** Los diálogos de workflow y work page muestran dónde se guardará el archivo; la carpeta prerrellenada se explica y se puede vaciar con un clic.
+
 ## 0.8.56
 
 - **Cambiar de idioma ya no deja la página General en blanco (P176).** La página se reevalúa en su sitio, con los textos en el idioma nuevo.

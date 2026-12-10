@@ -22,6 +22,9 @@ El nombre del archivo se normaliza a minúsculas sin acentos (`Reunión semanal`
 entre workflows. El diálogo muestra el nombre final mientras escribes y avisa
 cuando el texto cambia.
 
+La carpeta viene prerrellenada con la de la nota activa y se puede vaciar con
+la ✕ del campo; debajo se ve la ruta final completa antes de crear.
+
 ![Workflow en Canvas con tres nodos conectados: evento, herramienta y salida](../images/workflows/workflow.png)
 
 ## Crear y conectar nodos
