@@ -13,6 +13,7 @@ import {
   type WorkspaceTreeRole,
 } from "../../families/format";
 import { workspaceCheck } from "../manifest/package";
+import { mutationNeedsRepaint } from "../../../vault-system/host/explorer-mutations";
 import { isExplorerPaintLocked } from "../../../vault-system/host/explorer-paint-lock";
 
 const TAG_CLASS = "ve-nav-folder-tag";
@@ -142,8 +143,9 @@ export function registerWorkspaceExplorer(plugin: Plugin): void {
     });
     for (const doc of docs) {
       for (const root of Array.from(doc.querySelectorAll(".nav-files-container"))) {
-        const observer = new MutationObserver(() => {
-          // Bajo lock: encolar retry (schedule ya reintenta); no droppear.
+        const observer = new MutationObserver((records) => {
+          // Mismo filtro que Project Vault: ignorar colapso/expansión de carpetas.
+          if (!mutationNeedsRepaint(records)) return;
           schedule();
         });
         observer.observe(root, { childList: true, subtree: true });

@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.28
+
+- **Sin cascada al colapsar zonas (P151).** Expandir/colapsar Privado/Público ya no dispara repaint estructural; si Obsidian quita el root, se restaura en el mismo tick.
+
 ## 0.8.27
 
 - **Project root sticky (P150).** Si Obsidian poda el root sintético, se vuelve a pintar: la eliminación ya no se ignora, el schedule reintenta bajo candado y al soltar se comprueba que el root siga vivo.

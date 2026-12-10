@@ -6,7 +6,10 @@ import {
   onExplorerPaintUnlock,
   withExplorerPaintLock,
 } from "./explorer-paint-lock";
-import { mutationNeedsRepaint } from "./explorer-mutations";
+import {
+  mutationNeedsRepaint,
+  mutationRemovesSyntheticRoot,
+} from "./explorer-mutations";
 import { paintExplorer } from "./explorer-paint";
 import { bindProjectVaultExplorerRefresh } from "./explorer-refresh";
 import {
@@ -42,6 +45,12 @@ export function registerProjectVaultExplorer(plugin: Plugin): void {
   const composio = plugin as VaultEnginePlugin;
   let scheduled = 0;
 
+  const paintNow = (): void => {
+    withExplorerPaintLock(() => {
+      paintExplorer(composio);
+    });
+  };
+
   const schedule = (): void => {
     if (scheduled) return;
     // Bajo lock: reintentar (mismo patrón que Workspaces); no tirar el trabajo.
@@ -58,9 +67,7 @@ export function registerProjectVaultExplorer(plugin: Plugin): void {
         schedule();
         return;
       }
-      withExplorerPaintLock(() => {
-        paintExplorer(composio);
-      });
+      paintNow();
     }, 50);
   };
 
@@ -79,12 +86,20 @@ export function registerProjectVaultExplorer(plugin: Plugin): void {
     for (const doc of docs) {
       for (const root of Array.from(doc.querySelectorAll(".nav-files-container"))) {
         const observer = new MutationObserver((records) => {
-          if (isExplorerPaintLocked()) {
-            // Encolar ensure-alive al soltar; no droppear rebuilds de Obsidian.
-            schedule();
+          // Root podado: restaurar en el mismo tick (sin debounce de 50ms).
+          if (mutationRemovesSyntheticRoot(records)) {
+            if (isExplorerPaintLocked()) {
+              schedule();
+              return;
+            }
+            paintNow();
             return;
           }
           if (!mutationNeedsRepaint(records)) return;
+          if (isExplorerPaintLocked()) {
+            schedule();
+            return;
+          }
           schedule();
         });
         observer.observe(root, { childList: true, subtree: true });
