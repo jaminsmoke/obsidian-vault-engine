@@ -82,8 +82,8 @@ Fuentes: `ui/card/card.ts`, `ui/card/appearance.ts`, `editor/scene.ts`, `editor/
 | Detalle `nodeSummary` | En el “cuerpo” HTML / `detail` del editor | **No es el cuerpo**; cabecera / recorte / omitir pendiente |
 | Botón Ejecutar / Reintentar | En el nodo (evento) | **Fuera del nodo** — ejecución por conexiones de flujo |
 | Botón Inspeccionar | En el nodo | **Fuera del nodo** — selección → panel |
-| Pin de flujo | Triángulo pequeño / texto `Entrada`·`Salida` | **Fila de cuerpo**; forma exec tipo Unreal (ver catálogo); hay que rediseñarlo |
-| Pin de datos (lista, valor, params) | Cuadrado / círculo al borde | **Filas bajo el flujo** en el cuerpo; formas y colores por tipo aún por cerrar |
+| Pin de flujo | Triángulo pequeño / texto `Entrada`·`Salida` | **Fila de cuerpo**; chevron Unreal →; relleno/hueco según cable (docs) |
+| Pin de datos (lista, valor, params) | Cuadrado / círculo al borde | **Filas bajo el flujo**; **círculo** (lista y valor); color por tipo; relleno/hueco según cable |
 | Estado de ejecución | Texto en HTML; borde en editor | Pendiente (¿borde solo, fila, nada?) |
 | Resultado `print` | En HTML si terminó | Pendiente |
 
@@ -95,7 +95,7 @@ Esquema viejo (referencia de *qué hay hoy*): detalle, estado e Inspeccionar. No
 
 ![[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Imagenes/Nodo base - cuerpo propuesta.svg]]
 
-Cabecera (título + subtítulo) + cuerpo = **filas de pines** con etiqueta alineada a cada pin (dentro del nodo, no colgando fuera). Sin Ejecutar/Inspeccionar ni `nodeSummary` en el cuerpo. La forma del pin de flujo sigue en mejora.
+Cabecera (título + subtítulo) + cuerpo = **filas de pines** con etiqueta alineada a cada pin (dentro del nodo, no colgando fuera). Sin Ejecutar/Inspeccionar ni `nodeSummary` en el cuerpo.
 
 ### Catálogo de pines
 
@@ -106,25 +106,36 @@ Cabecera (título + subtítulo) + cuerpo = **filas de pines** con etiqueta aline
 | Flujo entrada | Casi todos excepto `event` | Izquierda, fila superior | Triángulo / texto | Chevron exec; **punta →**; etiqueta centrada al eje del pin |
 | Flujo salida | Casi todos excepto `print` | Derecha, fila superior | Orientación ya corregida en docs | Mismo chevron **→**; en `if`: `Sí` / `No` |
 | Flujo solo salida | `event` | Derecha | Salida | Sin entrada de flujo |
-| Lista | Cuando publica lista | Datos (bajo el flujo) | Cuadrado cyan `kind: 1` | Círculo de datos (color lista) |
-| Valor / parámetro | `if`, inputs numéricos del evento | Datos | Círculo `kind: 2` | Círculo de datos (color valor) |
+| Lista | Cuando publica lista | Datos (bajo el flujo) | Cuadrado cyan `kind: 1` | **Círculo** de datos (cyan lista); no cuadrado |
+| Valor / parámetro | `if`, inputs numéricos del evento | Datos | Círculo `kind: 2` | **Círculo** de datos (naranja valor) |
 
-**Conectado vs suelto** (como Unreal): si el pin tiene cable → **relleno** sólido; si no → solo **contorno** (hueco). Vale para exec y para datos. La etiqueta del pin se alinea al **centro vertical** del glifo.
+**Conectado vs suelto** (regla dura, como Unreal):
+
+- Hay **cable** (o stub visible en un esquema) → pin **relleno** sólido.
+- **Sin cable** → solo **contorno** (hueco).
+- Vale para exec y para datos. En los esquemas el relleno **debe coincidir** con los cables dibujados (sin excepciones “de muestra”).
+- La etiqueta del pin se alinea al **centro vertical** del glifo.
 
 `kind` actual en el editor: `0` flujo, `1` lista, `2` valor. La tarjeta HTML aún no distingue formas.
 
 ### Discrepancias vs Unreal (para la siguiente ronda)
 
-Corregido en esquemas: el pin de **salida** apuntaba hacia dentro; en Unreal **entrada y salida de flujo apuntan con el flujo** (hacia la derecha).
+Corregido en esquemas: el pin de **salida** apuntaba hacia dentro; en Unreal **entrada y salida de flujo apuntan con el flujo** (hacia la derecha). Relleno/hueco coherente con cables en los SVG.
+
+Cerrado en **docs** (aún no en código):
+
+| Tema | Unreal | Docs (meta) | Código hoy |
+| --- | --- | --- | --- |
+| Forma del exec | Chevron / flecha | Chevron → | `graph.cpp`: triángulo simple |
+| Relleno / hueco | Cable → relleno | Misma regla | Siempre relleno |
+| Etiqueta del pin | Centrada al eje | `dominant-baseline` central | Ya cerca (`center.y - font/2`) |
+| Datos lista | Círculo | **Círculo** cyan (no cuadrado) | Cuadrado `kind: 1` |
+| Datos valor | Círculo | **Círculo** naranja | Círculo hueco fijo |
 
 Pendiente de debatir / cerrar en docs:
 
 | Tema | Unreal | Nosotros (hoy) |
 | --- | --- | --- |
-| Forma del exec | Chevron / flecha | Docs: chevron →; código (`graph.cpp`): triángulo simple |
-| Relleno / hueco | Conectado relleno; suelto contorno | Cerrado en **docs**; código aún no distingue |
-| Etiqueta del pin | Centrada al eje del pin | Cerrado en **docs**; revisar en código al aplicar |
-| Datos | Círculos por tipo | Docs: círculo lista/valor; código: lista = cuadrado; HTML = texto |
 | Cuerpo | Solo filas de pines (+ campos en el pin) | Código aún mezcla detalle, estado y botones |
 | Cable de flujo | Grueso, blanco | Editor según `kind`; HTML sin pines |
 | Cable de datos | Fino, color del tipo | Lista cyan; resto a definir |

@@ -44,7 +44,7 @@
 
   <text x="24" y="440" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">Reglas</text>
   <text x="24" y="466" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">1. Exec = chevron / flecha (no triángulo mínimo); punta → en ambos lados</text>
-  <text x="24" y="488" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">2. Con cable = relleno sólido; sin cable = solo stroke (hueco)</text>
-  <text x="24" y="510" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">3. Datos igual: círculo relleno o anillo; color por tipo (lista / valor…)</text>
+  <text x="24" y="488" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">2. Regla dura: cable (o stub) visible ↔ relleno; sin cable ↔ solo stroke (hueco)</text>
+  <text x="24" y="510" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">3. Datos = círculo (lista cyan / valor naranja); nunca cuadrado; misma regla relleno</text>
   <text x="24" y="532" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">4. Nombre del pin alineado al centro vertical del glifo</text>
 </svg>

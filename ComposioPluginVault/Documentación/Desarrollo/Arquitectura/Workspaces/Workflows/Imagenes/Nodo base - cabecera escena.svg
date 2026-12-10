@@ -37,7 +37,7 @@
   <text x="298" y="228" fill="#c8c8c8" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="end" dominant-baseline="central">dias</text>
   <circle cx="318" cy="228" r="7" fill="none" stroke="#eda870" stroke-width="1.8"/>
 
-  <!-- Llamada: Entrada y Salida conectadas; Lista der conectada, izq no -->
+  <!-- Llamada: Entrada cableada; Salida y Listas sueltas -->
   <rect x="426" y="120" width="290" height="130" rx="8" fill="#101010" stroke="#5a5a5a"/>
   <path d="M434 120h274a8 8 0 0 1 8 8v48H426v-48a8 8 0 0 1 8-8z" fill="url(#nb-ue-call)"/>
   <g fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -52,20 +52,20 @@
   <circle cx="442" cy="228" r="7" fill="none" stroke="#66bfd0" stroke-width="1.8"/>
   <text x="462" y="228" fill="#c8c8c8" font-family="Segoe UI, sans-serif" font-size="12" dominant-baseline="central">Lista</text>
   <text x="680" y="228" fill="#c8c8c8" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="end" dominant-baseline="central">Lista</text>
-  <circle cx="700" cy="228" r="7" fill="#66bfd0"/>
+  <circle cx="700" cy="228" r="7" fill="none" stroke="#66bfd0" stroke-width="1.8"/>
 
   <path d="M326 196 C 360 196, 400 196, 434 196" fill="none" stroke="#e8e8e8" stroke-width="2.5"/>
 
-  <!-- Evento page-open: salida suelta -->
+  <!-- Evento page-open: Salida cableada al control -->
   <rect x="44" y="280" width="290" height="120" rx="8" fill="#101010" stroke="#5a5a5a"/>
   <path d="M52 280h274a8 8 0 0 1 8 8v48H44v-48a8 8 0 0 1 8-8z" fill="url(#nb-ue-event)"/>
   <polygon points="59,292 52,304 57,304 55,310 63,298 58,298" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
   <text x="72" y="302" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="14" font-weight="600">Al abrir la página</text>
   <text x="72" y="320" fill="#f0c8cc" font-family="Segoe UI, sans-serif" font-size="11">Evento · Al abrir la página</text>
   <text x="298" y="356" fill="#e8e8e8" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="end" dominant-baseline="central">Salida</text>
-  <path d="M306 349 h12 l8 7 l-8 7 h-12 z" fill="none" stroke="#f2f2f2" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M306 349 h12 l8 7 l-8 7 h-12 z" fill="#f2f2f2"/>
 
-  <!-- Control: Entrada conectada, Sí conectado, No suelto, Valor suelto -->
+  <!-- Control: Entrada cableada; Sí / No / Valor sueltos -->
   <rect x="426" y="280" width="290" height="148" rx="8" fill="#101010" stroke="#5a5a5a"/>
   <path d="M434 280h274a8 8 0 0 1 8 8v48H426v-48a8 8 0 0 1 8-8z" fill="url(#nb-ue-control)"/>
   <g fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -79,7 +79,7 @@
   <path d="M434 349 h12 l8 7 l-8 7 h-12 z" fill="#f2f2f2"/>
   <text x="462" y="356" fill="#e8e8e8" font-family="Segoe UI, sans-serif" font-size="12" dominant-baseline="central">Entrada</text>
   <text x="680" y="356" fill="#8fd29a" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="end" dominant-baseline="central">Sí</text>
-  <path d="M688 349 h12 l8 7 l-8 7 h-12 z" fill="#f2f2f2"/>
+  <path d="M688 349 h12 l8 7 l-8 7 h-12 z" fill="none" stroke="#f2f2f2" stroke-width="1.8" stroke-linejoin="round"/>
   <text x="680" y="388" fill="#e88a8a" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="end" dominant-baseline="central">No</text>
   <path d="M688 381 h12 l8 7 l-8 7 h-12 z" fill="none" stroke="#f2f2f2" stroke-width="1.8" stroke-linejoin="round"/>
   <circle cx="442" cy="412" r="7" fill="none" stroke="#eda870" stroke-width="1.8"/>
@@ -87,8 +87,8 @@
 
   <path d="M326 356 C 360 356, 400 356, 434 356" fill="none" stroke="#e8e8e8" stroke-width="2.5"/>
 
-  <text x="24" y="492" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">— Exec chevron con punta → en ambos lados</text>
-  <text x="24" y="516" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">— Relleno = hay cable; hueco = pin suelto</text>
+  <text x="24" y="492" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">— Regla dura: hay cable visible ↔ pin relleno; sin cable ↔ hueco</text>
+  <text x="24" y="516" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">— Aquí: Actualizar→Listar y Al abrir→Control rellenos; Sí/No/Listas/dias/Valor huecos</text>
   <text x="24" y="540" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">— Etiqueta centrada en el eje vertical del pin</text>
   <text x="24" y="564" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12">Aún documental; el código aplicará el relleno según el grafo.</text>
 

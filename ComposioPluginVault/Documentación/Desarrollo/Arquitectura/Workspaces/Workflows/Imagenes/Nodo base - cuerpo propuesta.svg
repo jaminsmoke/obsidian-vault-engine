@@ -23,19 +23,21 @@
   <text x="88" y="102" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="14" font-weight="600">Listar repositorios</text>
   <text x="88" y="120" fill="#d7eef5" font-family="Segoe UI, sans-serif" font-size="11">Llamada · Herramienta</text>
 
-  <!-- flujo conectado ambos -->
+  <!-- stubs: Entrada/Salida cableadas; Lista der cableada; Lista izq suelta -->
+  <path d="M24 155 H56" fill="none" stroke="#e8e8e8" stroke-width="2.5"/>
   <path d="M56 148 h12 l8 7 l-8 7 h-12 z" fill="#f2f2f2"/>
   <text x="84" y="155" fill="#e8e8e8" font-family="Segoe UI, sans-serif" font-size="12" dominant-baseline="central">Entrada</text>
   <text x="312" y="155" fill="#e8e8e8" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="end" dominant-baseline="central">Salida</text>
   <path d="M320 148 h12 l8 7 l-8 7 h-12 z" fill="#f2f2f2"/>
+  <path d="M340 155 H372" fill="none" stroke="#e8e8e8" stroke-width="2.5"/>
 
-  <!-- lista: izq hueca, der rellena -->
   <circle cx="64" cy="196" r="7" fill="none" stroke="#66bfd0" stroke-width="1.8"/>
   <text x="84" y="196" fill="#c8c8c8" font-family="Segoe UI, sans-serif" font-size="12" dominant-baseline="central">Lista</text>
   <text x="312" y="196" fill="#c8c8c8" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="end" dominant-baseline="central">Lista</text>
   <circle cx="328" cy="196" r="7" fill="#66bfd0"/>
+  <path d="M335 196 H372" fill="none" stroke="#66bfd0" stroke-width="2"/>
 
-  <!-- Evento: Salida conectada, dias suelto -->
+  <!-- Evento: stub a Salida; dias suelto -->
   <rect x="412" y="80" width="300" height="168" rx="8" fill="#101010" stroke="#5a5a5a"/>
   <path d="M420 80h284a8 8 0 0 1 8 8v48H412v-48a8 8 0 0 1 8-8z" fill="url(#nb-cuerpo-pins-event)"/>
   <polygon points="432,92 425,104 430,104 428,110 436,98 431,98" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
@@ -44,14 +46,15 @@
 
   <text x="676" y="155" fill="#e8e8e8" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="end" dominant-baseline="central">Salida</text>
   <path d="M684 148 h12 l8 7 l-8 7 h-12 z" fill="#f2f2f2"/>
+  <path d="M704 155 H736" fill="none" stroke="#e8e8e8" stroke-width="2.5"/>
 
   <text x="676" y="196" fill="#c8c8c8" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="end" dominant-baseline="central">dias</text>
   <circle cx="692" cy="196" r="7" fill="none" stroke="#eda870" stroke-width="1.8"/>
 
   <text x="24" y="292" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">En este preview</text>
-  <text x="24" y="318" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">· Exec = chevron con punta → (entrada y salida)</text>
-  <text x="24" y="340" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">· Flujo Entrada/Salida del tool: rellenos (cableados)</text>
-  <text x="24" y="362" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">· Lista izq hueca / der rellena; dias del evento hueco</text>
+  <text x="24" y="318" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">· Regla: stub/cable visible ↔ relleno; sin cable ↔ hueco</text>
+  <text x="24" y="340" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">· Tool: Entrada/Salida + Lista der rellenas; Lista izq hueca</text>
+  <text x="24" y="362" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">· Evento: Salida rellena (stub); dias hueco</text>
   <text x="24" y="384" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">· Etiquetas con dominant-baseline central al eje del pin</text>
 
   <path d="M24 408 H736" stroke="#3b3b3b" stroke-width="1" stroke-dasharray="4 4" fill="none"/>
