@@ -14,6 +14,7 @@ import { mergeProjectVaultGitignore } from "../scaffold/gitignore-template";
 import { applyProjectVaultHygiene } from "./hygiene";
 import { discoverProjectVaultFromAppAsync } from "./obsidian";
 import { refreshProjectVaultExplorer } from "./explorer-refresh";
+import { openDocumentMoves } from "./document-moves";
 
 /** Lista nombres de primer nivel del vault (archivos y carpetas). */
 async function listRootEntryNames(plugin: VaultEnginePlugin): Promise<string[]> {
@@ -160,6 +161,12 @@ class InitProjectVaultModal extends Modal {
         else void this.skip();
       }),
     );
+    if (this.finished && this.plugin.projectVault) {
+      actions.addButton((button) => button.setButtonText(t("vs.move.title")).onClick(() => {
+        this.close();
+        openDocumentMoves(this.plugin);
+      }));
+    }
     if (!this.finished) {
       actions.addButton((button) =>
         button.setButtonText(t(this.reportText ? "vs.init.retry" : "vs.init.confirm"))

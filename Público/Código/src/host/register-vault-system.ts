@@ -5,6 +5,7 @@ import {
   applyProjectVaultHygiene,
   discoverProjectVaultFromAppAsync,
   openInitProjectVaultModal,
+  openDocumentMoves,
   offerPrivateIgnore,
   refreshProjectVaultExplorer,
   registerProjectVaultExplorer,
@@ -30,6 +31,12 @@ export function registerVaultSystemHost(plugin: VaultEnginePlugin): void {
         }
       }),
     );
+  });
+
+  plugin.addCommand({
+    id: "organize-project-documents",
+    name: t("vs.move.title"),
+    callback: () => openDocumentMoves(plugin),
   });
 
   plugin.addCommand({

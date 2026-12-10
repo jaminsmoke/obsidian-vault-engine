@@ -39,6 +39,14 @@ Al inicializar un Project Vault, el plugin añade al `.gitignore` de la raíz un
 
 **Esto no protege archivos que Git ya sigue.** Revisa el índice y el contenido de los commits antes de publicar; `.gitignore` no elimina archivos del índice ni del historial. Revisa también la configuración y las reglas de Git de tu repositorio. El plugin no modifica archivos ya versionados ni el historial.
 
+## Organizar documentos del Project Vault
+
+El comando **Organizar documentos del Project Vault**, también accesible tras inicializarlo, propone archivos `.md`, `.txt` y `.pdf` visibles directamente en la raíz. No propone archivos ocultos, carpetas ni código. Revisa la selección y los destinos antes de confirmar: por defecto van a Documental privado, pero elegir un destino público puede hacerlos publicables. El explorador debe detectar las extensiones para que Obsidian indexe los archivos.
+
+El último lote guarda rutas y huellas en `documentMoveJournal` dentro del `data.json` local del plugin. «Deshacer último lote» comprueba que los documentos no hayan cambiado y que los destinos originales sigan libres; un lote nuevo sustituye el diario anterior. La operación usa la API de Obsidian para actualizar enlaces, sujeto a la configuración de actualización de enlaces de Obsidian. No actualiza referencias externas ni imports.
+
+Si un error interrumpe un movimiento, el diario puede conservar una entrada pendiente y bloquear nuevos lotes y el deshacer automático. Antes de intervenir, haz una copia de seguridad, revisa ambos caminos del archivo y el diario, y recupera los archivos manualmente; solo después de comprobar el resultado retira el diario pendiente de `data.json` con Obsidian cerrado. La herramienta no sustituye una copia de seguridad.
+
 ## Comprobación antes de publicar
 
 CI y el workflow de release revisan los archivos versionados de la revisión con Gitleaks y ocultan los valores detectados en el log. La comprobación también bloquea los `data.json` de plugins y las filas generadas en `_datos/` si se añaden a Git. Si un ejemplo genera un falso positivo, ajusta el ejemplo o documenta una excepción limitada a ese caso.

@@ -65,6 +65,8 @@ export interface VaultEngineSettings {
    * vacía (P136). El comando manual sigue disponible.
    */
   projectVaultInitSkipped: boolean;
+  /** Diario de movimientos de documentos pendientes de deshacer. */
+  documentMoveJournal?: { source: string; destination: string; hash: string; pending: boolean }[];
 }
 
 export const DEFAULT_SETTINGS: VaultEngineSettings = {

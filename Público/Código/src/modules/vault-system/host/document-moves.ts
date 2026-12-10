@@ -1,0 +1,102 @@
+import { Modal, Notice, Setting, TFile } from "obsidian";
+import { t } from "../../../core/i18n";
+import { ensureFolderTree } from "../../../core/runtime/vault-path";
+import type VaultEnginePlugin from "../../../main";
+import { applyDocumentMoves, planDocumentMoves, undoDocumentMoves, validateDocumentMoves, type DocumentMove, type MoveHost } from "../scaffold/document-moves";
+
+async function fingerprint(plugin: VaultEnginePlugin, path: string): Promise<string> {
+  const bytes = await plugin.app.vault.adapter.readBinary(path);
+  const hash = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+export function openDocumentMoves(plugin: VaultEnginePlugin): void {
+  if (!plugin.projectVault) { new Notice(t("vs.panel.noSnapshot")); return; }
+  new DocumentMovesModal(plugin).open();
+}
+
+let movingDocuments = false;
+
+class DocumentMovesModal extends Modal {
+  private moves: DocumentMove[] = [];
+  private roots: string[] = [];
+  private busy = false;
+  private message = "";
+
+  constructor(private readonly plugin: VaultEnginePlugin) { super(plugin.app); }
+
+  onOpen(): void {
+    const project = this.plugin.projectVault;
+    if (!project) { this.close(); return; }
+    this.roots = project.subvaults.filter((sub) => sub.protocol.type === "documental").map((sub) => sub.path);
+    const privateRoot = project.subvaults.find((sub) => sub.protocol.type === "documental" && sub.protocol.zone === "private")?.path;
+    if (!privateRoot) { new Notice(t("vs.move.noPrivate")); this.close(); return; }
+    this.moves = planDocumentMoves(this.app.vault.getRoot().children.filter((f): f is TFile => f instanceof TFile).map((f) => f.path), privateRoot);
+    this.render();
+  }
+
+  onClose(): void { this.contentEl.empty(); }
+
+  private render(): void {
+    const el = this.contentEl;
+    el.empty();
+    this.titleEl.setText(t("vs.move.title"));
+    el.createEl("p", { text: t("vs.move.intro") });
+    if (this.message) el.createEl("p", { text: this.message });
+    if (!this.moves.length) el.createEl("p", { text: t("vs.move.empty") });
+    for (const move of this.moves) {
+      new Setting(el).setName(move.source).addToggle((toggle) => toggle.setValue(move.selected).onChange((value) => { move.selected = value; }))
+        .addText((text) => text.setValue(move.destination).onChange((value) => { move.destination = value; }));
+    }
+    new Setting(el).addButton((button) => button.setButtonText(t("common.cancel")).onClick(() => this.close()))
+      .addButton((button) => button.setButtonText(t("vs.move.undo")).setDisabled(this.busy || !this.plugin.settings.documentMoveJournal?.length)
+        .onClick(() => { void this.undo(); }))
+      .addButton((button) => button.setButtonText(t("vs.move.apply")).setCta().setDisabled(this.busy || !this.moves.length)
+        .onClick(() => { void this.apply(); }));
+  }
+
+  private moveHost(): MoveHost {
+    return {
+      exists: (path) => this.app.vault.adapter.exists(path),
+      hash: (path) => fingerprint(this.plugin, path),
+      prepare: (destination) => ensureFolderTree(this.app.vault, destination.slice(0, destination.lastIndexOf("/"))),
+      rename: async (source, destination) => {
+        const file = this.app.vault.getAbstractFileByPath(source);
+        if (!(file instanceof TFile)) throw new Error(source);
+        await this.app.fileManager.renameFile(file, destination);
+      },
+      save: async () => { await this.plugin.saveSettings(); },
+    };
+  }
+
+  private async apply(): Promise<void> {
+    if (this.busy || movingDocuments) return;
+    this.busy = true;
+    movingDocuments = true;
+    try {
+      const selected = this.moves.filter((move) => move.selected);
+      if (!selected.length) { this.message = t("vs.move.select"); return; }
+      if (this.plugin.settings.documentMoveJournal?.some((entry) => entry.pending)) { this.message = t("vs.move.recovery"); return; }
+      const errors = await validateDocumentMoves(selected, this.roots, (path) => this.app.vault.adapter.exists(path));
+      if (errors.length) { this.message = t("vs.move.conflicts", { paths: errors.join(", ") }); return; }
+      const journal = this.plugin.settings.documentMoveJournal ?? [];
+      this.plugin.settings.documentMoveJournal = journal;
+      await applyDocumentMoves(selected, journal, this.moveHost());
+      this.moves = [];
+      this.message = t("vs.move.done", { count: selected.length });
+    } catch (error) { this.message = `${t("common.error")}: ${error instanceof Error ? error.message : String(error)}. ${t("vs.move.recovery")}`; }
+    finally { movingDocuments = false; this.busy = false; this.render(); }
+  }
+
+  private async undo(): Promise<void> {
+    if (this.busy || movingDocuments) return;
+    this.busy = true;
+    movingDocuments = true;
+    try {
+      const journal = this.plugin.settings.documentMoveJournal ?? [];
+      await undoDocumentMoves(journal, this.moveHost());
+      this.message = t("vs.move.undone");
+    } catch (error) { this.message = `${t("common.error")}: ${error instanceof Error ? error.message : String(error)}. ${t("vs.move.recovery")}`; }
+    finally { movingDocuments = false; this.busy = false; this.render(); }
+  }
+}

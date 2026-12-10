@@ -76,6 +76,7 @@ export {
   withExplorerPaintLock,
 } from "./host/explorer";
 export { openVaultControlPanel } from "./host/control-panel";
+export { openDocumentMoves } from "./host/document-moves";
 export type { ControlPanelTarget } from "./host/control-panel";
 export {
   openInitProjectVaultModal,

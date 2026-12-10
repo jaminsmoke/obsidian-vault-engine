@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.42
+
+- **Organizar documentos del Project Vault (P162).** Vista previa de documentos visibles de la raíz, destino privado por defecto, selección y deshacer del último lote con comprobación de conflictos y cambios.
+
 ## 0.8.41
 
 - **Project Vault con contenido existente (P161).** La inicialización también se ofrece en carpetas con archivos; explica que no mueve nada e informa de los archivos fuera de las zonas, excluyendo ruido técnico.
