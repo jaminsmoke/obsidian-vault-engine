@@ -58,6 +58,7 @@ $VAULT = "ObsidianVaultEngine"
 - Valores con espacios, entre comillas: `name="Mi Nota"`; `\n` y `\t` se interpretan.
 - `eval` devuelve `=> <json>` y es fiable para consultar `app` (notas, vista activa, workspace).
 - `dev:screenshot` escribe en el temporal del sistema (`%TEMP%` en Windows; `/tmp` o `$TMPDIR` en POSIX) como `obsidian-screenshot-<n>.png`, donde `<n>` lleva **espacios duros (U+00A0)** como separador de miles. La opción `path=` se ignora: hay que copiar con glob, no con la ruta impresa.
+- En macOS, `$TMPDIR` es una carpeta por usuario (`/var/folders/…/T/`), no `/tmp`; el ejemplo de captura ya usa `SHOT_DIR="${TMPDIR:-/tmp}"`. Si un script lanzado desde Obsidian no hereda el valor, comprueba `echo "$TMPDIR"` antes de copiar.
 - `dev:dom` devuelve vacío, aunque `dev:errors` y `dev:console` sí responden.
 - `dev:console` y `dev:errors` sirven para comprobar que un bloque no dejó errores tras renderizar.
 
