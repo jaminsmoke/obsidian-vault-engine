@@ -25,11 +25,11 @@ Migración local: instala en `.obsidian/plugins/vault-engine/`; al primer arranq
 
 ## Texto de la ficha (español)
 
-> Ejecuta las herramientas de tus apps conectadas a Composio sin salir de Obsidian. El panel lateral permite buscar y ejecutar cualquier tool, y los bloques `composio` muestran datos, tablas, listas y formularios dentro de las notas, con caché y refresco. Requiere una cuenta de Composio y funciona solo en escritorio.
+> Ejecuta las herramientas de tus apps conectadas a Composio sin salir de Obsidian. Conecta cuentas desde el panel, consulta el catálogo en Ajustes e inserta bloques `composio` en tus notas (datos, tablas, listas, formularios). También puedes automatizar con workflows bajo Lógica. Requiere una cuenta de Composio y funciona solo en escritorio.
 
 ## Texto de la ficha (inglés)
 
-> Run your Composio tools without leaving Obsidian. Browse and execute any tool from the side panel, or embed `value`, `fields`, `table`, `list`, `form` and `button` blocks in your notes with caching and refresh. Requires a Composio account; desktop only.
+> Run your Composio tools without leaving Obsidian. Connect accounts from the side panel, browse the catalogue in Settings, and embed `composio` blocks in your notes (values, tables, lists, forms). You can also automate with workflows under Logic folders. Requires a Composio account; desktop only.
 
 ## Requisitos comprobados
 
