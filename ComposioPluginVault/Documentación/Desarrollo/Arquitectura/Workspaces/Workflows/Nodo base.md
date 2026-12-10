@@ -12,7 +12,7 @@ tags:
 > Un nodo es una tarjeta `composio-workflow` dentro del `.workflow`. Es el elemento del que se compone el grafo: cada tarjeta guarda un bloque YAML válido y el Canvas nativo la dibuja tal cual.
 
 > [!note] Esquema
-> Las imágenes de esta nota son esquemas con los textos, iconos y colores reales del nodo, como las de [[Familias de nodos]] y [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Workflows|Workflows]]. No son capturas de Obsidian; las capturas reales quedan para [[Documentación/Desarrollo/Backlog/Fichas/Documentar la arquitectura de workspaces y workflows|P119]]. Si se ajustan las cabeceras, se actualizan estos esquemas junto al código, sección a sección.
+> Las imágenes de esta nota son esquemas con los textos, iconos y colores reales del nodo, como las de [[Familias de nodos]] y [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Workflows|Workflows]]. No son capturas de Obsidian; las capturas reales quedan para [[Documentación/Desarrollo/Backlog/Fichas/Documentar la arquitectura de workspaces y workflows|P119]]. Cada sección (cabecera, cuerpo, puertos…) se decide primero en documentación y preview; el código se toca cuando la tabla de esa sección lo diga.
 
 ## Esquema completo
 
@@ -20,7 +20,7 @@ Primero el nodo entero, y después cada parte por separado, para poder mejorar u
 
 ![[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Imagenes/Nodo base - anatomía.svg]]
 
-La tarjeta de un nodo: banda de cabecera con icono y título, subtítulo de familia (`Llamada · Herramienta`), detalle de la configuración (`nodeSummary`) y los puertos `Entrada` / `Salida`. Todo se construye desde el bloque YAML; no es un estado guardado aparte.
+La tarjeta de un nodo: banda de cabecera con icono y título, cuerpo (en revisión) y puertos tipificados. Todo se construye desde el bloque YAML; no es un estado guardado aparte.
 
 Todos los tipos comparten la misma base (`NamedNode` en `nodes/types.ts`):
 
@@ -46,8 +46,7 @@ La cabecera es una banda fina al estilo de Unreal Engine (`renderNodeHeading` en
 
 - **Banda en una línea**: el color de la familia a todo el ancho — **rojo en Evento**, cyan en Llamada, naranja en Control, amarillo en Variable y verde en Salida — con el icono en blanco (20 px) y el título pegados a la izquierda. Sin cuadrado a la derecha: no tiene función de momento.
 - **Título**: primero el `label`; en la tarjeta HTML, el `name` del evento si no hay `label`; si no, el título del tipo.
-- **Subtítulo bajo la banda**, atenuado en cursiva: `Familia · Contexto` siempre presente (`Evento · Manual`, `Llamada · Herramienta`, `Control · Condición`); en eventos, el legado o el `name` registrado se añaden ahí, nunca dentro de la banda.
-- **Detalle fuera**: el `nodeSummary` (`github · List repositories`, `Entradas · dias`, `elementos · es mayor que · 0`) va en el cuerpo, no en la cabecera.
+- **Subtítulo y detalle**: hoy aparecen bajo la banda / en el cuerpo, pero **no pertenecen al cuerpo** (ver inventario más abajo). Queda decidir si viven en la cabecera, se recortan o se quitan.
 
 En el editor integrado el mismo orden lo prepara `scene.ts`/`events.ts` y lo dibuja el motor nativo (`header.cpp`, banda de 28 px).
 
@@ -57,33 +56,62 @@ Cuatro nodos conectados sobre la rejilla, todos con la misma cabecera: dos de Ev
 
 ## Cuerpo
 
+Documentación y preview primero; el código (`card.ts`, `appearance.ts`, `scene.ts`, WASM) solo cuando esta tabla diga **aplicar**. Puede haber botones en el cuerpo más adelante si aportan; **Ejecutar** e **Inspeccionar** no.
+
 ![[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Imagenes/Nodo base - cuerpo.svg]]
 
-Debajo de la cabecera, la tarjeta del Canvas muestra hoy:
+El esquema de arriba refleja aún el diseño viejo (detalle, estado e Inspeccionar en el cuerpo). Sirve de referencia de *qué hay hoy*; no es la meta.
 
-- **Detalle**: `nodeSummary` del nodo — la configuración visible (`github · List repositories` en una herramienta, el `id` del workflow llamado en un `call`, el nombre de la salida en un `return`). Sin valores editables: eso vive en el inspector.
-- **Estado**: `describeNodeState`. `Por ejecutar` sin traza, en curso, `Completado` (con conteo en `if` y en listas), el mensaje si hay error, y `Sin datos en esta rama` si la rama no trajo datos.
-- **Salida**: si el nodo es `print` y terminó, su cuerpo renderiza el resultado en vez del estado.
-- **Inspeccionar**: un botón que abre el inspector del nodo. Solo en Canvas; en paneles no aparece.
+### Inventario (hoy → decisión)
 
-### Propuesta de cuerpo
+Fuentes: `ui/card/card.ts`, `ui/card/appearance.ts`, `editor/scene.ts`, `editor/wasm/native/graph.cpp`.
+
+| Elemento | Ahora (HTML / editor) | Decisión |
+| --- | --- | --- |
+| Subtítulo `Familia · Contexto` | Bajo la banda / `annotation` | **Fuera del cuerpo** (cabecera o nada; por decidir en [[#Cabecera]]) |
+| Detalle `nodeSummary` | Cuerpo HTML / línea `detail` del editor | **Fuera del cuerpo** (cabecera o nada; por decidir en [[#Cabecera]]) |
+| Botón Ejecutar / Reintentar | Evento en Canvas; toolbar en editor | **Fuera del nodo** — la ejecución va por el **flujo** (conexiones), no por un botón en el cuerpo |
+| Botón Inspeccionar | Casi todos los nodos en Canvas | **Fuera del nodo** — seleccionar el nodo abre el panel de inspección |
+| Estado de ejecución | Texto en HTML; borde de color en editor | Pendiente |
+| Resultado `print` | En HTML si terminó | Pendiente |
+| Otros botones futuros | — | Solo si aportan; no Ejecutar ni Inspeccionar |
+| Puerto flujo Entrada / Salida / Sí / No | Texto plano HTML; pin `kind: 0` triángulo | Tipificar como **flujo** |
+| Puerto Lista | Solo editor; pin `kind: 1` cuadrado | Tipificar como **datos lista** |
+| Puerto Valor / parámetros | Solo editor; pin `kind: 2` círculo | Tipificar como **dato/valor** |
+
+### Preview mínima (en curso)
 
 ![[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Imagenes/Nodo base - cuerpo propuesta.svg]]
 
-Misma idea que con la cabecera: primero el esquema con **todos** los elementos del cuerpo, y cuando lo demos por bueno lo bajamos a `card.ts` (y al editor si aplica). La propuesta reúne:
+Esquema mínimo: banda + cuerpo sin subtítulo, sin detalle y sin Ejecutar/Inspeccionar; pines tipificados. El hueco del cuerpo queda marcado como *por decidir* (estado, `print`, etc.).
 
-- **Cuerpo típico** (Llamada / Control / Variable / Salida `return`): subtítulo bajo la banda, detalle, estado y `Inspeccionar`, con pines `Entrada` / `Salida` (y `Lista` si el nodo la publica).
-- **Evento**: rayo en la banda, detalle de entradas/workflow, botones `Ejecutar workflow` (o `Reintentar`) + `Inspeccionar`, texto de estado; solo pin de `Salida`.
-- **`print` completado**: el bloque de resultado (tabla, lista, texto…) sustituye al estado; el botón `Inspeccionar` se mantiene.
-- **Catálogo de estados**: `Por ejecutar`, `Ejecutando…`, `Completado`, conteos, error y `Sin datos en esta rama`.
+### Tipos de puerto
 
-Todavía no está en código: es la ficha para revisar y ajustar antes del cambio.
+En el editor (`graph.cpp` / `scene.ts`) ya hay tres formas. La tarjeta HTML aún solo pinta etiquetas de texto.
+
+| Tipo | `kind` | Forma | Uso |
+| --- | --- | --- | --- |
+| Flujo | `0` | Triángulo | `Entrada`, `Salida`, `Sí`, `No` — ejecución del grafo |
+| Lista | `1` | Cuadrado | Datos de lista entre nodos; no es conexión de ejecución |
+| Valor | `2` | Círculo | Parámetros / umbral (`Valor`) y salidas de entrada numérica del evento |
+
+La sección [[#Puertos y estados]] se rehará cuando cerremos esas filas de la tabla (lados, por tipo de nodo, paridad HTML/editor).
+
+### Orden de decisión
+
+1. Puertos (formas, lados, por tipo).
+2. Estado de ejecución en el cuerpo: ¿sí, no, o solo borde/indicador?
+3. Caso `print`: ¿resultado en el nodo o solo fuera?
+4. Cabecera: qué pasa con subtítulo y `nodeSummary`.
+5. SVG cerrado → código HTML → editor/WASM.
+
+Los paneles `view` / workpages pueden seguir teniendo acciones de vista; no se confunden con el cuerpo del nodo del grafo.
 
 ## Puertos y estados
 
 ![[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Imagenes/Nodo base - puertos y estados.svg]]
 
-Por defecto, `Entrada` → `Salida`. Solo `event` carece de entrada y solo `print` carece de salida. El `if` bifurca en `Sí` / `No` (con borde verde y rojo) y añade el puerto `Valor` salvo con `op: exists`; su puerto `Lista` va aparte y no cuenta como conexión de ejecución. Los estados son los mismos del cuerpo: `Por ejecutar`, en curso, `Completado`, error con mensaje y `Sin datos en esta rama`.
+Resumen provisional (se reescribe al cerrar la tabla del cuerpo): por defecto `Entrada` → `Salida`. Solo `event` carece de entrada y solo `print` carece de salida de flujo. El `if` bifurca en `Sí` / `No` y puede añadir `Valor`; `Lista` va aparte y no cuenta como ejecución.
 
 ## Cómo se renderiza
 
