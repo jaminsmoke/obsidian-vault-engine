@@ -45,6 +45,13 @@ La extensión es siempre `.workpage`. El formato se detecta por el contenido: si
 }
 ```
 
+> [!note] Esquema
+> Las imágenes de esta carpeta son esquemas con los textos y nombres reales de la work page, como las de [[Documentación/Desarrollo/Arquitectura/Workspaces/Workspaces|Workspaces]] y [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Workflows|Workflows]]. No son capturas de Obsidian; las capturas reales quedan para [[Documentación/Desarrollo/Backlog/Fichas/Documentar la arquitectura de workspaces y workflows|P119]].
+
+![[Documentación/Desarrollo/Arquitectura/Workspaces/Workpages/Imagenes/Documento JSON.svg]]
+
+El documento JSON del ejemplo `Repositories List`, con las tres lecturas que importan: la versión, el `workflow` por `id` del manifiesto y el `output` por el nombre del `return`. El `label` es el título visible de la tarjeta.
+
 | Campo | Obligatorio | Regla |
 | --- | --- | --- |
 | `composioWorkpageVersion` | No | Se escribe como `1` al serializar. |
@@ -75,6 +82,10 @@ La extensión es siempre `.workpage`. El formato se detecta por el contenido: si
 - Si hay varias referencias, cada una tiene su propia tarjeta y su propia ejecución.
 - La traza vive en memoria. La Base es la única proyección persistente.
 
+![[Documentación/Desarrollo/Arquitectura/Workspaces/Workpages/Imagenes/Tarjeta de ejecución.svg]]
+
+La tarjeta que genera la referencia anterior: `label` como título, botón «Ejecutar workflow» (`wf.card.run`) y la salida `repositorios` pedida por `output`. Si el evento es `page-open`, la apertura lanza la ejecución sin pulsar el botón.
+
 ## Work page, panel y Base
 
 | Pieza | Qué es | Dónde vive |
@@ -84,6 +95,10 @@ La extensión es siempre `.workpage`. El formato se detecta por el contenido: si
 | Base | Proyección tabular de una salida. | `.base` dentro del workspace o referencia externa. |
 
 La work page y el panel comparten el render de la tarjeta. La diferencia es el contenedor: página completa frente a bloque de nota.
+
+![[Documentación/Desarrollo/Arquitectura/Workspaces/Workpages/Imagenes/Relación panel y Base.svg]]
+
+Los tres contenedores del mismo render: la work page (página completa), el panel `type: view` (bloque en una nota) y la Base. La Base es la única proyección persistente y es opcional (`base` + `publish: true`); sin ella, la salida se ve en la tarjeta.
 
 ## Relación con el workspace
 

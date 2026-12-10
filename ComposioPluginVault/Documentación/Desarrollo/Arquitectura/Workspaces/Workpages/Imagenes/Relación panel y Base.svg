@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="340" viewBox="0 0 760 340" role="img" aria-label="Relación entre work page, panel type view y Base: mismo render, Base como proyección persistente opcional">
+  <defs>
+    <marker id="wp-flecha" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8z" fill="#8f8f8f"/>
+    </marker>
+  </defs>
+  <rect width="760" height="340" rx="16" fill="#171717"/>
+
+  <rect x="24" y="32" width="300" height="104" rx="12" fill="#242424" stroke="#3b3b3b"/>
+  <text x="44" y="66" fill="#c6f0f8" font-family="Segoe UI, sans-serif" font-size="14" font-weight="600">Work page · .workpage</text>
+  <text x="44" y="90" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">Página completa del workspace</text>
+  <text x="44" y="110" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11">presenta, ejecuta y puede tener varias tarjetas</text>
+
+  <rect x="436" y="32" width="300" height="104" rx="12" fill="#242424" stroke="#3b3b3b"/>
+  <text x="456" y="66" fill="#c6f0f8" font-family="Segoe UI, sans-serif" font-size="14" font-weight="600">Panel · type: view</text>
+  <text x="456" y="90" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">Bloque dentro de una nota Markdown</text>
+  <text x="456" y="110" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11">mismo contenido y render, otro contenedor</text>
+
+  <rect x="230" y="152" width="300" height="44" rx="22" fill="#1e1e1e" stroke="#56c8e0"/>
+  <text x="380" y="179" fill="#c6f0f8" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600" text-anchor="middle">mismo render de tarjeta</text>
+
+  <path d="M150 136 L300 196" stroke="#8f8f8f" stroke-width="2" fill="none" marker-end="url(#wp-flecha)"/>
+  <path d="M610 136 L460 196" stroke="#8f8f8f" stroke-width="2" fill="none" marker-end="url(#wp-flecha)"/>
+
+  <rect x="230" y="224" width="300" height="66" rx="12" fill="#242424" stroke="#3b3b3b"/>
+  <text x="380" y="252" fill="#c6f0f8" font-family="Segoe UI, sans-serif" font-size="14" font-weight="600" text-anchor="middle">Base · .base (opcional)</text>
+  <text x="380" y="272" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11" text-anchor="middle">proyección tabular persistente de la salida</text>
+
+  <path d="M330 196 V224" stroke="#8f8f8f" stroke-width="2" stroke-dasharray="4 4" fill="none" marker-end="url(#wp-flecha)"/>
+  <path d="M430 196 V224" stroke="#8f8f8f" stroke-width="2" stroke-dasharray="4 4" fill="none" marker-end="url(#wp-flecha)"/>
+  <text x="380" y="214" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11" text-anchor="middle">referencia base + publish: true</text>
+
+  <text x="380" y="320" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="middle">Sin Base, el resultado se ve en la tarjeta; la traza vive en memoria y no se guarda.</text>
+</svg>

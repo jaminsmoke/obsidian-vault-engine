@@ -26,6 +26,13 @@ Workspaces/
       Cobertura de herramientas.workpage
 ```
 
+> [!note] Esquema
+> Las imágenes de esta carpeta son esquemas con los nombres y textos reales del paquete, como las de [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Workflows|Workflows]]. No son capturas del explorador de Obsidian; las capturas reales quedan para [[Documentación/Desarrollo/Backlog/Fichas/Documentar la arquitectura de workspaces y workflows|P119]].
+
+![[Documentación/Desarrollo/Arquitectura/Workspaces/Imagenes/Árbol de workspaces.svg]]
+
+El mismo mapa dibujado: una *family* agrupa sin manifiesto, y solo la carpeta con `workspace.json` es workspace. Los workflows y la work page viven dentro de esa carpeta.
+
 ## Notas
 
 | Nota | Qué fija |
@@ -73,6 +80,10 @@ Reglas de validación:
 - Los tres nombres son relativos a la carpeta del workspace. No se admiten rutas.
 - Si falta un campo obligatorio o la versión no es `1`, el manifiesto se rechaza con un mensaje que nombra el campo.
 
+![[Documentación/Desarrollo/Arquitectura/Workspaces/Imagenes/Manifiesto.svg]]
+
+El `workspace.json` del ejemplo, con las tres lecturas que importan: la versión, el `id` estable (contrato de llamadas y work pages) y los nombres de archivo de la misma carpeta.
+
 ## Ciclo de vida
 
 1. **Detección.** El plugin busca `workspace.json` en `Workspaces/` y sus dos primeros niveles.
@@ -92,6 +103,10 @@ Reglas de validación:
 - `Flujo.workflow` lista repositorios y los devuelve con `name: repositorios`.
 - `Repositories List.workpage` pide esa salida y la muestra.
 - El nodo `call` de otro workflow puede llamar a `github.repositories-list` por ese `id`.
+
+![[Documentación/Desarrollo/Arquitectura/Workspaces/Imagenes/Ejemplo real.svg]]
+
+Las tres piezas enlazadas: el manifiesto declara el workflow, el grafo publica la salida `repositorios` con un `return` y la work page la pide por ese nombre. El grafo vive en el `.workflow`; la work page no lo guarda.
 
 ## Cómo queremos que sea
 

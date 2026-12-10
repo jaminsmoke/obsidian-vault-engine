@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420" role="img" aria-label="Anatomía del documento JSON de la work page Repositories List">
+  <rect width="760" height="420" rx="16" fill="#171717"/>
+  <rect x="24" y="24" width="452" height="372" rx="12" fill="#1e1e1e" stroke="#3b3b3b"/>
+  <text x="44" y="56" fill="#c6f0f8" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">Repositories List.workpage</text>
+  <g font-family="Consolas, monospace" font-size="13">
+    <text x="44" y="88" fill="#f2f2f2">{</text>
+    <text x="64" y="113" fill="#c6f0f8">"composioWorkpageVersion": 1,</text>
+    <text x="64" y="138" fill="#c6f0f8">"title": "Repositories List",</text>
+    <text x="64" y="163" fill="#c6f0f8">"description": "Lista los repositorios de la cuenta</text>
+    <text x="64" y="188" fill="#b8b8b8">GitHub conectada. La página pide la salida</text>
+    <text x="64" y="213" fill="#b8b8b8">nombrada `repositorios` del workflow (nodo</text>
+    <text x="64" y="238" fill="#b8b8b8">return), no un print del Canvas.",</text>
+    <text x="64" y="263" fill="#c6f0f8">"workflows": [</text>
+    <text x="84" y="288" fill="#c6f0f8">{ "workflow": "github.repositories-list",</text>
+    <text x="84" y="313" fill="#72c98a">"output": "repositorios",</text>
+    <text x="84" y="338" fill="#c6f0f8">"label": "List repositories" }</text>
+    <text x="64" y="363" fill="#c6f0f8">]</text>
+    <text x="44" y="388" fill="#f2f2f2">}</text>
+  </g>
+
+  <path d="M476 108 H508" stroke="#8f8f8f" stroke-width="2" fill="none"/>
+  <polygon points="508,108 500,103 500,113" fill="#8f8f8f"/>
+  <text x="524" y="103" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">versión 1 al serializar</text>
+  <text x="524" y="119" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11">no obligatoria en el archivo</text>
+
+  <path d="M476 158 H508" stroke="#8f8f8f" stroke-width="2" fill="none"/>
+  <polygon points="508,158 500,153 500,163" fill="#8f8f8f"/>
+  <text x="524" y="153" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">title + description</text>
+  <text x="524" y="169" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11">título e introducción · header opcional</text>
+
+  <path d="M476 283 H508" stroke="#8f8f8f" stroke-width="2" fill="none"/>
+  <polygon points="508,283 500,278 500,288" fill="#8f8f8f"/>
+  <text x="524" y="278" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">workflow = id del manifiesto</text>
+  <text x="524" y="294" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11">el mismo que usa el nodo call</text>
+
+  <path d="M476 308 H508" stroke="#8f8f8f" stroke-width="2" fill="none"/>
+  <polygon points="508,308 500,303 500,313" fill="#8f8f8f"/>
+  <text x="524" y="303" fill="#72c98a" font-family="Segoe UI, sans-serif" font-size="12">output = nombre del return</text>
+  <text x="524" y="319" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11">el contrato con el grafo</text>
+
+  <path d="M476 333 H508" stroke="#8f8f8f" stroke-width="2" fill="none"/>
+  <polygon points="508,333 500,328 500,338" fill="#8f8f8f"/>
+  <text x="524" y="328" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">label = texto de la tarjeta</text>
+  <text x="524" y="344" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11">título visible; el botón es «Ejecutar workflow»</text>
+</svg>
