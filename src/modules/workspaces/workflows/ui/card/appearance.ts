@@ -12,20 +12,22 @@ export { describeNodeState };
 export function renderNodeHeading(root: HTMLElement, node: WorkflowNode): void {
   const definition = nodeLibrary[node.type];
   const header = root.createDiv({ cls: "composio-workflow-node-heading" });
-  const icon = header.createSpan({ cls: "composio-workflow-icon", attr: { "aria-hidden": "true" } });
+  const band = header.createDiv({ cls: "composio-workflow-node-band" });
+  const icon = band.createSpan({ cls: "composio-workflow-icon", attr: { "aria-hidden": "true" } });
   const event = node.type === "event" ? node : undefined;
   const presentation = event && describeEvent(event);
   setIcon(icon, presentation?.icon ?? definition.icon);
-  const title = header.createDiv();
-  const family = nodeFamilies[definition.family].label;
   const trigger = presentation?.subtype;
+  const heading = node.label ?? event?.name ?? trigger ?? definition.title;
+  band.createEl("h3", { cls: "composio-workflow-node-title", text: heading });
   const destination = isCallNode(node) ? callDestinations[node.type].short : undefined;
   const context = trigger ?? destination;
-  const heading = node.label ?? event?.name ?? trigger ?? definition.title;
-  title.createDiv({ cls: "composio-workflow-family", text: context && heading !== context ? `${family} · ${context}` : family });
-  title.createEl("h3", { text: heading });
+  const subtitle = context && context !== heading
+    ? `${nodeFamilies[definition.family].label} · ${context}`
+    : nodeFamilies[definition.family].label === heading ? undefined : nodeFamilies[definition.family].label;
   const detail = presentation?.legacy ?? event?.name;
-  if (detail && detail !== heading) title.createDiv({ cls: "composio-workflow-detail", text: detail });
+  const note = [subtitle, detail && detail !== heading ? detail : undefined].filter(Boolean).join(" · ");
+  if (note) header.createDiv({ cls: "composio-workflow-node-subtitle", text: note });
 }
 
 export function renderNodePorts(root: HTMLElement, node: WorkflowNode): void {

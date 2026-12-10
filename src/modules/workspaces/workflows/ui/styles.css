@@ -6,7 +6,7 @@
   --workflow-color: var(--text-accent);
 }
 
-.composio-workflow-card[data-family="event"] { --workflow-color: var(--color-purple); }
+.composio-workflow-card[data-family="event"] { --workflow-color: var(--color-red); }
 .composio-workflow-card[data-family="call"] { --workflow-color: var(--color-cyan); }
 .composio-workflow-card[data-family="control"] { --workflow-color: var(--color-orange); }
 .composio-workflow-card[data-family="variable"] { --workflow-color: var(--color-yellow); }
@@ -22,11 +22,59 @@
   justify-self: start;
 }
 
-.composio-workflow-node-heading,
 .composio-workflow-picker-row {
   display: flex;
   align-items: flex-start;
   gap: var(--size-4-3);
+}
+
+/* Banda de cabecera estilo Unreal: color de familia a todo el ancho,
+   icono y titulo en una sola linea. El subtitulo va debajo, atenuado. */
+.composio-workflow-node-heading {
+  display: grid;
+  gap: var(--size-4-1);
+  min-width: 0;
+}
+
+.composio-workflow-node-band {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  min-height: 28px;
+  padding: 4px 8px;
+  border-radius: var(--radius-s);
+  background-color: color-mix(in srgb, var(--workflow-color) 58%, #000 42%);
+}
+
+.composio-workflow-node-band .composio-workflow-icon {
+  width: 20px;
+  height: 20px;
+  color: #fff;
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.composio-workflow-node-band .composio-workflow-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.composio-workflow-node-title {
+  min-width: 0;
+  overflow: hidden;
+  color: #fff;
+  font-size: var(--font-ui-medium);
+  font-weight: var(--font-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.composio-workflow-node-subtitle {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  font-style: italic;
+  overflow-wrap: anywhere;
 }
 
 .composio-workflow-icon {
@@ -39,16 +87,6 @@
   background-color: var(--background-secondary);
   border: 1px solid var(--background-modifier-border);
   border-radius: var(--radius-s);
-}
-
-.composio-workflow-card[data-family="event"] .composio-workflow-icon {
-  border-radius: 50%;
-}
-
-.composio-workflow-family {
-  color: var(--text-muted);
-  font-size: var(--font-ui-small);
-  font-weight: var(--font-semibold);
 }
 
 .composio-workflow-ports {
