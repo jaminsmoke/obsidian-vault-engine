@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.45
+
+- **Modo seguro en bloques de acción (P166).** Fuera de las carpetas de confianza, `button`, `actions` y `form` muestran «Cargar» y no resuelven la herramienta hasta pulsarlo.
+
 ## 0.8.44
 
 - **Errores de YAML en bloques (P165).** Un bloque con YAML inválido o que no sea un objeto muestra el motivo del parser; «sin `tool`» queda para configuraciones válidas sin herramienta.

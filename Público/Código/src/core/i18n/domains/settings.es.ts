@@ -115,7 +115,7 @@ export const settingsEs = {
   "settings.writeName": "Permitir acciones de escritura",
   "settings.writeDesc": "Con la escritura desactivada, Composio bloquea en la sesión las tools que crean, editan o borran; no solo la interfaz. Al activarla, la vista y los marcos piden confirmación.",
   "settings.safeModeName": "Modo seguro",
-  "settings.safeModeDesc": "Fuera de las carpetas de confianza, los bloques de lectura y el código inline no llaman a Composio hasta pulsar «Cargar». También bloquea imágenes de hosts no permitidos.",
+  "settings.safeModeDesc": "Fuera de las carpetas de confianza, los bloques de lectura, los bloques de acción (botón, acciones y formulario) y el código inline no llaman a Composio hasta pulsar «Cargar». También bloquea imágenes de hosts no permitidos.",
   "settings.inspectorOnOpenName": "Abrir el inspector con el workflow",
   "settings.inspectorOnOpenDesc": "Al abrir un workflow, muestra su pestaña en el sidebar derecho sin quitar el foco al workflow.",
   "settings.trustedName": "Carpetas de confianza",

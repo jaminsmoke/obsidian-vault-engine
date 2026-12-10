@@ -78,7 +78,7 @@ CI y el workflow de release revisan los archivos versionados de la revisión con
 
 ## Modo seguro de bloques
 
-- Con **Modo seguro** activo, los bloques `composio` y el código inline fuera de las **carpetas de confianza** no llaman a Composio hasta pulsar «Cargar».
+- Con **Modo seguro** activo, los bloques `composio` (lectura y también `button`, `actions` y `form`) y el código inline fuera de las **carpetas de confianza** no llaman a Composio hasta pulsar «Cargar». En los bloques de acción esto incluye resolver la herramienta: hasta entonces no hay ninguna petición autenticada.
 - Las carpetas de confianza solo se configuran en Ajustes (rutas desde la raíz del vault); el YAML de una nota no puede ampliarlas.
 - Las instalaciones nuevas activan el modo seguro; al actualizar un vault existente se deja desactivado para no romper paneles actuales.
 - Con el modo seguro, `format: image` no carga hosts externos hasta permitirlos en Ajustes o desde el marcador del bloque.

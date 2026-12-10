@@ -116,7 +116,7 @@ export const settingsEn = {
   "settings.writeName": "Allow write actions",
   "settings.writeDesc": "With writing disabled, Composio blocks tools that create, edit or delete in the session, not just the interface. When enabled, the view and frames ask for confirmation.",
   "settings.safeModeName": "Safe mode",
-  "settings.safeModeDesc": "Outside trusted folders, read blocks and inline code do not call Composio until you press “Load”. It also blocks images from hosts that are not allowed.",
+  "settings.safeModeDesc": "Outside trusted folders, read blocks, action blocks (button, actions and form) and inline code do not call Composio until you press “Load”. It also blocks images from hosts that are not allowed.",
   "settings.inspectorOnOpenName": "Open the inspector with the workflow",
   "settings.inspectorOnOpenDesc": "When you open a workflow, show its tab in the right sidebar without taking focus from the workflow.",
   "settings.trustedName": "Trusted folders",
