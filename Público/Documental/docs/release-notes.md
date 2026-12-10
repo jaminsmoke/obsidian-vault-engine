@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.5
+
+- **Panel de tools en Ajustes (P127).** Conexiones y catálogo dejan el sidebar derecho y viven en Ajustes → Herramientas. Ribbon, barra de estado y el comando abren esa sección; se detachan leaves huérfanas del panel antiguo.
+
 ## 0.8.4
 
 - **Ajustes por secciones (P126).** La pestaña de Ajustes pasa a un índice de páginas (Estado, Conexión, Catálogo, Seguridad, Workspaces, Integraciones, Avanzado, Herramientas). Se parte el cajón «Vista y marcos»; Herramientas queda como hueco para embeber el panel (P127).

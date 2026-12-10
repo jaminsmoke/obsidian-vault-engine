@@ -84,12 +84,11 @@ import {
 } from "./modules/vault-system";
 import { migrateLegacyPluginData } from "./host/migrate-legacy-plugin-data";
 import {
-  ComposioView,
   LEGACY_PANEL_VIEW_TYPE,
+  PANEL_VIEW_TYPE,
   VAULT_ENGINE_ICON,
   VAULT_ENGINE_ICON_SVG,
-  VIEW_TYPE,
-} from "./ui/view/tab";
+} from "./core/plugin-identity";
 import { ComposioSettingTab } from "./ui/settings/tab";
 
 export default class ComposioToolsPlugin extends Plugin {
@@ -155,9 +154,8 @@ export default class ComposioToolsPlugin extends Plugin {
     await this.loadToolkitsCache();
     await this.loadToolsCache();
 
-    this.registerView(VIEW_TYPE, (leaf) => new ComposioView(leaf, this));
-    // Workspaces antiguos pueden seguir abriendo la view con el id legado.
-    this.registerView(LEGACY_PANEL_VIEW_TYPE, (leaf) => new ComposioView(leaf, this));
+    // P127: el panel de tools vive en Ajustes; se detachan leaves huérfanas.
+    this.app.workspace.onLayoutReady(() => this.detachLegacyToolLeaves());
     this.registerView(INSPECTOR_VIEW_TYPE, (leaf) => new WorkflowInspectorView(leaf, this, this.inspectorDrafts));
     this.registerEvent(this.app.workspace.on("active-leaf-change", (leaf) => {
       void this.autoShowInspector(leaf);
@@ -203,21 +201,21 @@ export default class ComposioToolsPlugin extends Plugin {
 
     addIcon(VAULT_ENGINE_ICON, VAULT_ENGINE_ICON_SVG);
     this.addRibbonIcon(VAULT_ENGINE_ICON, "Vault Engine", () => {
-      void this.activateView();
+      this.openToolsSettings();
     });
 
     const status = this.addStatusBarItem();
-    status.setText("Composio");
+    status.setText("Vault Engine");
     status.addClass("mod-clickable");
     status.onClickEvent(() => {
-      void this.activateView();
+      this.openToolsSettings();
     });
 
     this.addCommand({
       id: "open-view",
       name: t("cmd.openView"),
       callback: () => {
-        void this.activateView();
+        this.openToolsSettings();
       },
     });
 
@@ -343,15 +341,23 @@ export default class ComposioToolsPlugin extends Plugin {
     return this.workflows.triggerEvent(name, params);
   }
 
+  /** Abre Ajustes → Herramientas (antes abría el panel del sidebar). */
+  openToolsSettings(): void {
+    this.openSettingsSection("tools");
+  }
+
+  /** @deprecated Usar {@link openToolsSettings}. */
   async activateView(): Promise<void> {
-    let leaf: WorkspaceLeaf | undefined = this.app.workspace.getLeavesOfType(VIEW_TYPE)[0];
-    if (!leaf) {
-      const right = this.app.workspace.getRightLeaf(false);
-      if (!right) return;
-      leaf = right;
-      await leaf.setViewState({ type: VIEW_TYPE, active: true });
+    this.openToolsSettings();
+  }
+
+  /** Quita leaves del antiguo panel lateral (workspace.json legado). */
+  private detachLegacyToolLeaves(): void {
+    for (const type of [PANEL_VIEW_TYPE, LEGACY_PANEL_VIEW_TYPE]) {
+      for (const leaf of this.app.workspace.getLeavesOfType(type)) {
+        leaf.detach();
+      }
     }
-    await this.app.workspace.revealLeaf(leaf);
   }
 
   async inspectWorkflow(path?: string, nodeId?: string): Promise<void> {
@@ -631,15 +637,75 @@ export default class ComposioToolsPlugin extends Plugin {
   }
 
   openSettings(): void {
-    const setting = (this.app as unknown as {
-      setting?: { open(): void; openTabById(id: string): void };
-    }).setting;
-    if (setting) {
-      setting.open();
-      setting.openTabById(this.manifest.id);
-    } else {
-      new Notice(t("main.openSettingsManually"));
+    this.openSettingsSection();
+  }
+
+  /**
+   * Abre la pestaña de Ajustes del plugin y, si se indica, navega a una sección
+   * (`status` | `connection` | `catalog` | … | `tools`).
+   */
+  openSettingsSection(section?: string): void {
+    if (section) {
+      this.settings.settingsSection = section;
+      void this.saveSettings();
     }
+    const setting = (this.app as unknown as {
+      setting?: {
+        open(): void;
+        openTabById(id: string): void;
+        openPagePath?: (path: string[]) => void;
+        getNavigableSettingItems?: () => HTMLElement[];
+      };
+    }).setting;
+    if (!setting) {
+      new Notice(t("main.openSettingsManually"));
+      return;
+    }
+    setting.open();
+    setting.openTabById(this.manifest.id);
+    if (!section) return;
+
+    const sectionLabel = (id: string): string => {
+      switch (id) {
+        case "status":
+          return t("settings.section.status");
+        case "connection":
+          return t("settings.section.connection");
+        case "catalog":
+          return t("settings.section.catalog");
+        case "security":
+          return t("settings.section.security");
+        case "workspaces":
+          return t("settings.section.workspaces");
+        case "integrations":
+          return t("settings.section.integrations");
+        case "advanced":
+          return t("settings.section.advanced");
+        case "tools":
+          return t("settings.section.tools");
+        default: {
+          const _exhaustive: never = id as never;
+          return String(_exhaustive);
+        }
+      }
+    };
+
+    window.setTimeout(() => {
+      try {
+        setting.openPagePath?.([section]);
+      } catch {
+        /* API interna variable entre builds */
+      }
+      const label = sectionLabel(section);
+      const target = (setting.getNavigableSettingItems?.() ?? []).find((el) => {
+        const name = el.querySelector(".setting-item-name")?.textContent?.trim() ?? "";
+        return name === label;
+      });
+      if (!target) return;
+      target.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+      target.dispatchEvent(new PointerEvent("pointerup", { bubbles: true }));
+      target.click();
+    }, 50);
   }
 
   openOnboarding(): void {

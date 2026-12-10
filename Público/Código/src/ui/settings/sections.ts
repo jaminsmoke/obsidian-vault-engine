@@ -39,7 +39,7 @@ export const SECTION_ROW_IDS: Record<SettingsSectionId, readonly string[]> = {
     "integrations-review",
   ],
   advanced: ["base-url"],
-  tools: ["tools-placeholder"],
+  tools: ["tools-panel"],
 };
 
 export function isSettingsSectionId(value: unknown): value is SettingsSectionId {

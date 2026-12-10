@@ -222,13 +222,18 @@
   height: 16px;
 }
 
-/* Placeholder P127: sección Herramientas aún sin panel embebido. */
-.composio-settings-placeholder .setting-item-control {
-  display: none;
+/* Panel de tools embebido en Ajustes → Herramientas (P127). */
+.composio-tools-settings-page {
+  padding-bottom: 16px;
 }
 
-.composio-settings-placeholder .setting-item-description {
-  color: var(--text-muted);
+.composio-tools-panel {
+  max-height: min(70vh, 720px);
+  overflow: auto;
+  padding: 4px 2px 12px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: var(--background-secondary);
 }
 
 .composio-execution-log-list {

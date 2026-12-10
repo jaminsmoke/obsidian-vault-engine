@@ -30,7 +30,6 @@ const ROW_ICONS: Record<string, IconName> = {
   "integration-templater-obsidian": "file-pen",
   "integration-iconic": "smile",
   "integrations-review": "list-checks",
-  "tools-placeholder": "wrench",
 };
 
 /** Tras el render declarativo, añade iconos Lucide a cada fila con `id`. */
@@ -103,7 +102,6 @@ const ROW_LABEL_KEYS = {
   "integration-templater-obsidian": "integrations.templaterName",
   "integration-iconic": "integrations.iconicName",
   "integrations-review": "integrations.review",
-  "tools-placeholder": "settings.toolsPlaceholderName",
 } as const satisfies Record<keyof typeof ROW_ICONS, Parameters<typeof t>[0]>;
 
 function labelForSettingId(id: string): string | undefined {

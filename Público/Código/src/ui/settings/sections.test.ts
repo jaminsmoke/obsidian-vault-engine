@@ -24,7 +24,7 @@ describe("settings sections (P126)", () => {
     for (const id of SETTINGS_SECTIONS) {
       expect(SECTION_ROW_IDS[id].length).toBeGreaterThan(0);
     }
-    expect(SECTION_ROW_IDS.tools).toEqual(["tools-placeholder"]);
+    expect(SECTION_ROW_IDS.tools).toEqual(["tools-panel"]);
     expect(SECTION_ROW_IDS.status).toEqual(["status-summary"]);
     expect(SECTION_ROW_IDS.advanced).toEqual(["base-url"]);
   });

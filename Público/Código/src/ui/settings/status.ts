@@ -99,7 +99,7 @@ export function renderStatusCard(this: ComposioSettingTab, setting: Setting): vo
           return;
         }
         if (actionId === "open-view") {
-          void this.plugin.activateView();
+          this.plugin.openToolsSettings();
           return;
         }
         this.plugin.openSettings();
@@ -111,7 +111,7 @@ export function renderStatusCard(this: ComposioSettingTab, setting: Setting): vo
   const test = actions.createEl("button", { text: t("settings.testConnection") });
   test.disabled = !configured;
   const openView = actions.createEl("button", { text: t("settings.openView"), cls: "mod-cta" });
-  openView.onclick = () => void this.plugin.activateView();
+  openView.onclick = () => this.plugin.openToolsSettings();
   const onboard = actions.createEl("button", { text: t("settings.openOnboarding") });
   onboard.onclick = () => this.plugin.openOnboarding();
   const execLog = actions.createEl("button", { text: t("settings.openExecutionLog") });

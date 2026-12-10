@@ -3,14 +3,14 @@ import type {
   ComposioConnectedAccount,
   ComposioTool,
   ComposioToolkitStatus,
-} from "../../core/composio/client";
-import { t } from "../../core/i18n";
-import { errorMessage } from "../../core/runtime/errors";
-import type { ComposioView } from "./tab";
+} from "../../../core/composio/client";
+import { t } from "../../../core/i18n";
+import { errorMessage } from "../../../core/runtime/errors";
+import type { ToolsPanel } from "./panel";
 import { formatCatalogTime } from "./helpers";
 import { renderToolkitToolList } from "./toolkit-tools";
 
-export function renderConnections(this: ComposioView, root: HTMLElement): void {
+export function renderConnections(this: ToolsPanel, root: HTMLElement): void {
   if (!this.toolkitsLoaded && this.plugin.toolkitsLoaded) {
     this.toolkits = this.plugin.toolkits;
     this.toolkitsLoaded = true;
@@ -193,12 +193,12 @@ export function renderConnections(this: ComposioView, root: HTMLElement): void {
   }
 }
 
-export function accountsFor(this: ComposioView, slug: string): ComposioConnectedAccount[] {
+export function accountsFor(this: ToolsPanel, slug: string): ComposioConnectedAccount[] {
   if (this.accountsScope !== this.plugin.client.accountScope) return [];
   return this.accounts.filter((account) => account.toolkit?.slug === slug);
 }
 
-export function accountLabel(this: ComposioView, account: ComposioConnectedAccount): string {
+export function accountLabel(this: ToolsPanel, account: ComposioConnectedAccount): string {
   return (
     account.alias ||
     account.state?.val?.displayName ||
@@ -208,11 +208,11 @@ export function accountLabel(this: ComposioView, account: ComposioConnectedAccou
   );
 }
 
-export function accountSelectionKey(this: ComposioView, slug: string): string {
+export function accountSelectionKey(this: ToolsPanel, slug: string): string {
   return JSON.stringify([this.plugin.client.accountScope, slug]);
 }
 
-export async function ensureAccounts(this: ComposioView, force = false): Promise<void> {
+export async function ensureAccounts(this: ToolsPanel, force = false): Promise<void> {
   const scope = this.plugin.client.accountScope;
   if (!force && this.accountsScope === scope) return;
   if (!force && this.accountsRequest?.scope === scope) return this.accountsRequest.promise;
@@ -229,13 +229,13 @@ export async function ensureAccounts(this: ComposioView, force = false): Promise
   await promise;
 }
 
-export function connectedCount(this: ComposioView): number {
+export function connectedCount(this: ToolsPanel): number {
   return this.connectedLoaded
     ? this.connectedToolkits.length
     : this.toolkits.filter((toolkit) => this.isConnected(toolkit)).length;
 }
 
-export function isConnected(this: ComposioView, toolkit: ComposioToolkitStatus): boolean {
+export function isConnected(this: ToolsPanel, toolkit: ComposioToolkitStatus): boolean {
   const account = toolkit.connection?.connected_account ?? toolkit.connected_account ?? null;
   if (!account) return false;
   if (account.status) return account.status === "ACTIVE";
@@ -243,7 +243,7 @@ export function isConnected(this: ComposioView, toolkit: ComposioToolkitStatus):
 }
 
 export function renderToolkit(
-  this: ComposioView,
+  this: ToolsPanel,
   parent: HTMLElement,
   toolkit: ComposioToolkitStatus,
   repaint: () => void,
@@ -342,7 +342,7 @@ export function renderToolkit(
 }
 
 export async function connectToolkit(
-  this: ComposioView,
+  this: ToolsPanel,
   toolkit: ComposioToolkitStatus,
   action: HTMLElement,
   repaint: () => void,
@@ -382,7 +382,7 @@ export async function connectToolkit(
   }
 }
 
-export function scheduleRemoteSearch(this: ComposioView): void {
+export function scheduleRemoteSearch(this: ToolsPanel): void {
   if (this.searchTimer !== null) window.clearTimeout(this.searchTimer);
   const query = this.toolkitSearch.trim();
   const requestId = ++this.searchRequestId;
@@ -414,7 +414,7 @@ export function scheduleRemoteSearch(this: ComposioView): void {
   }, 400);
 }
 
-export async function ensureConnectedToolkits(this: ComposioView, force = false): Promise<void> {
+export async function ensureConnectedToolkits(this: ToolsPanel, force = false): Promise<void> {
   if (this.connectedLoading) return;
   if (this.connectedLoaded && !force) return;
   this.connectedLoading = true;
@@ -440,7 +440,7 @@ export async function ensureConnectedToolkits(this: ComposioView, force = false)
   }
 }
 
-export async function ensureToolkits(this: ComposioView, force = false): Promise<void> {
+export async function ensureToolkits(this: ToolsPanel, force = false): Promise<void> {
   if (this.toolkitsLoading) return;
   if (this.toolkitsLoaded && !force) return;
   this.toolkitsLoading = true;
@@ -460,7 +460,7 @@ export async function ensureToolkits(this: ComposioView, force = false): Promise
   if (scope !== this.connectionScope) await this.ensureToolkits();
 }
 
-export async function refreshToolkits(this: ComposioView): Promise<void> {
+export async function refreshToolkits(this: ToolsPanel): Promise<void> {
   this.plugin.invalidateToolkits();
   this.toolkitsLoaded = false;
   this.toolkitError = "";

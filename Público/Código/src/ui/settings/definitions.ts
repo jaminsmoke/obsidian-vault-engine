@@ -20,6 +20,7 @@ import { ICONIC_PLUGIN_ID, syncProjectVaultIcons } from "../../integrations/icon
 import { RecommendedPluginsModal } from "../recommended-plugins";
 import { promptAssistedInstall } from "../assisted-install";
 import { normalizeSettingsSection, type SettingsSectionId } from "./sections";
+import { ToolsSettingsPage } from "./tools-panel/page";
 
 function integrationStatus(state: PluginState): string {
   if (state === "enabled") return t("integrations.statusEnabled");
@@ -415,17 +416,7 @@ export function getSettingDefinitions(this: ComposioSettingTab): SettingDefiniti
       id: "tools",
       name: t("settings.section.tools"),
       desc: t("settings.section.toolsDesc"),
-      items: [
-        {
-          id: "tools-placeholder",
-          name: t("settings.toolsPlaceholderName"),
-          desc: t("settings.toolsPlaceholderDesc"),
-          render: (setting) => {
-            rememberSection(this, "tools");
-            setting.settingEl.addClass("composio-settings-placeholder");
-          },
-        },
-      ],
+      page: () => new ToolsSettingsPage(this.plugin),
     },
   ];
 
