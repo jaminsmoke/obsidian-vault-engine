@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.32
+
+- **Puertos tipados y diagnósticos (P105).** Los `call` con salida nombrada emiten pin de lista; un rechazo de conexión nombra nodo, puerto y tipo.
+
 ## 0.8.31
 
 - **Contrato del destino en nodos call (P114).** El inspector muestra entradas/salidas del workflow llamado y valida `with`/`output` antes de guardar; si el destino falta, se explica y se conserva la referencia.

@@ -9,6 +9,7 @@ import type { EventNode, WorkflowNode } from "../nodes/types";
 import type { Draft, Point } from "./document";
 import { eventHeader } from "./events";
 import type { Renderer } from "./native";
+import { nodeProducesList } from "./pin-rules";
 
 type Pin = {
   node: string; key: string; label: string; direction: "input" | "output"; kind: 0 | 1 | 2; row: number;
@@ -46,10 +47,8 @@ function describe(draft: Draft) {
 
   function listOutput(id: string): boolean {
     const node = draft.graph.nodes.get(id);
-    if (node?.type === "event") return Array.isArray(node.value);
-    if (node?.type === "for" || node?.type === "dataview" || (node?.type === "tool" && node.paginate)) return true;
     const upstream = incoming.get(id);
-    return Boolean(upstream && (node?.type === "if" || node?.type === "return") && listOutput(upstream));
+    return nodeProducesList(node, Boolean(upstream && listOutput(upstream)));
   }
 
   function pin(config: Pin) {

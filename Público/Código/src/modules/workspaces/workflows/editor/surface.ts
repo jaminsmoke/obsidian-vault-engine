@@ -14,6 +14,7 @@ import { addNode, bindNumber, connectFlow, deleteNode, disconnectFlow, editNode,
 import { eventRunOptions } from "./events";
 import { history } from "./history";
 import { createRenderer } from "./native";
+import { describePinMismatch } from "./pin-rules";
 import { createScene, type Selection } from "./scene";
 
 type Host = {
@@ -304,8 +305,18 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
     const second = scene.pins().get(to);
     const source = first?.direction === "output" ? first : second;
     const target = first?.direction === "input" ? first : second;
-    if (!source || !target || source.direction !== "output" || target.direction !== "input" || source.kind !== target.kind) {
+    if (!source || !target || source.direction !== "output" || target.direction !== "input") {
       throw new Error(t("wf.editor.mismatch"));
+    }
+    if (source.kind !== target.kind) {
+      throw new Error(describePinMismatch({
+        sourceNode: source.node,
+        targetNode: target.node,
+        sourceKind: source.kind,
+        targetKind: target.kind,
+        sourceLabel: source.label,
+        targetLabel: target.label,
+      }));
     }
     if (source.kind === 0 && source.port) return connectFlow(log.value, source.node, source.port, target.node);
     if (source.kind === 2 && source.parameter) {
