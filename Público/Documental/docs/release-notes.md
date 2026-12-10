@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.51
+
+- **Aviso en la etiqueta de la subbóveda con problemas.** El árbol muestra un ⚠ en las subbóvedas con problemas de contención; al pasar el ratón explica el motivo.
+
 ## 0.8.50
 
 - **Avisos de contención de zonas (P171).** El descubrimiento guarda los problemas (subbóveda pública bajo la zona privada, zona que no coincide con la carpeta, ruta fuera de zona), el panel de control los lista y al cargar la bóveda se anuncia cuántos hay.

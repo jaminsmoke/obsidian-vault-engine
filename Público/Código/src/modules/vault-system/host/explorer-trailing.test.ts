@@ -7,6 +7,7 @@ import {
   ROLE_TAG_CLASS,
   TRACK_CLASS,
   TRAILING_CLASS,
+  WARNING_CLASS,
   clearVaultTags,
   ensureTag,
   ensureTrailing,
@@ -87,11 +88,12 @@ describe("explorer trailing cluster (P148)", () => {
     expect(title.lastElementChild).toBe(trailing);
   });
 
-  test("ensureTag + orderTrailing dejan rol → track → control", () => {
+  test("ensureTag + orderTrailing dejan rol → aviso → track → control", () => {
     const title = doc.createElement("div");
     title.className = "nav-folder-title";
     title.setAttribute(ROLE_ATTR, "project");
     ensureTag(title, TRACK_CLASS, "GIT", "git");
+    ensureTag(title, WARNING_CLASS, "⚠");
     ensureTag(title, ROLE_TAG_CLASS, "PROYECTO");
     const trailing = ensureTrailing(title);
     const control = trailing.createEl("button", { cls: CONTROL_CLASS });
@@ -100,11 +102,12 @@ describe("explorer trailing cluster (P148)", () => {
 
     const order = Array.from(trailing.children).map((el) => {
       if (el.classList.contains(ROLE_TAG_CLASS)) return "role";
+      if (el.classList.contains(WARNING_CLASS)) return "warning";
       if (el.classList.contains(TRACK_CLASS)) return "track";
       if (el.classList.contains(CONTROL_CLASS)) return "control";
       return "other";
     });
-    expect(order).toEqual(["role", "track", "control"]);
+    expect(order).toEqual(["role", "warning", "track", "control"]);
     expect(trailing.querySelector(`.${TRACK_CLASS}`)?.getAttribute("data-track")).toBe("git");
     expect(titleHasVaultChrome(title)).toBe(true);
   });
@@ -126,6 +129,9 @@ describe("explorer trailing cluster (P148)", () => {
     const role = doc.createElement("span");
     role.className = ROLE_TAG_CLASS;
     expect(isOwnPaintNode(role)).toBe(true);
+    const warning = doc.createElement("span");
+    warning.className = WARNING_CLASS;
+    expect(isOwnPaintNode(warning)).toBe(true);
     expect(isOwnPaintNode(doc.createTextNode("x"))).toBe(false);
   });
 });

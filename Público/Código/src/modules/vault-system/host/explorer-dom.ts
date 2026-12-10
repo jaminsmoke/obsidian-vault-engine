@@ -19,6 +19,7 @@ import {
   ROLE_TAG_CLASS,
   TRACK_CLASS,
   TRAILING_CLASS,
+  WARNING_CLASS,
 } from "./explorer-trailing";
 
 export {
@@ -27,6 +28,7 @@ export {
   TRACK_CLASS,
   CONTROL_CLASS,
   TRAILING_CLASS,
+  WARNING_CLASS,
   ROOT_CLASS,
   MEMBER_CLASS,
   ROLE_ATTR,
@@ -131,6 +133,19 @@ export function ensureControlButton(
   return el;
 }
 
+/** Chip de aviso en el trailing; sin texto quita el existente. */
+function applyWarning(title: HTMLElement, warning?: string): void {
+  const trailing = ensureTrailing(title);
+  const existing = findInTrailing(trailing, WARNING_CLASS);
+  if (!warning) {
+    existing?.remove();
+    return;
+  }
+  const tag = ensureTag(title, WARNING_CLASS, "⚠");
+  tag.setAttribute("title", warning);
+  tag.setAttribute("aria-label", warning);
+}
+
 export function paintFolderTitle(
   title: HTMLElement,
   plugin: VaultEnginePlugin,
@@ -138,11 +153,13 @@ export function paintFolderTitle(
   roleLabel: string,
   track: VaultTrackLabel,
   target: ControlPanelTarget,
+  warning?: string,
 ): void {
   title.setAttribute(ROLE_ATTR, role);
   const trailing = ensureTrailing(title);
   ensureTag(title, ROLE_TAG_CLASS, roleLabel);
   ensureTag(title, TRACK_CLASS, vaultTrackDisplay(track), track);
+  applyWarning(title, warning);
   ensureControlButton(title, plugin, target);
   orderTrailing(trailing);
   if (title.lastElementChild !== trailing) title.appendChild(trailing);

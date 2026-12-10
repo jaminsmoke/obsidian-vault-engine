@@ -52,6 +52,12 @@
   color: var(--color-blue);
 }
 
+.nav-folder-title .ve-nav-vault-warning {
+  color: var(--text-error);
+  font-weight: var(--font-semibold);
+  cursor: help;
+}
+
 .nav-folder-title .ve-nav-track-tag[data-track="remote"] {
   background: rgba(var(--color-green-rgb), 0.18);
   color: var(--color-green);

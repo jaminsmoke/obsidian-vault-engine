@@ -7,6 +7,7 @@ import {
   vaultTrackLabelForNode,
   vaultTreeRoleDisplay,
 } from "../model/tree";
+import { issuesForTarget } from "../model/issues";
 import type { VaultZone } from "../model/types";
 import type { ControlPanelTarget } from "./control-panel";
 import {
@@ -103,6 +104,12 @@ export function paintExplorer(composio: VaultEnginePlugin): void {
           }
           target = { kind: "subvault", path };
         }
+        const warning =
+          role === "subvault"
+            ? issuesForTarget(snapshot, { kind: "subvault", path })
+                .map((issue) => issue.message)
+                .join("\n")
+            : "";
         paintFolderTitle(
           title,
           composio,
@@ -110,6 +117,7 @@ export function paintExplorer(composio: VaultEnginePlugin): void {
           roleLabel,
           vaultTrackLabelForNode(snapshot.git, role, zone),
           target,
+          warning || undefined,
         );
       }
     }
