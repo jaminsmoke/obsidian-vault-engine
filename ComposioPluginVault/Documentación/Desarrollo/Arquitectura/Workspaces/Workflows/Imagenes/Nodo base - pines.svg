@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="520" viewBox="0 0 760 520" role="img" aria-label="Catálogo de pines del Nodo base: flujo, lista y valor; ahora vs meta Unreal">
+  <rect width="760" height="520" rx="16" fill="#191919"/>
+  <text x="24" y="36" fill="#f2f2f2" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700">Catálogo de pines — borrador documental</text>
+  <text x="24" y="56" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12">Viven en el cuerpo (filas), no en una franja aparte. Formas aún por mejorar antes del código.</text>
+
+  <!-- columna ahora -->
+  <text x="24" y="92" fill="#c6b4ff" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">Ahora (editor)</text>
+  <rect x="24" y="108" width="340" height="280" rx="10" fill="#151515" stroke="#3b3b3b"/>
+
+  <text x="40" y="136" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">Flujo · kind 0</text>
+  <polygon points="40,152 52,160 40,168" fill="#d6d2e6"/>
+  <text x="64" y="162" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12">triángulo pequeño (poco legible)</text>
+
+  <text x="40" y="200" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">Lista · kind 1</text>
+  <rect x="40" y="212" width="14" height="14" rx="2" fill="#66bfd0"/>
+  <text x="64" y="224" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12">cuadrado cyan</text>
+
+  <text x="40" y="264" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">Valor · kind 2</text>
+  <circle cx="47" cy="284" r="6" fill="none" stroke="#eda870" stroke-width="2"/>
+  <text x="64" y="288" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12">círculo hueco</text>
+
+  <text x="40" y="332" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">HTML Canvas</text>
+  <text x="40" y="354" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12">solo texto Entrada / Salida / Sí / No</text>
+  <text x="40" y="372" fill="#6f6f6f" font-family="Segoe UI, sans-serif" font-size="11">sin forma de pin; fuera del “cuerpo” visual</text>
+
+  <!-- columna meta -->
+  <text x="396" y="92" fill="#8fd29a" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">Meta (docs · estilo Unreal)</text>
+  <rect x="396" y="108" width="340" height="280" rx="10" fill="#151515" stroke="#3b3b3b"/>
+
+  <text x="412" y="136" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">Flujo (exec)</text>
+  <!-- chevron / arrow like Unreal exec pin -->
+  <path d="M412 148 h10 l8 8 l-8 8 h-10 z" fill="#f2f2f2"/>
+  <text x="444" y="162" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12">flecha blanca en fila del cuerpo</text>
+
+  <text x="412" y="200" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">Datos · lista</text>
+  <circle cx="420" cy="220" r="7" fill="#66bfd0"/>
+  <text x="444" y="224" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12">círculo de color (no es ejecución)</text>
+
+  <text x="412" y="264" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">Datos · valor / param</text>
+  <circle cx="420" cy="284" r="7" fill="#eda870"/>
+  <text x="444" y="288" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12">círculo de color propio</text>
+
+  <text x="412" y="332" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">Etiquetas</text>
+  <text x="412" y="354" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12">dentro del cuerpo, junto al pin</text>
+  <text x="412" y="372" fill="#6f6f6f" font-family="Segoe UI, sans-serif" font-size="11">entrada ← izquierda · salida → derecha</text>
+
+  <text x="24" y="420" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">Quién lleva qué (resumen)</text>
+  <text x="24" y="444" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">· Evento: solo flujo salida (+ datos de inputs si aplica)</text>
+  <text x="24" y="466" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">· Llamada / control / variable / return: flujo entrada + salida; lista o valor según tipo</text>
+  <text x="24" y="488" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">· if: flujo Sí/No; Valor como dato · print: flujo entrada, sin flujo salida</text>
+  <text x="24" y="510" fill="#6f6f6f" font-family="Segoe UI, sans-serif" font-size="11">Borrador: cerrar forma del flujo primero; colores de datos después.</text>
+</svg>

@@ -57,11 +57,19 @@ Cuatro nodos conectados sobre la rejilla, todos con la misma cabecera: dos de Ev
 
 ## Cuerpo
 
-Documentación y preview primero; el código (`card.ts`, `appearance.ts`, `scene.ts`, WASM) solo cuando esta tabla diga **aplicar**. Puede haber botones en el cuerpo más adelante si aportan; **Ejecutar** e **Inspeccionar** no.
+Documentación y preview primero; el código solo cuando esta sección diga **aplicar**.
 
-![[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Imagenes/Nodo base - cuerpo.svg]]
+### Referencia Unreal
 
-El esquema de arriba refleja aún el diseño viejo (detalle, estado e Inspeccionar en el cuerpo). Sirve de referencia de *qué hay hoy*; no es la meta.
+En Unreal Engine el nodo es cabecera + cuerpo. El **cuerpo son los pines** (y filas asociadas), no un bloque de texto debajo con los pines “pegados” a los lados:
+
+![[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Imagenes/Referencia Unreal Blueprint.png]]
+
+- Cabecera de color: icono + título (+ subtítulo bajo el nombre cuando aplica).
+- Cuerpo oscuro: filas de **pines de flujo** (flecha / exec) y **pines de datos** (círculos de color), etiquetas dentro del cuerpo, alineadas a izquierda (entradas) o derecha (salidas).
+- Sin botones de ejecutar ni inspeccionar en el nodo: el flujo conecta; la selección abre el panel de detalles.
+
+Eso es la meta de composición. Hoy nosotros separamos “cuerpo” (detalle, estado, botones) de “puertos” (etiquetas o pines al borde). Hay que unificarlo en docs antes de tocar código.
 
 ### Inventario (hoy → decisión)
 
@@ -69,50 +77,55 @@ Fuentes: `ui/card/card.ts`, `ui/card/appearance.ts`, `editor/scene.ts`, `editor/
 
 | Elemento | Ahora (HTML / editor) | Decisión |
 | --- | --- | --- |
-| Subtítulo `Familia · Contexto` | Bajo la banda / `annotation` | **Cabecera** — bajo el título, letra más pequeña (`Llamada · Herramienta`) |
-| Detalle `nodeSummary` | Cuerpo HTML / línea `detail` del editor | **Fuera del cuerpo**; cabecera / recorte / omitir aún pendiente |
-| Botón Ejecutar / Reintentar | Evento en Canvas; toolbar en editor | **Fuera del nodo** — la ejecución va por el **flujo** (conexiones), no por un botón en el cuerpo |
-| Botón Inspeccionar | Casi todos los nodos en Canvas | **Fuera del nodo** — seleccionar el nodo abre el panel de inspección |
-| Estado de ejecución | Texto en HTML; borde de color en editor | Pendiente |
+| Composición del cuerpo | Texto + botones; pines aparte o solo al borde | **El cuerpo = filas de pines** (flujo y datos), al estilo Unreal |
+| Subtítulo `Familia · Contexto` | Bajo la banda / `annotation` | **Cabecera** — bajo el título (ya cerrado) |
+| Detalle `nodeSummary` | En el “cuerpo” HTML / `detail` del editor | **No es el cuerpo**; cabecera / recorte / omitir pendiente |
+| Botón Ejecutar / Reintentar | En el nodo (evento) | **Fuera del nodo** — ejecución por conexiones de flujo |
+| Botón Inspeccionar | En el nodo | **Fuera del nodo** — selección → panel |
+| Pin de flujo | Triángulo pequeño / texto `Entrada`·`Salida` | **Fila de cuerpo**; forma exec tipo Unreal (ver catálogo); hay que rediseñarlo |
+| Pin de datos (lista, valor, params) | Cuadrado / círculo al borde | **Filas bajo el flujo** en el cuerpo; formas y colores por tipo aún por cerrar |
+| Estado de ejecución | Texto en HTML; borde en editor | Pendiente (¿borde solo, fila, nada?) |
 | Resultado `print` | En HTML si terminó | Pendiente |
-| Otros botones futuros | — | Solo si aportan; no Ejecutar ni Inspeccionar |
-| Puerto flujo Entrada / Salida / Sí / No | Texto plano HTML; pin `kind: 0` triángulo | Tipificar como **flujo** |
-| Puerto Lista | Solo editor; pin `kind: 1` cuadrado | Tipificar como **datos lista** |
-| Puerto Valor / parámetros | Solo editor; pin `kind: 2` círculo | Tipificar como **dato/valor** |
 
-### Preview mínima (en curso)
+![[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Imagenes/Nodo base - cuerpo.svg]]
+
+Esquema viejo (referencia de *qué hay hoy*): detalle, estado e Inspeccionar. No es la meta.
+
+### Preview del cuerpo (en curso)
 
 ![[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Imagenes/Nodo base - cuerpo propuesta.svg]]
 
-Esquema mínimo: cabecera (título + subtítulo) + cuerpo sin detalle y sin Ejecutar/Inspeccionar; pines tipificados. El hueco del cuerpo queda marcado como *por decidir* (estado, `print`, etc.).
+Cabecera (título + subtítulo) + cuerpo formado por **filas de pines**, sin Ejecutar/Inspeccionar ni `nodeSummary` en el cuerpo. Las formas aún son borrador: hay que mejorar especialmente el pin de flujo.
 
-### Tipos de puerto
+### Catálogo de pines
 
-En el editor (`graph.cpp` / `scene.ts`) ya hay tres formas. La tarjeta HTML aún solo pinta etiquetas de texto.
+![[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Imagenes/Nodo base - pines.svg]]
 
-| Tipo | `kind` | Forma | Uso |
-| --- | --- | --- | --- |
-| Flujo | `0` | Triángulo | `Entrada`, `Salida`, `Sí`, `No` — ejecución del grafo |
-| Lista | `1` | Cuadrado | Datos de lista entre nodos; no es conexión de ejecución |
-| Valor | `2` | Círculo | Parámetros / umbral (`Valor`) y salidas de entrada numérica del evento |
+| Pin | Quién lo lleva | Lado | Ahora | Meta (docs) |
+| --- | --- | --- | --- | --- |
+| Flujo entrada | Casi todos excepto `event` | Izquierda, fila superior del cuerpo | Triángulo / texto | Exec blanco tipo Unreal, etiqueta `Entrada` dentro del cuerpo |
+| Flujo salida | Casi todos excepto `print` | Derecha, fila superior | Igual | Exec blanco; en `if`: `Sí` / `No` en filas de flujo |
+| Flujo solo salida | `event` | Derecha | Salida | Sin entrada de flujo (el evento inicia) |
+| Lista | Cuando el nodo publica lista | Datos (debajo del flujo) | Cuadrado cyan `kind: 1` | Círculo/cuadrado de **datos**; no es ejecución |
+| Valor / parámetro | `if` (umbral), salidas de `inputs` numéricos del evento | Datos | Círculo `kind: 2` | Pin de **dato** con color propio; etiqueta en el cuerpo |
 
-La sección [[#Puertos y estados]] se rehará cuando cerremos esas filas de la tabla (lados, por tipo de nodo, paridad HTML/editor).
+`kind` actual en el editor: `0` flujo, `1` lista, `2` valor. La tarjeta HTML aún no distingue formas. Colores, tamaño y colocación exacta siguen abiertos; esta tabla es el inventario para ir cerrándolos.
 
 ### Orden de decisión
 
-1. Puertos (formas, lados, por tipo).
-2. Estado de ejecución en el cuerpo: ¿sí, no, o solo borde/indicador?
-3. Caso `print`: ¿resultado en el nodo o solo fuera?
-4. Cabecera: qué pasa con `nodeSummary` (subtítulo ya cerrado).
-5. SVG cerrado → código HTML → editor/WASM.
+1. **Pines**: forma del flujo (prioridad), luego datos; lados y filas por tipo de nodo.
+2. Estado de ejecución (borde / fila / nada).
+3. Caso `print`.
+4. `nodeSummary` en cabecera o fuera.
+5. Solo entonces → código.
 
-Los paneles `view` / workpages pueden seguir teniendo acciones de vista; no se confunden con el cuerpo del nodo del grafo.
+Los paneles `view` / workpages se anotan aparte; no se confunden con el cuerpo del nodo del grafo.
 
 ## Puertos y estados
 
 ![[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Imagenes/Nodo base - puertos y estados.svg]]
 
-Resumen provisional (se reescribe al cerrar la tabla del cuerpo): por defecto `Entrada` → `Salida`. Solo `event` carece de entrada y solo `print` carece de salida de flujo. El `if` bifurca en `Sí` / `No` y puede añadir `Valor`; `Lista` va aparte y no cuenta como ejecución.
+Resumen provisional (se fusiona con el catálogo de pines al cerrarlo): por defecto flujo `Entrada` → `Salida`. Solo `event` sin entrada de flujo; solo `print` sin salida de flujo. El `if` bifurca en `Sí` / `No`; `Lista` y `Valor` son datos, no ejecución.
 
 ## Cómo se renderiza
 

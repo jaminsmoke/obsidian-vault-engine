@@ -1,51 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420" role="img" aria-label="Preview mínima: cabecera con subtítulo, cuerpo por decidir y pines tipificados">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="480" viewBox="0 0 760 480" role="img" aria-label="Cuerpo como filas de pines estilo Unreal: flujo arriba, datos debajo">
   <defs>
-    <linearGradient id="nb-cuerpo-min-band" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="nb-cuerpo-pins-band" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#2f8fb0"/>
       <stop offset="1" stop-color="#17506a"/>
     </linearGradient>
+    <linearGradient id="nb-cuerpo-pins-event" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c03a47"/>
+      <stop offset="1" stop-color="#761a26"/>
+    </linearGradient>
   </defs>
-  <rect width="760" height="420" rx="16" fill="#191919"/>
+  <rect width="760" height="480" rx="16" fill="#191919"/>
 
-  <text x="24" y="36" fill="#f2f2f2" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700">Cuerpo — preview mínima</text>
-  <text x="24" y="56" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12">Cabecera con subtítulo bajo el título. Cuerpo sin detalle ni Ejecutar/Inspeccionar.</text>
+  <text x="24" y="36" fill="#f2f2f2" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700">Cuerpo = pines (borrador Unreal)</text>
+  <text x="24" y="56" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12">Los pines son filas del cuerpo, no adornos al margen. Formas aún en mejora.</text>
 
-  <rect x="120" y="88" width="320" height="200" rx="8" fill="#101010" stroke="#5a5a5a"/>
-  <path d="M128 88h304a8 8 0 0 1 8 8v48H120v-48a8 8 0 0 1 8-8z" fill="url(#nb-cuerpo-min-band)"/>
+  <!-- nodo llamada -->
+  <rect x="40" y="80" width="300" height="200" rx="8" fill="#101010" stroke="#5a5a5a"/>
+  <path d="M48 80h284a8 8 0 0 1 8 8v48H40v-48a8 8 0 0 1 8-8z" fill="url(#nb-cuerpo-pins-band)"/>
   <g fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M136 100v5M146 100v5M132 105h18v4a9 9 0 0 1-18 0z"/>
+    <path d="M56 92v5M66 92v5M52 97h18v4a9 9 0 0 1-18 0z"/>
   </g>
-  <text x="160" y="110" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="15" font-weight="600">Listar repositorios</text>
-  <text x="160" y="128" fill="#d7eef5" font-family="Segoe UI, sans-serif" font-size="11">Llamada · Herramienta</text>
+  <text x="80" y="102" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="14" font-weight="600">Listar repositorios</text>
+  <text x="80" y="120" fill="#d7eef5" font-family="Segoe UI, sans-serif" font-size="11">Llamada · Herramienta</text>
 
-  <rect x="136" y="156" width="288" height="84" rx="6" fill="#161616" stroke="#3b3b3b" stroke-dasharray="5 4"/>
-  <text x="280" y="194" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="middle">Cuerpo · por decidir</text>
-  <text x="280" y="214" fill="#6f6f6f" font-family="Segoe UI, sans-serif" font-size="11" text-anchor="middle">estado · print · otros</text>
+  <!-- fila flujo -->
+  <path d="M48 148 h12 l8 7 l-8 7 h-12 z" fill="#f2f2f2"/>
+  <text x="78" y="162" fill="#e8e8e8" font-family="Segoe UI, sans-serif" font-size="12">Entrada</text>
+  <text x="262" y="162" fill="#e8e8e8" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="end">Salida</text>
+  <path d="M320 148 h-12 l-8 7 l8 7 h12 z" fill="#f2f2f2"/>
 
-  <polygon points="108,188 120,196 108,204" fill="#d6d2e6"/>
-  <text x="100" y="184" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="11" text-anchor="end">Entrada</text>
-  <text x="100" y="218" fill="#6f6f6f" font-family="Segoe UI, sans-serif" font-size="10" text-anchor="end">flujo · kind 0</text>
+  <!-- fila lista -->
+  <circle cx="54" cy="196" r="6" fill="#66bfd0"/>
+  <text x="78" y="200" fill="#c8c8c8" font-family="Segoe UI, sans-serif" font-size="12">Lista</text>
+  <text x="262" y="200" fill="#c8c8c8" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="end">Lista</text>
+  <circle cx="314" cy="196" r="6" fill="#66bfd0"/>
 
-  <polygon points="452,188 440,196 452,204" fill="#d6d2e6"/>
-  <text x="460" y="184" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="11">Salida</text>
-  <text x="460" y="218" fill="#6f6f6f" font-family="Segoe UI, sans-serif" font-size="10">flujo · kind 0</text>
+  <text x="190" y="248" fill="#6f6f6f" font-family="Segoe UI, sans-serif" font-size="11" text-anchor="middle">sin botones · sin nodeSummary aquí</text>
+  <text x="190" y="268" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11" text-anchor="middle">Nodo con flujo + datos</text>
 
-  <rect x="440" y="230" width="12" height="12" rx="2" fill="#66bfd0"/>
-  <text x="460" y="240" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="11">Lista</text>
-  <text x="460" y="256" fill="#6f6f6f" font-family="Segoe UI, sans-serif" font-size="10">datos · kind 1</text>
+  <!-- nodo evento -->
+  <rect x="400" y="80" width="300" height="200" rx="8" fill="#101010" stroke="#5a5a5a"/>
+  <path d="M408 80h284a8 8 0 0 1 8 8v48H400v-48a8 8 0 0 1 8-8z" fill="url(#nb-cuerpo-pins-event)"/>
+  <polygon points="420,92 413,104 418,104 416,110 424,98 419,98" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="440" y="102" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="14" font-weight="600">Inicio</text>
+  <text x="440" y="120" fill="#f0c8cc" font-family="Segoe UI, sans-serif" font-size="11">Evento · Manual</text>
 
-  <circle cx="114" cy="252" r="5" fill="none" stroke="#eda870" stroke-width="2"/>
-  <text x="100" y="256" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="11" text-anchor="end">Valor</text>
-  <text x="100" y="272" fill="#6f6f6f" font-family="Segoe UI, sans-serif" font-size="10" text-anchor="end">dato · kind 2</text>
+  <text x="622" y="162" fill="#e8e8e8" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="end">Salida</text>
+  <path d="M680 148 h-12 l-8 7 l8 7 h12 z" fill="#f2f2f2"/>
 
-  <text x="120" y="320" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600">Leyenda de pines (editor hoy)</text>
-  <polygon points="120,340 132,348 120,356" fill="#d6d2e6"/>
-  <text x="144" y="350" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">Flujo</text>
-  <rect x="220" y="342" width="12" height="12" rx="2" fill="#66bfd0"/>
-  <text x="242" y="352" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">Lista</text>
-  <circle cx="330" cy="348" r="5" fill="none" stroke="#eda870" stroke-width="2"/>
-  <text x="344" y="352" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">Valor</text>
+  <circle cx="674" cy="196" r="6" fill="#eda870"/>
+  <text x="622" y="200" fill="#c8c8c8" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="end">dias</text>
 
-  <path d="M24 372 H736" stroke="#3b3b3b" stroke-width="1" stroke-dasharray="4 4" fill="none"/>
-  <text x="380" y="398" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="middle">Subtítulo cerrado en cabecera. Siguiente: puertos, estado y print.</text>
+  <text x="550" y="248" fill="#6f6f6f" font-family="Segoe UI, sans-serif" font-size="11" text-anchor="middle">sin flujo de entrada</text>
+  <text x="550" y="268" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11" text-anchor="middle">Evento: inicia el flujo</text>
+
+  <text x="24" y="320" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">Reglas de composición (docs)</text>
+  <text x="24" y="348" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">1. Cabecera = color + icono + título + subtítulo</text>
+  <text x="24" y="370" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">2. Cuerpo = filas de pines (flujo arriba; datos debajo)</text>
+  <text x="24" y="392" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">3. Etiquetas dentro del cuerpo, junto a cada pin</text>
+  <text x="24" y="414" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">4. Ejecutar / Inspeccionar fuera del nodo</text>
+
+  <path d="M24 436 H736" stroke="#3b3b3b" stroke-width="1" stroke-dasharray="4 4" fill="none"/>
+  <text x="380" y="462" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="middle">Aún no listo para código: cerrar forma del pin de flujo y el catálogo completo.</text>
 </svg>
