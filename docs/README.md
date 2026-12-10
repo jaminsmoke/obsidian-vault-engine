@@ -1,18 +1,26 @@
-# Documentation
+# Manual de Composio Tools
 
-Public product docs for [Composio Tools for Obsidian](https://github.com/jaminsmoke/obsidian-composio-tools).
+Documentación pública de [Composio Tools for Obsidian](https://github.com/jaminsmoke/obsidian-composio-tools), el plugin para ejecutar las herramientas de tus apps conectadas a Composio sin salir de Obsidian.
 
-| Doc | Description |
-| --- | --- |
-| [Usage](usage.md) | Side panel, connections, running tools, note blocks |
-| [Blocks](blocks.md) | Note block types (`value`, `fields`, `list`, `table`, `chart`, `timeline`, `button`, `actions`, `form`), variables, cache |
-| [Workflows](workflows.md) | Workflow nodes, workspaces and panels |
-| [Security](security.md) | API keys, SecretStorage, network surface |
-| [Community listing](community.md) | Texts and checklist for community.obsidian.md |
-| [Release notes](release-notes.md) | Changelog used by GitHub Releases |
-| [Images](images/) | Screenshots linked from the README |
+## Orden de lectura
 
-Spanish README: [`README.es.md`](../README.es.md). Internal design notes and the tool catalogue stay in the development vault (`ComposioPluginVault/`), not here.
+| # | Guía | Qué cubre |
+| --- | --- | --- |
+| 1 | [Primeros pasos](getting-started.md) | Instalar, guardar la clave del proyecto, elegir un User ID, conectar tu primera app y tu primer bloque en una nota. |
+| 2 | [Panel y uso](usage.md) | Abrir el panel, la vista de Conexiones, ejecutar e insertar herramientas, barra de documento e integraciones opcionales. |
+| 3 | [Bloques](blocks.md) | Los 9 tipos de bloque (`value`, `fields`, `list`, `table`, `chart`, `timeline`, `button`, `actions`, `form`) y la variante en línea `composio:`, con variables, refresco y caché. |
+| 4 | [Workflows](workflows.md) | Workspaces, workflows (`.workflow`), work pages y paneles: nodos, eventos, inspector y publicación en Bases. |
+| 5 | [Seguridad](security.md) | Almacenamiento de la clave (SecretStorage), clave acotada recomendada, superficie de red y modo seguro de bloques. |
+
+En español; la ficha principal del repositorio está en inglés: [`README.md`](../README.md) · [`README.es.md`](../README.es.md).
+
+## Referencia del repositorio
+
+- [Notas de release](release-notes.md) — historial de versiones que generan las releases de GitHub.
+- [Ficha para el catálogo de Obsidian](community.md) — textos y checklist para community.obsidian.md.
+- [Capturas](images/) — imágenes enlazadas desde el README y este manual.
+
+> Internal design notes and the tool catalogue stay in the development vault (`ComposioPluginVault/`), not here. Spanish README: [`README.es.md`](../README.es.md).
 
 ## Local tool catalogue
 
