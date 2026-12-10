@@ -5,6 +5,7 @@ import {
 } from "obsidian";
 import { asText } from "../../core/data";
 import { t } from "../../core/i18n";
+import { noticeMessage } from "../../core/runtime/notice";
 import {
   applyBaseUrl,
   applyControlValue,
@@ -60,7 +61,7 @@ export class VaultEngineSettingTab extends PluginSettingTab {
     if (key === "workspacesEnabled") {
       const result = await applyWorkspacesEnabled(this.plugin, Boolean(value));
       if (!result.ok) {
-        new Notice(t("common.pluginNotice", { message: result.error ?? "" }));
+        noticeMessage(result.error ?? "");
         this.update();
         return;
       }
@@ -74,7 +75,7 @@ export class VaultEngineSettingTab extends PluginSettingTab {
     const update = applyControlValue(this.plugin.settings, key, value);
 
     if (update.error) {
-      new Notice(t("common.pluginNotice", { message: update.error }));
+      noticeMessage(update.error);
       this.update();
       return;
     }

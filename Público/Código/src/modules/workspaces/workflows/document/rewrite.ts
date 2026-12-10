@@ -1,5 +1,6 @@
 import { isRecord } from "../../../../core/data/guards";
 import { t } from "../../../../core/i18n";
+import { WORKFLOW_FENCE_PATCH_RE } from "./fence";
 
 /** YAML inyectable para poder probar la reescritura sin cargar Obsidian. */
 export type Yaml = {
@@ -7,7 +8,7 @@ export type Yaml = {
   stringify: (value: unknown) => string;
 };
 
-const fence = /^( {0,3}```(?:composio|ve)-workflow[ \t]*\r?\n)([\s\S]*?)^( {0,3}```[ \t]*\r?)$/m;
+const fence = WORKFLOW_FENCE_PATCH_RE;
 
 /** Id del nodo que declara una tarjeta, si tiene uno. */
 export function cardNodeId(text: string, yaml: Yaml): string | undefined {

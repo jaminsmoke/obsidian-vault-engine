@@ -1,5 +1,6 @@
 import { Modal, Notice, Setting, type App } from "obsidian";
 import { t } from "../../../../core/i18n";
+import { noticeError } from "../../../../core/runtime/notice";
 import type VaultEnginePlugin from "../../../../main";
 import {
   canUseWorkspaces,
@@ -54,11 +55,7 @@ class CreateFamilyModal extends Modal {
       await this.onCreate(this.nameValue);
       this.close();
     } catch (error) {
-      new Notice(
-        t("common.pluginNotice", {
-          message: error instanceof Error ? error.message : String(error),
-        }),
-      );
+      noticeError(error);
       this.busy = false;
     }
   }
@@ -128,11 +125,7 @@ class CreateWorkspaceModal extends Modal {
       await this.options.onCreate(this.titleValue, this.familyValue.trim());
       this.close();
     } catch (error) {
-      new Notice(
-        t("common.pluginNotice", {
-          message: error instanceof Error ? error.message : String(error),
-        }),
-      );
+      noticeError(error);
       this.busy = false;
     }
   }
@@ -216,11 +209,7 @@ class CreateNamedFileModal extends Modal {
       await this.options.onCreate(this.nameValue);
       this.close();
     } catch (error) {
-      new Notice(
-        t("common.pluginNotice", {
-          message: error instanceof Error ? error.message : String(error),
-        }),
-      );
+      noticeError(error);
       this.busy = false;
     }
   }

@@ -1,6 +1,6 @@
-import { MarkdownView, Notice } from "obsidian";
-import { errorMessage } from "../core/runtime/errors";
+import { MarkdownView } from "obsidian";
 import { t } from "../core/i18n";
+import { noticeError } from "../core/runtime/notice";
 import { FRAME_COMMANDS } from "../modules/documents/insertion/frame-commands";
 import { isInsertTarget } from "../modules/documents/insertion/insert-target";
 import { promptInsertFrame } from "../modules/documents/insertion/insert-frame-picker";
@@ -62,8 +62,8 @@ export function registerPluginCommands(plugin: VaultEnginePlugin): void {
     id: "refresh-tools",
     name: t("cmd.refreshTools"),
     callback: () => {
-      void plugin.refreshTools(true).catch((error) => {
-        new Notice(t("common.pluginNotice", { message: errorMessage(error) }));
+        void plugin.refreshTools(true).catch((error) => {
+        noticeError(error);
       });
     },
   });

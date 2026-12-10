@@ -1,6 +1,7 @@
 import { Notice, SecretComponent, Setting, TextComponent } from "obsidian";
 import { t } from "../../core/i18n";
-import { errorMessage, explainComposioError, httpStatus } from "../../core/runtime/errors";
+import { explainComposioError, httpStatus } from "../../core/runtime/errors";
+import { noticeError, noticeMessage } from "../../core/runtime/notice";
 import { checkKeyShape } from "../../core/security/keys/key-shape";
 import { openInBrowser } from "../../core/runtime/open-external";
 import {
@@ -51,7 +52,7 @@ export function renderKeyRow(
           text: t("settings.keySavedAnyway", { message }),
         };
       }
-      new Notice(t("common.pluginNotice", { message }));
+      noticeMessage(message);
     }
     this.update();
   };
@@ -59,7 +60,7 @@ export function renderKeyRow(
   const bindLinkedSecret = async (id: string, value: string): Promise<void> => {
     const shape = checkKeyShape(value, "project");
     if (!shape.ok) {
-      new Notice(t("common.pluginNotice", { message: shape.motivo ?? t("settings.keyInvalid") }));
+      noticeMessage(shape.motivo ?? t("settings.keyInvalid"));
       return;
     }
     const previous = this.plugin.settings.projectApiKey;
@@ -79,7 +80,7 @@ export function renderKeyRow(
   const applyPlaintext = async (value: string): Promise<void> => {
     const shape = checkKeyShape(value, "project");
     if (!shape.ok) {
-      new Notice(t("common.pluginNotice", { message: shape.motivo ?? t("settings.keyInvalid") }));
+      noticeMessage(shape.motivo ?? t("settings.keyInvalid"));
       return;
     }
     const previous = this.plugin.settings.projectApiKey;
@@ -200,7 +201,7 @@ export function renderUserRow(this: VaultEngineSettingTab, setting: Setting): vo
             void this.commitUserId(captured);
           }).open();
         } catch (error) {
-          new Notice(t("common.pluginNotice", { message: errorMessage(error) }));
+          noticeError(error);
         } finally {
           button.setDisabled(false);
         }

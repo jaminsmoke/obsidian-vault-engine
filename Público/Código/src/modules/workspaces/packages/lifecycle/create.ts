@@ -1,6 +1,7 @@
 import { TFile, normalizePath, type App } from "obsidian";
 import { t } from "../../../../core/i18n";
 import { ensureFolderTree } from "../../../../core/runtime/vault-path";
+import { openWorkflowFence } from "../../workflows/document/fence";
 import { WORKFLOW_FORMAT_VERSION, serializeWorkflowDocument } from "../../workflows/document/format";
 import {
   WORKPAGE_FORMAT_VERSION,
@@ -47,9 +48,12 @@ function minimalWorkflow(id: string): string {
         y: 0,
         width: 260,
         height: 120,
-        text: "```ve-workflow\ntype: start\nid: inicio\nworkflow: "
-          + id
-          + `\nlabel: ${t("wf.node.start.title")}\n` + "```",
+        text: openWorkflowFence(
+          "type: start",
+          "id: inicio",
+          `workflow: ${id}`,
+          `label: ${t("wf.node.start.title")}`,
+        ),
       },
     ],
     edges: [],

@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { openWorkflowFence } from "../document/fence";
 import { readWorkflowGraph } from "../document/graph";
 import { runWorkflow, type WorkflowNodeState, type WorkflowResult } from "./run";
 import {
@@ -8,7 +9,7 @@ import {
 type Edge = { fromNode: string; toNode: string; label?: string };
 
 function card(id: string, lines: string[]) {
-  return { id: `canvas-${id}`, type: "text", text: ["```ve-workflow", `id: ${id}`, ...lines, "```"].join("\n") };
+  return { id: `canvas-${id}`, type: "text", text: openWorkflowFence(`id: ${id}`, ...lines) };
 }
 
 function edge(from: string, to: string, label?: string): Edge {

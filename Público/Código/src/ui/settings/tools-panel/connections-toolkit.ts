@@ -2,6 +2,7 @@ import { Notice, setIcon } from "obsidian";
 import type { ComposioTool, ComposioToolkitStatus } from "../../../integrations/others/composio/client";
 import { t } from "../../../core/i18n";
 import { errorMessage } from "../../../core/runtime/errors";
+import { noticeMessage } from "../../../core/runtime/notice";
 import type { ToolsPanel } from "./panel";
 import { renderToolkitToolList } from "./toolkit-tools";
 
@@ -139,7 +140,7 @@ export async function connectToolkit(
     };
   } catch (error) {
     const message = errorMessage(error);
-    new Notice(t("common.pluginNotice", { message }));
+    noticeMessage(message);
     action.empty();
     action.createSpan({ text: message, cls: "ve-block-error" });
   }

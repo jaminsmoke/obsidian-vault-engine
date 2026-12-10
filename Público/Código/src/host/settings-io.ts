@@ -2,6 +2,7 @@ import { Notice } from "obsidian";
 import { normalizeLocaleMode, setLocaleMode, t } from "../core/i18n";
 import { DEFAULT_SETTINGS, type VaultEngineSettings } from "../core/plugin-settings";
 import { isRecord } from "../core/data/guards";
+import { noticeMessage } from "../core/runtime/notice";
 import { decryptSecret, encryptSecret } from "../core/security/keys/secure";
 import { hasLegacyOrgKey, resolveSecretOnLoad, writeSecret } from "../core/security/keys/secrets";
 import { normalizeSettingsSection } from "../ui/settings/sections";
@@ -71,7 +72,7 @@ export async function loadSettings(this: VaultEnginePlugin): Promise<void> {
   this.settings.projectApiKeySecretId = project.secretId;
   if (project.clearEncrypted) this.settings.projectApiKeyEncrypted = "";
   if (project.dirty) dirty = true;
-  if (project.warning) new Notice(t("common.pluginNotice", { message: project.warning }));
+  if (project.warning) noticeMessage(project.warning);
 
   // Org key retirada en 0.5.12; se limpia al cargar hasta 0.6 (por si data.json aún la trae).
   if (hasLegacyOrgKey(data) || hasLegacyOrgKey(this.settings)) {
@@ -131,7 +132,7 @@ export async function setProjectApiKey(this: VaultEnginePlugin, value: string): 
     // Respaldo legado mientras SecretStorage no está: no perder la clave.
     const encrypted = encryptSecret(trimmed);
     if (!encrypted) {
-      new Notice(t("common.pluginNotice", { message: wrote.warning }));
+      noticeMessage(wrote.warning);
       return false;
     }
     this.settings.projectApiKey = trimmed;

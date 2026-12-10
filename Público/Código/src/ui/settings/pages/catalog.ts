@@ -1,6 +1,6 @@
 import { Notice, type SettingDefinitionItem } from "obsidian";
-import { errorMessage } from "../../../core/runtime/errors";
 import { t } from "../../../core/i18n";
+import { noticeError } from "../../../core/runtime/notice";
 import type { VaultEngineSettingTab } from "../tab";
 import { formatBytes } from "../helpers";
 import { rememberSection } from "./remember-section";
@@ -55,7 +55,7 @@ export function buildCatalogSettingsPage(
                       await tab.plugin.refreshTools(true);
                       tab.update();
                     } catch (error) {
-                      new Notice(t("common.pluginNotice", { message: errorMessage(error) }));
+                      noticeError(error);
                       button.setDisabled(false);
                     }
                   }),

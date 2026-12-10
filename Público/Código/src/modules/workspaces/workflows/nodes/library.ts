@@ -1,4 +1,5 @@
 import { t } from "../../../../core/i18n";
+import { openWorkflowFence } from "../document/fence";
 import type { EventKind, WorkflowNode } from "./types";
 
 export type NodeKind = WorkflowNode["type"];
@@ -95,5 +96,5 @@ export function createNodeText(
   if (type === "templater") body.push('template: "Plantillas/Nota.md"');
   if (type === "print") body.push("format: auto");
   if (type === "return") body.push(`name: ${id}`);
-  return ["```ve-workflow", ...body, "```"].join("\n");
+  return openWorkflowFence(...body);
 }

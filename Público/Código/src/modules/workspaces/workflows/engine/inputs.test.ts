@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { setLocaleOverride, withLocale } from "../../../../core/i18n";
+import { openWorkflowFence } from "../document/fence";
 import { readWorkflowGraph } from "../document/graph";
 import { resolveInputs, runKey, usesOnlyDefaults } from "./inputs";
 import { runWorkflow, type WorkflowNodeState } from "./run";
@@ -18,7 +19,7 @@ const repositories = [
 ];
 
 function card(id: string, lines: string[]) {
-  return { id: `canvas-${id}`, type: "text", text: ["```ve-workflow", `id: ${id}`, ...lines, "```"].join("\n") };
+  return { id: `canvas-${id}`, type: "text", text: openWorkflowFence(`id: ${id}`, ...lines) };
 }
 
 function edge(from: string, to: string, label?: string): Edge {

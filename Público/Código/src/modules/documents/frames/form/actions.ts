@@ -2,6 +2,7 @@ import { MarkdownView, Notice, TFile } from "obsidian";
 import type { ComposioTool } from "../../../../integrations/others/composio/client";
 import { t } from "../../../../core/i18n";
 import { errorMessage } from "../../../../core/runtime/errors";
+import { noticeMessage } from "../../../../core/runtime/notice";
 import { shouldConfirmWriteAction } from "../../../../core/security/policy/safe-mode";
 import { ConfirmActionModal } from "../../../../ui/modals";
 import { isWriteTool } from "../../../../integrations/others/composio/tools/tool-kind";
@@ -173,7 +174,7 @@ export async function executeAction(
       const message = executionErrorMessage(result);
       resultEl.setText(message);
       resultEl.addClass("ve-block-error");
-      new Notice(t("common.pluginNotice", { message }));
+      noticeMessage(message);
       return;
     }
     const pretty = JSON.stringify(result.data ?? result, null, 2);
@@ -195,7 +196,7 @@ export async function executeAction(
     const message = errorMessage(error);
     resultEl.setText(message);
     resultEl.addClass("ve-block-error");
-    new Notice(t("common.pluginNotice", { message }));
+    noticeMessage(message);
   } finally {
     button.disabled = false;
   }

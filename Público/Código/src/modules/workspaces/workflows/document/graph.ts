@@ -2,6 +2,7 @@ import { isRecord } from "../../../../core/data/guards";
 import { t } from "../../../../core/i18n";
 import { parseWorkflowNode } from "../nodes/parse";
 import type { WorkflowNode } from "../nodes/types";
+import { WORKFLOW_FENCE_BODY_RE } from "./fence";
 
 export type WorkflowPort = "next" | "true" | "false";
 export type WorkflowEdge = { from: string; to: string; port: WorkflowPort };
@@ -12,9 +13,7 @@ export type WorkflowGraph = {
 };
 
 export function workflowSource(text: string): string | undefined {
-  const found = [
-    ...text.matchAll(/^ {0,3}```(?:composio|ve)-workflow[ \t]*\r?\n([\s\S]*?)^ {0,3}```[ \t]*\r?$/gm),
-  ];
+  const found = [...text.matchAll(WORKFLOW_FENCE_BODY_RE)];
   if (found.length > 1) throw new Error(t("wfe.oneNodePerCard"));
   return found[0]?.[1];
 }

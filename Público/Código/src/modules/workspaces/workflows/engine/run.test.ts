@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { setLocaleOverride, withLocale } from "../../../../core/i18n";
+import { WORKFLOW_FENCE_LANG } from "../document/fence";
 import { readWorkflowGraph } from "../document/graph";
 import { enterCall, type CallFrame } from "./calls";
 import {
@@ -12,7 +13,11 @@ import type { ToolNode } from "../nodes/types";
 type Edge = { fromNode: string; toNode: string; label?: string };
 
 function card(id: string, lines: string[]) {
-  return { id: `canvas-${id}`, type: "text", text: ["```ve-workflow", `id: ${id}`, ...lines, "```"].join("\r\n") };
+  return {
+    id: `canvas-${id}`,
+    type: "text",
+    text: ["```" + WORKFLOW_FENCE_LANG, `id: ${id}`, ...lines, "```"].join("\r\n"),
+  };
 }
 
 function edge(from: string, to: string, label?: string): Edge {

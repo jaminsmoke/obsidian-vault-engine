@@ -15,6 +15,7 @@ import {
   type WorkflowDocument,
 } from "./format";
 import { withLocale } from "../../../../core/i18n";
+import { openWorkflowFence } from "./fence";
 import { readWorkflowGraph, type WorkflowGraph } from "./graph";
 
 const workflowPath = resolve(
@@ -90,7 +91,11 @@ describe("parse/serialize .workflow", () => {
         {
           id: "c1",
           type: "text",
-          text: "```ve-workflow\ntype: start\nid: inicio\nworkflow: demo.canvas\n```",
+          text: openWorkflowFence(
+            "type: start",
+            "id: inicio",
+            "workflow: demo.canvas",
+          ),
         },
       ],
       edges: [],
@@ -147,7 +152,11 @@ describe("parse/serialize .workflow", () => {
           y: 0,
           width: 100,
           height: 80,
-          text: "```ve-workflow\ntype: start\nid: inicio\nworkflow: demo.test\n```",
+          text: openWorkflowFence(
+            "type: start",
+            "id: inicio",
+            "workflow: demo.test",
+          ),
         },
         {
           id: "c2",
@@ -156,7 +165,12 @@ describe("parse/serialize .workflow", () => {
           y: 0,
           width: 100,
           height: 80,
-          text: "```ve-workflow\ntype: print\nid: salida\nlabel: Salida\nformat: list\n```",
+          text: openWorkflowFence(
+            "type: print",
+            "id: salida",
+            "label: Salida",
+            "format: list",
+          ),
         },
       ],
       edges: [

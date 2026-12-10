@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.24
+
+- **Fence y notices centralizados (P147).** Constantes/regex de `ve-workflow` (+ lectura legacy) en un solo módulo; helpers `noticeMessage` / `noticeError` para avisos de producto.
+
 ## 0.8.23
 
 - **Monolitos restantes (P146).** Catálogo i18n `settings.*` en dominio propio; tools-panel `connections` partido; chrome de UI fuera de `main`.

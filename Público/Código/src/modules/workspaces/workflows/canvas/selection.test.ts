@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { openWorkflowFence } from "../document/fence";
 import { selectedWorkflowNodeId, selectWorkflowNode } from "./selection";
 import type { CanvasSurface } from "./native";
 import type { Yaml } from "../document/rewrite";
@@ -14,7 +15,7 @@ const yaml: Yaml = {
 };
 
 const card = (text: string) => ({ getData: () => ({ id: "card-1", type: "text", text }) });
-const nodeText = (id: string) => "```ve-workflow\ntype: tool\nid: " + id + "\n```";
+const nodeText = (id: string) => openWorkflowFence("type: tool", `id: ${id}`);
 
 describe("selectedWorkflowNodeId", () => {
   test("devuelve el nodo de la única tarjeta seleccionada", () => {
@@ -31,8 +32,8 @@ describe("selectedWorkflowNodeId", () => {
   });
 
   test("un nodo sin id o con YAML roto no rompe el Canvas", () => {
-    expect(selectedWorkflowNodeId([card("```ve-workflow\ntype: tool\n```")], yaml)).toBeUndefined();
-    expect(selectedWorkflowNodeId([card("```ve-workflow\nroto\n```")], yaml)).toBeUndefined();
+    expect(selectedWorkflowNodeId([card(openWorkflowFence("type: tool"))], yaml)).toBeUndefined();
+    expect(selectedWorkflowNodeId([card(openWorkflowFence("roto"))], yaml)).toBeUndefined();
   });
 
   test("ignora elementos que no son nodos del Canvas", () => {

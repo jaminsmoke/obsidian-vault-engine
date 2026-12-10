@@ -1,6 +1,7 @@
 import { Notice, Setting } from "obsidian";
 import { t } from "../../core/i18n";
 import { errorMessage } from "../../core/runtime/errors";
+import { noticeError } from "../../core/runtime/notice";
 import { openInBrowser } from "../../core/runtime/open-external";
 import { SCOPED_KEY_DASHBOARD_URL } from "../../core/security/keys/scoped-key";
 import {
@@ -169,7 +170,7 @@ function paintAccountRow(
         await tab.plugin.startToolkitConnection(account.toolkit);
         new Notice(t("settings.reconnectOpened", { toolkit: account.toolkit }));
       } catch (error) {
-        new Notice(t("common.pluginNotice", { message: errorMessage(error) }));
+        noticeError(error);
       } finally {
         reconnect.removeAttribute("disabled");
       }

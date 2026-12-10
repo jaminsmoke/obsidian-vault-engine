@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { openWorkflowFence } from "../document/fence";
 import { nodeLibrary } from "../nodes/library";
 import {
   addNode, bindNumber, connectFlow, deleteNode, disconnectFlow, editNode, inspect, move, patchNode, read, serialize,
@@ -10,7 +11,7 @@ const parse = Bun.YAML.parse;
 const stringify = (config: Record<string, unknown>) => JSON.stringify(config, null, 2);
 const card = (fileId: string, config: Record<string, unknown>) => ({
   id: fileId, type: "text", x: 0, y: 0, width: 220, height: 110,
-  text: ["```ve-workflow", stringify(config), "```"].join("\n"),
+  text: openWorkflowFence(stringify(config)),
 });
 
 describe("edición directa del documento workflow", () => {
