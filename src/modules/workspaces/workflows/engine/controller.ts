@@ -68,6 +68,7 @@ export class WorkflowController {
   private readonly snapshots = new Map<string, WorkflowSnapshot>();
   private readonly latest = new Map<string, WorkflowSnapshot>();
   private readonly latestByEvent = new Map<string, WorkflowSnapshot>();
+  private readonly active = new Map<string, Set<WorkflowSnapshot>>();
   private readonly listeners = new Set<(path?: string) => void>();
   private readonly manualRuns = new PendingRuns<WorkflowSnapshot>();
   private readonly automaticRuns = new WeakMap<WorkpageOpening, PendingRuns<WorkflowSnapshot>>();
@@ -93,6 +94,15 @@ export class WorkflowController {
   latestEventSnapshot(path: string | undefined, event: string): WorkflowSnapshot | undefined {
     const snapshot = path ? this.latestByEvent.get(runKey(path, event)) : undefined;
     return snapshot?.scope === this.plugin.client.accountScope ? snapshot : undefined;
+  }
+
+  isRunning(path: string): boolean {
+    const running = this.active.get(path);
+    if (!running) return false;
+    for (const snapshot of running) {
+      if (snapshot.scope === this.plugin.client.accountScope) return true;
+    }
+    return false;
   }
 
   subscribe(listener: (path?: string) => void): () => void {
@@ -183,7 +193,9 @@ export class WorkflowController {
     this.snapshots.set(key, snapshot);
     this.latest.set(path, snapshot);
     this.latestByEvent.set(runKey(path, eventId), snapshot);
-    this.notify(path);
+    const active = this.active.get(path) ?? new Set<WorkflowSnapshot>();
+    active.add(snapshot);
+    this.active.set(path, active);
     const assertScope = () => {
       if (snapshot.scope !== client.accountScope) throw new Error(t("wfe.accountChanged"));
     };
@@ -204,6 +216,7 @@ export class WorkflowController {
       },
     };
     try {
+      this.notify(path);
       const graph = await this.readGraph(path, options.view);
       execution.graphs.set(path, graph);
       const event = graph.nodes.get(eventId);
@@ -235,6 +248,8 @@ export class WorkflowController {
       snapshot.status = "error";
       snapshot.message = errorMessage(error);
     } finally {
+      active.delete(snapshot);
+      if (!active.size) this.active.delete(path);
       this.notify(path);
     }
     return snapshot;

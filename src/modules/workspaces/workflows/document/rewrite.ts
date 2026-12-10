@@ -31,7 +31,7 @@ export function patchCardText(
   const match = fence.exec(text);
   if (!match) throw new Error(t("wfe.cardNoNode"));
   const config = yaml.parse(match[2]);
-  if (!isRecord(config) || config.id !== nodeId) {
+  if (!isRecord(config) || typeof config.id !== "string" || config.id.trim() !== nodeId) {
     throw new Error(t("wfe.cardWrongNode"));
   }
   const next: Record<string, unknown> = { ...config };
@@ -39,7 +39,13 @@ export function patchCardText(
     if (value === undefined) delete next[key];
     else next[key] = value;
   }
-  const body = yaml.stringify(next).replace(/\n*$/, "\n");
+  return replaceCardSource(text, yaml.stringify(next));
+}
+
+export function replaceCardSource(text: string, source: string): string {
+  const match = fence.exec(text);
+  if (!match) throw new Error(t("wfe.cardNoNode"));
+  const body = source.trimEnd() + "\n";
   const start = match.index + match[1].length;
   return text.slice(0, start) + body + text.slice(start + match[2].length);
 }
@@ -82,6 +88,7 @@ export function rewriteCardInJson(
   nodeId: string,
   patch: Record<string, unknown>,
   yaml: Yaml,
+  expected?: string,
 ): string {
   const canvas: unknown = JSON.parse(json);
   const card = isRecord(canvas) && Array.isArray(canvas.nodes)
@@ -90,6 +97,9 @@ export function rewriteCardInJson(
       && cardNodeId(entry.text, yaml) === nodeId)
     : undefined;
   if (!card) throw new Error(t("wfe.nodeNotFound", { id: nodeId }));
+  if (expected !== undefined && fence.exec(card.text)?.[2] !== expected) {
+    throw new Error(t("wf.insp.staleDraft"));
+  }
   const text = patchCardText(card.text, nodeId, patch, yaml);
   const from = JSON.stringify(card.text);
   const at = json.indexOf(from);

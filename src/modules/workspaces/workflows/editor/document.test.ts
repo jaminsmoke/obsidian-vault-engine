@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { nodeLibrary } from "../nodes/library";
 import {
-  addNode, bindNumber, connectFlow, deleteNode, disconnectFlow, inspect, move, patchNode, read, serialize,
+  addNode, bindNumber, connectFlow, deleteNode, disconnectFlow, editNode, inspect, move, patchNode, read, serialize,
   unbindNumber,
 } from "./document";
 import { history } from "./history";
@@ -49,6 +49,29 @@ describe("edición directa del documento workflow", () => {
     expect(parse(saved.cards.get("consulta")?.settings ?? "")).not.toHaveProperty("account");
     expect(saved.document.edges).toHaveLength(2);
     expect(saved.document.metadata).toEqual({ revision: 7 });
+  });
+
+  test("el inspector migra el evento y el historial conserva notas, aristas y coordenadas", () => {
+    const node = card("e", { type: "start", id: "inicio", label: "Inicio" });
+    const text = "Nota al principio\n\n" + node.text + "\n\nNota al pie";
+    const edge = { id: "e-p", fromNode: "e", toNode: "p" };
+    const log = history(inspect({
+      nodes: [{ ...node, text, x: 23, y: 7 }, card("p", { type: "print", id: "mostrar" })],
+      edges: [edge],
+    }, parse), parse);
+    log.commit(patchNode(log.value, "inicio", { type: "event", event: "manual" }, parse, stringify));
+    const settings = { type: "event", event: "manual", id: "inicio", label: "Comprobar" };
+    log.commit(editNode(log.value, "inicio", stringify(settings), parse));
+    const updated = log.value.document.nodes[0] as typeof node;
+    expect(updated.text).toMatch(/^Nota al principio[\s\S]*Nota al pie$/);
+    expect(updated).toMatchObject({ x: 23, y: 7 });
+    expect(log.value.document.edges).toEqual([edge]);
+    log.undo();
+    expect(log.value.cards.get("inicio")?.node.label).toBe("Inicio");
+    log.undo();
+    expect(log.value.document.nodes[0]).toMatchObject({ text });
+    log.redo();
+    expect(log.value.cards.get("inicio")?.node).toMatchObject({ type: "event", legacyStart: false });
   });
 
   test("desconecta solo la rama elegida y conserva los nodos y la otra rama", () => {

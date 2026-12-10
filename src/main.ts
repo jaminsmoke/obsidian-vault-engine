@@ -53,6 +53,7 @@ import { registerWorkflowEditor, WORKFLOW_EDITOR_VIEW, WorkflowFileView } from "
 import { WorkflowController } from "./modules/workspaces/workflows/engine/controller";
 import { WorkflowCard } from "./modules/workspaces/workflows/ui/card/card";
 import { INSPECTOR_VIEW_TYPE, WorkflowInspectorView } from "./modules/workspaces/workflows/ui/inspector/inspector";
+import type { NodeEditor } from "./modules/workspaces/workflows/ui/inspector/node-editor";
 import { isWorkflowGraphPath, shouldShowInspector } from "./modules/workspaces/workflows/ui/inspector/open-policy";
 import { getCanvasSurface } from "./modules/workspaces/workflows/canvas/native";
 import {
@@ -95,6 +96,9 @@ export default class ComposioToolsPlugin extends Plugin {
   private blockValues = new Map<string, string>();
   /** Workflow que se enseñó en el inspector al abrirlo. */
   private inspectorPath?: string;
+  private lastInspectedWorkflow?: string;
+  private inspectorOpening?: Promise<WorkspaceLeaf | undefined>;
+  private readonly inspectorDrafts = new Map<string, NodeEditor>();
   /** Workflows cuya pestaña del inspector cerró el usuario en esta sesión. */
   private readonly inspectorDismissed = new Set<string>();
   /** Canvas cuya selección se está siguiendo, para restaurarlo al salir. */
@@ -133,7 +137,7 @@ export default class ComposioToolsPlugin extends Plugin {
     await this.loadToolsCache();
 
     this.registerView(VIEW_TYPE, (leaf) => new ComposioView(leaf, this));
-    this.registerView(INSPECTOR_VIEW_TYPE, (leaf) => new WorkflowInspectorView(leaf, this));
+    this.registerView(INSPECTOR_VIEW_TYPE, (leaf) => new WorkflowInspectorView(leaf, this, this.inspectorDrafts));
     this.registerEvent(this.app.workspace.on("active-leaf-change", (leaf) => {
       void this.autoShowInspector(leaf);
     }));
@@ -314,19 +318,15 @@ export default class ComposioToolsPlugin extends Plugin {
   async inspectWorkflow(path?: string, nodeId?: string): Promise<void> {
     const file = this.app.workspace.getActiveFile();
     const target = path ?? (file && isWorkflowSourceExtension(file.extension) ? file.path : undefined);
-    let leaf: WorkspaceLeaf | undefined = this.app.workspace.getLeavesOfType(INSPECTOR_VIEW_TYPE)[0];
-    if (!leaf) {
-      const right = this.app.workspace.getRightLeaf(false);
-      if (!right) return;
-      leaf = right;
-      await leaf.setViewState({ type: INSPECTOR_VIEW_TYPE, active: true });
-    }
+    const leaf = await this.quietInspectorLeaf();
+    if (!leaf) return;
     const view = await this.inspectorView(leaf);
-    if (view) await view.setTarget(target, nodeId);
     if (target) {
       this.inspectorPath = target;
       this.inspectorDismissed.delete(target);
+      if (nodeId) this.selectWorkflowNode(target, nodeId);
     }
+    if (view) await view.setTarget(target, nodeId);
     await this.app.workspace.revealLeaf(leaf);
   }
 
@@ -356,22 +356,30 @@ export default class ComposioToolsPlugin extends Plugin {
       await this.inspectorView(existing);
       return existing;
     }
-    const right = this.app.workspace.getRightLeaf(false);
-    const free = right && right.view.getViewType() !== VIEW_TYPE ? right : undefined;
-    const leaf = free ?? this.app.workspace.getRightLeaf(true) ?? undefined;
-    if (!leaf) return;
-    await leaf.setViewState({ type: INSPECTOR_VIEW_TYPE, active: false });
-    return leaf;
+    if (this.inspectorOpening) return this.inspectorOpening;
+    const opening = async () => {
+      const right = this.app.workspace.getRightLeaf(false);
+      const free = right?.view.getViewType() === "empty" ? right : undefined;
+      const leaf = free ?? this.app.workspace.getRightLeaf(true) ?? undefined;
+      if (!leaf) return;
+      await leaf.setViewState({ type: INSPECTOR_VIEW_TYPE, active: false });
+      return leaf;
+    };
+    this.inspectorOpening = opening();
+    try { return await this.inspectorOpening; }
+    finally { this.inspectorOpening = undefined; }
   }
 
   /** Enseña el workflow en el inspector sin quitar el foco al Canvas. */
   private async showInspector(path: string): Promise<void> {
     const leaf = await this.quietInspectorLeaf();
     if (!leaf) return;
-    const view = await this.inspectorView(leaf);
-    if (view) await view.setTarget(path);
+    if (this.app.workspace.getActiveFile()?.path !== path) return;
     this.inspectorPath = path;
     this.inspectorDismissed.delete(path);
+    const view = await this.inspectorView(leaf);
+    if (view) await view.setTarget(path);
+    if (this.inspectorPath !== path) return;
     const split = this.app.workspace.rightSplit;
     if (split?.collapsed) split.expand();
     // Enseña la pestaña sin mover el foco del teclado fuera del Canvas.
@@ -387,11 +395,19 @@ export default class ComposioToolsPlugin extends Plugin {
       this.hideInspector();
       return;
     }
+    if (file && file.path !== this.lastInspectedWorkflow) {
+      this.lastInspectedWorkflow = file.path;
+      this.inspectorDismissed.clear();
+    }
+    const open = this.hasInspector();
+    if (!open && !this.inspectorOpening && file?.path === this.inspectorPath) {
+      this.workflowInspectorClosed(this.inspectorPath);
+    }
     const show = shouldShowInspector({
       enabled: this.settings.inspectorOnOpen !== false,
       path: file?.path,
       current: this.inspectorPath,
-      open: this.hasInspector(),
+      open,
       dismissed: this.inspectorDismissed,
     });
     if (show && file) await this.showInspector(file.path);
@@ -433,17 +449,29 @@ export default class ComposioToolsPlugin extends Plugin {
     leaf.detach();
   }
 
+  workflowInspectorClosed(path?: string): void {
+    if (path && this.inspectorPath === path) this.inspectorDismissed.add(path);
+  }
+
   /** Elige el nodo en el workflow abierto, desde la lista del inspector. */
   selectWorkflowNode(path: string, nodeId: string): boolean {
-    const editor = this.app.workspace.getLeavesOfType(WORKFLOW_EDITOR_VIEW)
-      .map((item) => item.view).find((view) => view instanceof WorkflowFileView && view.file?.path === path);
-    if (editor instanceof WorkflowFileView) return editor.selectNode(nodeId);
+    const editor = this.workflowEditor(path);
+    if (editor) return editor.selectNode(nodeId);
     const leaf = this.app.workspace.getLeavesOfType("canvas")
       .find((item) => item.view instanceof TextFileView && item.view.file?.path === path);
     const surface = getCanvasSurface(leaf?.view);
     if (!surface) return false;
     const yaml = { parse: (source: string) => parseYaml(source) as unknown, stringify: () => "" };
     return selectWorkflowNodeInCanvas(surface, nodeId, yaml);
+  }
+
+  workflowEditor(path: string): WorkflowFileView | undefined {
+    const recent = this.app.workspace.getMostRecentLeaf()?.view;
+    if (recent instanceof WorkflowFileView && recent.file?.path === path) return recent;
+    const editors = this.app.workspace.getLeavesOfType(WORKFLOW_EDITOR_VIEW)
+      .map((item) => item.view)
+      .filter((view): view is WorkflowFileView => view instanceof WorkflowFileView && view.file?.path === path);
+    return editors.find((view) => view.inspectorSession()) ?? editors[0];
   }
 
   /** Nodo elegido en el inspector, para restaurarlo al reabrir el editor. */
@@ -455,11 +483,15 @@ export default class ComposioToolsPlugin extends Plugin {
 
   /** Nodo elegido en el Canvas: el inspector cambia a ese nodo, o al workflow. */
   async followWorkflowSelection(selection: NodeSelection): Promise<void> {
-    if (!this.hasInspector() || this.inspectorPath !== selection.path) return;
+    await this.refreshWorkflowInspector(selection.path, selection.nodeId ?? null);
+  }
+
+  async refreshWorkflowInspector(path: string, nodeId?: string | null): Promise<void> {
+    if (this.inspectorPath !== path) return;
     const leaf = this.app.workspace.getLeavesOfType(INSPECTOR_VIEW_TYPE)[0];
     if (!leaf) return;
     const view = await this.inspectorView(leaf);
-    if (view) await view.setTarget(selection.path, selection.nodeId ?? null);
+    if (view && this.inspectorPath === path) await view.setTarget(path, nodeId);
   }
 
   get toolsUpdatedAt(): number {

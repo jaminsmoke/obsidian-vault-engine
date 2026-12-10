@@ -244,7 +244,7 @@ tags:
 >
 > **Editor integrado**
 > - `editor/document.ts`, `editor/history.ts` y `editor/scene.ts` tienen test hermano.
-> - `editor/inspector.ts`, `runs.ts`, `controls.ts`, `surface.ts`, `native.ts` y `view.ts` quedan exentos por DOM, WASM u Obsidian.
+> - `editor/controls.ts`, `surface.ts`, `native.ts` y `view.ts` se verifican en Obsidian. El inspector derecho usa `ui/inspector/inspector.ts`, `node-editor.ts`, `graph-controls.ts` y `results.ts` para el DOM. El historial y la reescritura del documento tienen pruebas unitarias.
 >
 > **Huecos reales pendientes**
 > - Ninguno de la capa de frames: el resto es DOM puro (pintado de listas, timeline, value) o integración con Obsidian.

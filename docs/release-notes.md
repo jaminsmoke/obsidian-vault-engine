@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.7.13
+
+- **Inspector de workflows unificado (P111).** La pestaña derecha reúne el formulario, el YAML, las conexiones, la traza y los resultados. El grafo ocupa la vista central. Los cambios hechos desde el lateral se pueden deshacer y rehacer en el workflow abierto, y los borradores se conservan al cambiar de nodo o de archivo durante la sesión.
+
 ## 0.7.12
 
 - **Disparadores en el grafo (P109).** La cabecera distingue los eventos manuales, al abrir una página y personalizados, y los inicios en formato legado. El selector de ejecución muestra el subtipo junto al título y añade el identificador cuando coinciden dos títulos del mismo subtipo.

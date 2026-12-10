@@ -1,6 +1,7 @@
 import { t } from "../../../../core/i18n";
 import { isRecord } from "../../../../core/data/guards";
 import { readWorkflowGraph, workflowSource, type WorkflowEdge, type WorkflowGraph, type WorkflowPort } from "../document/graph";
+import { patchCardText, replaceCardSource } from "../document/rewrite";
 import { parseWorkflowDocument, serializeWorkflowDocument, type WorkflowDocument } from "../document/format";
 import type { WorkflowNode } from "../nodes/types";
 import { createNodeText, nextNodeId, nodeFamilies } from "../nodes/library";
@@ -44,10 +45,6 @@ function identifier(draft: Draft, prefix: string) {
   return prefix + "-" + index;
 }
 
-function fenced(source: string) {
-  return ["```composio-workflow", source.trimEnd(), "```"].join("\n");
-}
-
 export function addNode(draft: Draft, choice: NodeChoice, point: Point): { document: WorkflowDocument; id: string } {
   const { definition, tool, workflow, event } = choice;
   const taken = new Set(draft.cards.keys());
@@ -71,11 +68,11 @@ export function patchNode(
 ): WorkflowDocument {
   const card = draft.cards.get(id);
   if (!card) throw new Error(t("wf.editor.chooseNode"));
-  const current = parse(card.settings);
-  if (!isRecord(current)) throw new Error(t("wf.editor.invalidSettings"));
-  const next: Record<string, unknown> = { ...current, ...patch };
-  for (const [key, value] of Object.entries(patch)) if (value === undefined) delete next[key];
-  return editNode(draft, id, stringify(next), parse);
+  if (("id" in patch && patch.id !== id) || ("type" in patch && patch.type !== card.node.type)) {
+    throw new Error(t("wf.editor.fixedNode"));
+  }
+  const yaml = { parse, stringify: (value: unknown) => stringify(value as Record<string, unknown>) };
+  return replaceCardText(draft, card.fileId, (text) => patchCardText(text, id, patch, yaml));
 }
 
 export function editNode(draft: Draft, id: string, source: string, parse: Parse): WorkflowDocument {
@@ -86,9 +83,19 @@ export function editNode(draft: Draft, id: string, source: string, parse: Parse)
   if (!isRecord(updated) || !isRecord(previous) || updated.id !== previous.id || updated.type !== previous.type) {
     throw new Error(t("wf.editor.fixedNode"));
   }
-  return { ...draft.document, nodes: draft.document.nodes.map((raw) => (
-    isRecord(raw) && raw.id === card.fileId ? { ...raw, text: fenced(source) } : raw
-  )) };
+  return replaceCardText(draft, card.fileId, (text) => replaceCardSource(text, source));
+}
+
+function replaceCardText(draft: Draft, fileId: string, replace: (text: string) => string): WorkflowDocument {
+  let changed = false;
+  const nodes = draft.document.nodes.map((raw) => {
+    if (!isRecord(raw) || raw.id !== fileId || typeof raw.text !== "string") return raw;
+    const text = replace(raw.text);
+    if (text === raw.text) return raw;
+    changed = true;
+    return { ...raw, text };
+  });
+  return changed ? { ...draft.document, nodes } : draft.document;
 }
 
 export function connectFlow(draft: Draft, from: string, port: WorkflowPort, to: string): WorkflowDocument {

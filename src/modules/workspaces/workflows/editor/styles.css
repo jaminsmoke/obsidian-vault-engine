@@ -11,16 +11,14 @@
 }
 .composio-workflow-editor h2, .composio-workflow-editor p, .composio-workflow-editor h3, .composio-workflow-editor pre { margin: 0; }
 .composio-workflow-editor-toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; }
-.composio-workflow-editor-toolbar label, .composio-workflow-editor-inspector label { display: grid; gap: 3px; }
-.composio-workflow-editor-toolbar label, .composio-workflow-editor-inspector label, .composio-workflow-editor [role="status"] {
+.composio-workflow-editor-toolbar label { display: grid; gap: 3px; }
+.composio-workflow-editor-toolbar label, .composio-workflow-editor [role="status"] {
   font-size: .88em;
   color: var(--text-muted, #c0b8cc);
 }
 .composio-workflow-editor-toolbar input { width: min(230px, 50vw); }
 .composio-workflow-editor-toolbar select { max-width: min(340px, 50vw); }
 .composio-workflow-editor button, .composio-workflow-editor input, .composio-workflow-editor select { font: inherit; }
-.composio-workflow-editor-body:has(aside[hidden]) { grid-template-columns: minmax(0, 1fr); }
-.composio-workflow-editor-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(195px, 255px); gap: 12px; min-height: 0; }
 .composio-workflow-editor canvas {
   width: 100%;
   height: 100%;
@@ -31,23 +29,3 @@
   touch-action: none;
 }
 .composio-workflow-editor canvas:focus-visible { outline: 2px solid var(--interactive-accent, #c0a3ff); }
-.composio-workflow-editor-inspector {
-  overflow: auto;
-  display: grid;
-  align-content: start;
-  gap: 9px;
-  padding: 10px;
-  border: 1px solid var(--background-modifier-border, #4a4355);
-  border-radius: 7px;
-}
-.composio-workflow-editor-inspector h3 { font-size: .97em; }
-.composio-workflow-editor-inspector section, .composio-workflow-editor-inspector details[open] { display: grid; gap: 7px; }
-.composio-workflow-editor-inspector [hidden], .composio-workflow-editor [hidden] { display: none; }
-.composio-workflow-editor-inspector select, .composio-workflow-editor-inspector textarea { width: 100%; }
-.composio-workflow-editor-inspector textarea { resize: vertical; font: 12px/1.5 monospace; }
-.composio-workflow-editor pre { max-height: 165px; overflow: auto; padding: 8px; background: var(--background-secondary, #272330); border-radius: 5px; }
-.composio-workflow-editor-connections { display: grid; gap: 6px; }
-.composio-workflow-editor-connections button { text-align: start; overflow-wrap: anywhere; }
-.composio-workflow-editor-connection-empty { font-size: .88em; color: var(--text-muted, #c0b8cc); }
-.composio-workflow-editor-result { min-width: 0; }
-.composio-workflow-editor-result > div { min-width: 0; }

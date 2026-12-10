@@ -32,6 +32,7 @@ export class WorkflowFileView extends TextFileView {
     this.opened = false;
     this.lifecycle?.abort();
     this.surface = undefined;
+    if (this.file) void this.plugin.refreshWorkflowInspector(this.file.path);
   }
 
   setViewData(source: string, clear: boolean) {
@@ -55,6 +56,7 @@ export class WorkflowFileView extends TextFileView {
   }
 
   selectNode(node: string) { return this.surface?.selectNode(node) ?? false; }
+  inspectorSession() { return this.surface; }
 
   private async mount() {
     const file = this.file;
@@ -76,6 +78,9 @@ export class WorkflowFileView extends TextFileView {
         },
         selected: (nodeId) => {
           if (!scope.signal.aborted) void this.plugin.followWorkflowSelection({ path: file.path, nodeId });
+        },
+        edit: (nodeId) => {
+          if (!scope.signal.aborted) void this.plugin.inspectWorkflow(file.path, nodeId);
         },
         run: async (
           event: string,
@@ -101,6 +106,7 @@ export class WorkflowFileView extends TextFileView {
         this.surface = surface;
         const selected = this.plugin.inspectorSelection(file.path);
         if (selected) surface.selectNode(selected);
+        else void this.plugin.refreshWorkflowInspector(file.path);
       }
     } catch (error) {
       if (scope.signal.aborted) return;

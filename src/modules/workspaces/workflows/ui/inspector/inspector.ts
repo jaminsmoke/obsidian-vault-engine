@@ -3,13 +3,16 @@ import { t } from "../../../../../core/i18n";
 import { errorMessage } from "../../../../../core/runtime/errors";
 import type ComposioToolsPlugin from "../../../../../main";
 import { updateCanvasNode } from "../../canvas/edit";
-import { isWorkflowSourceExtension, parseWorkflowDocument } from "../../document/format";
-import { readWorkflowGraph, type WorkflowGraph } from "../../document/graph";
+import { isWorkflowSourceExtension } from "../../document/format";
+import { read, type Card, type Draft } from "../../editor/document";
+import type { WorkflowInspectorSession } from "../../editor/surface";
+import type { WorkflowSnapshot } from "../../engine/controller";
 import { nodeLibrary } from "../../nodes/library";
-import type { EventNode } from "../../nodes/types";
 import { describeNodeState } from "../card/appearance";
-import type { RenderedEditor, SaveNode } from "./forms/form";
-import { renderNodeForm } from "./forms/node";
+import type { RenderedEditor } from "./forms/form";
+import { renderGraphControls } from "./graph-controls";
+import { createNodeEditor, type NodeEditor } from "./node-editor";
+import { paintResults } from "./results";
 import { renderSettings, section } from "./settings";
 import { renderTrace, stateTrace } from "./trace";
 
@@ -19,19 +22,28 @@ type RunParts = {
   status: HTMLElement;
   outcome: HTMLElement;
   rows: Map<string, { button: HTMLButtonElement; status: HTMLElement }>;
-  editor?: RenderedEditor;
+  connections?: RenderedEditor;
+  results: HTMLElement;
+  output: HTMLElement;
+  shown?: WorkflowSnapshot;
 };
 
 export class WorkflowInspectorView extends ItemView {
   private path?: string;
   private selected?: string;
-  private graph?: WorkflowGraph;
+  private draft?: Draft;
+  private live?: WorkflowInspectorSession;
+  private wireKey?: string;
   private loadError?: string;
   private revision = 0;
   private runParts?: RunParts;
   private unsubscribe?: () => void;
+  private editing?: { key: string; card: Card; editor: NodeEditor };
 
-  constructor(leaf: WorkspaceLeaf, private readonly plugin: ComposioToolsPlugin) {
+  constructor(
+    leaf: WorkspaceLeaf, private readonly plugin: ComposioToolsPlugin,
+    private readonly drafts: Map<string, NodeEditor>,
+  ) {
     super(leaf);
   }
 
@@ -50,9 +62,11 @@ export class WorkflowInspectorView extends ItemView {
   }
 
   async onClose(): Promise<void> {
+    this.plugin.workflowInspectorClosed(this.path);
     this.unsubscribe?.();
     this.revision += 1;
     this.runParts = undefined;
+    this.retainEditor();
   }
 
   /**
@@ -68,7 +82,9 @@ export class WorkflowInspectorView extends ItemView {
     const next = path ?? (active && isWorkflowSourceExtension(active.extension) ? active.path : undefined);
     const changed = next !== this.path;
     if (changed) {
-      this.graph = undefined;
+      this.draft = undefined;
+      this.live = undefined;
+      this.wireKey = undefined;
       this.selected = undefined;
       this.loadError = undefined;
     }
@@ -76,44 +92,68 @@ export class WorkflowInspectorView extends ItemView {
     const before = this.selected;
     if (nodeId === null) this.selected = undefined;
     else if (nodeId) this.selected = nodeId;
+    else if (changed && next) {
+      const selection = this.plugin.workflowEditor(next)?.inspectorSession()?.inspectorState().selection;
+      if (selection && "node" in selection) this.selected = selection.node;
+    }
     const selectionChanged = this.selected !== before;
-    if (changed || !next) this.render();
-    if (!next) return;
-    // Con el grafo ya leído solo cambia el nodo elegido: no se relee el archivo.
-    if (!changed && this.graph) {
+    if (!next) { this.render(); return; }
+    if (this.syncLive(changed || selectionChanged)) return;
+    if (!changed && this.draft && !this.live) {
       if (selectionChanged) this.render();
       return;
     }
+    this.live = undefined;
+    if (changed) this.render();
     await this.loadGraph(next);
   }
 
+  private syncLive(force = false): boolean {
+    const live = this.path ? this.plugin.workflowEditor(this.path)?.inspectorSession() : undefined;
+    if (!live) return false;
+    const state = live.inspectorState();
+    const wireKey = state.selection && "wire" in state.selection ? state.selection.wire.key : undefined;
+    const redraw = force || this.live !== live || this.draft !== state.draft || this.wireKey !== wireKey;
+    this.revision++;
+    this.live = live;
+    this.draft = state.draft;
+    this.wireKey = wireKey;
+    this.loadError = undefined;
+    if (this.selected && !this.draft.cards.has(this.selected)) this.selected = undefined;
+    if (redraw) this.render();
+    else this.renderRun();
+    return true;
+  }
+
   private async loadGraph(path: string): Promise<void> {
-    if (path !== this.path) return;
+    if (path !== this.path || this.syncLive()) return;
     const revision = ++this.revision;
-    let graph: WorkflowGraph | undefined;
+    let draft: Draft | undefined;
     let message: string | undefined;
     try {
       const file = this.app.vault.getFileByPath(path);
       if (!file || !isWorkflowSourceExtension(file.extension)) throw new Error(t("wf.insp.notFound"));
-      const raw = parseWorkflowDocument(await this.app.vault.read(file));
-      graph = readWorkflowGraph(raw, (source) => parseYaml(source) as unknown);
+      draft = read(await this.app.vault.read(file), (source) => parseYaml(source) as unknown);
     } catch (error) {
       message = errorMessage(error);
     }
     if (revision !== this.revision || path !== this.path) return;
-    this.graph = graph;
+    if (this.syncLive()) return;
+    this.live = undefined;
+    this.wireKey = undefined;
+    this.draft = draft;
     this.loadError = message;
-    // Sin nodo elegido se enseña el workflow: el nodo aparece al seleccionarlo.
-    if (graph && this.selected && !graph.nodes.has(this.selected)) this.selected = undefined;
+    if (draft && this.selected && !draft.cards.has(this.selected)) this.selected = undefined;
     this.render();
   }
 
   private render(): void {
     const root = this.contentEl;
+    const previous = this.retainEditor();
     this.runParts = undefined;
     root.empty();
     const wrap = root.createDiv({ cls: "composio-workflow-inspector" });
-    const { path, graph } = this;
+    const { path, draft } = this;
     if (!path) {
       wrap.createDiv({ cls: "composio-workflow-status", text: t("wf.insp.empty") });
       return;
@@ -121,7 +161,8 @@ export class WorkflowInspectorView extends ItemView {
     wrap.createEl("h4", { text: path.split("/").pop() ?? path });
     wrap.createDiv({ cls: "composio-workflow-detail", text: path });
     if (this.loadError) wrap.createDiv({ cls: "composio-workflow-inspector-error", text: this.loadError });
-    if (!graph) return;
+    if (!draft) return;
+    const { graph } = draft;
     const status = wrap.createDiv({ cls: "composio-workflow-status" });
     const list = wrap.createDiv({ cls: "composio-workflow-inspector-list" });
     const rows: RunParts["rows"] = new Map();
@@ -141,26 +182,77 @@ export class WorkflowInspectorView extends ItemView {
         this.runParts?.rows.get(id)?.button.focus({ preventScroll: true });
       };
     }
-    let editor: RenderedEditor | undefined;
-    const node = this.selected ? graph.nodes.get(this.selected) : undefined;
-    if (node) {
-      const settings = renderSettings(wrap, node);
-      const save: SaveNode = async (patch, notice) => {
-        if (this.plugin.workflows.snapshot(path)?.status === "running") throw new Error(t("wf.insp.waitRun"));
-        await updateCanvasNode(this.app, path, node.id, patch);
-        await this.loadGraph(path);
-        new Notice(notice ?? t("wf.insp.nodeUpdated", { id: node.id }));
-      };
-      const start = [...graph.nodes.values()].find((item): item is EventNode => item.type === "event");
-      editor = renderNodeForm(settings, node, { plugin: this.plugin, path, start, save });
+    const card = this.selected ? draft.cards.get(this.selected) : undefined;
+    if (card) {
+      const settings = renderSettings(wrap, card.node);
+      const key = JSON.stringify([path, card.node.id, card.fileId]);
+      const saved = this.drafts.get(key);
+      const start = [...graph.nodes.values()].find((node) => node.type === "event");
+      const editor = saved ?? (previous?.key === key && previous.editor.source === card.settings
+        ? previous.editor
+        : createNodeEditor(root.ownerDocument, card.node, card.settings, { plugin: this.plugin, path, start }));
+      this.editing = { key, card, editor };
+      settings.append(editor.panel);
+      editor.bind({
+        save: (change, notice) => this.save(path, key, editor, card, change, notice),
+        discard: () => { this.releaseEditor(key, editor); this.render(); },
+      });
     }
-    this.runParts = { status, rows, editor, outcome: wrap.createDiv() };
+    const connections = this.live && renderGraphControls(wrap, this.live, this.live.inspectorState(), this.selected);
+    const outcome = wrap.createDiv();
+    const results = wrap.createEl("details", { cls: "composio-workflow-inspector-section" });
+    results.createEl("summary", { text: t("wf.editor.outputTitle") });
+    results.open = true;
+    const output = results.createDiv({ cls: "composio-workflow-editor-result" });
+    this.runParts = { status, rows, connections, outcome, results, output };
     this.renderRun();
   }
 
+  private retainEditor() {
+    const current = this.editing;
+    this.editing = undefined;
+    if (current) {
+      current.editor.bind();
+      current.editor.panel.remove();
+      if (current.editor.dirty()) this.drafts.set(current.key, current.editor);
+      else this.drafts.delete(current.key);
+    }
+    return current;
+  }
+
+  private releaseEditor(key: string, editor: NodeEditor) {
+    this.drafts.delete(key);
+    if (this.editing?.editor === editor) {
+      editor.bind();
+      this.editing = undefined;
+    }
+  }
+
+  private async save(
+    path: string, key: string, editor: NodeEditor, card: Card,
+    change: string | Record<string, unknown>, notice?: string,
+  ) {
+    const ensureIdle = () => {
+      if (this.plugin.workflows.isRunning(path)) throw new Error(t("wf.insp.waitRun"));
+    };
+    ensureIdle();
+    const opened = this.plugin.workflowEditor(path);
+    const live = opened?.inspectorSession();
+    if (live) {
+      live.editNode(card.node.id, editor.source, change);
+    } else {
+      if (opened) throw new Error(t("wf.editor.loading"));
+      if (typeof change === "string") throw new Error(t("wf.insp.openForYaml"));
+      await updateCanvasNode(this.app, path, card.node.id, change, { expected: editor.source, beforeWrite: ensureIdle });
+    }
+    this.releaseEditor(key, editor);
+    if (path === this.path && !this.syncLive(true)) await this.loadGraph(path);
+    new Notice(notice ?? t("wf.insp.nodeUpdated", { id: card.node.id }));
+  }
+
   private renderRun(): void {
-    const { runParts: parts, graph } = this;
-    if (!parts || !graph) return;
+    const { runParts: parts, draft, path } = this;
+    if (!parts || !draft || !path) return;
     const snapshot = this.plugin.workflows.snapshot(this.path);
     const running = snapshot?.status === "running";
     const label = !snapshot ? t("wf.insp.noRuns")
@@ -168,13 +260,23 @@ export class WorkflowInspectorView extends ItemView {
       : snapshot.status === "done" ? t("wf.insp.lastDone")
       : t("wf.insp.errorPrefix", { message: snapshot.message ?? "" });
     parts.status.setText(label);
-    parts.editor?.setRunning(running);
-    for (const [id, node] of graph.nodes) {
+    const locked = this.live?.inspectorState().busy || this.plugin.workflows.isRunning(path);
+    const editing = this.editing;
+    if (editing) editing.editor.update(locked, editing.card.settings, Boolean(this.live));
+    parts.connections?.setRunning(locked);
+    for (const [id, node] of draft.graph.nodes) {
       const row = parts.rows.get(id);
       const state = snapshot?.nodes.get(id);
       row?.button.setAttr("data-state", state?.status ?? "idle");
       row?.status.setText(describeNodeState(node, state));
     }
+    const completed = snapshot && !running ? snapshot : undefined;
+    if (completed !== parts.shown) {
+      if (completed) paintResults(parts.output, completed);
+      else parts.output.empty();
+      parts.shown = completed;
+    }
+    parts.results.hidden = !completed || parts.output.hidden;
     parts.outcome.empty();
     if (!this.selected) return;
     const state = snapshot?.nodes.get(this.selected);

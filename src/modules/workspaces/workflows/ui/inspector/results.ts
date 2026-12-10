@@ -1,6 +1,6 @@
-import { t } from "../../../../core/i18n";
-import type { WorkflowSnapshot } from "../engine/controller";
-import { WorkflowOutput } from "../ui/card/output";
+import { t } from "../../../../../core/i18n";
+import type { WorkflowSnapshot } from "../../engine/controller";
+import { WorkflowOutput } from "../card/output";
 
 export function paintResults(section: HTMLElement, snapshot: WorkflowSnapshot) {
   section.empty();

@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { withLocale } from "../../../../core/i18n";
 import { readWorkflowGraph } from "./graph";
 import { canvasText, patchCanvas, patchCardText, rewriteCardInJson, type Yaml } from "./rewrite";
+import { workflowSource } from "./graph";
 import { ifValueFromText, parseIfSettings, parseWorkflowNode } from "../nodes/parse";
 
 const yaml: Yaml = {
@@ -60,6 +61,14 @@ describe("ajustes del nodo if", () => {
 });
 
 describe("guardar la tarjeta", () => {
+  test("conserva el archivo si un borrador se creó antes del último cambio en la tarjeta", () => {
+    const original = JSON.stringify({ nodes: [{ id: "b", type: "text", text: cardText }], edges: [] });
+    const baseline = workflowSource(cardText);
+    const saved = rewriteCardInJson(original, "contar", { label: "Recientes" }, yaml, baseline);
+    expect(() => rewriteCardInJson(saved, "contar", { label: "Archivados" }, yaml, baseline)).toThrow();
+    expect(saved).toContain("Recientes");
+  });
+
   test("reescribe el bloque y conserva el resto de la tarjeta", () => {
     const next = patchCardText(cardText, "contar", { path: "pushed_at", op: "older-than-days", value: 60 }, yaml);
     const node = parseWorkflowNode(yaml.parse(source(next)));

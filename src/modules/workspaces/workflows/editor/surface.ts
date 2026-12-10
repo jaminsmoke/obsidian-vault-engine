@@ -6,8 +6,6 @@ import type { WorkflowDocument } from "../document/format";
 import type { WorkflowEdge } from "../document/graph";
 import type { WorkflowSnapshot } from "../engine/controller";
 import type { WorkflowInputs } from "../engine/inputs";
-import type { EventNode } from "../nodes/types";
-import { renderNodeForm } from "../ui/inspector/forms/node";
 import { pickWorkflowNode } from "../ui/node-picker";
 import { WorkflowParamsModal } from "../ui/params-modal";
 import { controls } from "./controls";
@@ -15,10 +13,8 @@ import { addNode, bindNumber, connectFlow, deleteNode, disconnectFlow, editNode,
   read, serialize, unbindNumber, type Draft, type Point } from "./document";
 import { eventRunOptions } from "./events";
 import { history } from "./history";
-import { createInspector } from "./inspector";
 import { createRenderer } from "./native";
 import { createScene, type Selection } from "./scene";
-import { paintResults } from "./runs";
 
 type Host = {
   plugin: ComposioToolsPlugin;
@@ -26,6 +22,7 @@ type Host = {
   source: string;
   changed: (source: string) => void;
   selected: (node?: string) => void;
+  edit: (node: string) => void;
   run: (
     event: string,
     params?: WorkflowInputs,
@@ -43,17 +40,12 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
   root.className = "composio-workflow-editor";
   const bar = ui.element("div");
   bar.className = "composio-workflow-editor-toolbar";
-  const stage = ui.element("div");
-  stage.className = "composio-workflow-editor-body";
   const canvas = ui.element("canvas");
   canvas.id = "composio-workflow-editor-canvas-" + ++canvasId;
   canvas.tabIndex = 0;
   canvas.ariaLabel = t("wf.editor.canvas");
   const status = ui.element("p", t("wf.editor.loading"));
   status.setAttribute("role", "status");
-  const result = ui.element("section");
-  result.className = "composio-workflow-editor-result";
-  result.hidden = true;
   const events = ui.element("select");
   events.onchange = showEventLabel;
   const add = ui.button(t("wf.cmdAddNode"), () => addAt(center()));
@@ -67,30 +59,9 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
   const log = history(read(actions.source, parse), parse);
   let picked: Selection | undefined;
   let busy = false;
-  let details = false;
   let proposal: { draft: Draft; from: number; to: number; document?: WorkflowDocument } | undefined;
 
-  const inspector = createInspector(host.ownerDocument, {
-    select: (id) => select(id ? { node: id } : undefined, true),
-    apply: (node, source) => act(() => commit(editNode(log.value, node, source, parse), t("wf.editor.updated"))),
-    connect: connectPins,
-    disconnect: removeEdge,
-    form: (parent, node) => {
-      const start = [...log.value.graph.nodes.values()].find((item): item is EventNode => item.type === "event");
-      return renderNodeForm(parent, node, {
-        plugin: actions.plugin,
-        path: actions.path,
-        start,
-        save: async (patch, notice) => {
-          commit(patchNode(log.value, node.id, patch, parse, stringify), notice ?? t("wf.editor.updated"));
-        },
-      });
-    },
-    remove: () => { if (picked) removeSelection(picked); },
-  });
-  inspector.panel.prepend(result);
-  stage.append(canvas, inspector.panel);
-  root.append(bar, status, stage);
+  root.append(bar, status, canvas);
   host.replaceChildren(root);
   for (const control of [add, undo, redo, fit, events, run]) control.disabled = true;
 
@@ -112,6 +83,11 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
   const cssChange = actions.plugin.app.workspace.on("css-change", () => renderer.theme());
   signal.addEventListener("abort", () => actions.plugin.app.workspace.offref(cssChange), { once: true });
   const scene = createScene(renderer);
+  let locked = false;
+  const unsubscribe = actions.plugin.workflows.subscribe((path) => {
+    if ((!path || path === actions.path) && locked !== editingLocked()) refresh();
+  });
+  signal.addEventListener("abort", unsubscribe, { once: true });
   sync();
   announceGraph();
   canvas.addEventListener("keydown", (event) => {
@@ -123,8 +99,9 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
   }, { signal });
 
   function act(action: () => void): boolean {
-    if (busy || signal.aborted) return false;
+    if (signal.aborted) return false;
     try {
+      ensureEditable();
       action();
       return true;
     } catch (error) {
@@ -133,17 +110,23 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
     }
   }
 
+  function editingLocked() { return busy || actions.plugin.workflows.isRunning(actions.path); }
+
+  function ensureEditable() {
+    if (signal.aborted) throw new Error(t("wf.insp.notFound"));
+    if (editingLocked()) throw new Error(t("wf.insp.waitRun"));
+  }
+
   function refresh() {
     const draft = log.value;
-    inspector.panel.hidden = !details && result.hidden;
+    locked = editingLocked();
     ui.options(events, eventRunOptions([...draft.graph.nodes.values()].filter((node) => node.type === "event")));
     showEventLabel();
-    for (const control of [add, fit, events]) control.disabled = busy;
-    undo.disabled = busy || !log.canUndo;
-    redo.disabled = busy || !log.canRedo;
-    run.disabled = busy || !events.value;
-    canvas.inert = busy;
-    inspector.render(draft, picked, scene.pins(), busy);
+    for (const control of [add, fit, events]) control.disabled = locked;
+    undo.disabled = locked || !log.canUndo;
+    redo.disabled = locked || !log.canRedo;
+    run.disabled = locked || !events.value;
+    canvas.inert = locked;
   }
 
   function showEventLabel() {
@@ -153,21 +136,28 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
   function sync() {
     if (picked && "node" in picked && !log.value.cards.has(picked.node)) picked = undefined;
     scene.sync(log.value);
+    if (picked && "wire" in picked) {
+      const { key } = picked.wire;
+      const wire = scene.wires().find((candidate) => candidate.key === key);
+      picked = wire ? { wire } : undefined;
+    }
     scene.select(picked);
     proposal = undefined;
     refresh();
   }
 
   function select(selection: Selection | undefined, reveal: boolean) {
-    if (inspector.pending()) { scene.select(picked); return; }
     picked = selection;
     if (reveal) {
-      details = Boolean(selection);
       scene.select(selection);
       if (selection && "node" in selection) renderer.send("reveal_node");
     }
-    actions.selected(selection && "node" in selection ? selection.node : undefined);
+    publishSelection();
     refresh();
+  }
+
+  function publishSelection() {
+    actions.selected(picked && "node" in picked ? picked.node : undefined);
   }
 
   function commit(document: WorkflowDocument, message?: string) {
@@ -175,6 +165,7 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
     log.commit(document);
     actions.changed(serialize(log.value));
     sync();
+    publishSelection();
     if (message) status.textContent = message;
   }
 
@@ -191,32 +182,27 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
   }
 
   function addAt(point: Point) {
-    if (busy || signal.aborted || !inspector.applyPending()) return;
+    if (editingLocked() || signal.aborted) return;
     pickWorkflowNode(actions.plugin, (choice) => act(() => {
       const { document, id } = addNode(log.value, choice, point);
       picked = { node: id };
       commit(document);
-      select(picked, false);
       announceGraph();
     }));
   }
 
   function removeSelection(selection: Selection) {
-    act(() => {
-      if (!inspector.applyPending()) return;
-      const draft = log.value;
-      let document;
-      if ("node" in selection) document = deleteNode(draft, selection.node);
-      else if (selection.wire.flow) document = disconnectFlow(draft, selection.wire.flow);
-      else {
-        const { source, target } = selection.wire;
-        if (!source.parameter) return;
-        document = unbindNumber(draft, source.node, source.parameter, target.node, parse, stringify);
-      }
-      picked = undefined;
-      commit(document, t("wf.editor.removed"));
-      actions.selected();
-    });
+    const draft = log.value;
+    let document;
+    if ("node" in selection) document = deleteNode(draft, selection.node);
+    else if (selection.wire.flow) document = disconnectFlow(draft, selection.wire.flow);
+    else {
+      const { source, target } = selection.wire;
+      if (!source.parameter) return;
+      document = unbindNumber(draft, source.node, source.parameter, target.node, parse, stringify);
+    }
+    picked = undefined;
+    commit(document, t("wf.editor.removed"));
   }
 
   function display(id: string) {
@@ -224,12 +210,7 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
   }
 
   function removeEdge(edge: WorkflowEdge) {
-    act(() => {
-      if (!inspector.applyPending()) return;
-      commit(disconnectFlow(log.value, edge), t("wf.editor.removed"));
-      picked = undefined;
-      actions.selected();
-    });
+    commit(disconnectFlow(log.value, edge), t("wf.editor.removed"));
   }
 
   function showMenu(event: MouseEvent, x: number, y: number) {
@@ -242,7 +223,10 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
       if (node?.type === "event") {
         menu.addItem((item) => item.setTitle(t("wf.editor.run")).setIcon("play").setDisabled(busy).onClick(() => offerRun(node.id)));
       }
-      menu.addItem((item) => item.setTitle(t("wf.editor.edit")).setIcon("pencil").setDisabled(busy).onClick(() => select(selection, true)));
+      menu.addItem((item) => item.setTitle(t("wf.editor.edit")).setIcon("pencil").onClick(() => {
+        select(selection, true);
+        actions.edit(id);
+      }));
       const edges = [...log.value.graph.outgoing.values()].flat();
       const outgoing = edges.filter((edge) => edge.from === id);
       const incoming = edges.filter((edge) => edge.to === id);
@@ -254,31 +238,32 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
           : edge.port === "true" ? t("wf.editor.yes") : t("wf.editor.no");
         menu.addItem((item) => item
           .setTitle(t("wf.editor.disconnectOut", { port, target: display(edge.to) }))
-          .setIcon("unlink").setDisabled(busy).onClick(() => removeEdge(edge)));
+          .setIcon("unlink").setDisabled(busy).onClick(() => { act(() => removeEdge(edge)); }));
       }
       for (const edge of incoming) {
         menu.addItem((item) => item
           .setTitle(t("wf.editor.disconnectIn", { source: display(edge.from) }))
-          .setIcon("unlink").setDisabled(busy).onClick(() => removeEdge(edge)));
+          .setIcon("unlink").setDisabled(busy).onClick(() => { act(() => removeEdge(edge)); }));
       }
       for (const wire of numbers) {
         menu.addItem((item) => item
           .setTitle(t("wf.editor.unbindNumber", { source: display(wire.source.node), target: display(wire.target.node) }))
-          .setIcon("unlink").setDisabled(busy).onClick(() => removeSelection({ wire })));
+          .setIcon("unlink").setDisabled(busy).onClick(() => { act(() => removeSelection({ wire })); }));
       }
       menu.addSeparator();
-      menu.addItem((item) => item.setTitle(t("wf.editor.deleteNode")).setIcon("trash-2").setDisabled(busy).onClick(() => removeSelection(selection)));
+      menu.addItem((item) => item.setTitle(t("wf.editor.deleteNode")).setIcon("trash-2").setDisabled(busy)
+        .onClick(() => { act(() => removeSelection(selection)); }));
     }
     if (selection && "wire" in selection) {
       const wire = selection.wire;
       if (wire.flow) {
         menu.addItem((item) => item
           .setTitle(wire.list ? t("wf.editor.deleteFlowLink") : t("wf.editor.deleteLink"))
-          .setIcon("unlink").setDisabled(busy).onClick(() => removeSelection(selection)));
+          .setIcon("unlink").setDisabled(busy).onClick(() => { act(() => removeSelection(selection)); }));
       } else if (wire.source.parameter) {
         menu.addItem((item) => item
           .setTitle(t("wf.editor.unbindNumber", { source: display(wire.source.node), target: display(wire.target.node) }))
-          .setIcon("unlink").setDisabled(busy).onClick(() => removeSelection(selection)));
+          .setIcon("unlink").setDisabled(busy).onClick(() => { act(() => removeSelection(selection)); }));
       }
     }
     menu.addItem((item) => item.setTitle(t("wf.cmdAddNode")).setIcon("git-fork").setDisabled(busy).onClick(() => addAt({ x, y })));
@@ -291,40 +276,42 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
 
   function restore(forward: boolean) {
     act(() => {
-      if (inspector.pending() || !(forward ? log.canRedo : log.canUndo)) return;
+      if (!(forward ? log.canRedo : log.canUndo)) return;
       if (forward) log.redo();
       else log.undo();
-      picked = undefined;
       actions.changed(serialize(log.value));
-      actions.selected();
       sync();
+      publishSelection();
       announceGraph();
     });
   }
 
   function propose(from: number, to: number) {
     const draft = log.value;
-    if (busy || inspector.pending() || signal.aborted) return undefined;
+    if (editingLocked() || signal.aborted) return undefined;
     if (proposal?.draft === draft && proposal.from === from && proposal.to === to) return proposal.document;
     proposal = { draft, from, to };
     act(() => {
-      const first = scene.pins().get(from);
-      const second = scene.pins().get(to);
-      const source = first?.direction === "output" ? first : second;
-      const target = first?.direction === "input" ? first : second;
-      if (!source || !target || source.direction !== "output" || target.direction !== "input" || source.kind !== target.kind) {
-        throw new Error(t("wf.editor.mismatch"));
-      }
-      const document = source.kind === 0 && source.port
-        ? connectFlow(draft, source.node, source.port, target.node)
-        : source.kind === 2 && source.parameter
-          ? bindNumber(draft, source.node, source.parameter, target.node, parse, stringify)
-          : undefined;
-      if (!document) throw new Error(t("wf.editor.followFlow"));
+      const document = connectionDocument(from, to);
       inspect(document, parse);
       proposal = { draft, from, to, document };
     });
     return proposal.document;
+  }
+
+  function connectionDocument(from: number, to: number) {
+    const first = scene.pins().get(from);
+    const second = scene.pins().get(to);
+    const source = first?.direction === "output" ? first : second;
+    const target = first?.direction === "input" ? first : second;
+    if (!source || !target || source.direction !== "output" || target.direction !== "input" || source.kind !== target.kind) {
+      throw new Error(t("wf.editor.mismatch"));
+    }
+    if (source.kind === 0 && source.port) return connectFlow(log.value, source.node, source.port, target.node);
+    if (source.kind === 2 && source.parameter) {
+      return bindNumber(log.value, source.node, source.parameter, target.node, parse, stringify);
+    }
+    throw new Error(t("wf.editor.followFlow"));
   }
 
   function connectPins(from: number, to: number) {
@@ -333,7 +320,7 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
   }
 
   function offerRun(id: string) {
-    if (busy || signal.aborted || !inspector.applyPending()) return;
+    if (editingLocked() || signal.aborted) return;
     const event = log.value.cards.get(id)?.node;
     if (event?.type !== "event") return;
     if (event.inputs && Object.keys(event.inputs).length) {
@@ -347,9 +334,8 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
   }
 
   async function execute(id: string, params?: WorkflowInputs) {
-    if (busy || signal.aborted) return;
+    if (editingLocked() || signal.aborted) return;
     busy = true;
-    result.hidden = true;
     status.textContent = t("detail.running");
     scene.reset();
     let timeline = 0;
@@ -382,13 +368,18 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
       const snapshot = await actions.run(id, params, apply);
       signal.throwIfAborted();
       apply(snapshot);
-      paintResults(result, snapshot);
       status.textContent = snapshot.status === "done"
         ? t("wf.insp.lastDone")
         : t("wf.insp.errorPrefix", { message: snapshot.message ?? "" });
     } catch (error) {
       if (!signal.aborted) status.textContent = errorMessage(error);
-    } finally { busy = false; if (!signal.aborted) refresh(); }
+    } finally {
+      busy = false;
+      if (!signal.aborted) {
+        refresh();
+        publishSelection();
+      }
+    }
   }
 
   return {
@@ -398,7 +389,23 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
       select({ node: id }, true);
       return true;
     },
+    inspectorState: () => ({ draft: log.value, selection: picked, pins: scene.pins(), wires: scene.wires(), busy: editingLocked() }),
+    editNode(id: string, expected: string, change: string | Record<string, unknown>) {
+      ensureEditable();
+      if (log.value.cards.get(id)?.settings !== expected) throw new Error(t("wf.insp.staleDraft"));
+      const document = typeof change === "string"
+        ? editNode(log.value, id, change, parse)
+        : patchNode(log.value, id, change, parse, stringify);
+      commit(document, t("wf.editor.updated"));
+    },
+    connect(from: number, to: number) {
+      ensureEditable();
+      commit(connectionDocument(from, to), t("wf.editor.connected"));
+    },
+    disconnect(edge: WorkflowEdge) { ensureEditable(); removeEdge(edge); },
+    remove(selection: Selection) { ensureEditable(); removeSelection(selection); },
   };
 }
 
 export type WorkflowSurface = Awaited<ReturnType<typeof mountWorkflowSurface>>;
+export type WorkflowInspectorSession = Pick<WorkflowSurface, "inspectorState" | "editNode" | "connect" | "disconnect" | "remove">;
