@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420" role="img" aria-label="Preview mínima del cuerpo: banda, cuerpo por decidir y pines tipificados sin Ejecutar ni Inspeccionar">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420" role="img" aria-label="Preview mínima: cabecera con subtítulo, cuerpo por decidir y pines tipificados">
   <defs>
     <linearGradient id="nb-cuerpo-min-band" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#2f8fb0"/>
@@ -8,38 +8,35 @@
   <rect width="760" height="420" rx="16" fill="#191919"/>
 
   <text x="24" y="36" fill="#f2f2f2" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700">Cuerpo — preview mínima</text>
-  <text x="24" y="56" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12">Sin subtítulo, sin detalle, sin Ejecutar ni Inspeccionar. Contenido del cuerpo aún por decidir.</text>
+  <text x="24" y="56" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12">Cabecera con subtítulo bajo el título. Cuerpo sin detalle ni Ejecutar/Inspeccionar.</text>
 
   <rect x="120" y="88" width="320" height="200" rx="8" fill="#101010" stroke="#5a5a5a"/>
-  <path d="M128 88h304a8 8 0 0 1 8 8v28H120v-28a8 8 0 0 1 8-8z" fill="url(#nb-cuerpo-min-band)"/>
+  <path d="M128 88h304a8 8 0 0 1 8 8v48H120v-48a8 8 0 0 1 8-8z" fill="url(#nb-cuerpo-min-band)"/>
   <g fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M136 93v5M146 93v5M132 98h18v4a9 9 0 0 1-18 0z"/>
+    <path d="M136 100v5M146 100v5M132 105h18v4a9 9 0 0 1-18 0z"/>
   </g>
-  <text x="160" y="114" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="15" font-weight="600">Listar repositorios</text>
+  <text x="160" y="110" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="15" font-weight="600">Listar repositorios</text>
+  <text x="160" y="128" fill="#d7eef5" font-family="Segoe UI, sans-serif" font-size="11">Llamada · Herramienta</text>
 
-  <rect x="136" y="140" width="288" height="100" rx="6" fill="#161616" stroke="#3b3b3b" stroke-dasharray="5 4"/>
-  <text x="280" y="186" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="middle">Cuerpo · por decidir</text>
-  <text x="280" y="208" fill="#6f6f6f" font-family="Segoe UI, sans-serif" font-size="11" text-anchor="middle">estado · print · otros</text>
+  <rect x="136" y="156" width="288" height="84" rx="6" fill="#161616" stroke="#3b3b3b" stroke-dasharray="5 4"/>
+  <text x="280" y="194" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="middle">Cuerpo · por decidir</text>
+  <text x="280" y="214" fill="#6f6f6f" font-family="Segoe UI, sans-serif" font-size="11" text-anchor="middle">estado · print · otros</text>
 
-  <!-- flujo entrada (triángulo) -->
-  <polygon points="108,168 120,176 108,184" fill="#d6d2e6"/>
-  <text x="100" y="164" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="11" text-anchor="end">Entrada</text>
-  <text x="100" y="198" fill="#6f6f6f" font-family="Segoe UI, sans-serif" font-size="10" text-anchor="end">flujo · kind 0</text>
+  <polygon points="108,188 120,196 108,204" fill="#d6d2e6"/>
+  <text x="100" y="184" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="11" text-anchor="end">Entrada</text>
+  <text x="100" y="218" fill="#6f6f6f" font-family="Segoe UI, sans-serif" font-size="10" text-anchor="end">flujo · kind 0</text>
 
-  <!-- flujo salida (triángulo) -->
-  <polygon points="452,168 440,176 452,184" fill="#d6d2e6"/>
-  <text x="460" y="164" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="11">Salida</text>
-  <text x="460" y="198" fill="#6f6f6f" font-family="Segoe UI, sans-serif" font-size="10">flujo · kind 0</text>
+  <polygon points="452,188 440,196 452,204" fill="#d6d2e6"/>
+  <text x="460" y="184" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="11">Salida</text>
+  <text x="460" y="218" fill="#6f6f6f" font-family="Segoe UI, sans-serif" font-size="10">flujo · kind 0</text>
 
-  <!-- lista (cuadrado) -->
-  <rect x="440" y="214" width="12" height="12" rx="2" fill="#66bfd0"/>
-  <text x="460" y="224" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="11">Lista</text>
-  <text x="460" y="240" fill="#6f6f6f" font-family="Segoe UI, sans-serif" font-size="10">datos · kind 1</text>
+  <rect x="440" y="230" width="12" height="12" rx="2" fill="#66bfd0"/>
+  <text x="460" y="240" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="11">Lista</text>
+  <text x="460" y="256" fill="#6f6f6f" font-family="Segoe UI, sans-serif" font-size="10">datos · kind 1</text>
 
-  <!-- valor (círculo) — ejemplo a la izquierda bajo entrada -->
-  <circle cx="114" cy="248" r="5" fill="none" stroke="#eda870" stroke-width="2"/>
-  <text x="100" y="252" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="11" text-anchor="end">Valor</text>
-  <text x="100" y="268" fill="#6f6f6f" font-family="Segoe UI, sans-serif" font-size="10" text-anchor="end">dato · kind 2</text>
+  <circle cx="114" cy="252" r="5" fill="none" stroke="#eda870" stroke-width="2"/>
+  <text x="100" y="256" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="11" text-anchor="end">Valor</text>
+  <text x="100" y="272" fill="#6f6f6f" font-family="Segoe UI, sans-serif" font-size="10" text-anchor="end">dato · kind 2</text>
 
   <text x="120" y="320" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600">Leyenda de pines (editor hoy)</text>
   <polygon points="120,340 132,348 120,356" fill="#d6d2e6"/>
@@ -50,5 +47,5 @@
   <text x="344" y="352" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">Valor</text>
 
   <path d="M24 372 H736" stroke="#3b3b3b" stroke-width="1" stroke-dasharray="4 4" fill="none"/>
-  <text x="380" y="398" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="middle">Preview en curso. La tarjeta HTML aún no distingue formas de pin.</text>
+  <text x="380" y="398" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="middle">Subtítulo cerrado en cabecera. Siguiente: puertos, estado y print.</text>
 </svg>

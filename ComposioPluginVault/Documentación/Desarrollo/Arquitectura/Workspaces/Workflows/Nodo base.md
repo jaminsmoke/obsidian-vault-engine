@@ -42,13 +42,14 @@ label: Listar repositorios
 
 ![[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Imagenes/Nodo base - cabecera.svg]]
 
-La cabecera es una banda fina al estilo de Unreal Engine (`renderNodeHeading` en `ui/card/appearance.ts`):
+La cabecera es un bloque al estilo Unreal Engine (`renderNodeHeading` en `ui/card/appearance.ts`):
 
-- **Banda en una línea**: el color de la familia a todo el ancho — **rojo en Evento**, cyan en Llamada, naranja en Control, amarillo en Variable y verde en Salida — con el icono en blanco (20 px) y el título pegados a la izquierda. Sin cuadrado a la derecha: no tiene función de momento.
-- **Título**: primero el `label`; en la tarjeta HTML, el `name` del evento si no hay `label`; si no, el título del tipo.
-- **Subtítulo y detalle**: hoy aparecen bajo la banda / en el cuerpo, pero **no pertenecen al cuerpo** (ver inventario más abajo). Queda decidir si viven en la cabecera, se recortan o se quitan.
+- **Banda de color** a todo el ancho — **rojo en Evento**, cyan en Llamada, naranja en Control, amarillo en Variable y verde en Salida — con el icono en blanco a la izquierda. Sin cuadrado a la derecha.
+- **Título** en la banda: primero el `label`; en la tarjeta HTML, el `name` del evento si no hay `label`; si no, el título del tipo.
+- **Subtítulo** también en la cabecera, **debajo del título**, con letra más pequeña y atenuada: `Familia · Contexto` (`Llamada · Herramienta`, `Evento · Manual`, `Control · Condición`). No forma parte del cuerpo.
+- **Detalle `nodeSummary`**: sigue fuera del cuerpo; aún por decidir si entra en cabecera (tercera línea), se recorta o se omite.
 
-En el editor integrado el mismo orden lo prepara `scene.ts`/`events.ts` y lo dibuja el motor nativo (`header.cpp`, banda de 28 px).
+Hoy el código aún dibuja una banda de una sola línea (28 px) y deja el subtítulo debajo o mezclado con el detalle. Esta nota y los esquemas marcan la meta; el cambio de código viene cuando cerremos la pasada documental.
 
 ![[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Imagenes/Nodo base - cabecera escena.svg]]
 
@@ -68,8 +69,8 @@ Fuentes: `ui/card/card.ts`, `ui/card/appearance.ts`, `editor/scene.ts`, `editor/
 
 | Elemento | Ahora (HTML / editor) | Decisión |
 | --- | --- | --- |
-| Subtítulo `Familia · Contexto` | Bajo la banda / `annotation` | **Fuera del cuerpo** (cabecera o nada; por decidir en [[#Cabecera]]) |
-| Detalle `nodeSummary` | Cuerpo HTML / línea `detail` del editor | **Fuera del cuerpo** (cabecera o nada; por decidir en [[#Cabecera]]) |
+| Subtítulo `Familia · Contexto` | Bajo la banda / `annotation` | **Cabecera** — bajo el título, letra más pequeña (`Llamada · Herramienta`) |
+| Detalle `nodeSummary` | Cuerpo HTML / línea `detail` del editor | **Fuera del cuerpo**; cabecera / recorte / omitir aún pendiente |
 | Botón Ejecutar / Reintentar | Evento en Canvas; toolbar en editor | **Fuera del nodo** — la ejecución va por el **flujo** (conexiones), no por un botón en el cuerpo |
 | Botón Inspeccionar | Casi todos los nodos en Canvas | **Fuera del nodo** — seleccionar el nodo abre el panel de inspección |
 | Estado de ejecución | Texto en HTML; borde de color en editor | Pendiente |
@@ -83,7 +84,7 @@ Fuentes: `ui/card/card.ts`, `ui/card/appearance.ts`, `editor/scene.ts`, `editor/
 
 ![[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Imagenes/Nodo base - cuerpo propuesta.svg]]
 
-Esquema mínimo: banda + cuerpo sin subtítulo, sin detalle y sin Ejecutar/Inspeccionar; pines tipificados. El hueco del cuerpo queda marcado como *por decidir* (estado, `print`, etc.).
+Esquema mínimo: cabecera (título + subtítulo) + cuerpo sin detalle y sin Ejecutar/Inspeccionar; pines tipificados. El hueco del cuerpo queda marcado como *por decidir* (estado, `print`, etc.).
 
 ### Tipos de puerto
 
@@ -102,7 +103,7 @@ La sección [[#Puertos y estados]] se rehará cuando cerremos esas filas de la t
 1. Puertos (formas, lados, por tipo).
 2. Estado de ejecución en el cuerpo: ¿sí, no, o solo borde/indicador?
 3. Caso `print`: ¿resultado en el nodo o solo fuera?
-4. Cabecera: qué pasa con subtítulo y `nodeSummary`.
+4. Cabecera: qué pasa con `nodeSummary` (subtítulo ya cerrado).
 5. SVG cerrado → código HTML → editor/WASM.
 
 Los paneles `view` / workpages pueden seguir teniendo acciones de vista; no se confunden con el cuerpo del nodo del grafo.
