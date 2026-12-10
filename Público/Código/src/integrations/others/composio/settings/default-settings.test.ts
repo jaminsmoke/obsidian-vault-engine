@@ -9,7 +9,9 @@ describe("DEFAULT_SETTINGS", () => {
   });
 
   test("arranca sin claves ni sesiones", () => {
-    expect(DEFAULT_SETTINGS.orgApiKey).toBe("");
+    expect("orgApiKey" in DEFAULT_SETTINGS).toBe(false);
+    expect("orgApiKeyEncrypted" in DEFAULT_SETTINGS).toBe(false);
+    expect("orgApiKeySecretId" in DEFAULT_SETTINGS).toBe(false);
     expect(DEFAULT_SETTINGS.projectApiKey).toBe("");
     expect(DEFAULT_SETTINGS.sessionId).toBe("");
     expect(DEFAULT_SETTINGS.executionSessionId).toBe("");

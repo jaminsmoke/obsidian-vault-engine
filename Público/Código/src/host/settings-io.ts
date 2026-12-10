@@ -51,7 +51,6 @@ export async function loadSettings(this: VaultEnginePlugin): Promise<void> {
   this.settings.localeMode = normalizeLocaleMode(data?.localeMode ?? this.settings.localeMode);
   setLocaleMode(this.settings.localeMode);
   this.settings.projectApiKey = "";
-  this.settings.orgApiKey = "";
 
   const store = this.secretStore();
   // Evita compartir el objeto por defecto y migra solo decisiones existentes.
@@ -75,11 +74,17 @@ export async function loadSettings(this: VaultEnginePlugin): Promise<void> {
   if (project.warning) noticeMessage(project.warning);
 
   // Org key retirada en 0.5.12; se limpia al cargar hasta 0.6 (por si data.json aún la trae).
-  if (hasLegacyOrgKey(data) || hasLegacyOrgKey(this.settings)) {
-    writeSecret("org", "", store);
-    this.settings.orgApiKey = "";
-    this.settings.orgApiKeyEncrypted = "";
-    this.settings.orgApiKeySecretId = "";
+  // Cualquier resto de la Organization API key, aunque esté vacío, se reescribe sin campos.
+  const legacyOrg = data as
+    | { orgApiKey?: string; orgApiKeyEncrypted?: string; orgApiKeySecretId?: string }
+    | null;
+  if (
+    legacyOrg &&
+    ("orgApiKey" in legacyOrg ||
+      "orgApiKeyEncrypted" in legacyOrg ||
+      "orgApiKeySecretId" in legacyOrg)
+  ) {
+    if (hasLegacyOrgKey(legacyOrg)) writeSecret("org", "", store);
     dirty = true;
   }
 
@@ -100,7 +105,6 @@ export async function saveSettings(this: VaultEnginePlugin): Promise<void> {
   const persisted = {
     ...this.settings,
     projectApiKey: "",
-    orgApiKey: "",
   };
   await this.saveData(persisted);
 }

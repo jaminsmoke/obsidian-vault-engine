@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.60
+
+- **Sin restos de la Organization API key (P182).** `data.json` ya no guarda `orgApiKey`, `orgApiKeyEncrypted` ni `orgApiKeySecretId`; si vienen de una instalación anterior, se limpian al cargar.
+
 ## 0.8.59
 
 - **Clave inválida al insertar un marco (P180).** El aviso explica el problema y ofrece abrir Ajustes → Conexión o insertar un bloque vacío para seguir editando sin catálogo.

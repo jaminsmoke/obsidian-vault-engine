@@ -1,13 +1,10 @@
 /** Ajustes persistidos del plugin (producto + integración Composio). */
 export interface VaultEngineSettings {
   baseUrl: string;
-  orgApiKey: string;
   projectApiKey: string;
   /** Legado: texto cifrado con safeStorage; se migra a SecretStorage y se borra. */
-  orgApiKeyEncrypted: string;
   projectApiKeyEncrypted: string;
   /** Nombre del secreto en `app.secretStorage` (no el valor). */
-  orgApiKeySecretId: string;
   projectApiKeySecretId: string;
   /** Sube al cambiar de clave; alimenta `accountScope` sin guardar secretos. */
   keyRevision: number;
@@ -71,11 +68,8 @@ export interface VaultEngineSettings {
 
 export const DEFAULT_SETTINGS: VaultEngineSettings = {
   baseUrl: "https://backend.composio.dev/api/v3.1",
-  orgApiKey: "",
   projectApiKey: "",
-  orgApiKeyEncrypted: "",
   projectApiKeyEncrypted: "",
-  orgApiKeySecretId: "",
   projectApiKeySecretId: "",
   keyRevision: 0,
   projectId: "",
