@@ -1,6 +1,6 @@
 # Motor gráfico de workflows
 
-Los archivos `.workflow` se abren en `WorkflowFileView`. La vista usa Dear ImGui e imgui-node-editor para el lienzo. Los nodos, las conexiones y la ejecución siguen el formato de Composio Tools y se guardan en el propio archivo.
+Los archivos `.workflow` se abren en `WorkflowFileView`. La vista usa Dear ImGui e imgui-node-editor para el lienzo. Los nodos, las conexiones y la ejecución siguen el formato de Vault Engine y se guardan en el propio archivo.
 
 El build habitual empaqueta `editor.wasm` y `editor.mjs` en `main.js`. Los dos artefactos generados están versionados para que los builds de CI y de release usen el mismo motor sin instalar un compilador C++.
 

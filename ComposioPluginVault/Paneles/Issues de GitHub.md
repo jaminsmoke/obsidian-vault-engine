@@ -101,7 +101,7 @@ args:
 ```
 
 > [!warning] Escritura
-> Requiere activar **Permitir acciones de escritura** en Ajustes → Composio Tools. Al enviar, pide confirmación con los argumentos antes de crear el issue.
+> Requiere activar **Permitir acciones de escritura** en Ajustes → Vault Engine. Al enviar, pide confirmación con los argumentos antes de crear el issue.
 
 ---
 

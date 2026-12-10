@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.7.44
+
+- **Coherencia del nombre Vault Engine.** Se alinean las referencias que aún decían «Composio Tools» en guías de instalación, panel de Issues, README del motor WASM y fichas internas, con el nombre visible del manifiesto. El `id` sigue siendo `composio-tools`.
+
 ## 0.7.43
 
 - **Renombre a Vault Engine.** El plugin pasa a llamarse **Vault Engine** (nombre visible e icono propio bóveda + núcleo): el producto ya es un motor de workflows sobre la bóveda —panel, bloques, workflows en Canvas, workspaces/workpages y DataView—, no solo herramientas de Composio. El `id` se mantiene en `composio-tools`, así que no hay que reinstalar ni se pierden ajustes ni descargas; los comandos y la ruta de instalación no cambian. La descripción del manifiesto pasa a presentarlo como workflow engine. Incluye también la revisión completa del manual público (portada, guías por secciones, lenguaje de usuario y capturas reales redactadas) y la limpieza de documentación interna que ya no se versiona.
@@ -1303,8 +1307,8 @@ Todos comparten caché por `tool + args`, TTL, refresco manual o por intervalo, 
 
 1. Descarga `main.js`, `manifest.json` y `styles.css` del release.
 2. Cópialos a `<bóveda>/.obsidian/plugins/composio-tools/`.
-3. Activa **Composio Tools** en Ajustes → Plugins de la comunidad.
-4. Pega tu Project API key de Composio en Ajustes → Composio Tools.
+3. Activa **Vault Engine** en Ajustes → Plugins de la comunidad.
+4. Pega tu Project API key de Composio en Ajustes → Vault Engine.
 
 ### Requisitos
 
