@@ -11,6 +11,18 @@ tags:
 > [!summary] La regla
 > Cinco familias por **intención en el flujo**: Evento, Llamada, Control, Variable y Salida. La familia es presentación: el archivo guarda el `type` real (`tool`, `call`, `dataview`, etc.).
 
+## Índice de familias y tipos
+
+Cada familia vive en su carpeta bajo `Familias/`, con su documento principal y un documento por tipo. Por ahora son andamios que fijan el sitio y enlazan de vuelta; su contenido se rellena poco a poco. Esta nota sigue siendo el índice y la regla general.
+
+| Familia | Documento | Tipos |
+| --- | --- | --- |
+| Evento | [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias/Evento/Evento\|Evento]] | [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias/Evento/Inicio\|Inicio]] (`event`) |
+| Llamada | [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias/Llamada/Llamada\|Llamada]] | [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias/Llamada/Herramienta\|Herramienta]] (`tool`) · [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias/Llamada/Workflow\|Workflow]] (`call`) · [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias/Llamada/Dataview\|Dataview]] (`dataview`) · [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias/Llamada/Templater\|Templater]] (`templater`) |
+| Control | [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias/Control/Control\|Control]] | [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias/Control/Condición\|Condición]] (`if`) · [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias/Control/Para cada elemento\|Recorrer lista]] (`for`) |
+| Variable | [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias/Variable/Variable\|Variable]] | [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias/Variable/Asignar variable\|Asignar variable]] (`set`) |
+| Salida | [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias/Salida/Salida\|Salida]] | [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias/Salida/Mostrar\|Mostrar]] (`print`) · [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias/Salida/Devolver\|Devolver]] (`return`) |
+
 ## Las cinco familias
 
 | Familia | Tipos guardados | Color de Canvas | Iconos | Qué hace |
