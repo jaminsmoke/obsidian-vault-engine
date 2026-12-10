@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.44
+
+- **Errores de YAML en bloques (P165).** Un bloque con YAML inválido o que no sea un objeto muestra el motivo del parser; «sin `tool`» queda para configuraciones válidas sin herramienta.
+
 ## 0.8.43
 
 - **Creación de workflows (P164).** El formulario muestra errores de nombre, carpeta o duplicados antes de elegir plantilla. Las rutas de workflows y work pages rechazan segmentos relativos y rutas absolutas.

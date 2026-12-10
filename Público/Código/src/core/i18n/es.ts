@@ -223,6 +223,8 @@ export const es: Record<MessageKey, string> = {
 
   // blocks
   "block.noTool": "Bloque composio sin `tool`.",
+  "block.invalidYaml": "YAML no válido: {message}",
+  "block.yamlNotObject": "La configuración del bloque debe ser un objeto YAML con sus claves en líneas separadas.",
   "block.unsupportedType": "Tipo de bloque no soportado. Usa `list`, `table`, `chart` o `timeline`.",
   "block.unsupportedTypeValues": "Tipo de bloque no soportado. Usa `value`, `fields`, `list`, `table`, `button`, `actions` o `form`.",
   "block.unsupportedTypeActions": "Tipo de bloque no soportado. Usa `button`, `actions` o `form`.",

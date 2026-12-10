@@ -5,6 +5,7 @@ import { t } from "../../../../core/i18n";
 export class CollectionsFrame extends BaseFrame {
   protected async render(): Promise<void> {
     const { root, header, plain } = this.setupRoot();
+    if (this.renderConfigError(root)) return;
 
     if (!this.config.tool) {
       root.createDiv({

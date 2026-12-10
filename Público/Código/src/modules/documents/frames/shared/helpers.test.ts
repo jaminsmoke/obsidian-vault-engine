@@ -23,7 +23,7 @@ const parse = (text: string): unknown => YAML.parse(text);
 
 describe("parseFrameConfig", () => {
   test("lee un bloque con props, columnas y args", () => {
-    const config = parseFrameConfig<{
+    const { config, error } = parseFrameConfig<{
       type?: string;
       tool?: string;
       props?: { path: string; label?: string }[];
@@ -45,6 +45,7 @@ describe("parseFrameConfig", () => {
       parse,
     );
 
+    expect(error).toBeUndefined();
     expect(config.type).toBe("fields");
     expect(config.tool).toBe("GITHUB_GET_A_REPOSITORY");
     expect(config.props?.[0]).toEqual({ path: "full_name", label: "Nombre" });
@@ -52,19 +53,34 @@ describe("parseFrameConfig", () => {
     expect(config.args?.owner).toBe("obsidianmd");
   });
 
-  test("devuelve un bloque vacío si el YAML es inválido", () => {
-    expect(parseFrameConfig("type: [", parse)).toEqual({});
+  test("conserva el error del parser y deja la configuración vacía", () => {
+    const parsed = withLocale("es", () => parseFrameConfig("type: [", parse));
+    expect(parsed.config).toEqual({});
+    expect(parsed.error?.startsWith("YAML no válido:")).toBe(true);
   });
 
-  test("devuelve un bloque vacío si el YAML no es un objeto", () => {
-    expect(parseFrameConfig("- uno\n- dos", parse)).toEqual({});
+  test("explica que la configuración debe ser un objeto YAML", () => {
+    const parsed = withLocale("es", () => parseFrameConfig("- uno\n- dos", parse));
+    expect(parsed.config).toEqual({});
+    expect(parsed.error).toBe(
+      "La configuración del bloque debe ser un objeto YAML con sus claves en líneas separadas.",
+    );
   });
 
-  test("devuelve un bloque vacío si el parser lanza", () => {
+  test("conserva el mensaje de un parser que lanza", () => {
     const boom = (): unknown => {
       throw new Error("boom");
     };
-    expect(parseFrameConfig("type: value", boom)).toEqual({});
+    expect(withLocale("en", () => parseFrameConfig("type: value", boom))).toEqual({
+      config: {},
+      error: "Invalid YAML: boom",
+    });
+  });
+
+  test("un YAML válido sin tool no produce error de formato", () => {
+    const parsed = parseFrameConfig<{ type?: string; tool?: string }>("type: value", parse);
+    expect(parsed.error).toBeUndefined();
+    expect(parsed.config.tool).toBeUndefined();
   });
 });
 

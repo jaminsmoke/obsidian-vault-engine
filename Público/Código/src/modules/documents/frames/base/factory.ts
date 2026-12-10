@@ -16,13 +16,14 @@ export function createFrame(
   ctx: MarkdownPostProcessorContext,
   source: string,
 ): MarkdownRenderChild {
-  const config = parseFrameConfig<FrameConfig>(source, parseYaml);
+  const parsed = parseFrameConfig<FrameConfig>(source, parseYaml);
+  const { config } = parsed;
   if (
     config.type === "button" ||
     config.type === "actions" ||
     config.type === "form"
   ) {
-    return new ActionsFrame(el, plugin, ctx, source);
+    return new ActionsFrame(el, plugin, ctx, source, parsed);
   }
   if (
     config.type === "list" ||
@@ -30,7 +31,7 @@ export function createFrame(
     config.type === "chart" ||
     config.type === "timeline"
   ) {
-    return new CollectionsFrame(el, plugin, ctx, source);
+    return new CollectionsFrame(el, plugin, ctx, source, parsed);
   }
-  return new ValuesFrame(el, plugin, ctx, source);
+  return new ValuesFrame(el, plugin, ctx, source, parsed);
 }

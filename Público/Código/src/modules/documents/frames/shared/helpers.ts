@@ -1,4 +1,5 @@
 import { isRecord } from "../../../../core/data/guards";
+import { t } from "../../../../core/i18n";
 
 export { isRecord };
 
@@ -23,16 +24,24 @@ export {
 
 export { actionResultValue } from "../../../../integrations/others/composio/execution/action-value";
 
-/** Convierte el YAML del marco en configuración; cualquier error devuelve un objeto vacío. */
+export type ParsedFrameConfig<T extends object> = {
+  config: T;
+  /** Mensaje del parser o de la forma del YAML; ausente si la configuración es válida. */
+  error?: string;
+};
+
+/** Convierte el YAML del marco y conserva el motivo si no se puede leer. */
 export function parseFrameConfig<T extends object>(
   source: string,
   parse: (text: string) => unknown,
-): T {
+): ParsedFrameConfig<T> {
   try {
     const parsed = parse(source);
-    return isRecord(parsed) ? (parsed as T) : ({} as T);
-  } catch {
-    return {} as T;
+    if (!isRecord(parsed)) return { config: {} as T, error: t("block.yamlNotObject") };
+    return { config: parsed as T };
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    return { config: {} as T, error: t("block.invalidYaml", { message }) };
   }
 }
 

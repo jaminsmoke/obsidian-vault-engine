@@ -5,6 +5,7 @@ import { BaseFrame } from "../base/base";
 export class ActionsFrame extends BaseFrame {
   protected async render(): Promise<void> {
     const { root } = this.setupRoot();
+    if (this.renderConfigError(root)) return;
 
     if (this.config.type === "button") {
       await this.renderButton(root);

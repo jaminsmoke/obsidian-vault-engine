@@ -218,6 +218,8 @@ export const en = {
 
   // blocks
   "block.noTool": "`composio` block without `tool`.",
+  "block.invalidYaml": "Invalid YAML: {message}",
+  "block.yamlNotObject": "The block configuration must be a YAML object with its keys on separate lines.",
   "block.unsupportedType": "Unsupported block type. Use `list`, `table`, `chart` or `timeline`.",
   "block.unsupportedTypeValues": "Unsupported block type. Use `value`, `fields`, `list`, `table`, `button`, `actions` or `form`.",
   "block.unsupportedTypeActions": "Unsupported block type. Use `button`, `actions` or `form`.",

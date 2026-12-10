@@ -5,7 +5,7 @@ import {
 } from "obsidian";
 import type { ComposioTool } from "../../../../integrations/others/composio/client";
 import { t } from "../../../../core/i18n";
-import { parseFrameConfig } from "../shared/helpers";
+import { parseFrameConfig, type ParsedFrameConfig } from "../shared/helpers";
 import type { FrameConfig } from "../shared/types";
 import { isTrustedNotePath } from "../../../../core/security/policy/safe-mode";
 import type VaultEnginePlugin from "../../../../main";
@@ -60,6 +60,7 @@ export abstract class BaseFrame extends MarkdownRenderChild {
   protected plugin: VaultEnginePlugin;
   protected ctx: MarkdownPostProcessorContext;
   protected config: FrameConfig;
+  protected configError: string | undefined;
   protected valueEl: HTMLElement | null = null;
   protected statusEl: HTMLElement | null = null;
   protected dynamicOptionsRequest = 0;
@@ -70,11 +71,20 @@ export abstract class BaseFrame extends MarkdownRenderChild {
     plugin: VaultEnginePlugin,
     ctx: MarkdownPostProcessorContext,
     source: string,
+    parsed: ParsedFrameConfig<FrameConfig> = parseFrameConfig<FrameConfig>(source, parseYaml),
   ) {
     super(containerEl);
     this.plugin = plugin;
     this.ctx = ctx;
-    this.config = parseFrameConfig<FrameConfig>(source, parseYaml);
+    this.config = parsed.config;
+    this.configError = parsed.error;
+  }
+
+  /** Pinta el error de YAML y evita seguir con una configuración vacía. */
+  protected renderConfigError(root: HTMLElement): boolean {
+    if (!this.configError) return false;
+    root.createDiv({ text: this.configError, cls: "ve-block-error" });
+    return true;
   }
 
   onload(): void {
