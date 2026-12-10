@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.4
+
+- **Ajustes por secciones (P126).** La pestaña de Ajustes pasa a un índice de páginas (Estado, Conexión, Catálogo, Seguridad, Workspaces, Integraciones, Avanzado, Herramientas). Se parte el cajón «Vista y marcos»; Herramientas queda como hueco para embeber el panel (P127).
+
 ## 0.8.3
 
 - **Project Vault encapsula el árbol.** El root sintético agrupa zonas (`Privado`/`Público`) y también carpetas/ficheros de la raíz del vault; al colapsar se ocultan todos; al expandir comparten el mismo sangrado.

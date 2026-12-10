@@ -29,9 +29,10 @@ describe("DEFAULT_SETTINGS", () => {
     expect(DEFAULT_SETTINGS.assistedInstall).toBe(true);
   });
 
-  test("activa workspaces y solo pliega avanzado", () => {
+  test("activa workspaces y arranca en la sección Estado", () => {
     expect(DEFAULT_SETTINGS.workspacesEnabled).toBe(true);
-    expect(DEFAULT_SETTINGS.gruposPlegados).toEqual({ advanced: true });
+    expect(DEFAULT_SETTINGS.settingsSection).toBe("status");
+    expect(DEFAULT_SETTINGS.gruposPlegados).toEqual({});
   });
 
   test("las listas arrancan vacías y son independientes", () => {

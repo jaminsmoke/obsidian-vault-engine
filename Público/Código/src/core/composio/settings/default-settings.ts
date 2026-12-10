@@ -24,8 +24,9 @@ export const DEFAULT_SETTINGS: ComposioSettings = {
   permitirConfirmFalse: false,
   dominiosImagenPermitidos: [],
   workspacesEnabled: true,
-  /** Avanzado cerrado por defecto; el resto abiertos. */
-  gruposPlegados: { advanced: true },
+  /** Legado pre-P126; la navegación usa `settingsSection`. */
+  gruposPlegados: {},
+  settingsSection: "status",
   onboardingDone: false,
   onboardingSkipped: false,
   pluginsPrompted: false,

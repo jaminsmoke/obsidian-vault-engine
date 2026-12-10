@@ -5,6 +5,7 @@ import { DEFAULT_SETTINGS } from "../core/composio/settings/default-settings";
 import { isRecord } from "../core/data/guards";
 import { decryptSecret, encryptSecret } from "../core/security/keys/secure";
 import { hasLegacyOrgKey, resolveSecretOnLoad, writeSecret } from "../core/security/keys/secrets";
+import { normalizeSettingsSection } from "../ui/settings/sections";
 import type ComposioToolsPlugin from "../main";
 
 function normalizeGruposPlegados(value: unknown): Record<string, boolean> {
@@ -45,6 +46,7 @@ export async function loadSettings(this: ComposioToolsPlugin): Promise<void> {
     this.settings.inspectorOnOpen = true;
   }
   this.settings.gruposPlegados = normalizeGruposPlegados(data?.gruposPlegados);
+  this.settings.settingsSection = normalizeSettingsSection(data?.settingsSection);
   this.settings.projectApiKey = "";
   this.settings.orgApiKey = "";
 

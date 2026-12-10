@@ -14,10 +14,7 @@ import { applyWorkspacesEnabled } from "../../modules/workspaces/packages/ui/com
 import { refreshWorkspaceExplorer } from "../../modules/workspaces/packages/ui/explorer";
 import { ConfirmHostModal } from "../modals";
 import type ComposioToolsPlugin from "../../main";
-import {
-  decorateSettingIcons,
-  syncGroupCollapsedClasses,
-} from "./appearance";
+import { decorateSettingIcons } from "./appearance";
 import {
   renderAccountsSection,
   renderDisconnectAllRow,
@@ -46,7 +43,6 @@ export class ComposioSettingTab extends PluginSettingTab {
 
   update(): void {
     super.update();
-    syncGroupCollapsedClasses(this);
     decorateSettingIcons(this);
   }
 

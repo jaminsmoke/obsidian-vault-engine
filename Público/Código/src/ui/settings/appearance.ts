@@ -1,16 +1,6 @@
-import { setIcon, type ExtraButtonComponent, type IconName } from "obsidian";
+import { setIcon, type IconName } from "obsidian";
 import { t } from "../../core/i18n";
 import type { ComposioSettingTab } from "./tab";
-
-/** Ids de grupo en Ajustes (claves de `gruposPlegados`). */
-export type SettingsGroupId =
-  | "status"
-  | "connection"
-  | "accounts"
-  | "workspaces"
-  | "integrations"
-  | "view"
-  | "advanced";
 
 /** Icono Lucide por `id` de fila (declarativo). */
 const ROW_ICONS: Record<string, IconName> = {
@@ -21,6 +11,7 @@ const ROW_ICONS: Record<string, IconName> = {
   "accounts-list": "users",
   "disconnect-all": "unplug",
   workspaces: "folder-kanban",
+  "inspector-open": "panel-right",
   toolkits: "boxes",
   write: "pencil",
   "safe-mode": "shield-check",
@@ -33,77 +24,14 @@ const ROW_ICONS: Record<string, IconName> = {
   "base-url": "link",
   session: "unplug",
   tools: "refresh-cw",
+  "integrations-assisted": "download",
+  "integration-editing-toolbar": "pencil-ruler",
+  "integration-dataview": "table",
+  "integration-templater-obsidian": "file-pen",
+  "integration-iconic": "smile",
+  "integrations-review": "list-checks",
+  "tools-placeholder": "wrench",
 };
-
-export function isGroupCollapsed(
-  tab: ComposioSettingTab,
-  groupId: SettingsGroupId,
-): boolean {
-  return tab.plugin.settings.gruposPlegados[groupId] === true;
-}
-
-export function groupCollapseClass(
-  tab: ComposioSettingTab,
-  groupId: SettingsGroupId,
-): string {
-  const parts = ["composio-settings-group", `composio-group-${groupId}`];
-  if (isGroupCollapsed(tab, groupId)) parts.push("is-collapsed");
-  return parts.join(" ");
-}
-
-/** Obsidian no siempre reaplica `cls` en update(); sincronizamos el plegado. */
-export function syncGroupCollapsedClasses(tab: ComposioSettingTab): void {
-  const ids: SettingsGroupId[] = [
-    "status",
-    "connection",
-    "accounts",
-    "workspaces",
-    "integrations",
-    "view",
-    "advanced",
-  ];
-  for (const groupId of ids) {
-    const el = asHtml(tab.containerEl.querySelector(`.composio-group-${groupId}`));
-    if (!el) continue;
-    el.classList.toggle("is-collapsed", isGroupCollapsed(tab, groupId));
-    const button = asHtml(el.querySelector(".extra-setting-button"));
-    if (!button) continue;
-    const collapsed = isGroupCollapsed(tab, groupId);
-    setIcon(button, collapsed ? "chevron-right" : "chevron-down");
-    button.setAttribute(
-      "aria-label",
-      collapsed ? t("settings.expandGroup") : t("settings.collapseGroup"),
-    );
-  }
-}
-
-export function groupCollapseButton(
-  tab: ComposioSettingTab,
-  groupId: SettingsGroupId,
-): (button: ExtraButtonComponent) => void {
-  return (button) => {
-    const collapsed = isGroupCollapsed(tab, groupId);
-    button
-      .setIcon(collapsed ? "chevron-right" : "chevron-down")
-      .setTooltip(
-        collapsed ? t("settings.expandGroup") : t("settings.collapseGroup"),
-      )
-      .onClick(() => {
-        void toggleGroupCollapsed(tab, groupId);
-      });
-  };
-}
-
-async function toggleGroupCollapsed(
-  tab: ComposioSettingTab,
-  groupId: SettingsGroupId,
-): Promise<void> {
-  const folded = { ...tab.plugin.settings.gruposPlegados };
-  folded[groupId] = !folded[groupId];
-  tab.plugin.settings.gruposPlegados = folded;
-  await tab.plugin.saveSettings();
-  tab.update();
-}
 
 /** Tras el render declarativo, añade iconos Lucide a cada fila con `id`. */
 export function decorateSettingIcons(tab: ComposioSettingTab): void {
@@ -156,6 +84,7 @@ const ROW_LABEL_KEYS = {
   "accounts-list": "settings.accountsName",
   "disconnect-all": "settings.disconnectAllName",
   workspaces: "settings.workspacesName",
+  "inspector-open": "settings.inspectorOnOpenName",
   toolkits: "settings.toolkitsName",
   write: "settings.writeName",
   "safe-mode": "settings.safeModeName",
@@ -168,6 +97,13 @@ const ROW_LABEL_KEYS = {
   "base-url": "settings.baseUrlName",
   session: "settings.sessionName",
   tools: "settings.toolsName",
+  "integrations-assisted": "integrations.assistedName",
+  "integration-editing-toolbar": "integrations.editingToolbarName",
+  "integration-dataview": "integrations.dataviewName",
+  "integration-templater-obsidian": "integrations.templaterName",
+  "integration-iconic": "integrations.iconicName",
+  "integrations-review": "integrations.review",
+  "tools-placeholder": "settings.toolsPlaceholderName",
 } as const satisfies Record<keyof typeof ROW_ICONS, Parameters<typeof t>[0]>;
 
 function labelForSettingId(id: string): string | undefined {

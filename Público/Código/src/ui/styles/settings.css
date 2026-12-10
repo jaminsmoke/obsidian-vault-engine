@@ -222,9 +222,13 @@
   height: 16px;
 }
 
-/* SettingGroup no tiene API de plegado: el cuerpo vive en `.setting-items`. */
-.composio-settings-group.is-collapsed > .setting-items {
+/* Placeholder P127: sección Herramientas aún sin panel embebido. */
+.composio-settings-placeholder .setting-item-control {
   display: none;
+}
+
+.composio-settings-placeholder .setting-item-description {
+  color: var(--text-muted);
 }
 
 .composio-execution-log-list {

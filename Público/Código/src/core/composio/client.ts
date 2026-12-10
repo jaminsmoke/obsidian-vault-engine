@@ -56,10 +56,15 @@ export interface ComposioSettings {
    */
   workspacesEnabled: boolean;
   /**
-   * Grupos de Ajustes plegados (`true` = cerrado). Claves: ids de grupo
-   * (`status`, `connection`, `workspaces`, `view`, `advanced`).
+   * Legado: grupos plegados de Ajustes pre-P126. Se sigue cargando para no
+   * romper data.json; la UI navega por páginas (`settingsSection`).
    */
   gruposPlegados: Record<string, boolean>;
+  /**
+   * Sección activa de Ajustes (P126). Ids: status, connection, catalog,
+   * security, workspaces, integrations, advanced, tools.
+   */
+  settingsSection: string;
   /** El asistente de primera vez se completó. */
   onboardingDone: boolean;
   /** El usuario saltó el asistente; no se vuelve a abrir solo. */

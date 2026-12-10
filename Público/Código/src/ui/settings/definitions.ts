@@ -6,12 +6,7 @@ import { scopedKeySettingsHint } from "../../core/security/keys/scoped-key";
 import { encryptionBackend } from "../../core/security/keys/secure";
 import { validateBaseUrl } from "../../core/composio/settings/settings";
 import type { ComposioSettingTab } from "./tab";
-import {
-  decorateSettingIcons,
-  groupCollapseButton,
-  groupCollapseClass,
-  syncGroupCollapsedClasses,
-} from "./appearance";
+import { decorateSettingIcons } from "./appearance";
 import { formatBytes, keyDesc, storeHintText } from "./helpers";
 import {
   RECOMMENDED_PLUGINS,
@@ -24,11 +19,18 @@ import { removeEditingToolbarMenu, syncEditingToolbar } from "../../integrations
 import { ICONIC_PLUGIN_ID, syncProjectVaultIcons } from "../../integrations/iconic";
 import { RecommendedPluginsModal } from "../recommended-plugins";
 import { promptAssistedInstall } from "../assisted-install";
+import { normalizeSettingsSection, type SettingsSectionId } from "./sections";
 
 function integrationStatus(state: PluginState): string {
   if (state === "enabled") return t("integrations.statusEnabled");
   if (state === "disabled") return t("integrations.statusDisabled");
   return t("integrations.statusMissing");
+}
+
+function rememberSection(tab: ComposioSettingTab, section: SettingsSectionId): void {
+  if (tab.plugin.settings.settingsSection === section) return;
+  tab.plugin.settings.settingsSection = section;
+  void tab.plugin.saveSettings();
 }
 
 export function getSettingDefinitions(this: ComposioSettingTab): SettingDefinitionItem[] {
@@ -51,117 +53,219 @@ export function getSettingDefinitions(this: ComposioSettingTab): SettingDefiniti
       ? t("settings.baseUrlForeign", { host: urlCheck.host })
       : t("settings.baseUrlInvalid", { reason: urlCheck.motivo });
 
+  // Persistencia suave: si data.json trae una sección vieja, normalizar.
+  settings.settingsSection = normalizeSettingsSection(settings.settingsSection);
+
   const definitions: SettingDefinitionItem[] = [
     {
-      type: "group",
+      type: "page",
       id: "status",
-      heading: t("settings.groupStatus"),
-      cls: groupCollapseClass(this, "status"),
-      extraButtons: [groupCollapseButton(this, "status")],
+      name: t("settings.section.status"),
+      desc: t("settings.section.statusDesc"),
       items: [
         {
           id: "status-summary",
           name: t("settings.statusSummary"),
           aliases: t("settings.statusAliases").split(",").map((alias) => alias.trim()),
           desc: t("settings.statusSummaryDesc"),
-          render: (setting) => this.renderStatusCard(setting),
+          render: (setting) => {
+            rememberSection(this, "status");
+            this.renderStatusCard(setting);
+          },
         },
       ],
     },
     {
-      type: "group",
+      type: "page",
       id: "connection",
-      heading: t("settings.groupConnection"),
-      cls: groupCollapseClass(this, "connection"),
-      extraButtons: [groupCollapseButton(this, "connection")],
+      name: t("settings.section.connection"),
+      desc: t("settings.section.connectionDesc"),
       items: [
         {
-          id: "project-key",
-          name: t("settings.projectKeyName"),
-          desc: keyDesc(
-            hasProjectKey
-              ? t("settings.keyDescSaved", { hint: scopedKeySettingsHint() })
-              : t("settings.keyDescRequired", { hint: scopedKeySettingsHint() }),
-            projectFeedback,
-          ),
-          render: (setting) => this.renderKeyRow(setting, hasProjectKey),
+          type: "group",
+          id: "credentials",
+          heading: t("settings.groupCredentials"),
+          items: [
+            {
+              id: "project-key",
+              name: t("settings.projectKeyName"),
+              desc: keyDesc(
+                hasProjectKey
+                  ? t("settings.keyDescSaved", { hint: scopedKeySettingsHint() })
+                  : t("settings.keyDescRequired", { hint: scopedKeySettingsHint() }),
+                projectFeedback,
+              ),
+              render: (setting) => {
+                rememberSection(this, "connection");
+                this.renderKeyRow(setting, hasProjectKey);
+              },
+            },
+            {
+              id: "user-id",
+              name: t("settings.userIdName"),
+              desc: t("settings.userIdDesc", { userId: settings.userId }),
+              render: (setting) => this.renderUserRow(setting),
+            },
+            {
+              id: "store",
+              name: t("settings.storeName"),
+              desc: storeHint,
+            },
+          ],
         },
         {
-          id: "user-id",
-          name: t("settings.userIdName"),
-          desc: t("settings.userIdDesc", { userId: settings.userId }),
-          render: (setting) => this.renderUserRow(setting),
-        },
-        {
-          id: "store",
-          name: t("settings.storeName"),
-          desc: storeHint,
+          type: "group",
+          id: "accounts",
+          heading: t("settings.groupAccountsHeading"),
+          items: [
+            {
+              id: "accounts-list",
+              name: t("settings.accountsName"),
+              desc: t("settings.accountsDesc", { userId: settings.userId }),
+              render: (setting) => this.renderAccountsSection(setting),
+            },
+            {
+              id: "disconnect-all",
+              name: t("settings.disconnectAllName"),
+              desc: t("settings.disconnectAllDesc"),
+              render: (setting) => this.renderDisconnectAllRow(setting),
+            },
+          ],
         },
       ],
     },
     {
-      type: "group",
-      id: "accounts",
-      heading: t("settings.groupAccounts"),
-      cls: groupCollapseClass(this, "accounts"),
-      extraButtons: [groupCollapseButton(this, "accounts")],
+      type: "page",
+      id: "catalog",
+      name: t("settings.section.catalog"),
+      desc: t("settings.section.catalogDesc"),
       items: [
         {
-          id: "accounts-list",
-          name: t("settings.accountsName"),
-          desc: t("settings.accountsDesc", { userId: settings.userId }),
-          render: (setting) => this.renderAccountsSection(setting),
+          type: "group",
+          id: "catalog-policy",
+          heading: t("settings.groupCatalogPolicy"),
+          items: [
+            {
+              id: "toolkits",
+              name: t("settings.toolkitsName"),
+              desc: t("settings.toolkitsDesc"),
+              control: { type: "text", key: "toolkits", placeholder: "gmail, github, slack" },
+            },
+            {
+              id: "write",
+              name: t("settings.writeName"),
+              desc: t("settings.writeDesc"),
+              control: { type: "toggle", key: "allowWriteActions" },
+            },
+            {
+              id: "confirm-false",
+              name: t("settings.confirmFalseName"),
+              desc: t("settings.confirmFalseDesc"),
+              control: { type: "toggle", key: "permitirConfirmFalse" },
+            },
+            {
+              id: "tools",
+              name: t("settings.toolsName"),
+              desc: toolsText,
+              render: (setting) => {
+                rememberSection(this, "catalog");
+                setting.addButton((button) =>
+                  button
+                    .setButtonText(t("common.refresh"))
+                    .setDisabled(!hasProjectKey)
+                    .onClick(async () => {
+                      button.setDisabled(true);
+                      try {
+                        await this.plugin.refreshTools(true);
+                        this.update();
+                      } catch (error) {
+                        new Notice(t("common.composioNotice", { message: errorMessage(error) }));
+                        button.setDisabled(false);
+                      }
+                    }),
+                );
+              },
+            },
+            {
+              id: "session",
+              name: t("settings.sessionName"),
+              desc: sessionText,
+              render: (setting) => {
+                setting.addButton((button) =>
+                  button.setButtonText(t("settings.deleteSession")).onClick(async () => {
+                    this.plugin.settings.sessionId = "";
+                    await this.plugin.saveSettings();
+                    new Notice(t("settings.sessionCleared"));
+                    this.update();
+                  }),
+                );
+              },
+            },
+          ],
         },
         {
-          id: "disconnect-all",
-          name: t("settings.disconnectAllName"),
-          desc: t("settings.disconnectAllDesc"),
-          render: (setting) => this.renderDisconnectAllRow(setting),
+          type: "group",
+          id: "catalog-cache",
+          heading: t("settings.groupCatalogCache"),
+          items: [
+            {
+              id: "ttl",
+              name: t("settings.ttlName"),
+              desc: t("settings.ttlDesc"),
+              control: { type: "number", key: "blockCacheTtl", min: 0, step: 1 },
+            },
+            {
+              id: "block-cache",
+              name: t("settings.blockCacheName"),
+              desc: t("settings.blockCacheDesc"),
+              render: (setting) => {
+                setting.addButton((button) =>
+                  button.setButtonText(t("settings.clearCache")).onClick(() => {
+                    this.plugin.clearBlockCache();
+                    new Notice(t("settings.blockCacheCleared"));
+                  }),
+                );
+              },
+            },
+            {
+              id: "catalog-cache",
+              name: t("settings.catalogCacheName"),
+              desc: t("settings.catalogCacheDesc"),
+              render: (setting) => {
+                const refreshDesc = async (): Promise<void> => {
+                  const info = await this.plugin.getCacheInfo();
+                  const total = info.toolkitsBytes + info.toolsBytes;
+                  const text = total
+                    ? t("settings.diskCopy", {
+                        total: formatBytes(total),
+                        apps: formatBytes(info.toolkitsBytes),
+                        tools: formatBytes(info.toolsBytes),
+                      })
+                    : t("settings.noDiskCopy");
+                  if (setting.descEl.isConnected) setting.descEl.setText(text);
+                };
+                void refreshDesc();
+                setting.addButton((button) =>
+                  button.setButtonText(t("settings.emptyCache")).onClick(async () => {
+                    button.setDisabled(true);
+                    await this.plugin.clearCaches();
+                    new Notice(t("settings.catalogCacheCleared"));
+                    await refreshDesc();
+                    button.setDisabled(false);
+                  }),
+                );
+              },
+            },
+          ],
         },
       ],
     },
     {
-      type: "group",
-      id: "workspaces",
-      heading: t("settings.groupWorkspaces"),
-      cls: groupCollapseClass(this, "workspaces"),
-      extraButtons: [groupCollapseButton(this, "workspaces")],
+      type: "page",
+      id: "security",
+      name: t("settings.section.security"),
+      desc: t("settings.section.securityDesc"),
       items: [
-        {
-          id: "workspaces",
-          name: t("settings.workspacesName"),
-          desc: hasProjectKey
-            ? t("settings.workspacesDesc")
-            : t("settings.workspacesNeedsKey"),
-          control: { type: "toggle", key: "workspacesEnabled" },
-        },
-      ],
-    },
-    {
-      type: "group",
-      id: "view",
-      heading: t("settings.groupView"),
-      cls: groupCollapseClass(this, "view"),
-      extraButtons: [groupCollapseButton(this, "view")],
-      items: [
-        {
-          id: "inspector-open",
-          name: t("settings.inspectorOnOpenName"),
-          desc: t("settings.inspectorOnOpenDesc"),
-          control: { type: "toggle", key: "inspectorOnOpen" },
-        },
-        {
-          id: "toolkits",
-          name: t("settings.toolkitsName"),
-          desc: t("settings.toolkitsDesc"),
-          control: { type: "text", key: "toolkits", placeholder: "gmail, github, slack" },
-        },
-        {
-          id: "write",
-          name: t("settings.writeName"),
-          desc: t("settings.writeDesc"),
-          control: { type: "toggle", key: "allowWriteActions" },
-        },
         {
           id: "safe-mode",
           name: t("settings.safeModeName"),
@@ -179,12 +283,6 @@ export function getSettingDefinitions(this: ComposioSettingTab): SettingDefiniti
           },
         },
         {
-          id: "confirm-false",
-          name: t("settings.confirmFalseName"),
-          desc: t("settings.confirmFalseDesc"),
-          control: { type: "toggle", key: "permitirConfirmFalse" },
-        },
-        {
           id: "image-domains",
           name: t("settings.imageDomainsName"),
           desc: t("settings.imageDomainsDesc"),
@@ -194,62 +292,35 @@ export function getSettingDefinitions(this: ComposioSettingTab): SettingDefiniti
             placeholder: "github.com, avatars.githubusercontent.com",
           },
         },
+      ],
+    },
+    {
+      type: "page",
+      id: "workspaces",
+      name: t("settings.section.workspaces"),
+      desc: t("settings.section.workspacesDesc"),
+      items: [
         {
-          id: "ttl",
-          name: t("settings.ttlName"),
-          desc: t("settings.ttlDesc"),
-          control: { type: "number", key: "blockCacheTtl", min: 0, step: 1 },
+          id: "workspaces",
+          name: t("settings.workspacesName"),
+          desc: hasProjectKey
+            ? t("settings.workspacesDesc")
+            : t("settings.workspacesNeedsKey"),
+          control: { type: "toggle", key: "workspacesEnabled" },
         },
         {
-          id: "block-cache",
-          name: t("settings.blockCacheName"),
-          desc: t("settings.blockCacheDesc"),
-          render: (setting) => {
-            setting.addButton((button) =>
-              button.setButtonText(t("settings.clearCache")).onClick(() => {
-                this.plugin.clearBlockCache();
-                new Notice(t("settings.blockCacheCleared"));
-              }),
-            );
-          },
-        },
-        {
-          id: "catalog-cache",
-          name: t("settings.catalogCacheName"),
-          desc: t("settings.catalogCacheDesc"),
-          render: (setting) => {
-            const refreshDesc = async (): Promise<void> => {
-              const info = await this.plugin.getCacheInfo();
-              const total = info.toolkitsBytes + info.toolsBytes;
-              const text = total
-                ? t("settings.diskCopy", {
-                    total: formatBytes(total),
-                    apps: formatBytes(info.toolkitsBytes),
-                    tools: formatBytes(info.toolsBytes),
-                  })
-                : t("settings.noDiskCopy");
-              if (setting.descEl.isConnected) setting.descEl.setText(text);
-            };
-            void refreshDesc();
-            setting.addButton((button) =>
-              button.setButtonText(t("settings.emptyCache")).onClick(async () => {
-                button.setDisabled(true);
-                await this.plugin.clearCaches();
-                new Notice(t("settings.catalogCacheCleared"));
-                await refreshDesc();
-                button.setDisabled(false);
-              }),
-            );
-          },
+          id: "inspector-open",
+          name: t("settings.inspectorOnOpenName"),
+          desc: t("settings.inspectorOnOpenDesc"),
+          control: { type: "toggle", key: "inspectorOnOpen" },
         },
       ],
     },
     {
-      type: "group",
+      type: "page",
       id: "integrations",
-      heading: t("integrations.group"),
-      cls: groupCollapseClass(this, "integrations"),
-      extraButtons: [groupCollapseButton(this, "integrations")],
+      name: t("settings.section.integrations"),
+      desc: t("settings.section.integrationsDesc"),
       items: [
         {
           id: "integrations-assisted",
@@ -264,6 +335,7 @@ export function getSettingDefinitions(this: ComposioSettingTab): SettingDefiniti
             name: t(recommended.nameKey),
             desc: `${t(recommended.descKey)} · ${integrationStatus(state)}${recommended.required ? ` · ${t("integrations.dependency")}` : ""}`,
             render: (setting: Setting) => {
+              rememberSection(this, "integrations");
               if (state === "enabled") {
                 setting.addToggle((toggle) =>
                   toggle
@@ -317,11 +389,10 @@ export function getSettingDefinitions(this: ComposioSettingTab): SettingDefiniti
       ],
     },
     {
-      type: "group",
+      type: "page",
       id: "advanced",
-      heading: t("settings.groupAdvanced"),
-      cls: groupCollapseClass(this, "advanced"),
-      extraButtons: [groupCollapseButton(this, "advanced")],
+      name: t("settings.section.advanced"),
+      desc: t("settings.section.advancedDesc"),
       items: [
         {
           id: "base-url",
@@ -337,50 +408,28 @@ export function getSettingDefinitions(this: ComposioSettingTab): SettingDefiniti
             },
           },
         },
+      ],
+    },
+    {
+      type: "page",
+      id: "tools",
+      name: t("settings.section.tools"),
+      desc: t("settings.section.toolsDesc"),
+      items: [
         {
-          id: "session",
-          name: t("settings.sessionName"),
-          desc: sessionText,
+          id: "tools-placeholder",
+          name: t("settings.toolsPlaceholderName"),
+          desc: t("settings.toolsPlaceholderDesc"),
           render: (setting) => {
-            setting.addButton((button) =>
-              button.setButtonText(t("settings.deleteSession")).onClick(async () => {
-                this.plugin.settings.sessionId = "";
-                await this.plugin.saveSettings();
-                new Notice(t("settings.sessionCleared"));
-                this.update();
-              }),
-            );
-          },
-        },
-        {
-          id: "tools",
-          name: t("settings.toolsName"),
-          desc: toolsText,
-          render: (setting) => {
-            setting.addButton((button) =>
-              button
-                .setButtonText(t("common.refresh"))
-                .setDisabled(!hasProjectKey)
-                .onClick(async () => {
-                  button.setDisabled(true);
-                  try {
-                    await this.plugin.refreshTools(true);
-                    this.update();
-                  } catch (error) {
-                    new Notice(t("common.composioNotice", { message: errorMessage(error) }));
-                    button.setDisabled(false);
-                  }
-                }),
-            );
+            rememberSection(this, "tools");
+            setting.settingEl.addClass("composio-settings-placeholder");
           },
         },
       ],
     },
   ];
 
-  // El primer pintado de Ajustes no siempre pasa por update(); sync tras render.
   void Promise.resolve().then(() => {
-    syncGroupCollapsedClasses(this);
     decorateSettingIcons(this);
   });
   return definitions;
