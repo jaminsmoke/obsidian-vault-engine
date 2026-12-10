@@ -25,23 +25,23 @@ La documentación de uso y seguridad vive en [`docs/`](docs/README.md). La bóve
 
 Panel lateral: tools agrupadas por app y por función (lectura/escritura), navegación lista → detalle y aviso cuando una app no está conectada.
 
-![Panel de Composio](docs/images/panel.png)
+![Panel de Composio](docs/images/panel/panel.png)
 
 Herramientas de un grupo funcional dentro de Lectura, con su contador y el detalle de cada tool.
 
-![Grupos funcionales de herramientas](docs/images/panel-grupos.png)
+![Grupos funcionales de herramientas](docs/images/panel/panel-grupos.png)
 
 Conexiones: todas las apps del proyecto, con las conectadas primero, búsqueda y Connect Link en cada una.
 
-![Conexiones de Composio](docs/images/conexiones.png)
+![Conexiones de Composio](docs/images/panel/conexiones.png)
 
 Ajustes: estado de la conexión, claves cifradas y controles de comportamiento.
 
-![Ajustes de Composio](docs/images/ajustes.png)
+![Ajustes de Composio](docs/images/getting-started/ajustes.png)
 
 Bloque `fields` en una nota: varios datos de una sola llamada.
 
-![Bloque de nota](docs/images/bloque.png)
+![Bloque de nota](docs/images/blocks/bloque.png)
 
 ## Qué hace
 
@@ -74,7 +74,7 @@ args:
 ```
 ````
 
-Tipos disponibles: `value`, `fields`, `list`, `table`, `chart`, `timeline`, `form`, `button` y `actions`, más la variante en línea `composio:`. Consulta [`docs/blocks.md`](docs/blocks.md) para campos, formatos, variables y caché. Todos comparten caché por `tool + args`, TTL, refresco al abrir o por intervalo, variables (`{{title}}`, `{{content}}`, `{{selection}}`…), confirmación antes de escribir y el permiso global de escritura.
+Tipos disponibles: `value`, `fields`, `list`, `table`, `chart`, `timeline`, `form`, `button` y `actions`, más la variante en línea `composio:`. Consulta [`docs/blocks/blocks.md`](docs/blocks/blocks.md) para campos, formatos, variables y caché. Todos comparten caché por `tool + args`, TTL, refresco al abrir o por intervalo, variables (`{{title}}`, `{{content}}`, `{{selection}}`…), confirmación antes de escribir y el permiso global de escritura.
 
 ## Configuración
 

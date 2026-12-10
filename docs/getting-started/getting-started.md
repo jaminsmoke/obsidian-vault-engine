@@ -1,12 +1,12 @@
 # Primeros pasos
 
-Esta página deja el plugin listo para usar: instalar, conectar con Composio y ejecutar tu primer bloque en una nota. El resto del manual sigue a partir de aquí: [Panel y uso](usage.md), [Bloques](blocks.md) y [Workflows](workflows.md).
+Esta página deja el plugin listo para usar: instalar, conectar con Composio y ejecutar tu primer bloque en una nota. El resto del manual sigue a partir de aquí: [Panel y uso](../panel/usage.md), [Bloques](../blocks/blocks.md) y [Workflows](../workspaces/workflows.md).
 
 ## Antes de empezar
 
 - Obsidian **1.15.1** o superior, en escritorio.
 - Una cuenta de [Composio](https://composio.dev) con al menos una app conectada (por ejemplo, GitHub) y su **Project API key**.
-- La clave se guarda en el **SecretStorage** de Obsidian, nunca en claro en `data.json`. Para el detalle de cifrado, permisos y rotación, ver [Seguridad](security.md).
+- La clave se guarda en el **SecretStorage** de Obsidian, nunca en claro en `data.json`. Para el detalle de cifrado, permisos y rotación, ver [Seguridad](../security.md).
 
 ## 1. Instalar el plugin
 
@@ -32,11 +32,11 @@ Automáticamente, en Ajustes → Composio Tools:
 2. Opcional: limita los toolkits con una lista separada por comas (`gmail, github, slack`).
 3. Pulsa **Probar conexión**.
 
-> Recomendado: crea una **clave acotada (scoped)** con solo los permisos que usa el plugin, en vez de una clave con acceso total. Los cuatro permisos están listados en [Seguridad](security.md#clave-acotada-recomendada).
+> Recomendado: crea una **clave acotada (scoped)** con solo los permisos que usa el plugin, en vez de una clave con acceso total. Los cuatro permisos están listados en [Seguridad](../security.md#clave-acotada-recomendada).
 
 Al guardar, el plugin prueba la clave contra Composio y muestra el resultado bajo el campo. Si Composio la rechaza (401 o 403) se conserva la clave anterior; un fallo de red no descarta la nueva. La tarjeta de estado incluye un **semáforo de seguridad** (almacén, alcance, escritura, toolkits, URL base).
 
-![Ajustes de Composio](images/ajustes.png)
+![Ajustes de Composio](../images/getting-started/ajustes.png)
 
 ## 3. Elegir un User ID
 
@@ -55,9 +55,9 @@ Con la clave guardada, en la vista derecha **Conexiones** (o con el comando *Con
 3. Autoriza en Composio y espera a que la cuenta quede **ACTIVE**; el plugin espera hasta entonces.
 4. Una app puede tener varias cuentas: usa **Añadir cuenta** para sumar otra y elige la cuenta al ejecutar una tool.
 
-El detalle de subpestañas, búsqueda y cuentas está en [Panel y uso](usage.md#conexiones-vista-lateral).
+El detalle de subpestañas, búsqueda y cuentas está en [Panel y uso](../panel/usage.md#conexiones-vista-lateral).
 
-![Conexiones de Composio](images/conexiones.png)
+![Conexiones de Composio](../images/panel/conexiones.png)
 
 ## 5. Tu primer bloque
 
@@ -79,12 +79,12 @@ args:
 ```
 ````
 
-Sustituye `owner` y `repo` por un repositorio de tu cuenta conectada. Los tipos disponibles son `value`, `fields`, `list`, `table`, `chart`, `timeline`, `button`, `actions` y `form`, más la variante en línea `composio:` dentro de una frase. Cada tipo, sus campos, las variables (`{{title}}`, `{{content}}`, `{{selection}}`…) y la caché están en [Bloques](blocks.md); también puedes insertarlo desde el submenú **Composio** de Editing Toolbar o con el comando *Insertar marco Composio*.
+Sustituye `owner` y `repo` por un repositorio de tu cuenta conectada. Los tipos disponibles son `value`, `fields`, `list`, `table`, `chart`, `timeline`, `button`, `actions` y `form`, más la variante en línea `composio:` dentro de una frase. Cada tipo, sus campos, las variables (`{{title}}`, `{{content}}`, `{{selection}}`…) y la caché están en [Bloques](../blocks/blocks.md); también puedes insertarlo desde el submenú **Composio** de Editing Toolbar o con el comando *Insertar marco Composio*.
 
-![Bloque en una nota](images/bloque.png)
+![Bloque en una nota](../images/blocks/bloque.png)
 
 ## Siguiente paso
 
-- [Panel y uso](usage.md): abrir el panel, herramientas y conexiones, ejecutar e insertar.
-- [Workflows](workflows.md): automatizar con workspaces, workflows y work pages.
-- [Seguridad](security.md): clave acotada, modo seguro y acciones de escritura.
+- [Panel y uso](../panel/usage.md): abrir el panel, herramientas y conexiones, ejecutar e insertar.
+- [Workflows](../workspaces/workflows.md): automatizar con workspaces, workflows y work pages.
+- [Seguridad](../security.md): clave acotada, modo seguro y acciones de escritura.

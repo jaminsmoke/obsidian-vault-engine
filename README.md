@@ -25,23 +25,23 @@ Detailed usage and security notes live in [`docs/`](docs/README.md). The develop
 
 Side panel: tools grouped by app and by function (read/write), with list → detail navigation and a warning when an app is not connected.
 
-![Composio panel](docs/images/panel.png)
+![Composio panel](docs/images/panel/panel.png)
 
 Tools inside a functional group under Read, with its count and every tool's detail.
 
-![Functional tool groups](docs/images/panel-grupos.png)
+![Functional tool groups](docs/images/panel/panel-grupos.png)
 
 Connections: every app in the project, connected ones first, with search and a Connect Link for each.
 
-![Composio connections](docs/images/conexiones.png)
+![Composio connections](docs/images/panel/conexiones.png)
 
 Settings: connection status, encrypted keys and behaviour controls.
 
-![Composio settings](docs/images/ajustes.png)
+![Composio settings](docs/images/getting-started/ajustes.png)
 
 `fields` block in a note: several values from a single call.
 
-![Note block](docs/images/bloque.png)
+![Note block](docs/images/blocks/bloque.png)
 
 ## What it does
 
@@ -74,7 +74,7 @@ args:
 ```
 ````
 
-Available types: `value`, `fields`, `list`, `table`, `chart`, `timeline`, `form`, `button` and `actions`, plus the inline `composio:` variant. See [`docs/blocks.md`](docs/blocks.md) for fields, formats, variables and cache. All of them share a cache keyed by `tool + args`, TTL, refresh on open or on an interval, variables (`{{title}}`, `{{content}}`, `{{selection}}`…), confirmation before writing and the global write permission.
+Available types: `value`, `fields`, `list`, `table`, `chart`, `timeline`, `form`, `button` and `actions`, plus the inline `composio:` variant. See [`docs/blocks/blocks.md`](docs/blocks/blocks.md) for fields, formats, variables and cache. All of them share a cache keyed by `tool + args`, TTL, refresh on open or on an interval, variables (`{{title}}`, `{{content}}`, `{{selection}}`…), confirmation before writing and the global write permission.
 
 ## Configuration
 

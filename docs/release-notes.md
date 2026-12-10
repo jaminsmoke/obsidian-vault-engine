@@ -1291,9 +1291,9 @@ Todos comparten caché por `tool + args`, TTL, refresco manual o por intervalo, 
 
 ### Capturas
 
-![Panel de Composio](images/panel.png)
+![Panel de Composio](images/panel/panel.png)
 
-![Bloque de nota](images/bloque.png)
+![Bloque de nota](images/blocks/bloque.png)
 
 ### Instalación
 

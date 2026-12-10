@@ -72,7 +72,7 @@ El nodo `dataview` usa el plugin **Dataview** para leer la bóveda: `query` es u
 
 El inspector del nodo deja editar `query`, `limit` y `origin` y guarda el cambio en la tarjeta, con la misma validación que usa el motor al leer el Canvas. El botón **Probar consulta** ejecuta la DQL actual con los valores predeterminados del nodo de evento y muestra una vista previa sin lanzar el workflow.
 
-Ejemplo real: [Cobertura de herramientas](../ComposioPluginVault/Workspaces/Dataview/Cobertura%20de%20herramientas/Cobertura%20de%20herramientas.workpage) agrupa las fichas del catálogo por toolkit con `GROUP BY` y muestra el resultado en una work page. Las salidas con varias filas de registros se pintan como tabla; los arrays de escalares, como lista.
+Ejemplo real: [Cobertura de herramientas](../../ComposioPluginVault/Workspaces/Dataview/Cobertura%20de%20herramientas/Cobertura%20de%20herramientas.workpage) agrupa las fichas del catálogo por toolkit con `GROUP BY` y muestra el resultado en una work page. Las salidas con varias filas de registros se pintan como tabla; los arrays de escalares, como lista.
 
 El nodo `templater` crea una nota desde una plantilla del vault. Usa `template` (ruta), `folder` y `name` opcionales, y `open` (false por defecto). Si la entrada es una lista, crea una nota por elemento y devuelve las rutas; si es un objeto, crea una. En el contenido y el nombre se sustituyen `{{item.campo}}`, `{{input.nombre}}` y `{{data}}` (JSON); después Templater procesa su propio `<% ... %>`. Los valores sustituidos neutralizan `<%` para que la respuesta de una tool no se ejecute como plantilla. Requiere Templater habilitado y su opt-in en Ajustes → Integraciones; solo crea notas, no añade ni sobrescribe.
 
@@ -85,7 +85,7 @@ name: "{{item.titulo}}"
 open: false
 ```
 
-Ejemplo real: [Acta de reunión](../ComposioPluginVault/Workspaces/Templater/Acta%20de%20reuni%C3%B3n/Acta%20de%20reuni%C3%B3n.workpage) crea un acta desde su `Plantilla.md` y muestra la ruta creada.
+Ejemplo real: [Acta de reunión](../../ComposioPluginVault/Workspaces/Templater/Acta%20de%20reuni%C3%B3n/Acta%20de%20reuni%C3%B3n.workpage) crea un acta desde su `Plantilla.md` y muestra la ruta creada.
 
 El nodo `if` admite `eq`, `neq`, `gt`, `gte`, `lt`, `lte`, `exists` y `older-than-days`. En este último, `value` es un número de días y `path` apunta a una fecha.
 
@@ -101,7 +101,7 @@ En un nodo `if`, el panel deja editar `path`, `op` y `value` y guardar el cambio
 
 ## Workspaces y paneles
 
-Los paquetes viven bajo `Workspaces/`: cada **workspace** es una carpeta con `workspace.json` (plano o dentro de una *family*). En Ajustes, *Usar Workspaces* (con Project API key) activa la raíz; al desactivar se deja la carpeta intacta y deja de usarse. En el explorador verás las etiquetas `workspaces` / `family` / `workspace` y un «+» en la raíz (family o workspace), en cada family y en cada workspace (chooser: workflow o work page mínima; sin Base automática). El mínimo de un paquete es el manifiesto más un `.workflow`. Ejemplo canónico: [Repositories List](../ComposioPluginVault/Workspaces/GitHub/Repositories%20List/Flujo.workflow) (lista repos de GitHub y los muestra en su work page). Ahí pueden ir también work page y una Base `.base` nativa cuando haga falta persistir resultados.
+Los paquetes viven bajo `Workspaces/`: cada **workspace** es una carpeta con `workspace.json` (plano o dentro de una *family*). En Ajustes, *Usar Workspaces* (con Project API key) activa la raíz; al desactivar se deja la carpeta intacta y deja de usarse. En el explorador verás las etiquetas `workspaces` / `family` / `workspace` y un «+» en la raíz (family o workspace), en cada family y en cada workspace (chooser: workflow o work page mínima; sin Base automática). El mínimo de un paquete es el manifiesto más un `.workflow`. Ejemplo canónico: [Repositories List](../../ComposioPluginVault/Workspaces/GitHub/Repositories%20List/Flujo.workflow) (lista repos de GitHub y los muestra en su work page). Ahí pueden ir también work page y una Base `.base` nativa cuando haga falta persistir resultados.
 
 La **work page** pide datos por **salida nombrada** del workflow (nodo `return`, p. ej. `repositorios`). El nodo `print` solo sirve para inspeccionar en el workflow; no es el puente hacia la página. Declara un identificador estable con `workflow` en el nodo de evento. En `workflows` puedes indicar `event` para elegir el evento; si el evento es `page-open`, la página lo ejecuta al abrirse. El plugin genera las filas técnicas en `_datos/` y las excluye de Git en esta bóveda. Sin `workspace.json`, el plugin no trata la carpeta como workspace. Comandos: **Crear workspace…**, **Crear family de workspace…**, **Crear workflow…** / **Crear work page en el workspace activo…**.
 
@@ -111,4 +111,4 @@ Los paneles viven en `Paneles/`. Un bloque `type: view` usa el identificador `wo
 
 Esta primera versión admite una entrada por nodo, varias salidas y hasta 50 consultas por ejecución, contando las de los workflows llamados. Una llamada encadena hasta 3 workflows y las llamadas circulares se rechazan antes de la primera consulta, con el camino completo en el mensaje («Llamada circular: a → b → a»). Usa `for` para recorrer datos y conserva el grafo sin ciclos.
 
-[Abrir Repositories List](../ComposioPluginVault/Workspaces/GitHub/Repositories%20List/Repositories%20List.workpage) · [Abrir el workflow](../ComposioPluginVault/Workspaces/GitHub/Repositories%20List/Flujo.workflow)
+[Abrir Repositories List](../../ComposioPluginVault/Workspaces/GitHub/Repositories%20List/Repositories%20List.workpage) · [Abrir el workflow](../../ComposioPluginVault/Workspaces/GitHub/Repositories%20List/Flujo.workflow)

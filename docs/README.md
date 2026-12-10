@@ -6,10 +6,10 @@ Documentación pública de [Composio Tools for Obsidian](https://github.com/jami
 
 | # | Guía | Qué cubre |
 | --- | --- | --- |
-| 1 | [Primeros pasos](getting-started.md) | Instalar, guardar la clave del proyecto, elegir un User ID, conectar tu primera app y tu primer bloque en una nota. |
-| 2 | [Panel y uso](usage.md) | Abrir el panel, la vista de Conexiones, ejecutar e insertar herramientas, barra de documento e integraciones opcionales. |
-| 3 | [Bloques](blocks.md) | Los 9 tipos de bloque (`value`, `fields`, `list`, `table`, `chart`, `timeline`, `button`, `actions`, `form`) y la variante en línea `composio:`, con variables, refresco y caché. |
-| 4 | [Workflows](workflows.md) | Workspaces, workflows (`.workflow`), work pages y paneles: nodos, eventos, inspector y publicación en Bases. |
+| 1 | [Primeros pasos](getting-started/getting-started.md) | Instalar, guardar la clave del proyecto, elegir un User ID, conectar tu primera app y tu primer bloque en una nota. |
+| 2 | [Panel y uso](panel/usage.md) | Abrir el panel, la vista de Conexiones, ejecutar e insertar herramientas, barra de documento e integraciones opcionales. |
+| 3 | [Bloques](blocks/blocks.md) | Los 9 tipos de bloque (`value`, `fields`, `list`, `table`, `chart`, `timeline`, `button`, `actions`, `form`) y la variante en línea `composio:`, con variables, refresco y caché. |
+| 4 | [Workflows](workspaces/workflows.md) | Workspaces, workflows (`.workflow`), work pages y paneles: nodos, eventos, inspector y publicación en Bases. |
 | 5 | [Seguridad](security.md) | Almacenamiento de la clave (SecretStorage), clave acotada recomendada, superficie de red y modo seguro de bloques. |
 
 En español; la ficha principal del repositorio está en inglés: [`README.md`](../README.md) · [`README.es.md`](../README.es.md).
