@@ -102,7 +102,7 @@ cssclasses:
 > - [[Documentación/Desarrollo/Arquitectura/Arquitectura|Arquitectura]].
 > - [[Documentación/Desarrollo/Arquitectura/Workspaces/Workspaces|Workspaces]].
 > - [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Workflows|Workflows]].
-> - [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias de nodos|Familias de nodos]].
+> - [[Familias de nodos|Familias de nodos]].
 > - [[Documentación/Desarrollo/Arquitectura/Workspaces/Workpages/Workpages|Workpages]].
 > - [[Documentación/Desarrollo/Backlog/Fichas/Rediseñar las familias de nodos|P115]].
 > - [[Documentación/Desarrollo/Workflows en Canvas|Workflows en Canvas]] y [`docs/workflows.md`](https://github.com/jaminsmoke/obsidian-composio-tools/blob/main/docs/workflows.md).

@@ -17,5 +17,5 @@ tags:
 
 ## Familia e índice
 
-- Familia: [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias/Salida/Salida|Salida]].
-- Índice: [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias de nodos|Familias de nodos]].
+- Familia: [[Salida|Salida]].
+- Índice: [[Familias de nodos|Familias de nodos]].

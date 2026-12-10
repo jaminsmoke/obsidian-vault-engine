@@ -17,5 +17,5 @@ tags:
 
 ## Familia e índice
 
-- Familia: [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias/Variable/Variable|Variable]].
-- Índice: [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias de nodos|Familias de nodos]].
+- Familia: [[Variable|Variable]].
+- Índice: [[Familias de nodos|Familias de nodos]].

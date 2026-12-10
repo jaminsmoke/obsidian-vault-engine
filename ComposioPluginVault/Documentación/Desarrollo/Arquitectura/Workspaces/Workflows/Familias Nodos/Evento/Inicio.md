@@ -17,5 +17,5 @@ tags:
 
 ## Familia e índice
 
-- Familia: [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias/Evento/Evento|Evento]].
-- Índice: [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias de nodos|Familias de nodos]].
+- Familia: [[Evento|Evento]].
+- Índice: [[Familias de nodos|Familias de nodos]].

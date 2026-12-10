@@ -38,7 +38,7 @@ El mismo mapa dibujado: una *family* agrupa sin manifiesto, y solo la carpeta co
 | Nota | Qué fija |
 | --- | --- |
 | [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Workflows\|Workflows]] | Formato `.workflow`, editor, ejecución y puertos. |
-| [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias de nodos\|Familias de nodos]] | Cinco familias, diez tipos, destinos, colores, iconos y cabeceras. |
+| [[Familias de nodos\|Familias de nodos]] | Cinco familias, diez tipos, destinos, colores, iconos y cabeceras. |
 | [[Documentación/Desarrollo/Arquitectura/Workspaces/Workpages/Workpages\|Workpages]] | Formato `.workpage`, secciones, banner y ejecución de workflows. |
 
 ## Qué es un workspace
@@ -135,6 +135,6 @@ Las tres piezas enlazadas: el manifiesto declara el workflow, el grafo publica l
 
 - [[Documentación/Desarrollo/Arquitectura/Arquitectura|Arquitectura]].
 - [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Workflows|Workflows]].
-- [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias de nodos|Familias de nodos]].
+- [[Familias de nodos|Familias de nodos]].
 - [[Documentación/Desarrollo/Arquitectura/Workspaces/Workpages/Workpages|Workpages]].
 - [[Documentación/Desarrollo/Backlog/Fichas/Documentar la arquitectura de workspaces y workflows|P119]].

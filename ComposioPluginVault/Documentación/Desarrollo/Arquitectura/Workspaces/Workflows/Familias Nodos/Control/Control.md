@@ -17,9 +17,9 @@ tags:
 
 ## Tipos
 
-- [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias/Control/Condición|Condición]] (`if`).
-- [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias/Control/Para cada elemento|Recorrer lista]] (`for`).
+- [[Condición|Condición]] (`if`).
+- [[Para cada elemento|Recorrer lista]] (`for`).
 
 ## Índice
 
-- [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias de nodos|Familias de nodos]] — la regla de las cinco familias, cabeceras y cómo se añade un tipo.
+- [[Familias de nodos|Familias de nodos]] — la regla de las cinco familias, cabeceras y cómo se añade un tipo.

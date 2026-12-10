@@ -17,8 +17,8 @@ tags:
 
 ## Tipos
 
-- [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias/Variable/Asignar variable|Asignar variable]] (`set`).
+- [[Asignar variable|Asignar variable]] (`set`).
 
 ## Índice
 
-- [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias de nodos|Familias de nodos]] — la regla de las cinco familias, cabeceras y cómo se añade un tipo.
+- [[Familias de nodos|Familias de nodos]] — la regla de las cinco familias, cabeceras y cómo se añade un tipo.

@@ -46,7 +46,7 @@ tags:
 - **Posición**: `x`, `y`, `width` y `height` son del Canvas. Cambiar de destino conserva la posición.
 
 > [!note] Esquema
-> Las imágenes de esta nota son esquemas con los textos, iconos y colores del diseño, como las de [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias de nodos|Familias de nodos]]. No son capturas de Obsidian; las capturas reales quedan para [[Documentación/Desarrollo/Backlog/Fichas/Documentar la arquitectura de workspaces y workflows|P119]].
+> Las imágenes de esta nota son esquemas con los textos, iconos y colores del diseño, como las de [[Familias de nodos|Familias de nodos]]. No son capturas de Obsidian; las capturas reales quedan para [[Documentación/Desarrollo/Backlog/Fichas/Documentar la arquitectura de workspaces y workflows|P119]].
 
 ![[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Imagenes/Flujo completo.svg]]
 
@@ -62,14 +62,14 @@ tool: GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER
 args: {}
 ```
 
-- `type` elige el nodo y su familia. Ver [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias de nodos|Familias de nodos]].
+- `type` elige el nodo y su familia. Ver [[Nodo base|Nodo base]] y [[Familias de nodos|Familias de nodos]].
 - `id` identifica la tarjeta y sus conexiones. No cambia al cambiar de destino.
 - `label` es el título visible. Si falta, se usa el título del tipo.
 - Los campos propios dependen del tipo: `tool`, `workflow`, `query`, `template`, `op`, etc.
 
 ![[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Imagenes/Tarjeta.svg]]
 
-La misma tarjeta vista por dentro y por fuera: el bloque `composio-workflow` es la fuente, y la cabecera HTML (`Llamada · Herramienta` + etiqueta) se construye desde él. Ver la cabecera detallada en [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias de nodos|Familias de nodos]].
+La misma tarjeta vista por dentro y por fuera: el bloque `composio-workflow` es la fuente, y la cabecera HTML (`Llamada · Herramienta` + etiqueta) se construye desde él. Ver la cabecera detallada en [[Familias de nodos|Familias de nodos]].
 
 ## Editor
 
@@ -134,6 +134,7 @@ Una condición (`if`) es el caso con más puertos: una entrada de ejecución y d
 ## Enlaces
 
 - [[Documentación/Desarrollo/Arquitectura/Workspaces/Workspaces|Workspaces]].
-- [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias de nodos|Familias de nodos]].
+- [[Nodo base|Nodo base]].
+- [[Familias de nodos|Familias de nodos]].
 - [[Documentación/Desarrollo/Arquitectura/Workspaces/Workpages/Workpages|Workpages]].
 - [[Documentación/Desarrollo/Workflows en Canvas|Workflows en Canvas]].

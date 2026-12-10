@@ -93,7 +93,7 @@ El modelo de paquetes del vault tiene su propia carpeta. Los workflows y las wor
 
 - [[Documentación/Desarrollo/Arquitectura/Workspaces/Workspaces|Workspaces]] — paquete, manifiesto, family, ciclo de vida y ejemplo.
 - [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Workflows|Workflows]] — formato, editor y ejecución.
-- [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias de nodos|Familias de nodos]] — cinco familias, destinos, colores y cabeceras.
+- [[Familias de nodos|Familias de nodos]] — cinco familias, destinos, colores y cabeceras.
 - [[Documentación/Desarrollo/Arquitectura/Workspaces/Workpages/Workpages|Workpages]] — formato, secciones, banner y ejecución.
 
 ## Decisiones relacionadas

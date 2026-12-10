@@ -17,5 +17,5 @@ tags:
 
 ## Familia e índice
 
-- Familia: [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias/Llamada/Llamada|Llamada]].
-- Índice: [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias de nodos|Familias de nodos]].
+- Familia: [[Llamada|Llamada]].
+- Índice: [[Familias de nodos|Familias de nodos]].

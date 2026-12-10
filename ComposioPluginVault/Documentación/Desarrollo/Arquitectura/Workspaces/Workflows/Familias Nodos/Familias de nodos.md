@@ -17,11 +17,11 @@ Cada familia vive en su carpeta bajo `Familias/`, con su documento principal y u
 
 | Familia | Documento | Tipos |
 | --- | --- | --- |
-| Evento | [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias/Evento/Evento\|Evento]] | [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias/Evento/Inicio\|Inicio]] (`event`) |
-| Llamada | [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias/Llamada/Llamada\|Llamada]] | [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias/Llamada/Herramienta\|Herramienta]] (`tool`) · [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias/Llamada/Workflow\|Workflow]] (`call`) · [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias/Llamada/Dataview\|Dataview]] (`dataview`) · [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias/Llamada/Templater\|Templater]] (`templater`) |
-| Control | [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias/Control/Control\|Control]] | [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias/Control/Condición\|Condición]] (`if`) · [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias/Control/Para cada elemento\|Recorrer lista]] (`for`) |
-| Variable | [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias/Variable/Variable\|Variable]] | [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias/Variable/Asignar variable\|Asignar variable]] (`set`) |
-| Salida | [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias/Salida/Salida\|Salida]] | [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias/Salida/Mostrar\|Mostrar]] (`print`) · [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias/Salida/Devolver\|Devolver]] (`return`) |
+| Evento | [[Evento\|Evento]] | [[Inicio\|Inicio]] (`event`) |
+| Llamada | [[Llamada\|Llamada]] | [[Herramienta\|Herramienta]] (`tool`) · [[Workflow\|Workflow]] (`call`) · [[Dataview\|Dataview]] (`dataview`) · [[Templater\|Templater]] (`templater`) |
+| Control | [[Control\|Control]] | [[Condición\|Condición]] (`if`) · [[Para cada elemento\|Recorrer lista]] (`for`) |
+| Variable | [[Variable\|Variable]] | [[Asignar variable\|Asignar variable]] (`set`) |
+| Salida | [[Salida\|Salida]] | [[Mostrar\|Mostrar]] (`print`) · [[Devolver\|Devolver]] (`return`) |
 
 ## Las cinco familias
 

@@ -17,9 +17,9 @@ tags:
 
 ## Tipos
 
-- [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias/Salida/Mostrar|Mostrar en el workflow]] (`print`).
-- [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias/Salida/Devolver|Publicar salida del workflow]] (`return`).
+- [[Mostrar|Mostrar en el workflow]] (`print`).
+- [[Devolver|Publicar salida del workflow]] (`return`).
 
 ## Índice
 
-- [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias de nodos|Familias de nodos]] — la regla de las cinco familias, cabeceras y cómo se añade un tipo.
+- [[Familias de nodos|Familias de nodos]] — la regla de las cinco familias, cabeceras y cómo se añade un tipo.

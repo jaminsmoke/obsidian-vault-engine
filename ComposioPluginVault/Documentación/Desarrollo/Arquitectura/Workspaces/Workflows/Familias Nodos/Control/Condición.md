@@ -17,5 +17,5 @@ tags:
 
 ## Familia e índice
 
-- Familia: [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias/Control/Control|Control]].
-- Índice: [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias de nodos|Familias de nodos]].
+- Familia: [[Control|Control]].
+- Índice: [[Familias de nodos|Familias de nodos]].
