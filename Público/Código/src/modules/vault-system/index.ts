@@ -79,6 +79,7 @@ export { openVaultControlPanel } from "./host/control-panel";
 export type { ControlPanelTarget } from "./host/control-panel";
 export {
   openInitProjectVaultModal,
+  offerPrivateIgnore,
   registerProjectVaultInitOffer,
   shouldOfferProjectVaultInit,
 } from "./host/init-project";

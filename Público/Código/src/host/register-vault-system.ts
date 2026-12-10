@@ -5,6 +5,7 @@ import {
   applyProjectVaultHygiene,
   discoverProjectVaultFromAppAsync,
   openInitProjectVaultModal,
+  offerPrivateIgnore,
   refreshProjectVaultExplorer,
   registerProjectVaultExplorer,
   registerProjectVaultInitOffer,
@@ -19,6 +20,7 @@ export function registerVaultSystemHost(plugin: VaultEnginePlugin): void {
     plugin.projectVault = snapshot;
     refreshProjectVaultExplorer();
     if (!snapshot) return;
+    void offerPrivateIgnore(plugin);
     applyProjectVaultHygiene(plugin.app);
     syncProjectVaultIcons(plugin.app, plugin.settings);
     plugin.registerEvent(

@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.40
+
+- **Exclusión de la zona privada en Git (P160).** La inicialización completa el `.gitignore` existente sin borrar sus reglas y ofrece añadir la exclusión en proyectos Git ya inicializados. Los archivos ya versionados siguen en Git y deben revisarse antes de publicar.
+
 ## 0.8.39
 
 - **Inicialización recuperable del Project Vault (P159).** Se conservan los archivos existentes, incluidos los ocultos; los fallos parciales se detallan y permiten reintentar. Si ya existe `.gitignore`, revisa manualmente que excluya `Privado` y los archivos ya versionados antes de publicar.

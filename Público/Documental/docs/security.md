@@ -33,6 +33,12 @@ Los permisos se eligen al crear la clave y no se pueden editar después. Si falt
 - `data.json` y las cachés están ignorados por el `.gitignore` del repo.
 - Si publicas la bóveda, no subas `data.json`.
 
+## Zona privada y Git
+
+Al inicializar un Project Vault, el plugin añade al `.gitignore` de la raíz una exclusión del directorio privado si no reconoce una equivalente. Conserva las reglas existentes. En un Project Vault con Git ya inicializado, ofrece añadirla mediante una acción explícita. Los nombres de zona se toman del protocolo.
+
+**Esto no protege archivos que Git ya sigue.** Revisa el índice y el contenido de los commits antes de publicar; `.gitignore` no elimina archivos del índice ni del historial. Revisa también la configuración y las reglas de Git de tu repositorio. El plugin no modifica archivos ya versionados ni el historial.
+
 ## Comprobación antes de publicar
 
 CI y el workflow de release revisan los archivos versionados de la revisión con Gitleaks y ocultan los valores detectados en el log. La comprobación también bloquea los `data.json` de plugins y las filas generadas en `_datos/` si se añaden a Git. Si un ejemplo genera un falso positivo, ajusta el ejemplo o documenta una excepción limitada a ese caso.

@@ -1,4 +1,4 @@
-import { Modal, Notice, Setting } from "obsidian";
+import { Modal, Notice, Setting, type App } from "obsidian";
 import { t } from "../../../core/i18n";
 import { syncProjectVaultIcons } from "../../../integrations/obsidian/iconic";
 import type VaultEnginePlugin from "../../../main";
@@ -9,6 +9,7 @@ import {
   projectVaultIdFromName,
 } from "../scaffold/init-eligibility";
 import { scaffoldEmptyProjectVault } from "../scaffold/scaffold";
+import { mergeProjectVaultGitignore } from "../scaffold/gitignore-template";
 import { applyProjectVaultHygiene } from "./hygiene";
 import { discoverProjectVaultFromAppAsync } from "./obsidian";
 import { refreshProjectVaultExplorer } from "./explorer-refresh";
@@ -43,6 +44,47 @@ export async function shouldOfferProjectVaultInit(
     hasProjectProtocol: hasProtocol,
     rootEntryNames,
   });
+}
+
+/** Comprueba y, si se solicita, actualiza el .gitignore sin reemplazar contenido concurrente. */
+async function privateIgnore(app: App, folder: string, apply: boolean): Promise<"created" | "updated" | "unchanged" | "needed"> {
+  const adapter = app.vault.adapter;
+  if (!(await adapter.exists(".gitignore"))) {
+    const merged = mergeProjectVaultGitignore("", folder);
+    if (!apply) return "needed";
+    await app.vault.create(".gitignore", merged.content);
+    return "created";
+  }
+  const merged = mergeProjectVaultGitignore(await adapter.read(".gitignore"), folder);
+  if (!merged.changed) return "unchanged";
+  if (!apply) return "needed";
+  let changed = false;
+  await adapter.process(".gitignore", (contents) => {
+    const merged = mergeProjectVaultGitignore(contents, folder);
+    changed = merged.changed;
+    return merged.content;
+  });
+  return changed ? "updated" : "unchanged";
+}
+
+/** Al descubrir un repositorio, ofrece añadir la exclusión sin alterar archivos sin consentimiento. */
+export async function offerPrivateIgnore(plugin: VaultEnginePlugin): Promise<void> {
+  const project = plugin.projectVault;
+  if (!project || project.git === "none") return;
+  try {
+    if (await privateIgnore(plugin.app, project.protocol.zones.private, false) !== "needed") return;
+    const notice = new Notice(t("vs.ignore.offer"), 0);
+    notice.messageEl.createEl("button", { text: t("vs.ignore.add") }).addEventListener("click", () => {
+      notice.hide();
+      void privateIgnore(plugin.app, project.protocol.zones.private, true).then((result) => {
+        new Notice(t(result === "unchanged" ? "vs.ignore.unchanged" : "vs.ignore.changed"), 15000);
+      }).catch((error: unknown) => {
+        new Notice(`${t("common.error")}: ${error instanceof Error ? error.message : String(error)}`, 10000);
+      });
+    }, { once: true });
+  } catch (error) {
+    new Notice(`${t("vs.ignore.checkFailed")}: ${error instanceof Error ? error.message : String(error)}`, 15000);
+  }
 }
 
 /** Abre el modal de inicialización (comando o oferta automática). */
@@ -151,6 +193,12 @@ class InitProjectVaultModal extends Modal {
         }
       }
       const report = await scaffoldEmptyProjectVault(this.app, { id, title });
+      let ignoreResult: "created" | "updated" | "unchanged" | "needed" | undefined;
+      try {
+        ignoreResult = await privateIgnore(this.app, ZONE_FOLDER.private, true);
+      } catch (error) {
+        report.failed.push({ path: ".gitignore", message: error instanceof Error ? error.message : String(error) });
+      }
       try {
         applyProjectVaultHygiene(this.app);
         this.plugin.projectVault = await discoverProjectVaultFromAppAsync(this.app);
@@ -161,8 +209,8 @@ class InitProjectVaultModal extends Modal {
         report.failed.push({ path: PROJECT_VAULT_PROTOCOL_NAME, message: error instanceof Error ? error.message : String(error) });
       }
       const summary = t("vs.init.summary", { created: report.created.length, existing: report.existing.length });
-      const warning = report.existing.includes(".gitignore") || report.missing.includes(".gitignore")
-        ? t("vs.init.ignoreWarning") : t("vs.init.trackedWarning");
+      const warning = [ignoreResult ? t(ignoreResult === "unchanged" ? "vs.ignore.unchanged" : "vs.ignore.changed") : t("vs.init.ignoreWarning"),
+        t("vs.init.trackedWarning")].join("\n");
       if (report.failed.length || report.missing.length) {
         const failed = report.failed.map((entry) => `${entry.path}: ${entry.message}`).join("; ");
         this.reportText = [summary, failed && t("vs.init.failed", { files: failed }),

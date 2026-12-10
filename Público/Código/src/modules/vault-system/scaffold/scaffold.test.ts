@@ -69,7 +69,7 @@ describe("planEmptyProjectVault", () => {
       plan.files.filter((file) => file.path.endsWith(`/${SUBVAULT_PROTOCOL_NAME}`)),
     ).toHaveLength(6);
     const ignore = plan.files.find((file) => file.path === ".gitignore");
-    expect(ignore?.content).toContain("Privado/**");
+    expect(ignore?.content).toContain("/Privado/");
     expect(ignore?.content).not.toContain("!Privado/*/vault.json");
   });
 });
