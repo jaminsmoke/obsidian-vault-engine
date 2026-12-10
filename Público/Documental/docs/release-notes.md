@@ -2,9 +2,13 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.1
+
+- **Nombre Community: Vault Engine Tools.** El listing archivado `composio-tools` sigue ocupando el nombre «Vault Engine», así que el manifiesto publica **Vault Engine Tools** con id `vault-engine` en el repo `obsidian-vault-engine`. El listing antiguo no se desarchiva.
+
 ## 0.8.0
 
-- **Identidad Vault Engine (P125).** El `manifest.id` pasa de `composio-tools` a **`vault-engine`**. La view del panel es `vault-engine-view` (se sigue registrando el id legado para workspaces antiguos). Los comandos del menú Editing Toolbar usan el prefijo `vault-engine:`. Al primer arranque se copian ajustes desde `.obsidian/plugins/composio-tools/data.json` si el plugin nuevo aún no tiene datos; los secretos en SecretStorage se reasignan al id nuevo. **Composio Tools** queda congelado: instala Vault Engine y desactiva el plugin antiguo. Ruta de instalación: `.obsidian/plugins/vault-engine/`.
+- **Identidad Vault Engine (P125).** El `manifest.id` pasa de `composio-tools` a **`vault-engine`**. La view del panel es `vault-engine-view` (se sigue registrando el id legado). Migración de ajustes desde `composio-tools`. Repo y ficha Community se separan del listing archivado en 0.8.1.
 
 ## 0.7.48
 

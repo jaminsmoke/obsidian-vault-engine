@@ -4,7 +4,7 @@ Datos para [community.obsidian.md](https://community.obsidian.md/). El alta se h
 
 | Campo | Valor |
 | --- | --- |
-| Nombre | Vault Engine |
+| Nombre | Vault Engine Tools |
 | ID | `vault-engine` |
 | Autor | JaminSmoke |
 | Repositorio | https://github.com/jaminsmoke/obsidian-vault-engine |
@@ -17,9 +17,9 @@ Datos para [community.obsidian.md](https://community.obsidian.md/). El alta se h
 
 ## Estado Community (migración de id)
 
-El listing antiguo (`composio-tools` → repo `obsidian-composio-tools`) está **archivado**. El producto vive en **`jaminsmoke/obsidian-vault-engine`** con `manifest.id = vault-engine`.
+El listing antiguo (`composio-tools`, nombre «Vault Engine») queda **archivado** y no se desarchiva: el repo GitHub antiguo ya no existe. El nombre exacto «Vault Engine» sigue ocupado por ese entry, así que el producto nuevo se publica como **Vault Engine Tools** (`vault-engine`) en `jaminsmoke/obsidian-vault-engine`.
 
-Alta: **New plugin** en community.obsidian.md con la URL del repo nuevo y el release **0.8.0**. Después, cada tag vía CI actualiza Community sin reenviar.
+Alta: **New plugin** → URL del repo nuevo → release **0.8.1+**. Después, cada tag vía CI actualiza Community sin reenviar. Si el staff borra el archivado, se podrá renombrar el visible a «Vault Engine» sin cambiar el id.
 
 Migración local: instala en `.obsidian/plugins/vault-engine/`; al primer arranque se copian ajustes desde `composio-tools` si existen.
 

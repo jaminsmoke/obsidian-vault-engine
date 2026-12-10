@@ -1,7 +1,7 @@
-/** Id de comunidad actual (carpeta `.obsidian/plugins/<id>/`). */
+/** Id de comunidad (carpeta `.obsidian/plugins/<id>/`). */
 export const PLUGIN_ID = "vault-engine";
 
-/** Id anterior (Composio Tools); solo migración y deprecación. */
+/** Id anterior del listing archivado (Composio Tools / Vault Engine). */
 export const LEGACY_PLUGIN_ID = "composio-tools";
 
 /** View del panel de tools / conexiones. */

@@ -13,15 +13,15 @@ Detailed usage and security notes live in [`Público/Documental/docs/`](Público
 
 ## Installation
 
-**From the community directory**: Settings → Community plugins → Browse → search for “Vault Engine”.
+**From the community directory**: Settings → Community plugins → Browse → search for “Vault Engine Tools”.
 
 **Manual**:
 
 1. Download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/jaminsmoke/obsidian-vault-engine/releases/latest).
 2. Copy them to `<vault>/.obsidian/plugins/vault-engine/`.
-3. Enable **Vault Engine** in Settings → Community plugins.
+3. Enable **Vault Engine Tools** in Settings → Community plugins.
 
-> Migrating from **Composio Tools** (`composio-tools`): install Vault Engine (`vault-engine`). On first launch it copies your previous settings if present. Then disable or remove the old plugin.
+> Migrating from **Composio Tools** / the archived **Vault Engine** listing (`composio-tools`): install **Vault Engine Tools** (`vault-engine`). On first launch it copies your previous settings if present. Then disable or remove the old plugin.
 
 ## Screenshots
 
