@@ -4,7 +4,7 @@ tags:
   - panel
   - github
 owner: jaminsmoke
-repo: obsidian-composio-tools
+repo: obsidian-vault-engine
 ---
 
 # 🐙 Issues de GitHub

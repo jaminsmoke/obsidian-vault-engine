@@ -23,8 +23,8 @@ const entry = (toolkit: string, slug: string): CatalogEntry => ({
 
 describe("toolkitFromPath", () => {
   test("lee el toolkit de la carpeta del catálogo", () => {
-    expect(toolkitFromPath("Público/Documental/Documentación/Desarrollo/Conexiones/GitHub/Catálogo/Ramas/x.md")).toBe("github");
-    expect(toolkitFromPath("Público/Documental/Documentación/Desarrollo/Conexiones/Gmail/Catálogo/Enviar/x.md")).toBe("gmail");
+    expect(toolkitFromPath("Público/Documental/Conexiones/GitHub/Catálogo/Ramas/x.md")).toBe("github");
+    expect(toolkitFromPath("Público/Documental/Conexiones/Gmail/Catálogo/Enviar/x.md")).toBe("gmail");
   });
 
   test("devuelve vacío fuera de Conexiones", () => {

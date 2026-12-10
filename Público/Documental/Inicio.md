@@ -5,9 +5,9 @@ tags:
   - plugin
 ---
 
-# 🔌 Composio para Obsidian
+# Vault Engine Tools
 
-> [!summary] Puente entre Obsidian y tus apps
+> [!summary] Motor de workflows sobre tu bóveda
 > Plugin local que usa la API v3.1 de Composio para listar y ejecutar tools, con la API key cifrada. Esta bóveda es su documentación viva y su banco de pruebas.
 
 `composio: tool=GITHUB_GET_THE_AUTHENTICATED_USER path=avatar_url format=image width=40 height=40` **`composio: tool=GITHUB_GET_THE_AUTHENTICATED_USER path=name`** · @`composio: tool=GITHUB_GET_THE_AUTHENTICATED_USER path=login`
@@ -19,7 +19,7 @@ Repo en desarrollo: **`jaminsmoke/obsidian-vault-engine`**. Project Vault en la 
 ```composio
 type: fields
 tool: GITHUB_GET_A_REPOSITORY
-label: obsidian-composio-tools
+label: obsidian-vault-engine
 refresh: open
 ttl: 300
 props:
@@ -50,7 +50,7 @@ props:
     label: Visibilidad
 args:
   owner: jaminsmoke
-  repo: obsidian-composio-tools
+  repo: obsidian-vault-engine
 ```
 
 ## Últimos commits
@@ -71,7 +71,7 @@ refresh: open
 ttl: 120
 args:
   owner: jaminsmoke
-  repo: obsidian-composio-tools
+  repo: obsidian-vault-engine
   per_page: 5
 ```
 
@@ -98,7 +98,7 @@ columns:
     format: relative
 args:
   owner: jaminsmoke
-  repo: obsidian-composio-tools
+  repo: obsidian-vault-engine
   per_page: 5
 ```
 
@@ -120,14 +120,15 @@ args:
 
 ## Documentación
 
-- [[Documentación]] — índice de uso, bloques, desarrollo y seguridad.
-- [[Público/Documental/Documentación/Desarrollo/Marcos/Marcos|Bloques]] — tipos de bloque, variables y caché.
+- [[Público/Documental/docs/README|Manual público]] — uso, bloques, seguridad y community (`docs/`).
+- [[Privado/Documental/Documentación/Documentación|Documentación interna]] — índice local (Marcos, desarrollo, stubs).
+- [[Privado/Documental/Documentación/Desarrollo/Marcos/Marcos|Bloques (Marcos)]] — tipos de bloque, variables y caché.
 - [[Conexiones]] — apps conectadas y sus fichas de tools.
 - [[GitHub]] — fichas de GitHub.
-- [[Público/Documental/Documentación/Desarrollo/Conexiones/GitHub/Catálogo.base|Catálogo de tools de GitHub]] — cobertura de las 1.332 tools.
+- [[Público/Documental/Conexiones/GitHub/Catálogo.base|Catálogo de tools de GitHub]] — cobertura de las 1.332 tools.
 - [[Escritura]] — estado y roadmap de las tools de escritura.
-- [[Panel y uso]] — panel, conexiones y ejecución.
-- [[Desarrollo]] — arquitectura y publicación.
-- [[Público/Documental/Documentación/Desarrollo/Arquitectura/Arquitectura|Arquitectura]] — capas y política de tests (nota local: `Desarrollo/Backlog/` y `Desarrollo/Arquitectura/` no se versionan).
-- [[Seguridad]] — API key, permisos y escritura.
+- [[Privado/Documental/Documentación/Panel y uso|Panel y uso]] — stub → manual público.
+- [[Privado/Documental/Documentación/Desarrollo|Desarrollo]] — arquitectura y publicación.
+- [[Privado/Documental/Documentación/Desarrollo/Arquitectura/Arquitectura|Arquitectura]] — capas y política de tests (local bajo `Privado/`).
+- [[Privado/Documental/Documentación/Seguridad|Seguridad]] — stub → `docs/security.md`.
 - [[Agents]] — cómo trabajan los agentes con la bóveda.

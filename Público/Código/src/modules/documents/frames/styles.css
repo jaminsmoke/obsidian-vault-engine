@@ -430,9 +430,33 @@
 }
 
 /* Etiquetas y «+» de carpetas Workspaces / family / workspace en el explorador. */
-.nav-folder-title .composio-nav-folder-tag {
+.nav-folder-title .composio-nav-folder-tag,
+.nav-folder-title .composio-nav-vault-tag {
   margin-inline-start: auto;
   flex-shrink: 0;
+}
+
+.nav-folder-title .composio-nav-folder-tag + .composio-nav-folder-tag,
+.nav-folder-title .composio-nav-vault-tag + .composio-nav-vault-tag {
+  margin-inline-start: 4px;
+}
+
+/* Root sintético Project Vault: cabecera visual (no reparenta carpetas reales). */
+.nav-folder.composio-project-vault-root > .nav-folder-title {
+  font-weight: var(--font-semibold);
+}
+
+.nav-folder.composio-project-vault-root > .nav-folder-title .nav-folder-title-content {
+  color: var(--text-normal);
+}
+
+.nav-folder.composio-project-vault-root {
+  margin-block-end: 2px;
+}
+
+/* Zonas protocolizadas: indentación bajo el root sintético. */
+.nav-folder.composio-project-vault-member > .nav-folder-title {
+  padding-inline-start: calc(var(--size-4-2) + var(--size-4-2));
 }
 
 .nav-folder-title .composio-nav-folder-add {

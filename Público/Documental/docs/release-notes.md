@@ -2,6 +2,9 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.2
+
+- **Árbol Project Vault (P128).** Cabecera sintética del Project Vault en el file explorer (sin reparentar carpetas reales) y etiquetas de rol/trackeo (project / zone / documental|codigo|logica + local|git|remote) en zonas y subbóvedas. Agents.md pasa a la raíz del vault; el Backlog apunta a Privado/Documental/Documentación/.../Fichas.
 ## 0.8.1
 
 - **Nombre Community: Vault Engine Tools.** El listing archivado `composio-tools` sigue ocupando el nombre «Vault Engine», así que el manifiesto publica **Vault Engine Tools** con id `vault-engine` en el repo `obsidian-vault-engine`. El listing antiguo no se desarchiva.
@@ -88,7 +91,7 @@ Cuerpo publicado en cada release de GitHub.
 
 ## 0.7.4
 
-- **Catálogo local (P97).** Las fichas de `Documentación/Desarrollo/Conexiones/` dejan de versionarse y quedan como datos locales del vault; el plugin sigue leyéndolas en disco. Un clon nuevo arranca sin catálogo y puede recrearlo a mano; `docs/README.md` lo explica. Los tests generan sus propias fichas sintéticas.
+- **Catálogo local (P97).** Las fichas de `Público/Documental/Conexiones/` (antes bajo `Documentación/Desarrollo/Conexiones/`) dejan de versionarse y quedan como datos locales del vault; el plugin sigue leyéndolas en disco. Un clon nuevo arranca sin catálogo y puede recrearlo a mano; `docs/README.md` lo explica. Los tests generan sus propias fichas sintéticas.
 
 ## 0.7.3
 
@@ -1330,9 +1333,9 @@ Todos comparten caché por `tool + args`, TTL, refresco manual o por intervalo, 
 ### Instalación
 
 1. Descarga `main.js`, `manifest.json` y `styles.css` del release.
-2. Cópialos a `<bóveda>/.obsidian/plugins/composio-tools/`.
-3. Activa **Vault Engine** en Ajustes → Plugins de la comunidad.
-4. Pega tu Project API key de Composio en Ajustes → Vault Engine.
+2. Cópialos a `<bóveda>/.obsidian/plugins/vault-engine/`.
+3. Activa **Vault Engine Tools** en Ajustes → Plugins de la comunidad.
+4. Pega tu Project API key de Composio en Ajustes → Vault Engine Tools.
 
 ### Requisitos
 

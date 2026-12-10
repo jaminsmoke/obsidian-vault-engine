@@ -37,7 +37,7 @@ test("descarta un catálogo paginado si cambia la configuración durante la peti
 test("una bóveda nueva conecta, resuelve el catálogo, inserta y ejecuta con la cuenta elegida", async () => {
   const root = await mkdtemp(join(tmpdir(), "composio-vault-"));
   roots.push(root);
-  const documentation = "Público/Documental/Documentación/Desarrollo/Conexiones";
+  const documentation = "Público/Documental/Conexiones";
   const indexPath = `${documentation}/Conexiones.md`;
   const fixture = `${documentation}/Gmail/Catálogo/Perfil/GMAIL_GET_PROFILE.md`;
   const indexNote = Array.from({ length: 10 }, (_, index) => {

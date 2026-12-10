@@ -1,0 +1,116 @@
+import { describe, expect, test } from "bun:test";
+import {
+  classifyVaultFolder,
+  findSubvault,
+  isVaultZoneFolder,
+  subvaultTypeLabel,
+  vaultTrackLabel,
+  vaultTreeRoleLabel,
+  visibleZoneFolders,
+} from "./tree";
+import type { ProjectVaultSnapshot } from "./types";
+
+function snapshot(partial?: Partial<ProjectVaultSnapshot>): ProjectVaultSnapshot {
+  const base: ProjectVaultSnapshot = {
+    root: "",
+    protocol: {
+      vaultSystemVersion: 1,
+      kind: "project-vault",
+      id: "demo",
+      title: "DemoVault",
+      zones: { private: "Privado", public: "Público" },
+    },
+    git: "remote",
+    publication: "cloud",
+    subvaults: [
+      {
+        path: "Privado/Documental",
+        protocol: {
+          vaultSystemVersion: 1,
+          kind: "subvault",
+          type: "documental",
+          zone: "private",
+          title: "Documental",
+        },
+      },
+      {
+        path: "Público/Código",
+        protocol: {
+          vaultSystemVersion: 1,
+          kind: "subvault",
+          type: "codigo",
+          zone: "public",
+          title: "Código",
+        },
+      },
+    ],
+    visible: [],
+  };
+  const merged = { ...base, ...partial };
+  if (!partial?.visible) {
+    merged.visible = merged.subvaults.filter((sub) =>
+      merged.git === "none" ? sub.protocol.zone === "private" : true,
+    );
+  }
+  return merged;
+}
+
+describe("vaultTrackLabel", () => {
+  test("mapea presencia git a etiqueta corta", () => {
+    expect(vaultTrackLabel("none")).toBe("local");
+    expect(vaultTrackLabel("local")).toBe("git");
+    expect(vaultTrackLabel("remote")).toBe("remote");
+  });
+});
+
+describe("vaultTreeRoleLabel", () => {
+  test("etiquetas de rol estables", () => {
+    expect(vaultTreeRoleLabel("project")).toBe("project");
+    expect(vaultTreeRoleLabel("zone")).toBe("zone");
+    expect(vaultTreeRoleLabel("subvault")).toBe("subvault");
+  });
+});
+
+describe("classifyVaultFolder", () => {
+  test("zonas y subbóvedas; ignora ruido de repo", () => {
+    const snap = snapshot();
+    expect(classifyVaultFolder("Privado", snap)).toBe("zone");
+    expect(classifyVaultFolder("Público", snap)).toBe("zone");
+    expect(classifyVaultFolder("Privado/Documental", snap)).toBe("subvault");
+    expect(classifyVaultFolder("Público/Código", snap)).toBe("subvault");
+    expect(classifyVaultFolder("Agents.md", snap)).toBeUndefined();
+    expect(classifyVaultFolder("scripts", snap)).toBeUndefined();
+  });
+});
+
+describe("isVaultZoneFolder / findSubvault", () => {
+  test("resuelve zona y subbóveda", () => {
+    const snap = snapshot();
+    expect(isVaultZoneFolder("Privado", snap)).toBe(true);
+    expect(findSubvault("Privado/Documental", snap)?.protocol.type).toBe("documental");
+    expect(findSubvault("Privado/Otro", snap)).toBeUndefined();
+  });
+});
+
+describe("visibleZoneFolders", () => {
+  test("sin git solo Privado", () => {
+    expect(visibleZoneFolders(snapshot({ git: "none", publication: "hidden" }))).toEqual([
+      "Privado",
+    ]);
+  });
+
+  test("con git incluye Público", () => {
+    expect(visibleZoneFolders(snapshot({ git: "local", publication: "local" }))).toEqual([
+      "Privado",
+      "Público",
+    ]);
+  });
+});
+
+describe("subvaultTypeLabel", () => {
+  test("nombres cortos de tipo", () => {
+    expect(subvaultTypeLabel("documental")).toBe("documental");
+    expect(subvaultTypeLabel("codigo")).toBe("codigo");
+    expect(subvaultTypeLabel("logica")).toBe("logica");
+  });
+});

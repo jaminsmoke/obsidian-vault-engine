@@ -95,12 +95,12 @@ El índice puede marcar como pendientes referencias de archivos `.canvas` que s�
 
 ```bash
 # leer, buscar, contar
-obsidian vault=ObsidianVaultEngine read file=Público/Documental/Agents
+obsidian vault=ObsidianVaultEngine read file=Agents
 obsidian vault=ObsidianVaultEngine search query="MCP" limit=5
 obsidian vault=ObsidianVaultEngine eval code="app.vault.getMarkdownFiles().length"
 
 # añadir dentro de una sección
-obsidian vault=ObsidianVaultEngine append file=Público/Documental/Agents content="- nota" heading="En corto"
+obsidian vault=ObsidianVaultEngine append file=Agents content="- nota" heading="En corto"
 
 # captura: copiar la más reciente, no la ruta impresa
 obsidian vault=ObsidianVaultEngine dev:screenshot

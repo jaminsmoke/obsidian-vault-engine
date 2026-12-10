@@ -52,6 +52,21 @@ export { scaffoldEmptyProjectVault } from "./scaffold";
 export { discoverProjectVaultFromAppAsync } from "./host/obsidian";
 export { applyProjectVaultHygiene } from "./host/hygiene";
 export {
+  refreshProjectVaultExplorer,
+  registerProjectVaultExplorer,
+} from "./host/explorer";
+
+export {
+  classifyVaultFolder,
+  findSubvault,
+  isVaultZoneFolder,
+  subvaultTypeLabel,
+  vaultTrackLabel,
+  vaultTreeRoleLabel,
+  visibleZoneFolders,
+} from "./tree";
+export type { VaultTrackLabel, VaultTreeRole } from "./tree";
+export {
   PROJECT_VAULT_IGNORE_FILTERS,
   SHOW_UNSUPPORTED_FILES_CONFIG_KEY,
   isBuildNoisePath,

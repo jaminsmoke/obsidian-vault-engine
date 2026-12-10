@@ -7,6 +7,7 @@ const REST_TOOLS = "https://backend.composio.dev/api/v3.1/tools?limit=1";
 const MCP_URL = "https://connect.composio.dev/mcp";
 
 const REDIRECTS = [
+  "obsidian://vault-engine-callback",
   "obsidian://composio-tools-callback",
   "http://127.0.0.1:8765/callback",
   "http://localhost:8765/callback",
@@ -60,7 +61,7 @@ async function probeMcpInitialize(token) {
       params: {
         protocolVersion: "2025-06-18",
         capabilities: {},
-        clientInfo: { name: "composio-tools-probe", version: "0.0.0" },
+        clientInfo: { name: "vault-engine-probe", version: "0.0.0" },
       },
     }),
   });

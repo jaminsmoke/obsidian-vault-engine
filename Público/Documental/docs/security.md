@@ -29,7 +29,7 @@ Los permisos se eligen al crear la clave y no se pueden editar después. Si falt
 
 ## data.json
 
-- Ruta: `<vault>/.obsidian/plugins/composio-tools/data.json`.
+- Ruta: `<vault>/.obsidian/plugins/vault-engine/data.json`.
 - `data.json` y las cachés están ignorados por el `.gitignore` del repo.
 - Si publicas la bóveda, no subas `data.json`.
 

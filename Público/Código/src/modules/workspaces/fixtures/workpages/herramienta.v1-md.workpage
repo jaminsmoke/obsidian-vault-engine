@@ -12,7 +12,7 @@ pareja: Herramienta.v1-json.workpage
 > [!tip] Gemelo Markdown
 > Misma extensión **`.workpage`** que el JSON. La vista del plugin detecta Markdown y lo renderiza con Obsidian (incluye bloques `composio` y `composio-workflow`). Comparar con [[Herramienta.v1-json.workpage|gemelo JSON]].
 
-![Banner](../../../Documentación/Desarrollo/images/panel.png)
+![Banner](Público/Documental/docs/images/panel/panel.png)
 
 *Herramienta GitHub · preview formato Markdown*
 
@@ -50,7 +50,7 @@ En JSON V1 no hay hueco para bloques de herramienta sueltos: solo `header` / `se
 ```composio
 type: fields
 tool: GITHUB_GET_A_REPOSITORY
-label: obsidian-composio-tools
+label: obsidian-vault-engine
 refresh: open
 ttl: 300
 props:
@@ -69,7 +69,7 @@ props:
     format: relative
 args:
   owner: jaminsmoke
-  repo: obsidian-composio-tools
+  repo: obsidian-vault-engine
 ```
 
 ### Línea de tiempo de commits
@@ -84,7 +84,7 @@ format: line
 limit: 5
 args:
   owner: jaminsmoke
-  repo: obsidian-composio-tools
+  repo: obsidian-vault-engine
 ```
 
 ---

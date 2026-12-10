@@ -22,13 +22,10 @@ Thumbs.db
 Público/Lógica/Workspaces/**/_datos/
 
 # Catálogo local generado desde Composio (fichas y datos de cuenta)
-Público/Documental/Documentación/Desarrollo/Conexiones/
-
-# Trabajo interno de desarrollo: se mantiene local, no se versiona
-Público/Documental/Documentación/Desarrollo/Backlog/
-Público/Documental/Documentación/Desarrollo/Arquitectura/
+Público/Documental/Conexiones/
 
 # Zona privada del Project Vault (contenido solo local; sí se versionan los protocolos)
+# Incluye Documentación interna (Marcos, Backlog, Arquitectura, stubs).
 Privado/**
 !Privado/*/
 !Privado/*/vault.json

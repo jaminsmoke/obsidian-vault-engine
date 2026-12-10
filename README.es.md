@@ -1,4 +1,4 @@
-# Vault Engine para Obsidian
+# Vault Engine Tools
 
 Ejecuta las herramientas de tus apps conectadas a [Composio](https://composio.dev) sin salir de Obsidian: un panel lateral para buscar y ejecutar tools, y bloques dentro de las notas para mostrar datos, tablas, listas y formularios.
 
@@ -13,15 +13,15 @@ La documentación de uso y seguridad vive en [`Público/Documental/docs/`](Públ
 
 ## Instalación
 
-**Desde la comunidad**: Ajustes → Plugins de la comunidad → Explorar → busca «Vault Engine».
+**Desde la comunidad**: Ajustes → Plugins de la comunidad → Explorar → busca «Vault Engine Tools».
 
 **Manual**:
 
 1. Descarga `main.js`, `manifest.json` y `styles.css` del [último release](https://github.com/jaminsmoke/obsidian-vault-engine/releases/latest).
 2. Cópialos a `<bóveda>/.obsidian/plugins/vault-engine/`.
-3. Activa **Vault Engine** en Ajustes → Plugins de la comunidad.
+3. Activa **Vault Engine Tools** en Ajustes → Plugins de la comunidad.
 
-> Si venías de **Composio Tools** (`composio-tools`): instala Vault Engine (`vault-engine`). En el primer arranque copia tus ajustes si existen. Después desactiva o elimina el plugin antiguo.
+> Si venías de **Composio Tools** / el listing archivado (`composio-tools`): instala **Vault Engine Tools** (`vault-engine`). En el primer arranque copia tus ajustes si existen. Después desactiva o elimina el plugin antiguo.
 
 ## Capturas
 

@@ -47,7 +47,7 @@ describe("work page formato", () => {
   test("parsea el gemelo V1 con header y sections", () => {
     const path = resolve(import.meta.dir, "../fixtures/workpages/herramienta.v1-json.workpage");
     const doc = parseWorkpageDocument(readFileSync(path, "utf8"));
-    expect(doc.header?.banner).toBe("Documentación/Desarrollo/images/panel.png");
+    expect(doc.header?.banner).toBe("Público/Documental/docs/images/panel/panel.png");
     expect(doc.header?.subtitle).toContain("JSON");
     expect(doc.sections?.length).toBeGreaterThanOrEqual(2);
     expect(doc.sections?.[0]?.title).toBe("Qué hace");

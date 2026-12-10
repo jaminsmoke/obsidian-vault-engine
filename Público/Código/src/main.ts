@@ -78,6 +78,8 @@ import { promptCustomEvent } from "./modules/workspaces/workflows/ui/custom-even
 import {
   applyProjectVaultHygiene,
   discoverProjectVaultFromAppAsync,
+  refreshProjectVaultExplorer,
+  registerProjectVaultExplorer,
   type ProjectVaultSnapshot,
 } from "./modules/vault-system";
 import { migrateLegacyPluginData } from "./host/migrate-legacy-plugin-data";
@@ -181,9 +183,11 @@ export default class ComposioToolsPlugin extends Plugin {
     registerWorkflowCommands(this);
     registerWorkspaceCommands(this);
     registerWorkspaceExplorer(this);
+    registerProjectVaultExplorer(this);
 
     void discoverProjectVaultFromAppAsync(this.app).then((snapshot) => {
       this.projectVault = snapshot;
+      refreshProjectVaultExplorer();
       if (!snapshot) return;
       applyProjectVaultHygiene(this.app);
       syncProjectVaultIcons(this.app, this.settings);

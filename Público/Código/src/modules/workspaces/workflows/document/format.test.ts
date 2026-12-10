@@ -24,7 +24,7 @@ const workflowPath = resolve(
 
 const nativeCanvasPath = resolve(
   import.meta.dir,
-  "../../../../../../../Público/Documental/Documentación/Desarrollo/Marcos/Revisión de marcos.canvas",
+  "../../../../../../../Privado/Documental/Documentación/Desarrollo/Marcos/Revisión de marcos.canvas",
 );
 
 const workflowsRoot = resolve(

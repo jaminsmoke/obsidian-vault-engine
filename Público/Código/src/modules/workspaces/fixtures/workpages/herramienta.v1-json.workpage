@@ -3,7 +3,7 @@
 	"title": "Repositorios sin actividad",
 	"description": "Gemelo JSON (V1): misma extensión .workpage que Herramienta.v1-md.workpage. Solo protocolo header/section/workflow; sin bloques composio de tools.",
 	"header": {
-		"banner": "Documentación/Desarrollo/images/panel.png",
+		"banner": "Público/Documental/docs/images/panel/panel.png",
 		"subtitle": "Herramienta GitHub · preview formato JSON"
 	},
 	"sections": [
