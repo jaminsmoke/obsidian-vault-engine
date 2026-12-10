@@ -54,6 +54,13 @@ export type SubVaultProtocol = {
   rules?: OptionalVaultRules;
 };
 
+/** Problema de contención entre una subbóveda y su zona. */
+export type ContainmentIssue = {
+  code: "public_under_private" | "zone_mismatch" | "path_outside_zone";
+  path: string;
+  message: string;
+};
+
 export type SubVaultRef = {
   path: string;
   protocol: SubVaultProtocol;
@@ -66,4 +73,6 @@ export type ProjectVaultSnapshot = {
   publication: PublicPublication;
   subvaults: SubVaultRef[];
   visible: SubVaultRef[];
+  /** Problemas de contención detectados al descubrir; vacío si todo encaja. */
+  issues: ContainmentIssue[];
 };

@@ -40,6 +40,7 @@ function snapshot(): ProjectVaultSnapshot {
       },
     ],
     visible: [],
+    issues: [],
   };
 }
 

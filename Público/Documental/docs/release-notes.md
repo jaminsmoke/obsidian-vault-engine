@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.50
+
+- **Avisos de contención de zonas (P171).** El descubrimiento guarda los problemas (subbóveda pública bajo la zona privada, zona que no coincide con la carpeta, ruta fuera de zona), el panel de control los lista y al cargar la bóveda se anuncia cuántos hay.
+
 ## 0.8.49
 
 - **Panel del Project Vault más fácil de abrir (P170).** Además del engranaje del árbol, «Abrir panel de control» está en el menú contextual de zonas y subbóvedas y hay un comando para el nivel de proyecto.

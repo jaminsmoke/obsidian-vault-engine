@@ -14,6 +14,8 @@ export const vaultSystemEs = {
   "vs.panel.title": "Panel de control",
   "vs.panel.intro": "Las reglas de protocolo son fijas. Las opcionales van en cascada project → zone → subvault (gana la más específica).",
   "vs.panel.protocol": "Protocolo",
+  "vs.panel.issues": "Problemas de contención",
+  "vs.issues.notice": "El Project Vault tiene {count} problema(s) de contención. Abre su panel de control para verlo.",
   "vs.panel.rules": "Reglas",
   "vs.panel.open": "Abrir panel de control",
   "cmd.openVaultPanel": "Abrir el panel del Project Vault",

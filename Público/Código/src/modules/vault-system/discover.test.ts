@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { discoverProjectVault } from "./discover";
+import { subvaultProtocolPath } from "./model/paths";
 import { planEmptyProjectVault } from "./scaffold/scaffold-plan";
 
 describe("discoverProjectVault", () => {
@@ -28,6 +29,37 @@ describe("discoverProjectVault", () => {
     expect(snapshot!.subvaults).toHaveLength(6);
     expect(snapshot!.visible.every((sub) => sub.protocol.zone === "private")).toBe(true);
     expect(snapshot!.visible).toHaveLength(3);
+  });
+
+  test("recoge los problemas de contención en el snapshot (P171)", () => {
+    const plan = planEmptyProjectVault({ id: "demo", title: "Demo" });
+    const files = new Map(plan.files.map((file) => [file.path, file.content]));
+    const publicDoc = files.get(subvaultProtocolPath("public", "documental"));
+    expect(publicDoc).toBeDefined();
+    // Un `vault.json` de zona pública colocado bajo la carpeta privada.
+    files.set(subvaultProtocolPath("private", "documental"), publicDoc!);
+
+    const snapshot = discoverProjectVault({
+      exists: (path) => files.has(path),
+      readText: (path) => files.get(path),
+    });
+
+    expect(snapshot!.issues.length).toBeGreaterThan(0);
+    expect(snapshot!.issues[0]).toMatchObject({
+      code: "public_under_private",
+      path: "Privado/Documental",
+    });
+    expect(snapshot!.issues[0].message).toContain("Privado/Documental");
+  });
+
+  test("sin problemas el snapshot trae la lista vacía", () => {
+    const plan = planEmptyProjectVault({ id: "demo", title: "Demo" });
+    const files = new Map(plan.files.map((file) => [file.path, file.content]));
+    const snapshot = discoverProjectVault({
+      exists: (path) => files.has(path),
+      readText: (path) => files.get(path),
+    });
+    expect(snapshot!.issues).toEqual([]);
   });
 
   test("shows public when git is local", () => {

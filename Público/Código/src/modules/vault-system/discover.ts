@@ -9,6 +9,7 @@ import {
   subvaultProtocolPath,
 } from "./model/paths";
 import { parseProjectVaultProtocol, parseSubVaultProtocol } from "./protocol/format";
+import { validateContainment } from "./model/containment";
 import type { ProjectVaultSnapshot, SubVaultRef } from "./model/types";
 import { isZoneVisible, publicPublication } from "./model/visibility";
 
@@ -58,6 +59,7 @@ export function discoverProjectVault(options: DiscoverOptions): ProjectVaultSnap
   }
 
   const visible = subvaults.filter((sub) => isZoneVisible(sub.protocol.zone, git));
+  const issues = validateContainment(protocol, subvaults);
 
   return {
     root,
@@ -66,5 +68,6 @@ export function discoverProjectVault(options: DiscoverOptions): ProjectVaultSnap
     publication,
     subvaults,
     visible,
+    issues,
   };
 }

@@ -1,12 +1,12 @@
 import { t } from "../../../core/i18n";
 import { isUnderPrivateZone, isUnderPublicZone } from "./paths";
-import type { ProjectVaultProtocol, SubVaultRef } from "./types";
+import type {
+  ContainmentIssue,
+  ProjectVaultProtocol,
+  SubVaultRef,
+} from "./types";
 
-export type ContainmentIssue = {
-  code: "public_under_private" | "zone_mismatch" | "path_outside_zone";
-  path: string;
-  message: string;
-};
+export type { ContainmentIssue };
 
 /**
  * Reglas de contención:

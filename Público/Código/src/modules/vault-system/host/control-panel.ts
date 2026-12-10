@@ -14,6 +14,7 @@ import {
   serializeSubVaultProtocol,
 } from "../protocol/format";
 import { findSubvault } from "../model/tree";
+import { issuesForTarget } from "../model/issues";
 import type { PublicAccess, VaultZone } from "../model/types";
 import { discoverProjectVaultFromAppAsync } from "./obsidian";
 import { refreshProjectVaultExplorer } from "./explorer-refresh";
@@ -128,6 +129,16 @@ class VaultControlPanelModal extends Modal {
       text: t("vs.panel.intro"),
       cls: "ve-modal-hint",
     });
+
+    const current = this.plugin.projectVault;
+    const issues = current ? issuesForTarget(current, this.target) : [];
+    if (issues.length > 0) {
+      contentEl.createEl("h3", { text: t("vs.panel.issues") });
+      const issueList = contentEl.createEl("ul", { cls: "ve-vault-issues" });
+      for (const issue of issues) {
+        issueList.createEl("li", { text: issue.message, cls: "ve-vault-issue" });
+      }
+    }
 
     contentEl.createEl("h3", { text: t("vs.panel.protocol") });
     const protocolList = contentEl.createEl("ul", {

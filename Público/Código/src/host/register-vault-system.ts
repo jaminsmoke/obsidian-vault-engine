@@ -1,3 +1,4 @@
+import { Notice } from "obsidian";
 import { t } from "../core/i18n";
 import { syncProjectVaultIcons } from "../integrations/obsidian/iconic";
 import type VaultEnginePlugin from "../main";
@@ -24,6 +25,9 @@ export function registerVaultSystemHost(plugin: VaultEnginePlugin): void {
     plugin.projectVault = snapshot;
     refreshProjectVaultExplorer();
     if (!snapshot) return;
+    if (snapshot.issues.length > 0) {
+      new Notice(t("vs.issues.notice", { count: snapshot.issues.length }), 8000);
+    }
     void offerPrivateIgnore(plugin);
     applyProjectVaultHygiene(plugin.app);
     syncProjectVaultIcons(plugin.app, plugin.settings);

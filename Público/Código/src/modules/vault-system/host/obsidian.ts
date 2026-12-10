@@ -1,5 +1,4 @@
 import type { App } from "obsidian";
-import { validateContainment } from "../model/containment";
 import { discoverProjectVault } from "../discover";
 import {
   ALL_VAULT_TYPES,
@@ -53,8 +52,5 @@ export async function discoverProjectVaultFromAppAsync(
     readText: (path) => bodies.get(path),
   });
 
-  if (snapshot) {
-    validateContainment(snapshot.protocol, snapshot.subvaults);
-  }
   return snapshot;
 }

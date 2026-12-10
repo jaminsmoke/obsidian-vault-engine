@@ -52,6 +52,7 @@ function snapshot(partial?: Partial<ProjectVaultSnapshot>): ProjectVaultSnapshot
       },
     ],
     visible: [],
+    issues: [],
   };
   const merged = { ...base, ...partial };
   if (!partial?.visible) {
