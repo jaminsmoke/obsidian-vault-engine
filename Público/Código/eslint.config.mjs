@@ -13,7 +13,7 @@ export default defineConfig([
       "../Lógica/**",
       // Sondas Node/bun en la raíz del repo; no son código del plugin.
       "../../scripts/**",
-      "src/modules/workspaces/workflows/editor/wasm/editor.mjs",
+      "src/modules/workflows/editor/wasm/editor.mjs",
       // Tests con happy-dom (parchean HTMLElement; chocan con tipado Obsidian/eslint).
       "src/modules/vault-system/host/explorer-trailing.test.ts",
     ],

@@ -1,7 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import {
   ICONIC_PLUGIN_ID,
-  WORKSPACES_ICON,
   projectVaultFolderIcons,
   syncProjectVaultIcons,
 } from "./iconic";
@@ -42,17 +41,15 @@ function appWithIcons(fileIcons: Record<string, { icon?: string }> = {}) {
 }
 
 describe("projectVaultFolderIcons", () => {
-  test("cubre zonas, subbóvedas tipadas y Workspaces", () => {
+  test("cubre zonas y subbóvedas tipadas", () => {
     const paths = projectVaultFolderIcons().map((spec) => spec.path);
     expect(paths).toContain("Público");
     expect(paths).toContain("Privado");
     expect(paths).toContain("Público/Código");
     expect(paths).toContain("Privado/Documental");
-    expect(paths).toContain("Público/Lógica/Workspaces");
-    expect(projectVaultFolderIcons()).toHaveLength(9);
-    expect(
-      projectVaultFolderIcons().find((spec) => spec.path === "Público/Lógica/Workspaces")?.icon,
-    ).toBe(WORKSPACES_ICON);
+    expect(paths).toContain("Público/Lógica");
+    expect(paths).not.toContain("Público/Lógica/Workspaces");
+    expect(projectVaultFolderIcons()).toHaveLength(8);
   });
 });
 
@@ -78,18 +75,18 @@ describe("syncProjectVaultIcons", () => {
       integrations: { [ICONIC_PLUGIN_ID]: true },
     });
     expect(first.ok).toBe(true);
-    expect(first.applied).toBe(9);
+    expect(first.applied).toBe(8);
     expect(settings.fileIcons["Público"]?.icon).toBe("lucide-globe");
     expect(settings.fileIcons["Privado"]?.icon).toBe("lucide-lock");
     expect(settings.fileIcons["Público/Código"]?.icon).toBe("lucide-code");
-    expect(saves()).toBe(9);
+    expect(saves()).toBe(8);
 
     const second = syncProjectVaultIcons(app, {
       integrations: { [ICONIC_PLUGIN_ID]: true },
     });
     expect(second.applied).toBe(0);
-    expect(second.skipped).toBe(9);
-    expect(saves()).toBe(9);
+    expect(second.skipped).toBe(8);
+    expect(saves()).toBe(8);
   });
 
   test("no pisa un icono personalizado salvo overwrite", () => {
@@ -98,7 +95,7 @@ describe("syncProjectVaultIcons", () => {
       integrations: { [ICONIC_PLUGIN_ID]: true },
     });
     expect(settings.fileIcons["Público"]?.icon).toBe("lucide-star");
-    expect(result.applied).toBe(8);
+    expect(result.applied).toBe(7);
     expect(result.skipped).toBe(1);
 
     const forced = syncProjectVaultIcons(

@@ -14,7 +14,6 @@ describe("settings sections (P126)", () => {
       "connection",
       "catalog",
       "security",
-      "workspaces",
       "integrations",
       "advanced",
       "tools",
@@ -28,11 +27,12 @@ describe("settings sections (P126)", () => {
     expect(SECTION_ROW_IDS.tools).toEqual(["tools-panel"]);
     expect(SECTION_ROW_IDS.general).toEqual(["locale-mode"]);
     expect(SECTION_ROW_IDS.status).toEqual(["status-summary"]);
-    expect(SECTION_ROW_IDS.advanced).toEqual(["base-url"]);
+    expect(SECTION_ROW_IDS.advanced).toEqual(["inspector-open", "base-url"]);
   });
 
   test("normaliza valores inválidos al default", () => {
     expect(normalizeSettingsSection("catalog")).toBe("catalog");
+    expect(normalizeSettingsSection("workspaces")).toBe("advanced");
     expect(normalizeSettingsSection("view")).toBe(DEFAULT_SETTINGS_SECTION);
     expect(normalizeSettingsSection(undefined)).toBe("status");
     expect(normalizeSettingsSection(null)).toBe("status");

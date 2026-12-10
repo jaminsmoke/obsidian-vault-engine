@@ -22,7 +22,6 @@ const baseSettings = (): SettingsLike => ({
   carpetasConfiables: ["Paneles"],
   permitirConfirmFalse: false,
   dominiosImagenPermitidos: [],
-  workspacesEnabled: true,
   assistedInstall: false,
 });
 
@@ -163,24 +162,6 @@ describe("applyControlValue", () => {
       });
       expect(settings.blockCacheTtl).toBe(0);
     }
-  });
-
-  test("Workspaces exige Project API key para activar", () => {
-    const settings = baseSettings();
-    settings.projectApiKey = "";
-    expect(
-      withLocale("es", () => applyControlValue(settings, "workspacesEnabled", true)),
-    ).toEqual({
-      persist: false,
-      error: "Configura la Project API key antes de activar Workspaces.",
-    });
-    expect(settings.workspacesEnabled).toBe(true);
-
-    settings.projectApiKey = "ak_ok";
-    expect(applyControlValue(settings, "workspacesEnabled", false)).toEqual({ persist: true });
-    expect(settings.workspacesEnabled).toBe(false);
-    expect(applyControlValue(settings, "workspacesEnabled", true)).toEqual({ persist: true });
-    expect(settings.workspacesEnabled).toBe(true);
   });
 
   test("ignora claves desconocidas", () => {

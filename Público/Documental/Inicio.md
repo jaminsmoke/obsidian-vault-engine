@@ -1,4 +1,4 @@
----
+﻿---
 tags:
   - composio
   - obsidian
@@ -12,7 +12,7 @@ tags:
 
 `composio: tool=GITHUB_GET_THE_AUTHENTICATED_USER path=avatar_url format=image width=40 height=40` **`composio: tool=GITHUB_GET_THE_AUTHENTICATED_USER path=name`** · @`composio: tool=GITHUB_GET_THE_AUTHENTICATED_USER path=login`
 
-Repo en desarrollo: **`jaminsmoke/obsidian-vault-engine`**. Project Vault en la raíz: programa/npm en `Público/Código/`, manual en `Público/Documental/docs/`, lógica en `Público/Lógica/Workspaces/`. Pruebas: `bun test --cwd Público/Código`.
+Repo en desarrollo: **`jaminsmoke/obsidian-vault-engine`**. Project Vault en la raíz: programa/npm en `Público/Código/`, manual en `Público/Documental/docs/`, lógica en `Público/Lógica/`. Pruebas: `bun test --cwd Público/Código`.
 
 ## Repositorio
 
@@ -115,8 +115,8 @@ args:
 ## Paneles y workspaces
 
 - [[Issues de GitHub]] — ver y crear issues del repositorio.
-- [[Público/Lógica/Workspaces/GitHub/Repositories List/Repositories List.workpage|Repositories List]] — ejemplo canónico: listar repos (workflow + work page).
-- [[Público/Documental/Paneles/Repositorios sin actividad|Panel legado `view`]] — solo referencia del bloque; el flujo con umbral está en `Público/Código/src/modules/workspaces/workflows/fixtures/workflows/`.
+- [[Público/Lógica/GitHub/Repositories List/Repositories List.workpage|Repositories List]] — ejemplo canónico: listar repos (workflow + work page).
+- [[Público/Documental/Paneles/Repositorios sin actividad|Panel legado `view`]] — solo referencia del bloque; el flujo con umbral está en `Público/Código/src/modules/workflows/fixtures/workflows/`.
 
 ## Documentación
 

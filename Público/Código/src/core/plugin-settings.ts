@@ -33,18 +33,13 @@ export interface VaultEngineSettings {
   /** Hosts https/http autorizados para `format: image` con modo seguro. */
   dominiosImagenPermitidos: string[];
   /**
-   * Si está activo (y hay Project API key), se usa la raíz `Workspaces/`
-   * y se puede crear family/workspace. Al desactivar no se borra la carpeta.
-   */
-  workspacesEnabled: boolean;
-  /**
    * Legado: grupos plegados de Ajustes pre-P126. Se sigue cargando para no
    * romper data.json; la UI navega por páginas (`settingsSection`).
    */
   gruposPlegados: Record<string, boolean>;
   /**
    * Sección activa de Ajustes (P126). Ids: general, status, connection, catalog,
-   * security, workspaces, integrations, advanced, tools.
+   * security, integrations, advanced, tools.
    */
   settingsSection: string;
   /**
@@ -95,7 +90,6 @@ export const DEFAULT_SETTINGS: VaultEngineSettings = {
   carpetasConfiables: [],
   permitirConfirmFalse: false,
   dominiosImagenPermitidos: [],
-  workspacesEnabled: true,
   /** Legado pre-P126; la navegación usa `settingsSection`. */
   gruposPlegados: {},
   settingsSection: "status",

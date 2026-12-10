@@ -1,9 +1,0 @@
-{
-	"composioWorkspaceVersion": 1,
-	"id": "github.repositorios-sin-actividad",
-	"title": "Repositorios sin actividad",
-	"family": "GitHub",
-	"workflow": "Flujo.workflow",
-	"workpage": "Herramienta.workpage",
-	"base": "Resultados.base"
-}

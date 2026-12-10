@@ -11,8 +11,6 @@ import {
   applyControlValue,
   readControlValue,
 } from "../../integrations/others/composio/settings/settings";
-import { applyWorkspacesEnabled } from "../../modules/workspaces/packages/ui/commands";
-import { refreshWorkspaceExplorer } from "../../modules/workspaces/packages/ui/explorer";
 import { ConfirmHostModal } from "../modals";
 import type VaultEnginePlugin from "../../main";
 import { decorateSettingIcons } from "./appearance";
@@ -58,18 +56,6 @@ export class VaultEngineSettingTab extends PluginSettingTab {
       this.update();
       return;
     }
-    if (key === "workspacesEnabled") {
-      const result = await applyWorkspacesEnabled(this.plugin, Boolean(value));
-      if (!result.ok) {
-        noticeMessage(result.error ?? "");
-        this.update();
-        return;
-      }
-      refreshWorkspaceExplorer();
-      this.update();
-      return;
-    }
-
     const scope = this.plugin.client.accountScope;
     const toolkits = this.plugin.settings.toolkits;
     const update = applyControlValue(this.plugin.settings, key, value);

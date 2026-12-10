@@ -29,8 +29,7 @@ describe("DEFAULT_SETTINGS", () => {
     expect(DEFAULT_SETTINGS.assistedInstall).toBe(true);
   });
 
-  test("activa workspaces y arranca en la sección Estado", () => {
-    expect(DEFAULT_SETTINGS.workspacesEnabled).toBe(true);
+  test("arranca en la sección Estado", () => {
     expect(DEFAULT_SETTINGS.settingsSection).toBe("status");
     expect(DEFAULT_SETTINGS.gruposPlegados).toEqual({});
   });

@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.36
+
+- **Lógica plana sin Workspaces.** Los workflows y work pages viven bajo `Público/Lógica` y `Privado/Lógica` (sin `workspace.json` ni módulo Workspaces). Runtime en `modules/workflows` y `modules/workpages`; creación e índice en Vault System.
+
 ## 0.8.35
 
 - **Evento file-open (P155).** Nodo de evento que corre al abrir una nota según `match` (ruta, glob o `tag:#`). Una vez por vista; sin escritura ni Templater automáticos.

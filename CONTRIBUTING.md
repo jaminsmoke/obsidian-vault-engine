@@ -45,7 +45,7 @@ Tests follow a **SourceSide + SourceMirror** policy:
 
 - **SourceSide:** each test lives next to the module it covers, with the same name and a `.test.ts` suffix (for example `src/core/runtime/errors.test.ts`). There is no top-level `test/` folder.
 - **SourceMirror:** the test mirrors the current version of the module. When a module changes behaviour, its test is updated in the same commit; outdated expectations are not kept.
-- Fixtures live next to their test or in the closest common ancestor (for example `src/modules/workspaces/fixtures/`).
+- Fixtures live next to their test or in the closest common ancestor (for example `src/modules/workflows/fixtures/`).
 
 ## Documentation
 

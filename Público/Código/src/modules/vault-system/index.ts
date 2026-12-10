@@ -26,6 +26,15 @@ export {
 } from "./paths";
 
 export {
+  canUseLogicalWorkflows,
+  enclosingFolder,
+  isUnderLogical,
+  logicalRoot,
+  logicalRoots,
+  logicalZoneOf,
+} from "./logical";
+
+export {
   defaultProjectVaultProtocol,
   defaultSubVaultProtocol,
   parseProjectVaultProtocol,

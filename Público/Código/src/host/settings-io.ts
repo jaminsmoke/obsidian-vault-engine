@@ -39,9 +39,6 @@ export async function loadSettings(this: VaultEnginePlugin): Promise<void> {
   if (typeof this.settings.permitirConfirmFalse !== "boolean") {
     this.settings.permitirConfirmFalse = false;
   }
-  if (typeof this.settings.workspacesEnabled !== "boolean") {
-    this.settings.workspacesEnabled = true;
-  }
   if (typeof this.settings.inspectorOnOpen !== "boolean") {
     this.settings.inspectorOnOpen = true;
   }

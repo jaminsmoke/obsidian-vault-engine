@@ -4,8 +4,8 @@ import { noticeError } from "../core/runtime/notice";
 import { FRAME_COMMANDS } from "../modules/documents/insertion/frame-commands";
 import { isInsertTarget } from "../modules/documents/insertion/insert-target";
 import { promptInsertFrame } from "../modules/documents/insertion/insert-frame-picker";
-import { isWorkflowSourceExtension } from "../modules/workspaces/workflows/document/format";
-import { promptCustomEvent } from "../modules/workspaces/workflows/ui/custom-event";
+import { isWorkflowSourceExtension } from "../modules/workflows/document/format";
+import { promptCustomEvent } from "../modules/workflows/ui/custom-event";
 import { ConnectModal } from "../ui/modals";
 import type VaultEnginePlugin from "../main";
 

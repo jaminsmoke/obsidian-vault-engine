@@ -1,4 +1,4 @@
----
+﻿---
 tags:
   - composio
   - panel
@@ -7,7 +7,7 @@ tags:
 
 # Repositorios sin actividad (panel legado)
 
-El demo actual del vault es [[Público/Lógica/Workspaces/GitHub/Repositories List/Repositories List.workpage|Repositories List]] (listado simple + salida `repositorios`). El flujo «sin actividad» con umbral sigue en fixtures del código (`src/modules/workspaces/workflows/fixtures/workflows/`).
+El demo actual del vault es [[Público/Lógica/GitHub/Repositories List/Repositories List.workpage|Repositories List]] (listado simple + salida `repositorios`). El flujo «sin actividad» con umbral sigue en fixtures del código (`src/modules/workflows/fixtures/workflows/`).
 
 Este panel queda como referencia del bloque `type: view`:
 

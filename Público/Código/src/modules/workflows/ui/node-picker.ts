@@ -1,0 +1,145 @@
+import { Notice } from "obsidian";
+import { t } from "../../../core/i18n";
+import { errorMessage } from "../../../core/runtime/errors";
+import type VaultEnginePlugin from "../../../main";
+import { eventKindList, eventKinds } from "../nodes/event-presentation";
+import type { NodeDefinition } from "../nodes/library";
+import { isWorkflowWriteTool, workflowSelectableTools } from "../nodes/read-tools";
+import type { EventKind } from "../nodes/types";
+import {
+  buildFamilyTypeChoices,
+  buildFirstStepChoices,
+  type FirstStepChoice,
+} from "./node-picker-choices";
+import { WorkflowPicker } from "./picker";
+
+export type NodeChoice = {
+  definition: NodeDefinition;
+  tool?: { slug: string; name: string };
+  workflow?: string;
+  event?: EventKind;
+};
+
+function toPickerChoice(choice: FirstStepChoice) {
+  return {
+    value: choice,
+    title: choice.title,
+    detail: choice.detail,
+    icon: choice.icon,
+    searchText: choice.searchText,
+  };
+}
+
+export function pickWorkflowNode(plugin: VaultEnginePlugin, pick: (choice: NodeChoice) => void): void {
+  openFirstStep(plugin, pick);
+}
+
+function openFirstStep(plugin: VaultEnginePlugin, pick: (choice: NodeChoice) => void): void {
+  new WorkflowPicker(
+    plugin.app,
+    t("wf.pickFamily"),
+    buildFirstStepChoices().map(toPickerChoice),
+    (choice) => {
+      if (choice.kind === "family") {
+        openFamilyStep(plugin, choice.family, pick);
+        return;
+      }
+      if (choice.definition) {
+        void pickSettings(plugin, choice.definition, pick, () => openFirstStep(plugin, pick))
+          .catch((error: unknown) => new Notice(errorMessage(error)));
+      }
+    },
+  ).open();
+}
+
+function openFamilyStep(
+  plugin: VaultEnginePlugin,
+  family: FirstStepChoice["family"],
+  pick: (choice: NodeChoice) => void,
+): void {
+  new WorkflowPicker(
+    plugin.app,
+    t("wf.pickNode"),
+    buildFamilyTypeChoices(family).map(toPickerChoice),
+    (choice) => {
+      if (!choice.definition) return;
+      void pickSettings(plugin, choice.definition, pick, () => openFamilyStep(plugin, family, pick))
+        .catch((error: unknown) => new Notice(errorMessage(error)));
+    },
+    () => openFirstStep(plugin, pick),
+  ).open();
+}
+
+async function pickSettings(
+  plugin: VaultEnginePlugin,
+  definition: NodeDefinition,
+  pick: (choice: NodeChoice) => void,
+  onBack: () => void,
+) {
+  switch (definition.type) {
+    case "event":
+      new WorkflowPicker(
+        plugin.app,
+        t("wf.pickEvent"),
+        eventKindList.map((value) => {
+          const { title, help, icon } = eventKinds[value];
+          return { value, title, detail: help, icon };
+        }),
+        (event) => pick({ definition, event }),
+        onBack,
+      ).open();
+      break;
+    case "tool": {
+      const allowWrite = plugin.settings.allowWriteActions;
+      let tools = workflowSelectableTools(plugin.tools, allowWrite);
+      if (!tools.length) {
+        tools = workflowSelectableTools(await plugin.refreshTools(), allowWrite);
+      }
+      if (!tools.length) {
+        new Notice(t("wf.noReadTools"));
+        onBack();
+        return;
+      }
+      new WorkflowPicker(
+        plugin.app,
+        t("wf.pickTool"),
+        tools.map((tool) => ({
+          value: tool,
+          title: tool.name || tool.slug,
+          detail: [
+            tool.toolkit?.name,
+            tool.slug,
+            allowWrite && isWorkflowWriteTool(tool) ? t("wf.toolWrites") : undefined,
+          ].filter(Boolean).join(" · "),
+          icon: definition.icon,
+        })),
+        (tool) => pick({ definition, tool }),
+        onBack,
+      ).open();
+      break;
+    }
+    case "call": {
+      const workflows = await plugin.workflows.listWorkflows();
+      if (!workflows.length) {
+        new Notice(t("wf.noWorkflows"));
+        onBack();
+        return;
+      }
+      new WorkflowPicker(
+        plugin.app,
+        t("wf.pickWorkflow"),
+        workflows.map((entry) => ({
+          value: entry,
+          title: entry.workflow,
+          detail: entry.path,
+          icon: definition.icon,
+        })),
+        (entry) => pick({ definition, workflow: entry.workflow }),
+        onBack,
+      ).open();
+      break;
+    }
+    default:
+      pick({ definition });
+  }
+}

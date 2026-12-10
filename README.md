@@ -54,7 +54,7 @@ Work page: runs a workflow and shows its named output, with a **Run workflow** b
 - Inserts the result into the note, at the cursor or at the end.
 - **Connections** tab: lists every app in the project (with **All** / **Connected** tabs and full-catalogue search), marks the connected ones and opens each Connect Link.
 - Caches the app catalogue and the compressed tool list on disk so the panel opens without waiting for the network; size and clearing live in Settings.
-- **Workspaces** (optional in Settings): packages under `Público/Lógica/Workspaces/` with `workspace.json`, `.workflow` files, work pages and Base publishing. Example: `Público/Lógica/Workspaces/GitHub/Repositories List/`.
+- **Logical workflows**: `.workflow` / `.workpage` under `Público/Lógica/` or `Privado/Lógica/` (flat or free folders; no `workspace.json`). Example: `Público/Lógica/GitHub/Repositories List/`.
 
 ## Note blocks
 

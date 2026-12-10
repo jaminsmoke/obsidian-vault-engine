@@ -16,7 +16,6 @@ import {
   buildIntegrationsSettingsPage,
   buildSecuritySettingsPage,
   buildStatusSettingsPage,
-  buildWorkspacesSettingsPage,
 } from "./pages";
 
 export function getSettingDefinitions(this: VaultEngineSettingTab): SettingDefinitionItem[] {
@@ -57,7 +56,6 @@ export function getSettingDefinitions(this: VaultEngineSettingTab): SettingDefin
     }),
     buildCatalogSettingsPage(this, { hasProjectKey, toolsText, sessionText }),
     buildSecuritySettingsPage(),
-    buildWorkspacesSettingsPage(hasProjectKey),
     buildIntegrationsSettingsPage(this),
     buildAdvancedSettingsPage(baseUrlDesc),
     {

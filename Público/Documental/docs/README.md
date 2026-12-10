@@ -1,4 +1,4 @@
-# Manual de Vault Engine
+﻿# Manual de Vault Engine
 
 Documentación pública de [Vault Engine for Obsidian](https://github.com/jaminsmoke/obsidian-vault-engine), el plugin para ejecutar las herramientas de tus apps conectadas a Composio sin salir de Obsidian.
 
@@ -9,7 +9,7 @@ Documentación pública de [Vault Engine for Obsidian](https://github.com/jamins
 | 1 | [Primeros pasos](getting-started/getting-started.md) | Instalar, guardar la clave del proyecto, elegir un User ID, conectar tu primera app y tu primer bloque en una nota. |
 | 2 | [Panel y uso](panel/usage.md) | Abrir el panel, la vista de Conexiones, ejecutar e insertar herramientas, barra de documento e integraciones opcionales. |
 | 3 | [Bloques](blocks/blocks.md) | Los 9 tipos de bloque (`value`, `fields`, `list`, `table`, `chart`, `timeline`, `button`, `actions`, `form`) y la variante en línea `composio:`, con variables, refresco y caché. |
-| 4 | [Workflows](workspaces/workflows.md) | Workspaces, workflows (`.workflow`), work pages y paneles: nodos, eventos, inspector y publicación en Bases. |
+| 4 | [Workflows](workflows/workflows.md) | Lógica, workflows (`.workflow`), work pages y paneles: nodos, eventos, inspector y publicación en Bases. |
 | 5 | [Seguridad](security.md) | Almacenamiento de la clave (SecretStorage), clave acotada recomendada, superficie de red y modo seguro de bloques. |
 
 En español; la ficha principal del repositorio está en inglés: [`README.md`](../../../README.md) · [`README.es.md`](../../../README.es.md).
@@ -22,7 +22,7 @@ En español; la ficha principal del repositorio está en inglés: [`README.md`](
 
 > The public tool catalogue lives at `Público/Documental/Conexiones/` (local, not versioned). Internal design notes live under `Privado/Documental/Documentación/` (also local). Spanish README: [`README.es.md`](../../../README.es.md).
 >
-> **Vault System:** the repo root is the Obsidian Project Vault (`.obsidian` + `project-vault.json`). Content is split into `Público/` and `Privado/` with Documental · Código · Lógica subvaults; the npm package root is `Público/Código/`; Workspaces live under `Público/Lógica/Workspaces/`; this manual is `Público/Documental/docs/`.
+> **Vault System:** the repo root is the Obsidian Project Vault (`.obsidian` + `project-vault.json`). Content is split into `Público/` and `Privado/` with Documental · Código · Lógica subvaults; the npm package root is `Público/Código/`; workflows live under `Público/Lógica/` and `Privado/Lógica/`; this manual is `Público/Documental/docs/`.
 
 ## Local tool catalogue
 

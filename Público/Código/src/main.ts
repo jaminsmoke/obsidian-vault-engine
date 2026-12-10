@@ -43,28 +43,27 @@ import { allowImageHost, mountExternalImage } from "./host/external-images";
 import { renderInline } from "./modules/documents/inline-render";
 import { disconnectAllLocal } from "./host/disconnect-all";
 import { loadSettings, saveSettings, setProjectApiKey } from "./host/settings-io";
-import { registerWorkflowCommands } from "./modules/workspaces/workflows/canvas/commands";
-import { registerWorkflowEditor, WORKFLOW_EDITOR_VIEW, WorkflowFileView } from "./modules/workspaces/workflows/editor/view";
-import { WorkflowController } from "./modules/workspaces/workflows/engine/controller";
-import { registerFileOpenEvents } from "./modules/workspaces/workflows/engine/register-file-open";
-import { WorkflowCard } from "./modules/workspaces/workflows/ui/card/card";
-import { INSPECTOR_VIEW_TYPE, WorkflowInspectorView } from "./modules/workspaces/workflows/ui/inspector/inspector";
-import type { NodeEditor } from "./modules/workspaces/workflows/ui/inspector/node-editor";
-import { isWorkflowGraphPath, shouldShowInspector } from "./modules/workspaces/workflows/ui/inspector/open-policy";
-import { getCanvasSurface } from "./modules/workspaces/workflows/canvas/native";
+import { registerWorkflowCommands } from "./modules/workflows/canvas/commands";
+import { registerWorkflowEditor, WORKFLOW_EDITOR_VIEW, WorkflowFileView } from "./modules/workflows/editor/view";
+import { WorkflowController } from "./modules/workflows/engine/controller";
+import { registerFileOpenEvents } from "./modules/workflows/engine/register-file-open";
+import { registerLogicalWorkflowCommands } from "./modules/workflows/lifecycle/commands";
+import { WorkflowCard } from "./modules/workflows/ui/card/card";
+import { INSPECTOR_VIEW_TYPE, WorkflowInspectorView } from "./modules/workflows/ui/inspector/inspector";
+import type { NodeEditor } from "./modules/workflows/ui/inspector/node-editor";
+import { isWorkflowGraphPath, shouldShowInspector } from "./modules/workflows/ui/inspector/open-policy";
+import { getCanvasSurface } from "./modules/workflows/canvas/native";
 import {
   selectWorkflowNode as selectWorkflowNodeInCanvas,
   watchCanvasSelection,
   type NodeSelection,
-} from "./modules/workspaces/workflows/canvas/selection";
-import { isWorkflowSourceExtension } from "./modules/workspaces/workflows/document/format";
+} from "./modules/workflows/canvas/selection";
+import { isWorkflowSourceExtension } from "./modules/workflows/document/format";
 import {
   WORKPAGE_VIEW_TYPE,
   WorkpageView,
   workpageFileExtensions,
-} from "./modules/workspaces/workpages/view";
-import { registerWorkspaceCommands } from "./modules/workspaces/packages/ui/commands";
-import { registerWorkspaceExplorer } from "./modules/workspaces/packages/ui/explorer";
+} from "./modules/workpages/view";
 import { removeEditingToolbarMenu, syncEditingToolbar } from "./integrations/obsidian/editing-toolbar";
 import { syncProjectVaultIcons } from "./integrations/obsidian/iconic";
 import type { ProjectVaultSnapshot } from "./modules/vault-system";
@@ -171,8 +170,7 @@ export default class VaultEnginePlugin extends Plugin {
     });
     registerWorkflowCommands(this);
     registerFileOpenEvents(this);
-    registerWorkspaceCommands(this);
-    registerWorkspaceExplorer(this);
+    registerLogicalWorkflowCommands(this);
     registerVaultSystemHost(this);
     registerPluginCommands(this);
     registerUiChrome(this);
@@ -544,14 +542,14 @@ export default class VaultEnginePlugin extends Plugin {
           return t("settings.section.catalog");
         case "security":
           return t("settings.section.security");
-        case "workspaces":
-          return t("settings.section.workspaces");
         case "integrations":
           return t("settings.section.integrations");
         case "advanced":
           return t("settings.section.advanced");
         case "tools":
           return t("settings.section.tools");
+        case "general":
+          return t("settings.section.general");
         default: {
           const _exhaustive: never = id as never;
           return String(_exhaustive);

@@ -54,7 +54,7 @@ Work page: ejecuta un workflow y muestra su salida nombrada, con un botón **Eje
 - Inserta el resultado en la nota actual o al final de ella.
 - Pestaña **Conexiones**: lista todas las apps del proyecto (con subpestañas **Todas** / **Conectadas** y búsqueda en el catálogo completo), marca las conectadas y abre el Connect Link de cada una.
 - Guarda en disco el catálogo de apps y las herramientas comprimidas para abrir el panel sin esperar a la red; el tamaño y el borrado están en Ajustes.
-- **Workspaces** (opcional en Ajustes): paquetes bajo `Público/Lógica/Workspaces/` con `workspace.json`, workflows `.workflow`, work pages y publicación de Bases. Ejemplo: `Público/Lógica/Workspaces/GitHub/Repositories List/`.
+- **Lógica**: workflows `.workflow` / work pages bajo `Público/Lógica/` o `Privado/Lógica/` (plano o carpetas libres; sin `workspace.json`). Ejemplo: `Público/Lógica/GitHub/Repositories List/`.
 
 ## Bloques de nota
 

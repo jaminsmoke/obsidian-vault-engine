@@ -87,15 +87,13 @@ paleta de comandos. Editing Toolbar es una dependencia que el plugin puede
 instalar con tu permiso desde el primer aviso y desde Integraciones en
 Ajustes; sin ella solo pierdes la barra, no las funciones.
 
-## Workspaces (automatización avanzada)
+## Lógica (automatización avanzada)
 
-En Ajustes, la opción **Usar Workspaces** (requiere la Project API key)
-activa la carpeta `Workspaces/` de tu bóveda: ahí viven los paquetes con
-`workspace.json`, los workflows `.workflow` y las work pages. Desde el
-explorador puedes crear una family, un workspace, un workflow o una work
-page con el botón «+». Esto es la parte avanzada del manual: empieza por
-[Workflows](../workspaces/workflows.md) cuando ya uses bloques con
-soltura.
+Con la Project API key, los workflows (`.workflow`) y work pages viven bajo
+`Público/Lógica/` y `Privado/Lógica/` (en plano o en carpetas libres). Usa
+los comandos **Crear workflow en Lógica…** y **Crear work page en Lógica…**.
+Esto es la parte avanzada del manual: empieza por
+[Workflows](../workflows/workflows.md) cuando ya uses bloques con soltura.
 
 ![Ajustes de Composio](../images/getting-started/ajustes.png)
 

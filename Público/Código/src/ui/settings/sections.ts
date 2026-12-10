@@ -5,7 +5,6 @@ export const SETTINGS_SECTIONS = [
   "connection",
   "catalog",
   "security",
-  "workspaces",
   "integrations",
   "advanced",
   "tools",
@@ -31,7 +30,6 @@ export const SECTION_ROW_IDS: Record<SettingsSectionId, readonly string[]> = {
     "session",
   ],
   security: ["safe-mode", "trusted", "image-domains"],
-  workspaces: ["workspaces", "inspector-open"],
   integrations: [
     "integrations-assisted",
     "integration-editing-toolbar",
@@ -40,7 +38,7 @@ export const SECTION_ROW_IDS: Record<SettingsSectionId, readonly string[]> = {
     "integration-iconic",
     "integrations-review",
   ],
-  advanced: ["base-url"],
+  advanced: ["inspector-open", "base-url"],
   tools: ["tools-panel"],
 };
 
@@ -49,5 +47,7 @@ export function isSettingsSectionId(value: unknown): value is SettingsSectionId 
 }
 
 export function normalizeSettingsSection(value: unknown): SettingsSectionId {
+  // Legado: la página Workspaces se absorbió en Avanzado (inspector).
+  if (value === "workspaces") return "advanced";
   return isSettingsSectionId(value) ? value : DEFAULT_SETTINGS_SECTION;
 }

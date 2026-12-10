@@ -5,7 +5,6 @@ import {
   subvaultFolder,
 } from "../../modules/vault-system/paths";
 import type { VaultType, VaultZone } from "../../modules/vault-system/types";
-import { WORKSPACES_ROOT } from "../../modules/workspaces/paths";
 
 /** Id de comunidad de Iconic (sustituto mantenido de Iconize). */
 export const ICONIC_PLUGIN_ID = "iconic";
@@ -49,12 +48,9 @@ const TYPE_ICONS: Record<VaultType, string> = {
   logica: "lucide-workflow",
 };
 
-/** Icono Lucide recomendado para Workspaces. */
-export const WORKSPACES_ICON = "lucide-layout-dashboard";
-
 /**
  * Mapa de carpetas del Project Vault → icono Lucide de Iconic.
- * Zonas, subbóvedas tipadas y Workspaces.
+ * Zonas y subbóvedas tipadas (Documental · Código · Lógica).
  */
 export function projectVaultFolderIcons(): FolderIconSpec[] {
   const out: FolderIconSpec[] = [];
@@ -64,7 +60,6 @@ export function projectVaultFolderIcons(): FolderIconSpec[] {
       out.push({ path: subvaultFolder(zone, type), icon: TYPE_ICONS[type] });
     }
   }
-  out.push({ path: WORKSPACES_ROOT, icon: WORKSPACES_ICON });
   return out;
 }
 
