@@ -17,7 +17,7 @@ La documentación de uso y seguridad vive en [`Público/Documental/docs/`](Públ
 
 **Manual**:
 
-1. Descarga `main.js`, `manifest.json` y `styles.css` del [último release](https://github.com/jaminsmoke/obsidian-composio-tools/releases/latest).
+1. Descarga `main.js`, `manifest.json` y `styles.css` del [último release](https://github.com/jaminsmoke/obsidian-vault-engine/releases/latest).
 2. Cópialos a `<bóveda>/.obsidian/plugins/vault-engine/`.
 3. Activa **Vault Engine** en Ajustes → Plugins de la comunidad.
 

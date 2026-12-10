@@ -17,7 +17,7 @@ Detailed usage and security notes live in [`Público/Documental/docs/`](Público
 
 **Manual**:
 
-1. Download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/jaminsmoke/obsidian-composio-tools/releases/latest).
+1. Download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/jaminsmoke/obsidian-vault-engine/releases/latest).
 2. Copy them to `<vault>/.obsidian/plugins/vault-engine/`.
 3. Enable **Vault Engine** in Settings → Community plugins.
 

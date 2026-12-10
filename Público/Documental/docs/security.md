@@ -8,7 +8,7 @@ tags:
 
 ## API key
 
-El cifrado y qué ocurre al mover la bóveda están en la sección [Privacy and network del README](https://github.com/jaminsmoke/obsidian-composio-tools#privacy-and-network). La **Project API key** vive en el **SecretStorage** de Obsidian; `data.json` solo guarda el nombre del secreto (`projectApiKeySecretId`), nunca la clave en claro. Si venía de una versión anterior con `projectApiKeyEncrypted`, el plugin la migra al arrancar y borra el campo cifrado.
+El cifrado y qué ocurre al mover la bóveda están en la sección [Privacy and network del README](https://github.com/jaminsmoke/obsidian-vault-engine#privacy-and-network). La **Project API key** vive en el **SecretStorage** de Obsidian; `data.json` solo guarda el nombre del secreto (`projectApiKeySecretId`), nunca la clave en claro. Si venía de una versión anterior con `projectApiKeyEncrypted`, el plugin la migra al arrancar y borra el campo cifrado.
 
 La **Organization API key** se eliminó en 0.5.12: no aportaba más que una etiqueta de proyecto y su alcance es mayor que el de la clave de proyecto. Al actualizar se borran `orgApiKeyEncrypted` / `orgApiKeySecretId` de `data.json` y el secreto asociado.
 

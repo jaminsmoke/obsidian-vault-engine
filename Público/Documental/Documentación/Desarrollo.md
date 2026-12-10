@@ -8,7 +8,7 @@ tags:
 
 ## Código
 
-`C:\Users\jaminsmoke\Documents\Proyectos\Juegos\ObsidianComposioPlugin`
+`C:\Users\jaminsmoke\Documents\Proyectos\Juegos\ObsidianVaultEngine`
 
 ### Árbol objetivo (`src/`)
 
@@ -108,7 +108,7 @@ Así se conserva la API pública (`plugin.loadSettings()`) y el cuerpo puede viv
 
 CI y Release fijan **bun 1.4.0** (`.github/workflows`). Para subirla: cambia `bun-version` en `ci.yml` y `release.yml` a la vez, prueba en local y haz commit. Dependabot actualiza `bun` y `github-actions` semanalmente; CI ejecuta `bun audit --audit-level=high`.
 
-Los comandos están en la sección [Development del README](https://github.com/jaminsmoke/obsidian-composio-tools#development). Copia `main.js`, `manifest.json` y `styles.css` a:
+Los comandos están en la sección [Development del README](https://github.com/jaminsmoke/obsidian-vault-engine#development). Copia `main.js`, `manifest.json` y `styles.css` a:
 
 ```text
 <vault>/.obsidian/plugins/vault-engine/
@@ -117,7 +117,7 @@ Los comandos están en la sección [Development del README](https://github.com/j
 ## Bóvedas
 
 - **Freemings**: `C:\Users\jaminsmoke\Documents\Proyectos\Juegos\Lemmings3D\docs`.
-- **Plugin / Project Vault**: `C:\Users\jaminsmoke\Documents\Proyectos\Juegos\ObsidianComposioPlugin` (raíz del repo).
+- **Plugin / Project Vault**: `C:\Users\jaminsmoke\Documents\Proyectos\Juegos\ObsidianVaultEngine` (raíz del repo).
 
 El plugin está instalado en las dos. La key cifrada se copió con la bóveda; funciona en el mismo usuario de Windows.
 

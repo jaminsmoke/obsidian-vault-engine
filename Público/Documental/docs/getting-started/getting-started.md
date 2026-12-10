@@ -36,7 +36,7 @@ probando con lecturas; la escritura se activa cuando tú decidas.
 **A mano**, si lo descargas de las releases de GitHub:
 
 1. Descarga `main.js`, `manifest.json` y `styles.css` del
-   [último release](https://github.com/jaminsmoke/obsidian-composio-tools/releases/latest).
+   [último release](https://github.com/jaminsmoke/obsidian-vault-engine/releases/latest).
 2. Cópialos en la carpeta de plugins de tu bóveda:
    `<tu bóveda>/.obsidian/plugins/vault-engine/`.
 3. Activa **Vault Engine** en Ajustes → Plugins de la comunidad.

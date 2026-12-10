@@ -1,8 +1,8 @@
 {
   "vaultSystemVersion": 1,
   "kind": "project-vault",
-  "id": "obsidian-composio-plugin",
-  "title": "ObsidianComposioPlugin",
+  "id": "obsidian-vault-engine",
+  "title": "ObsidianVaultEngine",
   "zones": {
     "private": "Privado",
     "public": "Público"

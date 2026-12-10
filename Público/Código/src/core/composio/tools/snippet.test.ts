@@ -13,7 +13,7 @@ const tool = (over: Partial<ComposioTool> = {}): ComposioTool =>
       type: "object",
       properties: {
         owner: { type: "string", default: "jaminsmoke" },
-        repo: { type: "string", default: "obsidian-composio-tools" },
+        repo: { type: "string", default: "obsidian-vault-engine" },
         name: { type: "string", default: "TEST" },
       },
       required: ["owner", "repo", "name"],

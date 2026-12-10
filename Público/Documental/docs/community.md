@@ -7,7 +7,7 @@ Datos para [community.obsidian.md](https://community.obsidian.md/). El alta se h
 | Nombre | Vault Engine |
 | ID | `vault-engine` |
 | Autor | JaminSmoke |
-| Repositorio | https://github.com/jaminsmoke/obsidian-composio-tools |
+| Repositorio | https://github.com/jaminsmoke/obsidian-vault-engine |
 | Descripción (manifiesto) | Turn your vault into a workflow engine: run Composio tools, blocks and automations from a side panel or embedded in your notes. |
 | Versión mínima de Obsidian | 1.15.1 |
 | Licencia | MIT |
@@ -15,15 +15,13 @@ Datos para [community.obsidian.md](https://community.obsidian.md/). El alta se h
 | Web del autor | https://github.com/jaminsmoke |
 | Apoyo | https://github.com/sponsors/jaminsmoke |
 
-## Migración desde Composio Tools
+## Estado Community (migración de id)
 
-El plugin se publicó primero como **Composio Tools** (`composio-tools`). A partir de **0.8.0** el id de comunidad es **`vault-engine`** (nombre visible: Vault Engine).
+El listing antiguo (`composio-tools` → repo `obsidian-composio-tools`) está **archivado**. El producto vive en **`jaminsmoke/obsidian-vault-engine`** con `manifest.id = vault-engine`.
 
-1. Instala **Vault Engine** (`vault-engine`) desde Complementos o copia manual a `.obsidian/plugins/vault-engine/`.
-2. Al primer arranque, si no hay `data.json` nuevo y existe el de `composio-tools`, se copian los ajustes.
-3. Desactiva o desinstala **Composio Tools**. La línea `composio-tools` queda **congelada** (sin features nuevas); el trabajo continúa en Vault Engine.
+Alta: **New plugin** en community.obsidian.md con la URL del repo nuevo y el release **0.8.0**. Después, cada tag vía CI actualiza Community sin reenviar.
 
-Checklist de publicación del id nuevo: misma ficha/repo, id `vault-engine` único en el catálogo, release con tag = versión y assets `main.js`, `manifest.json`, `styles.css`.
+Migración local: instala en `.obsidian/plugins/vault-engine/`; al primer arranque se copian ajustes desde `composio-tools` si existen.
 
 ## Texto de la ficha (español)
 

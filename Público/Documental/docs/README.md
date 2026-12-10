@@ -1,6 +1,6 @@
 # Manual de Vault Engine
 
-Documentación pública de [Vault Engine for Obsidian](https://github.com/jaminsmoke/obsidian-composio-tools), el plugin para ejecutar las herramientas de tus apps conectadas a Composio sin salir de Obsidian.
+Documentación pública de [Vault Engine for Obsidian](https://github.com/jaminsmoke/obsidian-vault-engine), el plugin para ejecutar las herramientas de tus apps conectadas a Composio sin salir de Obsidian.
 
 ## Orden de lectura
 
