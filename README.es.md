@@ -89,7 +89,7 @@ Tipos disponibles: `value`, `fields`, `list`, `table`, `chart`, `timeline`, `for
 
 ## Uso
 
-- Abre el panel en **Ajustes → Vault Engine → Herramientas**, o con el icono de puzzle, el comando **Abrir ajustes de Vault Engine** o el elemento **Vault Engine** de la barra de estado.
+- Abre el panel en **Ajustes → Vault Engine → Integraciones → Composio → Herramientas**, o con el icono de puzzle, el comando **Abrir ajustes de Vault Engine** o el elemento **Vault Engine** de la barra de estado.
 - Busca una herramienta, rellena los campos y pulsa **Ejecutar**.
 - **Usar nota actual** rellena los campos de contenido con la nota abierta.
 - **Insertar resultado** pega el JSON en la nota.

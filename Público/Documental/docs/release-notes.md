@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.67
+
+- **Composio agrupa sus ajustes (P186).** Estado, Conexión, Catálogo y Herramientas pasan a subpáginas de Integraciones → Composio. Ajustes se queda en General, Integraciones, Seguridad y Avanzado; los enlaces antiguos (`status`, `connection`, `catalog`, `tools`) redirigen solos.
+
 ## 0.8.66
 
 - **Bóvedas lee el estado al abrirse (P186).** La subpágina ya no se queda en «no es un Project Vault» si el plugin aún no había descubierto la bóveda; además, las rutas anidadas de `openSettingsSection` navegan de verdad.

@@ -17,7 +17,7 @@ export function buildStatusSettingsPage(tab: VaultEngineSettingTab): SettingDefi
         aliases: t("settings.statusAliases").split(",").map((alias) => alias.trim()),
         desc: t("settings.statusSummaryDesc"),
         render: (setting) => {
-          rememberSection(tab, "status");
+          rememberSection(tab, "integrations");
           tab.renderStatusCard(setting);
         },
       },

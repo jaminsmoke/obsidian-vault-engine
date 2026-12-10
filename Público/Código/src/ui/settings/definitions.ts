@@ -7,15 +7,11 @@ import type { VaultEngineSettingTab } from "./tab";
 import { decorateSettingIcons } from "./appearance";
 import { keyDesc, storeHintText } from "./helpers";
 import { normalizeSettingsSection } from "./sections";
-import { ToolsSettingsPage } from "./tools-panel/page";
 import {
   buildAdvancedSettingsPage,
-  buildCatalogSettingsPage,
-  buildConnectionSettingsPage,
   buildGeneralSettingsPage,
   buildIntegrationsSettingsPage,
   buildSecuritySettingsPage,
-  buildStatusSettingsPage,
 } from "./pages";
 
 export function getSettingDefinitions(this: VaultEngineSettingTab): SettingDefinitionItem[] {
@@ -31,6 +27,12 @@ export function getSettingDefinitions(this: VaultEngineSettingTab): SettingDefin
     : t("settings.toolsNotLoaded");
   const projectFeedback = this.keyFeedback?.kind === "project" ? this.keyFeedback : null;
   const storeHint = storeHintText(secrets, strength);
+  const projectFeedbackDesc = keyDesc(
+    hasProjectKey
+      ? t("settings.keyDescSaved", { hint: scopedKeySettingsHint() })
+      : t("settings.keyDescRequired", { hint: scopedKeySettingsHint() }),
+    projectFeedback,
+  );
   const urlCheck = validateBaseUrl(settings.baseUrl);
   const baseUrlDesc = urlCheck.ok
     ? t("settings.baseUrlDesc")
@@ -43,28 +45,12 @@ export function getSettingDefinitions(this: VaultEngineSettingTab): SettingDefin
 
   const definitions: SettingDefinitionItem[] = [
     buildGeneralSettingsPage(this),
-    buildStatusSettingsPage(this),
-    buildConnectionSettingsPage(this, {
-      hasProjectKey,
-      projectFeedbackDesc: keyDesc(
-        hasProjectKey
-          ? t("settings.keyDescSaved", { hint: scopedKeySettingsHint() })
-          : t("settings.keyDescRequired", { hint: scopedKeySettingsHint() }),
-        projectFeedback,
-      ),
-      storeHint,
-    }),
-    buildCatalogSettingsPage(this, { hasProjectKey, toolsText, sessionText }),
     buildSecuritySettingsPage(),
-    buildIntegrationsSettingsPage(this),
+    buildIntegrationsSettingsPage(this, {
+      connection: { hasProjectKey, projectFeedbackDesc, storeHint },
+      catalog: { hasProjectKey, toolsText, sessionText },
+    }),
     buildAdvancedSettingsPage(baseUrlDesc),
-    {
-      type: "page",
-      id: "tools",
-      name: t("settings.section.tools"),
-      desc: t("settings.section.toolsDesc"),
-      page: () => new ToolsSettingsPage(this.plugin),
-    },
   ];
 
   void Promise.resolve().then(() => {

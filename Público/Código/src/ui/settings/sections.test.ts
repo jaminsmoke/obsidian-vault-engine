@@ -10,33 +10,39 @@ describe("settings sections (P126)", () => {
   test("orden estable de secciones", () => {
     expect([...SETTINGS_SECTIONS]).toEqual([
       "general",
-      "status",
-      "connection",
-      "catalog",
-      "security",
       "integrations",
+      "security",
       "advanced",
-      "tools",
     ]);
   });
 
-  test("cada sección declara filas y tools tiene placeholder", () => {
+  test("cada sección declara filas y Composio agrupa lo suyo", () => {
     for (const id of SETTINGS_SECTIONS) {
       expect(SECTION_ROW_IDS[id].length).toBeGreaterThan(0);
     }
-    expect(SECTION_ROW_IDS.tools).toEqual(["tools-panel"]);
-    expect(SECTION_ROW_IDS.general).toEqual(["locale-mode"]);
-    expect(SECTION_ROW_IDS.status).toEqual(["status-summary"]);
+    expect(SECTION_ROW_IDS.general).toEqual(["locale-mode", "vaults"]);
     expect(SECTION_ROW_IDS.advanced).toEqual(["base-url"]);
-    expect(SECTION_ROW_IDS.integrations.slice(0, 3)).toEqual(["composio", "plugins", "obsidian-core"]);
+    expect(SECTION_ROW_IDS.integrations.slice(0, 5)).toEqual([
+      "composio",
+      "composio-status",
+      "status-summary",
+      "composio-connection",
+      "project-key",
+    ]);
+    expect(SECTION_ROW_IDS.integrations).toContain("composio-tools");
+    expect(SECTION_ROW_IDS.integrations).toContain("plugins");
   });
 
   test("normaliza valores inválidos al default", () => {
-    expect(normalizeSettingsSection("catalog")).toBe("catalog");
+    expect(normalizeSettingsSection("integrations")).toBe("integrations");
+    expect(normalizeSettingsSection("status")).toBe("integrations");
+    expect(normalizeSettingsSection("connection")).toBe("integrations");
+    expect(normalizeSettingsSection("catalog")).toBe("integrations");
+    expect(normalizeSettingsSection("tools")).toBe("integrations");
     expect(normalizeSettingsSection("workspaces")).toBe("advanced");
     expect(normalizeSettingsSection("view")).toBe(DEFAULT_SETTINGS_SECTION);
-    expect(normalizeSettingsSection(undefined)).toBe("status");
-    expect(normalizeSettingsSection(null)).toBe("status");
+    expect(normalizeSettingsSection(undefined)).toBe("integrations");
+    expect(normalizeSettingsSection(null)).toBe("integrations");
   });
 
   test("no hay ids de fila duplicados entre secciones", () => {

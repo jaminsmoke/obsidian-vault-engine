@@ -7,7 +7,8 @@ compruebas que todo está bien antes de ejecutar herramientas en tus notas. Los 
 
 ## Abrir el panel
 
-El panel vive en **Ajustes → Vault Engine → Herramientas** y puedes abrirlo de
+El panel vive en **Ajustes → Vault Engine → Integraciones → Composio →
+Herramientas** y puedes abrirlo de
 tres formas equivalentes:
 
 - Con el **icono de puzzle** de la barra lateral.
@@ -107,19 +108,18 @@ Ajustes → Vault Engine Tools se organiza por páginas:
   de contención. Cada nodo tiene **Abrir panel**; también puedes organizar
   documentos o inicializar el proyecto. Si la bóveda aún no es un Project
   Vault, la página ofrece crearlo.
-- **Estado**: resumen de conexión y semáforo de seguridad.
-- **Conexión**: Project API key, User ID y cuentas conectadas.
-- **Catálogo**: toolkits permitidos, política de escritura, cachés y tools.
-- **Seguridad**: modo seguro, carpetas de confianza y hosts de imagen.
-- **Integraciones**: se divide en tres subpáginas:
-  - **Composio**: resumen de la clave y el User ID, con accesos a Conexión,
-    Catálogo y Herramientas.
+- **Integraciones**: tres subpáginas:
+  - **Composio**: resumen de la clave y el User ID, y dentro de ella:
+    - **Estado**: conexión y semáforo de seguridad.
+    - **Conexión**: Project API key, User ID y cuentas conectadas.
+    - **Catálogo**: toolkits permitidos, política de escritura, cachés y tools.
+    - **Herramientas**: panel de conexiones y catálogo de apps.
   - **Plugins de Obsidian**: instalación asistida, plugins recomendados y
     revisión de integraciones.
   - **Obsidian**: inspector al abrir un workflow y enlace a los ajustes de
     Obsidian.
+- **Seguridad**: modo seguro, carpetas de confianza y hosts de imagen.
 - **Avanzado**: URL base de la API.
-- **Herramientas**: panel de conexiones y catálogo de apps.
 
 ## Integraciones opcionales
 

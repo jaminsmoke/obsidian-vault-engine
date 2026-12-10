@@ -67,7 +67,7 @@ class VaultsSettingsPage extends SettingPage {
       .setName(protocol.title || protocol.id)
       .setDesc(
         t("settings.vaults.projectDesc", {
-          root: snapshot.root,
+          root: snapshot.root || "/",
           git: gitLabel(snapshot),
           publication: publicationLabel(snapshot),
         }),

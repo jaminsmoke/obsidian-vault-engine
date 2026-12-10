@@ -32,7 +32,7 @@ describe("DEFAULT_SETTINGS", () => {
   });
 
   test("arranca en la sección Estado", () => {
-    expect(DEFAULT_SETTINGS.settingsSection).toBe("status");
+    expect(DEFAULT_SETTINGS.settingsSection).toBe("integrations");
     expect(DEFAULT_SETTINGS.gruposPlegados).toEqual({});
   });
 

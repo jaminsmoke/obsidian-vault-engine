@@ -44,7 +44,7 @@ export function buildCatalogSettingsPage(
             name: t("settings.toolsName"),
             desc: opts.toolsText,
             render: (setting) => {
-              rememberSection(tab, "catalog");
+              rememberSection(tab, "integrations");
               setting.addButton((button) =>
                 button
                   .setButtonText(t("common.refresh"))

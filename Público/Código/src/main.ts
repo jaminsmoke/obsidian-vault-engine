@@ -512,7 +512,15 @@ export default class VaultEnginePlugin extends Plugin {
    * anidadas con `/` (`integrations/composio`, `general/vaults`, …).
    */
   openSettingsSection(section?: string): void {
-    const path = section ? section.split("/").filter(Boolean) : [];
+    // Legado P186: estas páginas ahora cuelgan de Integraciones → Composio.
+    const aliases: Record<string, string> = {
+      status: "integrations/composio/status",
+      connection: "integrations/composio/connection",
+      catalog: "integrations/composio/catalog",
+      tools: "integrations/composio/tools",
+    };
+    const resolved = section ? (aliases[section] ?? section) : section;
+    const path = resolved ? resolved.split("/").filter(Boolean) : [];
     if (path.length) {
       this.settings.settingsSection = path[0];
       void this.saveSettings();
@@ -536,10 +544,13 @@ export default class VaultEnginePlugin extends Plugin {
     const sectionLabel = (id: string): string => {
       switch (id) {
         case "status":
+        case "composio-status":
           return t("settings.section.status");
         case "connection":
+        case "composio-connection":
           return t("settings.section.connection");
         case "catalog":
+        case "composio-catalog":
           return t("settings.section.catalog");
         case "security":
           return t("settings.section.security");
@@ -548,6 +559,7 @@ export default class VaultEnginePlugin extends Plugin {
         case "advanced":
           return t("settings.section.advanced");
         case "tools":
+        case "composio-tools":
           return t("settings.section.tools");
         case "general":
           return t("settings.section.general");

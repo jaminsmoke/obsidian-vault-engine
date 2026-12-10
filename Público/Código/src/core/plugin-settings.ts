@@ -88,7 +88,7 @@ export const DEFAULT_SETTINGS: VaultEngineSettings = {
   dominiosImagenPermitidos: [],
   /** Legado pre-P126; la navegación usa `settingsSection`. */
   gruposPlegados: {},
-  settingsSection: "status",
+  settingsSection: "integrations",
   localeMode: "obsidian",
   onboardingDone: false,
   onboardingSkipped: false,

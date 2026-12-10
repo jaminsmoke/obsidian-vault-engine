@@ -15,7 +15,7 @@ export class ToolsSettingsPage extends SettingPage {
   }
 
   display(): void {
-    this.plugin.settings.settingsSection = "tools";
+    this.plugin.settings.settingsSection = "integrations";
     void this.plugin.saveSettings();
     this.containerEl.empty();
     this.containerEl.addClass("ve-tools-settings-page");

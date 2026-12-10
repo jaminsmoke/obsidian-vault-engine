@@ -29,7 +29,7 @@ export function buildConnectionSettingsPage(
             name: t("settings.projectKeyName"),
             desc: opts.projectFeedbackDesc,
             render: (setting) => {
-              rememberSection(tab, "connection");
+              rememberSection(tab, "integrations");
               tab.renderKeyRow(setting, opts.hasProjectKey);
             },
           },

@@ -14,12 +14,25 @@ import {
 import { RecommendedPluginsModal } from "../../recommended-plugins";
 import { promptAssistedInstall } from "../../assisted-install";
 import type { VaultEngineSettingTab } from "../tab";
+import { ToolsSettingsPage } from "../tools-panel/page";
+import { buildCatalogSettingsPage } from "./catalog";
+import { buildConnectionSettingsPage } from "./connection";
 import { rememberSection } from "./remember-section";
+import { buildStatusSettingsPage } from "./status";
 
 function integrationStatus(state: PluginState): string {
   if (state === "enabled") return t("integrations.statusEnabled");
   if (state === "disabled") return t("integrations.statusDisabled");
   return t("integrations.statusMissing");
+}
+
+export interface ComposioPageOptions {
+  connection: {
+    hasProjectKey: boolean;
+    projectFeedbackDesc: string | DocumentFragment;
+    storeHint: string;
+  };
+  catalog: { hasProjectKey: boolean; toolsText: string; sessionText: string };
 }
 
 function composioItems(tab: VaultEngineSettingTab): SettingDefinitionItem[] {
@@ -37,18 +50,17 @@ function composioItems(tab: VaultEngineSettingTab): SettingDefinitionItem[] {
         setting.addButton((button) =>
           button
             .setButtonText(t("settings.integrations.openConnection"))
-            .setCta()
-            .onClick(() => tab.plugin.openSettingsSection("connection")),
+            .onClick(() => tab.plugin.openSettingsSection("integrations/composio/connection")),
         );
         setting.addButton((button) =>
           button
             .setButtonText(t("settings.integrations.openCatalog"))
-            .onClick(() => tab.plugin.openSettingsSection("catalog")),
+            .onClick(() => tab.plugin.openSettingsSection("integrations/composio/catalog")),
         );
         setting.addButton((button) =>
           button
             .setButtonText(t("settings.integrations.openTools"))
-            .onClick(() => tab.plugin.openToolsSettings()),
+            .onClick(() => tab.plugin.openSettingsSection("integrations/composio/tools")),
         );
       },
     },
@@ -153,7 +165,10 @@ function obsidianItems(tab: VaultEngineSettingTab): SettingDefinitionItem[] {
 }
 
 /** Página Ajustes → Integraciones, con subpáginas por familia. */
-export function buildIntegrationsSettingsPage(tab: VaultEngineSettingTab): SettingDefinitionItem {
+export function buildIntegrationsSettingsPage(
+  tab: VaultEngineSettingTab,
+  opts: ComposioPageOptions,
+): SettingDefinitionItem {
   return {
     type: "page",
     id: "integrations",
@@ -165,7 +180,28 @@ export function buildIntegrationsSettingsPage(tab: VaultEngineSettingTab): Setti
         id: "composio",
         name: t("settings.integrations.composio"),
         desc: t("settings.integrations.composioDesc"),
-        items: composioItems(tab),
+        items: [
+          {
+            ...buildStatusSettingsPage(tab),
+            id: "composio-status",
+          },
+          {
+            ...buildConnectionSettingsPage(tab, opts.connection),
+            id: "composio-connection",
+          },
+          {
+            ...buildCatalogSettingsPage(tab, opts.catalog),
+            id: "composio-catalog",
+          },
+          {
+            type: "page",
+            id: "composio-tools",
+            name: t("settings.section.tools"),
+            desc: t("settings.section.toolsDesc"),
+            page: () => new ToolsSettingsPage(tab.plugin),
+          },
+          ...composioItems(tab),
+        ],
       },
       {
         type: "page",
