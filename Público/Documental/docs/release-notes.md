@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.62
+
+- **Editing Toolbar sigue siendo dependencia (P183).** El aviso y la descripción aclaran que se usa para el menú de inserción y las acciones de edición de documentos.
+
 ## 0.8.61
 
 - **Limpieza real de la Organization API key (P182).** 0.8.60 quitó los campos de los valores por defecto, pero `Object.assign` aún los copiaba del `data.json`; ahora se borran del objeto cargado y el guardado los elimina.
