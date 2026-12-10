@@ -61,7 +61,7 @@ export const vaultSystemEn = {
   "vs.init.confirm": "Initialize Project Vault",
   "vs.init.skip": "Not now",
   "vs.init.done": "Project Vault initialized.",
-  "vs.init.already": "This vault is already a Project Vault.",
+  "vs.init.already": "This vault is already a Project Vault; nothing was changed.",
   "vs.ignore.offer": "No complete private zone exclusion was recognized in .gitignore. Add one and review already tracked files before publishing.",
   "vs.ignore.add": "Add exclusion",
   "vs.ignore.changed": "A private zone exclusion was added to .gitignore. Already tracked files remain in Git; review them before publishing.",

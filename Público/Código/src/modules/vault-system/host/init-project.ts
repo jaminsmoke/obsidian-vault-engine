@@ -9,6 +9,7 @@ import {
   isEligibleForProjectVaultInit,
   projectVaultIdFromName,
 } from "../scaffold/init-eligibility";
+import { initReportKey } from "../scaffold/init-messages";
 import { scaffoldEmptyProjectVault } from "../scaffold/scaffold";
 import { mergeProjectVaultGitignore } from "../scaffold/gitignore-template";
 import { applyProjectVaultHygiene } from "./hygiene";
@@ -134,7 +135,7 @@ class InitProjectVaultModal extends Modal {
       cls: "ve-modal-hint",
     });
 
-    if (this.reportText) contentEl.createEl("p", { text: this.reportText, cls: "ve-modal-hint" });
+    if (this.reportText) contentEl.createDiv({ text: this.reportText, cls: "ve-init-report" });
 
     new Setting(contentEl)
       .setName(t("vs.init.id"))
@@ -193,7 +194,9 @@ class InitProjectVaultModal extends Modal {
     this.busy = true;
     try {
       const adapter = this.app.vault.adapter;
-      if (await adapter.exists(PROJECT_VAULT_PROTOCOL_NAME)) {
+      const protocolExists = await adapter.exists(PROJECT_VAULT_PROTOCOL_NAME);
+      const already = Boolean(this.plugin.projectVault) || protocolExists;
+      if (protocolExists) {
         const existing = parseProjectVaultProtocol(await adapter.read(PROJECT_VAULT_PROTOCOL_NAME));
         if (existing.zones.private !== ZONE_FOLDER.private || existing.zones.public !== ZONE_FOLDER.public) {
           throw new Error(t("vs.init.customZones"));
@@ -240,10 +243,16 @@ class InitProjectVaultModal extends Modal {
       }
       this.plugin.settings.projectVaultInitSkipped = false;
       await this.plugin.saveSettings();
+      const messageKey = initReportKey({
+        already,
+        created: report.created.length,
+        ignoreUnchanged: ignoreResult !== "created" && ignoreResult !== "updated",
+        incomplete: false,
+      });
       this.finished = true;
-      this.reportText = [t("vs.init.done"), summary, warning].filter(Boolean).join("\n");
+      this.reportText = [t(messageKey), summary, warning].filter(Boolean).join("\n");
       this.render();
-      new Notice(t("vs.init.done"));
+      new Notice(t(messageKey), messageKey === "vs.init.already" ? 8000 : undefined);
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       new Notice(`${t("common.error")}: ${message}`);

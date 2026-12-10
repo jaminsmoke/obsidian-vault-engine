@@ -61,7 +61,7 @@ export const vaultSystemEs = {
   "vs.init.confirm": "Inicializar Project Vault",
   "vs.init.skip": "Ahora no",
   "vs.init.done": "Project Vault inicializado.",
-  "vs.init.already": "Esta bóveda ya es un Project Vault.",
+  "vs.init.already": "Esta bóveda ya es un Project Vault; no se ha modificado nada.",
   "vs.ignore.offer": "No se ha reconocido una exclusión completa de la zona privada en .gitignore. Añádela y revisa los archivos ya versionados antes de publicar.",
   "vs.ignore.add": "Añadir exclusión",
   "vs.ignore.changed": "Se añadió la exclusión de la zona privada a .gitignore. Los archivos ya versionados siguen incluidos en Git; revísalos antes de publicar.",

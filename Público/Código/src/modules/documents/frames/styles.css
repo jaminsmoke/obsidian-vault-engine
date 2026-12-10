@@ -449,6 +449,16 @@
   font-size: var(--font-ui-small);
 }
 
+.ve-init-report {
+  max-height: 12rem;
+  margin: 0 0 1rem;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
 .ve-workflow-file-preview {
   margin: -0.5rem 0 1rem;
   color: var(--text-muted);

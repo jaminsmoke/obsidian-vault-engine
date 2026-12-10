@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.58
+
+- **Reinicializar el Project Vault ya no trunca el informe (P178).** El informe se muestra con saltos de línea y desplazamiento; si no cambió nada, el aviso dice que ya era un Project Vault y que no se tocó nada.
+
 ## 0.8.57
 
 - **Ruta final y carpeta explicada al crear (P177).** Los diálogos de workflow y work page muestran dónde se guardará el archivo; la carpeta prerrellenada se explica y se puede vaciar con un clic.
