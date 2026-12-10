@@ -5,6 +5,7 @@ import type VaultEnginePlugin from "../../../main";
 import { PROJECT_VAULT_PROTOCOL_NAME, ZONE_FOLDER } from "../model/paths";
 import { parseProjectVaultProtocol } from "../protocol/format";
 import {
+  countOutsideZoneFiles,
   isEligibleForProjectVaultInit,
   projectVaultIdFromName,
 } from "../scaffold/init-eligibility";
@@ -36,13 +37,12 @@ export async function shouldOfferProjectVaultInit(
 ): Promise<boolean> {
   if (plugin.settings.projectVaultInitSkipped) return false;
   if (plugin.projectVault) return false;
-  const hasProtocol = Boolean(
-    plugin.app.vault.getAbstractFileByPath(PROJECT_VAULT_PROTOCOL_NAME),
-  );
+  const hasProtocol = await plugin.app.vault.adapter.exists(PROJECT_VAULT_PROTOCOL_NAME);
   const rootEntryNames = await listRootEntryNames(plugin);
   return isEligibleForProjectVaultInit({
     hasProjectProtocol: hasProtocol,
     rootEntryNames,
+    configDir: plugin.app.vault.configDir,
   });
 }
 
@@ -209,7 +209,18 @@ class InitProjectVaultModal extends Modal {
         report.failed.push({ path: PROJECT_VAULT_PROTOCOL_NAME, message: error instanceof Error ? error.message : String(error) });
       }
       const summary = t("vs.init.summary", { created: report.created.length, existing: report.existing.length });
-      const warning = [ignoreResult ? t(ignoreResult === "unchanged" ? "vs.ignore.unchanged" : "vs.ignore.changed") : t("vs.init.ignoreWarning"),
+      let outside: string;
+      try {
+        const count = await countOutsideZoneFiles(
+          (path) => adapter.list(path),
+          [ZONE_FOLDER.private, ZONE_FOLDER.public],
+          this.app.vault.configDir,
+        );
+        outside = t("vs.init.outside", { count });
+      } catch {
+        outside = t("vs.init.outsideUnknown");
+      }
+      const warning = [outside, ignoreResult ? t(ignoreResult === "unchanged" ? "vs.ignore.unchanged" : "vs.ignore.changed") : t("vs.init.ignoreWarning"),
         t("vs.init.trackedWarning")].join("\n");
       if (report.failed.length || report.missing.length) {
         const failed = report.failed.map((entry) => `${entry.path}: ${entry.message}`).join("; ");

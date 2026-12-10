@@ -1,29 +1,65 @@
-/**
- * Entradas de primer nivel que no impiden ofrecer «Inicializar Project Vault».
- * (ruido típico de Obsidian / git / SO)
- */
+import { PROJECT_VAULT_IGNORE_FILTERS } from "../hygiene/hygiene";
+
+/** Entradas técnicas que no cuentan como contenido del proyecto. */
 const ROOT_NOISE = new Set([
   ".obsidian",
   ".git",
   ".gitignore",
   ".gitattributes",
+  "project-vault.json",
   ".DS_Store",
   "Thumbs.db",
+  ...PROJECT_VAULT_IGNORE_FILTERS,
 ]);
 
-/**
- * True si la raíz no tiene un Project Vault y solo hay ruido mínimo
- * (carpeta vacía o casi vacía).
- */
+export type ProjectVaultInitState = "empty" | "with-content" | "initialized";
+
+/** Clasifica la raíz sin tocar su contenido. */
+export function projectVaultInitState(options: {
+  hasProjectProtocol: boolean;
+  rootEntryNames: readonly string[];
+  configDir?: string;
+}): ProjectVaultInitState {
+  if (options.hasProjectProtocol) return "initialized";
+  return options.rootEntryNames.every((name) => isInitNoise(name, options.configDir))
+    ? "empty" : "with-content";
+}
+
+/** Conserva la API booleana para los consumidores existentes. */
 export function isEligibleForProjectVaultInit(options: {
   hasProjectProtocol: boolean;
   rootEntryNames: readonly string[];
+  configDir?: string;
 }): boolean {
-  if (options.hasProjectProtocol) return false;
-  return options.rootEntryNames.every((name) => {
-    const top = name.replace(/\\/g, "/").split("/")[0] ?? name;
-    return ROOT_NOISE.has(top);
-  });
+  return projectVaultInitState(options) !== "initialized";
+}
+
+export function isInitNoise(path: string, configDir = ""): boolean {
+  const parts = path.replace(/\\/g, "/").replace(/^\/+/, "").split("/");
+  const configRoot = configDir.replace(/\\/g, "/").replace(/^\/+/, "").split("/")[0];
+  return parts.some((part) => ROOT_NOISE.has(part)) || (configRoot !== "" && parts[0] === configRoot);
+}
+
+/** Cuenta archivos físicos fuera de las zonas, excluyendo ruido en cualquier nivel. */
+export async function countOutsideZoneFiles(
+  list: (path: string) => Promise<{ files: string[]; folders: string[] }>,
+  zones: readonly string[],
+  configDir?: string,
+): Promise<number> {
+  const excluded = zones.map((zone) => zone.replace(/\\/g, "/").replace(/^\/+|\/+$/g, ""));
+  const outside = (path: string) => {
+    const normalized = path.replace(/\\/g, "/").replace(/^\/+|\/+$/g, "");
+    return !isInitNoise(normalized, configDir)
+      && !excluded.some((zone) => normalized === zone || normalized.startsWith(`${zone}/`));
+  };
+  let count = 0;
+  const pending = [""];
+  while (pending.length) {
+    const listing = await list(pending.pop() ?? "");
+    count += listing.files.filter(outside).length;
+    pending.push(...listing.folders.filter(outside));
+  }
+  return count;
 }
 
 /** Slug estable para `project-vault.json` id a partir del nombre del vault. */

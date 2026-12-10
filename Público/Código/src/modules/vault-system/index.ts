@@ -85,6 +85,7 @@ export {
 } from "./host/init-project";
 export {
   isEligibleForProjectVaultInit,
+  projectVaultInitState,
   projectVaultIdFromName,
 } from "./scaffold/init-eligibility";
 
