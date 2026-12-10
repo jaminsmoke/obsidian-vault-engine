@@ -124,7 +124,8 @@ export const es: Record<MessageKey, string> = {
   "common.pluginNotice": "{message}",
   "common.noResults": "Sin resultados.",
 
-  "view.currentProject": "Proyecto actual",
+  "view.composioUser": "User ID de Composio: {id}",
+  "view.composioUserHelp": "Identifica la sesión que usa tu clave de Composio. No es el Project Vault ni un proyecto de Composio.",
   "view.toolsCount": "{count} herramientas",
   "view.toolsNotLoaded": "herramientas sin cargar",
   "view.loadCatalogBody": "Todo listo. Carga el catálogo de herramientas para empezar.",

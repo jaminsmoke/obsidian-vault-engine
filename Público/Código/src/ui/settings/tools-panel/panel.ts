@@ -146,15 +146,14 @@ export class ToolsPanel {
     this.renderConnections(root, chrome);
   }
 
-  /** Proyecto / user / refresh — sin título (lo pone el SettingPage). */
+  /** Proyecto / User ID de Composio / refresh — sin título (lo pone el SettingPage). */
   private renderMetaBar(chrome: HTMLElement): void {
     const bar = chrome.createDiv({ cls: "ve-tools-meta" });
     const subtitle = bar.createDiv({ cls: "ve-subtitle" });
-    const project =
-      this.plugin.settings.projectName ||
-      this.plugin.settings.projectId ||
-      t("view.currentProject");
-    const parts = [project, this.plugin.settings.userId];
+    const project = this.plugin.settings.projectName || this.plugin.settings.projectId;
+    const parts = project ? [project] : [];
+    parts.push(t("view.composioUser", { id: this.plugin.settings.userId }));
+    subtitle.setAttribute("title", t("view.composioUserHelp"));
     if (this.toolkitsLoaded) {
       parts.push(
         t("conn.summary", {

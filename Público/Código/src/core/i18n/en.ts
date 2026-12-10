@@ -120,7 +120,8 @@ export const en = {
   "common.pluginNotice": "{message}",
   "common.noResults": "No results.",
 
-  "view.currentProject": "Current project",
+  "view.composioUser": "Composio User ID: {id}",
+  "view.composioUserHelp": "Identifies the session that uses your Composio key. It is not the Project Vault or a Composio project.",
   "view.toolsCount": "{count} tools",
   "view.toolsNotLoaded": "tools not loaded",
   "view.loadCatalogBody": "All set. Load the tool catalog to get started.",

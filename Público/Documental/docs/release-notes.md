@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.54
+
+- **El User ID ya no se presenta como proyecto (P174).** En Herramientas la línea superior dice «User ID de Composio», con un tooltip que aclara que no es el Project Vault ni un proyecto de Composio.
+
 ## 0.8.53
 
 - **Vista previa del nombre del workflow (P173).** El diálogo de creación muestra el nombre de archivo final mientras escribes y avisa si se normalizan acentos, espacios o símbolos.
