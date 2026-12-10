@@ -1,4 +1,3 @@
-import { Notice } from "obsidian";
 import { t } from "../core/i18n";
 import { syncProjectVaultIcons } from "../integrations/obsidian/iconic";
 import type VaultEnginePlugin from "../main";
@@ -6,7 +5,6 @@ import {
   applyProjectVaultHygiene,
   discoverProjectVaultFromAppAsync,
   openInitProjectVaultModal,
-  PROJECT_VAULT_PROTOCOL_NAME,
   refreshProjectVaultExplorer,
   registerProjectVaultExplorer,
   registerProjectVaultInitOffer,
@@ -36,13 +34,6 @@ export function registerVaultSystemHost(plugin: VaultEnginePlugin): void {
     id: "init-project-vault",
     name: t("cmd.initProjectVault"),
     callback: () => {
-      if (
-        plugin.projectVault ||
-        plugin.app.vault.getAbstractFileByPath(PROJECT_VAULT_PROTOCOL_NAME)
-      ) {
-        new Notice(t("vs.init.already"));
-        return;
-      }
       openInitProjectVaultModal(plugin);
     },
   });

@@ -1,8 +1,9 @@
 import { normalizePath, type App } from "obsidian";
 import { ensureFolderTree } from "../../../core/runtime/vault-path";
 import {
+  applyScaffoldPlan,
   planEmptyProjectVault,
-  type ScaffoldPlan,
+  type ScaffoldReport,
   type ScaffoldProjectOptions,
 } from "./scaffold-plan";
 
@@ -16,17 +17,17 @@ export { planEmptyProjectVault } from "./scaffold-plan";
 export async function scaffoldEmptyProjectVault(
   app: App,
   options: ScaffoldProjectOptions,
-): Promise<ScaffoldPlan> {
-  const plan = planEmptyProjectVault(options);
-  for (const folder of plan.folders) {
-    await ensureFolderTree(app.vault, normalizePath(folder));
-  }
-  for (const file of plan.files) {
-    const path = normalizePath(file.path);
-    if (app.vault.getAbstractFileByPath(path)) continue;
-    const parent = path.includes("/") ? path.slice(0, path.lastIndexOf("/")) : "";
-    if (parent) await ensureFolderTree(app.vault, parent);
-    await app.vault.create(path, file.content);
-  }
-  return plan;
+): Promise<ScaffoldReport> {
+  const vault = app.vault;
+  return applyScaffoldPlan(planEmptyProjectVault(options), {
+    ensureFolder: (path) => ensureFolderTree(vault, normalizePath(path)),
+    exists: (path) => vault.adapter.exists(normalizePath(path)),
+    isFile: async (path) => (await vault.adapter.stat(normalizePath(path)))?.type === "file",
+    create: async (file) => {
+      const path = normalizePath(file.path);
+      const parent = path.includes("/") ? path.slice(0, path.lastIndexOf("/")) : "";
+      if (parent) await ensureFolderTree(vault, parent);
+      await vault.create(path, file.content);
+    },
+  });
 }

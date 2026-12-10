@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.39
+
+- **Inicialización recuperable del Project Vault (P159).** Se conservan los archivos existentes, incluidos los ocultos; los fallos parciales se detallan y permiten reintentar. Si ya existe `.gitignore`, revisa manualmente que excluya `Privado` y los archivos ya versionados antes de publicar.
+
 ## 0.8.38
 
 - **Consentimiento de Templater (P163).** Los workflows respetan el permiso configurado en Ajustes → Integraciones. Se migra el consentimiento antiguo sin volver a activar un permiso retirado.

@@ -23,6 +23,54 @@ export type ScaffoldPlan = {
   files: ScaffoldFile[];
 };
 
+export type ScaffoldReport = {
+  created: string[];
+  existing: string[];
+  failed: { path: string; message: string }[];
+  missing: string[];
+};
+
+export type ScaffoldHost = {
+  ensureFolder: (path: string) => Promise<void>;
+  exists: (path: string) => Promise<boolean>;
+  isFile: (path: string) => Promise<boolean>;
+  create: (file: ScaffoldFile) => Promise<void>;
+};
+
+/** Aplica el plan sin sobrescribir y verifica todos los archivos, aunque haya fallos. */
+export async function applyScaffoldPlan(plan: ScaffoldPlan, host: ScaffoldHost): Promise<ScaffoldReport> {
+  const report: ScaffoldReport = { created: [], existing: [], failed: [], missing: [] };
+  for (const folder of plan.folders) {
+    try {
+      await host.ensureFolder(folder);
+    } catch (error) {
+      report.failed.push({ path: folder, message: error instanceof Error ? error.message : String(error) });
+    }
+  }
+  for (const file of plan.files) {
+    try {
+      if (await host.exists(file.path)) {
+        if (!(await host.isFile(file.path))) throw new Error("Not a file");
+        report.existing.push(file.path);
+        continue;
+      }
+      await host.create(file);
+      report.created.push(file.path);
+    } catch (error) {
+      report.failed.push({ path: file.path, message: error instanceof Error ? error.message : String(error) });
+    }
+  }
+  for (const file of plan.files) {
+    try {
+      if (!(await host.isFile(file.path))) report.missing.push(file.path);
+    } catch (error) {
+      report.missing.push(file.path);
+      report.failed.push({ path: file.path, message: error instanceof Error ? error.message : String(error) });
+    }
+  }
+  return report;
+}
+
 export type ScaffoldProjectOptions = {
   id: string;
   title: string;

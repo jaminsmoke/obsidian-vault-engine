@@ -2,7 +2,8 @@ import { Modal, Notice, Setting } from "obsidian";
 import { t } from "../../../core/i18n";
 import { syncProjectVaultIcons } from "../../../integrations/obsidian/iconic";
 import type VaultEnginePlugin from "../../../main";
-import { PROJECT_VAULT_PROTOCOL_NAME } from "../model/paths";
+import { PROJECT_VAULT_PROTOCOL_NAME, ZONE_FOLDER } from "../model/paths";
+import { parseProjectVaultProtocol } from "../protocol/format";
 import {
   isEligibleForProjectVaultInit,
   projectVaultIdFromName,
@@ -63,6 +64,8 @@ class InitProjectVaultModal extends Modal {
   private draftId = "";
   private draftTitle = "";
   private busy = false;
+  private reportText = "";
+  private finished = false;
 
   constructor(private readonly plugin: VaultEnginePlugin) {
     super(plugin.app);
@@ -88,6 +91,8 @@ class InitProjectVaultModal extends Modal {
       cls: "ve-modal-hint",
     });
 
+    if (this.reportText) contentEl.createEl("p", { text: this.reportText, cls: "ve-modal-hint" });
+
     new Setting(contentEl)
       .setName(t("vs.init.id"))
       .setDesc(t("vs.init.idDesc"))
@@ -106,20 +111,20 @@ class InitProjectVaultModal extends Modal {
         }),
       );
 
-    new Setting(contentEl)
-      .addButton((button) =>
-        button.setButtonText(t("vs.init.skip")).onClick(() => {
-          void this.skip();
-        }),
-      )
-      .addButton((button) =>
-        button
-          .setButtonText(t("vs.init.confirm"))
+    const actions = new Setting(contentEl);
+    actions.addButton((button) =>
+      button.setButtonText(t(this.finished ? "vs.init.close" : "vs.init.skip")).onClick(() => {
+        if (this.finished) this.close();
+        else void this.skip();
+      }),
+    );
+    if (!this.finished) {
+      actions.addButton((button) =>
+        button.setButtonText(t(this.reportText ? "vs.init.retry" : "vs.init.confirm"))
           .setCta()
-          .onClick(() => {
-            void this.confirm();
-          }),
+          .onClick(() => { void this.confirm(); }),
       );
+    }
   }
 
   private async skip(): Promise<void> {
@@ -138,17 +143,41 @@ class InitProjectVaultModal extends Modal {
     }
     this.busy = true;
     try {
-      await scaffoldEmptyProjectVault(this.app, { id, title });
+      const adapter = this.app.vault.adapter;
+      if (await adapter.exists(PROJECT_VAULT_PROTOCOL_NAME)) {
+        const existing = parseProjectVaultProtocol(await adapter.read(PROJECT_VAULT_PROTOCOL_NAME));
+        if (existing.zones.private !== ZONE_FOLDER.private || existing.zones.public !== ZONE_FOLDER.public) {
+          throw new Error(t("vs.init.customZones"));
+        }
+      }
+      const report = await scaffoldEmptyProjectVault(this.app, { id, title });
+      try {
+        applyProjectVaultHygiene(this.app);
+        this.plugin.projectVault = await discoverProjectVaultFromAppAsync(this.app);
+        refreshProjectVaultExplorer();
+        if (this.plugin.projectVault) syncProjectVaultIcons(this.app, this.plugin.settings);
+        else report.failed.push({ path: PROJECT_VAULT_PROTOCOL_NAME, message: t("vs.init.discoveryFailed") });
+      } catch (error) {
+        report.failed.push({ path: PROJECT_VAULT_PROTOCOL_NAME, message: error instanceof Error ? error.message : String(error) });
+      }
+      const summary = t("vs.init.summary", { created: report.created.length, existing: report.existing.length });
+      const warning = report.existing.includes(".gitignore") || report.missing.includes(".gitignore")
+        ? t("vs.init.ignoreWarning") : t("vs.init.trackedWarning");
+      if (report.failed.length || report.missing.length) {
+        const failed = report.failed.map((entry) => `${entry.path}: ${entry.message}`).join("; ");
+        this.reportText = [summary, failed && t("vs.init.failed", { files: failed }),
+          report.missing.length && t("vs.init.missing", { files: report.missing.join(", ") }), warning]
+          .filter(Boolean).join("\n");
+        this.render();
+        new Notice(t("vs.init.incomplete"), 10000);
+        return;
+      }
       this.plugin.settings.projectVaultInitSkipped = false;
       await this.plugin.saveSettings();
-      this.plugin.projectVault = await discoverProjectVaultFromAppAsync(this.app);
-      refreshProjectVaultExplorer();
-      if (this.plugin.projectVault) {
-        applyProjectVaultHygiene(this.app);
-        syncProjectVaultIcons(this.app, this.plugin.settings);
-      }
+      this.finished = true;
+      this.reportText = [t("vs.init.done"), summary, warning].filter(Boolean).join("\n");
+      this.render();
       new Notice(t("vs.init.done"));
-      this.close();
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       new Notice(`${t("common.error")}: ${message}`);
