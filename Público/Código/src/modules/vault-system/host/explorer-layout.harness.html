@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>P148 Explorer layout harness</title>
+    <style>
+      :root {
+        --radius-s: 4px;
+        --font-ui-smaller: 11px;
+        --font-medium: 500;
+        --font-semibold: 600;
+        --font-ui-small: 12px;
+        --text-muted: #a0a0a0;
+        --text-normal: #dcddde;
+        --background-primary: #1e1e1e;
+        --background-modifier-hover: rgba(255, 255, 255, 0.08);
+        --color-orange: #e2a478;
+        --color-orange-rgb: 226, 164, 120;
+        --color-blue: #7aa2f7;
+        --color-blue-rgb: 122, 162, 247;
+        --color-green: #9ece6a;
+        --color-green-rgb: 158, 206, 106;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, sans-serif;
+        background: var(--background-primary);
+        color: var(--text-normal);
+      }
+      .harness {
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        min-height: 100vh;
+      }
+      .nav-files-container {
+        border-right: 1px solid #333;
+        padding: 8px;
+        background: #181818;
+      }
+      .tree-item-self,
+      .nav-folder-title,
+      .nav-file-title {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px 8px;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      .tree-item-self:hover {
+        background: var(--background-modifier-hover);
+      }
+      .collapse-icon {
+        width: 16px;
+        height: 16px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .collapse-icon::before {
+        content: "▾";
+        font-size: 10px;
+      }
+      .is-collapsed > .nav-folder-title > .collapse-icon::before {
+        content: "▸";
+      }
+      .nav-folder-title-content {
+        flex: 1 1 auto;
+      }
+      .nav-file-tag {
+        font-size: var(--font-ui-smaller);
+        text-transform: uppercase;
+        padding: 0 5px;
+        border-radius: var(--radius-s);
+        background: var(--background-modifier-hover);
+        color: var(--text-muted);
+      }
+      .panel {
+        padding: 16px;
+      }
+      .status {
+        font-family: ui-monospace, monospace;
+        white-space: pre-wrap;
+        background: #111;
+        padding: 12px;
+        border-radius: 8px;
+      }
+    </style>
+    <link rel="stylesheet" href="./vault-explorer.css" />
+  </head>
+  <body>
+    <div class="harness">
+      <div class="nav-files-container" id="nav">
+        <div class="nav-folder-children" id="root-children">
+          <div class="tree-item nav-folder ve-project-vault-root" id="project-root">
+            <div
+              class="tree-item-self nav-folder-title is-clickable mod-collapsible"
+              data-ve-project-root="1"
+              data-ve-vault-role="project"
+              id="project-title"
+            >
+              <div class="tree-item-icon collapse-icon"></div>
+              <div class="tree-item-inner nav-folder-title-content">ObsidianVaultEngine</div>
+              <span class="ve-nav-vault-trailing">
+                <span class="nav-file-tag ve-nav-vault-tag ve-nav-vault-role">PROYECTO</span>
+                <span class="nav-file-tag ve-nav-vault-tag ve-nav-track-tag" data-track="remote"
+                  >REMOTO</span
+                >
+                <button type="button" class="ve-nav-vault-control" aria-label="Control">⚙</button>
+              </span>
+            </div>
+            <div class="tree-item-children nav-folder-children" id="project-bucket">
+              <div class="tree-item nav-folder ve-project-vault-member" data-row="zone-private">
+                <div
+                  class="tree-item-self nav-folder-title"
+                  data-path="Privado"
+                  data-ve-vault-role="zone"
+                >
+                  <div class="tree-item-icon collapse-icon"></div>
+                  <div class="tree-item-inner nav-folder-title-content">Privado</div>
+                  <span class="ve-nav-vault-trailing">
+                    <span class="nav-file-tag ve-nav-vault-tag ve-nav-vault-role">ZONA LOCAL</span>
+                    <span class="nav-file-tag ve-nav-vault-tag ve-nav-track-tag" data-track="git"
+                      >GIT LOCAL</span
+                    >
+                    <button type="button" class="ve-nav-vault-control" aria-label="Control">⚙</button>
+                  </span>
+                </div>
+              </div>
+              <div class="tree-item nav-folder ve-project-vault-member" data-row="zone-public">
+                <div
+                  class="tree-item-self nav-folder-title"
+                  data-path="Público"
+                  data-ve-vault-role="zone"
+                >
+                  <div class="tree-item-icon collapse-icon"></div>
+                  <div class="tree-item-inner nav-folder-title-content">Público</div>
+                  <span class="ve-nav-vault-trailing">
+                    <span class="nav-file-tag ve-nav-vault-tag ve-nav-vault-role">ZONA REMOTO</span>
+                    <span class="nav-file-tag ve-nav-vault-tag ve-nav-track-tag" data-track="remote"
+                      >REMOTO</span
+                    >
+                    <button type="button" class="ve-nav-vault-control" aria-label="Control">⚙</button>
+                  </span>
+                </div>
+              </div>
+              <div class="tree-item nav-folder ve-project-vault-member" data-row="codigo">
+                <div
+                  class="tree-item-self nav-folder-title"
+                  data-path="Público/Código"
+                  data-ve-vault-role="subvault"
+                >
+                  <div class="tree-item-icon collapse-icon"></div>
+                  <div class="tree-item-inner nav-folder-title-content">Código</div>
+                  <span class="ve-nav-vault-trailing">
+                    <span class="nav-file-tag ve-nav-vault-tag ve-nav-vault-role">CÓDIGO</span>
+                    <span class="nav-file-tag ve-nav-vault-tag ve-nav-track-tag" data-track="git"
+                      >GIT LOCAL</span
+                    >
+                    <button type="button" class="ve-nav-vault-control" aria-label="Control">⚙</button>
+                  </span>
+                </div>
+              </div>
+              <div class="tree-item nav-file ve-project-vault-member" data-row="readme">
+                <div class="tree-item-self nav-file-title">
+                  <div class="tree-item-inner nav-file-title-content">README</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <h1>Harness P148</h1>
+        <p>Clic en el título del Project (no en chips/gear) para colapsar/expandir.</p>
+        <pre class="status" id="status">listo</pre>
+      </div>
+    </div>
+    <script>
+      const root = document.getElementById("project-root");
+      const title = document.getElementById("project-title");
+      const bucket = document.getElementById("project-bucket");
+      const status = document.getElementById("status");
+
+      function report() {
+        const collapsed = root.classList.contains("is-collapsed");
+        const members = [...bucket.querySelectorAll("[data-row]")].map((el) => el.getAttribute("data-row"));
+        const trailings = [...document.querySelectorAll(".nav-folder-title > .ve-nav-vault-trailing")].length;
+        const loose = [...document.querySelectorAll(".nav-folder-title > .ve-nav-vault-tag")].length;
+        const style = getComputedStyle(bucket);
+        status.textContent = JSON.stringify(
+          {
+            collapsed,
+            bucketDisplay: style.display,
+            membersVisible: !collapsed,
+            members,
+            trailingClusters: trailings,
+            looseTagsOnTitle: loose,
+          },
+          null,
+          2,
+        );
+      }
+
+      title.addEventListener("click", (event) => {
+        if (event.target.closest(".ve-nav-vault-trailing")) return;
+        root.classList.toggle("is-collapsed");
+        report();
+      });
+
+      for (const btn of document.querySelectorAll(".ve-nav-vault-control")) {
+        btn.addEventListener("click", (event) => {
+          event.stopPropagation();
+          status.textContent = "control-click:" + (btn.closest("[data-path],#project-title")?.id || btn.closest("[data-path]")?.getAttribute("data-path"));
+        });
+      }
+
+      report();
+    </script>
+  </body>
+</html>

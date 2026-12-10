@@ -1,12 +1,31 @@
 /* Árbol Project Vault: tags, chips de track, root sintético, panel. */
 
-.nav-folder-title .ve-nav-vault-tag {
+.nav-folder-title[data-ve-vault-role],
+.nav-folder-title:has(> .ve-nav-vault-trailing) {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  min-width: 0;
+}
+
+.nav-folder-title:has(> .ve-nav-vault-trailing) > .nav-folder-title-content,
+.nav-folder-title[data-ve-vault-role] > .nav-folder-title-content {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nav-folder-title > .ve-nav-vault-trailing {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   margin-inline-start: auto;
   flex-shrink: 0;
 }
 
-.nav-folder-title .ve-nav-vault-tag + .ve-nav-vault-tag {
-  margin-inline-start: 4px;
+.nav-folder-title .ve-nav-vault-tag {
+  flex-shrink: 0;
 }
 
 .nav-folder-title .ve-nav-track-tag {
@@ -46,7 +65,8 @@
   color: var(--text-normal);
 }
 
-.nav-folder.ve-project-vault-root.is-collapsed > .nav-folder-children {
+.nav-folder.ve-project-vault-root.is-collapsed > .nav-folder-children,
+.nav-folder.ve-project-vault-root.is-collapsed > .tree-item-children {
   display: none;
 }
 
@@ -60,7 +80,6 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-inline-start: 4px;
   padding: 0;
   width: 18px;
   height: 18px;

@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.25
+
+- **Layout estable del árbol Project Vault (P148).** Rol, track y engranaje viven en un cluster trailing; el colapso del root sintético deja de dejar chips flotando.
+
 ## 0.8.24
 
 - **Fence y notices centralizados (P147).** Constantes/regex de `ve-workflow` (+ lectura legacy) en un solo módulo; helpers `noticeMessage` / `noticeError` para avisos de producto.

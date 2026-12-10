@@ -11,17 +11,16 @@ import type { VaultZone } from "../types";
 import type { ControlPanelTarget } from "./control-panel";
 import {
   clearVaultTags,
-  CONTROL_CLASS,
   isHtmlElement,
   isOwnPaintNode,
   paintFolderTitle,
-  ROLE_ATTR,
   rootItemContainer,
-  TRACK_CLASS,
+  titleHasVaultChrome,
 } from "./explorer-dom";
 import {
   clearMemberMarks,
   ensureSyntheticRoot,
+  reapplyProjectCollapsed,
   teardownSyntheticRoot,
   wrapProjectMembers,
 } from "./explorer-synthetic-root";
@@ -60,13 +59,7 @@ export function paintExplorer(composio: VaultEnginePlugin): void {
         clearMemberMarks(rootChildren);
         for (const title of Array.from(doc.querySelectorAll(".nav-folder-title"))) {
           if (!isHtmlElement(title)) continue;
-          if (
-            title.hasAttribute(ROLE_ATTR) ||
-            title.querySelector(`:scope > .${TRACK_CLASS}`) ||
-            title.querySelector(`:scope > .${CONTROL_CLASS}`)
-          ) {
-            clearVaultTags(title);
-          }
+          if (titleHasVaultChrome(title)) clearVaultTags(title);
         }
         continue;
       }
@@ -76,6 +69,7 @@ export function paintExplorer(composio: VaultEnginePlugin): void {
         rootChildren.insertBefore(synthetic, rootChildren.firstChild);
       }
       wrapProjectMembers(rootChildren, synthetic);
+      reapplyProjectCollapsed(synthetic);
 
       const syntheticTitle = synthetic.querySelector(":scope > .nav-folder-title");
       if (syntheticTitle && isHtmlElement(syntheticTitle)) {
@@ -94,13 +88,7 @@ export function paintExplorer(composio: VaultEnginePlugin): void {
         const path = title.getAttribute("data-path") ?? "";
         const role = classifyVaultFolder(path, snapshot);
         if (!role) {
-          if (
-            title.hasAttribute(ROLE_ATTR) ||
-            title.querySelector(`:scope > .${TRACK_CLASS}`) ||
-            title.querySelector(`:scope > .${CONTROL_CLASS}`)
-          ) {
-            clearVaultTags(title);
-          }
+          if (titleHasVaultChrome(title)) clearVaultTags(title);
           continue;
         }
         let roleLabel = vaultTreeRoleDisplay(role);

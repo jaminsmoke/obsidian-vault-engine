@@ -8,6 +8,7 @@ import {
   ROOT_ATTR,
   ROOT_CLASS,
   TAG_CLASS,
+  TRAILING_CLASS,
 } from "./explorer-dom";
 
 /** Estado de colapso del root sintético (sobrevive a repaints). */
@@ -17,11 +18,20 @@ export function isExplorerTreeItem(el: HTMLElement): boolean {
   return el.classList.contains("nav-folder") || el.classList.contains("nav-file");
 }
 
-function setProjectCollapsed(folder: HTMLElement, collapsed: boolean): void {
+export function isProjectCollapsed(): boolean {
+  return projectCollapsed;
+}
+
+export function setProjectCollapsed(folder: HTMLElement, collapsed: boolean): void {
   projectCollapsed = collapsed;
   folder.classList.toggle("is-collapsed", collapsed);
   const icon = folder.querySelector(":scope > .nav-folder-title .collapse-icon");
   if (icon && isHtmlElement(icon)) icon.classList.toggle("is-collapsed", collapsed);
+}
+
+/** Reaplica el estado de colapso tras wrap/reparent. */
+export function reapplyProjectCollapsed(folder: HTMLElement): void {
+  setProjectCollapsed(folder, projectCollapsed);
 }
 
 function bindProjectToggle(folder: HTMLElement, title: HTMLElement): void {
@@ -31,7 +41,9 @@ function bindProjectToggle(folder: HTMLElement, title: HTMLElement): void {
     const target = event.target;
     if (
       target instanceof Element &&
-      (target.closest(`.${TAG_CLASS}`) || target.closest(`.${CONTROL_CLASS}`))
+      (target.closest(`.${TRAILING_CLASS}`) ||
+        target.closest(`.${TAG_CLASS}`) ||
+        target.closest(`.${CONTROL_CLASS}`))
     ) {
       return;
     }

@@ -7,57 +7,47 @@ import {
   openVaultControlPanel,
   type ControlPanelTarget,
 } from "./control-panel";
+import {
+  CONTROL_BOUND_ATTR,
+  CONTROL_CLASS,
+  ensureTag,
+  ensureTrailing,
+  findInTrailing,
+  isHtmlElement,
+  orderTrailing,
+  ROLE_ATTR,
+  ROLE_TAG_CLASS,
+  TRACK_CLASS,
+  TRAILING_CLASS,
+} from "./explorer-trailing";
 
-export const TAG_CLASS = "ve-nav-vault-tag";
-export const ROLE_TAG_CLASS = "ve-nav-vault-role";
-export const TRACK_CLASS = "ve-nav-track-tag";
-export const CONTROL_CLASS = "ve-nav-vault-control";
+export {
+  TAG_CLASS,
+  ROLE_TAG_CLASS,
+  TRACK_CLASS,
+  CONTROL_CLASS,
+  TRAILING_CLASS,
+  ROLE_ATTR,
+  CONTROL_BOUND_ATTR,
+  isHtmlElement,
+  ensureTrailing,
+  ensureTag,
+  clearVaultTags,
+  orderTrailing,
+  titleHasVaultChrome,
+  isOwnPaintNode,
+} from "./explorer-trailing";
+
 export const ROOT_CLASS = "ve-project-vault-root";
 export const MEMBER_CLASS = "ve-project-vault-member";
 export const ROOT_ATTR = "data-ve-project-root";
-export const ROLE_ATTR = "data-ve-vault-role";
 export const BOUND_ATTR = "data-ve-project-bound";
-export const CONTROL_BOUND_ATTR = "data-ve-vault-control";
-
-export function isHtmlElement(node: Element): node is HTMLElement {
-  const view = node.ownerDocument.defaultView;
-  return Boolean(view && node instanceof view.HTMLElement);
-}
 
 /** Contenedor de hijos de primer nivel del file explorer (Obsidian actual). */
 export function rootItemContainer(navFiles: HTMLElement): HTMLElement | null {
   const wrap = navFiles.firstElementChild;
   if (wrap && isHtmlElement(wrap)) return wrap;
   return navFiles;
-}
-
-export function ensureTag(
-  title: HTMLElement,
-  kindClass: string,
-  text: string,
-  dataTrack?: string,
-): void {
-  const tag = title.querySelector(`:scope > .${kindClass}`);
-  let el = tag && isHtmlElement(tag) ? tag : null;
-  if (!el) {
-    el = title.createSpan({ cls: `nav-file-tag ${TAG_CLASS} ${kindClass}` });
-    if (kindClass === ROLE_TAG_CLASS) {
-      const track = title.querySelector(`:scope > .${TRACK_CLASS}`);
-      if (track) title.insertBefore(el, track);
-    }
-  }
-  if (el.textContent !== text) el.setText(text);
-  if (kindClass === TRACK_CLASS) {
-    el.setAttribute("data-track", dataTrack ?? text);
-  }
-}
-
-export function clearVaultTags(title: HTMLElement): void {
-  title.querySelector(`:scope > .${ROLE_TAG_CLASS}`)?.remove();
-  title.querySelector(`:scope > .${TRACK_CLASS}`)?.remove();
-  title.querySelector(`:scope > .${CONTROL_CLASS}`)?.remove();
-  title.removeAttribute(ROLE_ATTR);
-  title.removeAttribute(CONTROL_BOUND_ATTR);
 }
 
 function writeControlTarget(el: HTMLElement, target: ControlPanelTarget): void {
@@ -93,12 +83,12 @@ export function ensureControlButton(
   title: HTMLElement,
   plugin: VaultEnginePlugin,
   target: ControlPanelTarget,
-): void {
+): HTMLElement {
+  const trailing = ensureTrailing(title);
   const label = t("vs.panel.open");
-  let button = title.querySelector(`:scope > .${CONTROL_CLASS}`);
-  let el = button && isHtmlElement(button) ? button : null;
+  let el = findInTrailing(trailing, CONTROL_CLASS);
   if (!el) {
-    el = title.createEl("button", {
+    el = trailing.createEl("button", {
       cls: CONTROL_CLASS,
       attr: {
         type: "button",
@@ -113,14 +103,16 @@ export function ensureControlButton(
   }
   writeControlTarget(el, target);
 
-  if (el.getAttribute(CONTROL_BOUND_ATTR) === "1") return;
-  el.setAttribute(CONTROL_BOUND_ATTR, "1");
-  el.addEventListener("click", (event) => {
-    event.preventDefault();
-    event.stopPropagation();
-    const current = readControlTarget(el);
-    if (current) openVaultControlPanel(plugin, current);
-  });
+  if (el.getAttribute(CONTROL_BOUND_ATTR) !== "1") {
+    el.setAttribute(CONTROL_BOUND_ATTR, "1");
+    el.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      const current = readControlTarget(el);
+      if (current) openVaultControlPanel(plugin, current);
+    });
+  }
+  return el;
 }
 
 export function paintFolderTitle(
@@ -132,21 +124,10 @@ export function paintFolderTitle(
   target: ControlPanelTarget,
 ): void {
   title.setAttribute(ROLE_ATTR, role);
+  const trailing = ensureTrailing(title);
   ensureTag(title, ROLE_TAG_CLASS, roleLabel);
   ensureTag(title, TRACK_CLASS, vaultTrackDisplay(track), track);
   ensureControlButton(title, plugin, target);
-}
-
-/** True si el nodo es ruido nuestro (tags/botones) o del + de Workspaces. */
-export function isOwnPaintNode(node: Node): boolean {
-  if (!(node instanceof Element)) return false;
-  const el = node as HTMLElement;
-  return (
-    el.classList.contains(TAG_CLASS) ||
-    el.classList.contains(ROLE_TAG_CLASS) ||
-    el.classList.contains(TRACK_CLASS) ||
-    el.classList.contains(CONTROL_CLASS) ||
-    el.classList.contains("ve-nav-folder-tag") ||
-    el.classList.contains("ve-nav-folder-add")
-  );
+  orderTrailing(trailing);
+  if (title.lastElementChild !== trailing) title.appendChild(trailing);
 }

@@ -14,6 +14,8 @@ export default defineConfig([
       // Sondas Node/bun en la raíz del repo; no son código del plugin.
       "../../scripts/**",
       "src/modules/workspaces/workflows/editor/wasm/editor.mjs",
+      // Tests con happy-dom (parchean HTMLElement; chocan con tipado Obsidian/eslint).
+      "src/modules/vault-system/host/explorer-trailing.test.ts",
     ],
   },
   ...obsidianmd.configs.recommended,
