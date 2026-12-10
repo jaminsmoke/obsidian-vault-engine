@@ -6,6 +6,7 @@ import {
   subvaultFolder,
   subvaultProtocolPath,
 } from "./paths";
+import { defaultProjectVaultGitignore } from "./gitignore-template";
 import {
   defaultProjectVaultProtocol,
   defaultSubVaultProtocol,
@@ -48,6 +49,11 @@ export function planEmptyProjectVault(options: ScaffoldProjectOptions): Scaffold
     content: serializeProjectVaultProtocol(
       defaultProjectVaultProtocol(options.id, options.title),
     ),
+  });
+
+  files.push({
+    path: joinRoot(root, ".gitignore"),
+    content: defaultProjectVaultGitignore(),
   });
 
   for (const zone of ALL_VAULT_ZONES) {

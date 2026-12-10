@@ -49,6 +49,10 @@ export type { DiscoverOptions } from "./discover";
 export { planEmptyProjectVault } from "./scaffold-plan";
 export type { ScaffoldFile, ScaffoldPlan, ScaffoldProjectOptions } from "./scaffold-plan";
 export { scaffoldEmptyProjectVault } from "./scaffold";
+export {
+  defaultProjectVaultGitignore,
+  privateZoneGitignoreBlock,
+} from "./gitignore-template";
 
 export { discoverProjectVaultFromAppAsync } from "./host/obsidian";
 export { applyProjectVaultHygiene } from "./host/hygiene";

@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.12
+
+- **Privado fuera del remoto (P135).** El scaffold genera `.gitignore` con `Privado/**` sin excepciones; este repo deja de versionar `Privado/*/vault.json`.
+
 ## 0.8.11
 
 - **Ajustes → General (P134).** Nueva sección con idioma del plugin: igual que Obsidian, o forzar español / inglés.

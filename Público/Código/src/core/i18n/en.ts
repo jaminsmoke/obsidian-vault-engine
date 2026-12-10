@@ -1076,6 +1076,7 @@ export const en = {
   "vs.protocol.projectZones": "Zones Privado and Público are required by the protocol.",
   "vs.protocol.privateLocalOk": "Private zone may use local Git versioning.",
   "vs.protocol.privateNoRemote": "Private zone never uses Git remote (no remote track chip).",
+  "vs.protocol.privateNoPublish": "Private zone is excluded from the remote (.gitignore Privado/**).",
   "vs.protocol.publicPublishable": "Public zone is the publishable frontier (remote allowed when present).",
   "vs.protocol.subvaultType": "Subvault type (Documental / Código / Lógica) is fixed by protocol.",
   "vs.protocol.subvaultZone": "Subvault stays inside its zone (containment).",

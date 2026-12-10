@@ -141,6 +141,7 @@ export function protocolFactsFor(
         return [
           { id: "private-local", messageKey: "vs.protocol.privateLocalOk" },
           { id: "private-no-remote", messageKey: "vs.protocol.privateNoRemote" },
+          { id: "private-no-publish", messageKey: "vs.protocol.privateNoPublish" },
         ];
       }
       return [

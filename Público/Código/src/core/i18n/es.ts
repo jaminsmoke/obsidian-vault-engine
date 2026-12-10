@@ -1080,6 +1080,7 @@ export const es: Record<MessageKey, string> = {
   "vs.protocol.projectZones": "Las zonas Privado y Público las exige el protocolo.",
   "vs.protocol.privateLocalOk": "La zona privada sí puede versionarse con Git local.",
   "vs.protocol.privateNoRemote": "La zona privada nunca usa Git remoto (sin chip remote).",
+  "vs.protocol.privateNoPublish": "La zona privada queda fuera del remoto (.gitignore Privado/**).",
   "vs.protocol.publicPublishable": "La zona pública es la frontera publicable (remoto permitido si existe).",
   "vs.protocol.subvaultType": "El tipo de subbóveda (Documental / Código / Lógica) es fijo en el protocolo.",
   "vs.protocol.subvaultZone": "La subbóveda permanece dentro de su zona (contención).",

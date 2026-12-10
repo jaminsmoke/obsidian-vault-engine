@@ -24,11 +24,8 @@ Público/Lógica/Workspaces/**/_datos/
 # Catálogo local generado desde Composio (fichas y datos de cuenta)
 Público/Documental/Conexiones/
 
-# Zona privada del Project Vault (contenido solo local; sí se versionan los protocolos)
-# Incluye Documentación interna (Marcos, Backlog, Arquitectura, stubs).
+# Zona privada del Project Vault (solo local; no se publica nada de Privado/)
 Privado/**
-!Privado/*/
-!Privado/*/vault.json
 
 # Configuración local de agentes
 .agents/
