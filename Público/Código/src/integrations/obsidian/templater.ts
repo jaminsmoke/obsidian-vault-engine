@@ -2,9 +2,9 @@ import { asText, getByPath } from "../../core/data";
 import { isRecord } from "../../core/data/guards";
 import { t } from "../../core/i18n";
 import { errorMessage } from "../../core/runtime/errors";
-import { pluginState } from "./plugins";
+import { hasIntegrationConsent, pluginState, TEMPLATER_PLUGIN_ID } from "./plugins";
 
-/** Permisos mínimos; el opt-in vive en integrations.templater. */
+/** Permisos mínimos; el opt-in usa el id del plugin. */
 export type TemplaterConsent = { integrations: Record<string, boolean> };
 
 export type TemplaterCreateOptions = {
@@ -73,7 +73,7 @@ function apiOf(app: unknown): TemplaterApi | null {
   if (!isRecord(manager)) return null;
   const entries = manager.plugins;
   if (!isRecord(entries)) return null;
-  const plugin = entries["templater-obsidian"];
+  const plugin = entries[TEMPLATER_PLUGIN_ID];
   if (!isRecord(plugin)) return null;
   const templater = plugin.templater;
   if (!isRecord(templater)) return null;
@@ -102,10 +102,10 @@ export async function createNoteFromTemplate(
   settings: TemplaterConsent,
   options: TemplaterCreateOptions,
 ): Promise<string> {
-  if (settings.integrations?.templater !== true) {
+  if (!hasIntegrationConsent(settings, TEMPLATER_PLUGIN_ID)) {
     throw new Error(t("wfe.templaterNoConsent"));
   }
-  if (pluginState(app, "templater-obsidian") !== "enabled") {
+  if (pluginState(app, TEMPLATER_PLUGIN_ID) !== "enabled") {
     throw new Error(t("wfe.templaterMissing"));
   }
   const api = apiOf(app);

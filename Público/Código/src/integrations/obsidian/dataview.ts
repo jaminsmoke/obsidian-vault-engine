@@ -5,7 +5,7 @@ import {
   DEFAULT_DATAVIEW_LIMIT,
   MAX_WORKFLOW_ITEMS,
 } from "../../core/runtime/time/limits";
-import { pluginState } from "./plugins";
+import { hasIntegrationConsent, pluginState } from "./plugins";
 
 /** Permisos mínimos que necesita el adaptador; el opt-in vive en integrations.dataview. */
 export type DataviewConsent = { integrations: Record<string, boolean> };
@@ -213,7 +213,7 @@ export async function runDataviewQuery(
   source: string,
   options: DataviewQueryOptions = { limit: DEFAULT_DATAVIEW_LIMIT },
 ): Promise<Record<string, unknown>[]> {
-  if (settings.integrations?.dataview !== true) {
+  if (!hasIntegrationConsent(settings, "dataview")) {
     throw new Error(t("wfe.dataviewNoConsent"));
   }
   if (pluginState(app, "dataview") !== "enabled") {

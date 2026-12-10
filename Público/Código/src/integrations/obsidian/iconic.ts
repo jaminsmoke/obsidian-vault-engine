@@ -5,6 +5,7 @@ import {
   subvaultFolder,
 } from "../../modules/vault-system/model/paths";
 import type { VaultType, VaultZone } from "../../modules/vault-system/model/types";
+import { hasIntegrationConsent } from "./plugins";
 
 /** Id de comunidad de Iconic (sustituto mantenido de Iconize). */
 export const ICONIC_PLUGIN_ID = "iconic";
@@ -104,7 +105,7 @@ export function syncProjectVaultIcons(
   settings: IconicConsent,
   options: { overwrite?: boolean } = {},
 ): { applied: number; skipped: number; ok: boolean } {
-  if (settings.integrations[ICONIC_PLUGIN_ID] !== true) {
+  if (!hasIntegrationConsent(settings, ICONIC_PLUGIN_ID)) {
     return { applied: 0, skipped: 0, ok: false };
   }
   const plugin = iconicOf(app);

@@ -6,6 +6,30 @@ export type RecommendedPluginId =
   | "templater-obsidian"
   | "iconic";
 
+export const TEMPLATER_PLUGIN_ID = "templater-obsidian";
+
+export type IntegrationConsent = { integrations: Record<string, boolean> };
+
+/** Solo un consentimiento explícito autoriza el uso de la integración. */
+export function hasIntegrationConsent(settings: IntegrationConsent, id: RecommendedPluginId): boolean {
+  return settings.integrations?.[id] === true;
+}
+
+export function setIntegrationConsent(settings: IntegrationConsent, id: RecommendedPluginId, value: boolean): void {
+  settings.integrations[id] = value;
+}
+
+/** Migra la clave histórica sin sobrescribir una decisión explícita más reciente. */
+export function migrateTemplaterConsent(settings: IntegrationConsent): boolean {
+  const integrations = settings.integrations;
+  if (!Object.prototype.hasOwnProperty.call(integrations, "templater")) return false;
+  if (!Object.prototype.hasOwnProperty.call(integrations, TEMPLATER_PLUGIN_ID) && integrations.templater === true) {
+    integrations[TEMPLATER_PLUGIN_ID] = true;
+  }
+  delete integrations.templater;
+  return true;
+}
+
 export type PluginState = "enabled" | "disabled" | "missing";
 
 export type RecommendedPlugin = {
@@ -35,7 +59,7 @@ export const RECOMMENDED_PLUGINS: readonly RecommendedPlugin[] = [
     descKey: "integrations.dataviewDesc",
   },
   {
-    id: "templater-obsidian",
+    id: TEMPLATER_PLUGIN_ID,
     repo: "silentvoid13/Templater",
     nameKey: "integrations.templaterName",
     descKey: "integrations.templaterDesc",

@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { setLocaleOverride } from "../../core/i18n";
 import { createNoteFromTemplate, renderTemplaterText } from "./templater";
 
-const consent = { integrations: { templater: true } };
+const consent = { integrations: { "templater-obsidian": true } };
 
 type CreateArgs = [string, string | undefined, string | undefined, boolean | undefined];
 

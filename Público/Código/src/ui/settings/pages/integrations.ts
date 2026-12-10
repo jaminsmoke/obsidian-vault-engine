@@ -5,6 +5,8 @@ import { ICONIC_PLUGIN_ID, syncProjectVaultIcons } from "../../../integrations/o
 import { assistedHost } from "../../../integrations/obsidian/installer";
 import {
   RECOMMENDED_PLUGINS,
+  hasIntegrationConsent,
+  setIntegrationConsent,
   pluginSettingsUri,
   pluginState,
   type PluginState,
@@ -46,9 +48,9 @@ export function buildIntegrationsSettingsPage(tab: VaultEngineSettingTab): Setti
             if (state === "enabled") {
               setting.addToggle((toggle) =>
                 toggle
-                  .setValue(Boolean(settings.integrations[recommended.id]))
+                  .setValue(hasIntegrationConsent(settings, recommended.id))
                   .onChange(async (value) => {
-                    settings.integrations[recommended.id] = value;
+                    setIntegrationConsent(settings, recommended.id, value);
                     await tab.plugin.saveSettings();
                     if (recommended.id === "editing-toolbar") {
                       if (value) void syncEditingToolbar(tab.plugin.app);

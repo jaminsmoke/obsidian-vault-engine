@@ -6,6 +6,7 @@ import { noticeMessage } from "../core/runtime/notice";
 import { decryptSecret, encryptSecret } from "../core/security/keys/secure";
 import { hasLegacyOrgKey, resolveSecretOnLoad, writeSecret } from "../core/security/keys/secrets";
 import { normalizeSettingsSection } from "../ui/settings/sections";
+import { migrateTemplaterConsent } from "../integrations/obsidian/plugins";
 import type VaultEnginePlugin from "../main";
 
 function normalizeGruposPlegados(value: unknown): Record<string, boolean> {
@@ -53,7 +54,9 @@ export async function loadSettings(this: VaultEnginePlugin): Promise<void> {
   this.settings.orgApiKey = "";
 
   const store = this.secretStore();
-  let dirty = false;
+  // Evita compartir el objeto por defecto y migra solo decisiones existentes.
+  this.settings.integrations = isRecord(data?.integrations) ? { ...data.integrations } : {};
+  let dirty = migrateTemplaterConsent(this.settings);
 
   const project = resolveSecretOnLoad(
     "project",

@@ -9,6 +9,8 @@ import {
   runWorkflow, type RequestBudget, type WorkflowNodeState, type WorkflowResult,
 } from "./run";
 import type { ToolNode } from "../nodes/types";
+import { createNoteFromTemplate } from "../../../integrations/obsidian/templater";
+import { setIntegrationConsent, TEMPLATER_PLUGIN_ID } from "../../../integrations/obsidian/plugins";
 
 type Edge = { fromNode: string; toNode: string; label?: string };
 
@@ -237,6 +239,37 @@ describe("workflows del Canvas nativo", () => {
     });
     expect(state.get("crear")).toMatchObject({ status: "done", count: 2 });
     expect(outputs.get("notas")?.data).toEqual(["Notas/Alfa.md", "Notas/Beta.md"]);
+  });
+
+  test("el consentimiento de Ajustes habilita el nodo Templater y su revocación lo bloquea", async () => {
+    const graph = read([
+      card("inicio", ["type: start", 'value: {titulo: "Alfa"}']),
+      card("crear", ["type: templater", 'template: "Plantillas/Nota.md"']),
+      card("salida", ["type: return", "name: nota"]),
+    ], [edge("inicio", "crear"), edge("crear", "salida")]);
+    const settings = { integrations: {} as Record<string, boolean> };
+    const app = {
+      plugins: { plugins: { [TEMPLATER_PLUGIN_ID]: { templater: {
+        create_new_note_from_template: async () => ({ path: "Notas/Alfa.md" }),
+      } } } },
+      vault: { getFileByPath: (path: string) => ({ path }), read: async () => "Plantilla" },
+    };
+    const run = () => runWorkflow(graph, "inicio", {
+      update: () => {},
+      execute: () => Promise.reject(new Error("sin herramienta")),
+      templater: (node, item, vars) => createNoteFromTemplate(app, settings, {
+        template: node.template, item, vars,
+      }),
+    });
+    const denied = await run().then(() => undefined, (error: unknown) => error);
+    expect(denied).toBeInstanceOf(Error);
+    expect((denied as Error).message).toContain("Templater no está autorizado");
+    setIntegrationConsent(settings, TEMPLATER_PLUGIN_ID, true);
+    expect((await run()).get("nota")?.data).toBe("Notas/Alfa.md");
+    setIntegrationConsent(settings, TEMPLATER_PLUGIN_ID, false);
+    const revoked = await run().then(() => undefined, (error: unknown) => error);
+    expect(revoked).toBeInstanceOf(Error);
+    expect((revoked as Error).message).toContain("Templater no está autorizado");
   });
 
   test("templater con un objeto crea una sola nota", async () => {

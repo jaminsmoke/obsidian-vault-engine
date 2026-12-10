@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.38
+
+- **Consentimiento de Templater (P163).** Los workflows respetan el permiso configurado en Ajustes → Integraciones. Se migra el consentimiento antiguo sin volver a activar un permiso retirado.
+
 ## 0.8.37
 
 - **Layout de carpetas Vault System (P156–P157).** El módulo queda en `model/`, `protocol/`, `scaffold/` e `hygiene/` (más `host/` y `git/`); un solo barrel público, sin cambiar comportamiento.
