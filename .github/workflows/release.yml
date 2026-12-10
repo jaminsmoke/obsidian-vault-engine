@@ -59,7 +59,7 @@ jobs:
           echo "Notas de $VERSION: $(wc -l < release-notes.md) líneas (versión anterior: ${PREVIOUS:-ninguna})"
 
       - name: Certificar la procedencia de los assets
-        uses: actions/attest-build-provenance@v2
+        uses: actions/attest-build-provenance@v4
         with:
           subject-path: |
             main.js
