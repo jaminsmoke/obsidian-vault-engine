@@ -1,12 +1,14 @@
 import { TFile, normalizePath, type App } from "obsidian";
 import { t } from "../../../../core/i18n";
 import { ensureFolderTree } from "../../../../core/runtime/vault-path";
-import { openWorkflowFence } from "../../workflows/document/fence";
-import { WORKFLOW_FORMAT_VERSION, serializeWorkflowDocument } from "../../workflows/document/format";
 import {
   WORKPAGE_FORMAT_VERSION,
   serializeWorkpageDocument,
 } from "../../workpages/format";
+import {
+  buildWorkflowTemplate,
+  type WorkflowTemplateId,
+} from "../../workflows/templates/catalog";
 import {
   DEFAULT_WORKSPACE_WORKFLOW_FILE,
   WORKSPACE_FORMAT_VERSION,
@@ -31,33 +33,16 @@ export {
   workflowIdForFile,
 };
 
+export type { WorkflowTemplateId };
+
 export async function ensureWorkspacesRoot(app: App): Promise<string> {
   const path = normalizePath(WORKSPACES_ROOT);
   if (!app.vault.getAbstractFileByPath(path)) await app.vault.createFolder(path);
   return path;
 }
 
-function minimalWorkflow(id: string): string {
-  return serializeWorkflowDocument({
-    composioWorkflowVersion: WORKFLOW_FORMAT_VERSION,
-    nodes: [
-      {
-        id: "inicio-card",
-        type: "text",
-        x: 0,
-        y: 0,
-        width: 260,
-        height: 120,
-        text: openWorkflowFence(
-          "type: start",
-          "id: inicio",
-          `workflow: ${id}`,
-          `label: ${t("wf.node.start.title")}`,
-        ),
-      },
-    ],
-    edges: [],
-  });
+function workflowDocument(id: string, template: WorkflowTemplateId = "blank"): string {
+  return buildWorkflowTemplate(template, id);
 }
 
 function minimalWorkpage(title: string): string {
@@ -115,7 +100,7 @@ export async function createWorkspacePackage(
   const workflowId = familySlug ? `${familySlug}.${slug}` : slug;
   const workflowFile = DEFAULT_WORKSPACE_WORKFLOW_FILE;
   const workflowPath = normalizePath(`${workspaceFolder}/${workflowFile}`);
-  await app.vault.create(workflowPath, minimalWorkflow(workflowId));
+  await app.vault.create(workflowPath, workflowDocument(workflowId));
   await app.vault.create(
     normalizePath(`${workspaceFolder}/${WORKSPACE_MANIFEST_NAME}`),
     serializeWorkspaceManifest({
@@ -146,6 +131,7 @@ export async function createWorkspaceWorkflow(
   app: App,
   workspaceFolder: string,
   title: string,
+  template: WorkflowTemplateId = "blank",
 ): Promise<{ workflowPath: string; updatedManifest: boolean }> {
   const folder = normalizePath(workspaceFolder.trim());
   if (!folder.startsWith(`${WORKSPACES_ROOT}/`)) {
@@ -169,7 +155,7 @@ export async function createWorkspaceWorkflow(
   const isPrimary = !primaryExists;
   const workflowId = workflowIdForFile(manifest.id, workflowFile, isPrimary);
 
-  await app.vault.create(workflowPath, minimalWorkflow(workflowId));
+  await app.vault.create(workflowPath, workflowDocument(workflowId, template));
 
   let updatedManifest = false;
   if (isPrimary) {

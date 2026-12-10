@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.34
+
+- **Plantillas al crear workflows (P152–P154).** Al añadir un `.workflow` se elige plantilla: en blanco, listado de lectura, condición con dos ramas o evento con salida.
+
 ## 0.8.33
 
 - **Escritura en workflows (P118).** Con el ajuste activo, las tools de escritura aparecen marcadas «escribe»; solo corren desde un evento manual tras confirmar la ejecución. `page-open` las rechaza.

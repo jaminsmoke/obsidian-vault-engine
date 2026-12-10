@@ -11,9 +11,12 @@ import {
   ensureWorkspacesRoot,
   openCreatedFile,
   openCreatedWorkflow,
+  type WorkflowTemplateId,
 } from "../lifecycle/create";
 import { workspaceFolderForFile } from "../manifest/format";
 import { workspaceCheck } from "../manifest/package";
+import { workflowTemplateChoices } from "../../workflows/templates/catalog";
+import { WorkflowPicker } from "../../workflows/ui/picker";
 
 class CreateFamilyModal extends Modal {
   private nameValue = "";
@@ -302,13 +305,32 @@ export function openCreateWorkflowModal(
     placeholder: t("ws.workflowPlaceholder"),
     nameDesc: t("ws.workflowNameDesc"),
     onCreate: async (name) => {
-      const created = await createWorkspaceWorkflow(plugin.app, workspaceFolder, name);
-      new Notice(
-        created.updatedManifest
-          ? t("ws.workflowCreatedPrimary", { path: created.workflowPath })
-          : t("ws.workflowCreated", { path: created.workflowPath }),
-      );
-      await openCreatedWorkflow(plugin.app, created.workflowPath);
+      await new Promise<void>((resolve, reject) => {
+        new WorkflowPicker(
+          plugin.app,
+          t("wf.template.pick"),
+          workflowTemplateChoices().map((choice) => ({
+            value: choice.id,
+            title: choice.title,
+            detail: choice.detail,
+            icon: choice.icon,
+          })),
+          (template: WorkflowTemplateId) => {
+            void createWorkspaceWorkflow(plugin.app, workspaceFolder, name, template)
+              .then(async (created) => {
+                new Notice(
+                  created.updatedManifest
+                    ? t("ws.workflowCreatedPrimary", { path: created.workflowPath })
+                    : t("ws.workflowCreated", { path: created.workflowPath }),
+                );
+                await openCreatedWorkflow(plugin.app, created.workflowPath);
+                resolve();
+              })
+              .catch(reject);
+          },
+          () => resolve(),
+        ).open();
+      });
     },
   }).open();
 }
