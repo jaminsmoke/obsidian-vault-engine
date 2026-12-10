@@ -138,6 +138,11 @@ fields:
 si los omites se usan `value`, `File` o `path`. El detalle de este nodo y
 del de Templater está en [Workflows](../workflows/workflows.md).
 
+**Idioma.** El plugin sigue por defecto el idioma de Obsidian; puedes forzar
+español o inglés en Ajustes → General. Los mensajes que devuelve Composio se
+añaden como detalle: los fallos conocidos (clave inválida, cuenta sin conectar)
+se explican en tu idioma y el texto original queda al final.
+
 ## Siguiente paso
 
 - [Bloques](../blocks/blocks.md): qué pinta cada tipo de bloque y cómo se

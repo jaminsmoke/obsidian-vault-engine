@@ -117,6 +117,8 @@ export const es: Record<MessageKey, string> = {
     "Composio bloqueó la tool por la política de la sesión; revisa «Toolkits permitidos» y la escritura en Ajustes.",
   "error.http": "Composio respondió con un error HTTP {status}: {detail}",
   "error.network": "No se pudo conectar con Composio; revisa tu conexión y vuelve a probar.",
+  "error.invalidKey": "La clave de Composio no es válida o se ha rotado. Detalle: {detail}",
+  "error.noAccount": "No hay una cuenta conectada para esta herramienta. Detalle: {detail}",
 
 
   "common.pluginNotice": "{message}",
@@ -619,6 +621,7 @@ export const es: Record<MessageKey, string> = {
   "wf.template.branchHelp": "Evento → Si/No → Presentar en cada rama.",
   "wf.template.eventReturn": "Evento con salida",
   "wf.template.eventReturnHelp": "Evento → Devolver (para llamar desde otro workflow).",
+  "wf.template.returnName": "datos",
   "ws.workflowPlaceholder": "Segundo flujo",
   "ws.workflowNameDesc": "Nombre del archivo (sin ruta). Ejemplo: Segundo flujo → segundo-flujo.workflow",
   "ws.workflowCreatedPrimary": "workflow creado y marcado como primario en {path}.",

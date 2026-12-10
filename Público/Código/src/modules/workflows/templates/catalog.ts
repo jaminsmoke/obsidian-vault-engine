@@ -176,7 +176,7 @@ export function buildWorkflowTemplate(
             toNode: "si-card",
             toSide: "left",
             toEnd: "arrow",
-            label: "sí",
+            label: t("wf.editor.yes"),
           },
           {
             id: "e-no",
@@ -185,7 +185,7 @@ export function buildWorkflowTemplate(
             toNode: "no-card",
             toSide: "left",
             toEnd: "arrow",
-            label: "no",
+            label: t("wf.editor.no"),
           },
         ],
       });
@@ -205,7 +205,7 @@ export function buildWorkflowTemplate(
             "salida-card", 340, 0, 300, 160, outputColor,
             "type: return",
             "id: salida",
-            "name: datos",
+            `name: ${t("wf.template.returnName")}`,
             `label: ${t("wf.node.return.title")}`,
           ),
         ],

@@ -113,6 +113,8 @@ export const en = {
     "Composio blocked the tool due to the session policy; check “Allowed toolkits” and write access in Settings.",
   "error.http": "Composio returned HTTP error {status}: {detail}",
   "error.network": "Could not reach Composio; check your connection and try again.",
+  "error.invalidKey": "The Composio key is invalid or was rotated. Detail: {detail}",
+  "error.noAccount": "No connected account for this tool. Detail: {detail}",
 
 
   "common.pluginNotice": "{message}",
@@ -614,6 +616,7 @@ export const en = {
   "wf.template.branchHelp": "Event → If/Else → Present on each branch.",
   "wf.template.eventReturn": "Event with output",
   "wf.template.eventReturnHelp": "Event → Return (for calling from another workflow).",
+  "wf.template.returnName": "data",
   "ws.workflowPlaceholder": "Second flow",
   "ws.workflowNameDesc": "File name (no path). Example: Second flow → second-flow.workflow",
   "ws.workflowCreatedPrimary": "workflow created and set as primary at {path}.",

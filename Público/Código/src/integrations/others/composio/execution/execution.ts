@@ -20,14 +20,36 @@ export function isExecutionFailed(result: ComposioExecutionResult): boolean {
   );
 }
 
+/** Traduce los fallos conocidos de Composio y conserva el texto original. */
+function localizedFailure(message: string): string {
+  const lower = message.toLowerCase();
+  if (
+    lower.includes("invalid api key") ||
+    lower.includes("api key is invalid") ||
+    lower.includes("invalid or was rotated")
+  ) {
+    return t("error.invalidKey", { detail: message });
+  }
+  if (
+    lower.includes("no connected account") ||
+    lower.includes("connected account not found") ||
+    lower.includes("no active connection")
+  ) {
+    return t("error.noAccount", { detail: message });
+  }
+  return message;
+}
+
 /** Mensaje legible para un fallo de ejecución o un error HTTP de la tool. */
 export function executionErrorMessage(result: ComposioExecutionResult): string {
-  if (result.error) return result.error;
-  if (typeof result.message === "string" && result.message.trim()) return result.message;
+  if (result.error) return localizedFailure(result.error);
+  if (typeof result.message === "string" && result.message.trim()) {
+    return localizedFailure(result.message);
+  }
   const data = result.data;
   if (isRecord(data)) {
     const message = data.message;
-    if (typeof message === "string" && message.trim()) return message;
+    if (typeof message === "string" && message.trim()) return localizedFailure(message);
   }
   return t("block.toolError");
 }

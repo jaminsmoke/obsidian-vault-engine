@@ -38,7 +38,7 @@ export function existingNodeIds(data: unknown, parse: (source: string) => unknow
 function edgePort(node: WorkflowNode, edge: Record<string, unknown>): WorkflowPort {
   if (node.type !== "if") return "next";
   const label = typeof edge.label === "string" ? edge.label.trim().toLowerCase() : undefined;
-  if (label === "true" || label === "sí" || label === "si") return "true";
+  if (label === "true" || label === "sí" || label === "si" || label === "yes") return "true";
   if (label === "false" || label === "no") return "false";
   throw new Error(t("wfe.ifArrowLabel", { node: node.label ?? node.id }));
 }

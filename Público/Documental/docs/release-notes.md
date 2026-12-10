@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.48
+
+- **Idioma coherente (P169).** Las plantillas de workflow generan sus etiquetas en el idioma activo y el motor acepta `yes` además de `sí`/`si`, así que los workflows creados en inglés siguen siendo válidos. Los fallos de ejecución conocidos (clave inválida, cuenta sin conectar) se explican traducidos y conservan el texto original.
+
 ## 0.8.47
 
 - **Nombres de producto sin Composio (P168).** «Insertar bloque», «Lanzar un evento», «Abrir ajustes de Vault Engine» y «Ver el registro de ejecuciones»; la integración Composio (clave, conexión, panel, errores) mantiene su nombre. El resto de textos usa «bloque» en vez de «marco». La valla `composio` se queda como formato.

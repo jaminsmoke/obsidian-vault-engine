@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { withLocale } from "../../../core/i18n";
 import { readWorkflowGraph } from "../document/graph";
 import { parseWorkflowDocument } from "../document/format";
 import {
@@ -53,6 +54,23 @@ describe("workflow templates (P152–P154)", () => {
       parse,
     );
     const ret = [...graph.nodes.values()].find((n) => n.type === "return");
-    expect(ret?.type === "return" ? ret.name : undefined).toBe("datos");
+    expect(ret?.type === "return" ? ret.name : undefined).toBe("data");
+    withLocale("es", () => {
+      const es = readWorkflowGraph(
+        parseWorkflowDocument(buildWorkflowTemplate("event-return", "x")),
+        parse,
+      );
+      const retEs = [...es.nodes.values()].find((n) => n.type === "return");
+      expect(retEs?.type === "return" ? retEs.name : undefined).toBe("datos");
+    });
+  });
+
+  test("las etiquetas de rama siguen el idioma activo (P169)", () => {
+    const es = withLocale("es", () => buildWorkflowTemplate("branch", "x"));
+    const en = withLocale("en", () => buildWorkflowTemplate("branch", "x"));
+    expect(es).toContain("label: Sí");
+    expect(es).toContain("label: No");
+    expect(en).toContain("label: Yes");
+    expect(en).not.toContain("Sí");
   });
 });

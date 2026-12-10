@@ -58,6 +58,27 @@ describe("executionErrorMessage", () => {
     ).toBe("desde data");
   });
 
+  test("traduce una clave inválida y conserva el detalle (P169)", () => {
+    withLocale("es", () => {
+      const message = executionErrorMessage({ error: "Invalid API key" });
+      expect(message).toContain("no es válida");
+      expect(message).toContain("Invalid API key");
+    });
+    withLocale("en", () => {
+      const message = executionErrorMessage({ error: "Invalid API key" });
+      expect(message).toContain("invalid");
+      expect(message).toContain("Detail: Invalid API key");
+    });
+  });
+
+  test("traduce la cuenta no conectada (P169)", () => {
+    withLocale("es", () => {
+      expect(executionErrorMessage({ message: "No connected account found" })).toContain(
+        "cuenta conectada",
+      );
+    });
+  });
+
   test("con locale español usa el texto de respaldo", () => {
     withLocale("es", () => {
       expect(executionErrorMessage({ data: { message: " " } })).toBe(
