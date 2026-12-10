@@ -103,13 +103,15 @@ Cabecera (título + subtítulo) + cuerpo = **filas de pines** con etiqueta aline
 
 | Pin | Quién lo lleva | Lado | Ahora | Meta (docs) |
 | --- | --- | --- | --- | --- |
-| Flujo entrada | Casi todos excepto `event` | Izquierda, fila superior del cuerpo | Triángulo / texto | Exec blanco; **punta →** (sentido del flujo), etiqueta `Entrada` |
-| Flujo salida | Casi todos excepto `print` | Derecha, fila superior | Antes apuntaba hacia dentro (mal) | Exec blanco; **también punta →**; en `if`: `Sí` / `No` |
-| Flujo solo salida | `event` | Derecha | Salida | Sin entrada de flujo; punta → |
-| Lista | Cuando el nodo publica lista | Datos (debajo del flujo) | Cuadrado cyan `kind: 1` | Círculo/cuadrado de **datos**; no es ejecución |
-| Valor / parámetro | `if` (umbral), salidas de `inputs` numéricos del evento | Datos | Círculo `kind: 2` | Pin de **dato** con color propio; etiqueta en el cuerpo |
+| Flujo entrada | Casi todos excepto `event` | Izquierda, fila superior | Triángulo / texto | Chevron exec; **punta →**; etiqueta centrada al eje del pin |
+| Flujo salida | Casi todos excepto `print` | Derecha, fila superior | Orientación ya corregida en docs | Mismo chevron **→**; en `if`: `Sí` / `No` |
+| Flujo solo salida | `event` | Derecha | Salida | Sin entrada de flujo |
+| Lista | Cuando publica lista | Datos (bajo el flujo) | Cuadrado cyan `kind: 1` | Círculo de datos (color lista) |
+| Valor / parámetro | `if`, inputs numéricos del evento | Datos | Círculo `kind: 2` | Círculo de datos (color valor) |
 
-`kind` actual en el editor: `0` flujo, `1` lista, `2` valor. La tarjeta HTML aún no distingue formas. Colores, tamaño y colocación exacta siguen abiertos; esta tabla es el inventario para ir cerrándolos.
+**Conectado vs suelto** (como Unreal): si el pin tiene cable → **relleno** sólido; si no → solo **contorno** (hueco). Vale para exec y para datos. La etiqueta del pin se alinea al **centro vertical** del glifo.
+
+`kind` actual en el editor: `0` flujo, `1` lista, `2` valor. La tarjeta HTML aún no distingue formas.
 
 ### Discrepancias vs Unreal (para la siguiente ronda)
 
@@ -119,13 +121,15 @@ Pendiente de debatir / cerrar en docs:
 
 | Tema | Unreal | Nosotros (hoy) |
 | --- | --- | --- |
-| Forma del exec | Chevron / flecha característica | Triángulo simple (docs y `graph.cpp`) |
-| Datos | Círculos rellenos por tipo | Lista = cuadrado; valor = círculo; HTML = solo texto |
-| Cuerpo | Solo filas de pines (+ campos editables en el pin) | Código aún mezcla detalle, estado y botones |
-| Cable de flujo | Grueso, blanco | En editor según `kind`; HTML no dibuja pines |
+| Forma del exec | Chevron / flecha | Docs: chevron →; código (`graph.cpp`): triángulo simple |
+| Relleno / hueco | Conectado relleno; suelto contorno | Cerrado en **docs**; código aún no distingue |
+| Etiqueta del pin | Centrada al eje del pin | Cerrado en **docs**; revisar en código al aplicar |
+| Datos | Círculos por tipo | Docs: círculo lista/valor; código: lista = cuadrado; HTML = texto |
+| Cuerpo | Solo filas de pines (+ campos en el pin) | Código aún mezcla detalle, estado y botones |
+| Cable de flujo | Grueso, blanco | Editor según `kind`; HTML sin pines |
 | Cable de datos | Fino, color del tipo | Lista cyan; resto a definir |
-| Densidad | Filas compactas, altura fija | Tamaños de nodo y filas aún sueltos |
-| `nodeSummary` | No en el cuerpo | Aún sin decisión final (cabecera / omitir) |
+| Densidad | Filas compactas, altura fija | Tamaños aún sueltos |
+| `nodeSummary` | No en el cuerpo | Pendiente (cabecera / omitir) |
 
 ### Orden de decisión
 

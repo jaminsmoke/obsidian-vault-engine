@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" role="img" aria-label="Cabecera con subtítulo y cuerpo de pines alineados">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" role="img" aria-label="Cabecera y pines con exec chevron y etiquetas centradas">
   <defs>
     <linearGradient id="nb-cabecera-band" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#2f8fb0"/>
@@ -15,31 +15,31 @@
   <text x="80" y="62" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="15" font-weight="600">Listar repositorios</text>
   <text x="80" y="80" fill="#d7eef5" font-family="Segoe UI, sans-serif" font-size="11">Llamada · Herramienta</text>
 
-  <path d="M48 112 h11 l7 7 l-7 7 h-11 z" fill="#f2f2f2"/>
-  <text x="74" y="123" fill="#e8e8e8" font-family="Segoe UI, sans-serif" font-size="12" dominant-baseline="middle">Entrada</text>
-  <text x="406" y="123" fill="#e8e8e8" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="end" dominant-baseline="middle">Salida</text>
-  <path d="M422 112 h11 l7 7 l-7 7 h-11 z" fill="#f2f2f2"/>
+  <path d="M48 112 h12 l8 7 l-8 7 h-12 z" fill="#f2f2f2"/>
+  <text x="76" y="119" fill="#e8e8e8" font-family="Segoe UI, sans-serif" font-size="12" dominant-baseline="central">Entrada</text>
+  <text x="404" y="119" fill="#e8e8e8" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="end" dominant-baseline="central">Salida</text>
+  <path d="M412 112 h12 l8 7 l-8 7 h-12 z" fill="none" stroke="#f2f2f2" stroke-width="1.8" stroke-linejoin="round"/>
 
-  <circle cx="56" cy="164" r="6" fill="#66bfd0"/>
-  <text x="74" y="164" fill="#c8c8c8" font-family="Segoe UI, sans-serif" font-size="12" dominant-baseline="middle">Lista</text>
-  <text x="406" y="164" fill="#c8c8c8" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="end" dominant-baseline="middle">Lista</text>
-  <circle cx="424" cy="164" r="6" fill="#66bfd0"/>
+  <circle cx="56" cy="164" r="7" fill="#66bfd0"/>
+  <text x="76" y="164" fill="#c8c8c8" font-family="Segoe UI, sans-serif" font-size="12" dominant-baseline="central">Lista</text>
+  <text x="404" y="164" fill="#c8c8c8" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="end" dominant-baseline="central">Lista</text>
+  <circle cx="424" cy="164" r="7" fill="none" stroke="#66bfd0" stroke-width="1.8"/>
 
   <path d="M460 62 H492" stroke="#8f8f8f" stroke-width="2" fill="none"/>
   <polygon points="492,62 484,57 484,67" fill="#8f8f8f"/>
-  <text x="508" y="57" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">título en la banda</text>
-  <text x="508" y="73" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11">icono + label</text>
+  <text x="508" y="57" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">título + subtítulo</text>
+  <text x="508" y="73" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11">en la banda de cabecera</text>
 
-  <path d="M460 80 H492" stroke="#8f8f8f" stroke-width="2" fill="none"/>
-  <polygon points="492,80 484,75 484,85" fill="#8f8f8f"/>
-  <text x="508" y="75" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">subtítulo en cabecera</text>
-  <text x="508" y="91" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11">bajo el nombre · más pequeño</text>
+  <path d="M460 119 H492" stroke="#8f8f8f" stroke-width="2" fill="none"/>
+  <polygon points="492,119 484,114 484,124" fill="#8f8f8f"/>
+  <text x="508" y="114" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">exec → · relleno / hueco</text>
+  <text x="508" y="130" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11">Salida suelta = solo contorno</text>
 
-  <path d="M460 123 H492" stroke="#8f8f8f" stroke-width="2" fill="none"/>
-  <polygon points="492,123 484,118 484,128" fill="#8f8f8f"/>
-  <text x="508" y="118" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">cuerpo = pines</text>
-  <text x="508" y="134" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11">etiqueta alineada al pin</text>
+  <path d="M460 164 H492" stroke="#8f8f8f" stroke-width="2" fill="none"/>
+  <polygon points="492,164 484,159 484,169" fill="#8f8f8f"/>
+  <text x="508" y="159" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">etiqueta al centro del pin</text>
+  <text x="508" y="175" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11">mismo eje vertical</text>
 
   <path d="M24 230 H736" stroke="#3b3b3b" stroke-width="1" stroke-dasharray="4 4" fill="none"/>
-  <text x="380" y="256" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="middle">Cabecera cerrada en docs; pines del cuerpo en preview (forma del flujo aún abierta).</text>
+  <text x="380" y="256" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="middle">Entrada rellena · Salida hueca · Lista der hueca — estados de cable en el preview.</text>
 </svg>
