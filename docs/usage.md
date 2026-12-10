@@ -17,7 +17,7 @@ En notas `.md` en modo edición, **Editing Toolbar** aporta la barra de formato.
 - Comando **Abrir panel de Composio**.
 - Elemento **Composio** de la barra de estado.
 
-![[panel.png|380]]
+![Panel de Composio](images/panel.png)
 
 ## Configuración
 
@@ -27,19 +27,7 @@ Sin clave guardada, el **asistente de configuración** se abre solo (comando *Ab
 
 Al guardar la Project API key, el plugin la prueba contra Composio y muestra el resultado bajo el campo. Si Composio la rechaza (401 o 403) se conserva la clave anterior; un fallo de red no descarta la nueva.
 
-![[ajustes.png|440]]
-
-## Agentes: CLI primero
-
-El **CLI oficial de Obsidian** es la vía preferida para trabajar con la bóveda: notas, búsqueda, comandos, ajustes, historial, consola y revisiones visuales con capturas. Funciona en segundo plano y no necesita PowerShell ni traer la ventana al frente.
-
-El **MCP local** (Local REST API) queda como alternativa estructurada para contenido, parches con `ifMatch` y eventos. Comparativa en [[Agents]].
-
-### MCP local
-
-El plugin **Local REST API** puede exponer un servidor MCP con acceso a la bóveda (lectura/escritura, búsqueda, comandos). La URL, el certificado y la clave van en la configuración del propio plugin; no las pegues en notas ni las subas al repo. Obsidian tiene que estar abierto: si se cierra, el agente pierde la conexión. Detalles de esta máquina: nota privada `Privado/Entorno local` (fuera de git).
-
-
+![Ajustes de Composio](images/ajustes.png)
 
 ## Conexiones (vista lateral)
 
@@ -53,14 +41,14 @@ La vista derecha es solo **Conexiones**:
 
 El comando **Conectar una app con Composio** sigue disponible y usa el mismo flujo.
 
-![[conexiones.png|380]]
+![Conexiones de Composio](images/conexiones.png)
 
 ## Ejecutar e insertar
 
 - **Insertar marco:** submenú Composio de Editing Toolbar o comando *Insertar marco Composio*.
 - **Ejecutar:** bloques `composio` en la nota, workflows, o el formulario de un marco ya insertado.
 
-El bloque insertado puede incluir la cuenta en `account`. Al compartir, quita ese campo y usa datos de ejemplo. Sustituye `RECURSO_EJEMPLO_…` y correos de `example.com` por los de tu entorno. Con **modo seguro** activo, fuera de carpetas de confianza los bloques de lectura muestran «Cargar». Detalle en [[Seguridad]].
+El bloque insertado puede incluir la cuenta en `account`. Al compartir, quita ese campo y usa datos de ejemplo. Sustituye `RECURSO_EJEMPLO_…` y correos de `example.com` por los de tu entorno. Con **modo seguro** activo, fuera de carpetas de confianza los bloques de lectura muestran «Cargar». Detalle en [Seguridad](security.md).
 
 ### Editing Toolbar
 
@@ -73,13 +61,13 @@ Si Editing Toolbar no está disponible, los mismos comandos siguen en la paleta 
 
 ## Workspaces
 
-En Ajustes, **Usar Workspaces** (con Project API key) activa la raíz `Workspaces/`: paquetes con `workspace.json`, workflows `.workflow` y work pages. El explorador muestra etiquetas y un «+» para crear family, workspace, workflow o work page. Detalle y nodos en [[Documentación/Desarrollo/Workflows en Canvas|Workflows en Canvas]]. Ejemplo canónico: [[Workspaces/GitHub/Repositories List/Repositories List.workpage|Repositories List]].
+En Ajustes, **Usar Workspaces** (con Project API key) activa la raíz `Workspaces/`: paquetes con `workspace.json`, workflows `.workflow` y work pages. El explorador muestra etiquetas y un «+» para crear family, workspace, workflow o work page. Detalle y nodos en [Workflows](workflows.md).
 
 ## Integraciones opcionales
 
 Composio usa **Editing Toolbar** como dependencia para la barra de edición, y puede trabajar con **Dataview** y **Templater** si los tienes instalados y habilitados. Son opcionales: en Ajustes → **Integraciones** (o con el comando *Revisar integraciones opcionales*) ves su estado y decides qué permisos das. Al guardar el consentimiento, **Instalación automática (experimental)** instala y habilita los plugins marcados; puedes desactivar ese ajuste para usar el flujo manual de Complementos. Usa una API interna de Obsidian y puede cambiar entre versiones. Sin Dataview/Templater, todo lo demás funciona igual; sin Editing Toolbar no hay barra, pero los comandos de inserción siguen disponibles.
 
-Con Dataview permitido, los workflows tienen un nodo **Consulta de Dataview**: `query` acepta DQL `LIST` o `TABLE` y `limit` recorta las filas. Sirve para usar notas de la bóveda como entrada de un flujo; el detalle está en [[Documentación/Desarrollo/Workflows en Canvas|Workflows en Canvas]].
+Con Dataview permitido, los workflows tienen un nodo **Consulta de Dataview**: `query` acepta DQL `LIST` o `TABLE` y `limit` recorta las filas. Sirve para usar notas de la bóveda como entrada de un flujo; el detalle está en [Workflows](workflows.md).
 
 Con Templater permitido, el nodo **Crear nota con Templater** genera notas desde una plantilla con los datos del workflow. Solo crea notas; no añade ni sobrescribe. Detalle y placeholders en la misma guía.
 
@@ -102,5 +90,4 @@ fields:
 
 ## Estado actual
 
-- El [[Conexiones|catálogo de la bóveda]] tiene 1.769 fichas de herramientas. Los estados de partida son 383 verificadas, 1.075 con un ejemplo documentado y 311 sin verificar.
 - Panel con pestañas **Herramientas** y **Conexiones**, con caché en disco para abrir sin red.

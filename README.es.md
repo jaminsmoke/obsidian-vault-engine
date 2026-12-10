@@ -81,7 +81,7 @@ Tipos disponibles: `value`, `fields`, `list`, `table`, `chart`, `timeline`, `for
 1. Abre **Ajustes → Composio Tools**.
 2. Pega la **Project API key** del proyecto de Composio.
    - Está en Composio → Settings → Project Settings → API Keys.
-3. Elige un **User ID**. Es un identificador tuyo dentro del proyecto (por ejemplo `jorgemd`), no un login.
+3. Elige un **User ID**. Es un identificador tuyo dentro del proyecto (por ejemplo `mi-usuario`), no un login.
 4. Opcional: limita los toolkits con una lista separada por comas (`gmail, github, slack`).
 5. Pulsa **Probar conexión**.
 
