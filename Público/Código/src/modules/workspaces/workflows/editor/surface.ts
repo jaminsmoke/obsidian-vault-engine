@@ -2,6 +2,7 @@ import { Menu, parseYaml, stringifyYaml } from "obsidian";
 import { t } from "../../../../core/i18n";
 import { errorMessage } from "../../../../core/runtime/errors";
 import type VaultEnginePlugin from "../../../../main";
+import { ConfirmMessageModal } from "../../../../ui/modals";
 import type { WorkflowDocument } from "../document/format";
 import type { WorkflowEdge } from "../document/graph";
 import type { WorkflowSnapshot } from "../engine/controller";
@@ -28,6 +29,7 @@ type Host = {
     event: string,
     params?: WorkflowInputs,
     progress?: (snapshot: WorkflowSnapshot) => void,
+    confirmWrite?: boolean,
   ) => Promise<WorkflowSnapshot>;
 };
 
@@ -346,51 +348,65 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
 
   async function execute(id: string, params?: WorkflowInputs) {
     if (editingLocked() || signal.aborted) return;
-    busy = true;
-    status.textContent = t("detail.running");
-    scene.reset();
-    let timeline = 0;
-    const apply = (snapshot: WorkflowSnapshot): void => {
-      if (signal.aborted) return;
-      for (let index = timeline; index < snapshot.timeline.length; index++) {
-        const step = snapshot.timeline[index];
-        if ("edge" in step) {
-          scene.linkState(step.edge, 1);
-          window.setTimeout(() => {
-            if (!signal.aborted) scene.linkState(step.edge, 0);
-          }, 165);
-        } else {
-          const recorded = snapshot.nodes.get(step.node);
-          const empty = step.state === "done" && recorded?.status === "done" && recorded.count === 0;
-          const state = step.state === "running" ? 1
-            : step.state === "done" ? empty ? 4 : 2
-              : step.state === "error" ? 3 : 0;
-          const label = state === 1 ? t("detail.running")
-            : state === 2 ? t("wf.state.done")
-              : state === 3 ? t("common.error")
-                : state === 4 ? t("wf.state.empty") : t("wf.state.skipped");
-          scene.nodeState(step.node, state, label);
+    const runOnce = async (confirmWrite: boolean): Promise<void> => {
+      busy = true;
+      status.textContent = t("detail.running");
+      scene.reset();
+      let timeline = 0;
+      const apply = (snapshot: WorkflowSnapshot): void => {
+        if (signal.aborted) return;
+        for (let index = timeline; index < snapshot.timeline.length; index++) {
+          const step = snapshot.timeline[index];
+          if ("edge" in step) {
+            scene.linkState(step.edge, 1);
+            window.setTimeout(() => {
+              if (!signal.aborted) scene.linkState(step.edge, 0);
+            }, 165);
+          } else {
+            const recorded = snapshot.nodes.get(step.node);
+            const empty = step.state === "done" && recorded?.status === "done" && recorded.count === 0;
+            const state = step.state === "running" ? 1
+              : step.state === "done" ? empty ? 4 : 2
+                : step.state === "error" ? 3 : 0;
+            const label = state === 1 ? t("detail.running")
+              : state === 2 ? t("wf.state.done")
+                : state === 3 ? t("common.error")
+                  : state === 4 ? t("wf.state.empty") : t("wf.state.skipped");
+            scene.nodeState(step.node, state, label);
+          }
+        }
+        timeline = snapshot.timeline.length;
+      };
+      refresh();
+      try {
+        const snapshot = await actions.run(id, params, apply, confirmWrite);
+        signal.throwIfAborted();
+        apply(snapshot);
+        status.textContent = snapshot.status === "done"
+          ? t("wf.insp.lastDone")
+          : t("wf.insp.errorPrefix", { message: snapshot.message ?? "" });
+      } catch (error) {
+        if (!signal.aborted) status.textContent = errorMessage(error);
+      } finally {
+        busy = false;
+        if (!signal.aborted) {
+          refresh();
+          publishSelection();
         }
       }
-      timeline = snapshot.timeline.length;
     };
-    refresh();
-    try {
-      const snapshot = await actions.run(id, params, apply);
-      signal.throwIfAborted();
-      apply(snapshot);
-      status.textContent = snapshot.status === "done"
-        ? t("wf.insp.lastDone")
-        : t("wf.insp.errorPrefix", { message: snapshot.message ?? "" });
-    } catch (error) {
-      if (!signal.aborted) status.textContent = errorMessage(error);
-    } finally {
-      busy = false;
-      if (!signal.aborted) {
-        refresh();
-        publishSelection();
-      }
+    if (await actions.plugin.workflows.needsWriteConfirm(actions.path)) {
+      new ConfirmMessageModal(
+        actions.plugin.app,
+        t("wf.writeConfirmTitle"),
+        t("wf.writeConfirmBody"),
+        t("wf.editor.run"),
+        () => { void runOnce(true); },
+        true,
+      ).open();
+      return;
     }
+    await runOnce(false);
   }
 
   return {

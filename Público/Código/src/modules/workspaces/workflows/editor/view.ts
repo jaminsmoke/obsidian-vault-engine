@@ -87,6 +87,7 @@ export class WorkflowFileView extends TextFileView {
           event: string,
           params?: WorkflowInputs,
           progress?: (snapshot: WorkflowSnapshot) => void,
+          confirmWrite?: boolean,
         ) => {
           scope.signal.throwIfAborted();
           const unsubscribe = progress
@@ -97,7 +98,9 @@ export class WorkflowFileView extends TextFileView {
             })
             : undefined;
           try {
-            return await this.plugin.workflows.run(file.path, event, { view: this, params });
+            return await this.plugin.workflows.run(file.path, event, {
+              view: this, params, confirmWrite,
+            });
           } finally {
             unsubscribe?.();
           }

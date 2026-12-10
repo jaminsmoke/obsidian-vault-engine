@@ -4,7 +4,7 @@ import { errorMessage } from "../../../../core/runtime/errors";
 import type VaultEnginePlugin from "../../../../main";
 import { eventKindList, eventKinds } from "../nodes/event-presentation";
 import type { NodeDefinition } from "../nodes/library";
-import { isWorkflowReadTool } from "../nodes/read-tools";
+import { isWorkflowWriteTool, workflowSelectableTools } from "../nodes/read-tools";
 import type { EventKind } from "../nodes/types";
 import {
   buildFamilyTypeChoices,
@@ -90,8 +90,11 @@ async function pickSettings(
       ).open();
       break;
     case "tool": {
-      let tools = plugin.tools.filter(isWorkflowReadTool);
-      if (!tools.length) tools = (await plugin.refreshTools()).filter(isWorkflowReadTool);
+      const allowWrite = plugin.settings.allowWriteActions;
+      let tools = workflowSelectableTools(plugin.tools, allowWrite);
+      if (!tools.length) {
+        tools = workflowSelectableTools(await plugin.refreshTools(), allowWrite);
+      }
       if (!tools.length) {
         new Notice(t("wf.noReadTools"));
         onBack();
@@ -103,7 +106,11 @@ async function pickSettings(
         tools.map((tool) => ({
           value: tool,
           title: tool.name || tool.slug,
-          detail: [tool.toolkit?.name, tool.slug].filter(Boolean).join(" · "),
+          detail: [
+            tool.toolkit?.name,
+            tool.slug,
+            allowWrite && isWorkflowWriteTool(tool) ? t("wf.toolWrites") : undefined,
+          ].filter(Boolean).join(" · "),
           icon: definition.icon,
         })),
         (tool) => pick({ definition, tool }),

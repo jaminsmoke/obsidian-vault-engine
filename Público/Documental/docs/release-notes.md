@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.33
+
+- **Escritura en workflows (P118).** Con el ajuste activo, las tools de escritura aparecen marcadas «escribe»; solo corren desde un evento manual tras confirmar la ejecución. `page-open` las rechaza.
+
 ## 0.8.32
 
 - **Puertos tipados y diagnósticos (P105).** Los `call` con salida nombrada emiten pin de lista; un rechazo de conexión nombra nodo, puerto y tipo.

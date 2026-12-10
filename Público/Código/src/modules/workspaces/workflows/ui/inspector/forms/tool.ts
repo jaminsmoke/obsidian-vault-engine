@@ -3,7 +3,7 @@ import { isRecord } from "../../../../../../core/data/guards";
 import { t } from "../../../../../../core/i18n";
 import type VaultEnginePlugin from "../../../../../../main";
 import { parseWorkflowNode } from "../../../nodes/parse";
-import { isWorkflowReadTool } from "../../../nodes/read-tools";
+import { isWorkflowWriteTool, workflowSelectableTools } from "../../../nodes/read-tools";
 import type { ToolNode } from "../../../nodes/types";
 import { formActions, formCheck, formRow, type SaveNode } from "./form";
 
@@ -16,9 +16,9 @@ export function renderToolForm(
   const form = parent.createDiv({ cls: "ve-workflow-inspector-form" });
 
   const tools = new Map<string, string>();
-  for (const tool of plugin.tools) {
-    if (!isWorkflowReadTool(tool)) continue;
-    tools.set(tool.slug, tool.name && tool.name !== tool.slug ? `${tool.name} (${tool.slug})` : tool.slug);
+  for (const tool of workflowSelectableTools(plugin.tools, plugin.settings.allowWriteActions)) {
+    const base = tool.name && tool.name !== tool.slug ? `${tool.name} (${tool.slug})` : tool.slug;
+    tools.set(tool.slug, isWorkflowWriteTool(tool) ? `${base} · ${t("wf.toolWrites")}` : base);
   }
   if (!tools.has(node.tool)) tools.set(node.tool, node.tool);
   const tool = formRow(form, t("wf.insp.tool")).row.createEl("select");

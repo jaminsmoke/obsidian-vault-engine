@@ -1,26 +1,25 @@
 import { describe, expect, test } from "bun:test";
-import { isWorkflowReadTool } from "./read-tools";
+import {
+  isWorkflowReadTool,
+  isWorkflowWriteTool,
+  workflowSelectableTools,
+} from "./read-tools";
 
-describe("isWorkflowReadTool", () => {
-  test("acepta una tool marcada como solo lectura", () => {
+describe("read-tools (P118)", () => {
+  test("distingue lectura y escritura", () => {
     expect(isWorkflowReadTool({ tags: ["readOnlyHint"] })).toBe(true);
-    expect(isWorkflowReadTool({ tags: ["readonly"] })).toBe(true);
+    expect(isWorkflowWriteTool({ tags: ["readOnlyHint"] })).toBe(false);
+    expect(isWorkflowWriteTool({ tags: ["destructiveHint"] })).toBe(true);
+    expect(isWorkflowReadTool({ tags: ["readonly", "destructiveHint"] })).toBe(false);
   });
 
-  test("descarta tools con etiquetas de escritura", () => {
-    expect(isWorkflowReadTool({ tags: ["readOnlyHint", "write"] })).toBe(false);
-    expect(isWorkflowReadTool({ tags: ["readonly", "destructive"] })).toBe(false);
-    expect(isWorkflowReadTool({ tags: ["readonly", "create"] })).toBe(false);
-  });
-
-  test("descarta tools sin marca de lectura o sin tags", () => {
-    expect(isWorkflowReadTool({ tags: [] })).toBe(false);
-    expect(isWorkflowReadTool({ tags: ["github"] })).toBe(false);
-    expect(isWorkflowReadTool({ tags: undefined })).toBe(false);
-  });
-
-  test("no distingue mayúsculas en las etiquetas", () => {
-    expect(isWorkflowReadTool({ tags: ["ReadOnly"] })).toBe(true);
-    expect(isWorkflowReadTool({ tags: ["READONLY", "UPDATE"] })).toBe(false);
+  test("el selector incluye escritura solo con el ajuste", () => {
+    const tools = [
+      { slug: "R", tags: ["readonly"] },
+      { slug: "W", tags: ["createHint"] },
+      { slug: "X", tags: ["github"] },
+    ];
+    expect(workflowSelectableTools(tools, false).map((t) => t.slug)).toEqual(["R"]);
+    expect(workflowSelectableTools(tools, true).map((t) => t.slug).sort()).toEqual(["R", "W"]);
   });
 });

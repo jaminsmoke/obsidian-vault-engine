@@ -2,6 +2,7 @@ import { MarkdownRenderChild, TextFileView, type MarkdownPostProcessorContext } 
 import { t } from "../../../../../core/i18n";
 import { errorMessage } from "../../../../../core/runtime/errors";
 import type VaultEnginePlugin from "../../../../../main";
+import { ConfirmMessageModal } from "../../../../../ui/modals";
 import { isWorkflowSourcePath } from "../../document/format";
 import type { WorkflowTarget } from "../../registry/entries";
 import { nodeLibrary } from "../../nodes/library";
@@ -125,10 +126,29 @@ export class WorkflowCard extends MarkdownRenderChild {
     if (!this.mounted) return;
     this.panelError = undefined;
     this.manualParams = params;
+    const launch = async (confirmWrite: boolean): Promise<void> => {
+      try {
+        await this.plugin.workflows.run(target.path, target.event, {
+          params, publish: panel.publish, origin: this.ctx.sourcePath, confirmWrite,
+        });
+      } catch (error) {
+        this.panelError = errorMessage(error);
+        if (this.mounted) this.render();
+      }
+    };
     try {
-      await this.plugin.workflows.run(target.path, target.event, {
-        params, publish: panel.publish, origin: this.ctx.sourcePath,
-      });
+      if (await this.plugin.workflows.needsWriteConfirm(target.path)) {
+        new ConfirmMessageModal(
+          this.plugin.app,
+          t("wf.writeConfirmTitle"),
+          t("wf.writeConfirmBody"),
+          t("wf.card.run"),
+          () => { void launch(true); },
+          true,
+        ).open();
+        return;
+      }
+      await launch(false);
     } catch (error) {
       this.panelError = errorMessage(error);
       if (this.mounted) this.render();

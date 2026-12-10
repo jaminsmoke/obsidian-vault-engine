@@ -7,7 +7,7 @@ import { destinationPatch, type DestinationChoice } from "../../../nodes/call-de
 import {
   callDestinationList, callDestinations, isCallNode, type CallDestination,
 } from "../../../nodes/call-presentation";
-import { isWorkflowReadTool } from "../../../nodes/read-tools";
+import { isWorkflowWriteTool, workflowSelectableTools } from "../../../nodes/read-tools";
 import type { WorkflowNode } from "../../../nodes/types";
 import { WorkflowPicker } from "../../picker";
 import { formRow, type SaveNode } from "./form";
@@ -53,8 +53,9 @@ export function renderCallDestination(
       return;
     }
     if (destination === "tool") {
-      let tools = plugin.tools.filter(isWorkflowReadTool);
-      if (!tools.length) tools = (await plugin.refreshTools()).filter(isWorkflowReadTool);
+      const allowWrite = plugin.settings.allowWriteActions;
+      let tools = workflowSelectableTools(plugin.tools, allowWrite);
+      if (!tools.length) tools = workflowSelectableTools(await plugin.refreshTools(), allowWrite);
       if (!tools.length) {
         new Notice(t("wf.noReadTools"));
         return;
@@ -62,7 +63,11 @@ export function renderCallDestination(
       new WorkflowPicker(plugin.app, t("wf.pickTool"), tools.map((tool) => ({
         value: tool,
         title: tool.name || tool.slug,
-        detail: [tool.toolkit?.name, tool.slug].filter(Boolean).join(" · "),
+        detail: [
+          tool.toolkit?.name,
+          tool.slug,
+          allowWrite && isWorkflowWriteTool(tool) ? t("wf.toolWrites") : undefined,
+        ].filter(Boolean).join(" · "),
         icon: callDestinations.tool.icon,
       })), (tool) => { void apply(destination, { tool: tool.slug }); }).open();
       return;

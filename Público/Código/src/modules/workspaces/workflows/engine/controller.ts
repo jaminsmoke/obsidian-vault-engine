@@ -11,7 +11,9 @@ import {
 import { readWorkflowGraph, type WorkflowEdge, type WorkflowGraph } from "../document/graph";
 import { createWorkflowRegistry } from "../registry/obsidian";
 import type { WorkflowTarget } from "../registry/entries";
-import { isWorkflowReadTool } from "../nodes/read-tools";
+import { isWorkflowReadTool, isWorkflowWriteTool } from "../nodes/read-tools";
+import type { EventKind } from "../nodes/types";
+import { graphNeedsWriteConfirm } from "./write-confirm";
 import { projectBaseRows } from "../storage/rows";
 import { publishBaseRows } from "../storage/vault";
 import { canUseWorkspaces } from "../../packages/lifecycle/create";
@@ -40,12 +42,16 @@ type RunOptions = {
   /** Nota desde la que se lanza; Dataview la usa como `this` y para rutas relativas. */
   origin?: string;
   opening?: WorkpageOpening;
+  /** Confirmación explícita de esta ejecución para tools de escritura (P118). */
+  confirmWrite?: boolean;
 };
 
 type Execution = {
   path: string;
   origin: string;
   opening?: WorkpageOpening;
+  startKind: EventKind;
+  confirmWrite: boolean;
   assertScope: () => void;
   budget: RequestBudget;
   stack: CallFrame[];
@@ -219,6 +225,17 @@ export class WorkflowController {
     this.notify();
   }
 
+  /** True si el grafo incluye tools de escritura y el ajuste lo permite. */
+  async needsWriteConfirm(path: string): Promise<boolean> {
+    if (!this.plugin.settings.allowWriteActions) return false;
+    try {
+      const graph = await this.readGraph(path);
+      return graphNeedsWriteConfirm(graph, this.plugin.tools);
+    } catch {
+      return false;
+    }
+  }
+
   run(path: string, eventId: string, options: RunOptions = {}): Promise<WorkflowSnapshot> {
     const key = runKey(path, eventId, options.params, options.opening?.path ?? options.origin);
     const scope = this.plugin.client.accountScope;
@@ -256,6 +273,8 @@ export class WorkflowController {
       path,
       origin: options.opening?.path ?? options.origin ?? path,
       opening: options.opening,
+      startKind: "manual",
+      confirmWrite: options.confirmWrite === true,
       assertScope,
       budget: { used: 0, max: requestLimit },
       stack: [],
@@ -274,6 +293,7 @@ export class WorkflowController {
       execution.graphs.set(path, graph);
       const event = graph.nodes.get(eventId);
       if (event?.type !== "event") throw new Error(t("wfe.noEventNode", { id: eventId }));
+      execution.startKind = event.event;
       if (options.opening && (event.event !== "page-open"
         || !allowsPageOpen(options.opening, path, this.plugin.settings))) {
         throw new Error(t("wfe.pageOpenDenied"));
@@ -335,7 +355,22 @@ export class WorkflowController {
           tool = await client.getTool(node.tool);
           execution.tools.set(node.tool, tool);
         }
-        if (!isWorkflowReadTool(tool)) {
+        if (isWorkflowReadTool(tool)) {
+          /* lectura: siempre permitida en workflows */
+        } else if (isWorkflowWriteTool(tool)) {
+          if (!this.plugin.settings.allowWriteActions) {
+            throw new Error(t("wfe.writeDisabled", { tool: node.tool }));
+          }
+          if (execution.opening || execution.startKind === "page-open") {
+            throw new Error(t("wfe.writeNoPageOpen", { tool: node.tool }));
+          }
+          if (execution.startKind !== "manual") {
+            throw new Error(t("wfe.writeManualOnly", { tool: node.tool }));
+          }
+          if (!execution.confirmWrite) {
+            throw new Error(t("wfe.writeNeedsConfirm", { tool: node.tool }));
+          }
+        } else {
           throw new Error(t("wfe.needReadLabel", { tool: node.tool }));
         }
         execution.assertScope();
