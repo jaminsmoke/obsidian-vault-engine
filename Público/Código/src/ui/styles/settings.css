@@ -222,18 +222,66 @@
   height: 16px;
 }
 
-/* Panel de tools embebido en Ajustes → Herramientas (P127). */
+/* Panel de tools en Ajustes → Herramientas (P127 + layout P129). */
 .composio-tools-settings-page {
-  padding-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: min(70vh, 720px);
+  padding-bottom: 8px;
 }
 
 .composio-tools-panel {
-  max-height: min(70vh, 720px);
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0;
+  /* Sin caja anidada: el SettingPage ya es el marco. */
+  border: 0;
+  background: transparent;
+}
+
+.composio-tools-chrome {
+  flex: 0 0 auto;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+}
+
+.composio-tools-meta {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.composio-tools-meta .composio-subtitle {
+  margin: 0;
+  flex: 1 1 auto;
+}
+
+.composio-tools-panel .composio-search-wrap {
+  position: static;
+  padding: 0;
+  background: transparent;
+}
+
+.composio-tools-panel .composio-summary {
+  margin-bottom: 6px;
+}
+
+.composio-tools-panel .composio-subtabs {
+  margin-bottom: 8px;
+}
+
+.composio-tools-list {
+  flex: 1 1 auto;
+  min-height: 0;
   overflow: auto;
-  padding: 4px 2px 12px;
-  border: 1px solid var(--background-modifier-border);
-  border-radius: var(--radius-m);
-  background: var(--background-secondary);
+  padding: 8px 2px 4px;
+  margin: 0;
 }
 
 .composio-execution-log-list {

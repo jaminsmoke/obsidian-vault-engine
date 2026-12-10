@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.6
+
+- **Layout Herramientas (P129).** Se quita la caja anidada y el título duplicado; pestañas Todas/Conectadas y el buscador quedan fijos; solo scrollea la lista de apps.
+
 ## 0.8.5
 
 - **Panel de tools en Ajustes (P127).** Conexiones y catálogo dejan el sidebar derecho y viven en Ajustes → Herramientas. Ribbon, barra de estado y el comando abren esa sección; se detachan leaves huérfanas del panel antiguo.

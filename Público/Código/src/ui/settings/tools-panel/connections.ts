@@ -10,13 +10,21 @@ import type { ToolsPanel } from "./panel";
 import { formatCatalogTime } from "./helpers";
 import { renderToolkitToolList } from "./toolkit-tools";
 
-export function renderConnections(this: ToolsPanel, root: HTMLElement): void {
+/**
+ * Pinta pestañas + buscador en `chrome` (fijo) y la lista scrolleable en `root`.
+ * Si no hay `chrome`, todo va a `root` (compat).
+ */
+export function renderConnections(
+  this: ToolsPanel,
+  root: HTMLElement,
+  chrome: HTMLElement = root,
+): void {
   if (!this.toolkitsLoaded && this.plugin.toolkitsLoaded) {
     this.toolkits = this.plugin.toolkits;
     this.toolkitsLoaded = true;
   }
   const connected = this.connectedCount();
-  const summary = root.createDiv({ cls: "composio-summary" });
+  const summary = chrome.createDiv({ cls: "composio-summary" });
   if (this.toolkitsLoaded) {
     const updated = formatCatalogTime(this.plugin.toolkitsUpdatedAt);
     summary.setText(
@@ -27,7 +35,7 @@ export function renderConnections(this: ToolsPanel, root: HTMLElement): void {
     summary.setText(t("conn.loadingSummary"));
   }
 
-  const subtabs = root.createDiv({ cls: "composio-subtabs" });
+  const subtabs = chrome.createDiv({ cls: "composio-subtabs" });
   const allTab = subtabs.createEl("button", {
     cls: "composio-subtab" + (this.toolkitFilter === "all" ? " is-active" : ""),
     text: this.toolkitsLoaded
@@ -52,7 +60,7 @@ export function renderConnections(this: ToolsPanel, root: HTMLElement): void {
     void this.render();
   };
 
-  const searchWrap = root.createDiv({ cls: "composio-search-wrap" });
+  const searchWrap = chrome.createDiv({ cls: "composio-search-wrap" });
   const search = new SearchComponent(searchWrap);
   search.setPlaceholder(t("conn.searchPlaceholder"));
   search.inputEl.setAttribute("aria-label", t("conn.searchLabel"));
@@ -65,7 +73,7 @@ export function renderConnections(this: ToolsPanel, root: HTMLElement): void {
   });
   this.connectionStatusEl = searchWrap.createDiv({ cls: "composio-list-status" });
 
-  const list = root.createDiv({ cls: "composio-connections" });
+  const list = root.createDiv({ cls: "composio-connections composio-tools-list" });
 
   const paint = (): void => {
     this.repaintConnections = paint;

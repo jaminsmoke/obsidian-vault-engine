@@ -1,4 +1,3 @@
-import { setIcon } from "obsidian";
 import type {
   ComposioConnectedAccount,
   ComposioTool,
@@ -6,7 +5,6 @@ import type {
 } from "../../../core/composio/client";
 import { t } from "../../../core/i18n";
 import { buildCatalogIndex, type CatalogEntry } from "../../../core/composio/catalog";
-import { VAULT_ENGINE_ICON } from "../../../core/plugin-identity";
 import type ComposioToolsPlugin from "../../../main";
 import {
   accountLabel,
@@ -137,33 +135,21 @@ export class ToolsPanel {
     this.connectionStatusEl = null;
     this.repaintConnections = null;
 
-    this.renderHeader(root);
-
     if (!this.plugin.settings.projectApiKey.trim()) {
       this.renderSetup(root);
       return;
     }
 
-    this.renderConnections(root);
+    // Chrome fijo (meta + tabs + buscador); la lista scrollea aparte (P129).
+    const chrome = root.createDiv({ cls: "composio-tools-chrome" });
+    this.renderMetaBar(chrome);
+    this.renderConnections(root, chrome);
   }
 
-  private renderHeader(root: HTMLElement): void {
-    const header = root.createDiv({ cls: "composio-header" });
-    const title = header.createDiv({ cls: "composio-title" });
-    const icon = title.createSpan({ cls: "composio-title-icon" });
-    setIcon(icon, VAULT_ENGINE_ICON);
-    title.createSpan({ text: t("settings.section.tools") });
-
-    const actions = header.createDiv({ cls: "composio-header-actions" });
-    iconButton(actions, "refresh-cw", t("common.refresh"), () => {
-      void this.refreshToolkits();
-    });
-
-    const subtitle = root.createDiv({ cls: "composio-subtitle" });
-    if (!this.plugin.settings.projectApiKey.trim()) {
-      subtitle.setText(t("view.subtitleUnconfigured"));
-      return;
-    }
+  /** Proyecto / user / refresh — sin título (lo pone el SettingPage). */
+  private renderMetaBar(chrome: HTMLElement): void {
+    const bar = chrome.createDiv({ cls: "composio-tools-meta" });
+    const subtitle = bar.createDiv({ cls: "composio-subtitle" });
     const project =
       this.plugin.settings.projectName ||
       this.plugin.settings.projectId ||
@@ -178,6 +164,10 @@ export class ToolsPanel {
       );
     }
     subtitle.setText(parts.join(" · "));
+    const actions = bar.createDiv({ cls: "composio-header-actions" });
+    iconButton(actions, "refresh-cw", t("common.refresh"), () => {
+      void this.refreshToolkits();
+    });
   }
 
   private renderSetup(root: HTMLElement): void {
