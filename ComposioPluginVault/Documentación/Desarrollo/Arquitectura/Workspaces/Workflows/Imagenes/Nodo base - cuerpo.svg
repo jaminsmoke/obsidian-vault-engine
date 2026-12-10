@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="340" viewBox="0 0 760 340" role="img" aria-label="Cuerpo del Nodo base: detalle nodeSummary, estado de ejecución y botón Inspeccionar">
+  <rect width="760" height="340" rx="16" fill="#171717"/>
+
+  <rect x="24" y="24" width="430" height="200" rx="12" fill="#242424" stroke="#3b3b3b"/>
+  <rect x="44" y="44" width="38" height="38" rx="9" fill="#1e1e1e" stroke="#4b4b4b"/>
+  <g fill="none" stroke="#c6f0f8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M57 52v9M69 52v9M51 61h24v6a12 12 0 0 1-24 0zM63 79v7"/>
+  </g>
+  <text x="96" y="62" fill="#c6f0f8" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600">Llamada · Herramienta</text>
+  <text x="96" y="86" fill="#f2f2f2" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600">Listar repositorios</text>
+  <text x="44" y="132" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="14">github · List repositories</text>
+  <text x="44" y="162" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="13">Completado</text>
+  <rect x="44" y="182" width="120" height="30" rx="8" fill="#1e1e1e" stroke="#3b3b3b"/>
+  <text x="64" y="202" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">Inspeccionar</text>
+
+  <path d="M454 132 H486" stroke="#8f8f8f" stroke-width="2" fill="none"/>
+  <polygon points="486,132 478,127 478,137" fill="#8f8f8f"/>
+  <text x="502" y="127" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">detalle = nodeSummary</text>
+  <text x="502" y="143" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11">configuración visible, sin valores editables</text>
+
+  <path d="M454 162 H486" stroke="#8f8f8f" stroke-width="2" fill="none"/>
+  <polygon points="486,162 478,157 478,167" fill="#8f8f8f"/>
+  <text x="502" y="157" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">estado: describeNodeState</text>
+  <text x="502" y="173" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11">Por ejecutar · en curso · Completado · error</text>
+
+  <path d="M454 197 H486" stroke="#8f8f8f" stroke-width="2" fill="none"/>
+  <polygon points="486,197 478,192 478,202" fill="#8f8f8f"/>
+  <text x="502" y="192" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">Inspeccionar (solo en Canvas)</text>
+  <text x="502" y="208" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11">un print completado renderiza su salida aquí</text>
+
+  <path d="M24 252 H736" stroke="#3b3b3b" stroke-width="1" stroke-dasharray="4 4" fill="none"/>
+  <text x="380" y="280" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="middle">El cuerpo no guarda estado: detalle y estado se calculan al leer el nodo y su traza.</text>
+  <text x="380" y="302" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="middle">Valores editables viven en el inspector, no en la tarjeta.</text>
+</svg>
