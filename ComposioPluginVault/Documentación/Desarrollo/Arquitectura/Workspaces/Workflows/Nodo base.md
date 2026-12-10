@@ -20,7 +20,7 @@ Primero el nodo entero, y después cada parte por separado, para poder mejorar u
 
 ![[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Imagenes/Nodo base - anatomía.svg]]
 
-La tarjeta de un nodo: cabecera con icono y línea de familia (aquí `Llamada · Herramienta`), título visible (`label`), detalle de la configuración (`nodeSummary`) y los puertos `Entrada` / `Salida`. Todo se construye desde el bloque YAML; no es un estado guardado aparte.
+La tarjeta de un nodo: banda de cabecera con icono y título, subtítulo de familia (`Llamada · Herramienta`), detalle de la configuración (`nodeSummary`) y los puertos `Entrada` / `Salida`. Todo se construye desde el bloque YAML; no es un estado guardado aparte.
 
 Todos los tipos comparten la misma base (`NamedNode` en `nodes/types.ts`):
 
@@ -49,9 +49,9 @@ La cabecera es una banda fina al estilo de Unreal Engine (`renderNodeHeading` en
 - **Subtítulo bajo la banda**, atenuado en cursiva: `Familia · Contexto` siempre presente (`Evento · Manual`, `Llamada · Herramienta`, `Control · Condición`); en eventos, el legado o el `name` registrado se añaden ahí, nunca dentro de la banda.
 - **Detalle fuera**: el `nodeSummary` (`github · List repositories`, `Entradas · dias`, `elementos · es mayor que · 0`) va en el cuerpo, no en la cabecera.
 
-En el editor integrado el mismo orden lo prepara `scene.ts`/`events.ts` y lo dibuja el motor nativo (`header.cpp`, banda de 28 px). Queda por regenerar el `editor.wasm` con la toolchain de `scripts/workflow-wasm/` para que la banda fina se vea también en el Canvas del editor; hasta entonces se ven los nuevos textos dentro de la cabecera anterior.
+En el editor integrado el mismo orden lo prepara `scene.ts`/`events.ts` y lo dibuja el motor nativo (`header.cpp`, banda de 28 px). El `editor.wasm` versionado aún no incluye esa banda: hay que regenerarlo con `scripts/workflow-wasm/build.ps1` cuando Docker/Emscripten estén activos.
 
-![[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Imagenes/Nodo base - cabecera propuesta.svg]]
+![[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Imagenes/Nodo base - cabecera escena.svg]]
 
 Cuatro nodos conectados sobre la rejilla, todos con la misma cabecera: dos de Evento (`Actualizar`, `Al abrir la página`), uno de Llamada (`Listar repositorios`) y uno de Control (`¿Hay repositorios activos?`).
 
