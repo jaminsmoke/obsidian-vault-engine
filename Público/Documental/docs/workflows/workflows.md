@@ -17,7 +17,7 @@ archivos `.canvas` siguen abriéndose en Canvas.
 > salida y ejecútalo. Los ejemplos reales enlazados en esta guía ya hacen ese
 > papel.
 
-![Workflow en Canvas con tres nodos conectados: evento, herramienta y salida](../images/workspaces/workflow.png)
+![Workflow en Canvas con tres nodos conectados: evento, herramienta y salida](../images/workflows/workflow.png)
 
 ## Crear y conectar nodos
 
@@ -35,7 +35,7 @@ Para añadir un nodo hay dos caminos:
 - **Comando «Añadir nodo de workflow»** desde la paleta: busca un hueco cerca
   del centro. Al elegir una herramienta se abre un selector con las
   herramientas de lectura del catálogo; al elegir **Llamar workflow**, otro
-  con los workflows que declaran identificador en un workspace.
+  con los workflows que declaran identificador bajo Lógica.
 
 
 Haz clic derecho en un nodo y elige **Editar nodo** para abrir el inspector
@@ -88,9 +88,8 @@ un argumento toma el ID del elemento actual.
 
 El nodo `event` decide el arranque. Los tres subtipos:
 
-- **Manual:** pulsas Ejecutar workflow. El antiguo `type: start` se sigue
-  leyendo como manual; el inspector lo marca como **Formato antiguo** y
-  ofrece **Migrar a evento**.
+- **Manual:** pulsas Ejecutar workflow. Si el archivo aún usa `type: start`,
+  el plugin lo trata como manual y el inspector ofrece **Migrar a evento**.
 - **Al abrir la página (`page-open`):** se ejecuta **una vez por apertura**
   de la work page que lo referencia (dos pestañas son dos aperturas). Con
   modo seguro activo, la página y los workflows que ejecuta deben estar en
@@ -152,7 +151,7 @@ llamado usa sus propias cuentas y solo herramientas de lectura, no publica
 Bases y comparte el presupuesto de consultas con quien lo llama.
 
 Para organizar: en la paleta, **Llamar workflow** ofrece solo los workflows
-con identificador declarado en un workspace bajo `Workspaces/`.
+con identificador declarado bajo `Público/Lógica/` o `Privado/Lógica/`.
 
 ### Mostrar y publicar
 
@@ -241,14 +240,13 @@ crea un acta desde su `Plantilla.md` y muestra la ruta creada.
 
 ## Lógica, work pages y paneles
 
-Los workflows y work pages viven bajo las subbóvedas **Lógica** del Project
-Vault (`Público/Lógica/` y `Privado/Lógica/`). No hace falta `workspace.json`
-ni paquetes: basta un `.workflow` con `workflow:` en el nodo evento. Puedes
-organizarlos en carpetas libres si quieres. Con la Project API key, los
+Los workflows y work pages viven bajo **Lógica** (`Público/Lógica/` y
+`Privado/Lógica/`), en la raíz de esa carpeta o en subcarpetas libres. Basta
+un `.workflow` con `workflow:` en el nodo evento. Con la Project API key, los
 comandos **Crear workflow en Lógica…** y **Crear work page en Lógica…**
 eligen zona y carpeta opcional.
 
-![Work page con el botón Ejecutar workflow y el estado de la última ejecución](../images/workspaces/workpage.png)
+![Work page con el botón Ejecutar workflow y el estado de la última ejecución](../images/workflows/workpage.png)
 
 Ejemplo canónico: [Repositories List](../../Público/Lógica/GitHub/Repositories%20List/Flujo.workflow)
 lista tus repos de GitHub y los muestra en su work page. Ahí pueden ir
@@ -280,9 +278,8 @@ cada conjunto de valores guarda su propia ejecución en memoria. La Base solo
 la publica la ejecución con valores predeterminados; añade `publish: true`
 para publicar también desde un panel con parámetros. Si quieres filtros y
 vistas nativas, indica por ejemplo `base: "Resultados.base#Repositorios"`:
-el bloque incrusta la Base del paquete y actualiza la vista al publicar. Las
-referencias antiguas por `canvas` y `start` siguen disponibles; el campo
-nuevo es `event`.
+el bloque incrusta esa Base y actualiza la vista al publicar. También puedes
+usar `event` (o, si el archivo aún lo trae, `canvas` / `start`).
 
 ### Límites
 

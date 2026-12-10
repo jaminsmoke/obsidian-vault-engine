@@ -5,7 +5,7 @@ conectar una app y ver tu primer bloque funcionando en una nota.
 
 Al terminar tendrás una app conectada (por ejemplo GitHub) y un bloque que
 consulta un dato real. Después puedes seguir con [Panel y uso](../panel/usage.md),
-[Bloques](../blocks/blocks.md) y [Workflows](../workspaces/workflows.md).
+[Bloques](../blocks/blocks.md) y [Workflows](../workflows/workflows.md).
 
 ## Antes de empezar
 
@@ -156,7 +156,7 @@ Cada tipo, sus campos, las variables (por ejemplo `{{title}}` o
 - [Panel y uso](../panel/usage.md): abrir el panel, herramientas y
   conexiones, ejecutar e insertar.
 - [Bloques](../blocks/blocks.md): los nueve tipos de bloque, con ejemplos.
-- [Workflows](../workspaces/workflows.md): automatizar con workspaces,
-  workflows y work pages.
+- [Workflows](../workflows/workflows.md): automatizar con Lógica, workflows
+  y work pages.
 - [Seguridad](../security.md): clave acotada, modo seguro y acciones de
   escritura.

@@ -615,6 +615,6 @@ fields:
 `valuePath` picks the value and `labelPath` the label; if omitted, `value`,
 `File` or `path` are used.
 
-See also [Workflows](../workspaces/workflows.md) for blocks inside
+See also [Workflows](../workflows/workflows.md) for blocks inside
 workflows and panels, and [Usage](../panel/usage.md) for inserting blocks
 from the panel.

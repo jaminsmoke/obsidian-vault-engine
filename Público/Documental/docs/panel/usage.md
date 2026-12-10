@@ -58,7 +58,7 @@ El trabajo diario no ocurre en el panel, sino en las notas:
 - **Ejecutar.** Los bloques de lectura se actualizan al abrir la nota si su
   copia ha caducado, o con su botón de refrescar; los botones y formularios
   se ejecutan al pulsarlos. En workflows, la ejecución se lanza desde el
-  propio workflow o su work page (ver [Workflows](../workspaces/workflows.md)).
+  propio workflow o su work page (ver [Workflows](../workflows/workflows.md)).
 
 El bloque insertado puede recordar qué cuenta usar. Al compartir una nota,
 quita ese campo y usa datos de ejemplo: una nota compartida no debería
@@ -136,13 +136,13 @@ fields:
 
 `valuePath` elige qué valor se envía y `labelPath` qué etiqueta se muestra;
 si los omites se usan `value`, `File` o `path`. El detalle de este nodo y
-del de Templater está en [Workflows](../workspaces/workflows.md).
+del de Templater está en [Workflows](../workflows/workflows.md).
 
 ## Siguiente paso
 
 - [Bloques](../blocks/blocks.md): qué pinta cada tipo de bloque y cómo se
   actualizan los datos.
-- [Workflows](../workspaces/workflows.md): automatizar con workspaces,
-  workflows y work pages.
+- [Workflows](../workflows/workflows.md): automatizar con Lógica, workflows
+  y work pages.
 - [Seguridad](../security.md): clave acotada, modo seguro y acciones de
   escritura.

@@ -39,11 +39,11 @@ Bloque `fields` en una nota: varios datos de una sola llamada.
 
 Workflow en Canvas: un evento, una llamada a herramienta y una salida publicada, conectados por líneas de ejecución y de datos.
 
-![Workflow en Canvas](Público/Documental/docs/images/workspaces/workflow.png)
+![Workflow en Canvas](Público/Documental/docs/images/workflows/workflow.png)
 
 Work page: ejecuta un workflow y muestra su salida nombrada, con un botón **Ejecutar workflow**.
 
-![Work page](Público/Documental/docs/images/workspaces/workpage.png)
+![Work page](Público/Documental/docs/images/workflows/workpage.png)
 
 ## Qué hace
 

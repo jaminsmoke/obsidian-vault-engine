@@ -39,11 +39,11 @@ Settings: connection status, encrypted keys and behaviour controls. The identify
 
 Workflow in Canvas: an event, a tool call and a published output, connected by execution and data lines.
 
-![Workflow in Canvas](Público/Documental/docs/images/workspaces/workflow.png)
+![Workflow in Canvas](Público/Documental/docs/images/workflows/workflow.png)
 
 Work page: runs a workflow and shows its named output, with a **Run workflow** button.
 
-![Work page](Público/Documental/docs/images/workspaces/workpage.png)
+![Work page](Público/Documental/docs/images/workflows/workpage.png)
 
 ## What it does
 
