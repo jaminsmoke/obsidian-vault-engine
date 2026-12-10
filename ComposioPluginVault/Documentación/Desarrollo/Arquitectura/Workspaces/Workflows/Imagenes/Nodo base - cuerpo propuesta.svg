@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="780" viewBox="0 0 760 780" role="img" aria-label="Propuesta de cuerpo del Nodo base: detalle, estados, salida de print, botones y puertos">
+  <defs>
+    <linearGradient id="nb-cuerpo-prop-call" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f8fb0"/>
+      <stop offset="1" stop-color="#17506a"/>
+    </linearGradient>
+    <linearGradient id="nb-cuerpo-prop-event" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c03a47"/>
+      <stop offset="1" stop-color="#761a26"/>
+    </linearGradient>
+    <linearGradient id="nb-cuerpo-prop-out" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3f9a5a"/>
+      <stop offset="1" stop-color="#1f5a32"/>
+    </linearGradient>
+  </defs>
+  <rect width="760" height="780" rx="16" fill="#191919"/>
+
+  <text x="24" y="36" fill="#f2f2f2" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700">Propuesta de cuerpo — elementos de la tarjeta</text>
+  <text x="24" y="56" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12">Debajo de la banda: subtítulo, detalle, estado o salida, acciones y pines. Aún no aplicado al código.</text>
+
+  <!-- ===== NODO LLAMADA (cuerpo típico) ===== -->
+  <rect x="24" y="76" width="340" height="250" rx="8" fill="#101010" stroke="#5a5a5a"/>
+  <path d="M32 76h324a8 8 0 0 1 8 8v28H24v-28a8 8 0 0 1 8-8z" fill="url(#nb-cuerpo-prop-call)"/>
+  <g fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 81v5M50 81v5M36 86h18v4a9 9 0 0 1-18 0z"/>
+  </g>
+  <text x="64" y="102" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="15" font-weight="600">Listar repositorios</text>
+  <text x="36" y="132" fill="#a8a8a8" font-family="Segoe UI, sans-serif" font-size="11" font-style="italic">Llamada · Herramienta</text>
+  <text x="36" y="160" fill="#d0d0d0" font-family="Segoe UI, sans-serif" font-size="13">github · List repositories</text>
+  <text x="36" y="188" fill="#8fd29a" font-family="Segoe UI, sans-serif" font-size="12">Completado · 42 elementos</text>
+  <rect x="36" y="208" width="110" height="28" rx="6" fill="#1e1e1e" stroke="#4a4a4a"/>
+  <text x="52" y="226" fill="#d8d8d8" font-family="Segoe UI, sans-serif" font-size="12">Inspeccionar</text>
+  <polygon points="24,168 36,174 24,180" fill="#ffffff"/>
+  <text x="42" y="178" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="10">Entrada</text>
+  <polygon points="356,168 344,174 356,180" fill="#ffffff"/>
+  <text x="338" y="162" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="10" text-anchor="end">Salida</text>
+  <rect x="348" y="196" width="10" height="10" fill="#4ab3d2"/>
+  <text x="338" y="220" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="10" text-anchor="end">Lista</text>
+  <text x="36" y="264" fill="#6f6f6f" font-family="Segoe UI, sans-serif" font-size="11">Cuerpo típico (tool / call / control / variable / return)</text>
+
+  <!-- ===== NODO EVENTO (acciones) ===== -->
+  <rect x="396" y="76" width="340" height="250" rx="8" fill="#101010" stroke="#5a5a5a"/>
+  <path d="M404 76h324a8 8 0 0 1 8 8v28H396v-28a8 8 0 0 1 8-8z" fill="url(#nb-cuerpo-prop-event)"/>
+  <polygon points="419,81 412,93 417,93 415,99 423,87 418,87" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="432" y="102" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="15" font-weight="600">Inicio</text>
+  <text x="408" y="132" fill="#a8a8a8" font-family="Segoe UI, sans-serif" font-size="11" font-style="italic">Evento · Manual</text>
+  <text x="408" y="160" fill="#d0d0d0" font-family="Segoe UI, sans-serif" font-size="13">Entradas · dias</text>
+  <rect x="408" y="176" width="150" height="30" rx="6" fill="#7c3aed" stroke="#9b6cff"/>
+  <text x="430" y="196" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600">Ejecutar workflow</text>
+  <rect x="568" y="176" width="110" height="30" rx="6" fill="#1e1e1e" stroke="#4a4a4a"/>
+  <text x="588" y="196" fill="#d8d8d8" font-family="Segoe UI, sans-serif" font-size="12">Inspeccionar</text>
+  <text x="408" y="230" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">Aún no se ha ejecutado.</text>
+  <polygon points="728,174 716,180 728,186" fill="#ffffff"/>
+  <text x="710" y="168" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="10" text-anchor="end">Salida</text>
+  <text x="408" y="264" fill="#6f6f6f" font-family="Segoe UI, sans-serif" font-size="11">Evento: botones + estado; sin Entrada</text>
+
+  <!-- ===== NODO PRINT (salida renderizada) ===== -->
+  <rect x="24" y="350" width="340" height="220" rx="8" fill="#101010" stroke="#5a5a5a"/>
+  <path d="M32 350h324a8 8 0 0 1 8 8v28H24v-28a8 8 0 0 1 8-8z" fill="url(#nb-cuerpo-prop-out)"/>
+  <g fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 360h14M40 366h10M40 372h14"/>
+    <path d="M56 358v16"/>
+  </g>
+  <text x="68" y="376" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="15" font-weight="600">Mostrar tabla</text>
+  <text x="36" y="406" fill="#a8a8a8" font-family="Segoe UI, sans-serif" font-size="11" font-style="italic">Salida · Mostrar</text>
+  <text x="36" y="430" fill="#d0d0d0" font-family="Segoe UI, sans-serif" font-size="12">format: table</text>
+  <rect x="36" y="444" width="292" height="72" rx="6" fill="#161616" stroke="#3b3b3b"/>
+  <text x="48" y="466" fill="#8fd29a" font-family="Segoe UI, sans-serif" font-size="11" font-weight="600">Repositorio</text>
+  <text x="180" y="466" fill="#8fd29a" font-family="Segoe UI, sans-serif" font-size="11" font-weight="600">Último push</text>
+  <text x="48" y="488" fill="#c8c8c8" font-family="Segoe UI, sans-serif" font-size="11">acme/app</text>
+  <text x="180" y="488" fill="#c8c8c8" font-family="Segoe UI, sans-serif" font-size="11">2026-12-01</text>
+  <text x="48" y="506" fill="#c8c8c8" font-family="Segoe UI, sans-serif" font-size="11">acme/docs</text>
+  <text x="180" y="506" fill="#c8c8c8" font-family="Segoe UI, sans-serif" font-size="11">2026-11-18</text>
+  <rect x="36" y="528" width="110" height="28" rx="6" fill="#1e1e1e" stroke="#4a4a4a"/>
+  <text x="52" y="546" fill="#d8d8d8" font-family="Segoe UI, sans-serif" font-size="12">Inspeccionar</text>
+  <polygon points="24,430 36,436 24,442" fill="#ffffff"/>
+  <text x="42" y="440" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="10">Entrada</text>
+  <text x="36" y="558" fill="#6f6f6f" font-family="Segoe UI, sans-serif" font-size="11">print completado: salida en vez del estado</text>
+
+  <!-- ===== ESTADOS ===== -->
+  <rect x="396" y="350" width="340" height="220" rx="8" fill="#151515" stroke="#3b3b3b"/>
+  <text x="412" y="380" fill="#f2f2f2" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">Estados (`describeNodeState`)</text>
+  <text x="412" y="410" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">Por ejecutar</text>
+  <text x="412" y="436" fill="#c6b4ff" font-family="Segoe UI, sans-serif" font-size="12">Ejecutando…</text>
+  <text x="412" y="462" fill="#8fd29a" font-family="Segoe UI, sans-serif" font-size="12">Completado</text>
+  <text x="412" y="488" fill="#8fd29a" font-family="Segoe UI, sans-serif" font-size="12">Completado · 42 elementos / N cumplen</text>
+  <text x="412" y="514" fill="#e88a8a" font-family="Segoe UI, sans-serif" font-size="12">mensaje de error</text>
+  <text x="412" y="540" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">Sin datos en esta rama</text>
+  <text x="412" y="560" fill="#6f6f6f" font-family="Segoe UI, sans-serif" font-size="11">Solo texto de estado; sin edición en la tarjeta</text>
+
+  <text x="24" y="610" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">— Subtítulo atenuado bajo la banda (`Familia · Contexto`), fuera del cuerpo propiamente dicho</text>
+  <text x="24" y="634" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">— Detalle = `nodeSummary` (configuración visible, sin valores editables)</text>
+  <text x="24" y="658" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">— Estado de ejecución, o la salida renderizada si el nodo es `print` y terminó</text>
+  <text x="24" y="682" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">— Acciones: `Inspeccionar` en Canvas; en Evento también `Ejecutar workflow` / `Reintentar`</text>
+  <text x="24" y="706" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">— Pines en el borde del cuerpo: Entrada / Salida (y Lista, Sí/No, Valor según el tipo)</text>
+
+  <path d="M24 728 H736" stroke="#3b3b3b" stroke-width="1" stroke-dasharray="4 4" fill="none"/>
+  <text x="380" y="754" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="middle">Propuesta visual. Revisar antes de tocar `card.ts` / el editor. El inspector sigue fuera de la tarjeta.</text>
+</svg>

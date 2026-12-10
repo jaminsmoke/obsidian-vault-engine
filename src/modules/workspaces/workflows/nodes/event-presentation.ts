@@ -27,7 +27,7 @@ export function describeEvent(node: EventNode) {
   const { title, icon } = eventKinds[node.event];
   return {
     subtype: title,
-    icon: node.legacyStart ? "history" : icon,
+    icon,
     legacy: node.legacyStart ? t("wf.event.legacy") : undefined,
   };
 }

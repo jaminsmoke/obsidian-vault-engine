@@ -9,13 +9,13 @@
 			"width": 280,
 			"height": 140,
 			"color": "6",
-			"text": "```composio-workflow\ntype: start\nid: inicio\nworkflow: github.repositories-list\nlabel: Inicio\n```"
+			"text": "```composio-workflow\ntype: event\nid: inicio\nevent: manual\nworkflow: github.repositories-list\nlabel: Inicio\n```"
 		},
 		{
 			"id": "consulta-card",
 			"type": "text",
 			"x": 340,
-			"y": 0,
+			"y": -5,
 			"width": 400,
 			"height": 200,
 			"color": "5",
@@ -24,8 +24,8 @@
 		{
 			"id": "salida-card",
 			"type": "text",
-			"x": 762,
-			"y": 2,
+			"x": 756,
+			"y": -5,
 			"width": 300,
 			"height": 160,
 			"color": "4",

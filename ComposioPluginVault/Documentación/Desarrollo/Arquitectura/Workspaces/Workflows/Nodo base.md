@@ -59,12 +59,25 @@ Cuatro nodos conectados sobre la rejilla, todos con la misma cabecera: dos de Ev
 
 ![[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Imagenes/Nodo base - cuerpo.svg]]
 
-Debajo de la cabecera, la tarjeta del Canvas muestra:
+Debajo de la cabecera, la tarjeta del Canvas muestra hoy:
 
 - **Detalle**: `nodeSummary` del nodo — la configuración visible (`github · List repositories` en una herramienta, el `id` del workflow llamado en un `call`, el nombre de la salida en un `return`). Sin valores editables: eso vive en el inspector.
 - **Estado**: `describeNodeState`. `Por ejecutar` sin traza, en curso, `Completado` (con conteo en `if` y en listas), el mensaje si hay error, y `Sin datos en esta rama` si la rama no trajo datos.
 - **Salida**: si el nodo es `print` y terminó, su cuerpo renderiza el resultado en vez del estado.
 - **Inspeccionar**: un botón que abre el inspector del nodo. Solo en Canvas; en paneles no aparece.
+
+### Propuesta de cuerpo
+
+![[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Imagenes/Nodo base - cuerpo propuesta.svg]]
+
+Misma idea que con la cabecera: primero el esquema con **todos** los elementos del cuerpo, y cuando lo demos por bueno lo bajamos a `card.ts` (y al editor si aplica). La propuesta reúne:
+
+- **Cuerpo típico** (Llamada / Control / Variable / Salida `return`): subtítulo bajo la banda, detalle, estado y `Inspeccionar`, con pines `Entrada` / `Salida` (y `Lista` si el nodo la publica).
+- **Evento**: rayo en la banda, detalle de entradas/workflow, botones `Ejecutar workflow` (o `Reintentar`) + `Inspeccionar`, texto de estado; solo pin de `Salida`.
+- **`print` completado**: el bloque de resultado (tabla, lista, texto…) sustituye al estado; el botón `Inspeccionar` se mantiene.
+- **Catálogo de estados**: `Por ejecutar`, `Ejecutando…`, `Completado`, conteos, error y `Sin datos en esta rama`.
+
+Todavía no está en código: es la ficha para revisar y ajustar antes del cambio.
 
 ## Puertos y estados
 
