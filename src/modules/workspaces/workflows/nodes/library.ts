@@ -2,7 +2,7 @@ import { t } from "../../../../core/i18n";
 import type { EventKind, WorkflowNode } from "./types";
 
 export type NodeKind = WorkflowNode["type"];
-export type NodeFamily = "event" | "tool" | "logic" | "output";
+export type NodeFamily = "event" | "call" | "control" | "variable" | "output";
 export type NodeDefinition = {
   type: NodeKind;
   title: string;
@@ -15,8 +15,9 @@ export type NodeDefinition = {
 
 export const nodeFamilies: Record<NodeFamily, { label: string; color: string }> = {
   event: { get label() { return t("wf.family.event"); }, color: "6" },
-  tool: { get label() { return t("wf.family.tool"); }, color: "5" },
-  logic: { get label() { return t("wf.family.logic"); }, color: "3" },
+  call: { get label() { return t("wf.family.call"); }, color: "5" },
+  control: { get label() { return t("wf.family.control"); }, color: "3" },
+  variable: { get label() { return t("wf.family.variable"); }, color: "2" },
   output: { get label() { return t("wf.family.output"); }, color: "4" },
 };
 
@@ -26,31 +27,31 @@ export const nodeLibrary: Record<NodeKind, NodeDefinition> = {
     get help() { return t("wf.node.event.help"); }, size: { width: 280, height: 190 },
   },
   tool: {
-    type: "tool", get title() { return t("wf.node.tool.title"); }, family: "tool", icon: "plug", prefix: "herramienta",
+    type: "tool", get title() { return t("wf.node.tool.title"); }, family: "call", icon: "plug", prefix: "herramienta",
     get help() { return t("wf.node.tool.help"); }, size: { width: 350, height: 195 },
   },
   dataview: {
-    type: "dataview", get title() { return t("wf.node.dataview.title"); }, family: "tool", icon: "database", prefix: "consulta",
+    type: "dataview", get title() { return t("wf.node.dataview.title"); }, family: "call", icon: "database", prefix: "consulta",
     get help() { return t("wf.node.dataview.help"); }, size: { width: 400, height: 210 },
   },
   templater: {
-    type: "templater", get title() { return t("wf.node.templater.title"); }, family: "tool", icon: "file-plus", prefix: "plantilla",
+    type: "templater", get title() { return t("wf.node.templater.title"); }, family: "call", icon: "file-plus", prefix: "plantilla",
     get help() { return t("wf.node.templater.help"); }, size: { width: 400, height: 220 },
   },
   for: {
-    type: "for", get title() { return t("wf.node.for.title"); }, family: "logic", icon: "repeat", prefix: "recorrer",
+    type: "for", get title() { return t("wf.node.for.title"); }, family: "control", icon: "repeat", prefix: "recorrer",
     get help() { return t("wf.node.for.help"); }, size: { width: 300, height: 195 },
   },
   set: {
-    type: "set", get title() { return t("wf.node.set.title"); }, family: "logic", icon: "variable", prefix: "variable",
+    type: "set", get title() { return t("wf.node.set.title"); }, family: "variable", icon: "variable", prefix: "variable",
     get help() { return t("wf.node.set.help"); }, size: { width: 300, height: 190 },
   },
   if: {
-    type: "if", get title() { return t("wf.node.if.title"); }, family: "logic", icon: "git-branch", prefix: "condicion",
+    type: "if", get title() { return t("wf.node.if.title"); }, family: "control", icon: "git-branch", prefix: "condicion",
     get help() { return t("wf.node.if.help"); }, size: { width: 300, height: 195 },
   },
   call: {
-    type: "call", get title() { return t("wf.node.call.title"); }, family: "logic", icon: "workflow", prefix: "llamar",
+    type: "call", get title() { return t("wf.node.call.title"); }, family: "call", icon: "workflow", prefix: "llamar",
     get help() { return t("wf.node.call.help"); }, size: { width: 340, height: 200 },
   },
   print: {

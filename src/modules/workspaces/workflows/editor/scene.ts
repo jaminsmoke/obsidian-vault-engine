@@ -1,7 +1,8 @@
 import type { ComposioTool } from "../../../../core/composio/client";
 import type { WorkflowEdge, WorkflowPort } from "../document/graph";
+import { callDestinations, isCallNode } from "../nodes/call-presentation";
 import { inputName } from "../nodes/inputs";
-import { nodeLibrary } from "../nodes/library";
+import { nodeFamilies, nodeLibrary } from "../nodes/library";
 import { nodeSummary } from "../nodes/summary";
 import type { EventNode, WorkflowNode } from "../nodes/types";
 import { t } from "../../../../core/i18n";
@@ -22,16 +23,21 @@ const pinKey = (pin: Pin) => pin.node + ":" + pin.key;
 
 function nodeHeader(node: WorkflowNode, event?: EventNode, tool?: ComposioTool) {
   if (node.type === "event") return eventHeader(node);
-  const { title } = nodeLibrary[node.type];
+  const definition = nodeLibrary[node.type];
+  const { title } = definition;
   const label = node.label?.replace(/\s+/g, " ").trim();
   const variableType = node.type === "set" ? event?.vars?.[node.name]?.type : undefined;
   const detail = nodeSummary(node, { tool, variableType });
   const callOutput = node.type === "call"
     ? (node.output ? t("wf.returnDetail", { name: node.output }) : t("wf.summary.allOutputs"))
     : undefined;
+  const family = isCallNode(node)
+    ? `${nodeFamilies[definition.family].label} · ${callDestinations[node.type].short}`
+    : undefined;
   const annotation = [
+    family,
     callOutput,
-    label && label !== title && title,
+    label && label !== title && !family && title,
     node.type === "tool" && node.paginate && t("wf.summary.paginated"),
   ].filter(Boolean).join(" · ");
   return { title: label || title, detail, annotation, appearance: node.type };

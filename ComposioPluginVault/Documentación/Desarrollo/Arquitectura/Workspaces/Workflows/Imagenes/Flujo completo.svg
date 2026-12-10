@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300" role="img" aria-label="Flujo completo del ejemplo Repositories List: inicio, consulta y salida">
+  <defs>
+    <linearGradient id="flujo-evento" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b18cff" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#b18cff" stop-opacity=".16"/>
+    </linearGradient>
+    <linearGradient id="flujo-llamada" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#56c8e0" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#56c8e0" stop-opacity=".16"/>
+    </linearGradient>
+    <linearGradient id="flujo-salida" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#72c98a" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#72c98a" stop-opacity=".16"/>
+    </linearGradient>
+    <marker id="flecha" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8z" fill="#8f8f8f"/>
+    </marker>
+  </defs>
+  <rect width="720" height="300" rx="16" fill="#171717"/>
+
+  <rect x="24" y="40" width="200" height="150" rx="12" fill="#242424" stroke="#3b3b3b"/>
+  <path d="M36 40h176a12 12 0 0 1 12 12v52H24V52a12 12 0 0 1 12-12z" fill="url(#flujo-evento)"/>
+  <rect x="40" y="56" width="32" height="32" rx="8" fill="#1e1e1e" stroke="#4b4b4b"/>
+  <polygon points="58,63 50,76 56,76 54,84 63,71 57,71" fill="none" stroke="#d9c7ff" stroke-width="2" stroke-linejoin="round"/>
+  <text x="82" y="72" fill="#d9c7ff" font-family="Segoe UI, sans-serif" font-size="11" font-weight="600">Evento · Manual</text>
+  <text x="82" y="92" fill="#f2f2f2" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600">Inicio</text>
+  <text x="40" y="132" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">inicio-card</text>
+  <text x="40" y="154" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11">id: inicio · sin entrada</text>
+  <circle cx="204" cy="62" r="7" fill="#b18cff"/>
+
+  <path d="M224 115 H252" stroke="#8f8f8f" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
+  <text x="238" y="106" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11" text-anchor="middle">e1</text>
+
+  <rect x="260" y="40" width="220" height="150" rx="12" fill="#242424" stroke="#3b3b3b"/>
+  <path d="M272 40h196a12 12 0 0 1 12 12v52H260V52a12 12 0 0 1 12-12z" fill="url(#flujo-llamada)"/>
+  <rect x="276" y="56" width="32" height="32" rx="8" fill="#1e1e1e" stroke="#4b4b4b"/>
+  <g fill="none" stroke="#c6f0f8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M287 63v8M299 63v8M282 71h18v6a9 9 0 0 1-18 0zM293 83v5"/>
+  </g>
+  <text x="318" y="72" fill="#c6f0f8" font-family="Segoe UI, sans-serif" font-size="11" font-weight="600">Llamada · Herramienta</text>
+  <text x="318" y="92" fill="#f2f2f2" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600">Listar repositorios</text>
+  <text x="276" y="132" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">consulta-card</text>
+  <text x="276" y="154" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11">id: consulta · tool de lectura</text>
+  <circle cx="460" cy="62" r="7" fill="#56c8e0"/>
+
+  <path d="M480 115 H508" stroke="#8f8f8f" stroke-width="2" fill="none" marker-end="url(#flecha)"/>
+  <text x="494" y="106" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11" text-anchor="middle">e2</text>
+
+  <rect x="516" y="40" width="180" height="150" rx="12" fill="#242424" stroke="#3b3b3b"/>
+  <path d="M528 40h156a12 12 0 0 1 12 12v52H516V52a12 12 0 0 1 12-12z" fill="url(#flujo-salida)"/>
+  <rect x="532" y="56" width="32" height="32" rx="8" fill="#1e1e1e" stroke="#4b4b4b"/>
+  <g fill="none" stroke="#c9f2d5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M542 64h-6v16h6M548 68l5 4-5 4M553 72h-9"/>
+  </g>
+  <text x="574" y="72" fill="#c9f2d5" font-family="Segoe UI, sans-serif" font-size="11" font-weight="600">Salida</text>
+  <text x="574" y="92" fill="#f2f2f2" font-family="Segoe UI, sans-serif" font-size="15" font-weight="600" textLength="112" lengthAdjust="spacingAndGlyphs">Devolver repositorios</text>
+  <text x="532" y="132" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">salida-card</text>
+  <text x="532" y="154" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="11">name: repositorios</text>
+  <circle cx="676" cy="62" r="7" fill="#72c98a"/>
+
+  <path d="M24 240 H696" stroke="#3b3b3b" stroke-width="1" stroke-dasharray="4 4" fill="none"/>
+  <text x="360" y="264" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="13" text-anchor="middle">El orden de ejecución sigue las aristas: e1 → e2</text>
+  <text x="360" y="284" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="middle">Ejemplo real de Workspaces/GitHub/Repositories List/Flujo.workflow</text>
+</svg>

@@ -2,8 +2,25 @@ import { expect, test } from "bun:test";
 import { withLocale } from "../../../../core/i18n";
 import { existingNodeIds, readWorkflowGraph } from "../document/graph";
 import { placeInCanvas } from "../canvas/placement";
-import { createNodeText, nextNodeId, nodeLibrary } from "./library";
+import { createNodeText, nextNodeId, nodeFamilies, nodeLibrary } from "./library";
 import { isWorkflowReadTool } from "./read-tools";
+
+test("las cinco familias reparten los diez tipos", () => {
+  expect(Object.keys(nodeFamilies)).toEqual(["event", "call", "control", "variable", "output"]);
+  expect(Object.fromEntries(Object.values(nodeLibrary).map((definition) => [definition.type, definition.family])))
+    .toEqual({
+      event: "event",
+      tool: "call",
+      dataview: "call",
+      templater: "call",
+      for: "control",
+      set: "variable",
+      if: "control",
+      call: "call",
+      print: "output",
+      return: "output",
+    });
+});
 
 test("cada opción del catálogo crea una tarjeta que el motor reconoce", () => {
   const nodes = Object.values(nodeLibrary).map((definition, index) => {

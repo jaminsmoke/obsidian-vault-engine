@@ -58,7 +58,7 @@ test("la cabecera conserva el tipo y el resumen cuando el nodo tiene título pro
     ["node", expect.any(Number), "Actualizar", t("wf.event.pageOpen"), "", "file-clock", 0, 0],
     ["node", expect.any(Number), "Actualizar", t("wf.event.custom"), "repos.refresh", "radio", 0, 0],
     ["node", expect.any(Number), "Actualizar", t("wf.event.manual"), t("wf.event.legacy"), "history", 0, 0],
-    ["node", expect.any(Number), "Repositorios", "EXAMPLE_LIST", t("wf.node.tool.title"), "tool", 0, 0],
+    ["node", expect.any(Number), "Repositorios", "EXAMPLE_LIST", `${t("wf.family.call")} · ${t("wf.destination.tool.short")}`, "tool", 0, 0],
   ]);
 });
 
@@ -94,7 +94,7 @@ test("la cabecera de una acción usa el catálogo y conserva la indicación de p
     slug, name: "List repositories", description: "", toolkit: { slug: "github", name: "GitHub" },
   })));
   expect(sends.find(([command]) => command === "node")?.slice(2, 6))
-    .toEqual(["Repositorios", "GitHub · List repositories", "Acción de Composio · Paginada", "tool"]);
+    .toEqual(["Repositorios", "GitHub · List repositories", "Llamada · Herramienta · Paginada", "tool"]);
 });
 
 test("una llamada deja visible la salida aunque el destino tenga un identificador largo", () => {
@@ -106,8 +106,8 @@ test("una llamada deja visible la salida aunque el destino tenga un identificado
   ], edges: [] }, parse);
   const { sends } = withLocale("es", () => surface(draft));
   expect(sends.filter(([command]) => command === "node").map((header) => header.slice(2, 5))).toEqual([
-    ["Consultar", "github.repositorios-sin-actividad", "Salida repositorios · Llamar workflow"],
-    ["Llamar workflow", "github.repositorios-sin-actividad", "Todas las salidas"],
+    ["Consultar", "github.repositorios-sin-actividad", "Llamada · Workflow · Salida repositorios"],
+    ["Llamar workflow", "github.repositorios-sin-actividad", "Llamada · Workflow · Todas las salidas"],
   ]);
 });
 

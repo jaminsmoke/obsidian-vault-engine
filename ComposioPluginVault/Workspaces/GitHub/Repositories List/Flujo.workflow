@@ -4,8 +4,8 @@
 		{
 			"id": "inicio-card",
 			"type": "text",
-			"x": 0,
-			"y": 0,
+			"x": -14,
+			"y": -7,
 			"width": 280,
 			"height": 140,
 			"color": "6",

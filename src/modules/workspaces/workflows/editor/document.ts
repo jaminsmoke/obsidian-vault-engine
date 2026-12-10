@@ -4,6 +4,7 @@ import { readWorkflowGraph, workflowSource, type WorkflowEdge, type WorkflowGrap
 import { patchCardText, replaceCardSource } from "../document/rewrite";
 import { parseWorkflowDocument, serializeWorkflowDocument, type WorkflowDocument } from "../document/format";
 import type { WorkflowNode } from "../nodes/types";
+import { callDestinationList } from "../nodes/call-presentation";
 import { createNodeText, nextNodeId, nodeFamilies } from "../nodes/library";
 import type { NodeChoice } from "../ui/node-picker";
 
@@ -12,6 +13,10 @@ export type Serialize = (config: Record<string, unknown>) => string;
 export type Point = { x: number; y: number };
 export type Card = { fileId: string; settings: string; position: Point; node: WorkflowNode };
 export type Draft = { document: WorkflowDocument; graph: WorkflowGraph; cards: Map<string, Card> };
+
+function isCallDestination(type: unknown): boolean {
+  return typeof type === "string" && (callDestinationList as string[]).includes(type);
+}
 
 export function inspect(document: WorkflowDocument, parse: Parse): Draft {
   const graph = readWorkflowGraph(document, parse);
@@ -68,7 +73,9 @@ export function patchNode(
 ): WorkflowDocument {
   const card = draft.cards.get(id);
   if (!card) throw new Error(t("wf.editor.chooseNode"));
-  if (("id" in patch && patch.id !== id) || ("type" in patch && patch.type !== card.node.type)) {
+  if ("id" in patch && patch.id !== id) throw new Error(t("wf.editor.fixedNode"));
+  if ("type" in patch && patch.type !== card.node.type
+    && (!isCallDestination(card.node.type) || !isCallDestination(patch.type))) {
     throw new Error(t("wf.editor.fixedNode"));
   }
   const yaml = { parse, stringify: (value: unknown) => stringify(value as Record<string, unknown>) };
@@ -80,7 +87,11 @@ export function editNode(draft: Draft, id: string, source: string, parse: Parse)
   if (!card) throw new Error(t("wf.editor.chooseNode"));
   const updated = parse(source);
   const previous = parse(card.settings);
-  if (!isRecord(updated) || !isRecord(previous) || updated.id !== previous.id || updated.type !== previous.type) {
+  if (!isRecord(updated) || !isRecord(previous) || updated.id !== previous.id) {
+    throw new Error(t("wf.editor.fixedNode"));
+  }
+  if (updated.type !== previous.type
+    && (!isCallDestination(previous.type) || !isCallDestination(updated.type))) {
     throw new Error(t("wf.editor.fixedNode"));
   }
   return replaceCardText(draft, card.fileId, (text) => replaceCardSource(text, source));

@@ -7,8 +7,9 @@
 }
 
 .composio-workflow-card[data-family="event"] { --workflow-color: var(--color-purple); }
-.composio-workflow-card[data-family="tool"] { --workflow-color: var(--color-cyan); }
-.composio-workflow-card[data-family="logic"] { --workflow-color: var(--color-orange); }
+.composio-workflow-card[data-family="call"] { --workflow-color: var(--color-cyan); }
+.composio-workflow-card[data-family="control"] { --workflow-color: var(--color-orange); }
+.composio-workflow-card[data-family="variable"] { --workflow-color: var(--color-yellow); }
 .composio-workflow-card[data-family="output"] { --workflow-color: var(--color-green); }
 
 .composio-workflow-card :is(h2, h3) {

@@ -51,6 +51,25 @@ describe("edición directa del documento workflow", () => {
     expect(saved.document.metadata).toEqual({ revision: 7 });
   });
 
+  test("cambia el destino de una llamada y rechaza otros cambios de tipo", () => {
+    const base = inspect({ nodes: [
+      card("t", { type: "tool", id: "consulta", label: "Leer", tool: "EXAMPLE_LIST", args: {} }),
+      card("d", { type: "dataview", id: "lista", query: "LIST" }),
+    ] }, parse);
+    const changed = inspect(patchNode(base, "consulta", {
+      type: "dataview", query: "LIST", tool: undefined, args: undefined,
+    }, parse, stringify), parse);
+    expect(changed.cards.get("consulta")?.node).toMatchObject({ type: "dataview", query: "LIST", label: "Leer" });
+    expect(changed.cards.get("consulta")?.position).toEqual({ x: 0, y: 0 });
+    expect(parse(changed.cards.get("consulta")?.settings ?? "")).not.toHaveProperty("tool");
+    expect(() => patchNode(base, "consulta", { type: "if", op: "exists" }, parse, stringify)).toThrow();
+
+    const viaYaml = editNode(base, "consulta", stringify({
+      type: "templater", id: "consulta", label: "Leer", template: "Plantillas/Nota.md",
+    }), parse);
+    expect(inspect(viaYaml, parse).cards.get("consulta")?.node).toMatchObject({ type: "templater" });
+  });
+
   test("el inspector migra el evento y el historial conserva notas, aristas y coordenadas", () => {
     const node = card("e", { type: "start", id: "inicio", label: "Inicio" });
     const text = "Nota al principio\n\n" + node.text + "\n\nNota al pie";

@@ -1,6 +1,7 @@
 import type ComposioToolsPlugin from "../../../../../../main";
 import type { EventNode, WorkflowNode } from "../../../nodes/types";
 import { renderCallForm } from "./call";
+import { renderCallDestination } from "./call-destination";
 import { renderIfForm } from "./condition";
 import { renderDataviewForm } from "./dataview";
 import { renderEventForm } from "./event";
@@ -24,6 +25,7 @@ export function renderNodeForm(
   node: WorkflowNode,
   context: NodeFormContext,
 ): RenderedEditor {
+  renderCallDestination(parent, node, context.save, context.plugin);
   switch (node.type) {
     case "event":
       return renderEventForm(parent, node, context.save);

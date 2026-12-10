@@ -1,5 +1,6 @@
 import { setIcon } from "obsidian";
 import { t } from "../../../../../core/i18n";
+import { callDestinations, isCallNode } from "../../nodes/call-presentation";
 import { describeEvent } from "../../nodes/event-presentation";
 import { nodeFamilies, nodeLibrary } from "../../nodes/library";
 import { describeNodeState } from "../../nodes/state";
@@ -18,8 +19,10 @@ export function renderNodeHeading(root: HTMLElement, node: WorkflowNode): void {
   const title = header.createDiv();
   const family = nodeFamilies[definition.family].label;
   const trigger = presentation?.subtype;
+  const destination = isCallNode(node) ? callDestinations[node.type].short : undefined;
+  const context = trigger ?? destination;
   const heading = node.label ?? event?.name ?? trigger ?? definition.title;
-  title.createDiv({ cls: "composio-workflow-family", text: trigger && heading !== trigger ? `${family} · ${trigger}` : family });
+  title.createDiv({ cls: "composio-workflow-family", text: context && heading !== context ? `${family} · ${context}` : family });
   title.createEl("h3", { text: heading });
   const detail = presentation?.legacy ?? event?.name;
   if (detail && detail !== heading) title.createDiv({ cls: "composio-workflow-detail", text: detail });

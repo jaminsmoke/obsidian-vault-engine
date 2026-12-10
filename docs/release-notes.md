@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.7.16
+
+- **Familias de nodos (P115).** Cinco familias: Evento, Llamada, Control, Variable y Salida. `tool`, `call`, `dataview` y `templater` comparten la familia Llamada y se eligen como destino en la paleta y en el inspector. Cambiar de destino reescribe el tipo de esa tarjeta y conserva su id, etiqueta y posición. Los tipos guardados y los workflows existentes no cambian.
+
 ## 0.7.15
 
 - **Nombres y resúmenes de nodos más claros (P113).** La paleta distingue entre mostrar un dato dentro del workflow y publicar una salida con nombre. Las cabeceras muestran el formato, la salida, la variable, la acción del catálogo o el destino según el nodo. Los argumentos, valores y referencias de cuenta se consultan en el inspector.

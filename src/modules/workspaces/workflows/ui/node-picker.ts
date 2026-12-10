@@ -3,7 +3,7 @@ import { t } from "../../../../core/i18n";
 import { errorMessage } from "../../../../core/runtime/errors";
 import type ComposioToolsPlugin from "../../../../main";
 import { eventKindList, eventKinds } from "../nodes/event-presentation";
-import { nodeFamilies, nodeLibrary, type NodeDefinition } from "../nodes/library";
+import { nodeFamilies, nodeLibrary, type NodeDefinition, type NodeFamily } from "../nodes/library";
 import { isWorkflowReadTool } from "../nodes/read-tools";
 import type { EventKind } from "../nodes/types";
 import { WorkflowPicker } from "./picker";
@@ -15,14 +15,33 @@ export type NodeChoice = {
   event?: EventKind;
 };
 
+const familyIcons: Record<NodeFamily, string> = {
+  event: "zap",
+  call: "workflow",
+  control: "git-branch",
+  variable: "variable",
+  output: "list-tree",
+};
+
 export function pickWorkflowNode(plugin: ComposioToolsPlugin, pick: (choice: NodeChoice) => void): void {
-  new WorkflowPicker(plugin.app, t("wf.pickNode"), Object.values(nodeLibrary).map((definition) => ({
-    value: definition,
-    title: definition.title,
-    detail: `${nodeFamilies[definition.family].label} · ${definition.help}`,
-    icon: definition.icon,
-  })), (definition) => {
-    void pickSettings(plugin, definition, pick).catch((error: unknown) => new Notice(errorMessage(error)));
+  const families = Object.keys(nodeFamilies) as NodeFamily[];
+  new WorkflowPicker(plugin.app, t("wf.pickFamily"), families.map((family) => ({
+    value: family,
+    title: nodeFamilies[family].label,
+    detail: Object.values(nodeLibrary)
+      .filter((definition) => definition.family === family)
+      .map((definition) => definition.title).join(" · "),
+    icon: familyIcons[family],
+  })), (family) => {
+    const definitions = Object.values(nodeLibrary).filter((definition) => definition.family === family);
+    new WorkflowPicker(plugin.app, t("wf.pickNode"), definitions.map((definition) => ({
+      value: definition,
+      title: definition.title,
+      detail: `${nodeFamilies[definition.family].label} · ${definition.help}`,
+      icon: definition.icon,
+    })), (definition) => {
+      void pickSettings(plugin, definition, pick).catch((error: unknown) => new Notice(errorMessage(error)));
+    }).open();
   }).open();
 }
 

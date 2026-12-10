@@ -87,6 +87,15 @@ La política canónica es [[Documentación/Desarrollo/Arquitectura/Tests/Tests|T
 
 El mapa de cobertura y los huecos pendientes están en [[Documentación/Desarrollo/Arquitectura/Tests/Cobertura actual|Cobertura actual]]. La carpeta raíz `test/` ya no existe: no se vuelve a crear.
 
+## Workspaces
+
+El modelo de paquetes del vault tiene su propia carpeta. Los workflows y las work pages viven dentro de un workspace:
+
+- [[Documentación/Desarrollo/Arquitectura/Workspaces/Workspaces|Workspaces]] — paquete, manifiesto, family, ciclo de vida y ejemplo.
+- [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Workflows|Workflows]] — formato, editor y ejecución.
+- [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Familias de nodos|Familias de nodos]] — cinco familias, destinos, colores y cabeceras.
+- [[Documentación/Desarrollo/Arquitectura/Workspaces/Workpages/Workpages|Workpages]] — formato, secciones, banner y ejecución.
+
 ## Decisiones relacionadas
 
 - [[Documentación/Desarrollo/Backlog/Fichas/Política de tests SourceSide y Source Mirror|P38]] — migración y política inicial.
