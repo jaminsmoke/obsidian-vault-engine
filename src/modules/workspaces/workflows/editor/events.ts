@@ -1,4 +1,4 @@
-import { describeEvent, eventPayloadSummary } from "../nodes/event-presentation";
+import { describeEvent, eventSettingsSummary } from "../nodes/event-presentation";
 import type { EventNode } from "../nodes/types";
 
 function customTitle(node: EventNode): string | undefined {
@@ -8,7 +8,7 @@ function customTitle(node: EventNode): string | undefined {
 export function eventHeader(node: EventNode) {
   const { subtype, icon, legacy } = describeEvent(node);
   const title = customTitle(node) ?? subtype;
-  const context = legacy ? undefined : eventPayloadSummary(node);
+  const context = eventSettingsSummary(node);
   const detail = [title !== subtype && subtype, context]
     .filter((part) => part && part !== title).join(" · ");
   const annotation = [legacy, node.name].filter((part) => part && part !== title).join(" · ");

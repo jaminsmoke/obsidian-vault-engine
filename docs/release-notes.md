@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.7.15
+
+- **Nombres y resúmenes de nodos más claros (P113).** La paleta distingue entre mostrar un dato dentro del workflow y publicar una salida con nombre. Las cabeceras muestran el formato, la salida, la variable, la acción del catálogo o el destino según el nodo. Los argumentos, valores y referencias de cuenta se consultan en el inspector.
+
 ## 0.7.14
 
 - **Cabeceras alineadas (P112).** Todos los tipos de nodo comparten la misma altura de cabecera y la posición del icono, las líneas de texto y el divisor. Las líneas opcionales reservan su espacio y los textos largos siguen disponibles al pasar el puntero.

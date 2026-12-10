@@ -24,6 +24,7 @@ export function renderSetForm(
   value.value = node.value === undefined ? "" : stringifyYaml(node.value);
   value.rows = 4;
   value.spellcheck = false;
+  form.createEl("p", { text: t("wf.summary.setNext"), cls: "composio-hint" });
 
   const editor = formActions(form);
   editor.addSave(t("wf.insp.save"), async () => {

@@ -1,8 +1,9 @@
+import type { ComposioTool } from "../../../../core/composio/client";
 import type { WorkflowEdge, WorkflowPort } from "../document/graph";
 import { inputName } from "../nodes/inputs";
 import { nodeLibrary } from "../nodes/library";
 import { nodeSummary } from "../nodes/summary";
-import type { WorkflowNode } from "../nodes/types";
+import type { EventNode, WorkflowNode } from "../nodes/types";
 import { t } from "../../../../core/i18n";
 
 import type { Draft, Point } from "./document";
@@ -19,13 +20,21 @@ type Selection = { node: string } | { wire: Wire };
 export function flowKey(edge: WorkflowEdge) { return edge.from + ":" + edge.port + ":" + edge.to; }
 const pinKey = (pin: Pin) => pin.node + ":" + pin.key;
 
-function nodeHeader(node: WorkflowNode) {
+function nodeHeader(node: WorkflowNode, event?: EventNode, tool?: ComposioTool) {
   if (node.type === "event") return eventHeader(node);
   const { title } = nodeLibrary[node.type];
   const label = node.label?.replace(/\s+/g, " ").trim();
-  const summary = nodeSummary(node);
-  const detail = label && label !== title ? [title, summary].filter(Boolean).join(" · ") : summary;
-  return { title: label || title, detail, annotation: "", appearance: node.type };
+  const variableType = node.type === "set" ? event?.vars?.[node.name]?.type : undefined;
+  const detail = nodeSummary(node, { tool, variableType });
+  const callOutput = node.type === "call"
+    ? (node.output ? t("wf.returnDetail", { name: node.output }) : t("wf.summary.allOutputs"))
+    : undefined;
+  const annotation = [
+    callOutput,
+    label && label !== title && title,
+    node.type === "tool" && node.paginate && t("wf.summary.paginated"),
+  ].filter(Boolean).join(" · ");
+  return { title: label || title, detail, annotation, appearance: node.type };
 }
 
 function describe(draft: Draft) {
@@ -33,6 +42,13 @@ function describe(draft: Draft) {
   const wires: Wire[] = [];
   const flow = [...draft.graph.outgoing.values()].flat();
   const incoming = new Map(flow.map((edge) => [edge.to, edge.from]));
+
+  function sourceEvent(id: string): EventNode | undefined {
+    let parent = incoming.get(id);
+    while (parent && incoming.has(parent)) parent = incoming.get(parent);
+    const root = parent ? draft.graph.nodes.get(parent) : undefined;
+    return root?.type === "event" ? root : undefined;
+  }
 
   function listOutput(id: string): boolean {
     const node = draft.graph.nodes.get(id);
@@ -80,15 +96,14 @@ function describe(draft: Draft) {
     const parameter = inputName(node.value);
     const target = findPin(id, "threshold");
     if (!parameter || !target) continue;
-    let parent = incoming.get(id);
-    while (parent && incoming.has(parent)) parent = incoming.get(parent);
-    const source = parent ? findPin(parent, "arg-" + parameter) : undefined;
-    if (source) wires.push({ key: parent + ":parameter:" + id, source, target });
+    const event = sourceEvent(id);
+    const source = event ? findPin(event.id, "arg-" + parameter) : undefined;
+    if (source) wires.push({ key: source.node + ":parameter:" + id, source, target });
   }
-  return { pins, wires };
+  return { pins, wires, sourceEvent };
 }
 
-export function createScene(renderer: Renderer) {
+export function createScene(renderer: Renderer, findTool?: (slug: string) => ComposioTool | undefined) {
   const keys = new Map<string, number>();
   let next = 1;
   let nodes = new Map<number, string>();
@@ -117,7 +132,10 @@ export function createScene(renderer: Renderer) {
       pins = new Map(current.pins.map((pin) => [pinId(pin), pin]));
       renderer.send("clear_graph");
       for (const [key, card] of draft.cards) {
-        const { title, detail, annotation, appearance } = nodeHeader(card.node);
+        const { node } = card;
+        const event = node.type === "set" ? current.sourceEvent(key) : undefined;
+        const tool = node.type === "tool" ? findTool?.(node.tool) : undefined;
+        const { title, detail, annotation, appearance } = nodeHeader(node, event, tool);
         const line = detail?.replace(/\s+/g, " ").replace(/ → /g, " > ").trim() ?? "";
         renderer.send("node", nodeId(key), title, line, annotation, appearance, card.position.x, card.position.y);
       }

@@ -1,36 +1,46 @@
-import { asText } from "../../../../core/data";
+import type { ComposioTool } from "../../../../core/composio/client";
 import { t } from "../../../../core/i18n";
-import { describeEvent, eventPayloadSummary } from "./event-presentation";
-import type { WorkflowNode } from "./types";
+import { inputName } from "./inputs";
+import { ifOperatorLabels } from "./parse";
+import type { DataviewNode, EventNode, WorkflowInput, WorkflowNode } from "./types";
 
-/** Resumen breve de configuración que se dibuja en la tarjeta del nodo. */
-export function nodeSummary(node: WorkflowNode): string | undefined {
+type SummaryContext = {
+  tool?: Pick<ComposioTool, "name" | "toolkit">;
+  variableType?: WorkflowInput["type"];
+};
+
+function dataviewSummary(node: DataviewNode): string {
+  const kind = /^(LIST|TABLE|TASK|CALENDAR)\b/i.exec(node.query)?.[0].toUpperCase() ?? "DQL";
+  if (node.origin) return `${kind} · ${node.origin}`;
+  // Ignore quoted text so a column label cannot be mistaken for a grouping clause.
+  const unquoted = node.query.replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, '""');
+  const group = /\bGROUP\s+BY\s+([a-z_]\w*(?:\.[a-z_]\w*)*)(?=\s|$)/i.exec(unquoted)?.[1];
+  return group ? `${kind} · ${t("wf.summary.dataviewGroup", { field: group })}` : kind;
+}
+
+/** Configuración visible de la tarjeta. Los valores editables se consultan en el inspector. */
+export function nodeSummary(node: Exclude<WorkflowNode, EventNode>, { tool, variableType }: SummaryContext = {}): string {
   switch (node.type) {
-    case "event": {
-      const { legacy, subtype } = describeEvent(node);
-      if (legacy) return legacy;
-      const detail = eventPayloadSummary(node);
-      if (node.event === "page-open") {
-        return [subtype, detail].filter(Boolean).join(" → ");
-      }
-      if (node.event === "custom") {
-        return [node.name, detail].filter(Boolean).join(" → ");
-      }
-      return detail;
+    case "tool": {
+      const app = tool?.toolkit?.name?.trim() || tool?.toolkit?.slug;
+      const action = tool?.name?.trim() || node.tool;
+      return app && action === node.label ? app : [app, action].filter(Boolean).join(" · ");
     }
-    case "tool": return node.account ? `${node.tool} · ${node.account}` : node.tool;
-    case "call": return node.output ? `${node.workflow} → ${node.output}` : node.workflow;
-    case "dataview": {
-      const query = node.query.replace(/\s+/g, " ").trim();
-      return query.length > 80 ? `${query.slice(0, 77)}…` : query;
+    case "call": return node.workflow;
+    case "dataview": return dataviewSummary(node);
+    case "templater": {
+      const template = node.template.split("/").at(-1) || node.template;
+      const folder = node.folder?.split("/").filter(Boolean).at(-1);
+      return [template, folder].filter(Boolean).join(" → ");
     }
-    case "templater": return node.name ? `${node.template} → ${node.name}` : node.template;
     case "for": return node.path ? t("wf.forPath", { path: node.path }) : t("wf.forDefault");
-    case "set": return `${node.name} = ${asText(node.value)}`;
+    case "set": return variableType ? `${node.name} · ${t(`wf.summary.type.${variableType}`)}` : node.name;
     case "return": return `${t("wf.returnDetail", { name: node.name })}${node.base ? t("wf.returnBaseSuffix") : ""}`;
-    case "if": return node.op === "older-than-days"
-      ? t("wf.ifAtLeast", { path: node.path ?? t("wf.ifDate"), value: asText(node.value) })
-      : [node.path, node.op, asText(node.value)].filter(Boolean).join(" ");
-    default: return undefined;
+    case "print": return t("wf.summary.printFormat", { format: t(`wf.summary.format.${node.format}`) });
+    case "if": {
+      const path = node.path ?? t(node.op === "older-than-days" ? "wf.ifDate" : "wf.editor.value");
+      const reference = node.op === "exists" ? undefined : inputName(node.value);
+      return [`${path} · ${ifOperatorLabels[node.op]}`, reference].filter(Boolean).join(" · ");
+    }
   }
 }

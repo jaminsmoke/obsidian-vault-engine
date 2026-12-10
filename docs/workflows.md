@@ -8,17 +8,18 @@ Haz **clic derecho en una zona vacía del workflow → Añadir nodo de workflow*
 
 Cada familia se distingue por su color, icono y nombre. Las tarjetas muestran **Entrada** y **Salida** según su función, un resumen de configuración y el estado de la última ejecución (`En curso`, `Completado`, `Sin resultados` o `Error`). El lienzo adapta fondo, tarjetas, rejilla y selección al tema claro u oscuro de Obsidian. En un `if`, usa las conexiones nativas y etiqueta las flechas `sí` y `no` para indicar qué rama debe seguir cada elemento.
 
-| Nodo | Qué hace |
-| --- | --- |
-| `event` | Inicia el workflow. `event: manual` muestra el botón de ejecución; `event: page-open` se dispara al abrir la work page que lo referencia. Admite `value` inicial e `inputs`. El antiguo `type: start` se lee como evento manual. |
-| `tool` | Ejecuta una herramienta con una etiqueta explícita de lectura. Usa `tool`, `args` y, si hay varias cuentas, `account` con el alias o ID de la elegida. |
-| `dataview` | Consulta notas de la bóveda con una consulta DQL `LIST`, `TABLE` o `TASK`. Usa `query` y un `limit` opcional (100 por defecto, hasta 2000). |
-| `templater` | Crea una nota desde una plantilla de Templater. Usa `template`, `folder` y `name` opcionales; `open` abre la nota (false por defecto). |
-| `for` | Recorre una lista. Usa `path` si la lista está dentro de un objeto. Una herramienta situada después recibe cada elemento por separado. |
-| `if` | Evalúa `path`, `op` y `value`. Las flechas salientes se etiquetan `sí` o `no`. Después de un `for`, cada elemento va a la rama que le corresponde. |
-| `call` | Ejecuta otro workflow por su identificador. Usa `with` para pasar sus entradas y `output` para elegir la salida que sigue; después de un `for`, llama una vez por elemento. |
-| `print` | Muestra la salida. `format: auto` elige texto, JSON o lista según el dato. También admite `text`, `json`, `list` y `table`. |
-| `return` | Declara una salida con `name` y pasa los mismos datos al siguiente nodo. Con `base`, publica una lista de filas y asigna cada propiedad de la Base a un campo de la lista. |
+| Nodo | Qué hace | Dato que continúa |
+| --- | --- | --- |
+| Evento (`event`) | Arranca el workflow manualmente, al abrir una página o mediante un evento personalizado. Puede declarar parámetros en `inputs` y variables en `vars`. El antiguo `type: start` se lee como evento manual. | El dato inicial configurado en `value`. |
+| Acción de Composio (`tool`) | Ejecuta una acción de lectura con `tool`, `args` y una cuenta opcional. Con un lote recibido, ejecuta una acción por elemento. | La respuesta de la acción o la lista que reúne `paginate`. |
+| Consulta de Dataview (`dataview`) | Consulta la bóveda con `query` en DQL. Admite `origin` y `limit` (100 por defecto, hasta 2000). | Un lote de filas. |
+| Crear nota con Templater (`templater`) | Crea notas con `template` y, opcionalmente, `folder` y `name`. `open` permite abrir la nota creada. | La ruta de la nota o un lote de rutas. |
+| Recorrer lista (`for`) | Lee la lista o busca la lista anidada indicada por `path`. | Un lote con los elementos de la lista. |
+| Asignar variable (`set`) | Asigna `value` a la variable `name` declarada en el evento para esa ejecución. | El valor asignado. |
+| Condición (`if`) | Evalúa `path`, `op` y `value` y elige «Sí» o «No». | El dato en la rama correspondiente o un lote de elementos por rama. |
+| Llamar workflow (`call`) | Ejecuta otro workflow por su identificador y pasa sus entradas en `with`. Con un lote recibido, llama una vez por elemento. | El valor de `output` o el objeto de salidas por nombre si se omite. |
+| Mostrar en el workflow (`print`) | Presenta el dato dentro del workflow. `format: auto` elige texto, JSON, lista o tabla según el dato. | Nodo terminal. |
+| Publicar salida del workflow (`return`) | Registra el dato con `name` para otros workflows y paneles. Con `base`, asigna los campos de la lista a las columnas de la Base. | El mismo dato recibido. |
 
 El nodo `event` inicia el workflow. Selecciona el evento en el editor, pulsa **Ejecutar workflow** y consulta el resultado en el inspector derecho. Un evento manual se declara así:
 

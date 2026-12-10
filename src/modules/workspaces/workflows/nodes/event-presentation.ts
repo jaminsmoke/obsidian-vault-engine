@@ -1,4 +1,3 @@
-import { asText } from "../../../../core/data";
 import { t } from "../../../../core/i18n";
 import type { EventKind, EventNode } from "./types";
 
@@ -33,6 +32,8 @@ export function describeEvent(node: EventNode) {
   };
 }
 
-export function eventPayloadSummary(node: EventNode): string | undefined {
-  return node.workflow ?? (asText(node.value) || undefined);
+export function eventSettingsSummary(node: EventNode): string {
+  const inputs = Object.keys(node.inputs ?? {});
+  const params = inputs.length ? t("wf.summary.eventInputs", { names: inputs.join(", ") }) : undefined;
+  return [params, node.workflow].filter(Boolean).join(" · ");
 }

@@ -1,33 +1,45 @@
 import { expect, test } from "bun:test";
 import { withLocale } from "../../../../core/i18n";
 import { nodeSummary } from "./summary";
-import type { WorkflowNode } from "./types";
 
-const node = (value: Record<string, unknown>) => value as WorkflowNode;
-
-test("nodeSummary describe la configuración de cada tipo", () => {
+test("distingue el formato visible del nombre de una salida publicada", () => {
   withLocale("es", () => {
-    expect(nodeSummary(node({ type: "event", id: "e", event: "manual", workflow: "a.b" }))).toBe("a.b");
-    expect(nodeSummary(node({ type: "event", id: "e", event: "custom", name: "revision", legacyStart: false })))
-      .toBe("revision");
-    expect(nodeSummary(node({ type: "event", id: "e", event: "manual", legacyStart: true })))
-      .toBe("Formato antiguo (start)");
-    expect(nodeSummary(node({ type: "tool", id: "t", tool: "GITHUB_X", account: "yo" })))
-      .toBe("GITHUB_X · yo");
-    expect(nodeSummary(node({ type: "call", id: "c", workflow: "a.b", output: "datos" })))
-      .toBe("a.b → datos");
-    expect(nodeSummary(node({ type: "for", id: "f", path: "items" }))).toContain("items");
-    expect(nodeSummary(node({ type: "set", id: "s", name: "total", value: 5 }))).toBe("total = 5");
-    expect(nodeSummary(node({ type: "return", id: "r", name: "datos", base: { n: "nombre" } })))
-      .toContain("datos");
-    expect(nodeSummary(node({ type: "if", id: "i", op: "older-than-days", path: "fecha", value: 30 })))
-      .toContain("fecha");
+    expect(nodeSummary({ type: "print", id: "p", format: "auto", columns: [] })).toBe("Formato · Automático");
+    expect(nodeSummary({ type: "print", id: "p", format: "table", columns: [] })).toBe("Formato · Tabla");
+    expect(nodeSummary({ type: "print", id: "p", format: "list", columns: [] })).toBe("Formato · Lista");
+    expect(nodeSummary({ type: "return", id: "r", name: "datos", base: { nombre: "name" } })).toBe("Salida datos · Base");
   });
 });
 
-test("una consulta Dataview larga se resume sin pasar de 80 caracteres", () => {
-  const query = "TABLE length(rows) AS Total FROM \"Documentación/Desarrollo/Conexiones\" WHERE toolkit GROUP BY toolkit";
-  const summary = nodeSummary(node({ type: "dataview", id: "d", query }));
-  expect(summary?.endsWith("…")).toBe(true);
-  expect(summary?.length).toBeLessThanOrEqual(80);
+test("usa la acción de catálogo o el identificador de respaldo sin mostrar la cuenta", () => {
+  const node = { type: "tool", id: "t", tool: "GITHUB_LIST_REPOS", account: "mi-cuenta", args: { value: "local" } } as const;
+  const toolkit = { slug: "github", name: "GitHub" };
+  expect(nodeSummary(node)).toBe("GITHUB_LIST_REPOS");
+  expect(nodeSummary(node, { tool: { name: "List repositories", toolkit } })).toBe("GitHub · List repositories");
+  expect(nodeSummary(node, { tool: { name: "", toolkit } })).toBe("GitHub · GITHUB_LIST_REPOS");
+});
+
+test("resume consultas por tipo de DQL y origen o agrupación, sin copiar el cuerpo", () => {
+  withLocale("es", () => {
+    expect(nodeSummary({ type: "dataview", id: "d", query: "list", origin: "Notas/Portada.md" }))
+      .toBe("LIST · Notas/Portada.md");
+    expect(nodeSummary({
+      type: "dataview", id: "d",
+      query: 'TABLE length(rows) AS "GROUP BY decoy"\nFROM "Conexiones"\nGROUP BY toolkit\nSORT length(rows) DESC',
+    })).toBe("TABLE · Agrupa por toolkit");
+    expect(nodeSummary({ type: "dataview", id: "d", query: 'TASK WHERE text = "GROUP BY decoy here"' })).toBe("TASK");
+  });
+});
+
+test("explica destino, ruta de lista, operador y contrato de llamada", () => {
+  withLocale("es", () => {
+    expect(nodeSummary({ type: "templater", id: "t", template: "Plantillas/Acta.md", folder: "Equipo/Actas" }))
+      .toBe("Acta.md → Actas");
+    expect(nodeSummary({ type: "for", id: "f", path: "items" })).toBe("Recorre items");
+    expect(nodeSummary({ type: "for", id: "f" })).toBe("Lista de entrada");
+    expect(nodeSummary({ type: "if", id: "i", op: "eq", path: "archived", value: true })).toBe("archived · es igual a");
+    expect(nodeSummary({ type: "if", id: "i", op: "older-than-days", path: "fecha", value: "{{input.dias}}" }))
+      .toBe("fecha · antigüedad mínima en días · dias");
+    expect(nodeSummary({ type: "call", id: "c", workflow: "a.b", output: "datos" })).toBe("a.b");
+  });
 });

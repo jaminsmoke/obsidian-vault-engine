@@ -82,7 +82,7 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
   renderer.theme();
   const cssChange = actions.plugin.app.workspace.on("css-change", () => renderer.theme());
   signal.addEventListener("abort", () => actions.plugin.app.workspace.offref(cssChange), { once: true });
-  const scene = createScene(renderer);
+  const scene = createScene(renderer, (slug) => actions.plugin.tools.find((tool) => tool.slug === slug));
   let locked = false;
   const unsubscribe = actions.plugin.workflows.subscribe((path) => {
     if ((!path || path === actions.path) && locked !== editingLocked()) refresh();

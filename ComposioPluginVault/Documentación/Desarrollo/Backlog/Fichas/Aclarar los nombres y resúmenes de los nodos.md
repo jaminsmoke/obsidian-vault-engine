@@ -1,5 +1,5 @@
 ---
-estado: Por hacer
+estado: Hecho
 prioridad: Media
 area: Workflows
 categoria: UX/UI
@@ -7,6 +7,7 @@ tipo: Mejora
 esfuerzo: M
 orden: 715
 creado: 2026-12-09
+cerrado: 2026-12-10
 depende_de:
   - "[[Revisar el catálogo y el propósito de los nodos de workflow]]"
 propuesta: P113
@@ -27,10 +28,16 @@ Aplicar la tabla de P110 a la paleta, los títulos de tipo y los resúmenes. Emp
 
 ## Criterios de aceptación
 
-- [ ] Con una muestra que contiene `print` y `return`, se entiende cuál solo presenta y cuál publica un nombre que otro flujo o panel puede consumir. El formato y el nombre de salida son visibles en el grafo.
-- [ ] La familia de herramientas permite distinguir acción de Composio, consulta Dataview y creación con Templater. Si falta el nombre de catálogo, el identificador de la acción sirve como respaldo.
-- [ ] El resumen de un `set` identifica la variable y el de un `event` su disparador. Los resúmenes no muestran valores literales ni identificadores de cuenta.
-- [ ] Los cambios se verifican sobre los ejemplos de P110. Se conservan los tipos serializados, los títulos personalizados y el significado de entradas y salidas.
+- [x] Con una muestra que contiene `print` y `return`, se entiende cuál solo presenta y cuál publica un nombre que otro flujo o panel puede consumir. El formato y el nombre de salida son visibles en el grafo.
+- [x] La familia de herramientas permite distinguir acción de Composio, consulta Dataview y creación con Templater. Si falta el nombre de catálogo, el identificador de la acción sirve como respaldo.
+- [x] El resumen de un `set` identifica la variable y el de un `event` su disparador. Los resúmenes no muestran valores literales ni identificadores de cuenta.
+- [x] Los cambios se verifican sobre los ejemplos de P110. Se conservan los tipos serializados, los títulos personalizados y el significado de entradas y salidas.
+
+## Verificación
+
+En Obsidian se comprobaron las diez entradas de la paleta y las cabeceras de una muestra basada en los ejemplos de P110. La muestra ejecutó localmente un evento, asignó una variable, registró la salida `resultado` y mostró el mismo valor en el nodo siguiente. También se abrieron los tres workflows del vault y las dos muestras de repositorios. Los cinco archivos conservaron su contenido.
+
+La guía de workflows explica qué dato pasa al siguiente nodo y en qué casos la información queda disponible para otro workflow o panel.
 
 ## Enlaces
 
