@@ -56,7 +56,7 @@ En el editor integrado (`editor/scene.ts`) la cabecera es título + detalle + l�
 
 ![[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Imagenes/Nodo base - cabecera propuesta.svg]]
 
-A la derecha, la cabecera propuesta: misma tarjeta `tool` de `Listar repositorios` con el gradiente cyan de Llamada y el punto de familia, pero sin el detalle `github · List repositories` dentro de la cabecera — ese detalle baja al cuerpo, donde ya se muestra como `nodeSummary`.
+A la derecha, la cabecera propuesta: misma tarjeta `tool` de `Listar repositorios` con el gradiente cyan de Llamada y el punto de familia, pero sin el detalle `github · List repositories` dentro de la cabecera — ese detalle baja al cuerpo, donde ya se muestra como `nodeSummary`. El bloque queda pegado a la esquina superior izquierda, como en las cabeceras de Unreal Engine: icono ajustado en la esquina y familia y nombre ordenados en columna, alineados a la izquierda justo a su derecha, sin flotar hacia el centro y dejando libre el resto a la derecha.
 
 ## Cuerpo
 

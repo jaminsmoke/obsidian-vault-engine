@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="560" viewBox="0 0 760 560" role="img" aria-label="Comparación de la cabecera actual frente a la propuesta compacta con color de familia e icono, familia y nombre">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="560" viewBox="0 0 760 560" role="img" aria-label="Comparación de la cabecera actual frente a la propuesta compacta pegada a la esquina superior izquierda, con icono, familia y nombre">
   <defs>
     <linearGradient id="nb-prop-actual" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#56c8e0" stop-opacity=".38"/>
@@ -25,35 +25,38 @@
   <text x="44" y="190" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="14">github · List repositories</text>
   <line x1="44" y1="214" x2="344" y2="214" stroke="#3b3b3b" stroke-width="1"/>
   <text x="44" y="244" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12">Entrada · Salida</text>
-  <text x="44" y="282" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12">cabecera alta y con detalle dentro</text>
+  <text x="44" y="282" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12">cabecera alta, icono y textos sueltos</text>
 
-  <!-- Propuesta -->
+  <!-- Propuesta: bloque pegado a la esquina superior izquierda -->
   <text x="396" y="44" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700">PROPUESTA</text>
   <rect x="396" y="56" width="340" height="242" rx="12" fill="#242424" stroke="#3b3b3b"/>
-  <path d="M408 56h316a12 12 0 0 1 12 12v72H396V68a12 12 0 0 1 12-12z" fill="url(#nb-prop-nueva)"/>
-  <rect x="416" y="74" width="38" height="38" rx="9" fill="#1e1e1e" stroke="#4b4b4b"/>
+  <path d="M408 56h316a12 12 0 0 1 12 12v60H396V68a12 12 0 0 1 12-12z" fill="url(#nb-prop-nueva)"/>
+  <!-- icono ajustado a la esquina: 8 px del borde izquierdo y superior -->
+  <rect x="404" y="64" width="34" height="34" rx="7" fill="#1e1e1e" stroke="#4b4b4b"/>
   <g fill="none" stroke="#c6f0f8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M429 82v9M441 82v9M423 91h24v6a12 12 0 0 1-24 0zM435 109v7"/>
+    <path d="M415 72v8M427 72v8M409 80h24v5a12 12 0 0 1-24 0zM421 97v7"/>
   </g>
-  <text x="468" y="92" fill="#c6f0f8" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600">Llamada · Herramienta</text>
-  <text x="468" y="116" fill="#f2f2f2" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600">Listar repositorios</text>
-  <circle cx="716" cy="74" r="8" fill="#56c8e0"/>
-  <text x="416" y="178" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12">detalle y estado quedan debajo</text>
-  <text x="416" y="200" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12">en el cuerpo, no en la cabecera</text>
-  <line x1="416" y1="224" x2="716" y2="224" stroke="#3b3b3b" stroke-width="1"/>
-  <text x="416" y="254" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12">Entrada · Salida</text>
-  <text x="416" y="282" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12">cabecera compacta, solo tres elementos</text>
+  <!-- columna de textos alineada a la izquierda, pegada al icono -->
+  <text x="448" y="77" fill="#c6f0f8" font-family="Segoe UI, sans-serif" font-size="11" font-weight="600">Llamada · Herramienta</text>
+  <text x="448" y="97" fill="#f2f2f2" font-family="Segoe UI, sans-serif" font-size="15" font-weight="600">Listar repositorios</text>
+  <circle cx="716" cy="72" r="8" fill="#56c8e0"/>
+  <text x="404" y="170" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12">detalle y estado quedan debajo</text>
+  <text x="404" y="192" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12">en el cuerpo, no en la cabecera</text>
+  <line x1="404" y1="216" x2="716" y2="216" stroke="#3b3b3b" stroke-width="1"/>
+  <text x="404" y="246" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12">Entrada · Salida</text>
+  <text x="404" y="282" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12">bloque en la esquina · resto libre a la derecha</text>
 
-  <rect x="52" y="66" width="46" height="50" rx="4" fill="none" stroke="#4ea3ff" stroke-width="2"/>
-  <rect x="100" y="78" width="170" height="18" rx="4" fill="none" stroke="#72c98a" stroke-width="2"/>
-  <rect x="100" y="98" width="170" height="22" rx="4" fill="none" stroke="#e08a3c" stroke-width="2"/>
+  <!-- marcas de la propuesta: icono en esquina y columna de textos -->
+  <rect x="401" y="61" width="40" height="40" rx="4" fill="none" stroke="#4ea3ff" stroke-width="2"/>
+  <rect x="445" y="65" width="176" height="17" rx="4" fill="none" stroke="#72c98a" stroke-width="2"/>
+  <rect x="445" y="84" width="176" height="20" rx="4" fill="none" stroke="#e08a3c" stroke-width="2"/>
 
-  <text x="24" y="338" fill="#8fc7e8" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">— Icono</text>
-  <text x="24" y="362" fill="#8fd29a" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">— Familia y subfamilia</text>
-  <text x="24" y="386" fill="#e8a56a" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">— Nombre del nodo</text>
+  <text x="24" y="338" fill="#8fc7e8" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">— Icono en la esquina, pegado arriba a la izquierda</text>
+  <text x="24" y="362" fill="#8fd29a" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">— Familia y subfamilia, primera línea de la columna</text>
+  <text x="24" y="386" fill="#e8a56a" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">— Nombre del nodo, segunda línea, mismo borde izquierdo</text>
 
-  <text x="380" y="424" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="13" text-anchor="middle">La propuesta conserva el color de familia y la estructura de la tarjeta.</text>
-  <text x="380" y="448" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="middle">Solo tres elementos en la cabecera; a la derecha queda espacio para futuros elementos.</text>
+  <text x="380" y="424" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="13" text-anchor="middle">Como en Unreal: icono en la esquina y textos ordenados en columna, sin flotar en medio.</text>
+  <text x="380" y="448" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="middle">La cabecera conserva el color de familia; a la derecha queda espacio para futuros elementos.</text>
   <text x="380" y="472" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="middle">El detalle y el estado no desaparecen: quedan en el cuerpo, no en la cabecera.</text>
 
   <path d="M24 494 H736" stroke="#3b3b3b" stroke-width="1" stroke-dasharray="4 4" fill="none"/>
