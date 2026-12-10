@@ -430,69 +430,16 @@
 }
 
 /* Etiquetas y «+» de carpetas Workspaces / family / workspace en el explorador. */
-.nav-folder-title .composio-nav-folder-tag,
-.nav-folder-title .composio-nav-vault-tag {
+.nav-folder-title .composio-nav-folder-tag {
   margin-inline-start: auto;
   flex-shrink: 0;
 }
 
-.nav-folder-title .composio-nav-folder-tag + .composio-nav-folder-tag,
-.nav-folder-title .composio-nav-vault-tag + .composio-nav-vault-tag {
+.nav-folder-title .composio-nav-folder-tag + .composio-nav-folder-tag {
   margin-inline-start: 4px;
 }
 
-/* Rol (project/zone/…): plano, como extensión. Track (local|git|remote): chip. */
-.nav-folder-title .composio-nav-track-tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 0 6px;
-  border-radius: var(--radius-s);
-  font-size: var(--font-ui-smaller);
-  font-weight: var(--font-medium);
-  letter-spacing: 0.02em;
-  line-height: 1.4;
-  text-transform: uppercase;
-  background: var(--background-modifier-hover);
-  color: var(--text-muted);
-}
-
-.nav-folder-title .composio-nav-track-tag[data-track="local"] {
-  background: rgba(var(--color-orange-rgb), 0.18);
-  color: var(--color-orange);
-}
-
-.nav-folder-title .composio-nav-track-tag[data-track="git"] {
-  background: rgba(var(--color-blue-rgb), 0.18);
-  color: var(--color-blue);
-}
-
-.nav-folder-title .composio-nav-track-tag[data-track="remote"] {
-  background: rgba(var(--color-green-rgb), 0.18);
-  color: var(--color-green);
-}
-
-/* Root sintético Project Vault: encapsula zonas tipadas. */
-.nav-folder.composio-project-vault-root > .nav-folder-title {
-  font-weight: var(--font-semibold);
-}
-
-.nav-folder.composio-project-vault-root > .nav-folder-title .nav-folder-title-content {
-  color: var(--text-normal);
-}
-
-.nav-folder.composio-project-vault-root.is-collapsed > .nav-folder-children {
-  display: none;
-}
-
-/* Miembros bajo el Project Vault: sangrado uniforme frente a Iconic/Obsidian. */
-.nav-folder.composio-project-vault-root > .nav-folder-children > .composio-project-vault-member > .nav-folder-title,
-.nav-folder.composio-project-vault-root > .nav-folder-children > .composio-project-vault-member > .nav-file-title {
-  margin-inline-start: 0 !important;
-  padding-inline-start: 24px !important;
-}
-
-.nav-folder-title .composio-nav-folder-add,
-.nav-folder-title .composio-nav-vault-control {
+.nav-folder-title .composio-nav-folder-add {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -510,29 +457,15 @@
 }
 
 .nav-folder-title:hover .composio-nav-folder-add,
-.nav-folder-title .composio-nav-folder-add:focus-visible,
-.nav-folder-title:hover .composio-nav-vault-control,
-.nav-folder-title .composio-nav-vault-control:focus-visible {
+.nav-folder-title .composio-nav-folder-add:focus-visible {
   opacity: 1;
   color: var(--text-normal);
   background: var(--background-modifier-hover);
 }
 
-.nav-folder-title .composio-nav-folder-add svg,
-.nav-folder-title .composio-nav-vault-control svg {
+.nav-folder-title .composio-nav-folder-add svg {
   width: 14px;
   height: 14px;
-}
-
-.composio-vault-protocol-list {
-  margin: 0 0 1rem;
-  padding-inline-start: 1.2rem;
-  color: var(--text-muted);
-  font-size: var(--font-ui-small);
-}
-
-.composio-vault-protocol-list li + li {
-  margin-top: 0.35rem;
 }
 
 .composio-modal-hint {

@@ -1,0 +1,122 @@
+import { setIcon } from "obsidian";
+import type { ProjectVaultSnapshot } from "../types";
+import {
+  BOUND_ATTR,
+  CONTROL_CLASS,
+  isHtmlElement,
+  MEMBER_CLASS,
+  ROOT_ATTR,
+  ROOT_CLASS,
+  TAG_CLASS,
+} from "./explorer-dom";
+
+/** Estado de colapso del root sintético (sobrevive a repaints). */
+let projectCollapsed = false;
+
+export function isExplorerTreeItem(el: HTMLElement): boolean {
+  return el.classList.contains("nav-folder") || el.classList.contains("nav-file");
+}
+
+function setProjectCollapsed(folder: HTMLElement, collapsed: boolean): void {
+  projectCollapsed = collapsed;
+  folder.classList.toggle("is-collapsed", collapsed);
+  const icon = folder.querySelector(":scope > .nav-folder-title .collapse-icon");
+  if (icon && isHtmlElement(icon)) icon.classList.toggle("is-collapsed", collapsed);
+}
+
+function bindProjectToggle(folder: HTMLElement, title: HTMLElement): void {
+  if (title.getAttribute(BOUND_ATTR) === "1") return;
+  title.setAttribute(BOUND_ATTR, "1");
+  title.addEventListener("click", (event) => {
+    const target = event.target;
+    if (
+      target instanceof Element &&
+      (target.closest(`.${TAG_CLASS}`) || target.closest(`.${CONTROL_CLASS}`))
+    ) {
+      return;
+    }
+    event.preventDefault();
+    event.stopPropagation();
+    setProjectCollapsed(folder, !folder.classList.contains("is-collapsed"));
+  });
+}
+
+/** Devuelve las zonas al contenedor raíz y elimina el Project Vault sintético. */
+export function teardownSyntheticRoot(rootChildren: HTMLElement): void {
+  const orphanRoot = rootChildren.querySelector(`:scope > .${ROOT_CLASS}`);
+  if (!orphanRoot || !isHtmlElement(orphanRoot)) return;
+  const bucket = orphanRoot.querySelector(":scope > .nav-folder-children");
+  if (bucket && isHtmlElement(bucket)) {
+    for (const child of Array.from(bucket.children)) {
+      rootChildren.insertBefore(child, orphanRoot);
+    }
+  }
+  orphanRoot.remove();
+}
+
+/** Root sintético del Project Vault. */
+export function ensureSyntheticRoot(
+  rootChildren: HTMLElement,
+  snapshot: ProjectVaultSnapshot,
+): HTMLElement {
+  let root = rootChildren.querySelector(`:scope > .${ROOT_CLASS}`);
+  if (root && isHtmlElement(root)) {
+    const name = root.querySelector(":scope > .nav-folder-title .nav-folder-title-content");
+    if (name && isHtmlElement(name) && name.textContent !== snapshot.protocol.title) {
+      name.setText(snapshot.protocol.title);
+    }
+    const title = root.querySelector(":scope > .nav-folder-title");
+    if (title && isHtmlElement(title)) bindProjectToggle(root, title);
+    setProjectCollapsed(root, projectCollapsed);
+    return root;
+  }
+
+  const folder = rootChildren.createDiv({
+    cls: `tree-item nav-folder ${ROOT_CLASS}`,
+  });
+  const title = folder.createDiv({
+    cls: "tree-item-self nav-folder-title is-clickable mod-collapsible",
+    attr: { [ROOT_ATTR]: "1" },
+  });
+  const collapse = title.createDiv({ cls: "tree-item-icon collapse-icon" });
+  setIcon(collapse, "right-triangle");
+  title.createDiv({
+    cls: "tree-item-inner nav-folder-title-content",
+    text: snapshot.protocol.title,
+  });
+  folder.createDiv({ cls: "tree-item-children nav-folder-children" });
+  bindProjectToggle(folder, title);
+
+  setProjectCollapsed(folder, projectCollapsed);
+  rootChildren.insertBefore(folder, rootChildren.firstChild);
+  return folder;
+}
+
+/** Encapsula el primer nivel bajo el Project Vault (idempotente). */
+export function wrapProjectMembers(
+  rootChildren: HTMLElement,
+  synthetic: HTMLElement,
+): void {
+  const bucket = synthetic.querySelector(":scope > .nav-folder-children");
+  if (!bucket || !isHtmlElement(bucket)) return;
+
+  for (const child of Array.from(rootChildren.children)) {
+    if (!isHtmlElement(child) || child === synthetic) continue;
+    if (!isExplorerTreeItem(child)) continue;
+    if (child.classList.contains(ROOT_CLASS)) continue;
+    child.classList.add(MEMBER_CLASS);
+    if (child.parentElement !== bucket) bucket.appendChild(child);
+  }
+
+  for (const child of Array.from(bucket.children)) {
+    if (!isHtmlElement(child) || !isExplorerTreeItem(child)) continue;
+    child.classList.add(MEMBER_CLASS);
+  }
+}
+
+export function clearMemberMarks(rootChildren: HTMLElement): void {
+  for (const member of Array.from(rootChildren.querySelectorAll(`.${MEMBER_CLASS}`))) {
+    if (!isHtmlElement(member)) continue;
+    member.classList.remove(MEMBER_CLASS);
+  }
+}

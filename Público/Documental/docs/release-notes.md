@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.15
+
+- **Refactor explorer Project Vault (P138).** `explorer.ts` se parte en dom / synthetic-root / paint / registro; estilos del árbol salen de frames a `vault-explorer.css`.
+
 ## 0.8.14
 
 - **Árbol Project Vault estable (P137).** Se corta el bucle MutationObserver ↔ reparent al colapsar/expandir; candado de paint, filtro de mutaciones propias y un solo handler de colapso en el root sintético.
