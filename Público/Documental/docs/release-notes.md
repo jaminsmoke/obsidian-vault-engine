@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.19
+
+- **Limpieza de código muerto (P142).** Se retira CSS del panel lateral antiguo y el alias `activateView`; `detachLegacyToolLeaves` se documenta y se conserva para workspaces viejos.
+
 ## 0.8.18
 
 - **Superficie Vault Engine (P141).** Host `VaultEnginePlugin` / `VaultEngineSettingTab`; clases UI `ve-*`. View types y secretos legacy `composio-*` se conservan; fences `composio-workflow` y `ve-workflow` coexisten.

@@ -231,12 +231,11 @@ export default class VaultEnginePlugin extends Plugin {
     this.openSettingsSection("tools");
   }
 
-  /** @deprecated Usar {@link openToolsSettings}. */
-  async activateView(): Promise<void> {
-    this.openToolsSettings();
-  }
-
-  /** Quita leaves del antiguo panel lateral (workspace.json legado). */
+  /**
+   * Detach de leaves del panel lateral pre-P127 (`vault-engine-view` /
+   * `composio-tools-view`). Se mantiene: workspaces antiguos pueden arrastrar
+   * esas pestañas en workspace.json indefinidamente.
+   */
   private detachLegacyToolLeaves(): void {
     for (const type of [PANEL_VIEW_TYPE, LEGACY_PANEL_VIEW_TYPE]) {
       for (const leaf of this.app.workspace.getLeavesOfType(type)) {

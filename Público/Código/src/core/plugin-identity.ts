@@ -6,7 +6,8 @@ export const LEGACY_PLUGIN_ID = "composio-tools";
 
 /**
  * View types del antiguo panel lateral (P127: tools viven en Ajustes).
- * Se conservan para detach de leaves huérfanas en workspace.json.
+ * No se registran como views; solo sirven para `detachLegacyToolLeaves`.
+ * No borrar: workspaces antiguos pueden seguir trayendo esas leaves.
  */
 export const PANEL_VIEW_TYPE = "vault-engine-view";
 export const LEGACY_PANEL_VIEW_TYPE = "composio-tools-view";

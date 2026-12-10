@@ -82,7 +82,7 @@ export function imageHostFromUrl(url: string): string | null {
   }
 }
 
-export function isImageHostAllowed(host: string, allowed: string[]): boolean {
+function isImageHostAllowed(host: string, allowed: string[]): boolean {
   const needle = host.trim().toLowerCase();
   if (!needle) return false;
   return allowed.some((entry) => {

@@ -404,31 +404,6 @@
   font-size: var(--font-ui-smaller);
 }
 
-.ve-insert {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin: 4px 0 12px;
-  flex-wrap: wrap;
-}
-
-.ve-insert-label {
-  font-size: 12px;
-  color: var(--text-muted);
-}
-
-.ve-insert-type {
-  height: 26px;
-  font-size: 12px;
-  padding: 0 4px;
-}
-
-.ve-insert button {
-  height: 26px;
-  padding: 0 10px;
-  font-size: 12px;
-}
-
 /* Etiquetas y «+» de carpetas Workspaces / family / workspace en el explorador. */
 .nav-folder-title .ve-nav-folder-tag {
   margin-inline-start: auto;

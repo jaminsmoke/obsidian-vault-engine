@@ -2,7 +2,7 @@ import { isRecord } from "../../../../core/data/guards";
 
 export { isRecord };
 
-/** Reexport de la capa de datos (compat temporal para imports locales de frames). */
+/** Barrel local de frames → core/data (evitar imports profundos desde cada render). */
 export {
   asText,
   chartSeries,

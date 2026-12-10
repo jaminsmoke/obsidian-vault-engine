@@ -1,28 +1,7 @@
-/* ---------- ItemView (right split); clases .ve-view estables ---------- */
+/* ---------- Panel Herramientas en Ajustes (clases .ve-* vivas) ---------- */
 
 .ve-view {
   padding: 10px 12px 20px;
-}
-
-.ve-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.ve-title {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-
-.ve-title-icon {
-  display: flex;
-  color: var(--interactive-accent);
 }
 
 .ve-header-actions {
@@ -57,53 +36,6 @@
   color: var(--text-muted);
   font-size: 11.5px;
   line-height: 1.4;
-}
-
-.ve-tabs {
-  display: flex;
-  gap: 2px;
-  margin: 0 0 10px;
-  padding: 3px;
-  border: 0;
-  border-radius: 7px;
-  background: var(--background-secondary);
-}
-
-.ve-tab {
-  flex: 1 1 0;
-  height: auto;
-  padding: 5px 6px;
-  margin: 0;
-  background: transparent;
-  border: 0;
-  border-radius: 5px;
-  box-shadow: none;
-  color: var(--text-muted);
-  font-size: 12px;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.ve-tab:hover {
-  background: var(--background-modifier-hover);
-  color: var(--text-normal);
-}
-
-.ve-tab.is-active {
-  background: var(--background-primary);
-  color: var(--text-normal);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
-}
-
-.ve-tab-count {
-  margin-left: 4px;
-  color: var(--text-faint);
-  font-size: 10.5px;
-  font-variant-numeric: tabular-nums;
-}
-
-.ve-tab.is-active .ve-tab-count {
-  color: var(--text-muted);
 }
 
 .ve-search-wrap {
@@ -169,174 +101,6 @@
   color: var(--text-normal);
 }
 
-.ve-tool-list {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-}
-
-.ve-group-label {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  margin: 12px 2px 4px;
-  color: var(--text-faint);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
-.ve-group-label:first-child {
-  margin-top: 0;
-}
-
-.ve-app-group {
-  margin: 2px 0 6px;
-  border: 1px solid var(--background-modifier-border);
-  border-radius: 6px;
-}
-
-.ve-app-summary {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 8px;
-  list-style: none;
-  color: var(--text-normal);
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.ve-app-summary:hover {
-  background: var(--background-modifier-hover);
-  border-radius: 6px;
-}
-
-.ve-app-logo {
-  width: 16px;
-  height: 16px;
-  flex: 0 0 auto;
-  border-radius: 4px;
-  object-fit: contain;
-}
-
-.ve-app-summary::-webkit-details-marker,
-.ve-tool-subgroup-summary::-webkit-details-marker,
-.ve-function-summary::-webkit-details-marker {
-  display: none;
-}
-
-.ve-app-summary::before,
-.ve-tool-subgroup-summary::before,
-.ve-function-summary::before {
-  content: "";
-  flex: 0 0 auto;
-  width: 0;
-  height: 0;
-  border-top: 4px solid transparent;
-  border-bottom: 4px solid transparent;
-  border-left: 4px solid var(--text-muted);
-  transition: transform 0.12s ease;
-}
-
-.ve-app-group[open] > .ve-app-summary::before,
-.ve-tool-subgroup[open] > .ve-tool-subgroup-summary::before,
-.ve-function-group[open] > .ve-function-summary::before {
-  transform: rotate(90deg);
-}
-
-.ve-app-count {
-  margin-left: auto;
-  color: var(--text-faint);
-  font-size: 10.5px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-}
-
-.ve-app-summary .ve-badge {
-  padding: 1px 6px;
-  font-size: 9.5px;
-}
-
-.ve-tool-subgroup {
-  margin: 0 6px 6px;
-}
-
-.ve-tool-subgroup-summary {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 3px 6px;
-  list-style: none;
-  color: var(--text-muted);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-
-.ve-tool-subgroup-count {
-  margin-left: auto;
-  color: var(--text-faint);
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-}
-
-.ve-function-group {
-  margin: 1px 0 2px 6px;
-}
-
-.ve-function-summary {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 3px 5px;
-  border-radius: 5px;
-  list-style: none;
-  color: var(--text-normal);
-  font-size: 11px;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.ve-function-summary:hover {
-  background: var(--background-modifier-hover);
-}
-
-.ve-function-count {
-  margin-left: auto;
-  color: var(--text-faint);
-  font-size: 10px;
-  font-variant-numeric: tabular-nums;
-}
-
-.ve-tool-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  box-sizing: border-box;
-  width: 100%;
-  height: auto;
-  min-height: 0;
-  margin: 0;
-  padding: 7px 8px;
-  background: transparent;
-  border: 0;
-  border-radius: 6px;
-  box-shadow: none;
-  color: var(--text-normal);
-  text-align: left;
-  cursor: pointer;
-}
-
-.ve-tool-item:hover {
-  background: var(--background-modifier-hover);
-}
-
 .ve-tool-text {
   display: flex;
   flex-direction: column;
@@ -378,160 +142,6 @@
   height: 12px;
 }
 
-.ve-tool-chevron {
-  display: flex;
-  flex: 0 0 auto;
-  color: var(--text-faint);
-}
-
-.ve-tool-chevron svg {
-  width: 14px;
-  height: 14px;
-}
-
-.ve-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  height: auto;
-  margin: 0 0 8px;
-  padding: 3px 6px 3px 2px;
-  background: transparent;
-  border: 0;
-  border-radius: 5px;
-  box-shadow: none;
-  color: var(--text-muted);
-  font-size: 12px;
-  cursor: pointer;
-}
-
-.ve-back:hover {
-  background: transparent;
-  color: var(--text-normal);
-}
-
-.ve-back-icon {
-  display: flex;
-}
-
-.ve-back-icon svg {
-  width: 14px;
-  height: 14px;
-}
-
-.ve-detail {
-  width: 100%;
-  min-width: 0;
-}
-
-.ve-detail-title {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.ve-detail h3 {
-  margin: 0 0 2px;
-  font-size: 15px;
-  line-height: 1.3;
-}
-
-.ve-detail-desc {
-  margin: 8px 0 10px;
-  color: var(--text-muted);
-  font-size: 12px;
-  line-height: 1.45;
-}
-
-.ve-connect-banner {
-  display: none;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin: 8px 0;
-  padding: 7px 9px;
-  border-radius: 6px;
-  background: rgba(var(--color-yellow-rgb), 0.12);
-  color: var(--text-warning);
-  font-size: 11.5px;
-  line-height: 1.35;
-}
-
-.ve-connect-banner.is-visible {
-  display: flex;
-}
-
-.ve-connect-banner .mod-cta {
-  flex: 0 0 auto;
-  height: auto;
-  padding: 2px 8px;
-  font-size: 11px;
-}
-
-.ve-connect-banner .ve-hint {
-  color: inherit;
-}
-
-.ve-field {
-  margin-bottom: 9px;
-}
-
-.ve-field label {
-  display: block;
-  margin-bottom: 2px;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.ve-field-desc {
-  margin-bottom: 3px;
-  color: var(--text-muted);
-  font-size: 11px;
-  line-height: 1.4;
-}
-
-.ve-field input[type="text"],
-.ve-field input[type="number"],
-.ve-field textarea,
-.ve-field select {
-  width: 100%;
-}
-
-.ve-detail-actions {
-  display: flex;
-  gap: 6px;
-  margin: 12px 0 4px;
-}
-
-.ve-detail-actions button {
-  flex: 1 1 0;
-  height: auto;
-  padding: 5px 8px;
-  font-size: 12px;
-}
-
-.ve-result-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-top: 12px;
-}
-
-.ve-result-label {
-  color: var(--text-muted);
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.ve-result-actions {
-  display: flex;
-  gap: 4px;
-}
-
 .ve-ghost-button {
   height: auto;
   margin: 0;
@@ -553,24 +163,6 @@
 .ve-ghost-button:disabled {
   opacity: 0.4;
   cursor: default;
-}
-
-.ve-result {
-  max-height: 280px;
-  margin: 4px 0 0;
-  padding: 8px;
-  overflow: auto;
-  border-radius: 5px;
-  background: var(--background-secondary);
-  font-size: 11px;
-  line-height: 1.45;
-  white-space: pre-wrap;
-  word-break: break-word;
-}
-
-.ve-result.is-error {
-  color: var(--text-error);
-  background: rgba(239, 68, 68, 0.1);
 }
 
 .ve-connections {
@@ -613,7 +205,9 @@ button.ve-toolkit-toggle {
   text-align: start;
 }
 
-button.ve-toolkit-toggle:focus-visible { outline: 2px solid var(--interactive-accent); }
+button.ve-toolkit-toggle:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+}
 
 .ve-toolkit-caret {
   display: flex;
@@ -621,7 +215,10 @@ button.ve-toolkit-toggle:focus-visible { outline: 2px solid var(--interactive-ac
   color: var(--text-muted);
 }
 
-.ve-toolkit-caret svg { width: 14px; height: 14px; }
+.ve-toolkit-caret svg {
+  width: 14px;
+  height: 14px;
+}
 
 .ve-toolkit-tools {
   display: flex;
@@ -631,7 +228,9 @@ button.ve-toolkit-toggle:focus-visible { outline: 2px solid var(--interactive-ac
 }
 
 .ve-toolkit-tools[hidden],
-.ve-toolkit-tools button[hidden] { display: none; }
+.ve-toolkit-tools button[hidden] {
+  display: none;
+}
 
 .ve-toolkit-tool-results {
   display: grid;
@@ -682,7 +281,9 @@ button.ve-toolkit-toggle:focus-visible { outline: 2px solid var(--interactive-ac
   min-width: 0;
 }
 
-.ve-toolkit-info > span { display: block; }
+.ve-toolkit-info > span {
+  display: block;
+}
 
 .ve-toolkit-name {
   overflow: hidden;
