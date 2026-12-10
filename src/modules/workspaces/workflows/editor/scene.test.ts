@@ -54,10 +54,10 @@ test("la cabecera conserva el tipo y el resumen cuando el nodo tiene título pro
   const { sends } = surface(draft);
   const headers = sends.filter(([command]) => command === "node");
   expect(headers).toEqual([
-    ["node", expect.any(Number), t("wf.event.manual"), "", "", "zap", 0, 0],
-    ["node", expect.any(Number), "Actualizar", t("wf.event.pageOpen"), "", "file-clock", 0, 0],
-    ["node", expect.any(Number), "Actualizar", t("wf.event.custom"), "repos.refresh", "radio", 0, 0],
-    ["node", expect.any(Number), "Actualizar", t("wf.event.manual"), t("wf.event.legacy"), "history", 0, 0],
+    ["node", expect.any(Number), t("wf.event.manual"), "", `${t("wf.family.event")} · ${t("wf.event.manual")}`, "zap", 0, 0],
+    ["node", expect.any(Number), "Actualizar", "", `${t("wf.family.event")} · ${t("wf.event.pageOpen")}`, "file-clock", 0, 0],
+    ["node", expect.any(Number), "Actualizar", "", `${t("wf.family.event")} · ${t("wf.event.custom")} · repos.refresh`, "radio", 0, 0],
+    ["node", expect.any(Number), "Actualizar", "", `${t("wf.family.event")} · ${t("wf.event.manual")} · ${t("wf.event.legacy")}`, "history", 0, 0],
     ["node", expect.any(Number), "Repositorios", "EXAMPLE_LIST", `${t("wf.family.call")} · ${t("wf.destination.tool.short")}`, "tool", 0, 0],
   ]);
 });

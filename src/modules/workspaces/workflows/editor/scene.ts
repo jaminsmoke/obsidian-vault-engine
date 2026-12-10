@@ -31,13 +31,10 @@ function nodeHeader(node: WorkflowNode, event?: EventNode, tool?: ComposioTool) 
   const callOutput = node.type === "call"
     ? (node.output ? t("wf.returnDetail", { name: node.output }) : t("wf.summary.allOutputs"))
     : undefined;
-  const family = isCallNode(node)
-    ? `${nodeFamilies[definition.family].label} · ${callDestinations[node.type].short}`
-    : undefined;
+  const destination = isCallNode(node) ? callDestinations[node.type].short : title;
   const annotation = [
-    family,
+    `${nodeFamilies[definition.family].label} · ${destination}`,
     callOutput,
-    label && label !== title && !family && title,
     node.type === "tool" && node.paginate && t("wf.summary.paginated"),
   ].filter(Boolean).join(" · ");
   return { title: label || title, detail, annotation, appearance: node.type };

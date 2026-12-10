@@ -20,7 +20,7 @@
   <rect x="8" y="64" width="744" height="396" rx="14" fill="url(#nb-grid)"/>
 
   <text x="24" y="36" fill="#f2f2f2" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700">Propuesta de cabecera — estilo Unreal Engine</text>
-  <text x="24" y="56" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12">Banda de color de una línea: icono y nombre pegados a la izquierda. No implementado.</text>
+  <text x="24" y="56" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12">Banda de color de una línea: icono y nombre pegados a la izquierda. Ya en código.</text>
 
   <!-- caja de comentario, como el grupo Movement de Unreal -->
   <rect x="24" y="72" width="712" height="374" rx="10" fill="#262626" fill-opacity=".72" stroke="#4a4a4a"/>
@@ -92,5 +92,5 @@
   <text x="24" y="564" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12">El cuerpo es oscuro y lleva el detalle (`nodeSummary`) y los pines, como en los nodos de evento de Unreal.</text>
 
   <path d="M24 592 H736" stroke="#3b3b3b" stroke-width="1" stroke-dasharray="4 4" fill="none"/>
-  <text x="380" y="616" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="middle">Si convence, se lleva a appearance.ts/scene.ts y este esquema sustituye al actual. No implementado todavía.</text>
+  <text x="380" y="616" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="middle">La cabecera actual: banda de appearance.ts y header.cpp. Sin el cuadrado de la derecha.</text>
 </svg>

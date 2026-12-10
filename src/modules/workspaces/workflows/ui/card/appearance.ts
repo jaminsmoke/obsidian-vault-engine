@@ -21,10 +21,8 @@ export function renderNodeHeading(root: HTMLElement, node: WorkflowNode): void {
   const heading = node.label ?? event?.name ?? trigger ?? definition.title;
   band.createEl("h3", { cls: "composio-workflow-node-title", text: heading });
   const destination = isCallNode(node) ? callDestinations[node.type].short : undefined;
-  const context = trigger ?? destination;
-  const subtitle = context && context !== heading
-    ? `${nodeFamilies[definition.family].label} · ${context}`
-    : nodeFamilies[definition.family].label === heading ? undefined : nodeFamilies[definition.family].label;
+  const context = trigger ?? destination ?? definition.title;
+  const subtitle = `${nodeFamilies[definition.family].label} · ${context}`;
   const detail = presentation?.legacy ?? event?.name;
   const note = [subtitle, detail && detail !== heading ? detail : undefined].filter(Boolean).join(" · ");
   if (note) header.createDiv({ cls: "composio-workflow-node-subtitle", text: note });

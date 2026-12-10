@@ -11,13 +11,14 @@ struct HeaderStyle {
 };
 
 namespace {
-constexpr unsigned kEventAccent = 0xe8757b;
+constexpr unsigned kEventAccent = 0xc03a47;
 constexpr float kHeaderHeight = 62.0f;
-constexpr float kTitleTop = 10.0f;
+constexpr float kBandHeight = 28.0f;
 constexpr float kTitleSize = 14.0f;
+constexpr float kTitleTop = (kBandHeight - kTitleSize) * 0.5f;
 constexpr float kDetailSize = 13.0f;
 constexpr float kLineGap = 3.0f;
-constexpr float kDetailTop = kTitleTop + kTitleSize + kLineGap;
+constexpr float kDetailTop = kBandHeight + 6.0f;
 constexpr float kAnnotationTop = kDetailTop + kDetailSize + kLineGap;
 
 struct HeaderLine {
@@ -117,12 +118,12 @@ void drawHeader(const Node& node, float contentWidth) {
     const ImVec4 padding = ax::NodeEditor::GetStyle().NodePadding;
     const ImVec2 origin = ImGui::GetCursorScreenPos();
     const ImVec2 top(origin.x - padding.x + 1.0f, origin.y - padding.y + 1.0f);
-    const ImVec2 bottom(origin.x + contentWidth + padding.z - 1.0f, top.y + kHeaderHeight);
-    ImGui::Dummy(ImVec2(contentWidth, bottom.y - origin.y));
+    const ImVec2 bottom(origin.x + contentWidth + padding.z - 1.0f, top.y + kBandHeight);
+    ImGui::Dummy(ImVec2(contentWidth, bottom.y - origin.y + (kHeaderHeight - kBandHeight)));
 
     const ImVec4 accent = accentColor(node.header->accent);
-    const ImU32 upper = ImColor(ImLerp(gTheme.nodeBg, accent, gTheme.light ? 0.34f : 0.40f));
-    const ImU32 lower = ImColor(ImLerp(gTheme.nodeBg, accent, gTheme.light ? 0.17f : 0.22f));
+    const ImU32 upper = ImColor(ImLerp(gTheme.nodeBg, accent, gTheme.light ? 0.58f : 0.82f));
+    const ImU32 lower = ImColor(ImLerp(gTheme.nodeBg, accent, gTheme.light ? 0.42f : 0.58f));
     const int first = ink->VtxBuffer.Size;
     ink->AddRectFilled(top, bottom, IM_COL32_WHITE, ax::NodeEditor::GetStyle().NodeRounding - 1.0f,
         ImDrawFlags_RoundCornersTop);
@@ -131,14 +132,11 @@ void drawHeader(const Node& node, float contentWidth) {
     const ImU32 divider = ImColor(ImLerp(gTheme.border, accent, gTheme.light ? 0.39f : 0.54f));
     ink->AddLine(ImVec2(top.x, bottom.y - 0.5f), ImVec2(bottom.x, bottom.y - 0.5f), divider);
 
-    const ImVec2 icon(origin.x + 12.0f, top.y + kTitleTop + kTitleSize * 0.5f);
-    const ImU32 glyph = ImColor(ImLerp(accent, gTheme.text, gTheme.light ? 0.71f : 0.49f));
-    const ImU32 chip = ImColor(ImLerp(gTheme.nodeBg, accent, gTheme.light ? 0.10f : 0.16f));
-    ink->AddRectFilled(ImVec2(icon.x - 12, icon.y - 12), ImVec2(icon.x + 12, icon.y + 12), chip, 5.0f);
-    drawIcon(ink, *node.header, icon, glyph);
+    const ImVec2 icon(origin.x + 12.0f, top.y + kBandHeight * 0.5f);
+    drawIcon(ink, *node.header, icon, IM_COL32_WHITE);
 
-    const float textX = origin.x + 33.0f;
-    const float textWidth = contentWidth - 33.0f;
+    const float textX = origin.x + 28.0f;
+    const float textWidth = contentWidth - 28.0f;
     const ImVec2 mouse = ImGui::GetMousePos();
     const bool hoverText = ImGui::IsItemHovered() && mouse.x >= textX;
     const ImU32 secondary = ImColor(ImLerp(gTheme.text, gTheme.muted, 0.38f));

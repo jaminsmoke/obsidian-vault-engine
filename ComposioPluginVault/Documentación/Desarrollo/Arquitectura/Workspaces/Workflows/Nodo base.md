@@ -42,21 +42,18 @@ label: Listar repositorios
 
 ![[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Imagenes/Nodo base - cabecera.svg]]
 
-La cabecera (`renderNodeHeading` en `ui/card/appearance.ts`) lleva, de arriba abajo:
+La cabecera es una banda fina al estilo de Unreal Engine (`renderNodeHeading` en `ui/card/appearance.ts`):
 
-- **Icono** del tipo (o el del evento: `zap`, `file-clock`, `radio`, `history` en legado), en un cuadrado de 30 × 30 con el color de la familia.
-- **Línea de familia**, en pequeño y en negrita: `Familia · Contexto`, donde el contexto es el disparador en Evento o el destino en Llamada. Solo aparece si no repite el título.
+- **Banda en una línea**: el color de la familia a todo el ancho — **rojo en Evento**, cyan en Llamada, naranja en Control, amarillo en Variable y verde en Salida — con el icono en blanco (20 px) y el título pegados a la izquierda. Sin cuadrado a la derecha: no tiene función de momento.
 - **Título**: primero el `label`; en la tarjeta HTML, el `name` del evento si no hay `label`; si no, el título del tipo.
-- **Detalle**: solo en eventos, el subtipo en legado o el `name`; si coincide con el título, se omite.
+- **Subtítulo bajo la banda**, atenuado en cursiva: `Familia · Contexto` siempre presente (`Evento · Manual`, `Llamada · Herramienta`, `Control · Condición`); en eventos, el legado o el `name` registrado se añaden ahí, nunca dentro de la banda.
+- **Detalle fuera**: el `nodeSummary` (`github · List repositories`, `Entradas · dias`, `elementos · es mayor que · 0`) va en el cuerpo, no en la cabecera.
 
-En el editor integrado (`editor/scene.ts`) la cabecera es título + detalle + línea de anotación, y la línea de familia solo aparece en Llamada. Unificarla en el editor integrado es una mejora de presentación pendiente.
-
-> [!warning] Propuesta — no implementada
-> La imagen siguiente es la propuesta compacta de la cabecera, al estilo de las de Unreal Engine: una banda superior fina con el color de la familia a todo el ancho, con el icono y el nombre del nodo en una sola línea pegados al borde izquierdo, y la familia/subfamilia como subtítulo atenuado debajo de la banda. El detalle no va en la cabecera: queda en el cuerpo oscuro, como `nodeSummary`. Todavía no está en el código: si convence, se lleva a `appearance.ts`/`scene.ts` y sustituye al esquema actual de esta sección.
+En el editor integrado el mismo orden lo prepara `scene.ts`/`events.ts` y lo dibuja el motor nativo (`header.cpp`, banda de 28 px). Queda por regenerar el `editor.wasm` con la toolchain de `scripts/workflow-wasm/` para que la banda fina se vea también en el Canvas del editor; hasta entonces se ven los nuevos textos dentro de la cabecera anterior.
 
 ![[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Imagenes/Nodo base - cabecera propuesta.svg]]
 
-Cuatro nodos conectados sobre la rejilla, todos con la misma cabecera: dos de Evento (`Actualizar`, `Al abrir la página`), uno de Llamada (`Listar repositorios`) y uno de Control (`¿Hay repositorios activos?`). La banda lleva el color de su familia — **rojo en Evento**, como los nodos de entrada de Unreal, cyan en Llamada y naranja en Control —, con iconos de tamaño uniforme centrados en la banda para que ninguno se salga de la cabecera. Encima va el icono y el nombre en una línea, y debajo el subtítulo en cursiva atenuada (`Evento · Manual`, `Llamada · Herramienta`, `Control · Condición`) y el detalle real (`Entradas · dias`, `github · List repositories`, `elementos · es mayor que · 0`).
+Cuatro nodos conectados sobre la rejilla, todos con la misma cabecera: dos de Evento (`Actualizar`, `Al abrir la página`), uno de Llamada (`Listar repositorios`) y uno de Control (`¿Hay repositorios activos?`).
 
 ## Cuerpo
 
