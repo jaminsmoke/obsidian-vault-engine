@@ -25,7 +25,9 @@ export type ControlPanelTarget =
   | { kind: "zone"; zone: VaultZone; path: string }
   | { kind: "subvault"; path: string };
 
-/** Abre el panel de control del nodo Project / Zone / Subvault. */
+let activePanel: VaultControlPanelModal | null = null;
+
+/** Abre el panel de control del nodo Project / Zone / Subvault, sin apilar copias. */
 export function openVaultControlPanel(
   plugin: VaultEnginePlugin,
   target: ControlPanelTarget,
@@ -34,7 +36,16 @@ export function openVaultControlPanel(
     new Notice(t("vs.panel.noSnapshot"));
     return;
   }
-  new VaultControlPanelModal(plugin, target).open();
+  if (activePanel) {
+    const previous = activePanel;
+    activePanel = null;
+    previous.close();
+  }
+  const modal: VaultControlPanelModal = new VaultControlPanelModal(plugin, target, () => {
+    if (activePanel === modal) activePanel = null;
+  });
+  activePanel = modal;
+  modal.open();
 }
 
 class VaultControlPanelModal extends Modal {
@@ -45,6 +56,7 @@ class VaultControlPanelModal extends Modal {
   constructor(
     private readonly plugin: VaultEnginePlugin,
     private readonly target: ControlPanelTarget,
+    private readonly onClosed?: () => void,
   ) {
     super(plugin.app);
   }
@@ -73,6 +85,7 @@ class VaultControlPanelModal extends Modal {
 
   onClose(): void {
     this.contentEl.empty();
+    this.onClosed?.();
   }
 
   private scopeLabel(): string {

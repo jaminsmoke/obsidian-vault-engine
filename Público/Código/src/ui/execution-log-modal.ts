@@ -8,9 +8,28 @@ import {
   type ExecutionLogEntry,
 } from "../integrations/others/composio/execution/execution-log";
 
+let openModal: ExecutionLogModal | null = null;
+
+/** Abre el registro reutilizando la instancia abierta: no apila modales. */
+export function openExecutionLogModal(plugin: VaultEnginePlugin): void {
+  if (openModal) {
+    const previous = openModal;
+    openModal = null;
+    previous.close();
+  }
+  const modal: ExecutionLogModal = new ExecutionLogModal(plugin, () => {
+    if (openModal === modal) openModal = null;
+  });
+  openModal = modal;
+  modal.open();
+}
+
 /** Visor del registro en memoria: tool, cuenta, origen y hora; copiar sin rutas. */
 export class ExecutionLogModal extends Modal {
-  constructor(private plugin: VaultEnginePlugin) {
+  constructor(
+    private plugin: VaultEnginePlugin,
+    private readonly onClosed?: () => void,
+  ) {
     super(plugin.app);
   }
 
@@ -21,6 +40,7 @@ export class ExecutionLogModal extends Modal {
 
   onClose(): void {
     this.contentEl.empty();
+    this.onClosed?.();
   }
 
   private render(): void {

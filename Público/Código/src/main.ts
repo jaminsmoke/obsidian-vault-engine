@@ -18,7 +18,7 @@ import { createFrame } from "./modules/documents/frames/base/factory";
 import { setLanguageProvider, t } from "./core/i18n";
 import { OnboardingModal } from "./ui/onboarding";
 import { RecommendedPluginsModal } from "./ui/recommended-plugins";
-import { ExecutionLogModal } from "./ui/execution-log-modal";
+import { openExecutionLogModal } from "./ui/execution-log-modal";
 import { ExecutionLog } from "./integrations/others/composio/execution/execution-log";
 import {
   CONNECTION_POLL_INTERVAL_MS,
@@ -586,7 +586,7 @@ export default class VaultEnginePlugin extends Plugin {
   }
 
   openExecutionLog(): void {
-    new ExecutionLogModal(this).open();
+    openExecutionLogModal(this);
   }
 
   clearExecutionLog(): void {

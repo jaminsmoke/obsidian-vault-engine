@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.63
+
+- **Sin modales apilados (P184).** El panel de control del Project Vault y el registro de ejecuciones reutilizan su ventana: repetir el comando ya no abre copias.
+
 ## 0.8.62
 
 - **Editing Toolbar sigue siendo dependencia (P183).** El aviso y la descripción aclaran que se usa para el menú de inserción y las acciones de edición de documentos.
