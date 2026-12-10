@@ -52,11 +52,11 @@ La cabecera (`renderNodeHeading` en `ui/card/appearance.ts`) lleva, de arriba ab
 En el editor integrado (`editor/scene.ts`) la cabecera es título + detalle + línea de anotación, y la línea de familia solo aparece en Llamada. Unificarla en el editor integrado es una mejora de presentación pendiente.
 
 > [!warning] Propuesta — no implementada
-> La imagen siguiente es la propuesta compacta de la cabecera, comparada con la actual a su izquierda: conserva el color de familia y deja solo tres elementos (icono, familia y subfamilia, y nombre del nodo), con espacio a la derecha para futuros elementos. El detalle y el estado no desaparecen: quedan en el cuerpo. Todavía no está en el código: si convence, se lleva a `appearance.ts`/`scene.ts` y sustituye al esquema actual de esta sección.
+> La imagen siguiente es la propuesta compacta de la cabecera, al estilo de las de Unreal Engine: una banda superior fina con el color de la familia a todo el ancho, con el icono y el nombre del nodo en una sola línea pegados al borde izquierdo, y la familia/subfamilia como subtítulo atenuado debajo de la banda. El detalle no va en la cabecera: queda en el cuerpo oscuro, como `nodeSummary`. Todavía no está en el código: si convence, se lleva a `appearance.ts`/`scene.ts` y sustituye al esquema actual de esta sección.
 
 ![[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Imagenes/Nodo base - cabecera propuesta.svg]]
 
-A la derecha, la cabecera propuesta: misma tarjeta `tool` de `Listar repositorios` con el gradiente cyan de Llamada y el punto de familia, pero sin el detalle `github · List repositories` dentro de la cabecera — ese detalle baja al cuerpo, donde ya se muestra como `nodeSummary`. El bloque queda pegado a la esquina superior izquierda, como en las cabeceras de Unreal Engine: icono ajustado en la esquina y familia y nombre ordenados en columna, alineados a la izquierda justo a su derecha, sin flotar hacia el centro y dejando libre el resto a la derecha.
+Cuatro nodos conectados sobre la rejilla, todos con la misma cabecera: dos de Evento (`Actualizar`, `Al abrir la página`), uno de Llamada (`Listar repositorios`) y uno de Control (`¿Hay repositorios activos?`). La banda lleva el color de su familia (morado, cyan, naranja), el icono y el nombre en una línea, y debajo el subtítulo en cursiva atenuada (`Evento · Manual`, `Llamada · Herramienta`, `Control · Condición`) y el detalle real (`Entradas · dias`, `github · List repositories`, `elementos · es mayor que · 0`).
 
 ## Cuerpo
 

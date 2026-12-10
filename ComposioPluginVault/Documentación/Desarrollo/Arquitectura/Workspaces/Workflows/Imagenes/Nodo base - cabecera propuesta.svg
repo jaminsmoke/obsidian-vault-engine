@@ -1,64 +1,100 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="560" viewBox="0 0 760 560" role="img" aria-label="Comparación de la cabecera actual frente a la propuesta compacta pegada a la esquina superior izquierda, con icono, familia y nombre">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="640" viewBox="0 0 760 640" role="img" aria-label="Propuesta de cabecera estilo Unreal Engine: banda superior de color a todo ancho con icono y título en una línea, subtítulo atenuado debajo y cuerpo oscuro con pines">
   <defs>
-    <linearGradient id="nb-prop-actual" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#56c8e0" stop-opacity=".38"/>
-      <stop offset="1" stop-color="#56c8e0" stop-opacity=".16"/>
+    <linearGradient id="nb-ue-event" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8a5cf0"/>
+      <stop offset="1" stop-color="#55308f"/>
     </linearGradient>
-    <linearGradient id="nb-prop-nueva" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#56c8e0" stop-opacity=".38"/>
-      <stop offset="1" stop-color="#56c8e0" stop-opacity=".16"/>
+    <linearGradient id="nb-ue-call" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f8fb0"/>
+      <stop offset="1" stop-color="#17506a"/>
     </linearGradient>
+    <linearGradient id="nb-ue-control" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c2742a"/>
+      <stop offset="1" stop-color="#7c4715"/>
+    </linearGradient>
+    <pattern id="nb-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#2c2c2c"/>
+    </pattern>
   </defs>
-  <rect width="760" height="560" rx="16" fill="#171717"/>
+  <rect width="760" height="640" rx="16" fill="#191919"/>
+  <rect x="8" y="64" width="744" height="396" rx="14" fill="url(#nb-grid)"/>
 
-  <!-- Actual -->
-  <text x="24" y="44" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700">ACTUAL</text>
-  <rect x="24" y="56" width="340" height="242" rx="12" fill="#242424" stroke="#3b3b3b"/>
-  <path d="M36 56h316a12 12 0 0 1 12 12v92H24V68a12 12 0 0 1 12-12z" fill="url(#nb-prop-actual)"/>
-  <rect x="44" y="72" width="38" height="38" rx="9" fill="#1e1e1e" stroke="#4b4b4b"/>
-  <g fill="none" stroke="#c6f0f8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M57 80v9M69 80v9M51 89h24v6a12 12 0 0 1-24 0zM63 107v7"/>
+  <text x="24" y="36" fill="#f2f2f2" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700">Propuesta de cabecera — estilo Unreal Engine</text>
+  <text x="24" y="56" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12">Banda de color de una línea: icono y nombre pegados a la izquierda. No implementado.</text>
+
+  <!-- caja de comentario, como el grupo Movement de Unreal -->
+  <rect x="24" y="72" width="712" height="374" rx="10" fill="#262626" fill-opacity=".72" stroke="#4a4a4a"/>
+  <path d="M24 82a10 10 0 0 1 10-10h692a10 10 0 0 1 10 10v26H24z" fill="#3d3d3d"/>
+  <text x="40" y="94" fill="#e8e8e8" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">Workflow</text>
+
+  <!-- ===== NODO EVENTO (manual) ===== -->
+  <rect x="44" y="128" width="290" height="118" rx="8" fill="#101010" stroke="#5a5a5a"/>
+  <path d="M52 128h274a8 8 0 0 1 8 8v28H44v-28a8 8 0 0 1 8-8z" fill="url(#nb-ue-event)"/>
+  <polygon points="60,136 52,152 58,152 55,162 66,145 60,145" fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+  <text x="74" y="154" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="15" font-weight="600">Actualizar</text>
+  <rect x="316" y="138" width="10" height="10" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="54" y="184" fill="#a8a8a8" font-family="Segoe UI, sans-serif" font-size="11" font-style="italic">Evento · Manual</text>
+  <text x="54" y="206" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">Entradas · dias</text>
+  <polygon points="326,178 338,184 326,190" fill="#ffffff"/>
+  <text x="320" y="174" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="10" text-anchor="end">Salida</text>
+
+  <!-- ===== NODO LLAMADA (tool) ===== -->
+  <rect x="426" y="128" width="290" height="118" rx="8" fill="#101010" stroke="#5a5a5a"/>
+  <path d="M434 128h274a8 8 0 0 1 8 8v28H426v-28a8 8 0 0 1 8-8z" fill="url(#nb-ue-call)"/>
+  <g fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M442 136v8M454 136v8M436 144h24v5a12 12 0 0 1-24 0zM448 161v6"/>
   </g>
-  <text x="96" y="90" fill="#c6f0f8" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600">Llamada · Herramienta</text>
-  <text x="96" y="114" fill="#f2f2f2" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600">Listar repositorios</text>
-  <circle cx="344" cy="72" r="8" fill="#56c8e0"/>
-  <text x="44" y="190" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="14">github · List repositories</text>
-  <line x1="44" y1="214" x2="344" y2="214" stroke="#3b3b3b" stroke-width="1"/>
-  <text x="44" y="244" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12">Entrada · Salida</text>
-  <text x="44" y="282" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12">cabecera alta, icono y textos sueltos</text>
+  <text x="470" y="154" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="15" font-weight="600">Listar repositorios</text>
+  <rect x="698" y="138" width="10" height="10" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="436" y="184" fill="#a8a8a8" font-family="Segoe UI, sans-serif" font-size="11" font-style="italic">Llamada · Herramienta</text>
+  <text x="436" y="206" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">github · List repositories</text>
+  <polygon points="426,178 438,184 426,190" fill="#ffffff"/>
+  <text x="444" y="174" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="10">Entrada</text>
+  <polygon points="708,178 720,184 708,190" fill="#ffffff"/>
+  <text x="702" y="174" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="10" text-anchor="end">Salida</text>
 
-  <!-- Propuesta: bloque pegado a la esquina superior izquierda -->
-  <text x="396" y="44" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700">PROPUESTA</text>
-  <rect x="396" y="56" width="340" height="242" rx="12" fill="#242424" stroke="#3b3b3b"/>
-  <path d="M408 56h316a12 12 0 0 1 12 12v60H396V68a12 12 0 0 1 12-12z" fill="url(#nb-prop-nueva)"/>
-  <!-- icono ajustado a la esquina: 8 px del borde izquierdo y superior -->
-  <rect x="404" y="64" width="34" height="34" rx="7" fill="#1e1e1e" stroke="#4b4b4b"/>
-  <g fill="none" stroke="#c6f0f8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M415 72v8M427 72v8M409 80h24v5a12 12 0 0 1-24 0zM421 97v7"/>
+  <!-- hilo evento -> llamada -->
+  <path d="M338 184 C 366 184, 398 184, 426 184" fill="none" stroke="#e8e8e8" stroke-width="2.5"/>
+
+  <!-- ===== NODO EVENTO (al abrir) ===== -->
+  <rect x="44" y="282" width="290" height="118" rx="8" fill="#101010" stroke="#5a5a5a"/>
+  <path d="M52 282h274a8 8 0 0 1 8 8v28H44v-28a8 8 0 0 1 8-8z" fill="url(#nb-ue-event)"/>
+  <polygon points="60,290 52,306 58,306 55,316 66,299 60,299" fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+  <text x="74" y="308" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="15" font-weight="600">Al abrir la página</text>
+  <rect x="316" y="292" width="10" height="10" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="54" y="338" fill="#a8a8a8" font-family="Segoe UI, sans-serif" font-size="11" font-style="italic">Evento · Al abrir la página</text>
+  <text x="54" y="360" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">Entradas · pagina</text>
+  <polygon points="326,332 338,338 326,344" fill="#ffffff"/>
+  <text x="320" y="328" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="10" text-anchor="end">Salida</text>
+
+  <!-- ===== NODO CONTROL (if) ===== -->
+  <rect x="426" y="282" width="290" height="118" rx="8" fill="#101010" stroke="#5a5a5a"/>
+  <path d="M434 282h274a8 8 0 0 1 8 8v28H426v-28a8 8 0 0 1 8-8z" fill="url(#nb-ue-control)"/>
+  <g fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M442 290v7l6 6v8M454 290v7l-6 6"/>
+    <circle cx="442" cy="290" r="2.2"/>
+    <circle cx="454" cy="290" r="2.2"/>
+    <circle cx="448" cy="311" r="2.2"/>
   </g>
-  <!-- columna de textos alineada a la izquierda, pegada al icono -->
-  <text x="448" y="77" fill="#c6f0f8" font-family="Segoe UI, sans-serif" font-size="11" font-weight="600">Llamada · Herramienta</text>
-  <text x="448" y="97" fill="#f2f2f2" font-family="Segoe UI, sans-serif" font-size="15" font-weight="600">Listar repositorios</text>
-  <circle cx="716" cy="72" r="8" fill="#56c8e0"/>
-  <text x="404" y="170" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12">detalle y estado quedan debajo</text>
-  <text x="404" y="192" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12">en el cuerpo, no en la cabecera</text>
-  <line x1="404" y1="216" x2="716" y2="216" stroke="#3b3b3b" stroke-width="1"/>
-  <text x="404" y="246" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12">Entrada · Salida</text>
-  <text x="404" y="282" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12">bloque en la esquina · resto libre a la derecha</text>
+  <text x="470" y="308" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="15" font-weight="600">¿Hay repositorios activos?</text>
+  <rect x="698" y="292" width="10" height="10" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="436" y="338" fill="#a8a8a8" font-family="Segoe UI, sans-serif" font-size="11" font-style="italic">Control · Condición</text>
+  <text x="436" y="360" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12">elementos · es mayor que · 0</text>
+  <polygon points="426,332 438,338 426,344" fill="#ffffff"/>
+  <text x="444" y="328" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="10">Entrada</text>
+  <polygon points="708,324 720,330 708,336" fill="#ffffff"/>
+  <text x="702" y="320" fill="#8fd29a" font-family="Segoe UI, sans-serif" font-size="10" text-anchor="end">Sí</text>
+  <polygon points="708,352 720,358 708,364" fill="#ffffff"/>
+  <text x="702" y="348" fill="#e88a8a" font-family="Segoe UI, sans-serif" font-size="10" text-anchor="end">No</text>
 
-  <!-- marcas de la propuesta: icono en esquina y columna de textos -->
-  <rect x="401" y="61" width="40" height="40" rx="4" fill="none" stroke="#4ea3ff" stroke-width="2"/>
-  <rect x="445" y="65" width="176" height="17" rx="4" fill="none" stroke="#72c98a" stroke-width="2"/>
-  <rect x="445" y="84" width="176" height="20" rx="4" fill="none" stroke="#e08a3c" stroke-width="2"/>
+  <!-- hilo evento -> control -->
+  <path d="M338 338 C 366 338, 398 338, 426 338" fill="none" stroke="#e8e8e8" stroke-width="2.5"/>
 
-  <text x="24" y="338" fill="#8fc7e8" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">— Icono en la esquina, pegado arriba a la izquierda</text>
-  <text x="24" y="362" fill="#8fd29a" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">— Familia y subfamilia, primera línea de la columna</text>
-  <text x="24" y="386" fill="#e8a56a" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">— Nombre del nodo, segunda línea, mismo borde izquierdo</text>
+  <text x="24" y="492" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">— Banda superior de color de familia, a todo el ancho y de una sola línea</text>
+  <text x="24" y="516" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">— Icono y nombre del nodo en esa línea, pegados al borde izquierdo</text>
+  <text x="24" y="540" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">— Familia y subfamilia como subtítulo atenuado bajo la banda, no dentro de ella</text>
+  <text x="24" y="564" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12">El cuerpo es oscuro y lleva el detalle (`nodeSummary`) y los pines, como en los nodos de evento de Unreal.</text>
 
-  <text x="380" y="424" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="13" text-anchor="middle">Como en Unreal: icono en la esquina y textos ordenados en columna, sin flotar en medio.</text>
-  <text x="380" y="448" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="middle">La cabecera conserva el color de familia; a la derecha queda espacio para futuros elementos.</text>
-  <text x="380" y="472" fill="#8f8f8f" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="middle">El detalle y el estado no desaparecen: quedan en el cuerpo, no en la cabecera.</text>
-
-  <path d="M24 494 H736" stroke="#3b3b3b" stroke-width="1" stroke-dasharray="4 4" fill="none"/>
-  <text x="380" y="520" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="middle">Si convence, se lleva a appearance.ts/scene.ts y este esquema sustituye al actual. No implementado todavía.</text>
+  <path d="M24 592 H736" stroke="#3b3b3b" stroke-width="1" stroke-dasharray="4 4" fill="none"/>
+  <text x="380" y="616" fill="#b8b8b8" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="middle">Si convence, se lleva a appearance.ts/scene.ts y este esquema sustituye al actual. No implementado todavía.</text>
 </svg>
