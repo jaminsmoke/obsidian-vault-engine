@@ -1,4 +1,4 @@
-# Vault Engine for Obsidian
+# Vault Engine Tools
 
 Run the tools of your connected apps from [Composio](https://composio.dev) without leaving Obsidian: a side panel to browse and execute tools, and note blocks to render data, tables, lists and forms.
 
