@@ -36,28 +36,74 @@ export async function promptAssistedInstall(
   new AssistedInstallModal(plugin, recommended, manifest, onInstalled).open();
 }
 
-/** Instala y habilita sin segunda confirmación; el consentimiento ya se dio. */
-export async function installRecommendedPlugin(
+export type InstallCandidate = {
+  recommended: RecommendedPlugin;
+  manifest: AssistedManifest;
+};
+
+/** Confirma la lista exacta (nombre, repo y versión) antes de instalar en lote. */
+export function confirmInstallList(
   plugin: VaultEnginePlugin,
-  recommended: RecommendedPlugin,
+  candidates: readonly InstallCandidate[],
 ): Promise<boolean> {
-  new Notice(t("integrations.resolving"));
-  const manifest = await resolveLatestManifest(
-    (url) => requestUrl({ url }).json as Promise<unknown>,
-    recommended,
-  );
-  if (!manifest) {
-    new Notice(t("integrations.resolveFailed", { name: t(recommended.nameKey) }), 6000);
-    return false;
+  return new Promise((resolve) => {
+    new InstallListModal(plugin, candidates, resolve).open();
+  });
+}
+
+class InstallListModal extends Modal {
+  private settled = false;
+
+  constructor(
+    private readonly plugin: VaultEnginePlugin,
+    private readonly candidates: readonly InstallCandidate[],
+    private readonly resolve: (ok: boolean) => void,
+  ) {
+    super(plugin.app);
   }
-  new Notice(t("integrations.installing"));
-  const result = await installAssisted(plugin.app, recommended, manifest);
-  if (result.ok) {
-    new Notice(t("integrations.installOk", { name: t(recommended.nameKey) }), 6000);
-    return true;
+
+  onOpen(): void {
+    const { contentEl } = this;
+    this.titleEl.setText(t("integrations.bulkTitle"));
+    contentEl.createEl("p", { text: t("integrations.bulkBody") });
+    const list = contentEl.createEl("ul");
+    for (const candidate of this.candidates) {
+      list.createEl("li", {
+        text: t("integrations.bulkItem", {
+          name: t(candidate.recommended.nameKey),
+          repo: candidate.recommended.repo,
+          version: candidate.manifest.version,
+        }),
+      });
+    }
+    contentEl.createEl("p", {
+      text: t("integrations.installWarning"),
+      cls: "ve-hint",
+    });
+    const footer = contentEl.createDiv({ cls: "modal-button-container" });
+    const cancel = footer.createEl("button", { text: t("integrations.bulkCancel") });
+    cancel.onclick = () => this.settle(false);
+    const confirm = footer.createEl("button", {
+      text: t("integrations.bulkConfirm"),
+      cls: "mod-cta",
+    });
+    confirm.onclick = () => this.settle(true);
   }
-  new Notice(t("integrations.installFailed", { name: t(recommended.nameKey) }), 8000);
-  return false;
+
+  onClose(): void {
+    this.contentEl.empty();
+    if (!this.settled) {
+      this.settled = true;
+      this.resolve(false);
+    }
+  }
+
+  private settle(ok: boolean): void {
+    if (this.settled) return;
+    this.settled = true;
+    this.resolve(ok);
+    this.close();
+  }
 }
 
 class AssistedInstallModal extends Modal {

@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.64
+
+- **Instalación asistida más clara (P185).** Antes de instalar nada se muestra la lista exacta de plugins, repos y versiones; al aceptar se descargan y habilitan solos. Si algo falla, el aviso dice qué plugin y por qué (descarga, habilitación o API interna).
+
 ## 0.8.63
 
 - **Sin modales apilados (P184).** El panel de control del Project Vault y el registro de ejecuciones reutilizan su ventana: repetir el comando ya no abre copias.

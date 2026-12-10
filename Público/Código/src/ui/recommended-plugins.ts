@@ -1,4 +1,4 @@
-import { Modal, Notice, Setting } from "obsidian";
+import { Modal, Notice, Setting, requestUrl } from "obsidian";
 import { t } from "../core/i18n";
 import {
   RECOMMENDED_PLUGINS,
@@ -10,7 +10,8 @@ import {
 import { assistedHost } from "../integrations/obsidian/installer";
 import { removeEditingToolbarMenu, syncEditingToolbar } from "../integrations/obsidian/editing-toolbar";
 import { ICONIC_PLUGIN_ID, syncProjectVaultIcons } from "../integrations/obsidian/iconic";
-import { installRecommendedPlugin } from "./assisted-install";
+import { confirmInstallList, type InstallCandidate } from "./assisted-install";
+import { installAssisted, resolveLatestManifest } from "../integrations/obsidian/installer";
 import type VaultEnginePlugin from "../main";
 
 function statusLabel(state: PluginState): string {
@@ -143,20 +144,57 @@ export class RecommendedPluginsModal extends Modal {
 
     const toInstall = [...this.pending];
     this.close();
+    if (!toInstall.length) {
+      await this.plugin.saveSettings();
+      new Notice(t("integrations.saved"));
+      return;
+    }
+
+    new Notice(t("integrations.bulkResolving"));
+    const candidates: InstallCandidate[] = [];
     for (const id of toInstall) {
       const recommended = RECOMMENDED_PLUGINS.find((item) => item.id === id);
       if (!recommended) continue;
-      if (await installRecommendedPlugin(this.plugin, recommended)) {
-        this.plugin.settings.integrations[id] = true;
+      const manifest = await resolveLatestManifest(
+        (url: string) => requestUrl({ url }).json as Promise<unknown>,
+        recommended,
+      );
+      if (manifest) candidates.push({ recommended, manifest });
+    }
+    if (!candidates.length) {
+      new Notice(t("integrations.bulkNone"), 8000);
+      return;
+    }
+    if (!(await confirmInstallList(this.plugin, candidates))) return;
+
+    const installed: string[] = [];
+    const failed: string[] = [];
+    for (const candidate of candidates) {
+      const name = t(candidate.recommended.nameKey);
+      const result = await installAssisted(
+        this.plugin.app,
+        candidate.recommended,
+        candidate.manifest,
+      );
+      if (result.ok) {
+        this.plugin.settings.integrations[candidate.recommended.id] = true;
+        installed.push(name);
+      } else {
+        failed.push(`${name} (${t(`integrations.bulkReason.${result.reason}`)})`);
       }
     }
     await this.plugin.saveSettings();
+    if (installed.length) {
+      new Notice(t("integrations.bulkInstalled", { names: installed.join(", ") }), 6000);
+    }
+    if (failed.length) {
+      new Notice(t("integrations.bulkFailed", { names: failed.join(", ") }), 8000);
+    }
     if (this.plugin.settings.integrations["editing-toolbar"]) {
       void syncEditingToolbar(this.plugin.app);
     }
     if (this.plugin.settings.integrations[ICONIC_PLUGIN_ID] && this.plugin.projectVault) {
       syncProjectVaultIcons(this.plugin.app, this.plugin.settings);
     }
-    new Notice(t("integrations.saved"));
   }
 }
