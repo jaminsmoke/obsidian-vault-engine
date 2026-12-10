@@ -5,6 +5,7 @@ import {
   executionErrorMessage,
   executionPayload,
   isExecutionFailed,
+  isInvalidKeyError,
 } from "./execution";
 
 describe("isExecutionFailed", () => {
@@ -35,6 +36,19 @@ describe("isExecutionFailed", () => {
     expect(isExecutionFailed({ data: { status: 399 } })).toBe(false);
     expect(isExecutionFailed({ data: { status: "400" } })).toBe(false);
     expect(isExecutionFailed({ data: null })).toBe(false);
+  });
+});
+
+describe("isInvalidKeyError (P180)", () => {
+  test("reconoce las variantes del servidor", () => {
+    expect(isInvalidKeyError("Invalid API key")).toBe(true);
+    expect(isInvalidKeyError("The API key is invalid")).toBe(true);
+    expect(isInvalidKeyError("key invalid or was rotated")).toBe(true);
+  });
+
+  test("un fallo de red o de cuenta no se confunde con la clave", () => {
+    expect(isInvalidKeyError("fetch failed")).toBe(false);
+    expect(isInvalidKeyError("No connected account found")).toBe(false);
   });
 });
 

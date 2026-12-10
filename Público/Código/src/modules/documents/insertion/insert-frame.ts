@@ -4,6 +4,30 @@ import { t } from "../../../core/i18n";
 import { type CatalogEntry } from "../../../integrations/others/composio/catalog";
 import { blockOptions, buildBlockSnippet } from "../../../integrations/others/composio/tools/snippet";
 
+/** Inserta texto en el cursor de una vista Markdown en modo source. */
+function insertAtCursor(view: MarkdownView, snippet: string): void {
+  const editor = view.editor;
+  const from = editor.getCursor("from");
+  const to = editor.getCursor("to");
+  const before = from.ch > 0 ? "\n" : "";
+  const after = to.ch < editor.getLine(to.line).length ? "\n" : "";
+  editor.transaction({
+    changes: [{ from, to, text: before + snippet + after }],
+  });
+}
+
+/** Bloque base editable para seguir escribiendo aunque el catálogo no cargue. */
+export function insertEmptyComposioBlock(app: App): boolean {
+  const view = app.workspace.getActiveViewOfType(MarkdownView);
+  if (!view || !view.file || view.getMode() !== "source") {
+    new Notice(t("detail.openNoteForBlock"));
+    return false;
+  }
+  insertAtCursor(view, "```composio\ntype: value\ntool: \n```");
+  new Notice(t("detail.emptyBlockInserted"));
+  return true;
+}
+
 export type InsertFrameArgs = {
   app: App;
   tool: ComposioTool;
@@ -49,14 +73,7 @@ export async function insertFrameIntoNote(args: InsertFrameArgs): Promise<boolea
   }
 
   const snippet = buildBlockSnippet(tool, type, entry, fichaText, accountId);
-  const editor = view.editor;
-  const from = editor.getCursor("from");
-  const to = editor.getCursor("to");
-  const before = from.ch > 0 ? "\n" : "";
-  const after = to.ch < editor.getLine(to.line).length ? "\n" : "";
-  editor.transaction({
-    changes: [{ from, to, text: before + snippet + after }],
-  });
+  insertAtCursor(view, snippet);
   new Notice(t("detail.blockInserted", { type }));
   return true;
 }

@@ -3,7 +3,8 @@ import type { ComposioConnectedAccount, ComposioTool } from "../../../integratio
 import { t } from "../../../core/i18n";
 import { buildCatalogIndex, lookupEntry } from "../../../integrations/others/composio/catalog";
 import { errorMessage } from "../../../core/runtime/errors";
-import { insertFrameIntoNote } from "./insert-frame";
+import { isInvalidKeyError } from "../../../integrations/others/composio/execution/execution";
+import { insertEmptyComposioBlock, insertFrameIntoNote } from "./insert-frame";
 import { blockOptions } from "../../../integrations/others/composio/tools/snippet";
 import { frameChoice } from "./frame-commands";
 import type VaultEnginePlugin from "../../../main";
@@ -24,7 +25,9 @@ export async function promptInsertFrame(
       await plugin.refreshTools(true);
     }
   } catch (error) {
-    new Notice(errorMessage(error));
+    const message = errorMessage(error);
+    if (isInvalidKeyError(message)) showKeyFailure(plugin, message);
+    else new Notice(message);
     return;
   }
   if (!plugin.tools.length) {
@@ -47,6 +50,21 @@ export async function promptInsertFrame(
   new WorkflowPicker(plugin.app, t("docbar.pickTool"), choices, (tool) => {
     void chooseTypeAndInsert(plugin, tool, catalog, preferredType);
   }).open();
+}
+
+/** Aviso accionable cuando el catálogo no carga por la clave (P180). */
+function showKeyFailure(plugin: VaultEnginePlugin, detail: string): void {
+  const notice = new Notice(t("error.invalidKey", { detail }), 15000);
+  const open = notice.messageEl.createEl("button", { text: t("docbar.openConnection") });
+  open.onclick = () => {
+    notice.hide();
+    plugin.openSettingsSection("connection");
+  };
+  const empty = notice.messageEl.createEl("button", { text: t("docbar.insertEmptyBlock") });
+  empty.onclick = () => {
+    notice.hide();
+    insertEmptyComposioBlock(plugin.app);
+  };
 }
 
 async function chooseTypeAndInsert(

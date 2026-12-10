@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.59
+
+- **Clave inválida al insertar un marco (P180).** El aviso explica el problema y ofrece abrir Ajustes → Conexión o insertar un bloque vacío para seguir editando sin catálogo.
+
 ## 0.8.58
 
 - **Reinicializar el Project Vault ya no trunca el informe (P178).** El informe se muestra con saltos de línea y desplazamiento; si no cambió nada, el aviso dice que ya era un Project Vault y que no se tocó nada.

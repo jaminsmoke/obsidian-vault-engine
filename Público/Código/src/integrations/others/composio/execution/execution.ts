@@ -20,16 +20,22 @@ export function isExecutionFailed(result: ComposioExecutionResult): boolean {
   );
 }
 
-/** Traduce los fallos conocidos de Composio y conserva el texto original. */
-function localizedFailure(message: string): string {
+/** True si el fallo apunta a una clave de Composio inválida o rotada. */
+export function isInvalidKeyError(message: string): boolean {
   const lower = message.toLowerCase();
-  if (
+  return (
     lower.includes("invalid api key") ||
     lower.includes("api key is invalid") ||
     lower.includes("invalid or was rotated")
-  ) {
+  );
+}
+
+/** Traduce los fallos conocidos de Composio y conserva el texto original. */
+function localizedFailure(message: string): string {
+  if (isInvalidKeyError(message)) {
     return t("error.invalidKey", { detail: message });
   }
+  const lower = message.toLowerCase();
   if (
     lower.includes("no connected account") ||
     lower.includes("connected account not found") ||
