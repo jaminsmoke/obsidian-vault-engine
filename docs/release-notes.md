@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.7.42
+
+- **Nodo base Unreal (P119 + P120).** Documentada y aplicada la meta del nodo: cabecera con banda, título y subtítulo `Familia · Contexto`; cuerpo = filas de pines (exec en chevron →, datos en círculo); relleno si hay cable y hueco si no; estado solo en el borde. Sin Ejecutar, Inspeccionar ni `nodeSummary` en el cuerpo del nodo del grafo. Regenerado el motor WASM.
+
 ## 0.7.16
 
 - **Familias de nodos (P115).** Cinco familias: Evento, Llamada, Control, Variable y Salida. `tool`, `call`, `dataview` y `templater` comparten la familia Llamada y se eligen como destino en la paleta y en el inspector. Cambiar de destino reescribe el tipo de esa tarjeta y conserva su id, etiqueta y posición. Los tipos guardados y los workflows existentes no cambian.

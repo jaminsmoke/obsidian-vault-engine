@@ -1,5 +1,5 @@
 import { t } from "../../../../core/i18n";
-import { describeEvent, eventSettingsSummary } from "../nodes/event-presentation";
+import { describeEvent } from "../nodes/event-presentation";
 import type { EventNode } from "../nodes/types";
 
 function customTitle(node: EventNode): string | undefined {
@@ -11,7 +11,8 @@ export function eventHeader(node: EventNode) {
   const title = customTitle(node) ?? subtype;
   const annotation = [`${t("wf.family.event")} · ${subtype}`, legacy, node.name !== title ? node.name : undefined]
     .filter((part) => part && part !== title).join(" · ");
-  return { title, detail: eventSettingsSummary(node), annotation, appearance: icon };
+  // detail/nodeSummary fuera del nodo; subtítulo en annotation dentro de la banda.
+  return { title, detail: "", annotation, appearance: icon };
 }
 
 export function eventRunOptions(events: EventNode[]): Array<[string, string]> {

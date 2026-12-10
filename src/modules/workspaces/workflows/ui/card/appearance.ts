@@ -19,26 +19,63 @@ export function renderNodeHeading(root: HTMLElement, node: WorkflowNode): void {
   setIcon(icon, presentation?.icon ?? definition.icon);
   const trigger = presentation?.subtype;
   const heading = node.label ?? event?.name ?? trigger ?? definition.title;
-  band.createEl("h3", { cls: "composio-workflow-node-title", text: heading });
   const destination = isCallNode(node) ? callDestinations[node.type].short : undefined;
   const context = trigger ?? destination ?? definition.title;
   const subtitle = `${nodeFamilies[definition.family].label} · ${context}`;
-  const detail = presentation?.legacy ?? event?.name;
-  const note = [subtitle, detail && detail !== heading ? detail : undefined].filter(Boolean).join(" · ");
-  if (note) header.createDiv({ cls: "composio-workflow-node-subtitle", text: note });
+  const titles = band.createDiv({ cls: "composio-workflow-node-titles" });
+  titles.createEl("h3", { cls: "composio-workflow-node-title", text: heading });
+  titles.createDiv({ cls: "composio-workflow-node-subtitle", text: subtitle });
+}
+
+type PortKind = "exec" | "list" | "value";
+
+function appendPin(
+  row: HTMLElement,
+  side: "in" | "out",
+  label: string,
+  kind: PortKind,
+  extraClass?: string,
+): void {
+  const pin = row.createSpan({
+    cls: [
+      "composio-workflow-pin",
+      `is-${side}`,
+      `is-${kind}`,
+      extraClass,
+    ].filter(Boolean).join(" "),
+    attr: { "aria-label": label },
+  });
+  pin.createSpan({ cls: "composio-workflow-pin-glyph", attr: { "aria-hidden": "true" } });
+  pin.createSpan({ cls: "composio-workflow-pin-label", text: label });
 }
 
 export function renderNodePorts(root: HTMLElement, node: WorkflowNode): void {
-  const ports = root.createDiv({ cls: "composio-workflow-ports", attr: { role: "group", "aria-label": t("wf.portsLabel") } });
-  if (node.type !== "event") ports.createSpan({ cls: "composio-workflow-port", text: t("wf.portIn") });
+  const ports = root.createDiv({
+    cls: "composio-workflow-ports",
+    attr: { role: "group", "aria-label": t("wf.portsLabel") },
+  });
+
+  const flow = ports.createDiv({ cls: "composio-workflow-pin-row" });
+  if (node.type !== "event") appendPin(flow, "in", t("wf.portIn"), "exec");
   if (node.type === "if") {
-    ports.createSpan({ cls: "composio-workflow-port is-yes", text: t("block.yes"), attr: { "aria-label": t("wf.portYesLabel") } });
-    ports.createSpan({ cls: "composio-workflow-port is-no", text: t("block.no"), attr: { "aria-label": t("wf.portNoLabel") } });
+    appendPin(flow, "out", t("block.yes"), "exec", "is-yes");
+    const noRow = ports.createDiv({ cls: "composio-workflow-pin-row" });
+    appendPin(noRow, "out", t("block.no"), "exec", "is-no");
+    if (node.op !== "exists") {
+      const valueRow = ports.createDiv({ cls: "composio-workflow-pin-row" });
+      appendPin(valueRow, "in", t("wf.editor.value"), "value");
+    }
   } else if (node.type !== "print") {
-    ports.createSpan({ cls: "composio-workflow-port", text: t("wf.portOut") });
+    appendPin(flow, "out", t("wf.portOut"), "exec");
+  }
+
+  if (node.type === "event" && node.inputs) {
+    for (const [key, input] of Object.entries(node.inputs)) {
+      if (input.type !== "number") continue;
+      const row = ports.createDiv({ cls: "composio-workflow-pin-row" });
+      appendPin(row, "out", key, "value");
+    }
   }
 }
 
 export const nodeDetail = nodeSummary;
-
-

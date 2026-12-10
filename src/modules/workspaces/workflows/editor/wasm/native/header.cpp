@@ -12,14 +12,12 @@ struct HeaderStyle {
 
 namespace {
 constexpr unsigned kEventAccent = 0xc03a47;
-constexpr float kHeaderHeight = 62.0f;
-constexpr float kBandHeight = 28.0f;
+constexpr float kBandHeight = 48.0f;
 constexpr float kTitleSize = 14.0f;
-constexpr float kTitleTop = (kBandHeight - kTitleSize) * 0.5f;
-constexpr float kDetailSize = 13.0f;
-constexpr float kLineGap = 3.0f;
-constexpr float kDetailTop = kBandHeight + 6.0f;
-constexpr float kAnnotationTop = kDetailTop + kDetailSize + kLineGap;
+constexpr float kSubtitleSize = 11.0f;
+constexpr float kTitleTop = 8.0f;
+constexpr float kSubtitleTop = 28.0f;
+constexpr float kHeaderHeight = kBandHeight;
 
 struct HeaderLine {
     const std::string& value;
@@ -139,11 +137,11 @@ void drawHeader(const Node& node, float contentWidth) {
     const float textWidth = contentWidth - 28.0f;
     const ImVec2 mouse = ImGui::GetMousePos();
     const bool hoverText = ImGui::IsItemHovered() && mouse.x >= textX;
-    const ImU32 secondary = ImColor(ImLerp(gTheme.text, gTheme.muted, 0.38f));
+    // Subtitle lives in the band under the title (annotation). detail/nodeSummary stays off the node.
+    const ImU32 subtitle = IM_COL32(240, 240, 240, 200);
     const HeaderLine lines[] = {
         {node.title, kTitleTop, kTitleSize, ImColor(gTheme.text)},
-        {node.detail, kDetailTop, kDetailSize, secondary},
-        {node.annotation, kAnnotationTop, kDetailSize, secondary},
+        {node.annotation, kSubtitleTop, kSubtitleSize, subtitle},
     };
     for (const HeaderLine& line : lines) {
         if (line.value.empty()) continue;

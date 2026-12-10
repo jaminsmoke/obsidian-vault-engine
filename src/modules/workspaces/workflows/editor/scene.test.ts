@@ -43,7 +43,7 @@ test("la línea de lista conserva la conexión de ejecución que la origina", ()
   expect(sends.some((args) => args[0] === "node_state" && args[2] === 0 && args[3] === "")).toBe(true);
 });
 
-test("la cabecera conserva el tipo y el resumen cuando el nodo tiene título propio", () => {
+test("la cabecera muestra título y subtítulo Familia · Contexto sin nodeSummary", () => {
   const draft = inspect({ nodes: [
     card("e", { type: "event", event: "manual", id: "inicio" }),
     card("p", { type: "event", event: "page-open", id: "pagina", label: "Actualizar" }),
@@ -58,11 +58,11 @@ test("la cabecera conserva el tipo y el resumen cuando el nodo tiene título pro
     ["node", expect.any(Number), "Actualizar", "", `${t("wf.family.event")} · ${t("wf.event.pageOpen")}`, "file-clock", 0, 0],
     ["node", expect.any(Number), "Actualizar", "", `${t("wf.family.event")} · ${t("wf.event.custom")} · repos.refresh`, "radio", 0, 0],
     ["node", expect.any(Number), "Actualizar", "", `${t("wf.family.event")} · ${t("wf.event.manual")} · ${t("wf.event.legacy")}`, "zap", 0, 0],
-    ["node", expect.any(Number), "Repositorios", "EXAMPLE_LIST", `${t("wf.family.call")} · ${t("wf.destination.tool.short")}`, "tool", 0, 0],
+    ["node", expect.any(Number), "Repositorios", "", `${t("wf.family.call")} · ${t("wf.destination.tool.short")}`, "tool", 0, 0],
   ]);
 });
 
-test("cada asignación muestra el tipo declarado por su propio evento y oculta el valor literal", () => {
+test("las asignaciones ya no llevan nodeSummary en la cabecera del grafo", () => {
   const draft = inspect({ nodes: [
     card("e1", {
       type: "event", event: "manual", id: "numerico", value: "valor inicial",
@@ -80,12 +80,16 @@ test("cada asignación muestra el tipo declarado por su propio evento y oculta e
   ] }, parse);
   const { sends } = withLocale("es", () => surface(draft));
   const headers = sends.filter(([command]) => command === "node");
-  expect(headers.filter((header) => header[5] === "set").map((header) => header[3]))
-    .toEqual(["limite · Número", "limite · Texto", "limite"]);
-  expect(headers[0]?.[3]).toBe("Entradas · dias");
+  expect(headers.filter((header) => header[5] === "set").map((header) => header.slice(2, 5)))
+    .toEqual([
+      ["Asignar variable", "", "Variable · Asignar variable"],
+      ["Asignar variable", "", "Variable · Asignar variable"],
+      ["Asignar variable", "", "Variable · Asignar variable"],
+    ]);
+  expect(headers[0]?.slice(2, 5)).toEqual([t("wf.event.manual"), "", "Evento · Manual"]);
 });
 
-test("la cabecera de una acción usa el catálogo y conserva la indicación de paginación", () => {
+test("la cabecera de una herramienta solo lleva Familia · Destino", () => {
   const draft = inspect({ nodes: [card("t", {
     type: "tool", id: "consulta", label: "Repositorios", tool: "GITHUB_LIST_REPOS",
     account: "cuenta-local", paginate: { path: "rows", pageSize: 10, maxPages: 2 },
@@ -94,10 +98,10 @@ test("la cabecera de una acción usa el catálogo y conserva la indicación de p
     slug, name: "List repositories", description: "", toolkit: { slug: "github", name: "GitHub" },
   })));
   expect(sends.find(([command]) => command === "node")?.slice(2, 6))
-    .toEqual(["Repositorios", "GitHub · List repositories", "Llamada · Herramienta · Paginada", "tool"]);
+    .toEqual(["Repositorios", "", "Llamada · Herramienta", "tool"]);
 });
 
-test("una llamada deja visible la salida aunque el destino tenga un identificador largo", () => {
+test("una llamada muestra solo Familia · Workflow en la cabecera", () => {
   const draft = inspect({ nodes: [
     card("a", {
       type: "call", id: "una", workflow: "github.repositorios-sin-actividad", output: "repositorios", label: "Consultar",
@@ -106,8 +110,8 @@ test("una llamada deja visible la salida aunque el destino tenga un identificado
   ], edges: [] }, parse);
   const { sends } = withLocale("es", () => surface(draft));
   expect(sends.filter(([command]) => command === "node").map((header) => header.slice(2, 5))).toEqual([
-    ["Consultar", "github.repositorios-sin-actividad", "Llamada · Workflow · Salida repositorios"],
-    ["Llamar workflow", "github.repositorios-sin-actividad", "Llamada · Workflow · Todas las salidas"],
+    ["Consultar", "", "Llamada · Workflow"],
+    ["Llamar workflow", "", "Llamada · Workflow"],
   ]);
 });
 

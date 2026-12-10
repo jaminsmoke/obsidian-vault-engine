@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <cmath>
 #include <emscripten.h>
+#include <unordered_set>
 
 namespace ed = ax::NodeEditor;
 
@@ -21,7 +22,7 @@ ImVec4 pinColor(int kind) {
         case 2: color = ImVec4(0.93f, 0.69f, 0.42f, 1); break;
         case 3: color = ImVec4(0.75f, 0.62f, 0.94f, 1); break;
         case 4: color = ImVec4(0.55f, 0.81f, 0.62f, 1); break;
-        default: color = ImVec4(0.84f, 0.82f, 0.90f, 1); break;
+        default: color = ImVec4(0.95f, 0.95f, 0.95f, 1); break;
     }
     if (gTheme.light) {
         color.x *= 0.68f;
@@ -57,7 +58,28 @@ std::string shorten(const std::string& text, size_t maxChars) {
     return text;
 }
 
-void drawPin(const Pin& pin, ImVec2 center) {
+void drawExecPin(ImDrawList* ink, ImVec2 center, ImU32 color, bool connected) {
+    // Chevron pointing right (flow direction) for both input and output.
+    const ImVec2 points[] = {
+        ImVec2(center.x - 6.0f, center.y - 5.0f),
+        ImVec2(center.x + 1.0f, center.y - 5.0f),
+        ImVec2(center.x + 7.0f, center.y),
+        ImVec2(center.x + 1.0f, center.y + 5.0f),
+        ImVec2(center.x - 6.0f, center.y + 5.0f),
+    };
+    if (connected) {
+        ink->AddConvexPolyFilled(points, 5, color);
+    } else {
+        ink->AddPolyline(points, 5, color, ImDrawFlags_Closed, 1.8f);
+    }
+}
+
+void drawDataPin(ImDrawList* ink, ImVec2 center, ImU32 color, bool connected) {
+    if (connected) ink->AddCircleFilled(center, 5.0f, color, 16);
+    else ink->AddCircle(center, 5.0f, color, 16, 1.8f);
+}
+
+void drawPin(const Pin& pin, ImVec2 center, bool connected) {
     const auto kind = pin.input ? ed::PinKind::Input : ed::PinKind::Output;
     ed::BeginPin(pin.id, kind);
     ed::PinRect(ImVec2(center.x - 7, center.y - 7), ImVec2(center.x + 7, center.y + 7));
@@ -65,15 +87,8 @@ void drawPin(const Pin& pin, ImVec2 center) {
     const ImVec4 color = pinColor(pin.kind);
     const ImU32 inkColor = ImColor(color.x, color.y, color.z, 1.0f);
     auto* ink = ImGui::GetWindowDrawList();
-    if (pin.kind == 0) {
-        ink->AddTriangleFilled(ImVec2(center.x - 4, center.y - 5),
-            ImVec2(center.x - 4, center.y + 5), ImVec2(center.x + 5, center.y), inkColor);
-    } else if (pin.kind == 1) {
-        ink->AddRectFilled(ImVec2(center.x - 4, center.y - 4),
-            ImVec2(center.x + 4, center.y + 4), inkColor, 2.0f);
-    } else {
-        ink->AddCircle(center, 4, inkColor, 0, 2.0f);
-    }
+    if (pin.kind == 0) drawExecPin(ink, center, inkColor, connected);
+    else drawDataPin(ink, center, inkColor, connected);
     const std::string label = shorten(pin.label, 14);
     const float labelWidth = ImGui::CalcTextSize(label.c_str()).x;
     ink->AddText(ImVec2(pin.input ? center.x + 11 : center.x - 11 - labelWidth,
@@ -82,7 +97,7 @@ void drawPin(const Pin& pin, ImVec2 center) {
     ed::EndPin();
 }
 
-void drawNode(const Node& node) {
+void drawNode(const Node& node, const std::unordered_set<int>& connectedPins) {
     const ImVec4 border = stateColor(node.state);
     ed::PushStyleColor(ed::StyleColor_NodeBorder, border);
     ed::BeginNode(node.id);
@@ -90,25 +105,15 @@ void drawNode(const Node& node) {
 
     drawHeader(node, kNodeWidth);
 
-    if (!node.status.empty()) {
-        const std::string status = shorten(node.status, 26);
-        ImVec4 color = node.state == 0 ? gTheme.muted : stateColor(node.state);
-        if (node.state != 0 && gTheme.light) {
-            color.x *= 0.56f;
-            color.y *= 0.56f;
-            color.z *= 0.56f;
-        }
-        ImGui::TextColored(color, "%s", status.c_str());
-        if (ImGui::IsItemHovered() && status != node.status) ImGui::SetTooltip("%s", node.status.c_str());
-    }
-
+    // Execution state is only the border color; no status row in the body.
     const ImVec2 corner = ImGui::GetCursorScreenPos();
     int rows = 1;
     for (const Pin& pin : node.pins) rows = std::max(rows, pin.row + 1);
     ImGui::Dummy(ImVec2(kNodeWidth, 6.0f + kRowHeight * rows));
     for (const Pin& pin : node.pins) {
+        const bool connected = connectedPins.count(pin.id) > 0;
         drawPin(pin, ImVec2(corner.x + (pin.input ? 4 : kNodeWidth - 4),
-            corner.y + 6.0f + kRowHeight * pin.row + kRowHeight * 0.5f));
+            corner.y + 6.0f + kRowHeight * pin.row + kRowHeight * 0.5f), connected);
     }
 
     ImGui::EndGroup();
@@ -118,10 +123,23 @@ void drawNode(const Node& node) {
 } // namespace
 
 void drawGraph(const std::vector<Node>& nodes, const std::vector<Link>& links, bool fit) {
-    for (const Node& node : nodes) drawNode(node);
+    std::unordered_set<int> connectedPins;
+    connectedPins.reserve(links.size() * 2);
     for (const Link& link : links) {
-        const ImVec4 color = link.active ? ImVec4(1.0f, 0.76f, 0.43f, 1) : pinColor(link.kind);
-        const float width = link.active ? 3.8f + 0.7f * std::sin(ImGui::GetTime() * 14) : 1.8f;
+        connectedPins.insert(link.source);
+        connectedPins.insert(link.target);
+    }
+    for (const Node& node : nodes) drawNode(node, connectedPins);
+    for (const Link& link : links) {
+        const bool flow = link.kind == 0;
+        ImVec4 color = link.active ? ImVec4(1.0f, 0.76f, 0.43f, 1)
+            : (flow ? ImVec4(0.95f, 0.95f, 0.95f, 1) : pinColor(link.kind));
+        if (!link.active && flow && gTheme.light) {
+            color = ImVec4(0.35f, 0.35f, 0.38f, 1);
+        }
+        const float width = link.active
+            ? 3.8f + 0.7f * std::sin(ImGui::GetTime() * 14)
+            : (flow ? 2.8f : 1.5f);
         ed::Link(link.id, link.source, link.target, color, width);
     }
     if (ed::BeginCreate()) {

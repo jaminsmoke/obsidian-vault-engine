@@ -14,7 +14,7 @@ tags:
 > [!note] Esquema
 > Las imágenes de esta nota son esquemas con los textos, iconos y colores reales del nodo, como las de [[Familias de nodos]] y [[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Workflows|Workflows]]. No son capturas de Obsidian; las capturas reales quedan para [[Documentación/Desarrollo/Backlog/Fichas/Documentar la arquitectura de workspaces y workflows|P119]].
 >
-> **Estado documental:** meta de cabecera + cuerpo/pines **cerrada**. El siguiente paso es **aplicar en código** (HTML y editor) sustituyendo el render actual.
+> **Estado:** meta de cabecera + cuerpo/pines **aplicada** en código (P120). HTML y editor WASM siguen esta nota.
 
 ## Esquema completo
 
@@ -59,8 +59,8 @@ Cuatro nodos sobre la rejilla con la misma cabecera y pines coherentes con los c
 
 ## Cuerpo
 
-> [!success] Aplicar
-> Esta sección está **cerrada en docs**. El próximo cambio de código debe sustituir el cuerpo actual (detalle, estado, botones) por filas de pines según el catálogo.
+> [!success] Aplicado
+> Cabecera + cuerpo = filas de pines según el catálogo. Ver [[Aplicar la meta Unreal del nodo base en el grafo|P120]].
 
 ### Referencia Unreal
 
@@ -122,14 +122,12 @@ Cabecera (título + subtítulo) + cuerpo = **filas de pines** con etiqueta aline
 
 Por defecto flujo `Entrada` → `Salida`. Solo `event` sin entrada de flujo; solo `print` sin salida de flujo. El `if` bifurca en `Sí` / `No`; `Lista` y `Valor` son datos, no ejecución. El estado de ejecución se lee en el **borde** del nodo, no como fila del cuerpo.
 
-### Checklist código (siguiente paso)
+### Checklist código
 
-Al aplicar, tocar en este orden:
-
-1. **Editor** (`graph.cpp` / `header.cpp` / `scene.ts`): cabecera con subtítulo; pines chevron + círculos; relleno según wires; quitar detalle/estado del cuerpo.
-2. **Cables** del editor: flujo grueso claro; datos finos con color del `kind`.
-3. **Tarjeta HTML** (`appearance.ts` / `card.ts`): misma composición visual (banda + filas de pines); sin Ejecutar/Inspeccionar en el nodo.
-4. Rebuild WASM + smoke sobre un `Flujo.workflow` real.
+- [x] Editor: cabecera con subtítulo; pines chevron + círculos; relleno según wires; sin detalle/estado en el cuerpo.
+- [x] Cables: flujo grueso claro; datos finos con color del `kind`.
+- [x] Tarjeta HTML: banda + filas de pines; sin Ejecutar/Inspeccionar en el nodo del grafo.
+- [x] Rebuild WASM.
 
 Los paneles `view` / workpages se anotan aparte; no se confunden con el cuerpo del nodo del grafo.
 

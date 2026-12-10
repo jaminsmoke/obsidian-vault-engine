@@ -1,11 +1,10 @@
 import type { ComposioTool } from "../../../../core/composio/client";
+import { t } from "../../../../core/i18n";
 import type { WorkflowEdge, WorkflowPort } from "../document/graph";
 import { callDestinations, isCallNode } from "../nodes/call-presentation";
 import { inputName } from "../nodes/inputs";
 import { nodeFamilies, nodeLibrary } from "../nodes/library";
-import { nodeSummary } from "../nodes/summary";
 import type { EventNode, WorkflowNode } from "../nodes/types";
-import { t } from "../../../../core/i18n";
 
 import type { Draft, Point } from "./document";
 import { eventHeader } from "./events";
@@ -21,23 +20,15 @@ type Selection = { node: string } | { wire: Wire };
 export function flowKey(edge: WorkflowEdge) { return edge.from + ":" + edge.port + ":" + edge.to; }
 const pinKey = (pin: Pin) => pin.node + ":" + pin.key;
 
-function nodeHeader(node: WorkflowNode, event?: EventNode, tool?: ComposioTool) {
+function nodeHeader(node: WorkflowNode) {
   if (node.type === "event") return eventHeader(node);
   const definition = nodeLibrary[node.type];
   const { title } = definition;
   const label = node.label?.replace(/\s+/g, " ").trim();
-  const variableType = node.type === "set" ? event?.vars?.[node.name]?.type : undefined;
-  const detail = nodeSummary(node, { tool, variableType });
-  const callOutput = node.type === "call"
-    ? (node.output ? t("wf.returnDetail", { name: node.output }) : t("wf.summary.allOutputs"))
-    : undefined;
   const destination = isCallNode(node) ? callDestinations[node.type].short : title;
-  const annotation = [
-    `${nodeFamilies[definition.family].label} · ${destination}`,
-    callOutput,
-    node.type === "tool" && node.paginate && t("wf.summary.paginated"),
-  ].filter(Boolean).join(" · ");
-  return { title: label || title, detail, annotation, appearance: node.type };
+  // Cabecera = título + subtítulo Familia · Contexto. nodeSummary queda fuera del nodo.
+  const annotation = `${nodeFamilies[definition.family].label} · ${destination}`;
+  return { title: label || title, detail: "", annotation, appearance: node.type };
 }
 
 function describe(draft: Draft) {
@@ -106,7 +97,7 @@ function describe(draft: Draft) {
   return { pins, wires, sourceEvent };
 }
 
-export function createScene(renderer: Renderer, findTool?: (slug: string) => ComposioTool | undefined) {
+export function createScene(renderer: Renderer, _findTool?: (slug: string) => ComposioTool | undefined) {
   const keys = new Map<string, number>();
   let next = 1;
   let nodes = new Map<number, string>();
@@ -136,11 +127,8 @@ export function createScene(renderer: Renderer, findTool?: (slug: string) => Com
       renderer.send("clear_graph");
       for (const [key, card] of draft.cards) {
         const { node } = card;
-        const event = node.type === "set" ? current.sourceEvent(key) : undefined;
-        const tool = node.type === "tool" ? findTool?.(node.tool) : undefined;
-        const { title, detail, annotation, appearance } = nodeHeader(node, event, tool);
-        const line = detail?.replace(/\s+/g, " ").replace(/ → /g, " > ").trim() ?? "";
-        renderer.send("node", nodeId(key), title, line, annotation, appearance, card.position.x, card.position.y);
+        const { title, detail, annotation, appearance } = nodeHeader(node);
+        renderer.send("node", nodeId(key), title, detail, annotation, appearance, card.position.x, card.position.y);
       }
       for (const [key, pin] of pins) {
         renderer.send("pin", nodeId(pin.node), key, pin.kind, Number(pin.direction === "input"), pin.row, pin.label);

@@ -28,11 +28,9 @@
   gap: var(--size-4-3);
 }
 
-/* Banda de cabecera estilo Unreal: color de familia a todo el ancho,
-   icono y titulo en una sola linea. El subtitulo va debajo, atenuado. */
+/* Banda Unreal: icono + título + subtítulo Familia · Contexto dentro de la banda. */
 .composio-workflow-node-heading {
   display: grid;
-  gap: var(--size-4-1);
   min-width: 0;
 }
 
@@ -40,10 +38,14 @@
   display: flex;
   align-items: center;
   gap: var(--size-4-2);
-  min-height: 28px;
-  padding: 4px 8px;
-  border-radius: var(--radius-s);
-  background-color: color-mix(in srgb, var(--workflow-color) 58%, #000 42%);
+  min-height: 48px;
+  padding: 6px 8px;
+  border-radius: var(--radius-s) var(--radius-s) 0 0;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--workflow-color) 72%, #000 28%),
+    color-mix(in srgb, var(--workflow-color) 48%, #000 52%)
+  );
 }
 
 .composio-workflow-node-band .composio-workflow-icon {
@@ -60,6 +62,12 @@
   height: 18px;
 }
 
+.composio-workflow-node-titles {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
 .composio-workflow-node-title {
   min-width: 0;
   overflow: hidden;
@@ -70,11 +78,25 @@
   white-space: nowrap;
 }
 
-.composio-workflow-node-subtitle {
-  color: var(--text-muted);
-  font-size: var(--font-ui-small);
-  font-style: italic;
-  overflow-wrap: anywhere;
+.composio-workflow-node-band .composio-workflow-node-subtitle {
+  color: color-mix(in srgb, #fff 78%, transparent);
+  font-size: var(--font-ui-smaller);
+  font-style: normal;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.composio-workflow-card[data-state="running"] {
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, #f5b856 80%, transparent);
+}
+
+.composio-workflow-card[data-state="done"] {
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, #5cc78a 80%, transparent);
+}
+
+.composio-workflow-card[data-state="error"] {
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, #e85c6d 80%, transparent);
 }
 
 .composio-workflow-icon {
@@ -90,21 +112,68 @@
 }
 
 .composio-workflow-ports {
+  display: grid;
+  gap: 2px;
+  padding: 6px 4px 8px;
+}
+
+.composio-workflow-pin-row {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--size-4-1);
+  justify-content: space-between;
+  gap: 4px;
+  min-height: 22px;
+  align-items: center;
 }
 
-.composio-workflow-port {
-  padding: 1px var(--size-4-2);
-  border: 1px solid var(--background-modifier-border);
-  border-radius: var(--radius-m);
-  font-size: var(--font-ui-smaller);
+.composio-workflow-pin {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
   color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
 }
 
-.composio-workflow-port.is-yes { border-color: var(--color-green); }
-.composio-workflow-port.is-no { border-color: var(--color-red); }
+.composio-workflow-pin.is-out {
+  margin-inline-start: auto;
+  flex-direction: row-reverse;
+}
+
+.composio-workflow-pin-glyph {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+}
+
+.composio-workflow-pin.is-exec .composio-workflow-pin-glyph {
+  width: 12px;
+  height: 10px;
+  background: transparent;
+  border: 1.5px solid #e8e8e8;
+  clip-path: polygon(0 0, 55% 0, 100% 50%, 55% 100%, 0 100%);
+}
+
+.composio-workflow-pin.is-list .composio-workflow-pin-glyph,
+.composio-workflow-pin.is-value .composio-workflow-pin-glyph {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid #66bfd0;
+  background: transparent;
+}
+
+.composio-workflow-pin.is-value .composio-workflow-pin-glyph {
+  border-color: #eda870;
+}
+
+.composio-workflow-pin.is-yes { color: var(--color-green); }
+.composio-workflow-pin.is-no { color: var(--color-red); }
+
+.composio-workflow-pin-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 
 .composio-workflow-status,
 .composio-workflow-detail,

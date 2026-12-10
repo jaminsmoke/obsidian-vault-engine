@@ -6,7 +6,7 @@ import { isWorkflowSourcePath } from "../../document/format";
 import type { WorkflowTarget } from "../../registry/entries";
 import { nodeLibrary } from "../../nodes/library";
 import type { WorkflowNode } from "../../nodes/types";
-import { describeNodeState, nodeDetail, renderNodeHeading, renderNodePorts } from "./appearance";
+import { renderNodeHeading, renderNodePorts } from "./appearance";
 import { parseCard, type Panel } from "../inspector/config";
 import { WorkflowOutput } from "./output";
 import { WorkflowBaseEmbed } from "./base-embed";
@@ -151,11 +151,6 @@ export class WorkflowCard extends MarkdownRenderChild {
     if (panel) {
       if (config.workflow) root.dataset.workflow = config.workflow;
       root.createEl(this.panelHeading, { text: config.label ?? config.workflow ?? t("wf.card.workflow") });
-    } else {
-      renderNodeHeading(root, config);
-      renderNodePorts(root, config);
-    }
-    if (config.type === "event" || panel) {
       const error = this.panelError ?? (snapshot?.status === "error" ? snapshot.message : undefined);
       const running = snapshot?.status === "running";
       const button = root.createEl("button", {
@@ -163,27 +158,12 @@ export class WorkflowCard extends MarkdownRenderChild {
         cls: "mod-cta",
       });
       button.disabled = this.locating || running;
-      button.onclick = () => {
-        if (panel) {
-          void this.resolvePanel(config, true);
-          return;
-        }
-        const path = this.path();
-        if (path) void store.run(path, config.id, { view: this.nativeView() });
-        else message.setText(t("wf.card.openCanvas"));
-      };
-      if (!panel) {
-        const inspect = root.createEl("button", { text: t("wf.card.inspect") });
-        inspect.onclick = () => {
-          const path = this.path();
-          if (path) void this.plugin.inspectWorkflow(path, config.id);
-        };
-      }
-      const result = panel && config.output ? snapshot?.outputs.get(config.output) : undefined;
-      const node = panel && config.output ? snapshot?.nodes.get(config.output) : undefined;
+      button.onclick = () => void this.resolvePanel(config, true);
+      const result = config.output ? snapshot?.outputs.get(config.output) : undefined;
+      const node = config.output ? snapshot?.nodes.get(config.output) : undefined;
       const data = result?.data ?? (node?.status === "done" ? node.result?.data : undefined);
       const empty = Array.isArray(data) && data.length === 0;
-      const opening = panel ? workpageOpeningFor(this.containerEl, this.ctx.sourcePath) : undefined;
+      const opening = workpageOpeningFor(this.containerEl, this.ctx.sourcePath);
       const launchesOnOpen = this.panelTarget?.kind === "page-open" && opening
         && allowsPageOpen(opening, this.panelTarget.path, this.plugin.settings);
       const messageIsError = Boolean(error && !this.locating && !running);
@@ -197,30 +177,23 @@ export class WorkflowCard extends MarkdownRenderChild {
         attr: { role: "status" },
       });
       message.hidden = !running && !this.locating && snapshot?.status === "done" && empty;
-      if (panel && config.output) {
+      if (config.output) {
         if (result) this.output.renderValue(root, result.data);
         else this.output.render(root, node);
       }
-      if (panel) this.baseEmbed?.show(path, snapshot?.publishedAt);
+      this.baseEmbed?.show(path, snapshot?.publishedAt);
       return;
     }
-    const detail = nodeDetail(config);
-    if (detail) root.createDiv({ cls: "composio-workflow-detail", text: detail });
+
+    // Nodo del grafo: cabecera + filas de pines. Sin Ejecutar/Inspeccionar/detalle/estado en el cuerpo.
+    renderNodeHeading(root, config);
+    renderNodePorts(root, config);
     const state = snapshot?.nodes.get(config.id);
-    if (config.type === "print" && state?.status === "done") {
-      this.output.render(root, state);
-    } else {
-      root.createDiv({
-        cls: state?.status === "error" ? "composio-block-error" : "composio-workflow-status",
-        text: describeNodeState(config, state),
-        attr: { role: "status" },
-      });
-    }
-    const nodePath = this.path();
-    if (nodePath) {
-      const inspect = root.createEl("button", { text: t("wf.card.inspect") });
-      inspect.onclick = () => void this.plugin.inspectWorkflow(nodePath, config.id);
-    }
+    if (state?.status === "error") root.dataset.state = "error";
+    else if (state?.status === "running") root.dataset.state = "running";
+    else if (state?.status === "done") root.dataset.state = "done";
+    else delete root.dataset.state;
+    if (config.type === "print" && state?.status === "done") this.output.render(root, state);
   }
 
 }
