@@ -174,8 +174,7 @@ con identificador declarado bajo `Público/Lógica/` o `Privado/Lógica/`.
 ## Inspector y traza
 
 Al abrir un workflow, su **inspector** aparece en una pestaña del sidebar
-derecho, junto al panel de Composio, sin abrir ventana nueva ni quitarte el
-foco. El panel sigue tu selección en los dos sentidos: al elegir un nodo en
+derecho, sin abrir ventana nueva ni quitarte el foco. El panel sigue tu selección en los dos sentidos: al elegir un nodo en
 el lienzo cambia a ese nodo, y al pulsarlo en la lista se marca la tarjeta.
 Sin nodo elegido muestra la lista y el estado del workflow. Al pasar a una
 nota, la pestaña se pospone o se cierra; el ajuste **Abrir el inspector con

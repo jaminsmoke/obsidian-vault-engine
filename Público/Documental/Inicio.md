@@ -110,7 +110,7 @@ args:
 - Búsqueda y formulario generado desde el schema.
 - Nueve tipos de bloque para pintar datos de tools dentro de las notas.
 - Escritura protegida por permiso global y confirmación.
-- API key cifrada con `safeStorage` (DPAPI en Windows).
+- API key en el **SecretStorage** de Obsidian; si falta, se usa el cifrado legado de Electron (`safeStorage`).
 
 ## Paneles y workspaces
 

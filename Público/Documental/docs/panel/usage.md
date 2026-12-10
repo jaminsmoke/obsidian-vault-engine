@@ -1,18 +1,18 @@
 # 🖥️ Panel y uso
 
-El panel lateral es tu centro de control: desde aquí conectas apps, revisas
-cuentas y compruebas que todo está bien antes de ejecutar herramientas en
-tus notas. Los bloques que consultas en las notas se explican en
+El panel es tu centro de control: desde aquí conectas apps, revisas cuentas y
+compruebas que todo está bien antes de ejecutar herramientas en tus notas. Los bloques que consultas en las notas se explican en
 [Bloques](../blocks/blocks.md); conectar una app por primera vez está en
 [Primeros pasos](../getting-started/getting-started.md#4-conectar-tu-primera-app).
 
 ## Abrir el panel
 
-Puedes abrir el panel de tres formas equivalentes:
+El panel vive en **Ajustes → Vault Engine → Herramientas** y puedes abrirlo de
+tres formas equivalentes:
 
 - Con el **icono de puzzle** de la barra lateral.
-- Con el comando **Abrir panel de Composio**.
-- Desde el elemento **Composio** de la barra de estado.
+- Con el comando **Abrir ajustes de Vault Engine**.
+- Desde el elemento **Vault Engine** de la barra de estado.
 
 Si todavía no has guardado la clave del proyecto, el panel te muestra un
 aviso con un botón para ir a Ajustes; no verás la lista de conexiones hasta
@@ -21,8 +21,8 @@ completar ese paso.
 
 ## Conexiones (vista lateral)
 
-La vista derecha es **Conexiones**: la lista de apps de tu proyecto y de las
-cuentas vinculadas bajo el User ID activo.
+En **Conexiones** tienes la lista de apps de tu proyecto y de las cuentas
+vinculadas bajo el User ID activo.
 
 - **Todas / Conectadas.** Dos pestañas para ver todas las apps del proyecto
   o solo las que ya tienen cuenta bajo el User ID actual.

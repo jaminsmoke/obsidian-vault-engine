@@ -93,8 +93,8 @@ cuentas conectadas.
 
 ## 4. Conectar tu primera app
 
-Con la clave guardada, abre la vista derecha **Conexiones**
-(o usa el comando *Conectar una app con Composio*):
+Con la clave guardada, abre **Ajustes → Vault Engine → Herramientas** y
+entra en **Conexiones** (o usa el comando *Conectar una app con Composio*):
 
 1. Busca la app que quieres conectar (por ejemplo, GitHub). Puedes filtrar
    por las que ya están conectadas con la pestaña **Conectadas**.

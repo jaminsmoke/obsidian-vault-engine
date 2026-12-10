@@ -1,6 +1,6 @@
 # Vault Engine Tools
 
-Ejecuta las herramientas de tus apps conectadas a [Composio](https://composio.dev) sin salir de Obsidian: un panel lateral para buscar y ejecutar tools, y bloques dentro de las notas para mostrar datos, tablas, listas y formularios.
+Ejecuta las herramientas de tus apps conectadas a [Composio](https://composio.dev) sin salir de Obsidian: un panel de herramientas dentro de Ajustes para buscar y ejecutar tools, y bloques dentro de las notas para mostrar datos, tablas, listas y formularios.
 
 Español · [English](README.md)
 
@@ -8,7 +8,7 @@ La documentación de uso y seguridad vive en [`Público/Documental/docs/`](Públ
 
 ## Requisitos
 
-- Obsidian **1.15.1** o superior, en escritorio (usa APIs de Electron para cifrar la API key).
+- Obsidian **1.15.1** o superior, en escritorio (guarda la API key en el SecretStorage, con `safeStorage` de Electron como respaldo).
 - Una cuenta de [Composio](https://composio.dev) con al menos una app conectada y su **Project API key**.
 
 ## Instalación
@@ -89,7 +89,7 @@ Tipos disponibles: `value`, `fields`, `list`, `table`, `chart`, `timeline`, `for
 
 ## Uso
 
-- Abre el panel con el icono de puzzle, el comando **Abrir panel de Composio** o el elemento **Composio** de la barra de estado.
+- Abre el panel en **Ajustes → Vault Engine → Herramientas**, o con el icono de puzzle, el comando **Abrir ajustes de Vault Engine** o el elemento **Vault Engine** de la barra de estado.
 - Busca una herramienta, rellena los campos y pulsa **Ejecutar**.
 - **Usar nota actual** rellena los campos de contenido con la nota abierta.
 - **Insertar resultado** pega el JSON en la nota.
