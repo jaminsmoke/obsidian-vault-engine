@@ -3,7 +3,7 @@
   "name": "Vault Engine Tools",
   "version": "0.8.59",
   "minAppVersion": "1.15.1",
-  "description": "Turn your vault into a workflow engine: run Composio tools, blocks and automations from a side panel or embedded in your notes.",
+  "description": "Turn your vault into a workflow engine: run Composio tools from Settings, with blocks and automations embedded in your notes.",
   "author": "JaminSmoke",
   "authorUrl": "https://github.com/jaminsmoke",
   "fundingUrl": "https://github.com/sponsors/jaminsmoke",

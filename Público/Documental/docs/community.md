@@ -8,7 +8,7 @@ Datos para [community.obsidian.md](https://community.obsidian.md/). El alta se h
 | ID | `vault-engine` |
 | Autor | JaminSmoke |
 | Repositorio | https://github.com/jaminsmoke/obsidian-vault-engine |
-| Descripción (manifiesto) | Turn your vault into a workflow engine: run Composio tools, blocks and automations from a side panel or embedded in your notes. |
+| Descripción (manifiesto) | Turn your vault into a workflow engine: run Composio tools from Settings, with blocks and automations embedded in your notes. |
 | Versión mínima de Obsidian | 1.15.1 |
 | Licencia | MIT |
 | Plataforma | Solo escritorio |
@@ -25,11 +25,11 @@ Migración local: instala en `.obsidian/plugins/vault-engine/`; al primer arranq
 
 ## Texto de la ficha (español)
 
-> Ejecuta las herramientas de tus apps conectadas a Composio sin salir de Obsidian. Conecta cuentas desde el panel, consulta el catálogo en Ajustes e inserta bloques `composio` en tus notas (datos, tablas, listas, formularios). También puedes automatizar con workflows bajo Lógica. Requiere una cuenta de Composio y funciona solo en escritorio.
+> Ejecuta las herramientas de tus apps conectadas a Composio sin salir de Obsidian. Conecta cuentas y consulta el catálogo desde el panel en Ajustes e inserta bloques `composio` en tus notas (datos, tablas, listas, formularios). También puedes automatizar con workflows bajo Lógica. Requiere una cuenta de Composio y funciona solo en escritorio.
 
 ## Texto de la ficha (inglés)
 
-> Run your Composio tools without leaving Obsidian. Connect accounts from the side panel, browse the catalogue in Settings, and embed `composio` blocks in your notes (values, tables, lists, forms). You can also automate with workflows under Logic folders. Requires a Composio account; desktop only.
+> Run your Composio tools without leaving Obsidian. Connect accounts and browse the catalogue from the panel in Settings, and embed `composio` blocks in your notes (values, tables, lists, forms). You can also automate with workflows under Logic folders. Requires a Composio account; desktop only.
 
 ## Requisitos comprobados
 
