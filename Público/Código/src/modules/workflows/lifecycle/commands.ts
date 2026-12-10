@@ -5,6 +5,7 @@ import type VaultEnginePlugin from "../../../main";
 import type { VaultZone } from "../../vault-system";
 import { workflowTemplateChoices } from "../templates/catalog";
 import { WorkflowPicker } from "../ui/picker";
+import { validateWorkflowCreation } from "./validation";
 import {
   canUseLogicalWorkflows,
   createLogicalWorkflow,
@@ -25,8 +26,8 @@ class CreateWorkflowModal extends Modal {
   private titleValue = "";
   private folderValue = "";
   private zone: VaultZone = "public";
-  private template: WorkflowTemplateId = "blank";
   private busy = false;
+  private errorEl: HTMLElement | undefined;
 
   constructor(
     app: App,
@@ -77,6 +78,7 @@ class CreateWorkflowModal extends Modal {
         text.onChange((value) => { this.folderValue = value; });
       });
 
+    this.errorEl = contentEl.createEl("p", { cls: "mod-warning", attr: { role: "alert", "aria-live": "polite" } });
     new Setting(contentEl).addButton((button) => {
       button.setButtonText(t("ws.create")).setCta().onClick(() => void this.submit());
     });
@@ -85,7 +87,10 @@ class CreateWorkflowModal extends Modal {
   private async submit(): Promise<void> {
     if (this.busy) return;
     this.busy = true;
+    this.errorEl?.setText("");
+    const options = { title: this.titleValue, zone: this.zone, folder: this.folderValue };
     try {
+      await validateWorkflowCreation(options, (path) => this.app.vault.adapter.exists(path));
       await new Promise<void>((resolve, reject) => {
         new WorkflowPicker(
           this.app,
@@ -97,12 +102,7 @@ class CreateWorkflowModal extends Modal {
             icon: choice.icon,
           })),
           (template: WorkflowTemplateId) => {
-            void this.onCreate({
-              title: this.titleValue,
-              zone: this.zone,
-              folder: this.folderValue,
-              template,
-            }).then(() => {
+            void this.onCreate({ ...options, template }).then(() => {
               this.close();
               resolve();
             }).catch(reject);
@@ -114,7 +114,7 @@ class CreateWorkflowModal extends Modal {
         ).open();
       });
     } catch (error) {
-      noticeError(error);
+      this.errorEl?.setText(error instanceof Error ? error.message : String(error));
       this.busy = false;
     }
   }

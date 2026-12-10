@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.43
+
+- **Creación de workflows (P164).** El formulario muestra errores de nombre, carpeta o duplicados antes de elegir plantilla. Las rutas de workflows y work pages rechazan segmentos relativos y rutas absolutas.
+
 ## 0.8.42
 
 - **Organizar documentos del Project Vault (P162).** Vista previa de documentos visibles de la raíz, destino privado por defecto, selección y deshacer del último lote con comprobación de conflictos y cambios.

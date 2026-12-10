@@ -738,7 +738,8 @@ export const es: Record<MessageKey, string> = {
   "wfe.writeNeedsConfirm": "{tool} es de escritura y requiere confirmación en esta ejecución.",
   "wsn.familyInvalid": "El nombre de la family no es válido.",
   "wsn.nameNoId": "El nombre no deja un identificador válido.",
-  "wsn.workflowNameInvalid": "El nombre del workflow no es válido.",
+  "wsn.workflowNameInvalid": "El nombre del workflow no genera un nombre de archivo válido; incluye letras latinas o números.",
+  "wsn.folderInvalid": "La carpeta debe ser una ruta relativa válida dentro de Lógica, sin segmentos . ni .. ni caracteres reservados.",
   "wsn.workpageNameInvalid": "El nombre de la work page no es válido.",
 
   // workflows: more user-facing errors

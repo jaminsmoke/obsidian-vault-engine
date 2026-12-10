@@ -733,7 +733,8 @@ export const en = {
   "wfe.writeNeedsConfirm": "{tool} is a write tool and needs confirmation for this run.",
   "wsn.familyInvalid": "The family name is not valid.",
   "wsn.nameNoId": "The name does not leave a valid identifier.",
-  "wsn.workflowNameInvalid": "The workflow name is not valid.",
+  "wsn.workflowNameInvalid": "The workflow name does not produce a valid file name; include Latin letters or numbers.",
+  "wsn.folderInvalid": "The folder must be a valid relative path inside Logical, without . or .. segments or reserved characters.",
   "wsn.workpageNameInvalid": "The work page name is not valid.",
 
   // workflows: more user-facing errors
