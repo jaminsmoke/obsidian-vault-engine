@@ -74,7 +74,7 @@ args:
 ```
 ````
 
-Tipos disponibles: `value`, `fields`, `list`, `table`, `form`, `button` y `actions`. Todos comparten caché por `tool + args`, TTL, refresco al abrir o por intervalo, variables (`{{title}}`, `{{content}}`, `{{selection}}`…), confirmación antes de escribir y el permiso global de escritura.
+Tipos disponibles: `value`, `fields`, `list`, `table`, `chart`, `timeline`, `form`, `button` y `actions`, más la variante en línea `composio:`. Consulta [`docs/blocks.md`](docs/blocks.md) para campos, formatos, variables y caché. Todos comparten caché por `tool + args`, TTL, refresco al abrir o por intervalo, variables (`{{title}}`, `{{content}}`, `{{selection}}`…), confirmación antes de escribir y el permiso global de escritura.
 
 ## Configuración
 

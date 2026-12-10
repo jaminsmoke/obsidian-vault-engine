@@ -12,7 +12,7 @@ tags:
 ## Uso
 
 - [[Panel y uso]] — stub → [`docs/usage.md`](https://github.com/jaminsmoke/obsidian-composio-tools/blob/main/docs/usage.md).
-- [[Marcos]] — tipos de marco de documento (fence `composio`), variables y caché. Alias: [[Documentación/Desarrollo/Marcos/Marcos|Bloques]].
+- [[Marcos]] — stub → [`docs/blocks.md`](https://github.com/jaminsmoke/obsidian-composio-tools/blob/main/docs/blocks.md) (tipos de marco del fence `composio`, variables y caché). Alias: [[Documentación/Desarrollo/Marcos/Marcos|Bloques]].
 - [[Conexiones]] — apps conectadas y sus fichas de tools.
 - [[Documentación/Desarrollo/Conexiones/GitHub/Catálogo.base|Catálogo de tools de GitHub]] — cobertura por tool y familia.
 
