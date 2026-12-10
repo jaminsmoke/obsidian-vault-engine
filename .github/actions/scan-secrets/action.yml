@@ -7,11 +7,14 @@ runs:
       shell: bash
       run: |
         # Privado/*/vault.json son protocolos del Project Vault (sí se versionan).
-        local_files=$(git ls-files -- \
+        # -z evita el quoting C de rutas con acentos (Código, Lógica).
+        local_files=$(git ls-files -z -- \
           ':(glob).obsidian/plugins/*/data.json*' \
           ':(glob)Público/Lógica/Workspaces/**/_datos/**' \
           ':(glob)Privado/**' \
-          | grep -v -E '^Privado/[^/]+/vault\.json$' || true)
+          | tr '\0' '\n' \
+          | grep -v -E '^Privado/[^/]+/vault\.json$' \
+          || true)
         if [[ -n "$local_files" ]]; then
           echo '::error::Hay datos locales de Obsidian o resultados generados versionados.'
           printf '%s\n' "$local_files"
