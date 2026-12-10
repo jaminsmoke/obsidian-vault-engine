@@ -31,7 +31,7 @@ probando con lecturas; la escritura se activa cuando tú decidas.
 **Desde el catálogo de la comunidad** (la forma habitual):
 
 1. Ajustes → Plugins de la comunidad → Explorar.
-2. Busca «Composio Tools», instálalo y actívalo.
+2. Busca «Vault Engine», instálalo y actívalo.
 
 **A mano**, si lo descargas de las releases de GitHub:
 
@@ -39,7 +39,7 @@ probando con lecturas; la escritura se activa cuando tú decidas.
    [último release](https://github.com/jaminsmoke/obsidian-composio-tools/releases/latest).
 2. Cópialos en la carpeta de plugins de tu bóveda:
    `<tu bóveda>/.obsidian/plugins/composio-tools/`.
-3. Activa **Composio Tools** en Ajustes → Plugins de la comunidad.
+3. Activa **Vault Engine** en Ajustes → Plugins de la comunidad.
 
 ## 2. Guardar la clave del proyecto
 
@@ -49,7 +49,7 @@ insertar un bloque de ejemplo. Puedes saltarlo y volver cuando quieras,
 desde el comando *Abrir el asistente de configuración de Composio* o desde el
 botón en Ajustes.
 
-Para hacerlo a mano, en Ajustes → Composio Tools:
+Para hacerlo a mano, en Ajustes → Vault Engine:
 
 1. Pega la **Project API key** de tu proyecto.
 2. Opcional: limita el plugin a unas apps concretas escribiendo sus nombres

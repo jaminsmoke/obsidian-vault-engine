@@ -1,4 +1,4 @@
-# Composio Tools for Obsidian
+# Vault Engine for Obsidian
 
 Run the tools of your connected apps from [Composio](https://composio.dev) without leaving Obsidian: a side panel to browse and execute tools, and note blocks to render data, tables, lists and forms.
 
@@ -13,13 +13,13 @@ Detailed usage and security notes live in [`docs/`](docs/README.md). The develop
 
 ## Installation
 
-**From the community directory**: Settings → Community plugins → Browse → search for “Composio Tools”.
+**From the community directory**: Settings → Community plugins → Browse → search for “Vault Engine”.
 
 **Manual**:
 
 1. Download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/jaminsmoke/obsidian-composio-tools/releases/latest).
 2. Copy them to `<vault>/.obsidian/plugins/composio-tools/`.
-3. Enable **Composio Tools** in Settings → Community plugins.
+3. Enable **Vault Engine** in Settings → Community plugins.
 
 ## Screenshots
 
@@ -78,7 +78,7 @@ Available types: `value`, `fields`, `list`, `table`, `chart`, `timeline`, `form`
 
 ## Configuration
 
-1. Open **Settings → Composio Tools**.
+1. Open **Settings → Vault Engine**.
 2. Paste the **Project API key** of your Composio project.
    - Composio → Settings → Project Settings → API Keys.
 3. Choose a **User ID**. It is your identifier inside the project (for example `mi-usuario`), not a login.

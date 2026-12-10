@@ -4,7 +4,7 @@ Datos para [community.obsidian.md](https://community.obsidian.md/). El alta se h
 
 | Campo | Valor |
 | --- | --- |
-| Nombre | Composio Tools |
+| Nombre | Vault Engine |
 | ID | `composio-tools` |
 | Autor | JaminSmoke |
 | Repositorio | https://github.com/jaminsmoke/obsidian-composio-tools |

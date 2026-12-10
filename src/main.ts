@@ -1,4 +1,5 @@
 import {
+  addIcon,
   getLanguage,
   MarkdownView,
   Notice,
@@ -73,7 +74,7 @@ import { promptInsertFrame } from "./modules/documents/insertion/insert-frame-pi
 import { FRAME_COMMANDS } from "./modules/documents/insertion/frame-commands";
 import { removeEditingToolbarMenu, syncEditingToolbar } from "./integrations/editing-toolbar";
 import { promptCustomEvent } from "./modules/workspaces/workflows/ui/custom-event";
-import { ComposioView, VIEW_TYPE } from "./ui/view/tab";
+import { ComposioView, VAULT_ENGINE_ICON, VAULT_ENGINE_ICON_SVG, VIEW_TYPE } from "./ui/view/tab";
 import { ComposioSettingTab } from "./ui/settings/tab";
 
 export default class ComposioToolsPlugin extends Plugin {
@@ -166,7 +167,8 @@ export default class ComposioToolsPlugin extends Plugin {
     this.registerEditorExtension(createInlineEditorExtension(this));
     registerInlinePostProcessor(this);
 
-    this.addRibbonIcon("puzzle", "Composio Tools", () => {
+    addIcon(VAULT_ENGINE_ICON, VAULT_ENGINE_ICON_SVG);
+    this.addRibbonIcon(VAULT_ENGINE_ICON, "Vault Engine", () => {
       void this.activateView();
     });
 

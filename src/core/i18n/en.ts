@@ -61,9 +61,9 @@ export const en = {
   "block.empty": "No results.",
   "block.tableNeedColumns": "The `table` block needs `columns`.",
   "block.missingTool": "Missing `tool`.",
-  "block.writeDisabled": "Write actions are disabled in Settings → Composio Tools.",
+  "block.writeDisabled": "Write actions are disabled in Settings → Vault Engine.",
   "block.writeDisabledSome":
-    "Some write actions are disabled in Settings → Composio Tools.",
+    "Some write actions are disabled in Settings → Vault Engine.",
   "block.actionsNeedButtons": "The `actions` block needs a `buttons` list.",
   "block.formNeedFields": "The `form` block needs a `fields` list.",
   "block.submit": "Run",
@@ -395,7 +395,7 @@ export const en = {
   "settings.testing": "Checking connection…",
   "settings.testOk": "Connection OK · session created · {count} tools available.",
   "settings.projectKeyName": "Project API key",
-  "diag.header": "Composio Tools {version}",
+  "diag.header": "Vault Engine {version}",
   "diag.baseUrl": "Base URL: {url}",
   "diag.projectKey": "Project API key: {value}",
   "diag.userId": "User ID: {value}",
@@ -500,7 +500,7 @@ export const en = {
   "docbar.loadingTools": "Composio: loading tools…",
   "docbar.noTools": "Composio: no tools loaded.",
   "docbar.noFrameTypes": "Composio: this tool has no insertable frame types.",
-  "main.configureKey": "Composio Tools: set your Project API key in Settings.",
+  "main.configureKey": "Vault Engine: set your Project API key in Settings.",
   "main.inlineNoTool": "Missing tool= in the inline block.",
   "main.inlineSafe": "Safe mode · ",
   "main.inlineReadOnly": "Inline code only allows read tools.",
@@ -510,7 +510,7 @@ export const en = {
   "main.allowHost": "Allow {host}",
   "main.toolsAvailable": "Composio: {count} tools available.",
   "main.badConnectLink": "The connection link is not an https Composio address; it was not opened for safety.",
-  "main.openSettingsManually": "Open Settings → Community plugins → Composio Tools.",
+  "main.openSettingsManually": "Open Settings → Community plugins → Vault Engine.",
   "main.legacySaved": "Composio: SecretStorage is not available; the key was saved with legacy encryption.",
 
   // workflows ui

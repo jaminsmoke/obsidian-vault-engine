@@ -1,9 +1,9 @@
 {
   "id": "composio-tools",
-  "name": "Composio Tools",
+  "name": "Vault Engine",
   "version": "0.7.42",
   "minAppVersion": "1.15.1",
-  "description": "Run your Composio tools without leaving your notes, from a side panel or embedded blocks.",
+  "description": "Turn your vault into a workflow engine: run Composio tools, blocks and automations from a side panel or embedded in your notes.",
   "author": "JaminSmoke",
   "authorUrl": "https://github.com/jaminsmoke",
   "fundingUrl": "https://github.com/sponsors/jaminsmoke",

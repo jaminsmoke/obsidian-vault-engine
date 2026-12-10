@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for your interest in Composio Tools for Obsidian. This plugin is written in TypeScript and built with Bun and esbuild.
+Thanks for your interest in Vault Engine for Obsidian. This plugin is written in TypeScript and built with Bun and esbuild.
 
 ## Prerequisites
 

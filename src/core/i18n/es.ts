@@ -65,9 +65,9 @@ export const es: Record<MessageKey, string> = {
   "block.tableNeedColumns": "El bloque `table` necesita `columns`.",
   "block.missingTool": "Falta `tool`.",
   "block.writeDisabled":
-    "Acciones de escritura desactivadas en Ajustes → Composio Tools.",
+    "Acciones de escritura desactivadas en Ajustes → Vault Engine.",
   "block.writeDisabledSome":
-    "Algunas acciones de escritura están desactivadas en Ajustes → Composio Tools.",
+    "Algunas acciones de escritura están desactivadas en Ajustes → Vault Engine.",
   "block.actionsNeedButtons": "El bloque `actions` necesita una lista `buttons`.",
   "block.formNeedFields": "El bloque `form` necesita una lista `fields`.",
   "block.submit": "Ejecutar",
@@ -399,7 +399,7 @@ export const es: Record<MessageKey, string> = {
   "settings.testing": "Comprobando conexión…",
   "settings.testOk": "Conexión correcta · sesión creada · {count} herramientas disponibles.",
   "settings.projectKeyName": "Project API key",
-  "diag.header": "Composio Tools {version}",
+  "diag.header": "Vault Engine {version}",
   "diag.baseUrl": "URL base: {url}",
   "diag.projectKey": "Project API key: {value}",
   "diag.userId": "User ID: {value}",
@@ -504,7 +504,7 @@ export const es: Record<MessageKey, string> = {
   "docbar.loadingTools": "Composio: cargando herramientas…",
   "docbar.noTools": "Composio: no hay herramientas cargadas.",
   "docbar.noFrameTypes": "Composio: esta herramienta no tiene tipos de marco insertables.",
-  "main.configureKey": "Composio Tools: configura tu Project API key en Ajustes.",
+  "main.configureKey": "Vault Engine: configura tu Project API key en Ajustes.",
   "main.inlineNoTool": "Falta tool= en el bloque inline.",
   "main.inlineSafe": "Modo seguro · ",
   "main.inlineReadOnly": "El código inline solo admite tools de lectura.",
@@ -514,7 +514,7 @@ export const es: Record<MessageKey, string> = {
   "main.allowHost": "Permitir {host}",
   "main.toolsAvailable": "Composio: {count} herramientas disponibles.",
   "main.badConnectLink": "El enlace de conexión no es una dirección https de Composio; no se ha abierto por seguridad.",
-  "main.openSettingsManually": "Abre Ajustes → Plugins de la comunidad → Composio Tools.",
+  "main.openSettingsManually": "Abre Ajustes → Plugins de la comunidad → Vault Engine.",
   "main.legacySaved": "Composio: SecretStorage no está disponible; la clave se guardó con el cifrado legado.",
 
   // workflows ui

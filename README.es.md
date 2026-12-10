@@ -1,4 +1,4 @@
-# Composio Tools para Obsidian
+# Vault Engine para Obsidian
 
 Ejecuta las herramientas de tus apps conectadas a [Composio](https://composio.dev) sin salir de Obsidian: un panel lateral para buscar y ejecutar tools, y bloques dentro de las notas para mostrar datos, tablas, listas y formularios.
 
@@ -13,13 +13,13 @@ La documentación de uso y seguridad vive en [`docs/`](docs/README.md). La bóve
 
 ## Instalación
 
-**Desde la comunidad**: Ajustes → Plugins de la comunidad → Explorar → busca «Composio Tools».
+**Desde la comunidad**: Ajustes → Plugins de la comunidad → Explorar → busca «Vault Engine».
 
 **Manual**:
 
 1. Descarga `main.js`, `manifest.json` y `styles.css` del [último release](https://github.com/jaminsmoke/obsidian-composio-tools/releases/latest).
 2. Cópialos a `<bóveda>/.obsidian/plugins/composio-tools/`.
-3. Activa **Composio Tools** en Ajustes → Plugins de la comunidad.
+3. Activa **Vault Engine** en Ajustes → Plugins de la comunidad.
 
 ## Capturas
 
@@ -78,7 +78,7 @@ Tipos disponibles: `value`, `fields`, `list`, `table`, `chart`, `timeline`, `for
 
 ## Configuración
 
-1. Abre **Ajustes → Composio Tools**.
+1. Abre **Ajustes → Vault Engine**.
 2. Pega la **Project API key** del proyecto de Composio.
    - Está en Composio → Settings → Project Settings → API Keys.
 3. Elige un **User ID**. Es un identificador tuyo dentro del proyecto (por ejemplo `mi-usuario`), no un login.
