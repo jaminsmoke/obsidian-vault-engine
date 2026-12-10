@@ -1,0 +1,59 @@
+# Contributing
+
+Thanks for your interest in Composio Tools for Obsidian. This plugin is written in TypeScript and built with Bun and esbuild.
+
+## Prerequisites
+
+- [Bun](https://bun.sh/) **1.4.0** (the version pinned in CI)
+- Obsidian (desktop) to load the built plugin
+
+## Getting started
+
+```bash
+bun install --frozen-lockfile
+bun run setup:hooks   # optional: enables the pre-commit hook
+bun run dev           # watch build while developing
+```
+
+Common commands:
+
+| Command | What it does |
+| --- | --- |
+| `bun run build` | Type-check (`tsc`) and production build |
+| `bun run lint` | ESLint over the whole repo |
+| `bun test` | Run the test suite |
+| `bun run bump <version>` | Bump the version in the manifest files |
+
+The pre-commit hook (`.githooks/pre-commit`) runs lint, tests and the build. CI runs the same checks plus `bun audit --audit-level=high` and a secret scan.
+
+## Conventions
+
+- **Files and folders:** kebab-case (`safe-mode.ts`, `settings-mapping.ts`).
+- **Types and classes:** PascalCase. **Functions and variables:** camelCase.
+- **Keep files small:** ESLint enforces an 800-line maximum per file (`max-lines`, counting non-blank, non-comment lines). Split rather than disabling the rule.
+- **Layout of `src/`:** `core/` holds shared building blocks (Composio client, data helpers, security, runtime, i18n), `modules/` holds product capabilities (documents/blocks, workspaces/workflows), `host/` extracts logic from the plugin entry point, and `ui/` holds views and settings. `src/main.ts` stays the plugin entry point.
+- **i18n:** user-visible strings live in `src/core/i18n/` (`es.ts` / `en.ts`) and are accessed with `t("key", { var })`. Both catalogues must keep exactly the same keys; English is the fallback.
+
+## Tests
+
+Tests follow a **SourceSide + SourceMirror** policy:
+
+- **SourceSide:** each test lives next to the module it covers, with the same name and a `.test.ts` suffix (for example `src/core/runtime/errors.test.ts`). There is no top-level `test/` folder.
+- **SourceMirror:** the test mirrors the current version of the module. When a module changes behaviour, its test is updated in the same commit; outdated expectations are not kept.
+- Fixtures live next to their test or in the closest common ancestor (for example `src/modules/workspaces/fixtures/`).
+
+## Documentation
+
+- Public, user-facing docs live in [`docs/`](docs/README.md) (usage, blocks, workflows, security, release notes).
+- The development vault (`ComposioPluginVault/`) keeps internal design notes. It is tracked in the repo, but private/local data stays out of git — never commit API keys, `data.json`, or local vault data such as the tool catalogue under `Conexiones/`.
+- Docs in `docs/` must render on GitHub: use standard Markdown links and images, not Obsidian wikilinks (`[[...]]`).
+
+## Security
+
+Please do not commit secrets. For vulnerability reports, see [SECURITY.md](SECURITY.md).
+
+## Pull requests
+
+1. Run `bun run lint`, `bun test` and `bun run build` — all should pass.
+2. Update the sibling test when you change a module (SourceMirror).
+3. Keep commits focused; when several people work in parallel on `main`, commit only your own files (for example with an explicit pathspec) so unrelated work in progress is not swept in.
