@@ -45,6 +45,9 @@ export async function loadSettings(this: ComposioToolsPlugin): Promise<void> {
   if (typeof this.settings.inspectorOnOpen !== "boolean") {
     this.settings.inspectorOnOpen = true;
   }
+  if (typeof this.settings.projectVaultInitSkipped !== "boolean") {
+    this.settings.projectVaultInitSkipped = false;
+  }
   this.settings.gruposPlegados = normalizeGruposPlegados(data?.gruposPlegados);
   this.settings.settingsSection = normalizeSettingsSection(data?.settingsSection);
   this.settings.localeMode = normalizeLocaleMode(data?.localeMode ?? this.settings.localeMode);

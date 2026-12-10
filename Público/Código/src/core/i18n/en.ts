@@ -1089,6 +1089,18 @@ export const en = {
   "vs.tree.track.local": "local",
   "vs.tree.track.git": "git",
   "vs.tree.track.remote": "remote",
+  "vs.init.title": "Initialize Project Vault",
+  "vs.init.body": "This folder is empty (or almost). Create a Vault System Project Vault with Privado/Público zones and protocols. Private stays out of the remote.",
+  "vs.init.id": "Project id",
+  "vs.init.idDesc": "Stable id in project-vault.json (slug).",
+  "vs.init.idRequired": "Project id is required.",
+  "vs.init.projectTitle": "Title",
+  "vs.init.projectTitleDesc": "Visible name in the explorer.",
+  "vs.init.confirm": "Initialize Project Vault",
+  "vs.init.skip": "Not now",
+  "vs.init.done": "Project Vault initialized.",
+  "vs.init.already": "This vault is already a Project Vault.",
+  "cmd.initProjectVault": "Initialize Project Vault",
 } as const;
 
 export type MessageKey = keyof typeof en;

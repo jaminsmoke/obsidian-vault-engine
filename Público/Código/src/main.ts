@@ -78,8 +78,11 @@ import { promptCustomEvent } from "./modules/workspaces/workflows/ui/custom-even
 import {
   applyProjectVaultHygiene,
   discoverProjectVaultFromAppAsync,
+  openInitProjectVaultModal,
+  PROJECT_VAULT_PROTOCOL_NAME,
   refreshProjectVaultExplorer,
   registerProjectVaultExplorer,
+  registerProjectVaultInitOffer,
   type ProjectVaultSnapshot,
 } from "./modules/vault-system";
 import { migrateLegacyPluginData } from "./host/migrate-legacy-plugin-data";
@@ -182,6 +185,7 @@ export default class ComposioToolsPlugin extends Plugin {
     registerWorkspaceCommands(this);
     registerWorkspaceExplorer(this);
     registerProjectVaultExplorer(this);
+    registerProjectVaultInitOffer(this);
 
     void discoverProjectVaultFromAppAsync(this.app).then((snapshot) => {
       this.projectVault = snapshot;
@@ -216,6 +220,21 @@ export default class ComposioToolsPlugin extends Plugin {
       name: t("cmd.openView"),
       callback: () => {
         this.openToolsSettings();
+      },
+    });
+
+    this.addCommand({
+      id: "init-project-vault",
+      name: t("cmd.initProjectVault"),
+      callback: () => {
+        if (
+          this.projectVault ||
+          this.app.vault.getAbstractFileByPath(PROJECT_VAULT_PROTOCOL_NAME)
+        ) {
+          new Notice(t("vs.init.already"));
+          return;
+        }
+        openInitProjectVaultModal(this);
       },
     });
 

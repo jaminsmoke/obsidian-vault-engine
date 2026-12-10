@@ -1,0 +1,159 @@
+import { Modal, Notice, Setting } from "obsidian";
+import { t } from "../../../core/i18n";
+import { syncProjectVaultIcons } from "../../../integrations/obsidian/iconic";
+import type ComposioToolsPlugin from "../../../main";
+import { PROJECT_VAULT_PROTOCOL_NAME } from "../paths";
+import {
+  isEligibleForProjectVaultInit,
+  projectVaultIdFromName,
+} from "../init-eligibility";
+import { scaffoldEmptyProjectVault } from "../scaffold";
+import { applyProjectVaultHygiene } from "./hygiene";
+import { discoverProjectVaultFromAppAsync } from "./obsidian";
+import { refreshProjectVaultExplorer } from "./explorer-refresh";
+
+/** Lista nombres de primer nivel del vault (archivos y carpetas). */
+async function listRootEntryNames(plugin: ComposioToolsPlugin): Promise<string[]> {
+  const adapter = plugin.app.vault.adapter;
+  try {
+    const listed = await adapter.list("");
+    const names = [...listed.folders, ...listed.files].map((path) =>
+      path.replace(/\\/g, "/").replace(/\/$/, ""),
+    );
+    return names;
+  } catch {
+    return plugin.app.vault.getAllLoadedFiles()
+      .map((file) => file.path.replace(/\\/g, "/").split("/")[0] ?? "")
+      .filter(Boolean);
+  }
+}
+
+/** True si conviene ofrecer el init (sin protocolo + raíz casi vacía). */
+export async function shouldOfferProjectVaultInit(
+  plugin: ComposioToolsPlugin,
+): Promise<boolean> {
+  if (plugin.settings.projectVaultInitSkipped) return false;
+  if (plugin.projectVault) return false;
+  const hasProtocol = Boolean(
+    plugin.app.vault.getAbstractFileByPath(PROJECT_VAULT_PROTOCOL_NAME),
+  );
+  const rootEntryNames = await listRootEntryNames(plugin);
+  return isEligibleForProjectVaultInit({
+    hasProjectProtocol: hasProtocol,
+    rootEntryNames,
+  });
+}
+
+/** Abre el modal de inicialización (comando o oferta automática). */
+export function openInitProjectVaultModal(plugin: ComposioToolsPlugin): void {
+  new InitProjectVaultModal(plugin).open();
+}
+
+/** Tras layout ready: ofrece init si la carpeta es elegible. */
+export function registerProjectVaultInitOffer(plugin: ComposioToolsPlugin): void {
+  plugin.app.workspace.onLayoutReady(() => {
+    void (async () => {
+      if (!(await shouldOfferProjectVaultInit(plugin))) return;
+      openInitProjectVaultModal(plugin);
+    })();
+  });
+}
+
+class InitProjectVaultModal extends Modal {
+  private draftId = "";
+  private draftTitle = "";
+  private busy = false;
+
+  constructor(private readonly plugin: ComposioToolsPlugin) {
+    super(plugin.app);
+  }
+
+  onOpen(): void {
+    const vaultName = this.app.vault.getName();
+    this.draftTitle = vaultName;
+    this.draftId = projectVaultIdFromName(vaultName);
+    this.render();
+  }
+
+  onClose(): void {
+    this.contentEl.empty();
+  }
+
+  private render(): void {
+    const { contentEl } = this;
+    contentEl.empty();
+    this.titleEl.setText(t("vs.init.title"));
+    contentEl.createEl("p", {
+      text: t("vs.init.body"),
+      cls: "composio-modal-hint",
+    });
+
+    new Setting(contentEl)
+      .setName(t("vs.init.id"))
+      .setDesc(t("vs.init.idDesc"))
+      .addText((text) =>
+        text.setValue(this.draftId).onChange((value) => {
+          this.draftId = value;
+        }),
+      );
+
+    new Setting(contentEl)
+      .setName(t("vs.init.projectTitle"))
+      .setDesc(t("vs.init.projectTitleDesc"))
+      .addText((text) =>
+        text.setValue(this.draftTitle).onChange((value) => {
+          this.draftTitle = value;
+        }),
+      );
+
+    new Setting(contentEl)
+      .addButton((button) =>
+        button.setButtonText(t("vs.init.skip")).onClick(() => {
+          void this.skip();
+        }),
+      )
+      .addButton((button) =>
+        button
+          .setButtonText(t("vs.init.confirm"))
+          .setCta()
+          .onClick(() => {
+            void this.confirm();
+          }),
+      );
+  }
+
+  private async skip(): Promise<void> {
+    this.plugin.settings.projectVaultInitSkipped = true;
+    await this.plugin.saveSettings();
+    this.close();
+  }
+
+  private async confirm(): Promise<void> {
+    if (this.busy) return;
+    const id = projectVaultIdFromName(this.draftId || this.draftTitle);
+    const title = this.draftTitle.trim() || this.app.vault.getName();
+    if (!id) {
+      new Notice(t("vs.init.idRequired"));
+      return;
+    }
+    this.busy = true;
+    try {
+      await scaffoldEmptyProjectVault(this.app, { id, title });
+      this.plugin.settings.projectVaultInitSkipped = false;
+      await this.plugin.saveSettings();
+      this.plugin.projectVault = await discoverProjectVaultFromAppAsync(this.app);
+      refreshProjectVaultExplorer();
+      if (this.plugin.projectVault) {
+        applyProjectVaultHygiene(this.app);
+        syncProjectVaultIcons(this.app, this.plugin.settings);
+      }
+      new Notice(t("vs.init.done"));
+      this.close();
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      new Notice(`${t("common.error")}: ${message}`);
+    } finally {
+      this.busy = false;
+    }
+  }
+}

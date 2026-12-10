@@ -83,6 +83,11 @@ export interface ComposioSettings {
   assistedInstall: boolean;
   /** Muestra la pestaña del inspector al abrir un workflow (por defecto, sí). */
   inspectorOnOpen?: boolean;
+  /**
+   * El usuario omitió la oferta de inicializar Project Vault en una carpeta
+   * vacía (P136). El comando manual sigue disponible.
+   */
+  projectVaultInitSkipped: boolean;
 }
 
 /**

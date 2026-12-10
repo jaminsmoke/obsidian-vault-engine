@@ -35,4 +35,5 @@ export const DEFAULT_SETTINGS: ComposioSettings = {
   integrations: {},
   assistedInstall: true,
   inspectorOnOpen: true,
+  projectVaultInitSkipped: false,
 };

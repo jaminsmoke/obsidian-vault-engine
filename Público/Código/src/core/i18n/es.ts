@@ -1093,5 +1093,17 @@ export const es: Record<MessageKey, string> = {
   "vs.tree.track.local": "local",
   "vs.tree.track.git": "git local",
   "vs.tree.track.remote": "remoto",
+  "vs.init.title": "Inicializar Project Vault",
+  "vs.init.body": "Esta carpeta está vacía (o casi). Crea un Project Vault de Vault System con zonas Privado/Público y protocolos. Privado queda fuera del remoto.",
+  "vs.init.id": "Id del proyecto",
+  "vs.init.idDesc": "Id estable en project-vault.json (slug).",
+  "vs.init.idRequired": "El id del proyecto es obligatorio.",
+  "vs.init.projectTitle": "Título",
+  "vs.init.projectTitleDesc": "Nombre visible en el explorador.",
+  "vs.init.confirm": "Inicializar Project Vault",
+  "vs.init.skip": "Ahora no",
+  "vs.init.done": "Project Vault inicializado.",
+  "vs.init.already": "Esta bóveda ya es un Project Vault.",
+  "cmd.initProjectVault": "Inicializar Project Vault",
 };
 /* eslint-enable max-lines -- fin del catálogo */

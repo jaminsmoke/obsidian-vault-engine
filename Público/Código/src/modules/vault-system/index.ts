@@ -62,6 +62,15 @@ export {
 } from "./host/explorer";
 export { openVaultControlPanel } from "./host/control-panel";
 export type { ControlPanelTarget } from "./host/control-panel";
+export {
+  openInitProjectVaultModal,
+  registerProjectVaultInitOffer,
+  shouldOfferProjectVaultInit,
+} from "./host/init-project";
+export {
+  isEligibleForProjectVaultInit,
+  projectVaultIdFromName,
+} from "./init-eligibility";
 
 export {
   classifyVaultFolder,
