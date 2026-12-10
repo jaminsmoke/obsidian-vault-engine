@@ -95,7 +95,7 @@ Esquema viejo (referencia de *qué hay hoy*): detalle, estado e Inspeccionar. No
 
 ![[Documentación/Desarrollo/Arquitectura/Workspaces/Workflows/Imagenes/Nodo base - cuerpo propuesta.svg]]
 
-Cabecera (título + subtítulo) + cuerpo formado por **filas de pines**, sin Ejecutar/Inspeccionar ni `nodeSummary` en el cuerpo. Las formas aún son borrador: hay que mejorar especialmente el pin de flujo.
+Cabecera (título + subtítulo) + cuerpo = **filas de pines** con etiqueta alineada a cada pin (dentro del nodo, no colgando fuera). Sin Ejecutar/Inspeccionar ni `nodeSummary` en el cuerpo. La forma del pin de flujo sigue en mejora.
 
 ### Catálogo de pines
 
