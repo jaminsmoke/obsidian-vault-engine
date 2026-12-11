@@ -1,4 +1,4 @@
-import { Modal, Notice, Setting, TFile, setIcon } from "obsidian";
+import { Modal, Notice, TFile, setIcon } from "obsidian";
 import { t } from "../../../core/i18n";
 import { ConfirmMessageModal } from "../../../ui/modals";
 import { syncProjectVaultIcons } from "../../../integrations/obsidian/iconic";
@@ -120,6 +120,7 @@ class VaultControlPanelModal extends Modal {
   ) {
     super(plugin.app);
     this.target = target;
+    this.modalEl.style.width = "min(680px, 94vw)";
   }
 
   onOpen(): void {
@@ -289,7 +290,7 @@ class VaultControlPanelModal extends Modal {
 
   private renderBreadcrumb(contentEl: HTMLElement): void {
     const snapshot = this.plugin.projectVault;
-    if (!snapshot) return;
+    if (!snapshot || this.trail.length < 2) return;
     const nav = contentEl.createEl("div", { cls: "ve-vault-breadcrumb" });
     this.trail.forEach((node, index) => {
       if (index > 0) nav.createSpan({ text: " › ", cls: "ve-vault-breadcrumb-sep" });
@@ -332,27 +333,38 @@ class VaultControlPanelModal extends Modal {
     preview.createEl("pre", { text: json });
   }
 
-  /** Detalles del ámbito (P209): nombre editable de Proyecto/SubVault + datos fijos. */
+  /** Detalles del ámbito (P209/P211): filas propias compactas, nombre editable. */
   private renderDetails(contentEl: HTMLElement, snapshot: ProjectVaultSnapshot): void {
-    new Setting(contentEl)
-      .setName(t("vs.panel.titleField"))
-      .setDesc(t("vs.panel.titleFieldDesc"))
-      .addText((text) =>
-        text.setValue(this.draftTitle).onChange((value) => {
-          this.draftTitle = value;
-          this.syncDirty();
-        }),
-      );
+    const nameRow = contentEl.createDiv({ cls: "ve-vault-detail-row" });
+    const nameMain = nameRow.createDiv({ cls: "ve-vault-detail-main" });
+    nameMain.createSpan({ cls: "ve-vault-detail-label", text: t("vs.panel.titleField") });
+    nameMain.createSpan({
+      cls: "ve-vault-detail-desc",
+      text: t("vs.panel.titleFieldDesc"),
+    });
+    const input = nameRow.createEl("input", {
+      cls: "ve-vault-rule-input ve-vault-detail-input",
+      type: "text",
+    });
+    input.value = this.draftTitle;
+    input.setAttribute("aria-label", t("vs.panel.titleField"));
+    input.addEventListener("input", () => {
+      this.draftTitle = input.value;
+      this.syncDirty();
+    });
+
+    const metaRow = (label: string, value: string): void => {
+      const row = contentEl.createDiv({ cls: "ve-vault-detail-row" });
+      row.createSpan({ cls: "ve-vault-detail-label", text: label });
+      row.createSpan({ cls: "ve-vault-detail-value ve-vault-mono", text: value });
+    };
     if (this.target.kind === "project") {
-      new Setting(contentEl)
-        .setName(t("vs.fixed.projectId"))
-        .setDesc(snapshot.protocol.id);
+      metaRow(t("vs.fixed.projectId"), snapshot.protocol.id);
     }
-    new Setting(contentEl)
-      .setName(t("vs.panel.path"))
-      .setDesc(
-        this.target.kind === "project" ? snapshot.root || "/" : this.target.path,
-      );
+    metaRow(
+      t("vs.panel.path"),
+      this.target.kind === "project" ? snapshot.root || "/" : this.target.path,
+    );
   }
 
   private ruleGroupTitle(parent: HTMLElement, icon: string, label: string): void {

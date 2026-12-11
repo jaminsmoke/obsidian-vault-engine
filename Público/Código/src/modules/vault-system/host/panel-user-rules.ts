@@ -99,24 +99,27 @@ export function renderPanelUserRules(
       text: rule.name ?? userRuleKindLabel(rule.kind),
     });
     const originHost = head.createSpan({ cls: "ve-vault-rule-origin" });
-    panelChip(
-      originHost,
-      rule.origin === target.kind
-        ? t("vs.panel.ruleOriginOwn")
-        : t("vs.panel.ruleOriginInherited", {
-            level: options.scopeLabel(rule.origin),
-          }),
-      { kind: "neutral", icon: "corner-up-left" },
-    );
+    const originIcon = originHost.createSpan();
+    setIcon(originIcon, "corner-up-left");
+    originHost.createSpan({
+      text:
+        rule.origin === target.kind
+          ? t("vs.panel.ruleOriginOwn")
+          : t("vs.panel.ruleOriginInherited", {
+              level: options.scopeLabel(rule.origin),
+            }),
+    });
 
     const meta = row.createDiv({ cls: "ve-vault-rule-meta" });
     meta.createSpan({
       text: `${userRuleKindLabel(rule.kind)} · ${userRuleParamsSummary(rule.kind, rule.params)}`,
     });
-    const stateHost = meta.createSpan({ cls: "ve-vault-rule-state" });
-    panelChip(stateHost, rule.enabled ? t("vs.panel.ruleActive") : t("vs.panel.ruleDisabled"), {
-      kind: rule.enabled ? "access" : "neutral",
-      ...(rule.enabled ? { value: "allow", icon: "check" } : { icon: "circle-slash" }),
+    const stateHost = meta.createSpan({ cls: "ve-vault-rule-state-text" });
+    stateHost.dataset.state = rule.enabled ? "enabled" : "disabled";
+    const stateIcon = stateHost.createSpan({ cls: "ve-vault-rule-state-icon" });
+    setIcon(stateIcon, rule.enabled ? "check" : "circle-slash");
+    stateHost.createSpan({
+      text: rule.enabled ? t("vs.panel.ruleActive") : t("vs.panel.ruleDisabled"),
     });
     const status = meta.createSpan({ cls: "ve-vault-rule-status" });
     status.dataset.ruleStatus = rule.id;

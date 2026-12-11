@@ -167,11 +167,22 @@
 
 .ve-vault-meta-label {
   color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .ve-vault-meta-value {
   color: var(--text-normal);
   overflow-wrap: anywhere;
+}
+
+.ve-vault-mono {
+  font-family: var(--font-monospace);
+}
+
+.ve-vault-dashboard {
+  padding-bottom: 1.25rem;
 }
 
 .ve-vault-title-icon {
@@ -229,7 +240,7 @@
 }
 
 .ve-vault-section-title {
-  font-size: var(--font-ui-medium);
+  font-size: var(--font-ui-large);
   font-weight: var(--font-semibold);
 }
 
@@ -468,13 +479,7 @@
   white-space: nowrap;
 }
 
-.ve-vault-health-row[data-state="ok"] .ve-vault-health-status {
-  color: var(--text-success);
-}
 
-.ve-vault-health-row[data-state="bad"] .ve-vault-health-status {
-  color: var(--text-error);
-}
 
 .ve-vault-health-action {
   align-self: center;
@@ -743,7 +748,7 @@
   margin: 0.25rem 0 0.55rem;
   color: var(--text-muted);
   font-size: var(--font-ui-small);
-  line-height: 1.45;
+  line-height: 1.55;
 }
 
 .ve-vault-rule-row[data-applicable="false"] .ve-vault-rule-desc {
@@ -813,7 +818,9 @@
 .ve-vault-rule-node-label {
   color: var(--text-muted);
   font-size: var(--font-ui-smaller);
-  letter-spacing: 0.02em;
+  font-weight: var(--font-medium);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .ve-vault-rule-node[data-current="true"] .ve-vault-rule-node-label {
@@ -832,7 +839,7 @@
 }
 
 .ve-vault-rule-node-value.is-undefined {
-  color: var(--text-faint);
+  color: var(--text-muted);
   font-weight: var(--font-normal);
 }
 
@@ -845,6 +852,7 @@
   color: var(--text-normal);
   font-family: inherit;
   font-size: var(--font-ui-small);
+  font-variant-numeric: tabular-nums;
 }
 
 .ve-vault-rule-input:focus-visible {
@@ -856,18 +864,17 @@
   display: flex;
   align-items: center;
   gap: 0.45rem;
-  margin: 0.7rem 0 0.35rem;
-  color: var(--text-normal);
+  margin: 0.85rem 0 0.4rem;
+  color: var(--text-muted);
   font-weight: var(--font-semibold);
-  font-size: var(--font-ui-small);
+  font-size: var(--font-ui-smaller);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
-/* Reglas del sistema (P205/P210): candado, nombre/porqué y valor a la derecha. */
+/* Reglas del sistema (P205/P210): cabecera nombre+valor y porqué a todo ancho. */
 .ve-vault-fixed-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.55rem;
-  padding: 0.5rem 0.6rem;
+  padding: 0.55rem 0.6rem;
   border-bottom: 1px solid var(--background-modifier-border);
   border-radius: var(--radius-s);
 }
@@ -880,23 +887,20 @@
   background: var(--background-modifier-hover);
 }
 
+.ve-vault-fixed-head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
 .ve-vault-fixed-icon {
   display: inline-flex;
-  padding-top: 0.15rem;
   color: var(--text-muted);
 }
 
 .ve-vault-fixed-icon svg {
   width: 14px;
   height: 14px;
-}
-
-.ve-vault-fixed-main {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
 }
 
 .ve-vault-fixed-name {
@@ -906,14 +910,60 @@
 }
 
 .ve-vault-fixed-why {
+  margin: 0.15rem 0 0 calc(14px + 0.55rem);
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  line-height: 1.55;
+}
+
+.ve-vault-fixed-value {
+  margin-inline-start: auto;
+  flex-shrink: 0;
+}
+
+/* Detalles del ámbito (P209/P211): filas compactas con valor en mono. */
+.ve-vault-detail-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.45rem 0.6rem;
+  border-bottom: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+}
+
+.ve-vault-detail-row:last-child {
+  border-bottom: none;
+}
+
+.ve-vault-detail-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.ve-vault-detail-label {
+  color: var(--text-normal);
+  font-size: var(--font-ui-small);
+  font-weight: var(--font-semibold);
+}
+
+.ve-vault-detail-desc {
   color: var(--text-muted);
   font-size: var(--font-ui-smaller);
   line-height: 1.45;
 }
 
-.ve-vault-fixed-value {
-  flex-shrink: 0;
-  padding-top: 0.1rem;
+.ve-vault-detail-value {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+.ve-vault-detail-input {
+  flex: 0 1 15rem;
 }
 
 /* Reglas tuyas (P206): fila por regla efectiva con acciones del ámbito. */
@@ -933,6 +983,36 @@
 
 .ve-vault-rule-origin {
   display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.ve-vault-rule-origin svg {
+  width: 13px;
+  height: 13px;
+}
+
+.ve-vault-rule-state-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-medium);
+}
+
+.ve-vault-rule-state-text svg {
+  width: 13px;
+  height: 13px;
+}
+
+.ve-vault-rule-state-text[data-state="enabled"] {
+  color: var(--color-green);
+}
+
+.ve-vault-rule-state-text[data-state="disabled"] {
+  color: var(--text-muted);
 }
 
 .ve-vault-rule-meta {

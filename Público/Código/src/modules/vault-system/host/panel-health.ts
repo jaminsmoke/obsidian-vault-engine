@@ -21,6 +21,7 @@ import {
   userRuleParamsSummary,
 } from "../protocol/user-rules";
 import { evaluateUserRuleCached } from "./user-rule-evaluation";
+import { panelChip } from "./panel-chips";
 
 export type HealthItemId = "gitignore" | "hygiene" | "structure" | "icons";
 
@@ -274,10 +275,16 @@ export function renderPanelHealth(
             text: item.detail,
           });
         }
-        row.createSpan({
-          cls: "ve-vault-health-status",
-          text: healthStatusText(item.ok),
-        });
+        const statusHost = row.createSpan({ cls: "ve-vault-health-status" });
+        panelChip(
+          statusHost,
+          healthStatusText(item.ok),
+          item.ok === true
+            ? { kind: "access", value: "allow", icon: "check" }
+            : item.ok === false
+              ? { kind: "access", value: "deny", icon: "alert-triangle" }
+              : { kind: "neutral", icon: "minus-circle" },
+        );
         if (item.action && item.actionLabel) {
           const action = item.action;
           const button = row.createEl("button", {

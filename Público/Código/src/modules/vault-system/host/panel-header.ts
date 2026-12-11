@@ -102,7 +102,7 @@ export function renderPanelHeader(
   const row = (label: string, value: string): void => {
     const item = meta.createSpan({ cls: "ve-vault-meta-item" });
     item.createSpan({ cls: "ve-vault-meta-label", text: label });
-    item.createSpan({ cls: "ve-vault-meta-value", text: value });
+    item.createSpan({ cls: "ve-vault-meta-value ve-vault-mono", text: value });
   };
   if (target.kind === "project") {
     row(t("vs.panel.project"), snapshot.protocol.id);
