@@ -61,6 +61,7 @@ import {
 import { renderPanelHeader } from "./panel-header";
 import { renderPanelChildren } from "./panel-content";
 import { renderPanelFixedRules } from "./panel-fixed-rules";
+import { renderPanelDetails } from "./panel-details";
 import {
   refreshPanelRuleStatuses,
   renderPanelUserRules,
@@ -120,7 +121,7 @@ class VaultControlPanelModal extends Modal {
   ) {
     super(plugin.app);
     this.target = target;
-    this.modalEl.style.width = "min(680px, 94vw)";
+    this.modalEl.addClass("ve-vault-modal-wide");
   }
 
   onOpen(): void {
@@ -333,38 +334,18 @@ class VaultControlPanelModal extends Modal {
     preview.createEl("pre", { text: json });
   }
 
-  /** Detalles del ámbito (P209/P211): filas propias compactas, nombre editable. */
+  /** Detalles del ámbito (P209/P211): delega en panel-details. */
   private renderDetails(contentEl: HTMLElement, snapshot: ProjectVaultSnapshot): void {
-    const nameRow = contentEl.createDiv({ cls: "ve-vault-detail-row" });
-    const nameMain = nameRow.createDiv({ cls: "ve-vault-detail-main" });
-    nameMain.createSpan({ cls: "ve-vault-detail-label", text: t("vs.panel.titleField") });
-    nameMain.createSpan({
-      cls: "ve-vault-detail-desc",
-      text: t("vs.panel.titleFieldDesc"),
+    renderPanelDetails(contentEl, {
+      title: this.draftTitle,
+      targetKind: this.target.kind,
+      ...(this.target.kind === "project" ? { projectId: snapshot.protocol.id } : {}),
+      path: this.target.kind === "project" ? snapshot.root || "/" : this.target.path,
+      onTitleChange: (value) => {
+        this.draftTitle = value;
+        this.syncDirty();
+      },
     });
-    const input = nameRow.createEl("input", {
-      cls: "ve-vault-rule-input ve-vault-detail-input",
-      type: "text",
-    });
-    input.value = this.draftTitle;
-    input.setAttribute("aria-label", t("vs.panel.titleField"));
-    input.addEventListener("input", () => {
-      this.draftTitle = input.value;
-      this.syncDirty();
-    });
-
-    const metaRow = (label: string, value: string): void => {
-      const row = contentEl.createDiv({ cls: "ve-vault-detail-row" });
-      row.createSpan({ cls: "ve-vault-detail-label", text: label });
-      row.createSpan({ cls: "ve-vault-detail-value ve-vault-mono", text: value });
-    };
-    if (this.target.kind === "project") {
-      metaRow(t("vs.fixed.projectId"), snapshot.protocol.id);
-    }
-    metaRow(
-      t("vs.panel.path"),
-      this.target.kind === "project" ? snapshot.root || "/" : this.target.path,
-    );
   }
 
   private ruleGroupTitle(parent: HTMLElement, icon: string, label: string): void {
