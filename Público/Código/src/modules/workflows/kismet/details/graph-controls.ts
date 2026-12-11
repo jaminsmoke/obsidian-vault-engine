@@ -3,6 +3,7 @@ import { errorMessage } from "../../../../core/runtime/errors";
 import { controls } from "../editor/scene/controls";
 import type { WorkflowDetailsSession } from "../editor/surface";
 import type { Pin } from "../editor/scene/scene";
+import { detailSection } from "./ui/section";
 
 type GraphState = ReturnType<WorkflowDetailsSession["detailsState"]>;
 
@@ -38,8 +39,8 @@ export function renderGraphControls(root: HTMLElement, session: WorkflowDetailsS
     fieldset.append(button(removeLabel, () => session.remove({ wire })));
   }
 
-  const connection = fieldset.createEl("details");
-  connection.createEl("summary", { text: t("wf.editor.connectByName") });
+  // Plegado por defecto (P250): es la vía por teclado; con ratón se conecta en el grafo.
+  const connection = detailSection(fieldset, { key: "workflow:connect-by-name", title: t("wf.editor.connectByName"), open: false }).body;
   const from = ui.element("select");
   const to = ui.element("select");
   const options = (direction: Pin["direction"]): Array<[string, string]> =>

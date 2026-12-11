@@ -3,6 +3,7 @@ import { openWorkflowFence } from "../../../shared/fence";
 import { nodeLibrary } from "../../nodes/library";
 import {
   addNode, bindNumber, connectFlow, deleteNode, disconnectFlow, editNode, inspect, move, patchNode, read, serialize,
+  setWorkflowId,
   unbindNumber,
 } from "./document";
 import { history } from "./history";
@@ -64,6 +65,20 @@ describe("edición directa del documento workflow", () => {
     expect(renamed.graph.outgoing.get("inicio")).toEqual([{ from: "inicio", to: "leer", port: "next" }]);
     expect(() => patchNode(routed, "consulta", { id: "inicio" }, parse, stringify)).toThrow();
     expect(() => patchNode(routed, "consulta", { id: "mal id" }, parse, stringify)).toThrow();
+  });
+
+  test("pone el mismo id de workflow en todos los eventos y no toca el resto (P250)", () => {
+    const base = inspect({ nodes: [
+      card("a", { type: "event", id: "inicio", event: "manual", workflow: "viejo" }),
+      card("b", { type: "event", id: "cada", event: "interval", every: "1h" }),
+      card("t", { type: "tool", id: "consulta", tool: "EXAMPLE_LIST", args: {} }),
+    ] }, parse);
+    const saved = inspect(setWorkflowId(base, "nuevo.flujo", parse, stringify), parse);
+    expect(saved.cards.get("inicio")?.node).toMatchObject({ workflow: "nuevo.flujo" });
+    expect(saved.cards.get("cada")?.node).toMatchObject({ workflow: "nuevo.flujo", every: 3_600_000 });
+    expect(saved.cards.get("consulta")?.settings).toBe(base.cards.get("consulta")?.settings);
+    const cleared = inspect(setWorkflowId(saved, undefined, parse, stringify), parse);
+    expect(parse(cleared.cards.get("inicio")?.settings ?? "")).not.toHaveProperty("workflow");
   });
 
   test("cambia el destino de una llamada y rechaza otros cambios de tipo", () => {

@@ -98,6 +98,20 @@ export function patchNode(
   return replaceCardText(draft, card.fileId, (text) => patchCardText(text, id, patch, yaml));
 }
 
+/**
+ * Identificador del workflow en todos sus eventos a la vez (P250): es el que
+ * registra el workflow y el que usan `call` y los disparos automáticos.
+ */
+export function setWorkflowId(draft: Draft, workflow: string | undefined, parse: Parse, stringify: Serialize): WorkflowDocument {
+  const yaml = { parse, stringify: (value: unknown) => stringify(value as Record<string, unknown>) };
+  let document = draft.document;
+  for (const card of draft.cards.values()) {
+    if (card.node.type !== "event") continue;
+    document = replaceCardText({ ...draft, document }, card.fileId, (text) => patchCardText(text, card.node.id, { workflow }, yaml));
+  }
+  return document;
+}
+
 export function editNode(draft: Draft, id: string, source: string, parse: Parse): WorkflowDocument {
   const card = draft.cards.get(id);
   if (!card) throw new Error(t("wf.editor.chooseNode"));

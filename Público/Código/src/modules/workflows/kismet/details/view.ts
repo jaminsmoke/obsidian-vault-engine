@@ -6,16 +6,16 @@ import { isWorkflowSourceExtension } from "../document/format";
 import { read, type Card, type Draft } from "../editor/scene/document";
 import type { WorkflowDetailsSession } from "../editor/surface";
 import type { WorkflowSnapshot } from "../../engine/controller";
-import { nodeLibrary } from "../nodes/library";
 import { describeNodeState } from "../nodes/state";
 import { isRecord } from "../../../../core/data/guards";
-import { renderGraphControls } from "./graph-controls";
 import { renderNodeView, type NodeView } from "./node-view";
 import { eventReaching, nodeIdProblem, patchProblem } from "./properties/patch";
 import { paintResults } from "./results";
 import { renderTrace, stateTrace } from "./trace";
 import { sectionMemory } from "./ui/state";
-import { writeWorkflowNode } from "./write";
+import { renderWorkflowView, type WorkflowView } from "./workflow-view";
+import { writeWorkflowId, writeWorkflowNode } from "./write";
+import { workflowId } from "../nodes/outputs";
 
 /** Id de la vista Obsidian del panel Details (P247). */
 export const DETAILS_VIEW_TYPE = "ve-workflow-details";
@@ -23,16 +23,8 @@ export const DETAILS_VIEW_TYPE = "ve-workflow-details";
 /** Id anterior (P247): las pestañas guardadas con él se migran al cargar. */
 export const LEGACY_DETAILS_VIEW_TYPE = "composio-workflow-inspector";
 
-type RunParts = {
-  status: HTMLElement;
-  outcome: HTMLElement;
-  rows: Map<string, { button: HTMLButtonElement; status: HTMLElement }>;
-  connections?: { setRunning(running: boolean): void };
-  node?: NodeView;
-  results: HTMLElement;
-  output: HTMLElement;
-  shown?: WorkflowSnapshot;
-};
+/** Lo que se repinta al cambiar la ejecución: una de las dos vistas. */
+type RunParts = { node?: NodeView; workflow?: WorkflowView; shown?: WorkflowSnapshot };
 
 export class WorkflowDetailsView extends ItemView {
   private path?: string;
@@ -166,42 +158,28 @@ export class WorkflowDetailsView extends ItemView {
       wrap.createDiv({ cls: "ve-workflow-status", text: t("wf.details.empty") });
       return;
     }
-    const card = this.selected ? draft?.cards.get(this.selected) : undefined;
-    if (!card) {
-      wrap.createEl("h4", { text: path.split("/").pop() ?? path });
-      wrap.createDiv({ cls: "ve-workflow-detail", text: path });
-    }
     if (this.loadError) wrap.createDiv({ cls: "ve-details-error", text: this.loadError });
-    if (!draft) return;
-    const { graph } = draft;
-    const status = wrap.createDiv({ cls: "ve-workflow-status" });
-    const rows: RunParts["rows"] = new Map();
-    let node: NodeView | undefined;
+    if (!draft) {
+      wrap.createDiv({ cls: "ve-workflow-detail", text: path });
+      return;
+    }
+    const card = this.selected ? draft.cards.get(this.selected) : undefined;
     if (card) {
-      node = this.renderNode(wrap, path, draft, card);
+      const node = this.renderNode(wrap, path, draft, card);
+      this.runParts = { node };
     } else {
-      const list = wrap.createDiv({ cls: "ve-details-list" });
-      for (const [id, item] of graph.nodes) {
-        const button = list.createEl("button", { cls: "ve-details-node", attr: { "aria-pressed": "false" } });
-        button.createSpan({ cls: "ve-details-node-name", text: item.label ?? nodeLibrary[item.type].title });
-        rows.set(id, { button, status: button.createSpan({ cls: "ve-details-node-state" }) });
-        button.onclick = () => {
+      const view = renderWorkflowView(wrap, {
+        path, draft, live: this.live, memory: sectionMemory, filter: this.filter,
+        onSelect: (id) => {
           // La misma selección en el workflow: el panel y el grafo no se separan.
           this.plugin.selectWorkflowNode(path, id);
           this.selected = id;
           this.render();
-        };
-      }
+        },
+        setWorkflowId: (workflow) => this.saveWorkflowId(path, draft, workflow),
+      });
+      this.runParts = { workflow: view };
     }
-    const connections = !card && this.live
-      ? renderGraphControls(wrap, this.live, this.live.detailsState())
-      : undefined;
-    const outcome = wrap.createDiv();
-    const results = wrap.createEl("details", { cls: "ve-details-section" });
-    results.createEl("summary", { text: t("wf.editor.outputTitle") });
-    results.open = true;
-    const output = results.createDiv({ cls: "ve-workflow-editor-result" });
-    this.runParts = { status, rows, connections, node, outcome, results, output };
     this.renderRun();
     if (focusKey) {
       const target = wrap.querySelector(`[data-detail-key="${CSS.escape(focusKey)}"]`)
@@ -209,6 +187,32 @@ export class WorkflowDetailsView extends ItemView {
       target?.focus({ preventScroll: true });
     }
     root.scrollTop = scroll;
+  }
+
+  /**
+   * Id del workflow (P250): mismo valor en todos los eventos, único en la
+   * bóveda. Vacío lo quita (los eventos automáticos dejan de registrarse).
+   */
+  private async saveWorkflowId(path: string, draft: Draft, text: string): Promise<void> {
+    const workflow = workflowId(text.trim() || undefined);
+    if (workflow) {
+      const other = (await this.plugin.workflows.listWorkflows())
+        .find((entry) => entry.workflow === workflow && entry.path !== path);
+      if (other) throw new Error(t("wf.details.workflowIdTaken", { workflow, path: other.path }));
+    }
+    const ensureIdle = () => {
+      if (this.plugin.workflows.isRunning(path)) throw new Error(t("wf.details.waitRun"));
+    };
+    ensureIdle();
+    const opened = this.plugin.workflowEditor(path);
+    const live = opened?.detailsSession();
+    if (live) live.setWorkflowId(workflow);
+    else {
+      if (opened) throw new Error(t("wf.editor.loading"));
+      const events = [...draft.graph.nodes.values()].filter((node) => node.type === "event").map((node) => node.id);
+      await writeWorkflowId(this.app, path, events, workflow, ensureIdle);
+    }
+    if (path === this.path && !this.syncLive(true)) await this.loadGraph(path);
   }
 
   private renderNode(parent: HTMLElement, path: string, draft: Draft, card: Card): NodeView {
@@ -283,27 +287,32 @@ export class WorkflowDetailsView extends ItemView {
       : running ? t("detail.running")
       : snapshot.status === "done" ? t("wf.details.lastDone")
       : t("wf.details.errorPrefix", { message: snapshot.message ?? "" });
-    parts.status.setText(label);
-    const locked = this.live?.detailsState().busy || this.plugin.workflows.isRunning(path);
-    parts.node?.setLocked(Boolean(locked));
-    parts.connections?.setRunning(Boolean(locked));
-    for (const [id, node] of draft.graph.nodes) {
-      const row = parts.rows.get(id);
-      const state = snapshot?.nodes.get(id);
-      row?.button.setAttr("data-state", state?.status ?? "idle");
-      row?.status.setText(describeNodeState(node, state));
+    const locked = Boolean(this.live?.detailsState().busy || this.plugin.workflows.isRunning(path));
+    parts.node?.setLocked(locked);
+    const view = parts.workflow;
+    if (view) {
+      view.setLocked(locked);
+      view.connections?.setRunning(locked);
+      for (const [id, node] of draft.graph.nodes) {
+        const row = view.rows.get(id);
+        const state = snapshot?.nodes.get(id);
+        row?.button.closest(".ve-details-prop")?.setAttr("data-state", state?.status ?? "idle");
+        row?.status.setText(describeNodeState(node, state));
+      }
+      view.status.setText(label);
+      const completed = snapshot && !running ? snapshot : undefined;
+      if (completed !== parts.shown) {
+        if (completed) paintResults(view.results, completed);
+        else view.results.empty();
+        parts.shown = completed;
+      }
+      view.results.hidden = !completed || view.results.childElementCount === 0;
+      return;
     }
-    const completed = snapshot && !running ? snapshot : undefined;
-    if (completed !== parts.shown) {
-      if (completed) paintResults(parts.output, completed);
-      else parts.output.empty();
-      parts.shown = completed;
-    }
-    parts.results.hidden = !completed || parts.output.hidden;
-    parts.outcome.empty();
     if (!this.selected || !parts.node) return;
     const run = parts.node.lastRun;
     run.empty();
+    run.createDiv({ cls: "ve-workflow-status", text: label });
     const state = snapshot?.nodes.get(this.selected);
     const current = draft.graph.nodes.get(this.selected);
     if (state && current) run.createDiv({ cls: "ve-workflow-detail", text: describeNodeState(current, state) });

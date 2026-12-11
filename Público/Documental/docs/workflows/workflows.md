@@ -200,8 +200,9 @@ days: [mon, tue, wed, thu, fri]
 `file-modify`, `interval` y `schedule` se lanzan sin que pulses nada, así
 que nunca escriben (ni crean notas con Templater, ni herramientas de
 escritura) y respetan el modo seguro. Solo entran en el registro si el
-evento tiene `workflow`: el panel Details avisa si falta y, al añadir un evento
-a un workflow que ya tiene uno, lo copia. Los relojes se revisan cada 20 s
+evento tiene `workflow`: el panel Details avisa si falta, deja fijarlo para
+todos los eventos a la vez en **General** y, al añadir un evento a un
+workflow que ya tiene uno, lo copia. Los relojes se revisan cada 20 s
 y se paran al cerrar Obsidian; lo que tocaba con Obsidian cerrado no se
 recupera.
 
@@ -261,7 +262,12 @@ con identificador declarado bajo `Público/Lógica/` o `Privado/Lógica/`.
 Al abrir un workflow, su panel **Details** (Detalles) aparece en una pestaña del sidebar
 derecho, sin abrir ventana nueva ni quitarte el foco. El panel sigue tu selección en los dos sentidos: al elegir un nodo en
 el lienzo cambia a ese nodo, y al pulsarlo en la lista se marca la tarjeta.
-Sin nodo elegido muestra la lista y el estado del workflow. Al pasar a una
+Sin nodo elegido muestra la vista del workflow, en secciones plegables:
+**General** (archivo, ruta y el identificador del workflow, que se guarda en
+todos sus eventos y debe ser único en la bóveda), **Eventos** (qué dispara
+cada uno, con aviso si le falta el identificador), **Salidas** (los `return`),
+**Nodos** (plegada; cada nodo con su estado), **Última ejecución** y
+**Conexiones**, con **Conectar por nombre** plegado. Al pasar a una
 nota, la pestaña se pospone o se cierra; el ajuste **Mostrar los detalles con
 el workflow** (Ajustes → General) lo desactiva, y si cierras la pestaña no
 vuelve sola para ese workflow hasta que abras otro. También se abre con el

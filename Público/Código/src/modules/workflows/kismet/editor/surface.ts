@@ -10,7 +10,7 @@ import type { WorkflowInputs } from "../../engine/inputs";
 import { pickWorkflowNode } from "../palette/node-picker";
 import { WorkflowParamsModal } from "../../engine/params-modal";
 import { controls } from "./scene/controls";
-import { addNode, bindNumber, connectFlow, deleteNode, disconnectFlow, editNode, inspect, move, patchNode,
+import { addNode, bindNumber, setWorkflowId as workflowIdDocument, connectFlow, deleteNode, disconnectFlow, editNode, inspect, move, patchNode,
   read, serialize, unbindNumber, type Draft, type Point } from "./scene/document";
 import { eventRunOptions } from "./scene/events";
 import { history } from "./scene/history";
@@ -418,6 +418,11 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
     },
     /** «Volver al workflow» del panel Details (P249): deja el grafo sin selección. */
     clearSelection() { select(undefined, true); },
+    /** Id del workflow en todos los eventos, con un solo paso de deshacer (P250). */
+    setWorkflowId(workflow: string | undefined) {
+      ensureEditable();
+      commit(workflowIdDocument(log.value, workflow, parse, stringify), t("wf.editor.updated"));
+    },
     /** «Ejecutar» del panel Details (P249): pide entradas si el evento las declara. */
     runEvent(id: string) { offerRun(id); },
     detailsState: () => ({ draft: log.value, selection: picked, pins: scene.pins(), wires: scene.wires(), busy: editingLocked() }),
@@ -440,5 +445,5 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
 
 export type WorkflowSurface = Awaited<ReturnType<typeof mountWorkflowSurface>>;
 export type WorkflowDetailsSession = Pick<
-  WorkflowSurface, "detailsState" | "editNode" | "connect" | "disconnect" | "remove" | "clearSelection" | "runEvent"
+  WorkflowSurface, "detailsState" | "editNode" | "connect" | "disconnect" | "remove" | "clearSelection" | "runEvent" | "setWorkflowId"
 >;
