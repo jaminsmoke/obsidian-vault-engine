@@ -14,7 +14,7 @@ import { addNode, bindNumber, connectFlow, deleteNode, disconnectFlow, editNode,
   read, serialize, unbindNumber, type Draft, type Point } from "./document";
 import { eventRunOptions } from "./events";
 import { history } from "./history";
-import { createRenderer } from "./native";
+import { createRenderer } from "./renderer";
 import { describePinMismatch } from "./pin-rules";
 import { createScene, type Selection } from "./scene";
 
@@ -68,7 +68,7 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
   host.replaceChildren(root);
   for (const control of [add, undo, redo, fit, events, run]) control.disabled = true;
 
-  const renderer = await createRenderer(canvas, signal, {
+  const renderer = createRenderer(canvas, signal, {
     validate: (from, to) => Boolean(propose(from, to)),
     submit: connectPins,
     settled: () => act(() => {

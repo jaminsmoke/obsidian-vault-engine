@@ -29,3 +29,7 @@
   touch-action: none;
 }
 .ve-workflow-editor canvas:focus-visible { outline: 2px solid var(--interactive-accent, #c0a3ff); }
+.ve-workflow-editor canvas[data-cursor="grab"] { cursor: grab; }
+.ve-workflow-editor canvas[data-cursor="move"] { cursor: move; }
+.ve-workflow-editor canvas[data-cursor="crosshair"] { cursor: crosshair; }
+.ve-workflow-editor canvas[data-cursor="pointer"] { cursor: pointer; }

@@ -12,7 +12,6 @@ await Promise.all([
     bundle: true,
     external: ["obsidian", "@codemirror/state", "@codemirror/view"],
     format: "cjs",
-    loader: { ".wasm": "binary" },
     define: { "import.meta.url": '""' },
     target: "es2018",
     logLevel: "info",

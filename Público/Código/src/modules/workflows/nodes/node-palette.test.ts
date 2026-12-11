@@ -1,6 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { headerStyles } from "../editor/renderer-icons";
 import { nodeFamilies, nodeLibrary } from "./library";
 import {
   canvasColorForFamily,
@@ -24,21 +23,10 @@ describe("node-palette (P117)", () => {
     }
   });
 
-  test("header.cpp mantiene los mismos acentos que la tabla TS", () => {
-    const cppPath = join(
-      import.meta.dir,
-      "../editor/wasm/native/header.cpp",
-    );
-    const source = readFileSync(cppPath, "utf8");
+  test("los iconos del renderer TS usan los mismos acentos que la tabla (P218)", () => {
     for (const [key, accent] of Object.entries(headerAccentKeys)) {
-      const hex = `0x${accent.toString(16)}`;
-      // Eventos usan kEventAccent; el resto aparece como literales 0x…
-      if (key === "zap" || key === "file-clock" || key === "radio" || key === "history") {
-        expect(source.includes("kEventAccent")).toBe(true);
-        expect(source.toLowerCase()).toContain("0xc03a47");
-        continue;
-      }
-      expect(source.toLowerCase()).toContain(hex.toLowerCase());
+      expect(headerStyles[key]?.accent).toBe(accent);
+      expect(headerStyles[key]?.strokes.length).toBeGreaterThan(0);
     }
   });
 });

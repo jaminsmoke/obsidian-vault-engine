@@ -1,8 +1,8 @@
 /**
  * Fuente única de color (P117).
  * - `canvas`: índice nativo del Canvas de Obsidian (1–6), por familia.
- * - `accent`: RGB del acento del editor integrado (header.cpp), por tipo.
- * Mantener `header.cpp` alineado; el test `node-palette.test.ts` lo comprueba.
+ * - `accent`: RGB del acento del editor integrado (renderer-icons.ts), por tipo.
+ * El test `node-palette.test.ts` comprueba que los iconos usan estos acentos.
  */
 export type PaletteFamily = "event" | "call" | "control" | "variable" | "output";
 export type PaletteKind =
@@ -49,7 +49,7 @@ export const typePalette: Record<PaletteKind, TypeSwatch> = {
   return: { family: "output", accent: 0x56bda8 },
 };
 
-/** Clave de icono en header.cpp → tipo (o alias de evento). */
+/** Clave de icono del editor → tipo (o alias de evento). */
 export const headerAccentKeys: Record<string, number> = {
   zap: typePalette.event.accent,
   "file-clock": typePalette.event.accent,

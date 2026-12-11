@@ -8,7 +8,7 @@ import type { EventNode, WorkflowNode } from "../nodes/types";
 
 import type { Draft, Point } from "./document";
 import { eventHeader } from "./events";
-import type { Renderer } from "./native";
+import type { Renderer } from "./renderer";
 import { nodeProducesList } from "./pin-rules";
 
 type Pin = {

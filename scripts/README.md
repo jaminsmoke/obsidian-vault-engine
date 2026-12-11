@@ -4,7 +4,6 @@ Scripts de mantenimiento del repo que no pertenecen al paquete npm (`Público/C�
 
 | Ruta | Qué es |
 | --- | --- |
-| `workflow-wasm/` | Motor WASM de workflows. Tiene su propio `README.md`. |
 | `release-notes.ts` | Generación de notas de release. |
 | `oauth-connect-probe.mjs` | Sonda/prototipo de conexión OAuth. |
 
