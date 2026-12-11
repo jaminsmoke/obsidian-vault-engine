@@ -53,7 +53,6 @@ describe("discoverProjectVault", () => {
       code: "public_under_private",
       path: "Privado/Documental",
     });
-    expect(snapshot!.issues[0].message).toContain("Privado/Documental");
   });
 
   test("normaliza nombres de zona no canónicos y avisa (P172)", () => {
@@ -71,7 +70,6 @@ describe("discoverProjectVault", () => {
     expect(snapshot!.protocol.zones).toEqual({ private: "Privado", public: "Público" });
     const issue = snapshot!.issues.find((entry) => entry.code === "zones_fixed");
     expect(issue?.path).toBe(PROJECT_VAULT_PROTOCOL_NAME);
-    expect(issue?.message).toContain("Privado");
   });
 
   test("sin problemas el snapshot trae la lista vacía", () => {

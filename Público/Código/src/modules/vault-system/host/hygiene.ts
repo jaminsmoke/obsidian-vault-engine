@@ -6,6 +6,7 @@ import {
   pruneIgnoredUnresolvedLinks,
   PROJECT_VAULT_IGNORE_FILTERS,
   SHOW_UNSUPPORTED_FILES_CONFIG_KEY,
+  type HygieneChanges,
 } from "../hygiene/hygiene";
 
 type VaultConfigApi = {
@@ -18,12 +19,6 @@ type MetadataCacheHygiene = {
   updateUserIgnoreFilters?: () => void;
   isUserIgnored?: (path: string) => boolean;
   unresolvedLinks: Record<string, Record<string, number>>;
-};
-
-/** Diferencias que la higiene introduciría en `configDir/app.json` (P191). */
-export type HygieneChanges = {
-  filtersAdded: string[];
-  showUnsupportedFiles: boolean;
 };
 
 export type HygieneResult = {

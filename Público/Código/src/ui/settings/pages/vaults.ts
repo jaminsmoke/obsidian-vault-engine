@@ -2,6 +2,7 @@ import { Setting, SettingPage, type SettingDefinitionItem } from "obsidian";
 import { t } from "../../../core/i18n";
 import {
   applyProjectVaultHygiene,
+  containmentIssueMessage,
   normalizeHygieneConsent,
   openDocumentMoves,
   openInitProjectVaultModal,
@@ -176,7 +177,7 @@ class VaultsSettingsPage extends SettingPage {
     if (snapshot.issues.length) {
       this.containerEl.createEl("h3", { text: t("settings.vaults.issues") });
       for (const issue of snapshot.issues) {
-        new Setting(this.containerEl).setName(issue.path).setDesc(issue.message);
+        new Setting(this.containerEl).setName(issue.path).setDesc(containmentIssueMessage(issue));
       }
     }
   }

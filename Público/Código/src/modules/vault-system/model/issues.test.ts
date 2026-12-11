@@ -21,8 +21,8 @@ function snapshot(issues: ContainmentIssue[]): ProjectVaultSnapshot {
 }
 
 const issues: ContainmentIssue[] = [
-  { code: "public_under_private", path: "Privado/Documental", message: "privada" },
-  { code: "zone_mismatch", path: "Público/Código", message: "pública" },
+  { code: "public_under_private", path: "Privado/Documental" },
+  { code: "zone_mismatch", path: "Público/Código", zone: "public" },
 ];
 
 describe("issuesForTarget (P171)", () => {

@@ -83,6 +83,9 @@ export type SubVaultProtocol = {
 };
 
 /** Problema de contención entre una subbóveda y su zona. */
+/** Rol de una carpeta en el árbol Vault System (explorer, panel y capas de reglas). */
+export type VaultTreeRole = "project" | "zone" | "subvault";
+
 export type ContainmentIssue = {
   code:
     | "public_under_private"
@@ -90,7 +93,8 @@ export type ContainmentIssue = {
     | "path_outside_zone"
     | "zones_fixed";
   path: string;
-  message: string;
+  /** Zona declarada por el protocolo (solo `zone_mismatch`). */
+  zone?: VaultZone;
 };
 
 export type SubVaultRef = {

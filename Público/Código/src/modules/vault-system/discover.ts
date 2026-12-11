@@ -1,7 +1,6 @@
 import { posix } from "../../core/data/paths/posix";
 import type { PathExists, ReadText } from "./git/presence";
 import { detectGitPresence } from "./git/presence";
-import { t } from "../../core/i18n";
 import {
   ALL_VAULT_TYPES,
   ALL_VAULT_ZONES,
@@ -55,10 +54,6 @@ export function discoverProjectVault(options: DiscoverOptions): ProjectVaultSnap
     zoneIssues.push({
       code: "zones_fixed",
       path: protocolPath,
-      message: t("vs.zonesFixed", {
-        private: ZONE_FOLDER.private,
-        public: ZONE_FOLDER.public,
-      }),
     });
     protocol = {
       ...protocol,

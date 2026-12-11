@@ -10,14 +10,15 @@ import {
   projectVaultIdFromName,
 } from "../scaffold/init-eligibility";
 import { initHygieneLines, initReportKey, initWarningLines } from "../scaffold/init-messages";
-import { scaffoldEmptyProjectVault } from "../scaffold/scaffold";
+import { scaffoldEmptyProjectVault } from "./scaffold";
 import { mergeProjectVaultGitignore } from "../scaffold/gitignore-template";
-import { applyProjectVaultHygiene, type HygieneChanges } from "./hygiene";
+import { applyProjectVaultHygiene } from "./hygiene";
+import type { HygieneChanges } from "../hygiene/hygiene";
 import { ensureHygieneConsent } from "./hygiene-consent";
 import { detectGitPresenceAsync } from "../git/presence";
 import { discoverProjectVaultFromAppAsync } from "./obsidian";
-import { refreshProjectVaultExplorer } from "./explorer-refresh";
-import { openDocumentMoves } from "./document-moves";
+import { refreshProjectVaultExplorer } from "./explorer/explorer-refresh";
+import { openDocumentMoves } from "./document-moves-modal";
 import { NOTICE_MS, noticeError } from "./notices";
 import { errorMessage } from "../../../core/runtime/errors";
 import { posix } from "../../../core/data/paths/posix";

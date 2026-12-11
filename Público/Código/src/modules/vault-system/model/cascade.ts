@@ -4,8 +4,7 @@ import {
   type RuleLayer,
 } from "../protocol/rules";
 import type { DashboardTarget } from "./dashboard";
-import type { VaultTreeRole } from "./tree";
-import type { PublicAccess, ProjectVaultSnapshot } from "./types";
+import type { ProjectVaultSnapshot, PublicAccess, VaultTreeRole } from "./types";
 
 export type CascadeField = "title" | "publicAccess";
 

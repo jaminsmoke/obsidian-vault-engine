@@ -14,7 +14,7 @@ export default defineConfig([
       // Sondas Node/bun en la raíz del repo; no son código del plugin.
       "../../scripts/**",
       // Tests con happy-dom (parchean HTMLElement; chocan con tipado Obsidian/eslint).
-      "src/modules/vault-system/host/explorer-trailing.test.ts",
+      "src/modules/vault-system/host/explorer/explorer-trailing.test.ts",
     ],
   },
   ...obsidianmd.configs.recommended,

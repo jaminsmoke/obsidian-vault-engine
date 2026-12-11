@@ -1,5 +1,5 @@
 import { t } from "../../../core/i18n";
-import type { HygieneChanges } from "../host/hygiene";
+import type { HygieneChanges } from "../hygiene/hygiene";
 import type { GitPresence } from "../model/types";
 
 /** Elección del mensaje del init según lo que realmente cambió (P178). */

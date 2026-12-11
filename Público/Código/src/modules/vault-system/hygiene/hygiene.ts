@@ -1,6 +1,12 @@
 import { posix } from "../../../core/data/paths/posix";
 import { isPathInside } from "../../../core/data/paths/inside";
 
+/** Diferencias que la higiene introduciría en `configDir/app.json` (P191). */
+export type HygieneChanges = {
+  filtersAdded: string[];
+  showUnsupportedFiles: boolean;
+};
+
 /** Filtros que un Project Vault en un repo de código suele querer excluir. */
 export const PROJECT_VAULT_IGNORE_FILTERS = [
   "node_modules",

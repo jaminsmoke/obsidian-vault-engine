@@ -1,12 +1,12 @@
 import { optionalLayersForTarget, type RuleLayer } from "../protocol/rules";
 import { USER_RULE_DEFAULTS } from "../protocol/user-rules";
 import type { DashboardTarget } from "./dashboard";
-import type { VaultTreeRole } from "./tree";
 import type {
   ProjectVaultSnapshot,
   ScopeUserRule,
   UserRuleKind,
   UserRuleParams,
+  VaultTreeRole,
 } from "./types";
 
 export type EffectiveUserRule = {

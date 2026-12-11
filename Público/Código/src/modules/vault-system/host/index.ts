@@ -4,6 +4,7 @@
  * se expone en `../index.ts`.
  */
 export { discoverProjectVaultFromAppAsync } from "./obsidian";
+export { containmentIssueMessage } from "./issue-message";
 export { applyProjectVaultHygiene } from "./hygiene";
 export {
   hygieneAllowed,
@@ -13,10 +14,10 @@ export {
 export {
   refreshProjectVaultExplorer,
   registerProjectVaultExplorer,
-} from "./explorer";
-export { openVaultControlPanel } from "./control-panel";
-export { registerVaultControlMenu } from "./explorer-menu";
-export { openDocumentMoves } from "./document-moves";
+} from "./explorer/explorer";
+export { openVaultControlPanel } from "./panel/control-panel";
+export { registerVaultControlMenu } from "./explorer/explorer-menu";
+export { openDocumentMoves } from "./document-moves-modal";
 export {
   offerPrivateIgnore,
   openInitProjectVaultModal,

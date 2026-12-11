@@ -1,12 +1,12 @@
-import type { VaultTreeRole } from "../model/tree";
-import { parseScopeUserRules } from "./user-rules";
 import type {
   OptionalVaultRules,
   ProjectVaultSnapshot,
   PublicAccess,
+  VaultTreeRole,
   VaultType,
   VaultZone,
 } from "../model/types";
+import { parseScopeUserRules } from "./user-rules";
 
 /** Capa de opcionales en la cascada project → zone → subvault. */
 export type RuleLayer = {

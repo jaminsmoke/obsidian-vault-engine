@@ -1,4 +1,3 @@
-import { t } from "../../../core/i18n";
 import { isUnderPrivateZone, isUnderPublicZone } from "./paths";
 import type {
   ContainmentIssue,
@@ -12,6 +11,7 @@ export type { ContainmentIssue };
  * Reglas de contención:
  * - Una subbóveda pública no puede vivir bajo la carpeta privada.
  * - `protocol.zone` debe coincidir con la carpeta donde está el `vault.json`.
+ * Sin texto: la presentación traduce por `code` (host/issue-message.ts, P233).
  */
 export function validateContainment(
   project: ProjectVaultProtocol,
@@ -29,7 +29,6 @@ export function validateContainment(
       issues.push({
         code: "public_under_private",
         path: sub.path,
-        message: t("vs.publicUnderPrivate", { path: sub.path }),
       });
       continue;
     }
@@ -38,7 +37,7 @@ export function validateContainment(
       issues.push({
         code: "zone_mismatch",
         path: sub.path,
-        message: t("vs.zoneMismatch", { path: sub.path, zone: "private" }),
+        zone: "private",
       });
       continue;
     }
@@ -47,7 +46,7 @@ export function validateContainment(
       issues.push({
         code: "zone_mismatch",
         path: sub.path,
-        message: t("vs.zoneMismatch", { path: sub.path, zone: "public" }),
+        zone: "public",
       });
       continue;
     }
@@ -56,7 +55,6 @@ export function validateContainment(
       issues.push({
         code: "path_outside_zone",
         path: sub.path,
-        message: t("vs.pathOutsideZone", { path: sub.path }),
       });
     }
   }

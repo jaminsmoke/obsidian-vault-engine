@@ -4,12 +4,10 @@ import { isUnderPrivateZone, isUnderPublicZone } from "./paths";
 import type {
   GitPresence,
   ProjectVaultSnapshot,
+  VaultTreeRole,
   VaultType,
   VaultZone,
 } from "./types";
-
-/** Rol de una carpeta en el árbol Vault System (explorer). */
-export type VaultTreeRole = "project" | "zone" | "subvault";
 
 /** Etiqueta corta de rol (como workspaces / family / workspace). */
 export function vaultTreeRoleLabel(role: VaultTreeRole): string {
