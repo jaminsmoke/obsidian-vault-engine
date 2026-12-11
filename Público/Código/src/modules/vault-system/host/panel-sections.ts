@@ -5,6 +5,7 @@ import type { VaultType } from "../model/types";
 export type PanelSectionId =
   | "issues"
   | "health"
+  | "details"
   | "userRules"
   | "inheritance"
   | "fixedRules"
@@ -18,6 +19,7 @@ export function defaultPanelSectionState(): PanelSectionState {
   return {
     issues: true,
     health: true,
+    details: true,
     userRules: true,
     inheritance: true,
     fixedRules: true,

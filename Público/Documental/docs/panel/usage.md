@@ -109,8 +109,9 @@ Ajustes → Vault Engine Tools se organiza por páginas:
   Project a Zona y SubVault sin cerrarse. Su título identifica el nodo y su
   ámbito, y una cabecera con chips resume track, publicación, visibilidad,
   candado en privados y número de problemas; los datos secundarios (id, ruta,
-  tipo y zona) quedan debajo. El orden es **Alertas → Salud → Reglas →
-  Herencia → Reglas fijas → Contenido → Avanzado**, con cada sección plegable y su estado conservado al
+  tipo y zona) quedan debajo. El orden es **Alertas → Salud → Detalles →
+  Reglas → Herencia → Reglas fijas → Contenido → Avanzado** (Detalles solo en
+  Proyecto y SubVault), con cada sección plegable y su estado conservado al
   guardar o **Re-descubrir**; Salud colapsada enseña su resumen y usa icono y
   palabra, nunca solo color. Abrir el protocolo, copiar su ruta o su JSON,
   re-descubrir y ver el JSON en RAW viven en **Avanzado**, cerrada por defecto
@@ -127,12 +128,15 @@ Ajustes → Vault Engine Tools se organiza por páginas:
   acotado del subárbol: si queda parcial se dice «sin comprobar del todo») y se
   ve en Salud y en cada fila: Cumple, No cumple con los peores casos, o Apagada.
 
-  **Herencia** se presenta en filas, una por campo (Título y Acceso a público):
-  cada fila muestra la línea de herencia Proyecto → Zona → SubVault con el
-  valor de cada nivel, el nodo que gana marcado y el efectivo del borrador con
-  su fuente, todo en vivo mientras editas. La fila no aplicable (el título en
-  una zona, el acceso fuera de la Lógica privada) se muestra atenuada con su
-  motivo. El acceso se elige con un control segmentado (Heredar o Sin definir ·
+  **Detalles** (Proyecto y SubVault) reúne el nombre editable de ese ámbito —
+el del Proyecto solo se cambia en su panel; el de una Zona es fijo— junto a
+  sus datos de solo lectura (id y ruta en Proyecto; ruta en SubVault).
+
+  **Herencia** muestra solo el Acceso a público: su fila dibuja la línea de
+  herencia Proyecto → Zona → SubVault con el valor de cada nivel, el nodo que
+  gana marcado y el efectivo del borrador con su fuente, todo en vivo mientras
+  editas. La fila no aplicable (el acceso fuera de la Lógica privada) se
+  muestra atenuada con su motivo. El acceso se elige con un control segmentado (Heredar o Sin definir ·
   Denegar · Permitir; en Proyecto y Zona es el valor *por defecto* para sus
   Lógica privadas) con aviso inline antes de dejar el efectivo en Permitir y
   confirmación al guardar. Ese efectivo coincide con lo que se guardará y es

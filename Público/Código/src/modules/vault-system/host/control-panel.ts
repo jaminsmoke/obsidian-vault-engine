@@ -1,4 +1,4 @@
-import { Modal, Notice, TFile, setIcon } from "obsidian";
+import { Modal, Notice, Setting, TFile, setIcon } from "obsidian";
 import { t } from "../../../core/i18n";
 import { ConfirmMessageModal } from "../../../ui/modals";
 import { syncProjectVaultIcons } from "../../../integrations/obsidian/iconic";
@@ -332,6 +332,29 @@ class VaultControlPanelModal extends Modal {
     preview.createEl("pre", { text: json });
   }
 
+  /** Detalles del ámbito (P209): nombre editable de Proyecto/SubVault + datos fijos. */
+  private renderDetails(contentEl: HTMLElement, snapshot: ProjectVaultSnapshot): void {
+    new Setting(contentEl)
+      .setName(t("vs.panel.titleField"))
+      .setDesc(t("vs.panel.titleFieldDesc"))
+      .addText((text) =>
+        text.setValue(this.draftTitle).onChange((value) => {
+          this.draftTitle = value;
+          this.syncDirty();
+        }),
+      );
+    if (this.target.kind === "project") {
+      new Setting(contentEl)
+        .setName(t("vs.fixed.projectId"))
+        .setDesc(snapshot.protocol.id);
+    }
+    new Setting(contentEl)
+      .setName(t("vs.panel.path"))
+      .setDesc(
+        this.target.kind === "project" ? snapshot.root || "/" : this.target.path,
+      );
+  }
+
   private renderUserRules(contentEl: HTMLElement, snapshot: ProjectVaultSnapshot): void {
     renderPanelUserRules(contentEl, {
       snapshot,
@@ -355,19 +378,12 @@ class VaultControlPanelModal extends Modal {
     this.rulesRefresh = renderRuleRows(contentEl, {
       targetKind: this.target.kind,
       nodeRole: this.nodeRole(),
-      titleApplicable: this.canEditTitle(),
       accessApplicable: this.canEditPublicAccess(),
-      draftTitle: this.draftTitle,
       draftAccess: this.draftPublicAccess,
       rows: this.cascadeRowsWithDraft(snapshot),
       allowRisk: this.allowRisk(),
       displayAccess: (value) => this.displayAccess(value),
       scopeLabel: (role) => this.scopeLabelFor(role),
-      onTitleChange: (value) => {
-        this.draftTitle = value;
-        this.refreshRuleRows();
-        this.syncDirty();
-      },
       onAccessChange: (value) => {
         this.draftPublicAccess = value;
         this.refreshRuleRows();
@@ -380,8 +396,7 @@ class VaultControlPanelModal extends Modal {
   private cascadeRowsWithDraft(
     snapshot: ProjectVaultSnapshot,
   ): ReturnType<typeof cascadeRowsAfterDraft> {
-    const draft: { title?: string; publicAccess?: PublicAccess } = {};
-    if (this.canEditTitle()) draft.title = this.draftTitle;
+    const draft: { publicAccess?: PublicAccess } = {};
     if (this.canEditPublicAccess()) draft.publicAccess = this.draftPublicAccess;
     return cascadeRowsAfterDraft(snapshot, this.target, draft);
   }
@@ -514,6 +529,11 @@ class VaultControlPanelModal extends Modal {
           },
         },
       );
+    }
+
+    if (this.target.kind !== "zone") {
+      const details = this.section("details", contentEl, t("vs.panel.details"));
+      this.renderDetails(details.body, snapshot);
     }
 
     const userRules = this.section("userRules", contentEl, t("vs.panel.rules"));

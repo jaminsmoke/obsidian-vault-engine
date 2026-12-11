@@ -75,15 +75,12 @@ export function renderAccessSegmented(
 export type RuleRowsOptions = {
   targetKind: "project" | "zone" | "subvault";
   nodeRole: VaultTreeRole;
-  titleApplicable: boolean;
   accessApplicable: boolean;
-  draftTitle: string;
   draftAccess: AccessDraft;
   rows: CascadeRow[];
   allowRisk: boolean;
   displayAccess: (value: PublicAccess | undefined) => string;
   scopeLabel: (role: VaultTreeRole) => string;
-  onTitleChange: (value: string) => void;
   onAccessChange: (value: AccessDraft) => void;
 };
 
@@ -239,15 +236,6 @@ export function renderRuleRows(
   };
 
   buildRow(
-    "title",
-    t("vs.panel.titleField"),
-    "type",
-    options.titleApplicable
-      ? t("vs.panel.titleFieldDesc")
-      : t("vs.panel.titleZoneNa"),
-    options.titleApplicable,
-  );
-  buildRow(
     "publicAccess",
     accessLabel(options.targetKind),
     "shield",
@@ -261,19 +249,6 @@ export function renderRuleRows(
   for (const rowEl of Array.from(parent.querySelectorAll<HTMLElement>(".ve-vault-rule-row"))) {
     const host = rowEl.createDiv({ cls: "ve-vault-rule-control" });
     controls.set(rowEl.dataset.field as CascadeField, host);
-  }
-
-  const titleControl = controls.get("title");
-  if (options.titleApplicable && titleControl) {
-    const input = titleControl.createEl("input", {
-      cls: "ve-vault-rule-input",
-      type: "text",
-    });
-    input.value = options.draftTitle;
-    input.setAttribute("aria-label", t("vs.panel.titleField"));
-    input.addEventListener("input", () => {
-      options.onTitleChange(input.value);
-    });
   }
 
   const accessControl = controls.get("publicAccess");
