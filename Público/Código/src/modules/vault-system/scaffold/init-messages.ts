@@ -1,3 +1,6 @@
+import { t } from "../../../core/i18n";
+import type { GitPresence } from "../model/types";
+
 /** Elección del mensaje del init según lo que realmente cambió (P178). */
 export type InitOutcome = {
   /** La bóveda ya tenía protocolo antes de este intento. */
@@ -18,4 +21,48 @@ export function initReportKey(outcome: InitOutcome): InitMessageKey {
     return "vs.init.already";
   }
   return "vs.init.done";
+}
+
+export type IgnoreResult = "created" | "updated" | "unchanged" | "needed";
+
+export type IgnoreMessageKey =
+  | "vs.ignore.created"
+  | "vs.ignore.changed"
+  | "vs.ignore.unchanged";
+
+/**
+ * P189: `unchanged` solo significa «ya estaba» si el `.gitignore` existía antes
+ * del scaffold. En una bóveda vacía lo crea la propia inicialización.
+ */
+export function initIgnoreKey(
+  result: IgnoreResult,
+  hadGitignore: boolean,
+): IgnoreMessageKey {
+  if (result === "created") return "vs.ignore.created";
+  if (result === "unchanged") {
+    return hadGitignore ? "vs.ignore.unchanged" : "vs.ignore.created";
+  }
+  return "vs.ignore.changed";
+}
+
+/**
+ * Líneas de aviso del informe de init. P190: el recordatorio de archivos ya
+ * versionados solo se añade cuando hay repositorio Git.
+ */
+export function initWarningLines(input: {
+  outside: string;
+  ignoreResult: IgnoreResult | null;
+  hadGitignore: boolean;
+  git: GitPresence;
+}): string[] {
+  const lines = [input.outside];
+  if (input.ignoreResult) {
+    lines.push(t(initIgnoreKey(input.ignoreResult, input.hadGitignore)));
+  } else {
+    lines.push(
+      t(input.git === "none" ? "vs.ignore.checkFailed" : "vs.init.ignoreWarning"),
+    );
+  }
+  if (input.git !== "none") lines.push(t("vs.init.trackedWarning"));
+  return lines;
 }

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 import {
   WORKFLOW_FILE_EXTENSION,
@@ -231,5 +231,25 @@ describe("parse/serialize .workflow", () => {
     expect(templaterReturn?.type === "return" ? templaterReturn.name : undefined)
       .toBe("acta");
     expect(templater.nodes.get("acta")?.type).toBe("templater");
+  });
+
+  test("las plantillas de Templater de los ejemplos existen en el repo (P188)", () => {
+    const repoRoot = resolve(workflowsRoot, "../..");
+    const workflows = walk(workflowsRoot).filter((path) => path.endsWith(".workflow"));
+    const templates: string[] = [];
+    for (const path of workflows) {
+      const graph = readWorkflowGraph(
+        parseWorkflowDocument(readFileSync(path, "utf8")),
+        Bun.YAML.parse,
+      );
+      for (const node of graph.nodes.values()) {
+        if (node.type === "templater") templates.push(node.template);
+      }
+    }
+    expect(templates.length).toBeGreaterThan(0);
+    for (const template of templates) {
+      expect(existsSync(resolve(repoRoot, template))).toBe(true);
+      expect(template.startsWith("Workspaces/")).toBe(false);
+    }
   });
 });

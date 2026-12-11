@@ -17,3 +17,19 @@ export function detectGitPresence(exists: PathExists, readText?: ReadText): GitP
   if (config && REMOTE_SECTION.test(config)) return "remote";
   return "local";
 }
+
+export type AsyncPathExists = (relativePath: string) => Promise<boolean>;
+export type AsyncReadText = (relativePath: string) => Promise<string | undefined>;
+
+/** Variante asíncrona para el adaptador de Obsidian (`adapter.exists`). */
+export async function detectGitPresenceAsync(
+  exists: AsyncPathExists,
+  readText?: AsyncReadText,
+): Promise<GitPresence> {
+  const hasGitDir = (await exists(".git")) || (await exists(".git/HEAD"));
+  if (!hasGitDir) return "none";
+
+  const config = await readText?.(".git/config");
+  if (config && REMOTE_SECTION.test(config)) return "remote";
+  return "local";
+}

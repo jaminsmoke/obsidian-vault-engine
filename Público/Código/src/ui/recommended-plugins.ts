@@ -25,7 +25,10 @@ export class RecommendedPluginsModal extends Modal {
   private readonly pending = new Set<RecommendedPluginId>();
   private canInstall = false;
 
-  constructor(private readonly plugin: VaultEnginePlugin) {
+  constructor(
+    private readonly plugin: VaultEnginePlugin,
+    private readonly onFinished?: () => void,
+  ) {
     super(plugin.app);
   }
 
@@ -127,6 +130,15 @@ export class RecommendedPluginsModal extends Modal {
   }
 
   private async finish(save: boolean): Promise<void> {
+    try {
+      await this.applyChoice(save);
+    } finally {
+      // P187: solo update() recalcula las definiciones de la página.
+      this.onFinished?.();
+    }
+  }
+
+  private async applyChoice(save: boolean): Promise<void> {
     this.plugin.settings.pluginsPrompted = true;
     if (!save) {
       for (const recommended of RECOMMENDED_PLUGINS) {

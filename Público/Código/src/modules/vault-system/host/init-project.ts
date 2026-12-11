@@ -9,10 +9,11 @@ import {
   isEligibleForProjectVaultInit,
   projectVaultIdFromName,
 } from "../scaffold/init-eligibility";
-import { initReportKey } from "../scaffold/init-messages";
+import { initReportKey, initWarningLines } from "../scaffold/init-messages";
 import { scaffoldEmptyProjectVault } from "../scaffold/scaffold";
 import { mergeProjectVaultGitignore } from "../scaffold/gitignore-template";
 import { applyProjectVaultHygiene } from "./hygiene";
+import { detectGitPresenceAsync } from "../git/presence";
 import { discoverProjectVaultFromAppAsync } from "./obsidian";
 import { refreshProjectVaultExplorer } from "./explorer-refresh";
 import { openDocumentMoves } from "./document-moves";
@@ -194,6 +195,8 @@ class InitProjectVaultModal extends Modal {
     this.busy = true;
     try {
       const adapter = this.app.vault.adapter;
+      // P189: distinguir un .gitignore previo del que crea el propio scaffold.
+      const hadGitignore = await adapter.exists(".gitignore");
       const protocolExists = await adapter.exists(PROJECT_VAULT_PROTOCOL_NAME);
       const already = Boolean(this.plugin.projectVault) || protocolExists;
       if (protocolExists) {
@@ -230,8 +233,18 @@ class InitProjectVaultModal extends Modal {
       } catch {
         outside = t("vs.init.outsideUnknown");
       }
-      const warning = [outside, ignoreResult ? t(ignoreResult === "unchanged" ? "vs.ignore.unchanged" : "vs.ignore.changed") : t("vs.init.ignoreWarning"),
-        t("vs.init.trackedWarning")].join("\n");
+      // P190: sin repositorio no hay «archivos ya versionados» que avisar.
+      const git = await detectGitPresenceAsync(
+        (path) => adapter.exists(path),
+        async (path) =>
+          (await adapter.exists(path)) ? adapter.read(path) : undefined,
+      ).catch(() => "none" as const);
+      const warning = initWarningLines({
+        outside,
+        ignoreResult: ignoreResult ?? null,
+        hadGitignore,
+        git,
+      }).join("\n");
       if (report.failed.length || report.missing.length) {
         const failed = report.failed.map((entry) => `${entry.path}: ${entry.message}`).join("; ");
         this.reportText = [summary, failed && t("vs.init.failed", { files: failed }),

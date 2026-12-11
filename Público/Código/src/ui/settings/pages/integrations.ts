@@ -17,6 +17,7 @@ import type { VaultEngineSettingTab } from "../tab";
 import { ToolsSettingsPage } from "../tools-panel/page";
 import { buildCatalogSettingsPage } from "./catalog";
 import { buildConnectionSettingsPage } from "./connection";
+import { refreshSettingsPage } from "./refresh";
 import { rememberSection } from "./remember-section";
 import { buildStatusSettingsPage } from "./status";
 
@@ -113,7 +114,9 @@ function pluginItems(tab: VaultEngineSettingTab): SettingDefinitionItem[] {
                 .setButtonText(t("integrations.install"))
                 .setCta()
                 .onClick(() => {
-                  void promptAssistedInstall(tab.plugin, recommended, () => tab.display());
+                  void promptAssistedInstall(tab.plugin, recommended, () =>
+                    refreshSettingsPage(tab),
+                  );
                 }),
             );
           }
@@ -132,7 +135,7 @@ function pluginItems(tab: VaultEngineSettingTab): SettingDefinitionItem[] {
       render: (setting) => {
         setting.addButton((button) =>
           button.setButtonText(t("integrations.review")).onClick(() => {
-            new RecommendedPluginsModal(tab.plugin).open();
+            new RecommendedPluginsModal(tab.plugin, () => refreshSettingsPage(tab)).open();
           }),
         );
       },

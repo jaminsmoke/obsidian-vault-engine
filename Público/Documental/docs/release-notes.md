@@ -2,6 +2,13 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.68
+
+- **Integraciones se actualiza al instalar (P187).** La página recalcula su estado con `update()` tras la instalación individual o el lote, así que las filas pasan a «Habilitado» sin cerrar Ajustes.
+- **El ejemplo Acta de reunión funciona (P188).** Sus rutas apuntan ya a `Público/Lógica/…` y las actas se crean en `Privado/Lógica/Actas`; un test falla si un ejemplo referencia una plantilla inexistente.
+- **El informe del init no miente sobre `.gitignore` (P189).** En una bóveda vacía avisa de que lo creó la propia inicialización, no de que ya estaba presente.
+- **Sin aviso de Git cuando no hay repositorio (P190).** El recordatorio de archivos ya versionados solo aparece si la bóveda tiene Git.
+
 ## 0.8.67
 
 - **Composio agrupa sus ajustes (P186).** Estado, Conexión, Catálogo y Herramientas pasan a subpáginas de Integraciones → Composio. Ajustes se queda en General, Integraciones, Seguridad y Avanzado; los enlaces antiguos (`status`, `connection`, `catalog`, `tools`) redirigen solos.
