@@ -185,6 +185,10 @@
   padding-bottom: 1.25rem;
 }
 
+.modal.ve-vault-modal-wide {
+  width: min(680px, 94vw);
+}
+
 .ve-vault-title-icon {
   display: inline-flex;
   align-items: center;
