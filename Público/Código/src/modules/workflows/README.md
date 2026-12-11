@@ -6,7 +6,7 @@ Puerta pública: `index.ts`. Su parte pura (sin Obsidian, usable en tests de otr
 | --- | --- |
 | `kismet/` | Todo el grafo de nodos. |
 | `kismet/document/` | Formato `.workflow` (JSON de tarjetas y flechas), lectura del grafo y reescritura de tarjetas. |
-| `kismet/nodes/` | Tipos de nodo, parseo, catálogo, familias, paleta de colores, pines y resúmenes. |
+| `kismet/nodes/` | Tipos de nodo, parseo, resúmenes y pines. `definition.ts` es el contrato `NodeDefinition`; `families/<familia>/` declara cada tipo (y los subtipos de Evento); `library.ts` es el registro central; `node-palette.ts`, la única fuente de color. |
 | `kismet/editor/` | Editor propio de `.workflow`: `view.ts`, `surface.ts`, `commands.ts`, `styles.css`. |
 | `kismet/editor/renderer/` | Renderer Canvas 2D: geometría, cámara, iconos y contraste. |
 | `kismet/editor/scene/` | Escena (nodos, pines, cables), documento editable, historial, controles y eventos. |

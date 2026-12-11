@@ -8,9 +8,13 @@ panel o el propio editor.
 
 Los workflows viven en archivos **`.workflow`** bajo **Lógica**
 (`Público/Lógica/` o `Privado/Lógica/`, en plano o en carpetas libres).
-Ábrelos en Obsidian para editarlos y ejecutarlos desde el propio archivo: el
-documento conserva la estructura de tarjetas y flechas de Canvas. Los
-archivos `.canvas` siguen abriéndose en Canvas.
+Ábrelos en Obsidian para editarlos y ejecutarlos desde el propio archivo, en
+el editor de grafos del plugin. El documento guarda tarjetas y flechas en
+JSON, y cada tarjeta lleva su configuración en un bloque ` ```ve-workflow `
+(los bloques antiguos ` ```composio-workflow ` se siguen leyendo). Un `.canvas`
+antiguo se sigue leyendo y ejecutando, pero se abre en el Canvas de Obsidian,
+sin inspector ni comandos de workflow: para editarlo como workflow, pásalo a
+`.workflow`.
 
 > **Empieza simple.** Si es tu primera vez, crea un `.workflow` con el comando
 > **Crear workflow en Lógica…** (hace falta la Project API key), conéctale una
@@ -25,7 +29,7 @@ cuando el texto cambia.
 La carpeta viene prerrellenada con la de la nota activa y se puede vaciar con
 la ✕ del campo; debajo se ve la ruta final completa antes de crear.
 
-![Workflow en Canvas con tres nodos conectados: evento, herramienta y salida](../images/workflows/workflow.png)
+![Editor de workflows con tres nodos conectados: evento, herramienta y salida](../images/workflows/workflow.png)
 
 ## Crear y conectar nodos
 
@@ -40,8 +44,8 @@ Para añadir un nodo hay dos caminos:
 - **Clic derecho en una zona vacía → Añadir nodo de workflow.** Eliges una
   familia y después un nodo o un destino; la tarjeta aparece donde hiciste
   clic, con un ID único.
-- **Comando «Añadir nodo de workflow»** desde la paleta: busca un hueco cerca
-  del centro. Al elegir una herramienta se abre un selector con las
+- **Comando «Añadir nodo de workflow»** desde la paleta, con un `.workflow`
+  abierto: busca un hueco cerca del centro. Al elegir una herramienta se abre un selector con las
   herramientas de lectura del catálogo; al elegir **Llamar workflow**, otro
   con los workflows que declaran identificador bajo Lógica.
 
@@ -55,11 +59,15 @@ guarda los cambios en el archivo y ofrece deshacer, rehacer y encuadrar.
 
 | Familia | Qué reúne |
 | --- | --- |
-| **Evento** | El arranque: manual, al abrir una página o personalizado. |
+| **Evento** | El arranque: manual, al abrir una work page, al abrir una nota (`file-open`) o personalizado. |
 | **Llamada** | Cuatro destinos: herramienta de Composio, otro workflow, consulta de Dataview y creación de nota con Templater. |
 | **Control** | Recorrer listas y decidir con condiciones. |
 | **Variable** | Asignar un valor reutilizable en la ejecución. |
 | **Salida** | Mostrar dentro del workflow o publicar con nombre para otros. |
+
+Cada familia tiene un color fijo en la cabecera del nodo y en las tarjetas:
+Evento rojo, Llamada cian, Control ámbar, Variable rosa y Salida verde. Dentro
+de una familia, cada tipo y cada subtipo de evento lleva su propio icono.
 
 En el inspector, el selector **Destino de la llamada** cambia entre los
 cuatro tipos de la familia Llamada. El cambio reescribe la tarjeta, borra
@@ -94,7 +102,7 @@ un argumento toma el ID del elemento actual.
 
 ### Eventos: cuándo arranca el workflow
 
-El nodo `event` decide el arranque. Los tres subtipos:
+El nodo `event` decide el arranque. Los cuatro subtipos:
 
 - **Manual:** pulsas Ejecutar workflow. Si el archivo aún usa `type: start`,
   el plugin lo trata como manual y el inspector ofrece **Migrar a evento**.
@@ -103,6 +111,12 @@ El nodo `event` decide el arranque. Los tres subtipos:
   modo seguro activo, la página y los workflows que ejecuta deben estar en
   carpetas de confianza. Las notas Markdown normales no se autoejecutan al
   abrirse: se ejecutan con su botón.
+- **Al abrir una nota (`file-open`):** se ejecuta al abrir cualquier nota que
+  encaje con `match`, que es obligatorio: una carpeta (`Notas` o `Notas/**`
+  para todo lo que cuelga de ella), `Notas/*` (solo ese nivel), un glob
+  (`Diario/*.md`) o una etiqueta (`tag:#reunion`). Se dispara una vez por
+  nota y pestaña. Con modo seguro, la nota y el workflow deben estar en
+  carpetas de confianza.
 - **Personalizado (`custom`):** se lanza por nombre con el comando
   **Lanzar evento…**, que muestra un selector y, si el evento
   declara parámetros, un formulario. Los nombres son únicos en la bóveda;
@@ -127,6 +141,15 @@ type: event
 id: abrir
 event: page-open
 workflow: mi.workflow
+```
+
+Y uno que arranca al abrir cualquier nota de una carpeta:
+
+```yaml
+type: event
+id: al-abrir-nota
+event: file-open
+match: "Reuniones/**"
 ```
 
 Como alternativa programática también puedes lanzar el evento desde la API
