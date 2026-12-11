@@ -18,9 +18,8 @@ import {
 } from "../protocol/format";
 import { findSubvault, type VaultTreeRole } from "../model/tree";
 import {
-  dashboardChildren,
   dashboardLabel,
-  dashboardTrail,
+  zoneSubvaultCounts,
   type DashboardTarget,
 } from "../model/dashboard";
 import { cascadeRowsAfterDraft, effectiveAfterDraft } from "../model/cascade";
@@ -44,22 +43,16 @@ import { discoverProjectVaultFromAppAsync } from "./obsidian";
 import { refreshProjectVaultExplorer } from "./explorer-refresh";
 import { applyProjectVaultHygiene } from "./hygiene";
 import { issuesForTarget } from "../model/issues";
-import {
-  healthSummaryText,
-  renderPanelHealth,
-  type HealthItemId,
-} from "./panel-health";
+import { renderPanelHealth, type HealthItemId } from "./panel-health";
 import { renderPanelIssues } from "./panel-issues";
 import { renderRuleRows, type RuleRowsRefresh } from "./panel-rules";
+import { renderPanelTitle, type PanelSectionId } from "./panel-sections";
 import {
-  defaultPanelSectionState,
-  panelSection,
-  renderPanelTitle,
-  type PanelSectionHandle,
-  type PanelSectionId,
-} from "./panel-sections";
+  renderPanelSectionMenu,
+  renderPanelSidebar,
+  type PanelSectionMenuItem,
+} from "./panel-sidebar";
 import { renderPanelHeader } from "./panel-header";
-import { renderPanelChildren } from "./panel-content";
 import { renderPanelFixedRules } from "./panel-fixed-rules";
 import { renderPanelDetails } from "./panel-details";
 import {
@@ -96,7 +89,8 @@ export function openVaultControlPanel(
 
 class VaultControlPanelModal extends Modal {
   private target: ControlPanelTarget;
-  private trail: ControlPanelTarget[] = [];
+  private activeSection: PanelSectionId = "details";
+  private resetViewportScroll = false;
   private draftTitle = "";
   private draftPublicAccess: PublicAccess | undefined;
   private draftCustomRules: ScopeUserRule[] = [];
@@ -109,11 +103,7 @@ class VaultControlPanelModal extends Modal {
   private changesEl: HTMLElement | null = null;
   private rulesRefresh: RuleRowsRefresh | null = null;
   private confirmedClose = false;
-  /** Secciones colapsables: estado por sesión del modal (P200). */
-  private sectionState = defaultPanelSectionState();
-  private sectionEls: Partial<Record<PanelSectionId, HTMLDetailsElement>> = {};
-  private healthTouched = false;
-  private lastHealthOpen = true;
+
 
   constructor(
     private readonly plugin: VaultEnginePlugin,
@@ -131,7 +121,8 @@ class VaultControlPanelModal extends Modal {
       this.close();
       return;
     }
-    this.trail = dashboardTrail(snapshot, this.target);
+    this.activeSection = "details";
+    this.resetViewportScroll = true;
     this.resetDrafts(snapshot);
     this.render();
   }
@@ -208,7 +199,10 @@ class VaultControlPanelModal extends Modal {
     const snapshot = this.plugin.projectVault;
     if (!snapshot) return;
     this.target = target;
-    this.trail = dashboardTrail(snapshot, target);
+    if (!this.sectionsForNode(snapshot, target).some((s) => s.id === this.activeSection)) {
+      this.activeSection = "details";
+    }
+    this.resetViewportScroll = true;
     this.resetDrafts(snapshot);
     this.render();
   }
@@ -290,25 +284,6 @@ class VaultControlPanelModal extends Modal {
     }
   }
 
-  private renderBreadcrumb(contentEl: HTMLElement): void {
-    const snapshot = this.plugin.projectVault;
-    if (!snapshot || this.trail.length < 2) return;
-    const nav = contentEl.createEl("div", { cls: "ve-vault-breadcrumb" });
-    this.trail.forEach((node, index) => {
-      if (index > 0) nav.createSpan({ text: " › ", cls: "ve-vault-breadcrumb-sep" });
-      const label = dashboardLabel(snapshot, node);
-      if (index === this.trail.length - 1) {
-        nav.createSpan({ text: label, cls: "ve-vault-breadcrumb-current" });
-        return;
-      }
-      const button = nav.createEl("button", {
-        text: label,
-        cls: "ve-vault-breadcrumb-link",
-      });
-      button.addEventListener("click", () => this.navigate(node));
-    });
-  }
-
   private renderActions(contentEl: HTMLElement, snapshot: ProjectVaultSnapshot): void {
     const path = this.protocolPath(snapshot);
     const json = this.protocolJson(snapshot);
@@ -335,8 +310,20 @@ class VaultControlPanelModal extends Modal {
     preview.createEl("pre", { text: json });
   }
 
-  /** Detalles del ámbito (P209/P211): delega en panel-details. */
+  /** Detalles del ámbito (P209/P211/P213): en Zona, solo lectura (nombre fijo, ruta, conteos). */
   private renderDetails(contentEl: HTMLElement, snapshot: ProjectVaultSnapshot): void {
+    if (this.target.kind === "zone") {
+      const counts = zoneSubvaultCounts(snapshot, this.target.zone);
+      const row = (label: string, value: string): void => {
+        const line = contentEl.createDiv({ cls: "ve-vault-detail-row" });
+        line.createSpan({ cls: "ve-vault-detail-label", text: label });
+        line.createSpan({ cls: "ve-vault-detail-value ve-vault-mono", text: value });
+      };
+      row(t("vs.panel.zone"), this.zoneDisplay(this.target.zone));
+      row(t("vs.panel.path"), this.target.path);
+      row(t("vs.panel.subvaults"), `${counts.visible}/${counts.total}`);
+      return;
+    }
     renderPanelDetails(contentEl, {
       title: this.draftTitle,
       targetKind: this.target.kind,
@@ -485,15 +472,13 @@ class VaultControlPanelModal extends Modal {
       this.close();
       return;
     }
-    this.captureSectionState();
-    const scrollTop = contentEl.scrollTop;
+    const previousScroll =
+      contentEl.querySelector<HTMLElement>(".ve-vault-viewport")?.scrollTop ?? 0;
     contentEl.empty();
     contentEl.addClass("ve-vault-dashboard");
 
     const sub =
-      this.target.kind === "subvault"
-        ? findSubvault(this.target.path, snapshot)
-        : undefined;
+      this.target.kind === "subvault" ? findSubvault(this.target.path, snapshot) : undefined;
     renderPanelTitle(
       this.titleEl,
       dashboardLabel(snapshot, this.target),
@@ -502,140 +487,124 @@ class VaultControlPanelModal extends Modal {
       sub?.protocol.type,
     );
 
-    this.renderBreadcrumb(contentEl);
+    const sections = this.sectionsForNode(snapshot, this.target);
+    if (!sections.some((section) => section.id === this.activeSection)) {
+      this.activeSection = "details";
+    }
+
+    const layout = contentEl.createDiv({ cls: "ve-vault-layout" });
+    const sidebar = layout.createDiv({ cls: "ve-vault-sidebar" });
+    renderPanelSidebar(sidebar, {
+      snapshot,
+      selected: this.target,
+      onSelect: (node) => this.navigate(node),
+    });
+    renderPanelSectionMenu(sidebar, {
+      sections,
+      active: this.activeSection,
+      onSelect: (id) => {
+        this.activeSection = id;
+        this.resetViewportScroll = true;
+        this.render();
+      },
+    });
+
+    const viewport = layout.createDiv({ cls: "ve-vault-viewport" });
     const issues = issuesForTarget(snapshot, this.target);
-    renderPanelHeader(contentEl, this.target, snapshot, {
+    renderPanelHeader(viewport, this.target, snapshot, {
       zoneDisplay: (zone) => this.zoneDisplay(zone),
       publicationDisplay: (current) => this.publicationDisplay(current),
       issuesCount: issues.length,
-      onJumpToIssues: () => this.jumpToIssues(),
+      onJumpToIssues: () => {
+        this.activeSection = "issues";
+        this.resetViewportScroll = true;
+        this.render();
+      },
     });
+    this.renderActiveSection(viewport, snapshot, issues);
+    this.renderFooter(viewport);
+    viewport.scrollTop = this.resetViewportScroll ? 0 : previousScroll;
+    this.resetViewportScroll = false;
+  }
 
-    if (issues.length > 0) {
-      const section = this.section("issues", contentEl, t("vs.panel.issues"));
-      section.setSummary(String(issues.length));
-      renderPanelIssues(section.body, this.plugin, this.target, snapshot, {
-        openProtocol: (path) => void this.openProtocol(path),
-        copy: (text) => void this.copy(text),
-        refresh: () => this.rediscover(),
-        zoneDisplay: (zone) => this.zoneDisplay(zone),
-      });
+  private sectionsForNode(
+    snapshot: ProjectVaultSnapshot,
+    node: ControlPanelTarget,
+  ): PanelSectionMenuItem[] {
+    const issues = issuesForTarget(snapshot, node).length;
+    const sections: PanelSectionMenuItem[] = [
+      {
+        id: "issues",
+        label: t("vs.panel.issues"),
+        icon: "shield-alert",
+        ...(issues > 0 ? { badge: issues } : {}),
+      },
+      { id: "details", label: t("vs.panel.details"), icon: "info" },
+    ];
+    if (this.showsHealthFor(node)) {
+      sections.push({ id: "health", label: t("vs.panel.health"), icon: "heart-pulse" });
     }
+    sections.push(
+      { id: "userRules", label: t("vs.panel.rules"), icon: "list-checks" },
+      { id: "inheritance", label: t("vs.panel.inheritance"), icon: "corner-up-left" },
+      { id: "advanced", label: t("vs.panel.advanced"), icon: "settings" },
+    );
+    return sections;
+  }
 
-    if (this.showsHealth()) {
-      const section = this.section("health", contentEl, t("vs.panel.health"));
-      renderPanelHealth(
-        section.body,
-        this.plugin,
-        snapshot,
-        () => this.rediscover(),
-        {
+  private renderActiveSection(
+    viewport: HTMLElement,
+    snapshot: ProjectVaultSnapshot,
+    issues: ReturnType<typeof issuesForTarget>,
+  ): void {
+    switch (this.activeSection) {
+      case "issues": {
+        if (issues.length === 0) {
+          viewport.createEl("p", { text: t("vs.panel.noIssues"), cls: "ve-modal-hint" });
+          break;
+        }
+        renderPanelIssues(viewport, this.plugin, this.target, snapshot, {
+          openProtocol: (path) => void this.openProtocol(path),
+          copy: (text) => void this.copy(text),
+          refresh: () => this.rediscover(),
+          zoneDisplay: (zone) => this.zoneDisplay(zone),
+        });
+        break;
+      }
+      case "health":
+        renderPanelHealth(viewport, this.plugin, snapshot, () => this.rediscover(), {
           items: this.healthItemIds(),
           organize: this.target.kind === "project",
           userRules: effectiveUserRules(snapshot, this.target, this.draftCustomRules),
           ruleScopePath: userRuleScopePath(snapshot, this.target),
-          onSummary: (stats) => {
-            section.setSummary(healthSummaryText(stats));
-            if (!this.healthTouched) {
-              section.details.open = stats.pending > 0;
-              this.lastHealthOpen = section.details.open;
-            }
-          },
-        },
-      );
+        });
+        break;
+      case "details":
+        this.renderDetails(viewport, snapshot);
+        break;
+      case "userRules":
+        this.renderUserRules(viewport, snapshot);
+        void refreshPanelRuleStatuses(
+          viewport,
+          this.plugin.app.vault.adapter,
+          snapshot,
+          this.target,
+          this.draftCustomRules,
+        );
+        break;
+      case "inheritance":
+        this.renderRules(viewport, snapshot);
+        break;
+      case "advanced":
+        this.renderActions(viewport, snapshot);
+        break;
     }
-
-    if (this.target.kind !== "zone") {
-      const details = this.section("details", contentEl, t("vs.panel.details"));
-      this.renderDetails(details.body, snapshot);
-    }
-
-    const userRules = this.section("userRules", contentEl, t("vs.panel.rules"));
-    this.renderUserRules(userRules.body, snapshot);
-    void refreshPanelRuleStatuses(
-      contentEl,
-      this.plugin.app.vault.adapter,
-      snapshot,
-      this.target,
-      this.draftCustomRules,
-    );
-
-    const inheritance = this.section(
-      "inheritance",
-      contentEl,
-      t("vs.panel.inheritance"),
-    );
-    this.renderRules(inheritance.body, snapshot);
-
-    const children = dashboardChildren(snapshot, this.target);
-    if (children.length > 0) {
-      const content = this.section("content", contentEl, t("vs.panel.children"));
-      content.setSummary(String(children.length));
-      renderPanelChildren(
-        content.body,
-        snapshot,
-        children,
-        (zone) => this.zoneDisplay(zone),
-        (child) => this.navigate(child),
-      );
-    }
-
-    const advanced = this.section(
-      "advanced",
-      contentEl,
-      t("vs.panel.advanced"),
-      "settings",
-    );
-    this.renderActions(advanced.body, snapshot);
-
-    this.renderFooter(contentEl);
-    contentEl.scrollTop = scrollTop;
-  }
-
-  private jumpToIssues(): void {
-    const section = this.sectionEls.issues;
-    if (!section) return;
-    section.open = true;
-    section.scrollIntoView({ block: "nearest", behavior: "smooth" });
-  }
-
-  private section(
-    id: PanelSectionId,
-    parent: HTMLElement,
-    title: string,
-    icon?: string,
-    summary?: string,
-  ): PanelSectionHandle {
-    const handle = panelSection(
-      parent,
-      title,
-      this.sectionState[id],
-      icon,
-      summary,
-    );
-    this.sectionEls[id] = handle.details;
-    return handle;
-  }
-
-  /** Guarda el estado abierto/cerrado antes de reconstruir el contenido. */
-  private captureSectionState(): void {
-    for (const id of Object.keys(this.sectionEls) as PanelSectionId[]) {
-      const details = this.sectionEls[id];
-      if (!details) continue;
-      this.sectionState[id] = details.open;
-      if (id === "health") {
-        if (details.open !== this.lastHealthOpen) this.healthTouched = true;
-        this.lastHealthOpen = details.open;
-      }
-    }
-    this.sectionEls = {};
   }
 
   /** Salud solo en Project y en la zona privada (su exclusión de Git). */
-  private showsHealth(): boolean {
+  private showsHealthFor(node: ControlPanelTarget): boolean {
     return (
-      this.target.kind === "project" ||
-      (this.target.kind === "zone" && this.target.zone === "private")
+      node.kind === "project" || (node.kind === "zone" && node.zone === "private")
     );
   }
 
@@ -773,7 +742,6 @@ class VaultControlPanelModal extends Modal {
         this.target.kind !== "subvault" ||
         Boolean(findSubvault(this.target.path, next));
       if (!nodeExists) this.target = { kind: "project" };
-      this.trail = dashboardTrail(next, this.target);
       this.resetDrafts(next);
       this.render();
       new Notice(t("vs.panel.rediscovered"));
@@ -850,7 +818,6 @@ class VaultControlPanelModal extends Modal {
       if (refreshed) {
         this.plugin.projectVault = refreshed;
         clearUserRuleEvaluationCache();
-        this.trail = dashboardTrail(refreshed, this.target);
         this.resetDrafts(refreshed);
       }
       refreshProjectVaultExplorer();

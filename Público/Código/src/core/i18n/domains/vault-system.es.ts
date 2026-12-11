@@ -17,6 +17,7 @@ export const vaultSystemEs = {
   "vs.panel.details": "Detalles",
   "vs.panel.advanced": "Avanzado",
   "vs.panel.issues": "Problemas de contención",
+  "vs.panel.noIssues": "Sin problemas de contención en este ámbito.",
   "vs.issues.notice": "El Project Vault tiene {count} problema(s) de contención. Abre su panel de control para verlo.",
   "vs.panel.rules": "Reglas",
   "vs.panel.inheritance": "Herencia",

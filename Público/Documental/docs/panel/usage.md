@@ -109,16 +109,16 @@ Ajustes → Vault Engine Tools se organiza por páginas:
   Project a Zona y SubVault sin cerrarse. Su título identifica el nodo y su
   ámbito, y una cabecera con chips resume track, publicación, visibilidad,
   candado en privados y número de problemas; los datos secundarios (id, ruta,
-  tipo y zona) quedan debajo. El orden es **Alertas → Salud → Detalles →
-  Reglas → Herencia → Contenido → Avanzado** (Detalles solo en
-  Proyecto y SubVault), con cada sección plegable y su estado conservado al
-  guardar o **Re-descubrir**; Salud colapsada enseña su resumen y usa icono y
-  palabra, nunca solo color. Abrir el protocolo, copiar su ruta o su JSON,
-  re-descubrir y ver el JSON en RAW viven en **Avanzado**, cerrada por defecto
-  tras Contenido. Las alertas se leen como callouts
-  con título humano y el código técnico en pequeño, y mantienen sus acciones
-  (abrir, copiar y corregir `zone_mismatch` sin mover carpetas). El contenido
-  son filas clicables con icono, tipo y zona.
+  tipo y zona) quedan debajo. A la izquierda, un sidebar estilo Ajustes
+  reúne el árbol de nodos (Proyecto → Zonas → SubVaults, con el contador de
+  problemas de cada uno) y el menú de secciones del nodo elegido —Alertas,
+  Detalles, Salud, Reglas, Herencia y Avanzado—, y el visor muestra una sola
+  sección cada vez: al abrirse, Detalles (con el contador de Alertas visible en
+  su ítem). Salud usa icono y palabra, nunca solo color. Abrir el protocolo,
+  copiar su ruta o su JSON, re-descubrir y ver el JSON en RAW viven en
+  **Avanzado**. Las alertas se leen como callouts con título humano y el
+  código técnico en pequeño, y mantienen sus acciones (abrir, copiar y corregir
+  `zone_mismatch` sin mover carpetas).
 
   **Reglas** reúne, en una sola sección, tus reglas personalizadas (grupo
   «Tus reglas») y las del sistema (grupo «Del sistema», con candado). Las tuyas
@@ -138,9 +138,10 @@ Ajustes → Vault Engine Tools se organiza por páginas:
   protocolo) y se lanza solo al pulsar «Ejecutar lint» en su fila—; `linkCheck`
   comprueba automáticamente enlaces y referencias de workflows del ámbito.
 
-  **Detalles** (Proyecto y SubVault) reúne el nombre editable de ese ámbito —
-el del Proyecto solo se cambia en su panel; el de una Zona es fijo— junto a
-  sus datos de solo lectura (id y ruta en Proyecto; ruta en SubVault).
+  **Detalles** reúne el nombre de ese ámbito —editable en Proyecto y SubVault
+  (el del Proyecto solo se cambia en su panel) y fijo en Zona— junto a sus
+  datos de solo lectura (id y ruta en Proyecto; ruta y conteos en Zona; ruta en
+  SubVault).
 
   **Herencia** muestra solo el Acceso a público: su fila dibuja la línea de
   herencia Proyecto → Zona → SubVault con el valor de cada nivel, el nodo que

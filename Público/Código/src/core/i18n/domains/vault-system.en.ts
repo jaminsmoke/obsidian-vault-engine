@@ -17,6 +17,7 @@ export const vaultSystemEn = {
   "vs.panel.details": "Details",
   "vs.panel.advanced": "Advanced",
   "vs.panel.issues": "Containment problems",
+  "vs.panel.noIssues": "No containment problems in this scope.",
   "vs.issues.notice": "The Project Vault has {count} containment problem(s). Open its control panel to see them.",
   "vs.panel.rules": "Rules",
   "vs.panel.inheritance": "Inheritance",
