@@ -84,9 +84,19 @@ describe("script generado respeta subbóvedas y binarios (repo temporal real)", 
       writeFileSync(join(code, "fuente.otf"), "1\n2\n3\n4\n");
       execFileSync("git", ["init", "-q"], { cwd: dir });
       execFileSync("git", ["add", "."], { cwd: dir });
+      // Fuerza el core.quotePath=true por defecto de git (CI y la mayoría de
+      // equipos): con él, `git diff --name-only` escapa «Código» y las reglas
+      // de la subbóveda dejaban de aplicarse.
+      const env = {
+        ...process.env,
+        GIT_CONFIG_COUNT: "1",
+        GIT_CONFIG_KEY_0: "core.quotePath",
+        GIT_CONFIG_VALUE_0: "true",
+      };
       const run = () => spawnSync("node", [join(dir, ".vault-engine", "commit-gate.mjs")], {
         cwd: dir,
         encoding: "utf8",
+        env,
         timeout: 15_000,
       });
       expect(run().status).toBe(0);

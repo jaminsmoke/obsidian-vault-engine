@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## Sin publicar
+
+- **Puerta de commit con carpetas acentuadas (P229).** El script del gate lee los archivos staged con `git diff -z` y `core.quotePath=false`. Con la configuración por defecto de git, `Privado/Código/…` y `Privado/Lógica/…` llegaban escapados (`C\303\263digo`), no casaban con ninguna subbóveda y sus reglas de `vault.json` no bloqueaban el commit. El test de paridad fuerza ahora ese escape para que no vuelva a colarse.
+
 ## 0.8.94
 
 - **Limpieza de vault-system (P226, P227).** Fuera el código muerto confirmado (funciones y tipos sin uso, el alias `wrapProjectMembers`, la migración `≤0.8.25` de los miembros de proyecto, claves i18n sin uso y 17 clases CSS `ve-vault-*` sin productor). El barrel `index.ts` pasa de 104 exports a la API de dominio que de verdad se consume, la integración con Obsidian sale por `host/index.ts` y desaparecen la fachada `user-rule-evaluation.ts` y los imports profundos desde fuera del módulo. Sin cambios visibles.

@@ -141,8 +141,9 @@ function main() {
 
   var staged = [];
   try {
-    var out = execFileSync("git", ["diff", "--cached", "--name-only", "--diff-filter=ACM"], { cwd: ROOT, encoding: "utf8" });
-    staged = out.split("\n").map(function (s) { return s.trim(); }).filter(function (s) { return s !== "" && s.indexOf(GATE_DIR + "/") !== 0; });
+    // -z y core.quotePath=false: rutas literales aunque tengan acentos (Código, Lógica).
+    var out = execFileSync("git", ["-c", "core.quotePath=false", "diff", "--cached", "--name-only", "-z", "--diff-filter=ACM"], { cwd: ROOT, encoding: "utf8" });
+    staged = out.split("\u0000").filter(function (s) { return s !== "" && s.indexOf(GATE_DIR + "/") !== 0; });
   } catch (e) {
     console.error("[vault-engine] commit gate: sin git no se comprueba (" + e.message + ")");
     return 0;
