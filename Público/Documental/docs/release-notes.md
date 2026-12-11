@@ -4,6 +4,13 @@ Cuerpo publicado en cada release de GitHub.
 
 ## Sin publicar
 
+## 0.8.97
+
+- **Documentación de workflows al día (P243).** La guía de workflows describe el editor propio de `.workflow`, el bloque `ve-workflow`, la lectura de `.canvas` antiguos sin editor ni inspector, el evento `file-open` con `match` (carpeta, glob o etiqueta) y sus cuatro subtipos, y los colores de familia. Los READMEs del código reflejan la nueva estructura.
+- **Un contrato por tipo de nodo y una sola paleta (P242).** Cada familia (Evento, Llamada, Control, Variable y Salida) declara sus nodos en un único sitio con título, ayuda, icono, acento y YAML inicial, y el registro central los reúne. Los colores salen de una sola fuente: el editor, las tarjetas de panel y el color guardado en cada tarjeta nueva coinciden. **Corrección:** el evento «Al abrir una nota» (`file-open`) ya se dibuja con su icono y el acento rojo de Evento, en lugar del gris de reserva. Un test comprueba que todos los tipos de nodo y de evento tienen icono y acento. Se eliminan los textos sin uso «Inicio manual».
+- **Grafo de nodos reorganizado bajo `kismet/` (P241).** El documento, los nodos, el editor (renderer y escena), la paleta y el inspector viven ahora en `workflows/kismet/`; el motor, el registro, los paneles y el ciclo de vida quedan fuera. Sin cambios de comportamiento ni ciclos entre carpetas.
+- **Adiós al adaptador del Canvas nativo (P240).** Se elimina `workflows/canvas/`: los workflows solo se editan en el editor propio de `.workflow`. «Añadir nodo de workflow» actúa solo con un `.workflow` abierto y el inspector guarda sus cambios con la API pública del vault. Los `.canvas` antiguos se siguen leyendo y ejecutando, pero se abren en el Canvas de Obsidian sin inspector. El módulo expone una única puerta pública (`workflows/index.ts`) y deja de depender del plugin principal.
+
 ## 0.8.96
 
 - **Paleta de comandos más limpia (P239).** Los títulos ya no repiten la marca tras el prefijo «Vault Engine Tools:» ni llevan artículos, y distinguen mejor cada destino: «Abrir herramientas de Composio» (antes «Abrir herramientas de Vault Engine»), «Abrir panel de control del Project Vault», «Abrir ajustes», «Abrir asistente de configuración de Composio», «Abrir registro de ejecuciones», «Inspeccionar workflow activo», «Conectar app con Composio…», y «Insertar bloque…» / «Lanzar evento…» con puntos suspensivos porque abren un selector. Los identificadores de los comandos no cambian, así que los atajos asignados se conservan. Un test vigila marca, artículos y duplicados en ES/EN.
