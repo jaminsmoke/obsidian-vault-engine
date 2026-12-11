@@ -10,6 +10,7 @@ import {
   type RuleEvaluation,
   type RuleOffender,
 } from "./types";
+import { isPathInside } from "../../../core/data/paths/inside";
 
 const LINK_FILE_EXTENSIONS = new Set(["md", "workflow", "workpage", "canvas"]);
 
@@ -130,7 +131,7 @@ export async function evaluateLinkCheck(
   );
 
   const inScope = (file: string): boolean =>
-    !scopePath || file === scopePath || file.startsWith(`${scopePath}/`);
+    !scopePath || isPathInside(file, scopePath);
   const toCheck = [...allFiles]
     .filter((file) => inScope(file) && LINK_FILE_EXTENSIONS.has(extensionOf(file)))
     .sort();

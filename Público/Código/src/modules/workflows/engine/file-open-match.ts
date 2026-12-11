@@ -1,3 +1,6 @@
+import { isPathInside } from "../../../core/data/paths/inside";
+import { forwardSlashes } from "../../../core/data/paths/posix";
+
 /**
  * ¿La nota abierta encaja con el filtro `match` de un evento file-open?
  * - Prefijo de carpeta: `Privado` o `Privado/`
@@ -9,9 +12,9 @@ export function noteMatchesFileOpen(
   match: string,
   noteTags: readonly string[] = [],
 ): boolean {
-  const pattern = match.trim().replace(/\\/g, "/");
+  const pattern = forwardSlashes(match.trim());
   if (!pattern) return false;
-  const path = notePath.replace(/\\/g, "/");
+  const path = forwardSlashes(notePath);
 
   if (pattern.toLowerCase().startsWith("tag:#")) {
     const wanted = pattern.slice("tag:#".length).trim().toLowerCase();
@@ -21,7 +24,7 @@ export function noteMatchesFileOpen(
 
   if (pattern.endsWith("/**")) {
     const prefix = pattern.slice(0, -3);
-    return path === prefix || path.startsWith(`${prefix}/`);
+    return isPathInside(path, prefix);
   }
   if (pattern.endsWith("/*")) {
     const prefix = pattern.slice(0, -2);
@@ -36,5 +39,5 @@ export function noteMatchesFileOpen(
       .replace(/§§/g, ".*");
     return new RegExp(`^${escaped}$`, "i").test(path);
   }
-  return path === pattern || path.startsWith(`${pattern}/`);
+  return isPathInside(path, pattern);
 }

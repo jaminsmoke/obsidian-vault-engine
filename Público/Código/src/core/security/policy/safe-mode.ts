@@ -1,3 +1,5 @@
+import { isPathInside } from "../../data/paths/inside";
+
 /** Ajustes que gobiernan el modo seguro de bloques e imágenes. */
 export type SafeModeSettings = {
   modoSeguro: boolean;
@@ -66,7 +68,7 @@ export function isTrustedNotePath(
     if (!folder) continue;
     const folderKey = folder.toLowerCase();
     if (folderKey.split("/").some((part) => part === ".." || part === ".")) continue;
-    if (pathKey === folderKey || pathKey.startsWith(`${folderKey}/`)) return true;
+    if (isPathInside(pathKey, folderKey)) return true;
   }
   return false;
 }

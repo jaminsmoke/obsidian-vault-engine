@@ -3,13 +3,13 @@ import { t } from "../../../core/i18n";
 import type { LintExec } from "../evaluation/lint";
 
 import { COMMIT_GATE_SCRIPT } from "./commit-gate-script";
+import { posix } from "../../../core/data/paths/posix";
 
 export { COMMIT_GATE_SCRIPT };
 
 /** Script generado con el `configDir` real del vault inyectado (P219). */
 export function commitGateScript(configDir = ""): string {
-  const normalized = configDir.replace(/\\/g, "/").replace(/^\/+|\/+$/g, "");
-  const safe = JSON.stringify(normalized).slice(1, -1);
+  const safe = JSON.stringify(posix(configDir)).slice(1, -1);
   return COMMIT_GATE_SCRIPT.replace(/__VAULT_ENGINE_CONFIG_DIR__/g, () => safe);
 }
 

@@ -1,4 +1,6 @@
 import { PROJECT_VAULT_IGNORE_FILTERS } from "../hygiene/hygiene";
+import { posix } from "../../../core/data/paths/posix";
+import { isPathInside } from "../../../core/data/paths/inside";
 
 /** Entradas técnicas que no cuentan como contenido (la carpeta de config se excluye vía `configDir`). */
 const ROOT_NOISE = new Set([
@@ -34,8 +36,8 @@ export function isEligibleForProjectVaultInit(options: {
 }
 
 function isInitNoise(path: string, configDir = ""): boolean {
-  const parts = path.replace(/\\/g, "/").replace(/^\/+/, "").split("/");
-  const configRoot = configDir.replace(/\\/g, "/").replace(/^\/+/, "").split("/")[0];
+  const parts = posix(path).split("/");
+  const configRoot = posix(configDir).split("/")[0];
   return parts.some((part) => ROOT_NOISE.has(part)) || (configRoot !== "" && parts[0] === configRoot);
 }
 
@@ -45,11 +47,11 @@ export async function countOutsideZoneFiles(
   zones: readonly string[],
   configDir?: string,
 ): Promise<number> {
-  const excluded = zones.map((zone) => zone.replace(/\\/g, "/").replace(/^\/+|\/+$/g, ""));
+  const excluded = zones.map(posix);
   const outside = (path: string) => {
-    const normalized = path.replace(/\\/g, "/").replace(/^\/+|\/+$/g, "");
+    const normalized = posix(path);
     return !isInitNoise(normalized, configDir)
-      && !excluded.some((zone) => normalized === zone || normalized.startsWith(`${zone}/`));
+      && !excluded.some((zone) => isPathInside(normalized, zone));
   };
   let count = 0;
   const pending = [""];

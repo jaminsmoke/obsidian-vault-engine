@@ -20,6 +20,7 @@ import { refreshProjectVaultExplorer } from "./explorer-refresh";
 import { openDocumentMoves } from "./document-moves";
 import { noticeError } from "./notices";
 import { errorMessage } from "../../../core/runtime/errors";
+import { posix } from "../../../core/data/paths/posix";
 
 /** Lista nombres de primer nivel del vault (archivos y carpetas). */
 async function listRootEntryNames(plugin: VaultEnginePlugin): Promise<string[]> {
@@ -27,12 +28,12 @@ async function listRootEntryNames(plugin: VaultEnginePlugin): Promise<string[]> 
   try {
     const listed = await adapter.list("");
     const names = [...listed.folders, ...listed.files].map((path) =>
-      path.replace(/\\/g, "/").replace(/\/$/, ""),
+      posix(path),
     );
     return names;
   } catch {
     return plugin.app.vault.getAllLoadedFiles()
-      .map((file) => file.path.replace(/\\/g, "/").split("/")[0] ?? "")
+      .map((file) => posix(file.path).split("/")[0] ?? "")
       .filter(Boolean);
   }
 }

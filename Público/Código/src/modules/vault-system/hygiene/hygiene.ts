@@ -1,3 +1,6 @@
+import { posix } from "../../../core/data/paths/posix";
+import { isPathInside } from "../../../core/data/paths/inside";
+
 /** Filtros que un Project Vault en un repo de código suele querer excluir. */
 export const PROJECT_VAULT_IGNORE_FILTERS = [
   "node_modules",
@@ -35,11 +38,8 @@ export function mergeIgnoreFilters(
  * Respaldo si el caché de Obsidian aún no marca el path como user-ignored.
  */
 export function isBuildNoisePath(path: string): boolean {
-  const normalized = path.replace(/\\/g, "/").replace(/^\/+/, "");
-  for (const filter of PROJECT_VAULT_IGNORE_FILTERS) {
-    if (normalized === filter || normalized.startsWith(`${filter}/`)) return true;
-  }
-  return false;
+  const normalized = posix(path);
+  return PROJECT_VAULT_IGNORE_FILTERS.some((filter) => isPathInside(normalized, filter));
 }
 
 /**

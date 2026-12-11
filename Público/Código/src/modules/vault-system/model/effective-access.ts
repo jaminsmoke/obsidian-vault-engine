@@ -5,6 +5,7 @@ import type {
   PublicAccess,
   SubVaultRef,
 } from "./types";
+import { isPathInside } from "../../../core/data/paths/inside";
 
 /** Subbóveda que contiene la ruta (o coincide con ella). */
 function subvaultContaining(
@@ -14,7 +15,7 @@ function subvaultContaining(
   const target = posix(path);
   return snapshot.subvaults.find((sub) => {
     const folder = posix(sub.path);
-    return target === folder || target.startsWith(`${folder}/`);
+    return isPathInside(target, folder);
   });
 }
 

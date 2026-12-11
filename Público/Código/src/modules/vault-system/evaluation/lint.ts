@@ -3,6 +3,7 @@ import type {
   RuleEvaluation,
 } from "./types";
 import { isLintSpawnFailure, lintExecErrorText } from "./lint-bin";
+import { forwardSlashes } from "../../../core/data/paths/posix";
 
 export type LintExecResult = {
   code: number;
@@ -97,7 +98,7 @@ export async function resolveLintCommand(
   }
 
   const argv = [...argvPrefix, scriptName];
-  const cwd = [basePath.replace(/\\/g, "/").replace(/\/$/, ""), scopePath]
+  const cwd = [forwardSlashes(basePath).replace(/\/$/, ""), scopePath]
     .filter(Boolean)
     .join("/");
   return {

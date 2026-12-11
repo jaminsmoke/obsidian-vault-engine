@@ -1,3 +1,6 @@
+import { posix, posixRelative } from "../../../core/data/paths/posix";
+import { isPathInside } from "../../../core/data/paths/inside";
+
 export type DocumentMove = { source: string; destination: string; selected: boolean };
 export type MoveJournalEntry = {
   source: string;
@@ -146,10 +149,6 @@ export const DOCUMENT_EXTENSIONS = [
 
 const DOCUMENT_PATTERN = new RegExp(`\\.(${DOCUMENT_EXTENSIONS.join("|")})$`, "i");
 
-function normalizedPath(path: string): string {
-  return path.replace(/\\/g, "/").replace(/^\/+/, "");
-}
-
 export interface PlanDocumentMovesOptions {
   /** Recorre subcarpetas y conserva la ruta relativa bajo Documental. */
   includeSubfolders?: boolean;
@@ -169,15 +168,15 @@ export function planDocumentMoves(
   options: PlanDocumentMovesOptions = {},
 ): DocumentMove[] {
   const excluded = (options.excludeRoots ?? [])
-    .map(normalizedPath)
+    .map(posix)
     .filter(Boolean);
   return paths
-    .map(normalizedPath)
+    .map(posixRelative)
     .filter((path) => {
       const parts = path.split("/");
       if (!path || parts.some((part) => !part || part.startsWith("."))) return false;
       if (parts.includes("node_modules")) return false;
-      if (excluded.some((root) => path === root || path.startsWith(`${root}/`))) return false;
+      if (excluded.some((root) => isPathInside(path, root))) return false;
       if (!options.includeSubfolders && parts.length !== 1) return false;
       return DOCUMENT_PATTERN.test(path);
     })

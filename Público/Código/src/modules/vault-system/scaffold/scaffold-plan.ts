@@ -14,6 +14,8 @@ import {
   serializeSubVaultProtocol,
 } from "../protocol/format";
 import { errorMessage } from "../../../core/runtime/errors";
+import { posix } from "../../../core/data/paths/posix";
+
 type ScaffoldFile = {
   path: string;
   content: string;
@@ -80,8 +82,8 @@ export type ScaffoldProjectOptions = {
 };
 
 function joinRoot(root: string, relative: string): string {
-  const base = root.replace(/\\/g, "/").replace(/^\/+|\/+$/g, "");
-  const rel = relative.replace(/\\/g, "/").replace(/^\/+|\/+$/g, "");
+  const base = posix(root);
+  const rel = posix(relative);
   if (!base) return rel;
   if (!rel) return base;
   return `${base}/${rel}`;

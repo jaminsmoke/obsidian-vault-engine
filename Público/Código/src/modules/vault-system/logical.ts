@@ -1,6 +1,7 @@
 import { posix } from "../../core/data/paths/posix";
 import { subvaultFolder } from "./model/paths";
 import type { VaultZone } from "./model/types";
+import { isPathInside } from "../../core/data/paths/inside";
 
 /** Raíces de subbóveda Lógica (pública y privada). */
 export function logicalRoots(): readonly string[] {
@@ -15,10 +16,7 @@ export function logicalRoot(zone: VaultZone): string {
 /** True si la ruta está bajo Público/Lógica o Privado/Lógica. */
 export function isUnderLogical(path: string): boolean {
   const normalized = posix(path);
-  for (const root of logicalRoots()) {
-    if (normalized === root || normalized.startsWith(`${root}/`)) return true;
-  }
-  return false;
+  return logicalRoots().some((root) => isPathInside(normalized, root));
 }
 
 /** Zona de una ruta bajo Lógica, o undefined si no aplica. */
@@ -26,7 +24,7 @@ export function logicalZoneOf(path: string): VaultZone | undefined {
   const normalized = posix(path);
   for (const zone of ["public", "private"] as const) {
     const root = logicalRoot(zone);
-    if (normalized === root || normalized.startsWith(`${root}/`)) return zone;
+    if (isPathInside(normalized, root)) return zone;
   }
   return undefined;
 }

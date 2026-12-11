@@ -1,4 +1,7 @@
 /** Tipos y utilidades puras de la evaluación de reglas (P219): sin imports de `obsidian`. */
+import { posix } from "../../../core/data/paths/posix";
+import { isPathInside } from "../../../core/data/paths/inside";
+
 /** Superficie mínima del adapter para evaluar reglas (testeable con fake FS). */
 export type RuleEvalAdapter = {
   list: (path: string) => Promise<{ files: string[]; folders: string[] }>;
@@ -55,27 +58,18 @@ export function countLines(content: string): number {
   return content.endsWith("\n") ? parts - 1 : parts;
 }
 
-function normalizeConfigDirName(configDir: string): string {
-  return configDir.replace(/\\/g, "/").replace(/^\/+|\/+$/g, "");
-}
-
 /** configDir normalizado del adapter ("" si no lo expone o falla). */
 export function configDirNormOf(adapter: RuleEvalAdapter): string {
   try {
-    return normalizeConfigDirName(adapter.getConfigDir?.() ?? "");
+    return posix(adapter.getConfigDir?.() ?? "");
   } catch {
     return "";
   }
 }
 
 export function isNoiseFolder(path: string, configDirNorm = ""): boolean {
-  const normalized = path.replace(/\\/g, "/").replace(/^\/+|\/+$/g, "");
-  if (
-    configDirNorm &&
-    (normalized === configDirNorm || normalized.startsWith(`${configDirNorm}/`))
-  ) {
-    return true;
-  }
+  const normalized = posix(path);
+  if (configDirNorm && isPathInside(normalized, configDirNorm)) return true;
   return normalized.split("/").some((segment) => NOISE_SEGMENTS.has(segment));
 }
 

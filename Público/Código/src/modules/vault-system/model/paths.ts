@@ -1,3 +1,4 @@
+import { isPathInside } from "../../../core/data/paths/inside";
 import { posix } from "../../../core/data/paths/posix";
 import type { VaultType, VaultZone } from "./types";
 
@@ -45,12 +46,12 @@ export function subvaultProtocolPath(zone: VaultZone, type: VaultType): string {
 export function isUnderPrivateZone(path: string, privateFolder = ZONE_FOLDER.private): boolean {
   const normalized = posix(path);
   const root = posix(privateFolder);
-  return normalized === root || normalized.startsWith(`${root}/`);
+  return isPathInside(normalized, root);
 }
 
 /** True si `path` está bajo la carpeta de zona pública. */
 export function isUnderPublicZone(path: string, publicFolder = ZONE_FOLDER.public): boolean {
   const normalized = posix(path);
   const root = posix(publicFolder);
-  return normalized === root || normalized.startsWith(`${root}/`);
+  return isPathInside(normalized, root);
 }

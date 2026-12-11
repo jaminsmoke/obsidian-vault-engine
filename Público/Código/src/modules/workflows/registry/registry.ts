@@ -2,6 +2,7 @@ import { isUnderLogical } from "../../vault-system";
 import { isWorkflowSourceExtension } from "../document/format";
 import { extractWorkflowEntries, type WorkflowEntry } from "./entries";
 import { WorkflowLookup } from "./lookup";
+import { isPathInside } from "../../../core/data/paths/inside";
 
 type Source = { path: string; extension: string };
 type VaultSource<File> = { getFiles: () => File[]; cachedRead: (file: File) => Promise<string> };
@@ -40,7 +41,7 @@ export class WorkflowRegistry<File extends Source> {
   remove(path: string): void {
     if (!this.loaded || !isInLogicalRoots(path)) return;
     for (const file of this.sources.keys()) {
-      if (file === path || file.startsWith(`${path}/`)) {
+      if (isPathInside(file, path)) {
         this.sources.delete(file);
         this.index = undefined;
       }
