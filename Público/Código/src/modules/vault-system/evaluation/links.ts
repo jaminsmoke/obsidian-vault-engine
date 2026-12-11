@@ -13,6 +13,18 @@ import {
 
 const LINK_FILE_EXTENSIONS = new Set(["md", "workflow", "workpage", "canvas"]);
 
+/** Cede el hilo. En Obsidian usa el window del popout; en tests sin DOM, el timer global. */
+function yieldToUi(): Promise<void> {
+  return new Promise((resolve) => {
+    if (typeof window !== "undefined") {
+      window.setTimeout(resolve, 0);
+      return;
+    }
+    const timer = setTimeout;
+    timer(resolve, 0);
+  });
+}
+
 
 /** Índice de archivos de la bóveda (sin ruido) para resolver destinos. */
 async function collectVaultFiles(
@@ -162,7 +174,7 @@ export async function evaluateLinkCheck(
       }
     }
     if (start + CHUNK < toCheck.length) {
-      await new Promise((resolve) => setTimeout(resolve, 0));
+      await yieldToUi();
     }
   }
 

@@ -15,25 +15,6 @@ import { localizeSecretControl } from "../../modules/workflows/ui/inspector/fiel
 import type { VaultEngineSettingTab } from "./tab";
 import type { ApiKeyScope } from "../../core/plugin-settings";
 
-/** Un fallo transitorio no sustituye el alcance de la misma clave (P221). */
-async function noteUndeterminedScope(
-  tab: VaultEngineSettingTab,
-  probe: KeyCapabilityProbe,
-  previousKey: string,
-  previousScope: ApiKeyScope | undefined,
-): Promise<void> {
-  if (
-    previousKey === tab.plugin.settings.projectApiKey &&
-    tab.plugin.settings.projectApiKeyScope !== previousScope
-  ) {
-    tab.plugin.settings.projectApiKeyScope = previousScope;
-    await tab.plugin.saveSettings();
-  }
-  const text = t("settings.keyScopeUndetermined", { reason: probe.reason ?? "" });
-  tab.keyFeedback = { kind: "project", ok: false, tone: "warn", text };
-  new Notice(text);
-}
-
 function keyLast4(key: string): string {
   const trimmed = key.trim();
   return trimmed.length >= 4 ? trimmed.slice(-4) : "••••";
@@ -54,6 +35,23 @@ export function renderKeyRow(
   const store = this.plugin.secretStore();
   const secretId = this.plugin.settings.projectApiKeySecretId;
 
+  const noteUndeterminedScope = async (
+    probe: KeyCapabilityProbe,
+    previousKey: string,
+    previousScope: ApiKeyScope | undefined,
+  ): Promise<void> => {
+    if (
+      previousKey === this.plugin.settings.projectApiKey &&
+      this.plugin.settings.projectApiKeyScope !== previousScope
+    ) {
+      this.plugin.settings.projectApiKeyScope = previousScope;
+      await this.plugin.saveSettings();
+    }
+    const text = t("settings.keyScopeUndetermined", { reason: probe.reason ?? "" });
+    this.keyFeedback = { kind: "project", ok: false, tone: "warn", text };
+    new Notice(text);
+  };
+
   const finishProjectValidation = async (
     previous: string,
     previousId: string,
@@ -63,7 +61,7 @@ export function renderKeyRow(
     try {
       const probe = await this.plugin.client.probeKeyCapabilities();
       if (!probe.determined) {
-        await noteUndeterminedScope(this, probe, previous, previousScope);
+        await noteUndeterminedScope(probe, previous, previousScope);
         this.update();
         return;
       }
@@ -219,7 +217,7 @@ export function renderKeyRow(
           try {
             const probe = await this.plugin.client.probeKeyCapabilities();
             if (!probe.determined) {
-              await noteUndeterminedScope(this, probe, previous, previousScope);
+              await noteUndeterminedScope(probe, previous, previousScope);
             } else {
               const text =
                 probe.scope === "readonly"

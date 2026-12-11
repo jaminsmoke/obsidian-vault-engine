@@ -294,10 +294,18 @@
 .ve-vault-viewport {
   flex: 1;
   min-width: 0;
-  overflow-y: auto;
-  padding: 0.35rem 0.9rem 0.9rem;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0.35rem 0.9rem 0;
   display: flex;
   flex-direction: column;
+}
+
+.ve-vault-viewport-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-bottom: 1.25rem;
 }
 
 @media (max-width: 640px) {
@@ -317,8 +325,14 @@
   }
 
   .ve-vault-viewport {
-    overflow-y: visible;
-    padding: 0.35rem 0.1rem 0.9rem;
+    overflow: visible;
+    padding: 0.35rem 0.1rem 0;
+  }
+
+  .ve-vault-viewport-body {
+    overflow: visible;
+    flex: none;
+    padding-bottom: 0.5rem;
   }
 }
 
@@ -1186,9 +1200,21 @@
   color: var(--color-orange);
 }
 
-.ve-vault-rule-actions {
+.ve-vault-rule-config {
   display: flex;
   align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin-top: 0.55rem;
+}
+
+.ve-vault-rule-config:empty {
+  display: none;
+}
+
+.ve-vault-rule-actions {
+  display: flex;
+  align-items: center;
   flex-wrap: wrap;
   gap: 0.45rem;
   margin-top: 0.5rem;
@@ -1343,15 +1369,14 @@
 }
 
 .ve-vault-footer {
-  position: sticky;
-  bottom: 0;
+  flex-shrink: 0;
   z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  margin: 0.5rem -0.25rem 0;
-  padding: 0.55rem 0.25rem;
+  margin-top: 0;
+  padding: 0.7rem 0 0.85rem;
   background: var(--background-primary);
   border-top: 1px solid var(--background-modifier-border);
 }

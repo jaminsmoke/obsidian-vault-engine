@@ -25,7 +25,7 @@ class ReplaceJournalModal extends Modal {
       .addButton((button) =>
         button
           .setButtonText(t("vs.move.replaceConfirm"))
-          .setWarning()
+          .setDestructive()
           .onClick(() => {
             this.confirmed = true;
             this.close();

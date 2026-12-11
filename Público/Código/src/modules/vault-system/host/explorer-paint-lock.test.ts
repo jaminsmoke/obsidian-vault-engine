@@ -5,6 +5,10 @@ import {
   withExplorerPaintLock,
 } from "./explorer-paint-lock";
 
+if (typeof window === "undefined") {
+  (globalThis as { window: typeof globalThis }).window = globalThis;
+}
+
 describe("explorer paint lock (P137/P150)", () => {
   test("bloquea durante fn y libera tras holdMs", async () => {
     expect(isExplorerPaintLocked()).toBe(false);

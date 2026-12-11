@@ -5,6 +5,7 @@ import {
   createCamera,
   distanceToLink,
   fitCamera,
+  hitNodeIn,
   linkControls,
   nodeBodyHeight,
   pinCenter,
@@ -14,6 +15,7 @@ import {
   HEADER_HEIGHT,
   NODE_WIDTH,
   type Camera,
+  type HitRect,
   type Point,
   type Rect,
 } from "./renderer-geometry";
@@ -33,7 +35,7 @@ export type Renderer = {
 
 export class WorkflowGraphicsError extends Error {
   constructor() {
-    super(t("wf.editor.canvas"));
+    super(t("wf.editor.canvasFailed"));
   }
 }
 
@@ -97,6 +99,7 @@ export function createRenderer(canvas: HTMLCanvasElement, signal: AbortSignal, c
 
   const nodes = new Map<number, NodeData>();
   const pins = new Map<number, PinData>();
+  const pinsByNode = new Map<number, PinData[]>();
   const links = new Map<number, LinkData>();
   let palette: Palette = {
     bg: [0.1, 0.09, 0.13],
@@ -118,7 +121,25 @@ export function createRenderer(canvas: HTMLCanvasElement, signal: AbortSignal, c
   let renderedFrames = 0;
   let pulseUntil = 0;
 
-  const pinsOf = (nodeId: number): PinData[] => [...pins.values()].filter((pin) => pin.nodeId === nodeId);
+  const pinsOf = (nodeId: number): PinData[] => pinsByNode.get(nodeId) ?? [];
+  function upsertPin(pin: PinData): void {
+    const previous = pins.get(pin.id);
+    if (previous && previous.nodeId !== pin.nodeId) {
+      const old = pinsByNode.get(previous.nodeId);
+      if (old) pinsByNode.set(previous.nodeId, old.filter((item) => item.id !== pin.id));
+    }
+    pins.set(pin.id, pin);
+    const list = pinsByNode.get(pin.nodeId) ?? [];
+    const at = list.findIndex((item) => item.id === pin.id);
+    if (at >= 0) list[at] = pin;
+    else list.push(pin);
+    pinsByNode.set(pin.nodeId, list);
+  }
+  function dropNodePins(nodeId: number): PinData[] {
+    const list = pinsByNode.get(nodeId) ?? [];
+    pinsByNode.delete(nodeId);
+    return list;
+  }
   const nodeRect = (node: NodeData): Rect => ({
     x: node.x,
     y: node.y,
@@ -301,10 +322,10 @@ export function createRenderer(canvas: HTMLCanvasElement, signal: AbortSignal, c
     ctx!.restore();
   }
 
-  function drawNode(node: NodeData, connectedPins: Set<number>): void {
+  function drawNode(node: NodeData, connectedPins: Set<number>, hoveredId: number | undefined): void {
     const rect = nodeRect(node);
     const isSelected = selected.node === node.id;
-    const isHovered = lastHover !== undefined && hitNodeAt(lastHover)?.id === node.id;
+    const isHovered = hoveredId === node.id;
     const accent = accentRgbFor(node.appearance);
 
     fillNodeBody(rect, node, accent);
@@ -390,7 +411,8 @@ export function createRenderer(canvas: HTMLCanvasElement, signal: AbortSignal, c
     }
     for (const link of links.values()) drawLink(link);
     if (drag?.kind === "link") drawLinkPreview(drag);
-    for (const node of nodes.values()) drawNode(node, connectedPins);
+    const hoveredId = lastHover ? hitNodeAt(lastHover)?.id : undefined;
+    for (const node of nodes.values()) drawNode(node, connectedPins, hoveredId);
     ctx!.setTransform(1, 0, 0, 1, 0, 0);
   }
 
@@ -453,14 +475,13 @@ export function createRenderer(canvas: HTMLCanvasElement, signal: AbortSignal, c
   }
 
   function hitNodeAt(world: Point): NodeData | undefined {
-    const ordered = [...nodes.values()].reverse();
-    for (const node of ordered) {
+    const rects: HitRect[] = [];
+    for (const node of nodes.values()) {
       const rect = nodeRect(node);
-      if (world.x >= rect.x && world.x <= rect.x + rect.width && world.y >= rect.y && world.y <= rect.y + rect.height) {
-        return node;
-      }
+      rects.push({ id: node.id, x: rect.x, y: rect.y, width: rect.width, height: rect.height });
     }
-    return undefined;
+    const hit = hitNodeIn(rects, world);
+    return hit ? nodes.get(hit.id) : undefined;
   }
 
   function hitPinAt(world: Point): PinData | undefined {
@@ -536,7 +557,7 @@ export function createRenderer(canvas: HTMLCanvasElement, signal: AbortSignal, c
       }
       case "pin": {
         const [nodeId, id, kind, input, row, label] = args as [number, number, number, number, number, string];
-        pins.set(Number(id), {
+        upsertPin({
           id: Number(id),
           nodeId: Number(nodeId),
           kind: Number(kind),
@@ -554,12 +575,13 @@ export function createRenderer(canvas: HTMLCanvasElement, signal: AbortSignal, c
       case "clear_graph":
         nodes.clear();
         pins.clear();
+        pinsByNode.clear();
         links.clear();
         selected = { node: 0, link: 0 };
         break;
       case "delete_node": {
         const id = Number(args[0]);
-        const removedPins = new Set(pinsOf(id).map((pin) => pin.id));
+        const removedPins = new Set(dropNodePins(id).map((pin) => pin.id));
         nodes.delete(id);
         for (const pinId of removedPins) pins.delete(pinId);
         for (const link of [...links.values()]) {

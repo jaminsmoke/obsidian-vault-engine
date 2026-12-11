@@ -36,16 +36,16 @@ function notifyUnlock(): void {
 export function withExplorerPaintLock(fn: () => void, holdMs = 100): void {
   locked = true;
   if (unlockTimer) {
-    globalThis.clearTimeout(unlockTimer);
+    window.clearTimeout(unlockTimer);
     unlockTimer = 0;
   }
   try {
     fn();
   } finally {
-    unlockTimer = globalThis.setTimeout(() => {
+    unlockTimer = window.setTimeout(() => {
       locked = false;
       unlockTimer = 0;
       notifyUnlock();
-    }, holdMs) as unknown as number;
+    }, holdMs);
   }
 }
