@@ -30,6 +30,8 @@ export type RuleEvaluation = {
   warnings?: number;
   ran?: boolean;
   command?: string;
+  /** Fallo de arranque de lintClean: binario y causa, ya traducido. */
+  detail?: string;
 };
 
 export type EvaluateOptions = {

@@ -131,6 +131,24 @@ describe("evaluateLintClean", () => {
     expect(fail.ran).toBe(true);
   });
 
+  test("un ENOENT nombra el binario y no cuenta como fallo de lint", async () => {
+    const adapter = fakeAdapter({
+      "Código/package.json": pkg({ lint: "eslint ." }),
+      "Código/package-lock.json": "",
+    });
+    const exec: LintExec = async () => ({
+      code: -1,
+      output: "",
+      binary: "npm.cmd",
+      cause: "ENOENT",
+    });
+    const result = await evaluateLintClean(adapter, exec, "/vault", "Código", "lint", 0);
+    expect(result.status).toBe("error");
+    expect(result.ran).toBe(false);
+    expect(result.detail).toContain("npm.cmd");
+    expect(result.detail).toContain("ENOENT");
+  });
+
   test("nombre de script inválido no ejecuta", async () => {
     let ran = false;
     const exec: LintExec = async () => {
