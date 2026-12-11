@@ -12,6 +12,8 @@ export type RuleEvaluationStatus = "ok" | "fail" | "unknown" | "error";
 export type RuleOffender = {
   path: string;
   lines: number;
+  /** Destino no resuelto (solo linkCheck). */
+  target?: string;
 };
 
 export type RuleEvaluation = {
@@ -20,6 +22,11 @@ export type RuleEvaluation = {
   violationCount: number;
   offenders: RuleOffender[];
   partial: boolean;
+  /** Solo lintClean: errores/warnings contados y si llegó a ejecutarse. */
+  errors?: number;
+  warnings?: number;
+  ran?: boolean;
+  command?: string;
 };
 
 export type EvaluateOptions = {
@@ -112,6 +119,265 @@ export async function evaluateMaxLines(
   };
 }
 
+const LINK_FILE_EXTENSIONS = new Set(["md", "workflow", "workpage", "canvas"]);
+
+function normalizePosix(path: string): string {
+  const out: string[] = [];
+  for (const segment of path.split("/")) {
+    if (!segment || segment === ".") continue;
+    if (segment === "..") out.pop();
+    else out.push(segment);
+  }
+  return out.join("/");
+}
+
+function dirOf(path: string): string {
+  const slash = path.lastIndexOf("/");
+  return slash >= 0 ? path.slice(0, slash) : "";
+}
+
+/** Índice de archivos de la bóveda (sin ruido) para resolver destinos. */
+async function collectVaultFiles(
+  adapter: RuleEvalAdapter,
+  cap: number,
+): Promise<{ files: Set<string>; partial: boolean }> {
+  const files = new Set<string>();
+  const queue: string[] = [""];
+  let partial = false;
+  while (queue.length > 0 && !partial) {
+    const folder = queue.shift() as string;
+    let listed: { files: string[]; folders: string[] };
+    try {
+      listed = await adapter.list(folder);
+    } catch {
+      partial = true;
+      break;
+    }
+    for (const sub of listed.folders) {
+      if (!isNoiseFolder(sub)) queue.push(sub);
+    }
+    for (const file of listed.files) {
+      files.add(file);
+      if (files.size >= cap) {
+        partial = true;
+        break;
+      }
+    }
+  }
+  return { files, partial };
+}
+
+function linkResolves(targetRaw: string, fromFile: string, allFiles: Set<string>): boolean {
+  let target = targetRaw.trim();
+  const hash = target.indexOf("#");
+  if (hash >= 0) target = target.slice(0, hash);
+  const query = target.indexOf("?");
+  if (query >= 0) target = target.slice(0, query);
+  try {
+    target = decodeURIComponent(target);
+  } catch {
+    // Se deja tal cual si no decodifica.
+  }
+  if (!target || /^(https?:|mailto:)/i.test(target)) return true;
+
+  const candidates = [
+    normalizePosix(target),
+    normalizePosix(`${dirOf(fromFile)}/${target}`),
+  ].filter(Boolean);
+  if (candidates.some((candidate) => allFiles.has(candidate))) return true;
+
+  const base = target.split("/").pop() as string;
+  for (const file of allFiles) {
+    const name = file.split("/").pop() as string;
+    const stem = name.includes(".") ? name.slice(0, name.lastIndexOf(".")) : name;
+    if (name === base || stem === base) return true;
+  }
+  return false;
+}
+
+function extractLinkTargets(file: string, content: string): string[] {
+  const targets: string[] = [];
+  const ext = extensionOf(file);
+  if (ext === "md") {
+    for (const match of content.matchAll(/\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|[^\]]*)?\]\]/g)) {
+      if (match[1]) targets.push(match[1]);
+    }
+    for (const match of content.matchAll(/!?\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)) {
+      if (match[1]) targets.push(match[1]);
+    }
+  } else {
+    for (const match of content.matchAll(/"(?:path|file|workflow|target)"\s*:\s*"([^"]+)"/g)) {
+      if (match[1]) targets.push(match[1]);
+    }
+  }
+  return targets;
+}
+
+/** Evalúa enlaces del subárbol contra el índice de la bóveda (P208). Nunca lanza. */
+export async function evaluateLinkCheck(
+  adapter: RuleEvalAdapter,
+  scopePath: string,
+  options: EvaluateOptions = {},
+): Promise<RuleEvaluation> {
+  const cap = options.cap ?? DEFAULT_CAP;
+  const { files: allFiles, partial: indexPartial } = await collectVaultFiles(adapter, 5000);
+
+  const inScope = (file: string): boolean =>
+    !scopePath || file === scopePath || file.startsWith(`${scopePath}/`);
+  const toCheck = [...allFiles]
+    .filter((file) => inScope(file) && LINK_FILE_EXTENSIONS.has(extensionOf(file)))
+    .sort();
+
+  const offenders: RuleOffender[] = [];
+  const seen = new Set<string>();
+  let scanned = 0;
+  let partial = indexPartial;
+  for (const file of toCheck) {
+    if (scanned >= cap) {
+      partial = true;
+      break;
+    }
+    let content: string;
+    try {
+      content = await adapter.read(file);
+    } catch {
+      partial = true;
+      continue;
+    }
+    if (content.includes("\0")) continue;
+    scanned += 1;
+    for (const target of extractLinkTargets(file, content)) {
+      if (linkResolves(target, file, allFiles)) continue;
+      const key = `${file}->${target}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      offenders.push({ path: file, lines: 0, target });
+    }
+  }
+
+  offenders.sort((a, b) => a.path.localeCompare(b.path));
+  return {
+    status: offenders.length > 0 ? "fail" : partial ? "unknown" : "ok",
+    scanned,
+    violationCount: offenders.length,
+    offenders: offenders.slice(0, 5),
+    partial,
+  };
+}
+
+export type LintExec = (
+  command: string,
+  cwd: string,
+  timeoutMs: number,
+) => Promise<{ code: number; output: string }>;
+
+const SCRIPT_NAME_PATTERN = /^[a-zA-Z0-9][a-zA-Z0-9:_-]*$/;
+
+function parseLintCounts(output: string): { errors: number; warnings: number } {
+  const summary = output.match(/(\d+) problems?\s*\(([^)]*)\)/);
+  const scope = summary?.[2] ?? output;
+  const errors = Number(scope.match(/(\d+) errors?/)?.[1] ?? 0);
+  const warnings = Number(scope.match(/(\d+) warnings?/)?.[1] ?? 0);
+  return { errors, warnings };
+}
+
+/**
+ * Lint del proyecto (P208): ejecuta el script por nombre del `package.json`
+ * del ámbito con el runner que diga el lockfile. Solo a demanda explícita.
+ */
+export async function evaluateLintClean(
+  adapter: RuleEvalAdapter,
+  exec: LintExec,
+  basePath: string,
+  scopePath: string,
+  scriptName: string,
+  maxWarnings: number,
+): Promise<RuleEvaluation> {
+  const unknown: RuleEvaluation = {
+    status: "unknown",
+    scanned: 0,
+    violationCount: 0,
+    offenders: [],
+    partial: false,
+    ran: false,
+  };
+  if (!SCRIPT_NAME_PATTERN.test(scriptName)) return unknown;
+
+  const pkgPath = scopePath ? `${scopePath}/package.json` : "package.json";
+  let scriptText: unknown;
+  try {
+    const parsed = JSON.parse(await adapter.read(pkgPath)) as { scripts?: Record<string, unknown> };
+    scriptText = parsed.scripts?.[scriptName];
+  } catch {
+    return unknown;
+  }
+  if (typeof scriptText !== "string" || !scriptText.trim()) return unknown;
+
+  let runner = "bun run";
+  try {
+    const listed = await adapter.list(scopePath);
+    const names = new Set([...listed.files, ...listed.folders].map((p) => p.split("/").pop()));
+    if (names.has("pnpm-lock.yaml")) runner = "pnpm run";
+    else if (names.has("yarn.lock")) runner = "yarn";
+    else if (names.has("package-lock.json")) runner = "npm run";
+  } catch {
+    return unknown;
+  }
+
+  const command = `${runner} ${scriptName}`;
+  const cwd = [basePath.replace(/\\/g, "/").replace(/\/$/, ""), scopePath]
+    .filter(Boolean)
+    .join("/");
+  const result = await exec(command, cwd, 120_000);
+  if (result.code === -1 && !result.output.trim()) {
+    return { ...unknown, status: "error", ran: false, command };
+  }
+  const { errors, warnings } = parseLintCounts(result.output);
+  const failing = result.code !== 0 || errors > 0 || warnings > maxWarnings;
+  return {
+    status: failing ? "fail" : "ok",
+    scanned: 0,
+    violationCount: errors + warnings,
+    offenders: [],
+    partial: false,
+    errors,
+    warnings,
+    ran: true,
+    command,
+  };
+}
+
+type NodeChildProcess = {
+  exec: (
+    command: string,
+    options: { cwd: string; timeout: number; maxBuffer: number },
+    callback: (error: (Error & { code?: unknown }) | null, stdout: string, stderr: string) => void,
+  ) => void;
+};
+
+/** Exec por defecto vía `child_process` de escritorio; sin él, código -1. */
+export function defaultLintExec(
+  command: string,
+  cwd: string,
+  timeoutMs: number,
+): Promise<{ code: number; output: string }> {
+  const requireFn = (window as unknown as {
+    require?: (id: string) => unknown;
+  }).require;
+  const cp = requireFn?.("node:child_process") as NodeChildProcess | undefined;
+  if (!cp?.exec) return Promise.resolve({ code: -1, output: "" });
+  return new Promise((resolve) => {
+    cp.exec(command, { cwd, timeout: timeoutMs, maxBuffer: 10 * 1024 * 1024 }, (error, stdout, stderr) => {
+      const code = error
+        ? typeof error.code === "number"
+          ? error.code
+          : 1
+        : 0;
+      resolve({ code, output: `${stdout ?? ""}\n${stderr ?? ""}` });
+    });
+  });
+}
+
 const evaluationCache = new Map<string, Promise<RuleEvaluation>>();
 
 /** Evaluación cacheada por regla+ámbito: Salud y la fila comparten pasada. */
@@ -123,15 +389,20 @@ export function evaluateUserRuleCached(
   const key = `${scopePath}|${rule.id}|${rule.kind}|${rule.params.maxLines}|${rule.enabled}`;
   const cached = evaluationCache.get(key);
   if (cached) return cached;
-  const promise = rule.kind === "maxLinesPerFile"
-    ? evaluateMaxLines(adapter, scopePath, rule.params.maxLines)
-    : Promise.resolve<RuleEvaluation>({
-        status: "unknown",
-        scanned: 0,
-        violationCount: 0,
-        offenders: [],
-        partial: true,
-      });
+  const promise =
+    rule.kind === "maxLinesPerFile"
+      ? evaluateMaxLines(adapter, scopePath, rule.params.maxLines)
+      : rule.kind === "linkCheck"
+        ? evaluateLinkCheck(adapter, scopePath)
+        : // lintClean nunca se auto-ejecuta: solo a demanda desde su fila (P208).
+          Promise.resolve<RuleEvaluation>({
+            status: "unknown",
+            scanned: 0,
+            violationCount: 0,
+            offenders: [],
+            partial: false,
+            ran: false,
+          });
   evaluationCache.set(key, promise);
   return promise;
 }

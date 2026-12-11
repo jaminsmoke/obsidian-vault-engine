@@ -57,6 +57,22 @@ export function ancestorMaxLines(
   return min;
 }
 
+/** Mínimo heredado de `maxWarnings` para `id` desde los niveles superiores. */
+export function ancestorMaxWarnings(
+  snapshot: ProjectVaultSnapshot,
+  target: DashboardTarget,
+  id: string,
+): number | undefined {
+  const layers = optionalLayersForTarget(snapshot, target);
+  let min: number | undefined;
+  for (const layer of layers.slice(0, -1)) {
+    const rule = layer.rules.customRules?.find((candidate) => candidate.id === id);
+    const value = rule?.params?.maxWarnings;
+    if (value !== undefined) min = min === undefined ? value : Math.min(min, value);
+  }
+  return min;
+}
+
 /** True si algún nivel superior apagó la regla `id` (abajo ya no se reactiva). */
 export function ancestorDisabled(
   snapshot: ProjectVaultSnapshot,
@@ -121,15 +137,23 @@ export function effectiveUserRules(
     const enabled = !disabledEntry;
 
     let maxLines: number | undefined;
+    let maxWarnings: number | undefined;
     let paramsSource: VaultTreeRole | undefined;
     for (const entry of matching) {
       const candidate = entry.rule?.params?.maxLines;
-      if (candidate === undefined) continue;
-      if (maxLines === undefined || candidate <= maxLines) {
+      if (candidate !== undefined && (maxLines === undefined || candidate <= maxLines)) {
         maxLines = candidate;
         paramsSource = entry.role;
       }
+      const candidateWarnings = entry.rule?.params?.maxWarnings;
+      if (candidateWarnings !== undefined && (maxWarnings === undefined || candidateWarnings <= maxWarnings)) {
+        maxWarnings = candidateWarnings;
+        paramsSource = entry.role;
+      }
     }
+    const scriptEntry = [...matching]
+      .reverse()
+      .find((entry) => entry.rule?.params?.script !== undefined);
 
     const name = [...matching].reverse().find((entry) => entry.rule?.name)?.rule?.name;
     const lockedEntry = matching.find((entry) => entry.rule?.locked === true);
@@ -140,7 +164,9 @@ export function effectiveUserRules(
       ...(name ? { name } : {}),
       enabled,
       params: {
-        maxLines: maxLines ?? USER_RULE_CATALOG[kind].defaultParams.maxLines,
+        maxLines: maxLines ?? USER_RULE_CATALOG.maxLinesPerFile.defaultParams.maxLines ?? 1000,
+        script: scriptEntry?.rule?.params?.script ?? USER_RULE_CATALOG.lintClean.defaultParams.script ?? "lint",
+        maxWarnings: maxWarnings ?? 0,
       },
       origin,
       ...(enabledEntry ? { enabledSource: enabledEntry.role } : {}),

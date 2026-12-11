@@ -1127,6 +1127,28 @@
   min-width: 10rem;
 }
 
+.ve-vault-rule-kind-select {
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  background: var(--background-secondary);
+  color: var(--text-normal);
+  font-family: inherit;
+  font-size: var(--font-ui-small);
+}
+
+.ve-vault-rule-lint-fields {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ve-vault-rule-number[hidden],
+.ve-vault-rule-lint-fields[hidden] {
+  display: none;
+}
+
 .ve-vault-footer {
   position: sticky;
   bottom: 0;

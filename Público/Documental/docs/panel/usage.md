@@ -131,6 +131,10 @@ Ajustes → Vault Engine Tools se organiza por páginas:
   acceso. Su estado se evalúa al abrir el panel (escaneo
   acotado del subárbol: si queda parcial se dice «sin comprobar del todo») y se
   ve en Salud y en cada fila: Cumple, No cumple con los peores casos, o Apagada.
+  El lint de código (`lintClean`) es la excepción: no se auto-ejecuta —delega
+  en el script `lint` del `package.json` de la subbóveda (nunca un comando del
+  protocolo) y se lanza solo al pulsar «Ejecutar lint» en su fila—; `linkCheck`
+  comprueba automáticamente enlaces y referencias de workflows del ámbito.
 
   **Detalles** (Proyecto y SubVault) reúne el nombre editable de ese ámbito —
 el del Proyecto solo se cambia en su panel; el de una Zona es fijo— junto a

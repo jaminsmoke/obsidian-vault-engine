@@ -65,6 +65,7 @@ import { renderPanelDetails } from "./panel-details";
 import {
   refreshPanelRuleStatuses,
   renderPanelUserRules,
+  runPanelLintRule,
   userRuleScopePath,
 } from "./panel-user-rules";
 
@@ -366,6 +367,16 @@ class VaultControlPanelModal extends Modal {
         this.draftCustomRules = rules;
         this.syncDirty();
         this.render();
+      },
+      onRunLint: (ruleId) => {
+        void runPanelLintRule(
+          contentEl,
+          this.plugin.app.vault.adapter,
+          snapshot,
+          this.target,
+          this.draftCustomRules,
+          ruleId,
+        );
       },
     });
     this.ruleGroupTitle(contentEl, "lock", t("vs.panel.systemRules"));

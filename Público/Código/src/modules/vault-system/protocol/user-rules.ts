@@ -5,13 +5,21 @@ import type { ScopeUserRule, UserRuleKind, UserRuleParams } from "../model/types
 /** Catálogo cerrado de reglas personalizadas (P206): un tipo solo entra con su evaluador (P207). */
 export type UserRuleCatalogEntry = {
   kind: UserRuleKind;
-  defaultParams: Required<UserRuleParams>;
+  defaultParams: UserRuleParams;
 };
 
 export const USER_RULE_CATALOG: Record<UserRuleKind, UserRuleCatalogEntry> = {
   maxLinesPerFile: {
     kind: "maxLinesPerFile",
     defaultParams: { maxLines: 1000 },
+  },
+  lintClean: {
+    kind: "lintClean",
+    defaultParams: { script: "lint", maxWarnings: 0 },
+  },
+  linkCheck: {
+    kind: "linkCheck",
+    defaultParams: {},
   },
 };
 
@@ -31,11 +39,23 @@ export function tightenMaxLines(ancestorMin: number | undefined, value: number):
   return ancestorMin === undefined ? clamped : Math.min(clamped, ancestorMin);
 }
 
+const SCRIPT_NAME_PATTERN = /^[a-zA-Z0-9][a-zA-Z0-9:_-]*$/;
+
+export function clampMaxWarnings(value: number): number {
+  return Math.min(100_000, Math.max(0, Math.floor(value)));
+}
+
 function parseUserRuleParams(raw: unknown): UserRuleParams | undefined {
   if (!isRecord(raw)) return undefined;
   const out: UserRuleParams = {};
   if (typeof raw.maxLines === "number" && Number.isFinite(raw.maxLines)) {
     out.maxLines = clampMaxLines(raw.maxLines);
+  }
+  if (typeof raw.script === "string" && SCRIPT_NAME_PATTERN.test(raw.script.trim())) {
+    out.script = raw.script.trim().slice(0, 40);
+  }
+  if (typeof raw.maxWarnings === "number" && Number.isFinite(raw.maxWarnings)) {
+    out.maxWarnings = clampMaxWarnings(raw.maxWarnings);
   }
   return Object.keys(out).length > 0 ? out : undefined;
 }
@@ -71,16 +91,25 @@ export function parseScopeUserRules(raw: unknown): ScopeUserRule[] | undefined {
   return rules.length > 0 ? rules : undefined;
 }
 
-/** Resumen corto de parámetros para el panel (P206). */
+/** Resumen corto de parámetros para el panel (P206/P208). */
 export function userRuleParamsSummary(kind: UserRuleKind, params: UserRuleParams): string {
   if (kind === "maxLinesPerFile") {
-    const maxLines = params.maxLines ?? USER_RULE_CATALOG.maxLinesPerFile.defaultParams.maxLines;
+    const maxLines =
+      params.maxLines ?? USER_RULE_CATALOG.maxLinesPerFile.defaultParams.maxLines ?? 1000;
     return t("vs.panel.ruleMaxLinesSummary", { count: maxLines });
   }
-  return "";
+  if (kind === "lintClean") {
+    return t("vs.panel.ruleLintSummary", {
+      script: params.script ?? USER_RULE_CATALOG.lintClean.defaultParams.script ?? "lint",
+      count: params.maxWarnings ?? 0,
+    });
+  }
+  return t("vs.panel.ruleLinkSummary");
 }
 
-/** Etiqueta del tipo para el panel (P206). */
+/** Etiqueta del tipo para el panel (P206/P208). */
 export function userRuleKindLabel(kind: UserRuleKind): string {
+  if (kind === "lintClean") return t("vs.panel.ruleKindLintClean");
+  if (kind === "linkCheck") return t("vs.panel.ruleKindLinkCheck");
   return t("vs.panel.ruleKindMaxLines");
 }

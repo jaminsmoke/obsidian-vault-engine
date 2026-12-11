@@ -13,12 +13,15 @@ export type VaultType = "documental" | "codigo" | "logica";
 /** Acceso del Logical privado sobre lo público. */
 export type PublicAccess = "deny" | "allow";
 
-/** Tipo de regla personalizada del catálogo cerrado (P206). */
-export type UserRuleKind = "maxLinesPerFile";
+/** Tipo de regla personalizada del catálogo cerrado (P206; lint/enlaces en P208). */
+export type UserRuleKind = "maxLinesPerFile" | "lintClean" | "linkCheck";
 
 /** Parámetros de una regla personalizada; cada tipo usa las suyas. */
 export type UserRuleParams = {
   maxLines?: number;
+  /** Nombre del script de lint en el `package.json` del ámbito (nunca un comando). */
+  script?: string;
+  maxWarnings?: number;
 };
 
 /**

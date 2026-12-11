@@ -165,7 +165,8 @@ async function healthItems(
 
   const ruleItems: HealthItem[] = [];
   for (const rule of options.userRules ?? []) {
-    if (!rule.enabled) continue;
+    // lintClean nunca se auto-ejecuta (P208): solo a demanda desde su fila.
+    if (!rule.enabled || rule.kind === "lintClean") continue;
     const label = `${rule.name ?? userRuleKindLabel(rule.kind)} · ${userRuleParamsSummary(rule.kind, rule.params)}`;
     try {
       const result = await evaluateUserRuleCached(adapter, rule, options.ruleScopePath ?? "");
@@ -178,7 +179,7 @@ async function healthItems(
           result.status === "ok"
             ? t("vs.panel.ruleEvalOk", { count: result.scanned })
             : result.status === "fail"
-              ? `${t("vs.panel.ruleEvalFail", { count: result.violationCount })}${worst ? ` — ${t("vs.panel.ruleEvalWorst", { path: worst.path, lines: worst.lines })}` : ""}`
+              ? `${worst?.target ? t("vs.panel.ruleLinkFail", { count: result.violationCount }) : t("vs.panel.ruleEvalFail", { count: result.violationCount })}${worst ? ` — ${worst.target ? t("vs.panel.ruleLinkWorst", { path: worst.path, target: worst.target }) : t("vs.panel.ruleEvalWorst", { path: worst.path, lines: worst.lines })}` : ""}`
               : t("vs.panel.ruleEvalUnknown", { count: result.scanned }),
       });
     } catch {

@@ -1,4 +1,4 @@
-import { setIcon } from "obsidian";
+import { Notice, setIcon } from "obsidian";
 import { t } from "../../../core/i18n";
 import type { DashboardTarget } from "../model/dashboard";
 import type { VaultTreeRole } from "../model/tree";
@@ -6,17 +6,23 @@ import type { ProjectVaultSnapshot, ScopeUserRule } from "../model/types";
 import {
   ancestorDisabled,
   ancestorMaxLines,
+  ancestorMaxWarnings,
   effectiveUserRules,
 } from "../model/user-rules";
 import {
   clampMaxLines,
+  clampMaxWarnings,
   tightenMaxLines,
   USER_RULE_CATALOG,
+  USER_RULE_KINDS,
   userRuleKindLabel,
   userRuleParamsSummary,
 } from "../protocol/user-rules";
+import type { UserRuleKind } from "../model/types";
 import { panelChip } from "./panel-chips";
 import {
+  defaultLintExec,
+  evaluateLintClean,
   evaluateUserRuleCached,
   type RuleEvalAdapter,
 } from "./user-rule-evaluation";
@@ -28,6 +34,8 @@ export type PanelUserRulesOptions = {
   ownRules: ScopeUserRule[];
   scopeLabel: (role: VaultTreeRole) => string;
   onChange: (rules: ScopeUserRule[]) => void;
+  /** Ejecuta el lint de una regla a demanda (P208); nunca automático. */
+  onRunLint?: (ruleId: string) => void;
 };
 
 function numberInput(
@@ -138,26 +146,77 @@ export function renderPanelUserRules(
       rule.locked && rule.lockedBy !== undefined && rule.lockedBy !== target.kind;
     const own = ownRules.find((candidate) => candidate.id === rule.id);
     const ancestorMin = ancestorMaxLines(snapshot, target, rule.id);
+    const ancestorWarn = ancestorMaxWarnings(snapshot, target, rule.id);
     const actions = row.createDiv({ cls: "ve-vault-rule-actions" });
+
+    if (rule.kind === "lintClean" && rule.enabled) {
+      actionButton(actions, "play", t("vs.panel.ruleRunLint"), () => {
+        options.onRunLint?.(rule.id);
+      });
+    }
 
     if (blockedByAncestor) {
       // Sin acciones: solo el nivel que bloqueó puede desbloquear (P210).
     } else if (own) {
-      numberInput(
-        actions,
-        t("vs.panel.ruleMaxLinesLabel"),
-        own.params?.maxLines ?? rule.params.maxLines,
-        ancestorMin,
-        (value) => {
+      if (rule.kind === "maxLinesPerFile") {
+        numberInput(
+          actions,
+          t("vs.panel.ruleMaxLinesLabel"),
+          own.params?.maxLines ?? rule.params.maxLines,
+          ancestorMin,
+          (value) => {
+            options.onChange(
+              ownRules.map((candidate) =>
+                candidate.id === rule.id
+                  ? { ...candidate, params: { maxLines: tightenMaxLines(ancestorMin, value) } }
+                  : candidate,
+              ),
+            );
+          },
+        );
+      }
+      if (rule.kind === "lintClean") {
+        const scriptInput = actions.createEl("input", {
+          cls: "ve-vault-rule-input ve-vault-rule-input-inline",
+          type: "text",
+        });
+        scriptInput.value = own.params?.script ?? rule.params.script ?? "lint";
+        scriptInput.setAttribute("aria-label", t("vs.panel.ruleLintScriptLabel"));
+        scriptInput.addEventListener("change", () => {
+          const script = scriptInput.value.trim();
+          if (!/^[a-zA-Z0-9][a-zA-Z0-9:_-]*$/.test(script)) return;
           options.onChange(
             ownRules.map((candidate) =>
               candidate.id === rule.id
-                ? { ...candidate, params: { maxLines: tightenMaxLines(ancestorMin, value) } }
+                ? { ...candidate, params: { ...candidate.params, script } }
                 : candidate,
             ),
           );
-        },
-      );
+        });
+        numberInput(
+          actions,
+          t("vs.panel.ruleMaxWarningsLabel"),
+          own.params?.maxWarnings ?? rule.params.maxWarnings,
+          ancestorWarn,
+          (value) => {
+            const clamped = clampMaxWarnings(value);
+            options.onChange(
+              ownRules.map((candidate) =>
+                candidate.id === rule.id
+                  ? {
+                      ...candidate,
+                      params: {
+                        ...candidate.params,
+                        maxWarnings:
+                          ancestorWarn === undefined ? clamped : Math.min(clamped, ancestorWarn),
+                      },
+                    }
+                  : candidate,
+              ),
+            );
+          },
+        );
+      }
       if (own.enabled === false) {
         if (!ancestorDisabled(snapshot, target, rule.id)) {
           actionButton(actions, "power", t("vs.panel.ruleEnableHere"), () => {
@@ -198,6 +257,7 @@ export function renderPanelUserRules(
         });
       }
     } else {
+      if (rule.kind === "maxLinesPerFile") {
       const tightenInput = numberInput(
         actions,
         t("vs.panel.ruleMaxLinesLabel"),
@@ -224,6 +284,35 @@ export function renderPanelUserRules(
           parsed <= 0 ||
           (ancestorMin !== undefined && parsed >= ancestorMin);
       });
+      }
+      if (rule.kind === "lintClean") {
+        const warnInput = numberInput(
+          actions,
+          t("vs.panel.ruleMaxWarningsLabel"),
+          ancestorWarn,
+          ancestorWarn,
+          () => undefined,
+        );
+        const warnButton = actionButton(actions, "arrow-down-wide-narrow", t("vs.panel.ruleTightenHere"), () => {
+          const parsed = Number.parseInt(warnInput.value, 10);
+          if (!Number.isFinite(parsed) || parsed < 0) return;
+          if (ancestorWarn !== undefined && parsed >= ancestorWarn) return;
+          options.onChange([
+            ...ownRules,
+            { id: rule.id, kind: rule.kind, params: { maxWarnings: clampMaxWarnings(parsed) } },
+          ]);
+        });
+        warnButton.disabled =
+          ancestorWarn !== undefined &&
+          !(Number.parseInt(warnInput.value, 10) >= 0 && Number.parseInt(warnInput.value, 10) < ancestorWarn);
+        warnInput.addEventListener("input", () => {
+          const parsed = Number.parseInt(warnInput.value, 10);
+          warnButton.disabled =
+            !Number.isFinite(parsed) ||
+            parsed < 0 ||
+            (ancestorWarn !== undefined && parsed >= ancestorWarn);
+        });
+      }
       if (!ancestorDisabled(snapshot, target, rule.id)) {
         actionButton(actions, "power-off", t("vs.panel.ruleDisableHere"), () => {
           options.onChange([...ownRules, { id: rule.id, kind: rule.kind, enabled: false }]);
@@ -242,32 +331,81 @@ export function renderPanelUserRules(
   formTitle.createSpan({ text: t("vs.panel.ruleAdd") });
 
   const fields = form.createDiv({ cls: "ve-vault-rule-create-fields" });
+  const kindSelect = fields.createEl("select", { cls: "ve-vault-rule-kind-select" });
+  for (const kind of USER_RULE_KINDS) {
+    const option = kindSelect.createEl("option", { text: userRuleKindLabel(kind) });
+    option.value = kind;
+  }
+  kindSelect.setAttribute("aria-label", t("vs.panel.ruleKindLabel"));
   const nameInput = fields.createEl("input", {
     cls: "ve-vault-rule-input",
     type: "text",
     placeholder: t("vs.panel.ruleNamePlaceholder"),
   });
   nameInput.setAttribute("aria-label", t("vs.panel.ruleNamePlaceholder"));
-  let newMaxLines = USER_RULE_CATALOG.maxLinesPerFile.defaultParams.maxLines;
-  numberInput(fields, t("vs.panel.ruleMaxLinesLabel"), newMaxLines, undefined, (value) => {
-    newMaxLines = clampMaxLines(value);
+
+  let newMaxLines = USER_RULE_CATALOG.maxLinesPerFile.defaultParams.maxLines ?? 1000;
+  const maxLinesInput = numberInput(
+    fields,
+    t("vs.panel.ruleMaxLinesLabel"),
+    newMaxLines,
+    undefined,
+    (value) => {
+      newMaxLines = clampMaxLines(value);
+    },
+  );
+
+  const lintFields = fields.createDiv({ cls: "ve-vault-rule-lint-fields" });
+  const scriptInput = lintFields.createEl("input", {
+    cls: "ve-vault-rule-input ve-vault-rule-input-inline",
+    type: "text",
   });
+  scriptInput.value = USER_RULE_CATALOG.lintClean.defaultParams.script ?? "lint";
+  scriptInput.setAttribute("aria-label", t("vs.panel.ruleLintScriptLabel"));
+  let newMaxWarnings = 0;
+  numberInput(
+    lintFields,
+    t("vs.panel.ruleMaxWarningsLabel"),
+    newMaxWarnings,
+    undefined,
+    (value) => {
+      newMaxWarnings = clampMaxWarnings(value);
+    },
+  );
+
+  const currentKind = (): UserRuleKind => kindSelect.value as UserRuleKind;
+  const syncKindFields = (): void => {
+    const kind = currentKind();
+    maxLinesInput.closest(".ve-vault-rule-number")?.toggleAttribute("hidden", kind !== "maxLinesPerFile");
+    lintFields.hidden = kind !== "lintClean";
+  };
+  kindSelect.addEventListener("change", syncKindFields);
+  syncKindFields();
 
   actionButton(form, "plus", t("vs.panel.ruleAdd"), () => {
+    const kind = currentKind();
     const taken = new Set([...ownRules.map((r) => r.id), ...effective.map((r) => r.id)]);
+    const prefix = kind === "lintClean" ? "lint" : kind === "linkCheck" ? "links" : "max-lines";
     let id: string;
     do {
-      id = `max-lines-${Math.random().toString(36).slice(2, 8)}`;
+      id = `${prefix}-${Math.random().toString(36).slice(2, 8)}`;
     } while (taken.has(id));
     const name = nameInput.value.trim();
+    const script = scriptInput.value.trim();
+    if (kind === "lintClean" && !/^[a-zA-Z0-9][a-zA-Z0-9:_-]*$/.test(script)) return;
     options.onChange([
       ...ownRules,
       {
         id,
-        kind: "maxLinesPerFile",
+        kind,
         ...(name ? { name: name.slice(0, 80) } : {}),
         enabled: true,
-        params: { maxLines: newMaxLines },
+        params:
+          kind === "maxLinesPerFile"
+            ? { maxLines: newMaxLines }
+            : kind === "lintClean"
+              ? { script, maxWarnings: newMaxWarnings }
+              : {},
       },
     ]);
   });
@@ -301,6 +439,12 @@ export async function refreshPanelRuleStatuses(
       el.dataset.status = "off";
       continue;
     }
+    if (rule.kind === "lintClean") {
+      // El lint solo se ejecuta a demanda explícita (P208), nunca al abrir.
+      el.textContent = t("vs.panel.ruleEvalNotRun");
+      el.dataset.status = "unknown";
+      continue;
+    }
     el.textContent = t("vs.panel.ruleEvalChecking");
     delete el.dataset.status;
     try {
@@ -308,11 +452,16 @@ export async function refreshPanelRuleStatuses(
       if (!el.isConnected) return;
       el.dataset.status = result.status;
       const worst = result.offenders[0];
+      const worstText = worst
+        ? worst.target
+          ? t("vs.panel.ruleLinkWorst", { path: worst.path, target: worst.target })
+          : t("vs.panel.ruleEvalWorst", { path: worst.path, lines: worst.lines })
+        : "";
       el.textContent =
         result.status === "ok"
           ? t("vs.panel.ruleEvalOk", { count: result.scanned })
           : result.status === "fail"
-            ? `${t("vs.panel.ruleEvalFail", { count: result.violationCount })}${worst ? ` — ${t("vs.panel.ruleEvalWorst", { path: worst.path, lines: worst.lines })}` : ""}`
+            ? `${worst?.target ? t("vs.panel.ruleLinkFail", { count: result.violationCount }) : t("vs.panel.ruleEvalFail", { count: result.violationCount })}${worstText ? ` — ${worstText}` : ""}`
             : result.status === "unknown"
               ? t("vs.panel.ruleEvalUnknown", { count: result.scanned })
               : t("vs.panel.ruleEvalError");
@@ -329,4 +478,49 @@ export async function refreshPanelRuleStatuses(
       }
     }
   }
+}
+
+/** Ejecuta el lint de una regla solo a demanda explícita (P208). */
+export async function runPanelLintRule(
+  contentEl: HTMLElement,
+  adapter: RuleEvalAdapter & { getBasePath?: () => string },
+  snapshot: ProjectVaultSnapshot,
+  target: DashboardTarget,
+  ownRules: ScopeUserRule[],
+  ruleId: string,
+): Promise<void> {
+  const rule = effectiveUserRules(snapshot, target, ownRules).find(
+    (candidate) => candidate.id === ruleId && candidate.kind === "lintClean" && candidate.enabled,
+  );
+  const el = contentEl.querySelector<HTMLElement>(
+    `[data-rule-status="${CSS.escape(ruleId)}"]`,
+  );
+  if (!rule || !el) return;
+  const script = rule.params.script ?? "lint";
+  el.textContent = t("vs.panel.ruleEvalChecking");
+  delete el.dataset.status;
+  const basePath = typeof adapter.getBasePath === "function" ? adapter.getBasePath() : "";
+  const result = await evaluateLintClean(
+    adapter,
+    defaultLintExec,
+    basePath,
+    userRuleScopePath(snapshot, target),
+    script,
+    rule.params.maxWarnings ?? 0,
+  );
+  if (!el.isConnected) return;
+  el.dataset.status = result.status;
+  el.textContent =
+    result.status === "ok"
+      ? t("vs.panel.ruleEvalLintOk")
+      : result.status === "fail"
+        ? t("vs.panel.ruleEvalLintFail", {
+            errors: result.errors ?? 0,
+            warnings: result.warnings ?? 0,
+          })
+        : result.ran === false && result.status === "unknown"
+          ? t("vs.panel.ruleEvalLintNoScript", { script })
+          : t("vs.panel.ruleEvalError");
+  if (result.command) el.setAttribute("title", result.command);
+  new Notice(el.textContent);
 }
