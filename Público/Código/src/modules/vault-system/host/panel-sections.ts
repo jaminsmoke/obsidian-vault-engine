@@ -1,8 +1,14 @@
 import { setIcon } from "obsidian";
 import type { VaultType } from "../model/types";
 
-/** Identificador estable de las secciones del panel (P200; Protocolo fuera en P203). */
-export type PanelSectionId = "issues" | "health" | "rules" | "content" | "advanced";
+/** Identificador estable de las secciones del panel (P200; Protocolo fuera en P203; Reglas→Herencia y fijas en P205). */
+export type PanelSectionId =
+  | "issues"
+  | "health"
+  | "inheritance"
+  | "fixedRules"
+  | "content"
+  | "advanced";
 
 export type PanelSectionState = Record<PanelSectionId, boolean>;
 
@@ -11,7 +17,8 @@ export function defaultPanelSectionState(): PanelSectionState {
   return {
     issues: true,
     health: true,
-    rules: true,
+    inheritance: true,
+    fixedRules: true,
     content: true,
     advanced: false,
   };

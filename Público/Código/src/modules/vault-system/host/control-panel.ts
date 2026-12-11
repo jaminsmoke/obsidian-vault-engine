@@ -50,6 +50,7 @@ import {
 } from "./panel-sections";
 import { renderPanelHeader } from "./panel-header";
 import { renderPanelChildren } from "./panel-content";
+import { renderPanelFixedRules } from "./panel-fixed-rules";
 
 export type ControlPanelTarget = DashboardTarget;
 
@@ -478,8 +479,20 @@ class VaultControlPanelModal extends Modal {
       );
     }
 
-    const rules = this.section("rules", contentEl, t("vs.panel.rules"));
-    this.renderRules(rules.body, snapshot);
+    const inheritance = this.section(
+      "inheritance",
+      contentEl,
+      t("vs.panel.inheritance"),
+    );
+    this.renderRules(inheritance.body, snapshot);
+
+    const fixedRules = this.section(
+      "fixedRules",
+      contentEl,
+      t("vs.panel.fixedRules"),
+      "lock",
+    );
+    renderPanelFixedRules(fixedRules.body, snapshot, this.target);
 
     const children = dashboardChildren(snapshot, this.target);
     if (children.length > 0) {

@@ -852,6 +852,60 @@
   outline-offset: 1px;
 }
 
+/* Reglas fijas (P205): candado, nombre/porqué y valor a la derecha. */
+.ve-vault-fixed-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+}
+
+.ve-vault-fixed-row:last-child {
+  border-bottom: none;
+}
+
+.ve-vault-fixed-row:hover {
+  background: var(--background-modifier-hover);
+}
+
+.ve-vault-fixed-icon {
+  display: inline-flex;
+  padding-top: 0.15rem;
+  color: var(--text-muted);
+}
+
+.ve-vault-fixed-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.ve-vault-fixed-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.ve-vault-fixed-name {
+  color: var(--text-normal);
+  font-weight: var(--font-semibold);
+  font-size: var(--font-ui-small);
+}
+
+.ve-vault-fixed-why {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  line-height: 1.45;
+}
+
+.ve-vault-fixed-value {
+  flex-shrink: 0;
+  padding-top: 0.1rem;
+}
+
 .ve-vault-footer {
   position: sticky;
   bottom: 0;
