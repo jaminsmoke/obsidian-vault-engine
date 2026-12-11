@@ -2,6 +2,12 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.85
+
+- **Reglas fijas y Herencia con nombre propio (P205).** La antigua sección de reglas pasa a llamarse **Herencia** (título y acceso a público en cascada), y el panel estrena **Reglas fijas**: una fila por concepto del protocolo con su valor único y su porqué —repositorio remoto bloqueado en Privado y permitido en Público, nombres de zona, contención, privado fuera de la publicación, id del proyecto y tipo/zona de la subbóveda— en vez de frases sueltas.
+- **Reglas personalizadas por ámbito (P206).** Nueva sección **Reglas** en cada panel, desde un catálogo cerrado (v1: máx. líneas por archivo, con su máximo configurable). Se definen en Proyecto, Zona o SubVault, se heredan hacia abajo visibles con su origen, y en un nivel inferior se pueden apagar o estrechar —nunca aflojar lo heredado—. Se guardan en el protocolo de cada ámbito y viajan con el pie fijo de cambios.
+- **Evaluación en Salud (P207).** Las reglas personalizadas se comprueban al abrir el panel con un escaneo acotado del subárbol (salta ruido y binarios; si queda parcial se declara «sin comprobar del todo», nunca un OK falso): su estado se ve en Salud y en cada fila —Cumple, No cumple con los peores casos, o Apagada— compartiendo pasada entre ambas vistas.
+
 ## 0.8.84
 
 - **Sin sección Protocolo (P203).** El panel reordena a Alertas → Salud → Reglas → Contenido y deja el JSON del protocolo, copiarlo y re-descubrir en una sección «Avanzado» cerrada por defecto al final. Los hechos fijos quedan en la cabecera (chips y meta) y donde importan.
