@@ -21,7 +21,7 @@ export function defaultValue(node: WorkflowNode, key: string): unknown {
  * Patch para fijar un campo. `undefined` borra la clave del YAML. Las claves
  * con punto (`paginate.pageSize`) reescriben solo ese campo del objeto padre.
  */
-export function patchForKey(node: WorkflowNode, key: string, value: unknown): Record<string, unknown> {
+export function patchForKey(node: object, key: string, value: unknown): Record<string, unknown> {
   const dot = key.indexOf(".");
   if (dot < 0) return { [key]: value };
   const parent = key.slice(0, dot);

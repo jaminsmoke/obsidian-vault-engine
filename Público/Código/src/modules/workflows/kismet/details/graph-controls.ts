@@ -6,10 +6,9 @@ import type { Pin } from "../editor/scene/scene";
 
 type GraphState = ReturnType<WorkflowDetailsSession["detailsState"]>;
 
-export function renderGraphControls(
-  root: HTMLElement, session: WorkflowDetailsSession, state: GraphState, node?: string,
-) {
-  const { draft, pins, selection, wires } = state;
+/** Vista de workflow sin nodo: enlace elegido en el grafo y «Conectar por nombre». */
+export function renderGraphControls(root: HTMLElement, session: WorkflowDetailsSession, state: GraphState) {
+  const { draft, pins, selection } = state;
   const ui = controls(root.ownerDocument);
   const fieldset = root.createEl("fieldset", { cls: "ve-workflow-graph-controls" });
   const status = root.createDiv({ cls: "ve-workflow-status", attr: { role: "status" } });
@@ -29,28 +28,6 @@ export function renderGraphControls(
 
   const unbindLabel = (source: string, target: string) =>
     t("wf.editor.unbindNumber", { source: display(source), target: display(target) });
-
-  if (node) {
-    const connections = fieldset.createEl("details");
-    connections.createEl("summary", { text: t("wf.editor.connections") });
-    const list = connections.createDiv({ cls: "ve-workflow-editor-connections" });
-    for (const edge of draft.graph.outgoing.get(node) ?? []) {
-      const port = t(edge.port === "true" ? "wf.editor.yes" : edge.port === "false" ? "wf.editor.no" : "wf.editor.output");
-      list.append(button(t("wf.editor.disconnectOut", { port, target: display(edge.to) }), () => session.disconnect(edge)));
-    }
-    for (const edges of draft.graph.outgoing.values()) {
-      for (const edge of edges) {
-        if (edge.to !== node) continue;
-        list.append(button(t("wf.editor.disconnectIn", { source: display(edge.from) }), () => session.disconnect(edge)));
-      }
-    }
-    for (const link of wires) {
-      if (!link.source.parameter || (link.source.node !== node && link.target.node !== node)) continue;
-      list.append(button(unbindLabel(link.source.node, link.target.node), () => session.remove({ wire: link })));
-    }
-    if (!list.childElementCount) list.createSpan({ text: t("wf.editor.noConnections") });
-    fieldset.append(button(t("wf.editor.deleteNode"), () => session.remove({ node })));
-  }
 
   if (wire) {
     const { source, target } = wire;

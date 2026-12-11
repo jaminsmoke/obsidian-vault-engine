@@ -1,44 +1,45 @@
 import { Notice } from "obsidian";
 import { t } from "../../../../../core/i18n";
 import { errorMessage } from "../../../../../core/runtime/errors";
-import type { WorkflowHost } from "../../../host";
 import { ConfirmMessageModal } from "../../../../../ui/modals";
 import { destinationPatch, type DestinationChoice } from "../../nodes/call-destination";
 import {
   callDestinationList, callDestinations, isCallNode, type CallDestination,
 } from "../../nodes/call-presentation";
 import { isWorkflowWriteTool, workflowSelectableTools } from "../../nodes/read-tools";
-import type { WorkflowNode } from "../../nodes/types";
 import { WorkflowPicker } from "../../../shared/picker";
-import { formRow, type SaveNode } from "./form";
+import { selectControl } from "../ui/controls";
+import type { PropertyContext } from "./context";
+import { property } from "./field";
 
 /**
  * Selector común de la familia Llamada. Al cambiar de destino reescribe el tipo
  * de la tarjeta con los valores mínimos del destino nuevo; conserva id, etiqueta
- * y posición. P114 añade aquí el contrato de entradas y salidas.
+ * y posición (P249: fila de propiedad, se guarda tras confirmar y elegir).
  */
-export function renderCallDestination(
-  parent: HTMLElement, node: WorkflowNode, save: SaveNode, plugin: WorkflowHost,
-): void {
+export function callDestinationProperty(parent: HTMLElement, context: PropertyContext): void {
+  const { node, plugin } = context;
   if (!isCallNode(node)) return;
   const current = node.type;
-  const form = parent.createDiv({ cls: "ve-details-form" });
-  const select = formRow(form, t("wf.details.callDestination")).row.createEl("select");
-  for (const destination of callDestinationList) {
-    select.createEl("option", {
-      value: destination,
-      text: callDestinations[destination].label,
-    }).selected = destination === current;
-  }
+  const { control } = property<CallDestination>(parent, context, {
+    key: "type", label: t("wf.details.callDestination"), noReset: true,
+    control: (cell) => {
+      const select = selectControl(cell, {
+        value: current, choices: callDestinationList.map((value) => [value, callDestinations[value].label] as const),
+      });
+      select.el.addEventListener("change", () => onPick(select.get()));
+      return select;
+    },
+  });
 
   const fail = (error: unknown): void => {
-    select.value = current;
+    control.set(current);
     new Notice(errorMessage(error));
   };
 
   const apply = async (destination: CallDestination, choice: DestinationChoice = {}): Promise<void> => {
     try {
-      await save(
+      await context.commit(
         destinationPatch(node, destination, choice),
         t("wf.details.destinationChanged", { destination: callDestinations[destination].label }),
       );
@@ -85,9 +86,8 @@ export function renderCallDestination(
     })), (entry) => { void apply(destination, { workflow: entry.workflow }); }).open();
   };
 
-  select.onchange = () => {
-    const destination = select.value as CallDestination;
-    select.value = current;
+  function onPick(destination: CallDestination): void {
+    control.set(current);
     if (destination === current) return;
     new ConfirmMessageModal(
       plugin.app,
@@ -100,5 +100,5 @@ export function renderCallDestination(
       () => { void pick(destination).catch(fail); },
       true,
     ).open();
-  };
+  }
 }

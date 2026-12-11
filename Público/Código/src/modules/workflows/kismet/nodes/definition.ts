@@ -16,7 +16,7 @@ export type NodeCreation = {
  * Contrato declarativo de un tipo de nodo (P242). Cada familia en
  * `families/<familia>` declara sus tipos; `library.ts` los reúne en el
  * registro central. El parseo, el formulario del panel Details y el ejecutor
- * siguen en `parse.ts`, `details/forms` y `engine/run.ts`, indexados
+ * siguen en `parse.ts`, `details/properties` y `engine/run.ts`, indexados
  * por el mismo `NodeKind` (switch exhaustivo).
  */
 export type NodeDefinition = {

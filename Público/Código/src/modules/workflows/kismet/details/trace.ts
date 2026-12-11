@@ -1,7 +1,6 @@
 import { prettyJson } from "../../../../core/data/json";
 import { t } from "../../../../core/i18n";
 import type { NestedTrace, WorkflowNodeState, WorkflowTrace } from "../../run-types";
-import { section } from "./settings";
 
 function renderPreview(parent: HTMLElement, data: unknown): void {
   const text = typeof data === "string" ? data : prettyJson(data);
@@ -38,7 +37,8 @@ export function renderTrace(parent: HTMLElement, trace: WorkflowTrace, depth: nu
     renderPreview(parent, output.preview);
   }
   if (depth >= 3 || !trace.nested?.length) return;
-  const box = section(parent, t("wf.details.nested", { count: trace.nested.length }));
+  const box = parent.createDiv({ cls: "ve-details-nested-group" });
+  box.createEl("h6", { text: t("wf.details.nested", { count: trace.nested.length }) });
   for (const nested of trace.nested) renderNested(box, nested, depth + 1);
 }
 

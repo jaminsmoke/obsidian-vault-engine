@@ -1,7 +1,7 @@
 import { t } from "../../../../../core/i18n";
 import { el } from "./dom";
 import { matchesFilter } from "./state";
-import type { DetailSection } from "./section";
+import { sectionOf } from "./section";
 
 /**
  * Filtra las propiedades (`.ve-details-prop`) del contenedor: oculta las que
@@ -9,9 +9,7 @@ import type { DetailSection } from "./section";
  * oculta las que no tienen ninguna. Con la búsqueda vacía lo restaura todo.
  * Devuelve cuántas propiedades quedan visibles.
  */
-export function applyDetailFilter(
-  root: HTMLElement, query: string, sections: ReadonlyMap<HTMLElement, DetailSection> = new Map(),
-): number {
+export function applyDetailFilter(root: HTMLElement, query: string): number {
   const active = query.trim() !== "";
   let visible = 0;
   for (const prop of Array.from(root.querySelectorAll<HTMLElement>(".ve-details-prop"))) {
@@ -20,7 +18,7 @@ export function applyDetailFilter(
     if (match) visible += 1;
   }
   for (const group of Array.from(root.querySelectorAll<HTMLElement>(".ve-details-group"))) {
-    const section = sections.get(group);
+    const section = sectionOf(group);
     if (!active) {
       group.hidden = false;
       section?.restore();
@@ -37,16 +35,13 @@ export function applyDetailFilter(
 }
 
 /** Caja de búsqueda sobre las propiedades del panel. */
-export function detailFilter(
-  parent: HTMLElement, target: () => { root: HTMLElement; sections: ReadonlyMap<HTMLElement, DetailSection> },
-): HTMLInputElement {
+export function detailFilter(parent: HTMLElement, target: () => HTMLElement): HTMLInputElement {
   const box = el(parent, "div", { cls: "ve-details-filter" });
   const input = el(box, "input", {
     attr: { type: "search", placeholder: t("wf.details.filter"), "aria-label": t("wf.details.filter") },
   });
   input.addEventListener("input", () => {
-    const { root, sections } = target();
-    applyDetailFilter(root, input.value, sections);
+    applyDetailFilter(target(), input.value);
   });
   return input;
 }

@@ -12,6 +12,5 @@ export { registerLogicalWorkflowCommands } from "./lifecycle/commands";
 export { WorkflowCard } from "./panels/card/card";
 export { promptCustomEvent } from "./panels/custom-event";
 export { DETAILS_VIEW_TYPE, LEGACY_DETAILS_VIEW_TYPE, WorkflowDetailsView } from "./kismet/details/view";
-export type { NodeEditor } from "./kismet/details/node-editor";
 export { isWorkflowGraphPath, shouldShowDetails } from "./kismet/details/open-policy";
 export { WorkflowPicker, type WorkflowChoice } from "./shared/picker";

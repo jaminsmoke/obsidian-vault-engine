@@ -52,6 +52,20 @@ describe("edición directa del documento workflow", () => {
     expect(saved.document.metadata).toEqual({ revision: 7 });
   });
 
+  test("renombra el id de un nodo sin romper sus aristas y rechaza ids usados (P249)", () => {
+    const base = inspect({ nodes: [
+      card("e", { type: "event", id: "inicio", event: "manual" }),
+      card("t", { type: "tool", id: "consulta", tool: "EXAMPLE_LIST", args: {} }),
+    ] }, parse);
+    const routed = inspect(connectFlow(base, "inicio", "next", "consulta"), parse);
+    const renamed = inspect(patchNode(routed, "consulta", { id: "leer" }, parse, stringify), parse);
+    expect(renamed.cards.has("leer")).toBe(true);
+    expect(renamed.cards.has("consulta")).toBe(false);
+    expect(renamed.graph.outgoing.get("inicio")).toEqual([{ from: "inicio", to: "leer", port: "next" }]);
+    expect(() => patchNode(routed, "consulta", { id: "inicio" }, parse, stringify)).toThrow();
+    expect(() => patchNode(routed, "consulta", { id: "mal id" }, parse, stringify)).toThrow();
+  });
+
   test("cambia el destino de una llamada y rechaza otros cambios de tipo", () => {
     const base = inspect({ nodes: [
       card("t", { type: "tool", id: "consulta", label: "Leer", tool: "EXAMPLE_LIST", args: {} }),

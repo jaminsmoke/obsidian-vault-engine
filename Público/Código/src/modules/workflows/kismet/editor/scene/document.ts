@@ -84,7 +84,12 @@ export function patchNode(
 ): WorkflowDocument {
   const card = draft.cards.get(id);
   if (!card) throw new Error(t("wf.editor.chooseNode"));
-  if ("id" in patch && patch.id !== id) throw new Error(t("wf.editor.fixedNode"));
+  if ("id" in patch && patch.id !== id) {
+    // Renombrar (P249): el id es solo del YAML de la tarjeta; las aristas usan el id del Canvas.
+    const next = typeof patch.id === "string" ? patch.id.trim() : "";
+    if (!/^[a-zA-Z0-9][a-zA-Z0-9_-]*$/.test(next)) throw new Error(t("wfe.nodeIdInvalid"));
+    if (draft.cards.has(next)) throw new Error(t("wf.details.idTaken", { id: next }));
+  }
   if ("type" in patch && patch.type !== card.node.type
     && (!isCallDestination(card.node.type) || !isCallDestination(patch.type))) {
     throw new Error(t("wf.editor.fixedNode"));

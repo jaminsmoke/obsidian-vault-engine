@@ -416,6 +416,10 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
       select({ node: id }, true);
       return true;
     },
+    /** «Volver al workflow» del panel Details (P249): deja el grafo sin selección. */
+    clearSelection() { select(undefined, true); },
+    /** «Ejecutar» del panel Details (P249): pide entradas si el evento las declara. */
+    runEvent(id: string) { offerRun(id); },
     detailsState: () => ({ draft: log.value, selection: picked, pins: scene.pins(), wires: scene.wires(), busy: editingLocked() }),
     editNode(id: string, expected: string, change: string | Record<string, unknown>) {
       ensureEditable();
@@ -435,4 +439,6 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
 }
 
 export type WorkflowSurface = Awaited<ReturnType<typeof mountWorkflowSurface>>;
-export type WorkflowDetailsSession = Pick<WorkflowSurface, "detailsState" | "editNode" | "connect" | "disconnect" | "remove">;
+export type WorkflowDetailsSession = Pick<
+  WorkflowSurface, "detailsState" | "editNode" | "connect" | "disconnect" | "remove" | "clearSelection" | "runEvent"
+>;

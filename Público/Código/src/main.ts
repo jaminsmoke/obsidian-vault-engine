@@ -57,7 +57,6 @@ import {
   WorkflowController,
   WorkflowFileView,
   WorkflowDetailsView,
-  type NodeEditor,
   type NodeSelection,
 } from "./modules/workflows";
 import {
@@ -102,7 +101,6 @@ export default class VaultEnginePlugin extends Plugin {
   private detailsPath?: string;
   private lastDetailsWorkflow?: string;
   private detailsOpening?: Promise<WorkspaceLeaf | undefined>;
-  private readonly detailsDrafts = new Map<string, NodeEditor>();
   /** Workflows cuya pestaña Details cerró el usuario en esta sesión. */
   private readonly detailsDismissed = new Set<string>();
 
@@ -143,7 +141,7 @@ export default class VaultEnginePlugin extends Plugin {
     this.app.workspace.onLayoutReady(() => this.detachLegacyToolLeaves());
     // P247: el panel Details cambió de id; las pestañas guardadas con el anterior pasan al nuevo.
     this.app.workspace.onLayoutReady(() => { void this.migrateLegacyDetailsLeaves(); });
-    this.registerView(DETAILS_VIEW_TYPE, (leaf) => new WorkflowDetailsView(leaf, this, this.detailsDrafts));
+    this.registerView(DETAILS_VIEW_TYPE, (leaf) => new WorkflowDetailsView(leaf, this));
     this.registerEvent(this.app.workspace.on("active-leaf-change", () => {
       void this.autoShowDetails();
     }));

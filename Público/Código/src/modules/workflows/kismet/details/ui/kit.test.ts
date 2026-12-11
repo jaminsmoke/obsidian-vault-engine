@@ -99,12 +99,11 @@ describe("kit Details (P248)", () => {
     detailRow(general.body, { key: "label", label: "Etiqueta" });
     const paging = detailSection(host, { key: "p", title: "Paginación", open: false, memory });
     detailRow(paging.body, { key: "paginate.pageSize", label: "Tamaño de página" });
-    const sections = new Map([[general.root, general], [paging.root, paging]]);
-    expect(applyDetailFilter(host, "tamano", sections)).toBe(1);
+    expect(applyDetailFilter(host, "tamano")).toBe(1);
     expect(general.root.hidden).toBe(true);
     expect(paging.isOpen()).toBe(true);
     expect(memory.isOpen("p", false)).toBe(false);
-    applyDetailFilter(host, "", sections);
+    applyDetailFilter(host, "");
     expect(general.root.hidden).toBe(false);
     expect(paging.isOpen()).toBe(false);
   });

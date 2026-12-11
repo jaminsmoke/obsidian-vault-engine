@@ -51,9 +51,11 @@ Para añadir un nodo hay dos caminos:
 
 
 Haz clic derecho en un nodo y elige **Editar nodo** para abrir el panel **Details** (Detalles)
-en la pestaña derecha: ahí editas los ajustes con un formulario, o abres la
-**Configuración YAML** si prefieres el texto. El editor valida los enlaces,
-guarda los cambios en el archivo y ofrece deshacer, rehacer y encuadrar.
+en la pestaña derecha: ahí editas cada propiedad en su fila, o abres
+**Avanzado › Configuración YAML** si prefieres el texto. Cada campo se guarda
+al confirmarlo (salir del campo o pulsar Enter), sin botón de guardar. El
+editor valida los enlaces, guarda los cambios en el archivo y ofrece
+deshacer, rehacer y encuadrar.
 
 ## Las cinco familias de nodos
 
@@ -220,10 +222,10 @@ plugin comprueba nombres, tipos, rangos y opciones, y si algo falla te dice
 qué parámetro es. Sin parámetros declarados, el workflow se ejecuta igual
 que siempre.
 
-En el panel Details del evento, **Parámetros** es una tabla editable: nombre,
-tipo, valor por defecto y una columna extra (opciones separadas por comas
-en texto, `min..max` en número). Al guardar, el plugin valida la tabla igual
-que el YAML.
+En el panel Details del evento, **Parámetros de entrada** es una lista
+editable (botones **+** y papelera): nombre, tipo, valor por defecto y una
+columna extra (opciones separadas por comas en texto, `min..max` en número).
+Cada cambio se valida igual que el YAML antes de guardarse.
 
 ### Condiciones
 
@@ -265,15 +267,23 @@ el workflow** (Ajustes → General) lo desactiva, y si cierras la pestaña no
 vuelve sola para ese workflow hasta que abras otro. También se abre con el
 comando **Mostrar detalles del workflow**.
 
-Ahí ves los ajustes del nodo, su última ejecución —entrada, salidas por
-puerto y tiempo— y el error si lo hubo. En un nodo `call` verás además lo
+Con un nodo elegido, el panel imita el panel Details de Unreal: una cabecera
+con el color de la familia, la etiqueta y el id editables; la barra
+**Ejecutar** (desde el evento que llega al nodo), **Borrar nodo**, **Volver
+al workflow** y **Ver YAML**; un buscador de propiedades; y secciones
+plegables por familia (el estado plegado se recuerda por tipo de nodo). Cada
+fila muestra **↩** cuando el valor difiere del valor por defecto, y los
+errores aparecen bajo el campo sin guardar nada. Debajo están las
+**Conexiones** (cada una con su papelera), la **Última ejecución** —entrada,
+salidas por puerto y tiempo— y el error si lo hubo. En un nodo `call` verás además lo
 que hizo cada workflow llamado, nodo a nodo. La traza vive en memoria: se
 descarta al cerrar Obsidian o al cambiar de cuenta, y los valores sensibles
 (token, contraseña, clave…) se muestran ocultos.
 
 En un `.workflow` abierto, Deshacer y Rehacer incluyen las ediciones del
-panel Details. Si dejas una configuración sin guardar y cambias de nodo o de
-workflow, el borrador queda vinculado a ese nodo durante la sesión.
+panel Details. Si el workflow no está abierto en el editor, el panel escribe
+solo ese campo en el archivo; ejecutar, borrar el nodo y cambiar conexiones
+necesitan el editor abierto.
 
 ## Dataview y Templater en workflows
 

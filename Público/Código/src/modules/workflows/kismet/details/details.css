@@ -59,26 +59,6 @@
   border-top: 1px solid var(--background-modifier-border);
 }
 
-.ve-details-table {
-  display: grid;
-  gap: 2px;
-  font-size: var(--font-ui-small);
-}
-
-.ve-details-table tr {
-  display: grid;
-  grid-template-columns: minmax(70px, auto) 1fr;
-  gap: var(--size-4-2);
-}
-
-.ve-details-table th {
-  color: var(--text-muted);
-  font-weight: var(--font-normal);
-  text-align: left;
-}
-
-.ve-details-table td { overflow-wrap: anywhere; }
-
 .ve-details .ve-workflow-payload {
   max-height: 220px;
   margin: 0;
@@ -106,14 +86,7 @@
   overflow-wrap: anywhere;
 }
 
-.ve-details-form {
-  display: grid;
-  gap: var(--size-4-2);
-}
-
-.ve-workflow-node-editor,
 .ve-workflow-graph-controls,
-.ve-workflow-node-editor details[open],
 .ve-workflow-graph-controls details[open] {
   display: grid;
   gap: 8px;
@@ -129,91 +102,15 @@
 .ve-workflow-editor-connections { display: grid; gap: 6px; }
 .ve-workflow-graph-controls button { text-align: start; white-space: normal; overflow-wrap: anywhere; }
 .ve-workflow-graph-controls label { display: grid; gap: 3px; }
-.ve-workflow-graph-controls select, .ve-workflow-advanced textarea { min-width: 0; width: 100%; }
-.ve-workflow-advanced textarea { resize: vertical; font-family: var(--font-monospace); }
+.ve-workflow-graph-controls select { min-width: 0; width: 100%; }
 .ve-workflow-editor-result { min-width: 0; overflow-x: auto; }
 .ve-details [hidden] { display: none; }
-
-.ve-details-row {
-  display: grid;
-  grid-template-columns: minmax(70px, auto) minmax(0, 1fr);
-  gap: var(--size-4-2);
-  align-items: center;
-}
-
-.ve-workflow-var-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 6.5rem minmax(0, 1fr) auto;
-  gap: var(--size-4-1);
-  align-items: center;
-}
-
-.ve-workflow-var-row.has-extra {
-  grid-template-columns: minmax(0, 1fr) 6.5rem minmax(0, 1fr) minmax(0, 1fr) auto;
-}
-
-.ve-workflow-var-row input,
-.ve-workflow-var-row select { width: 100%; }
-
-.ve-workflow-days {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--size-4-2);
-}
-
-.ve-workflow-day {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--size-2-1);
-}
-
-@container (max-width: 32rem) {
-  .ve-workflow-var-row,
-  .ve-workflow-var-row.has-extra { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-}
-
-.ve-details-label {
-  color: var(--text-muted);
-  font-size: var(--font-ui-small);
-}
-
-.ve-details-row input:not([type="checkbox"]),
-.ve-details-row select,
-.ve-details-row textarea {
-  width: 100%;
-}
 
 /* Casillas: tamaño nativo, alineadas al inicio de su columna (P246). */
 .ve-details input[type="checkbox"] {
   width: auto;
   justify-self: start;
   margin: 0;
-}
-
-.ve-details-row .ve-workflow-query {
-  min-block-size: 9.5em;
-  line-height: 1.4;
-  overflow-wrap: anywhere;
-}
-
-@container (max-width: 220px) {
-  .ve-details-row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--size-4-1);
-  }
-}
-
-.ve-details-row textarea {
-  min-height: 88px;
-  resize: vertical;
-  font-family: var(--font-monospace);
-}
-
-.ve-details-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: var(--size-4-2);
 }
 
 .ve-workflow-dataview-preview {
@@ -417,3 +314,78 @@
   .ve-details-prop { grid-template-columns: minmax(0, 1fr) 22px; }
   .ve-details-prop-label { grid-column: 1 / -1; }
 }
+
+/* ── Vista de nodo (P249) ─────────────────────────────────────────── */
+
+.ve-details-node-view { display: grid; gap: var(--size-4-2); min-width: 0; }
+
+.ve-details-node-header {
+  display: grid;
+  gap: var(--size-2-2);
+  padding: var(--size-4-2);
+  border-inline-start: 3px solid var(--ve-details-accent, var(--interactive-accent));
+  border-radius: var(--radius-s);
+  background-color: var(--background-secondary);
+}
+
+.ve-details-node-title { display: flex; align-items: center; gap: var(--size-4-2); min-width: 0; }
+
+.ve-details-node-icon {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--ve-details-accent, var(--interactive-accent));
+}
+
+.ve-details-node-type { font-weight: var(--font-semibold); }
+.ve-details-node-family { color: var(--text-faint); font-family: var(--font-monospace); font-size: var(--font-ui-smaller); }
+.ve-details-node-identity .ve-details-prop { border-top: 0; }
+.ve-details-node-label { font-weight: var(--font-semibold); }
+
+.ve-details-hint,
+.ve-details-note {
+  margin: 0;
+  padding: 2px 0;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  overflow-wrap: anywhere;
+}
+
+.ve-details-hint.mod-warning { color: var(--text-warning); }
+
+.ve-details-inline-action { justify-self: start; margin: var(--size-2-2) 0; }
+
+.ve-details-links { display: grid; }
+
+.ve-details-link {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) 22px;
+  align-items: center;
+  gap: var(--size-2-2);
+  min-height: 24px;
+  font-size: var(--font-ui-small);
+}
+
+.ve-details-link-glyph { color: var(--text-faint); text-align: center; }
+.ve-details-link-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.ve-details-spec,
+.ve-details-column {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5.5rem minmax(0, 1fr);
+  gap: 2px;
+}
+
+.ve-details-spec.has-extra { grid-template-columns: minmax(0, 1fr) 5.5rem minmax(0, 1fr) minmax(0, 1fr); }
+.ve-details-column { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.ve-details-array-error { grid-column: 1 / -1; }
+
+.ve-details-nested-group { display: grid; gap: var(--size-4-1); }
+
+@container (max-width: 220px) {
+  .ve-details-spec,
+  .ve-details-spec.has-extra,
+  .ve-details-column { grid-template-columns: minmax(0, 1fr); }
+}
+

@@ -26,6 +26,13 @@ export type DetailSection = {
   setCount(count?: number): void;
 };
 
+const registered = new WeakMap<HTMLElement, DetailSection>();
+
+/** Sección pintada en ese elemento (el filtro la abre y la restaura). */
+export function sectionOf(root: HTMLElement): DetailSection | undefined {
+  return registered.get(root);
+}
+
 /** Texto del contador: «1 elemento» / «3 elementos». */
 export function countLabel(count: number): string {
   return t(count === 1 ? "wf.details.itemsOne" : "wf.details.itemsMany", { count });
@@ -75,9 +82,11 @@ export function detailSection(parent: HTMLElement, options: DetailSectionOptions
   };
   setCount(options.count);
 
-  return {
+  const section: DetailSection = {
     root, toggle, actions, body, setCount, setOpen,
     isOpen: () => open,
     restore: () => apply(memory.isOpen(options.key, options.open ?? true)),
   };
+  registered.set(root, section);
+  return section;
 }
