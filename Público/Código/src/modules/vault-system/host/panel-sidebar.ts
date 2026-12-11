@@ -1,4 +1,5 @@
 import { setIcon } from "obsidian";
+import { t } from "../../../core/i18n";
 import {
   dashboardChildren,
   dashboardLabel,
@@ -74,6 +75,33 @@ export function renderPanelSidebar(
     }
     row.addEventListener("click", () => options.onSelect(node.target));
   }
+}
+
+/** Secciones del menú para un nodo (P213): Alertas con badge, Detalles segunda. */
+export function panelSectionsForNode(
+  snapshot: ProjectVaultSnapshot,
+  node: DashboardTarget,
+  showsHealth: boolean,
+): PanelSectionMenuItem[] {
+  const issues = issuesForTarget(snapshot, node).length;
+  const sections: PanelSectionMenuItem[] = [
+    {
+      id: "issues",
+      label: t("vs.panel.issues"),
+      icon: "shield-alert",
+      ...(issues > 0 ? { badge: issues } : {}),
+    },
+    { id: "details", label: t("vs.panel.details"), icon: "info" },
+  ];
+  if (showsHealth) {
+    sections.push({ id: "health", label: t("vs.panel.health"), icon: "heart-pulse" });
+  }
+  sections.push(
+    { id: "userRules", label: t("vs.panel.rules"), icon: "list-checks" },
+    { id: "inheritance", label: t("vs.panel.inheritance"), icon: "corner-up-left" },
+    { id: "advanced", label: t("vs.panel.advanced"), icon: "settings" },
+  );
+  return sections;
 }
 
 export type PanelSectionMenuItem = {
