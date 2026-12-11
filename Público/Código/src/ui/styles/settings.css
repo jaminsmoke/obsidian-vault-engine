@@ -309,3 +309,139 @@
   font-size: 12px;
   word-break: break-all;
 }
+
+/* ---------- Portada de Ajustes: cabecera de marca y migas (P234) ---------- */
+
+.ve-brand-row,
+.ve-breadcrumb-row {
+  display: block;
+  padding: 0;
+  border: 0;
+}
+
+.ve-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 8px;
+  padding: 14px 16px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-l);
+  background: var(--background-secondary);
+}
+
+.ve-brand-logo {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-m);
+  background: var(--background-primary);
+  color: var(--interactive-accent);
+}
+
+.ve-brand-logo svg {
+  width: 36px;
+  height: 36px;
+}
+
+.ve-brand-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.ve-brand-title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ve-brand-name {
+  font-size: var(--font-ui-large);
+  font-weight: var(--font-semibold);
+  color: var(--text-normal);
+}
+
+.ve-brand-version {
+  padding: 0 6px;
+  border-radius: var(--radius-s);
+  background: var(--background-modifier-hover);
+  color: var(--text-muted);
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-smaller);
+}
+
+.ve-brand-tagline {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.ve-brand-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.ve-brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: auto;
+  padding: 2px 10px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 999px;
+  background: var(--background-primary);
+  box-shadow: none;
+  color: var(--text-normal);
+  font-size: var(--font-ui-smaller);
+  cursor: pointer;
+}
+
+.ve-brand-pill:hover {
+  background: var(--background-modifier-hover);
+}
+
+.ve-brand-pill.is-off {
+  color: var(--text-muted);
+}
+
+.ve-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 8px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.ve-breadcrumb-sep {
+  color: var(--text-faint);
+}
+
+.ve-breadcrumb-step.is-current {
+  color: var(--text-normal);
+  font-weight: var(--font-semibold);
+}
+
+.ve-tools-settings-page > .ve-breadcrumb {
+  flex: 0 0 auto;
+}
+
+/* Migas solas en su grupo: sin tarjeta alrededor. */
+.setting-group:has(> .setting-items > .ve-breadcrumb-row:only-child) > .setting-items {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.setting-group .ve-breadcrumb-row .ve-breadcrumb {
+  margin: 0;
+}

@@ -2,6 +2,7 @@ import { Notice, type SettingDefinitionItem } from "obsidian";
 import { t } from "../../../core/i18n";
 import { noticeError } from "../../../core/runtime/notice";
 import type { VaultEngineSettingTab } from "../tab";
+import { breadcrumbItem } from "../breadcrumb";
 import { formatBytes } from "../helpers";
 import { rememberSection } from "./remember-section";
 
@@ -16,6 +17,11 @@ export function buildCatalogSettingsPage(
     name: t("settings.section.catalog"),
     desc: t("settings.section.catalogDesc"),
     items: [
+      breadcrumbItem([
+        t("settings.section.integrations"),
+        t("settings.integrations.composio"),
+        t("settings.section.catalog"),
+      ]),
       {
         type: "group",
         id: "catalog-policy",

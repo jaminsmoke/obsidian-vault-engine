@@ -4,6 +4,7 @@ Cuerpo publicado en cada release de GitHub.
 
 ## Sin publicar
 
+- **Portada de Ajustes con marca (P234).** La pestaña abre con el isotipo de Vault Engine, el nombre, la versión y pills de estado en vivo (Project Vault y su salud, Composio y seguridad) que llevan a su página. Las secciones y subpáginas tienen icono y migas (`Vault Engine › Integraciones › Composio › Conexión`). Desaparecen las páginas casi vacías: la URL base de la API pasa a Composio → Conexión → Avanzado, «Abrir el inspector con el workflow» a General, y la portada de Composio pierde los botones que repetían sus enlaces. Los enlaces antiguos a Avanzado u Obsidian llevan a su nuevo sitio.
 ## 0.8.95
 
 - **Puerta de commit con carpetas acentuadas (P229).** El script del gate lee los archivos staged con `git diff -z` y `core.quotePath=false`. Con la configuración por defecto de git, `Privado/Código/…` y `Privado/Lógica/…` llegaban escapados (`C\303\263digo`), no casaban con ninguna subbóveda y sus reglas de `vault.json` no bloqueaban el commit. El test de paridad fuerza ahora ese escape para que no vuelva a colarse.

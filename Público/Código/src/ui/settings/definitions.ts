@@ -4,11 +4,10 @@ import { scopedKeySettingsHint } from "../../core/security/keys/scoped-key";
 import { encryptionBackend } from "../../core/security/keys/secure";
 import { validateBaseUrl } from "../../integrations/others/composio/settings/settings";
 import type { VaultEngineSettingTab } from "./tab";
-import { decorateSettingIcons } from "./appearance";
 import { keyDesc, storeHintText } from "./helpers";
 import { normalizeSettingsSection } from "./sections";
+import { buildBrandHeaderItem } from "./brand-header";
 import {
-  buildAdvancedSettingsPage,
   buildGeneralSettingsPage,
   buildIntegrationsSettingsPage,
   buildSecuritySettingsPage,
@@ -44,17 +43,13 @@ export function getSettingDefinitions(this: VaultEngineSettingTab): SettingDefin
   settings.settingsSection = normalizeSettingsSection(settings.settingsSection);
 
   const definitions: SettingDefinitionItem[] = [
+    buildBrandHeaderItem(this),
     buildGeneralSettingsPage(this),
     buildSecuritySettingsPage(),
     buildIntegrationsSettingsPage(this, {
-      connection: { hasProjectKey, projectFeedbackDesc, storeHint },
+      connection: { hasProjectKey, projectFeedbackDesc, storeHint, baseUrlDesc },
       catalog: { hasProjectKey, toolsText, sessionText },
     }),
-    buildAdvancedSettingsPage(baseUrlDesc),
   ];
-
-  void Promise.resolve().then(() => {
-    decorateSettingIcons(this);
-  });
   return definitions;
 }

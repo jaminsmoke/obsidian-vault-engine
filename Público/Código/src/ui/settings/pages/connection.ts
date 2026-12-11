@@ -1,5 +1,8 @@
 import type { SettingDefinitionItem } from "obsidian";
+import { asText } from "../../../core/data";
 import { t } from "../../../core/i18n";
+import { validateBaseUrl } from "../../../integrations/others/composio/settings/settings";
+import { breadcrumbItem } from "../breadcrumb";
 import type { VaultEngineSettingTab } from "../tab";
 import { rememberSection } from "./remember-section";
 
@@ -10,6 +13,7 @@ export function buildConnectionSettingsPage(
     hasProjectKey: boolean;
     projectFeedbackDesc: string | DocumentFragment;
     storeHint: string;
+    baseUrlDesc: string;
   },
 ): SettingDefinitionItem {
   const settings = tab.plugin.settings;
@@ -19,6 +23,11 @@ export function buildConnectionSettingsPage(
     name: t("settings.section.connection"),
     desc: t("settings.section.connectionDesc"),
     items: [
+      breadcrumbItem([
+        t("settings.section.integrations"),
+        t("settings.integrations.composio"),
+        t("settings.section.connection"),
+      ]),
       {
         type: "group",
         id: "credentials",
@@ -62,6 +71,27 @@ export function buildConnectionSettingsPage(
             name: t("settings.disconnectAllName"),
             desc: t("settings.disconnectAllDesc"),
             render: (setting) => tab.renderDisconnectAllRow(setting),
+          },
+        ],
+      },
+      {
+        type: "group",
+        id: "connection-advanced",
+        heading: t("settings.groupAdvanced"),
+        items: [
+          {
+            id: "base-url",
+            name: t("settings.baseUrlName"),
+            desc: opts.baseUrlDesc,
+            control: {
+              type: "text",
+              key: "baseUrl",
+              placeholder: "https://backend.composio.dev/api/v3.1",
+              validate: (value) => {
+                const check = validateBaseUrl(asText(value));
+                return check.ok || check.pideConfirmar ? undefined : check.motivo;
+              },
+            },
           },
         ],
       },

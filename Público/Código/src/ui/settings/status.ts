@@ -14,23 +14,39 @@ import { storeBadge } from "./helpers";
 import { scopeBadges } from "../../integrations/others/composio/scope-probe";
 import { keyScopeLabel } from "./connection";
 
-export function renderStatusCard(this: VaultEngineSettingTab, setting: Setting): void {
-  const settings = this.plugin.settings;
+/** Estado de conexión y semáforo de seguridad, compartido por la tarjeta y la cabecera. */
+export function securityState(plugin: VaultEngineSettingTab["plugin"]) {
+  const settings = plugin.settings;
   const urlCheck = validateBaseUrl(settings.baseUrl);
   const urlInvalid = !urlCheck.ok && !urlCheck.pideConfirmar;
-  const configured = Boolean(settings.projectApiKey.trim()) && !urlInvalid;
-  const secrets = Boolean(this.plugin.secretStore());
+  const hasKey = Boolean(settings.projectApiKey.trim());
+  const secrets = Boolean(plugin.secretStore());
   const strength = encryptionBackend();
-  const badge = storeBadge(secrets, strength);
   const rows = buildSecurityRows({
-    hasKey: Boolean(settings.projectApiKey.trim()),
+    hasKey,
     secrets,
     strength,
     allowWriteActions: settings.allowWriteActions,
     toolkits: settings.toolkits,
     urlCheck,
   });
-  const overall = overallSecurityLevel(rows);
+  return {
+    urlCheck,
+    urlInvalid,
+    hasKey,
+    configured: hasKey && !urlInvalid,
+    secrets,
+    strength,
+    rows,
+    overall: overallSecurityLevel(rows),
+  };
+}
+
+export function renderStatusCard(this: VaultEngineSettingTab, setting: Setting): void {
+  const settings = this.plugin.settings;
+  const { urlCheck, urlInvalid, configured, secrets, strength, rows, overall } =
+    securityState(this.plugin);
+  const badge = storeBadge(secrets, strength);
 
   setting.settingEl.empty();
   setting.settingEl.addClass("ve-status-card-row");

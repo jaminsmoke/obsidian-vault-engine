@@ -12,7 +12,6 @@ describe("settings sections (P126)", () => {
       "general",
       "integrations",
       "security",
-      "advanced",
     ]);
   });
 
@@ -20,8 +19,9 @@ describe("settings sections (P126)", () => {
     for (const id of SETTINGS_SECTIONS) {
       expect(SECTION_ROW_IDS[id].length).toBeGreaterThan(0);
     }
-    expect(SECTION_ROW_IDS.general).toEqual(["locale-mode", "vaults"]);
-    expect(SECTION_ROW_IDS.advanced).toEqual(["base-url"]);
+    expect(SECTION_ROW_IDS.general).toEqual(["locale-mode", "inspector-open", "vaults"]);
+    expect(SECTION_ROW_IDS.integrations).toContain("base-url");
+    expect(SECTION_ROW_IDS.integrations).not.toContain("obsidian-core");
     expect(SECTION_ROW_IDS.integrations.slice(0, 5)).toEqual([
       "composio",
       "composio-status",
@@ -39,7 +39,8 @@ describe("settings sections (P126)", () => {
     expect(normalizeSettingsSection("connection")).toBe("integrations");
     expect(normalizeSettingsSection("catalog")).toBe("integrations");
     expect(normalizeSettingsSection("tools")).toBe("integrations");
-    expect(normalizeSettingsSection("workspaces")).toBe("advanced");
+    expect(normalizeSettingsSection("workspaces")).toBe("general");
+    expect(normalizeSettingsSection("advanced")).toBe("integrations");
     expect(normalizeSettingsSection("view")).toBe(DEFAULT_SETTINGS_SECTION);
     expect(normalizeSettingsSection(undefined)).toBe("integrations");
     expect(normalizeSettingsSection(null)).toBe("integrations");

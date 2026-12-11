@@ -13,6 +13,7 @@ import {
 } from "../../../integrations/obsidian/plugins";
 import { RecommendedPluginsModal } from "../../recommended-plugins";
 import { promptAssistedInstall } from "../../assisted-install";
+import { breadcrumbItem } from "../breadcrumb";
 import type { VaultEngineSettingTab } from "../tab";
 import { ToolsSettingsPage } from "../tools-panel/page";
 import { buildCatalogSettingsPage } from "./catalog";
@@ -32,6 +33,7 @@ export interface ComposioPageOptions {
     hasProjectKey: boolean;
     projectFeedbackDesc: string | DocumentFragment;
     storeHint: string;
+    baseUrlDesc: string;
   };
   catalog: { hasProjectKey: boolean; toolsText: string; sessionText: string };
 }
@@ -47,23 +49,6 @@ function composioItems(tab: VaultEngineSettingTab): SettingDefinitionItem[] {
         key: hasKey ? t("settings.integrations.keySaved") : t("settings.integrations.keyMissing"),
         user: settings.userId,
       }),
-      render: (setting) => {
-        setting.addButton((button) =>
-          button
-            .setButtonText(t("settings.integrations.openConnection"))
-            .onClick(() => tab.plugin.openSettingsSection("integrations/composio/connection")),
-        );
-        setting.addButton((button) =>
-          button
-            .setButtonText(t("settings.integrations.openCatalog"))
-            .onClick(() => tab.plugin.openSettingsSection("integrations/composio/catalog")),
-        );
-        setting.addButton((button) =>
-          button
-            .setButtonText(t("settings.integrations.openTools"))
-            .onClick(() => tab.plugin.openSettingsSection("integrations/composio/tools")),
-        );
-      },
     },
     {
       id: "integrations-composio-about",
@@ -76,6 +61,7 @@ function composioItems(tab: VaultEngineSettingTab): SettingDefinitionItem[] {
 function pluginItems(tab: VaultEngineSettingTab): SettingDefinitionItem[] {
   const settings = tab.plugin.settings;
   return [
+    breadcrumbItem([t("settings.section.integrations"), t("settings.integrations.plugins")]),
     {
       id: "integrations-assisted",
       name: t("integrations.assistedName"),
@@ -143,30 +129,6 @@ function pluginItems(tab: VaultEngineSettingTab): SettingDefinitionItem[] {
   ];
 }
 
-function obsidianItems(tab: VaultEngineSettingTab): SettingDefinitionItem[] {
-  return [
-    {
-      id: "inspector-open",
-      name: t("settings.inspectorOnOpenName"),
-      desc: t("settings.inspectorOnOpenDesc"),
-      control: { type: "toggle", key: "inspectorOnOpen" },
-    },
-    {
-      id: "integrations-obsidian-settings",
-      name: t("settings.integrations.obsidianSettings"),
-      desc: t("settings.integrations.obsidianSettingsDesc"),
-      render: (setting) => {
-        setting.addButton((button) =>
-          button.setButtonText(t("settings.integrations.openObsidianSettings")).onClick(() => {
-            const settingApp = (tab.app as unknown as { setting?: { open: () => void } }).setting;
-            settingApp?.open();
-          }),
-        );
-      },
-    },
-  ];
-}
-
 /** Página Ajustes → Integraciones, con subpáginas por familia. */
 export function buildIntegrationsSettingsPage(
   tab: VaultEngineSettingTab,
@@ -178,12 +140,14 @@ export function buildIntegrationsSettingsPage(
     name: t("settings.section.integrations"),
     desc: t("settings.section.integrationsDesc"),
     items: [
+      breadcrumbItem([t("settings.section.integrations")]),
       {
         type: "page",
         id: "composio",
         name: t("settings.integrations.composio"),
         desc: t("settings.integrations.composioDesc"),
         items: [
+          breadcrumbItem([t("settings.section.integrations"), t("settings.integrations.composio")]),
           {
             ...buildStatusSettingsPage(tab),
             id: "composio-status",
@@ -212,13 +176,6 @@ export function buildIntegrationsSettingsPage(
         name: t("settings.integrations.plugins"),
         desc: t("settings.integrations.pluginsDesc"),
         items: pluginItems(tab),
-      },
-      {
-        type: "page",
-        id: "obsidian-core",
-        name: t("settings.integrations.obsidian"),
-        desc: t("settings.integrations.obsidianDesc"),
-        items: obsidianItems(tab),
       },
     ],
   };

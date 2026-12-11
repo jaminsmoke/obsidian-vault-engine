@@ -530,6 +530,10 @@ export default class VaultEnginePlugin extends Plugin {
       connection: "integrations/composio/connection",
       catalog: "integrations/composio/catalog",
       tools: "integrations/composio/tools",
+      // Legado P234: Avanzado y Obsidian se fundieron en Conexión y General.
+      advanced: "integrations/composio/connection",
+      "obsidian-core": "general",
+      "integrations/obsidian-core": "general",
     };
     const resolved = section ? (aliases[section] ?? section) : section;
     const path = resolved ? resolved.split("/").filter(Boolean) : [];
@@ -568,8 +572,6 @@ export default class VaultEnginePlugin extends Plugin {
           return t("settings.section.security");
         case "integrations":
           return t("settings.section.integrations");
-        case "advanced":
-          return t("settings.section.advanced");
         case "tools":
         case "composio-tools":
           return t("settings.section.tools");
@@ -581,8 +583,6 @@ export default class VaultEnginePlugin extends Plugin {
           return t("settings.integrations.composio");
         case "plugins":
           return t("settings.integrations.plugins");
-        case "obsidian-core":
-          return t("settings.integrations.obsidian");
         default: {
           const _exhaustive: never = id as never;
           return String(_exhaustive);

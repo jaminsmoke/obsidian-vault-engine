@@ -1,4 +1,3 @@
-export { buildAdvancedSettingsPage } from "./advanced";
 export { buildCatalogSettingsPage } from "./catalog";
 export { buildConnectionSettingsPage } from "./connection";
 export { buildGeneralSettingsPage } from "./general";

@@ -1,5 +1,6 @@
 import type { SettingDefinitionItem } from "obsidian";
 import { t } from "../../../core/i18n";
+import { breadcrumbItem } from "../breadcrumb";
 
 /** Página Ajustes → Seguridad. */
 export function buildSecuritySettingsPage(): SettingDefinitionItem {
@@ -9,6 +10,7 @@ export function buildSecuritySettingsPage(): SettingDefinitionItem {
     name: t("settings.section.security"),
     desc: t("settings.section.securityDesc"),
     items: [
+      breadcrumbItem([t("settings.section.security")]),
       {
         id: "safe-mode",
         name: t("settings.safeModeName"),

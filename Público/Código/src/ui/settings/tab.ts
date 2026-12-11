@@ -13,7 +13,7 @@ import {
 } from "../../integrations/others/composio/settings/settings";
 import { ConfirmHostModal } from "../modals";
 import type VaultEnginePlugin from "../../main";
-import { decorateSettingIcons } from "./appearance";
+import { watchSettingIcons } from "./appearance";
 import {
   renderAccountsSection,
   renderDisconnectAllRow,
@@ -34,16 +34,12 @@ export class VaultEngineSettingTab extends PluginSettingTab {
   constructor(app: App, plugin: VaultEnginePlugin) {
     super(app, plugin);
     this.plugin = plugin;
+    plugin.register(watchSettingIcons(this));
   }
 
   resetAccountsLoadState(): void {
     this.accountsLoadState = { kind: "idle" };
     this.accountsShowNames = false;
-  }
-
-  update(): void {
-    super.update();
-    decorateSettingIcons(this);
   }
 
   getControlValue(key: string): unknown {

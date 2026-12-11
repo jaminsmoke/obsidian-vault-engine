@@ -1,6 +1,7 @@
 import type { SettingDefinitionItem } from "obsidian";
 import { t } from "../../../core/i18n";
 import type { VaultEngineSettingTab } from "../tab";
+import { breadcrumbItem } from "../breadcrumb";
 import { rememberSection } from "./remember-section";
 
 /** Página Ajustes → Estado. */
@@ -11,6 +12,11 @@ export function buildStatusSettingsPage(tab: VaultEngineSettingTab): SettingDefi
     name: t("settings.section.status"),
     desc: t("settings.section.statusDesc"),
     items: [
+      breadcrumbItem([
+        t("settings.section.integrations"),
+        t("settings.integrations.composio"),
+        t("settings.section.status"),
+      ]),
       {
         id: "status-summary",
         name: t("settings.statusSummary"),

@@ -3,7 +3,6 @@ export const SETTINGS_SECTIONS = [
   "general",
   "integrations",
   "security",
-  "advanced",
 ] as const;
 
 export type SettingsSectionId = (typeof SETTINGS_SECTIONS)[number];
@@ -12,7 +11,7 @@ export const DEFAULT_SETTINGS_SECTION: SettingsSectionId = "integrations";
 
 /** Filas declarativas por sección (ids de setting), para tests y auditoría. */
 export const SECTION_ROW_IDS: Record<SettingsSectionId, readonly string[]> = {
-  general: ["locale-mode", "vaults"],
+  general: ["locale-mode", "inspector-open", "vaults"],
   security: ["safe-mode", "trusted", "image-domains"],
   integrations: [
     "composio",
@@ -24,6 +23,7 @@ export const SECTION_ROW_IDS: Record<SettingsSectionId, readonly string[]> = {
     "store",
     "accounts-list",
     "disconnect-all",
+    "base-url",
     "composio-catalog",
     "toolkits",
     "write",
@@ -35,7 +35,6 @@ export const SECTION_ROW_IDS: Record<SettingsSectionId, readonly string[]> = {
     "session",
     "composio-tools",
     "plugins",
-    "obsidian-core",
     "integrations-assisted",
     "integration-editing-toolbar",
     "integration-dataview",
@@ -43,7 +42,6 @@ export const SECTION_ROW_IDS: Record<SettingsSectionId, readonly string[]> = {
     "integration-iconic",
     "integrations-review",
   ],
-  advanced: ["base-url"],
 };
 
 export function isSettingsSectionId(value: unknown): value is SettingsSectionId {
@@ -51,8 +49,10 @@ export function isSettingsSectionId(value: unknown): value is SettingsSectionId 
 }
 
 export function normalizeSettingsSection(value: unknown): SettingsSectionId {
-  // Legado: la página Workspaces se absorbió en Avanzado (inspector).
-  if (value === "workspaces") return "advanced";
+  // Legado: Workspaces pasó a Avanzado y, con P234, el inspector vive en General.
+  if (value === "workspaces") return "general";
+  // Legado P234: Avanzado (URL base) se fundió en Integraciones → Composio → Conexión.
+  if (value === "advanced") return "integrations";
   // Legado P186: Estado, Conexión, Catálogo y Herramientas viven en Integraciones → Composio.
   if (value === "status" || value === "connection" || value === "catalog" || value === "tools") {
     return "integrations";

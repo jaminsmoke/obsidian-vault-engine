@@ -9,6 +9,7 @@ import {
   openVaultControlPanel,
 } from "../../../modules/vault-system/host";
 import { type ProjectVaultSnapshot, subvaultTypeDisplay } from "../../../modules/vault-system";
+import { renderBreadcrumb } from "../breadcrumb";
 import type { VaultEngineSettingTab } from "../tab";
 
 function gitLabel(snapshot: ProjectVaultSnapshot): string {
@@ -48,6 +49,7 @@ class VaultsSettingsPage extends SettingPage {
 
   display(): void {
     this.containerEl.empty();
+    renderBreadcrumb(this.containerEl, [t("settings.section.general"), t("settings.vaults.title")]);
     const snapshot = this.tab.plugin.projectVault;
     if (!snapshot) {
       new Setting(this.containerEl)

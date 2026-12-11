@@ -2,6 +2,7 @@ import type { SettingDefinitionItem } from "obsidian";
 import { normalizeLocaleMode, setLocaleMode, t, type LocaleMode } from "../../../core/i18n";
 import { refreshProjectVaultExplorer } from "../../../modules/vault-system/host";
 import type { VaultEngineSettingTab } from "../tab";
+import { breadcrumbItem } from "../breadcrumb";
 import { rememberSection } from "./remember-section";
 import { buildVaultsSettingsPage } from "./vaults";
 
@@ -14,6 +15,7 @@ export function buildGeneralSettingsPage(tab: VaultEngineSettingTab): SettingDef
     name: t("settings.section.general"),
     desc: t("settings.section.generalDesc"),
     items: [
+      breadcrumbItem([t("settings.section.general")]),
       {
         id: "locale-mode",
         name: t("settings.localeMode"),
@@ -39,6 +41,12 @@ export function buildGeneralSettingsPage(tab: VaultEngineSettingTab): SettingDef
               }),
           );
         },
+      },
+      {
+        id: "inspector-open",
+        name: t("settings.inspectorOnOpenName"),
+        desc: t("settings.inspectorOnOpenDesc"),
+        control: { type: "toggle", key: "inspectorOnOpen" },
       },
       buildVaultsSettingsPage(tab),
     ],
