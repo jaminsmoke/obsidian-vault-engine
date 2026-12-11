@@ -701,7 +701,6 @@ export const es: Record<MessageKey, string> = {
   "wf.field.sort": "Orden",
   "wf.field.op": "Operación",
   "wf.cmdAddNode": "Añadir nodo de workflow",
-  "wf.canvasCenter": "No se pudo localizar el centro de la vista del workflow.",
   "wf.pickFamily": "Elige una familia de nodos",
   "wf.pickNode": "Busca un nodo por nombre o categoría…",
   "wf.noReadTools": "No hay herramientas de lectura en el catálogo actual. Revisa Conexiones y los toolkits de Ajustes.",
@@ -719,9 +718,7 @@ export const es: Record<MessageKey, string> = {
   "wp.noWorkflows": "Esta página aún no referencia ningún workflow.",
 
   // workflows: canvas, controller, workspace errors
-  "wfe.canvasReadonly": "El workflow está en modo lectura: no se puede guardar.",
   "wfe.canvasNotFound": "No se encontró el archivo del workflow.",
-  "wfe.reopenEdit": "Vuelve a abrir el workflow en modo edición para añadir el nodo.",
   "wfe.nodeNotFound": "No se encontró el nodo {id} en el workflow.",
   "wfe.workflowNotFound": "No se encontró el workflow {id}.",
   "wfe.workflowNotFoundStart": "No se encontró el workflow {id} con inicio {start}.",

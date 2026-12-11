@@ -1,14 +1,14 @@
 import { Menu, parseYaml, stringifyYaml } from "obsidian";
 import { t } from "../../../core/i18n";
 import { errorMessage } from "../../../core/runtime/errors";
-import type VaultEnginePlugin from "../../../main";
+import type { WorkflowHost } from "../host";
 import { ConfirmMessageModal } from "../../../ui/modals";
 import type { WorkflowDocument } from "../document/format";
 import type { WorkflowEdge } from "../document/graph";
 import type { WorkflowSnapshot } from "../engine/controller";
 import type { WorkflowInputs } from "../engine/inputs";
-import { pickWorkflowNode } from "../ui/node-picker";
-import { WorkflowParamsModal } from "../ui/params-modal";
+import { pickWorkflowNode } from "../palette/node-picker";
+import { WorkflowParamsModal } from "../engine/params-modal";
 import { controls } from "./controls";
 import { addNode, bindNumber, connectFlow, deleteNode, disconnectFlow, editNode, inspect, move, patchNode,
   read, serialize, unbindNumber, type Draft, type Point } from "./document";
@@ -19,7 +19,7 @@ import { describePinMismatch } from "./pin-rules";
 import { createScene, type Selection } from "./scene";
 
 type Host = {
-  plugin: VaultEnginePlugin;
+  plugin: WorkflowHost;
   path: string;
   source: string;
   changed: (source: string) => void;
@@ -85,7 +85,7 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
   renderer.theme();
   const cssChange = actions.plugin.app.workspace.on("css-change", () => renderer.theme());
   signal.addEventListener("abort", () => actions.plugin.app.workspace.offref(cssChange), { once: true });
-  const scene = createScene(renderer, (slug) => actions.plugin.tools.find((tool) => tool.slug === slug));
+  const scene = createScene(renderer);
   let locked = false;
   const unsubscribe = actions.plugin.workflows.subscribe((path) => {
     if ((!path || path === actions.path) && locked !== editingLocked()) refresh();

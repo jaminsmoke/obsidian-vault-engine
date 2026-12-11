@@ -3,11 +3,9 @@ import { t } from "../../../../core/i18n";
 import { callDestinations, isCallNode } from "../../nodes/call-presentation";
 import { describeEvent } from "../../nodes/event-presentation";
 import { nodeFamilies, nodeLibrary } from "../../nodes/library";
-import { describeNodeState } from "../../nodes/state";
 import { nodeSummary } from "../../nodes/summary";
 import type { WorkflowNode } from "../../nodes/types";
 
-export { describeNodeState };
 
 export function renderNodeHeading(root: HTMLElement, node: WorkflowNode): void {
   const definition = nodeLibrary[node.type];

@@ -2,7 +2,7 @@ import { isRecord } from "../../../core/data/guards";
 import { MAX_BASE_ROWS } from "../../../core/runtime/time/limits";
 import { getByPath } from "../../../core/data";
 import { t } from "../../../core/i18n";
-import type { WorkflowResult } from "../engine/run";
+import type { WorkflowResult } from "../run-types";
 
 type Property = string | number | boolean | null;
 export const rowFilePattern = /^fila-\d{4}\.md$/;

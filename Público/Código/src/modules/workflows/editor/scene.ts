@@ -1,4 +1,3 @@
-import type { ComposioTool } from "../../../integrations/others/composio/client";
 import { t } from "../../../core/i18n";
 import type { WorkflowEdge, WorkflowPort } from "../document/graph";
 import { callDestinations, isCallNode } from "../nodes/call-presentation";
@@ -96,7 +95,7 @@ function describe(draft: Draft) {
   return { pins, wires, sourceEvent };
 }
 
-export function createScene(renderer: Renderer, _findTool?: (slug: string) => ComposioTool | undefined) {
+export function createScene(renderer: Renderer) {
   const keys = new Map<string, number>();
   let next = 1;
   let nodes = new Map<number, string>();

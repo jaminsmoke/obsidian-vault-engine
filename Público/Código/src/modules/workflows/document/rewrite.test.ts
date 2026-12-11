@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { withLocale } from "../../../core/i18n";
-import { openWorkflowFence, WORKFLOW_FENCE_LANG } from "./fence";
+import { openWorkflowFence, WORKFLOW_FENCE_LANG } from "../shared/fence";
 import { readWorkflowGraph } from "./graph";
 import { canvasText, patchCanvas, patchCardText, rewriteCardInJson, type Yaml } from "./rewrite";
 import { workflowSource } from "./graph";

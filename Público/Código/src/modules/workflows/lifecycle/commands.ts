@@ -1,10 +1,10 @@
 import { Modal, Notice, Setting, type App } from "obsidian";
 import { t } from "../../../core/i18n";
 import { noticeError } from "../../../core/runtime/notice";
-import type VaultEnginePlugin from "../../../main";
+import type { WorkflowHost } from "../host";
 import type { VaultZone } from "../../vault-system";
 import { workflowTemplateChoices } from "../templates/catalog";
-import { WorkflowPicker } from "../ui/picker";
+import { WorkflowPicker } from "../shared/picker";
 import {
   resolveLogicalFolder,
   validateWorkflowCreation,
@@ -22,7 +22,7 @@ import {
   type WorkflowTemplateId,
 } from "./create";
 
-function ensureLogicalReady(plugin: VaultEnginePlugin): boolean {
+function ensureLogicalReady(plugin: WorkflowHost): boolean {
   if (canUseLogicalWorkflows(plugin.settings)) return true;
   new Notice(t("ws.needKey"));
   return false;
@@ -320,7 +320,7 @@ class CreateWorkpageModal extends Modal {
 }
 
 /** Comandos para crear workflows y work pages bajo Lógica. */
-export function registerLogicalWorkflowCommands(plugin: VaultEnginePlugin): void {
+export function registerLogicalWorkflowCommands(plugin: WorkflowHost): void {
   plugin.addCommand({
     id: "create-logical-workflow",
     name: t("ws.cmdCreateWorkflow"),

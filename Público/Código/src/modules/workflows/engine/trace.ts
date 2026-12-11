@@ -1,5 +1,3 @@
-import type { WorkflowPort } from "../document/graph";
-import type { WorkflowNode } from "../nodes/types";
 
 /** Límites de lo que se guarda de una ejecución en memoria. */
 export const previewLimits = { items: 20, depth: 4, chars: 4000 };
@@ -9,36 +7,8 @@ const hidden = "••••";
 
 export type Preview = { value: unknown; truncated: boolean };
 
-export type TraceOutput = { port: WorkflowPort; size?: number; preview: unknown };
-
-export type WorkflowTrace = {
-  input: unknown;
-  /** Argumentos resueltos con los que se llamó a una herramienta. */
-  args?: unknown;
-  /** Variables asignadas tras un nodo `set`, con las claves sensibles ocultas. */
-  vars?: unknown;
-  outputs: TraceOutput[];
-  ms: number;
-  truncated: boolean;
-  nested?: NestedTrace[];
-};
-
-export type NestedNode = {
-  id: string;
-  label?: string;
-  type: WorkflowNode["type"];
-  error?: string;
-  trace?: WorkflowTrace;
-};
-
-export type NestedTrace = {
-  workflow: string;
-  params: unknown;
-  error?: string;
-  nodes: NestedNode[];
-  /** Nodos totales cuando la lista visible se recorta. */
-  totalNodes?: number;
-};
+export type { NestedNode, NestedTrace, TraceOutput, WorkflowTrace } from "../run-types";
+import type { NestedTrace } from "../run-types";
 
 /** Nodos que muestra el inspector por cada flujo llamado. */
 export const maxNestedNodes = 40;

@@ -1,7 +1,7 @@
 import { Notice } from "obsidian";
 import { t } from "../../../../../core/i18n";
 import { errorMessage } from "../../../../../core/runtime/errors";
-import type VaultEnginePlugin from "../../../../../main";
+import type { WorkflowHost } from "../../../host";
 import { ConfirmMessageModal } from "../../../../../ui/modals";
 import { destinationPatch, type DestinationChoice } from "../../../nodes/call-destination";
 import {
@@ -9,7 +9,7 @@ import {
 } from "../../../nodes/call-presentation";
 import { isWorkflowWriteTool, workflowSelectableTools } from "../../../nodes/read-tools";
 import type { WorkflowNode } from "../../../nodes/types";
-import { WorkflowPicker } from "../../picker";
+import { WorkflowPicker } from "../../../shared/picker";
 import { formRow, type SaveNode } from "./form";
 
 /**
@@ -18,7 +18,7 @@ import { formRow, type SaveNode } from "./form";
  * y posición. P114 añade aquí el contrato de entradas y salidas.
  */
 export function renderCallDestination(
-  parent: HTMLElement, node: WorkflowNode, save: SaveNode, plugin: VaultEnginePlugin,
+  parent: HTMLElement, node: WorkflowNode, save: SaveNode, plugin: WorkflowHost,
 ): void {
   if (!isCallNode(node)) return;
   const current = node.type;

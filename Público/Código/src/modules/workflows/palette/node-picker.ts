@@ -1,7 +1,7 @@
 import { Notice } from "obsidian";
 import { t } from "../../../core/i18n";
 import { errorMessage } from "../../../core/runtime/errors";
-import type VaultEnginePlugin from "../../../main";
+import type { WorkflowHost } from "../host";
 import { eventKindList, eventKinds } from "../nodes/event-presentation";
 import type { NodeDefinition } from "../nodes/library";
 import { isWorkflowWriteTool, workflowSelectableTools } from "../nodes/read-tools";
@@ -11,7 +11,7 @@ import {
   buildFirstStepChoices,
   type FirstStepChoice,
 } from "./node-picker-choices";
-import { WorkflowPicker } from "./picker";
+import { WorkflowPicker } from "../shared/picker";
 
 export type NodeChoice = {
   definition: NodeDefinition;
@@ -30,11 +30,11 @@ function toPickerChoice(choice: FirstStepChoice) {
   };
 }
 
-export function pickWorkflowNode(plugin: VaultEnginePlugin, pick: (choice: NodeChoice) => void): void {
+export function pickWorkflowNode(plugin: WorkflowHost, pick: (choice: NodeChoice) => void): void {
   openFirstStep(plugin, pick);
 }
 
-function openFirstStep(plugin: VaultEnginePlugin, pick: (choice: NodeChoice) => void): void {
+function openFirstStep(plugin: WorkflowHost, pick: (choice: NodeChoice) => void): void {
   new WorkflowPicker(
     plugin.app,
     t("wf.pickFamily"),
@@ -53,7 +53,7 @@ function openFirstStep(plugin: VaultEnginePlugin, pick: (choice: NodeChoice) => 
 }
 
 function openFamilyStep(
-  plugin: VaultEnginePlugin,
+  plugin: WorkflowHost,
   family: FirstStepChoice["family"],
   pick: (choice: NodeChoice) => void,
 ): void {
@@ -71,7 +71,7 @@ function openFamilyStep(
 }
 
 async function pickSettings(
-  plugin: VaultEnginePlugin,
+  plugin: WorkflowHost,
   definition: NodeDefinition,
   pick: (choice: NodeChoice) => void,
   onBack: () => void,

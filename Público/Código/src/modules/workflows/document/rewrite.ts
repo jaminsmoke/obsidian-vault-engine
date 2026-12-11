@@ -1,6 +1,6 @@
 import { isRecord } from "../../../core/data/guards";
 import { t } from "../../../core/i18n";
-import { WORKFLOW_FENCE_PATCH_RE } from "./fence";
+import { WORKFLOW_FENCE_PATCH_RE } from "../shared/fence";
 
 /** YAML inyectable para poder probar la reescritura sin cargar Obsidian. */
 export type Yaml = {

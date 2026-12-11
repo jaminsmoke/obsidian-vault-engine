@@ -1,7 +1,7 @@
-import { MarkdownRenderChild, TextFileView, type MarkdownPostProcessorContext } from "obsidian";
+import { MarkdownRenderChild, type MarkdownPostProcessorContext } from "obsidian";
 import { t } from "../../../../core/i18n";
 import { errorMessage } from "../../../../core/runtime/errors";
-import type VaultEnginePlugin from "../../../../main";
+import type { WorkflowHost } from "../../host";
 import { ConfirmMessageModal } from "../../../../ui/modals";
 import { isWorkflowSourcePath } from "../../document/format";
 import type { WorkflowTarget } from "../../registry/entries";
@@ -14,7 +14,7 @@ import { WorkflowBaseEmbed } from "./base-embed";
 import { snapshotForCard } from "./snapshot";
 import { workpageOpeningFor } from "../../../workpages/open-context";
 import { allowsPageOpen } from "../../engine/trigger-policy";
-import { WorkflowParamsModal } from "../params-modal";
+import { WorkflowParamsModal } from "../../engine/params-modal";
 import type { WorkflowInputs } from "../../engine/inputs";
 
 export class WorkflowCard extends MarkdownRenderChild {
@@ -30,7 +30,7 @@ export class WorkflowCard extends MarkdownRenderChild {
 
   constructor(
     el: HTMLElement,
-    private readonly plugin: VaultEnginePlugin,
+    private readonly plugin: WorkflowHost,
     private readonly ctx: MarkdownPostProcessorContext,
     private readonly source: string,
     private readonly panelHeading: "h2" | "h3" = "h3",
@@ -62,16 +62,9 @@ export class WorkflowCard extends MarkdownRenderChild {
     this.mounted = false;
   }
 
-  private nativeView(): TextFileView | undefined {
-    const leaf = this.plugin.app.workspace.getLeavesOfType("canvas").find((item) =>
-      item.view.containerEl.contains(this.containerEl));
-    return leaf?.view instanceof TextFileView ? leaf.view : undefined;
-  }
-
   private path(): string | undefined {
     if (this.config?.type === "view") return this.panelTarget?.path ?? this.config.canvas;
-    if (isWorkflowSourcePath(this.ctx.sourcePath)) return this.ctx.sourcePath;
-    return this.nativeView()?.file?.path;
+    return isWorkflowSourcePath(this.ctx.sourcePath) ? this.ctx.sourcePath : undefined;
   }
 
   private async resolvePanel(panel: Panel, execute: boolean, auto = false): Promise<void> {

@@ -2,7 +2,7 @@ import { isRecord } from "../../../core/data/guards";
 import { t } from "../../../core/i18n";
 import { parseWorkflowNode } from "../nodes/parse";
 import type { WorkflowNode } from "../nodes/types";
-import { WORKFLOW_FENCE_BODY_RE } from "./fence";
+import { WORKFLOW_FENCE_BODY_RE } from "../shared/fence";
 
 export type WorkflowPort = "next" | "true" | "false";
 export type WorkflowEdge = { from: string; to: string; port: WorkflowPort };

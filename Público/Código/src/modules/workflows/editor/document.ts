@@ -6,7 +6,7 @@ import { parseWorkflowDocument, serializeWorkflowDocument, type WorkflowDocument
 import type { WorkflowNode } from "../nodes/types";
 import { callDestinationList } from "../nodes/call-presentation";
 import { createNodeText, nextNodeId, nodeFamilies } from "../nodes/library";
-import type { NodeChoice } from "../ui/node-picker";
+import type { NodeChoice } from "../palette/node-picker";
 
 export type Parse = (source: string) => unknown;
 export type Serialize = (config: Record<string, unknown>) => string;

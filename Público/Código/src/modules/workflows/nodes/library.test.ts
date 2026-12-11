@@ -1,7 +1,6 @@
 import { expect, test } from "bun:test";
 import { withLocale } from "../../../core/i18n";
 import { existingNodeIds, readWorkflowGraph } from "../document/graph";
-import { placeInCanvas } from "../canvas/placement";
 import { createNodeText, nextNodeId, nodeFamilies, nodeLibrary } from "./library";
 import { isWorkflowReadTool } from "./read-tools";
 
@@ -71,12 +70,4 @@ test("el selector de herramientas y el motor excluyen mutaciones y etiquetas amb
   expect(isWorkflowReadTool({ tags: ["readOnlyHint"] })).toBe(true);
   expect(isWorkflowReadTool({ tags: ["readonly", "destructiveHint"] })).toBe(false);
   expect(isWorkflowReadTool({ tags: ["github"] })).toBe(false);
-});
-
-test("inserta en el clic exacto y busca espacio cuando se usa la paleta", () => {
-  const at = { x: 10, y: 20 };
-  const size = { width: 280, height: 190 };
-  const data = { nodes: [{ type: "text", ...at, ...size }] };
-  expect(placeInCanvas({ at }, size, data)).toEqual(at);
-  expect(placeInCanvas({ at, avoidOverlap: true }, size, data)).toEqual({ x: 314, y: 20 });
 });

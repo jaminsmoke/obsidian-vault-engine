@@ -1,10 +1,11 @@
-import { isUnderLogical } from "../../../vault-system";
-import { isCanvasPath, isWorkflowPath } from "../../document/format";
+import { isWorkflowPath } from "../../document/format";
 
-/** Un `.workflow` siempre; un `.canvas` solo dentro de Lógica. */
+/**
+ * Solo los `.workflow` se editan con el inspector (P240). Los `.canvas`
+ * antiguos se siguen leyendo y ejecutando, pero ya no se editan desde aquí.
+ */
 export function isWorkflowGraphPath(path: string): boolean {
-  if (isWorkflowPath(path)) return true;
-  return isCanvasPath(path) && isUnderLogical(path);
+  return isWorkflowPath(path);
 }
 
 export type InspectorOpenState = {

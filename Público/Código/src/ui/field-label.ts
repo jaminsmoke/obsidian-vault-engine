@@ -1,4 +1,4 @@
-import { t, type MessageKey } from "../../../../core/i18n";
+import { t, type MessageKey } from "../core/i18n";
 
 /** Claves técnicas del inspector → etiqueta visible. El `title` conserva la clave. */
 const FIELD_LABELS: Record<string, MessageKey> = {

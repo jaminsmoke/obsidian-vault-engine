@@ -8,7 +8,7 @@ import {
 } from "../../../nodes/call-contract";
 import { parseWorkflowNode } from "../../../nodes/parse";
 import type { CallNode } from "../../../nodes/types";
-import type VaultEnginePlugin from "../../../../../main";
+import type { WorkflowHost } from "../../../host";
 import { formActions, formRow, type SaveNode } from "./form";
 
 function renderContractPanel(parent: HTMLElement, contract: CallContract): void {
@@ -72,7 +72,7 @@ export function renderCallForm(
   parent: HTMLElement,
   node: CallNode,
   save: SaveNode,
-  plugin: VaultEnginePlugin,
+  plugin: WorkflowHost,
 ) {
   const form = parent.createDiv({ cls: "ve-workflow-inspector-form" });
   const contractHost = form.createDiv();

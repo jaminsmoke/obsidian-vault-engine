@@ -2,7 +2,7 @@ import { prettyJson } from "../../../../core/data/json";
 import { t } from "../../../../core/i18n";
 import { nodeLibrary } from "../../nodes/library";
 import type { WorkflowNode } from "../../nodes/types";
-import { inspectorFieldLabel } from "./field-label";
+import { inspectorFieldLabel } from "../../../../ui/field-label";
 
 export function section(parent: HTMLElement, title: string): HTMLElement {
   const box = parent.createDiv({ cls: "ve-workflow-inspector-section" });

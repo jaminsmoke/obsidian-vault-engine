@@ -3,18 +3,20 @@ import { t } from "../../../core/i18n";
 import { errorMessage } from "../../../core/runtime/errors";
 import { MAX_WORKFLOW_ITEMS, DEFAULT_DATAVIEW_LIMIT } from "../../../core/runtime/time/limits";
 import type { WorkflowEdge, WorkflowGraph, WorkflowPort } from "../document/graph";
-import type { CallNode, PrintNode, ReturnNode, TemplaterNode, ToolNode } from "../nodes/types";
+import type { CallNode, PrintNode, TemplaterNode, ToolNode } from "../nodes/types";
+import type { WorkflowNodeState, WorkflowResult } from "../run-types";
 import {
   resolveInputs, validateWorkflowInput, type WorkflowInputs, type WorkflowVars,
 } from "./inputs";
 import {
   NestedCallError, preview, type NestedTrace, type TraceOutput, type WorkflowTrace,
 } from "./trace";
+
+export type { WorkflowNodeState, WorkflowResult } from "../run-types";
 import { bindings, interpolateInputs, matches, printData } from "./values";
 
 type Value = { kind: "value"; data: unknown } | { kind: "items"; data: unknown[] };
 type Outputs = Partial<Record<WorkflowPort, Value>>;
-export type WorkflowResult = { node: ReturnNode; data: unknown };
 
 /** Consultas de una ejecución completa, contando también las de los workflows llamados. */
 export const requestLimit = 50;
@@ -31,10 +33,6 @@ export class WorkflowNodeError extends Error {
   }
 }
 
-export type WorkflowNodeState =
-  | { status: "running" | "skipped" }
-  | { status: "error"; message: string; trace?: WorkflowTrace }
-  | { status: "done"; count?: number; result?: { node: PrintNode; data: unknown }; trace?: WorkflowTrace };
 
 export type WorkflowRuntime = {
   execute: (node: ToolNode, args: Record<string, unknown>) => Promise<unknown>;

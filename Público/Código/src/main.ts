@@ -1,9 +1,7 @@
 import {
   getLanguage,
   Notice,
-  parseYaml,
   Plugin,
-  TextFileView,
   WorkspaceLeaf,
 } from "obsidian";
 import { ComposioClient } from "./integrations/others/composio/client";
@@ -43,23 +41,24 @@ import { allowImageHost, mountExternalImage } from "./host/external-images";
 import { renderInline } from "./modules/documents/inline-render";
 import { disconnectAllLocal } from "./host/disconnect-all";
 import { loadSettings, saveSettings, setProjectApiKey } from "./host/settings-io";
-import { registerWorkflowCommands } from "./modules/workflows/canvas/commands";
-import { registerWorkflowEditor, WORKFLOW_EDITOR_VIEW, WorkflowFileView } from "./modules/workflows/editor/view";
-import { WorkflowController } from "./modules/workflows/engine/controller";
-import { registerFileOpenEvents } from "./modules/workflows/engine/register-file-open";
-import { registerLogicalWorkflowCommands } from "./modules/workflows/lifecycle/commands";
-import { WorkflowCard } from "./modules/workflows/ui/card/card";
-import { INSPECTOR_VIEW_TYPE, WorkflowInspectorView } from "./modules/workflows/ui/inspector/inspector";
-import type { NodeEditor } from "./modules/workflows/ui/inspector/node-editor";
-import { isWorkflowGraphPath, shouldShowInspector } from "./modules/workflows/ui/inspector/open-policy";
 import { ensureLeafHeader } from "./core/runtime/leaf-header";
-import { getCanvasSurface } from "./modules/workflows/canvas/native";
 import {
-  selectWorkflowNode as selectWorkflowNodeInCanvas,
-  watchCanvasSelection,
+  INSPECTOR_VIEW_TYPE,
+  isWorkflowGraphPath,
+  isWorkflowSourceExtension,
+  registerFileOpenEvents,
+  registerLogicalWorkflowCommands,
+  registerWorkflowCommands,
+  registerWorkflowEditor,
+  shouldShowInspector,
+  WORKFLOW_EDITOR_VIEW,
+  WorkflowCard,
+  WorkflowController,
+  WorkflowFileView,
+  WorkflowInspectorView,
+  type NodeEditor,
   type NodeSelection,
-} from "./modules/workflows/canvas/selection";
-import { isWorkflowSourceExtension } from "./modules/workflows/document/format";
+} from "./modules/workflows";
 import {
   WORKPAGE_VIEW_TYPE,
   WorkpageView,
@@ -105,8 +104,6 @@ export default class VaultEnginePlugin extends Plugin {
   private readonly inspectorDrafts = new Map<string, NodeEditor>();
   /** Workflows cuya pestaña del inspector cerró el usuario en esta sesión. */
   private readonly inspectorDismissed = new Set<string>();
-  /** Canvas cuya selección se está siguiendo, para restaurarlo al salir. */
-  private canvasWatch?: { leaf: WorkspaceLeaf; off: () => void };
 
   // Implementaciones en `src/plugin/`: funciones con `this: VaultEnginePlugin`.
   loadSettings = loadSettings;
@@ -144,8 +141,8 @@ export default class VaultEnginePlugin extends Plugin {
     // P127: el panel de tools vive en Ajustes; se detachan leaves huérfanas.
     this.app.workspace.onLayoutReady(() => this.detachLegacyToolLeaves());
     this.registerView(INSPECTOR_VIEW_TYPE, (leaf) => new WorkflowInspectorView(leaf, this, this.inspectorDrafts));
-    this.registerEvent(this.app.workspace.on("active-leaf-change", (leaf) => {
-      void this.autoShowInspector(leaf);
+    this.registerEvent(this.app.workspace.on("active-leaf-change", () => {
+      void this.autoShowInspector();
     }));
     // Si el usuario cierra la pestaña, no se vuelve a abrir sola para ese workflow.
     this.registerEvent(this.app.workspace.on("layout-change", () => {
@@ -211,8 +208,6 @@ export default class VaultEnginePlugin extends Plugin {
   }
 
   onunload(): void {
-    this.canvasWatch?.off();
-    this.canvasWatch = undefined;
     void removeEditingToolbarMenu(this.app);
   }
 
@@ -294,7 +289,7 @@ export default class VaultEnginePlugin extends Plugin {
     finally { this.inspectorOpening = undefined; }
   }
 
-  /** Enseña el workflow en el inspector sin quitar el foco al Canvas. */
+  /** Enseña el workflow en el inspector sin quitar el foco al editor. */
   private async showInspector(path: string): Promise<void> {
     const leaf = await this.quietInspectorLeaf();
     if (!leaf) return;
@@ -306,13 +301,12 @@ export default class VaultEnginePlugin extends Plugin {
     if (this.inspectorPath !== path) return;
     const split = this.app.workspace.rightSplit;
     if (split?.collapsed) split.expand();
-    // Enseña la pestaña sin mover el foco del teclado fuera del Canvas.
+    // Enseña la pestaña sin mover el foco del teclado fuera del editor.
     this.app.workspace.setActiveLeaf(leaf, { focus: false });
   }
 
   /** Abre un workflow: enseña su pestaña, sin abrir ventanas ni pestañas de más. */
-  private async autoShowInspector(leaf?: WorkspaceLeaf | null): Promise<void> {
-    void this.watchCanvas(leaf);
+  private async autoShowInspector(): Promise<void> {
     const file = this.app.workspace.getActiveFile();
     // Fuera de un workflow no hay nada que inspeccionar: el panel se retira.
     if (file && !isWorkflowGraphPath(file.path)) {
@@ -337,34 +331,6 @@ export default class VaultEnginePlugin extends Plugin {
     if (show && file) await this.showInspector(file.path);
   }
 
-  /** Sigue la selección del Canvas activo y la lleva al inspector abierto. */
-  private async watchCanvas(active?: WorkspaceLeaf | null): Promise<void> {
-    if (!active) {
-      this.stopCanvasWatch();
-      return;
-    }
-    if (this.canvasWatch?.leaf === active) return;
-    // Obsidian puede restaurar el Canvas como vista diferida; sin cargarla no
-    // hay `view.canvas` del que leer la selección.
-    if (active.isDeferred) await active.loadIfDeferred();
-    const surface = getCanvasSurface(active.view);
-    if (!surface || !isWorkflowGraphPath(surface.path)) {
-      this.stopCanvasWatch();
-      return;
-    }
-    this.stopCanvasWatch();
-    const yaml = { parse: (source: string) => parseYaml(source) as unknown, stringify: () => "" };
-    const off = watchCanvasSelection(surface, yaml, (selection) => {
-      void this.followWorkflowSelection(selection);
-    });
-    this.canvasWatch = off ? { leaf: active, off } : undefined;
-  }
-
-  private stopCanvasWatch(): void {
-    this.canvasWatch?.off();
-    this.canvasWatch = undefined;
-  }
-
   /** Retira la pestaña del inspector; no cuenta como cierre del usuario. */
   private hideInspector(): void {
     const leaf = this.app.workspace.getLeavesOfType(INSPECTOR_VIEW_TYPE)[0];
@@ -379,14 +345,7 @@ export default class VaultEnginePlugin extends Plugin {
 
   /** Elige el nodo en el workflow abierto, desde la lista del inspector. */
   selectWorkflowNode(path: string, nodeId: string): boolean {
-    const editor = this.workflowEditor(path);
-    if (editor) return editor.selectNode(nodeId);
-    const leaf = this.app.workspace.getLeavesOfType("canvas")
-      .find((item) => item.view instanceof TextFileView && item.view.file?.path === path);
-    const surface = getCanvasSurface(leaf?.view);
-    if (!surface) return false;
-    const yaml = { parse: (source: string) => parseYaml(source) as unknown, stringify: () => "" };
-    return selectWorkflowNodeInCanvas(surface, nodeId, yaml);
+    return this.workflowEditor(path)?.selectNode(nodeId) ?? false;
   }
 
   workflowEditor(path: string): WorkflowFileView | undefined {
@@ -405,7 +364,7 @@ export default class VaultEnginePlugin extends Plugin {
     return leaf?.view instanceof WorkflowInspectorView ? leaf.view.selectedNode() : undefined;
   }
 
-  /** Nodo elegido en el Canvas: el inspector cambia a ese nodo, o al workflow. */
+  /** Nodo elegido en el editor: el inspector cambia a ese nodo, o al workflow. */
   async followWorkflowSelection(selection: NodeSelection): Promise<void> {
     await this.refreshWorkflowInspector(selection.path, selection.nodeId ?? null);
   }

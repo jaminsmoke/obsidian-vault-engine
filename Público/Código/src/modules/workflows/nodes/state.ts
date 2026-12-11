@@ -1,5 +1,5 @@
 import { t } from "../../../core/i18n";
-import type { WorkflowNodeState } from "../engine/run";
+import type { WorkflowNodeState } from "../run-types";
 import type { WorkflowNode } from "./types";
 
 export function describeNodeState(node: WorkflowNode, state: WorkflowNodeState | undefined): string {

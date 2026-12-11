@@ -1,5 +1,5 @@
 import { t } from "../../../core/i18n";
-import { openWorkflowFence } from "../document/fence";
+import { openWorkflowFence } from "../shared/fence";
 import type { EventKind, WorkflowNode } from "./types";
 import { canvasColorForFamily } from "./node-palette";
 

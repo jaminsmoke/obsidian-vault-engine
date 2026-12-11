@@ -1,6 +1,6 @@
 import { t } from "../../../../../core/i18n";
 import { errorMessage } from "../../../../../core/runtime/errors";
-import { inspectorFieldLabel } from "../field-label";
+import { inspectorFieldLabel } from "../../../../../ui/field-label";
 
 export type SaveNode = (patch: Record<string, unknown>, notice?: string) => Promise<void>;
 export type RenderedEditor = { setRunning: (running: boolean) => void };

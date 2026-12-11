@@ -10,7 +10,7 @@ import { t } from "../../core/i18n";
 import { errorMessage } from "../../core/runtime/errors";
 import { refreshLeafHeader } from "../../core/runtime/leaf-header";
 import type VaultEnginePlugin from "../../main";
-import { WorkflowCard } from "../workflows/ui/card/card";
+import { WorkflowCard } from "../workflows";
 import { registerWorkpageOpening, type WorkpageOpening } from "./open-context";
 import {
   detectWorkpageKind,

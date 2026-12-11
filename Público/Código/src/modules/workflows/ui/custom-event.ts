@@ -1,13 +1,13 @@
 import { Notice } from "obsidian";
 import { t } from "../../../core/i18n";
 import { errorMessage } from "../../../core/runtime/errors";
-import type VaultEnginePlugin from "../../../main";
+import type { WorkflowHost } from "../host";
 import type { WorkflowEntry } from "../registry/entries";
-import { WorkflowParamsModal } from "./params-modal";
-import { WorkflowPicker } from "./picker";
+import { WorkflowParamsModal } from "../engine/params-modal";
+import { WorkflowPicker } from "../shared/picker";
 
 async function launch(
-  plugin: VaultEnginePlugin,
+  plugin: WorkflowHost,
   entry: WorkflowEntry,
   params: Record<string, unknown>,
 ): Promise<void> {
@@ -28,7 +28,7 @@ async function launch(
 }
 
 /** Picker de eventos custom; si el evento tiene inputs, abre el formulario. */
-export async function promptCustomEvent(plugin: VaultEnginePlugin): Promise<void> {
+export async function promptCustomEvent(plugin: WorkflowHost): Promise<void> {
   let list;
   try {
     list = await plugin.workflows.listCustomEvents();

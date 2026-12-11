@@ -1,5 +1,5 @@
 import { t } from "../../../core/i18n";
-import { openWorkflowFence } from "../document/fence";
+import { openWorkflowFence } from "../shared/fence";
 import { WORKFLOW_FORMAT_VERSION, serializeWorkflowDocument } from "../document/format";
 import { nodeFamilies, nodeLibrary } from "../nodes/library";
 

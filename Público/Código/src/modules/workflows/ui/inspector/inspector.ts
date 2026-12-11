@@ -1,20 +1,20 @@
 import { ItemView, Notice, parseYaml, type WorkspaceLeaf } from "obsidian";
 import { t } from "../../../../core/i18n";
 import { errorMessage } from "../../../../core/runtime/errors";
-import type VaultEnginePlugin from "../../../../main";
-import { updateCanvasNode } from "../../canvas/edit";
+import type { WorkflowHost } from "../../host";
 import { isWorkflowSourceExtension } from "../../document/format";
 import { read, type Card, type Draft } from "../../editor/document";
 import type { WorkflowInspectorSession } from "../../editor/surface";
 import type { WorkflowSnapshot } from "../../engine/controller";
 import { nodeLibrary } from "../../nodes/library";
-import { describeNodeState } from "../card/appearance";
+import { describeNodeState } from "../../nodes/state";
 import type { RenderedEditor } from "./forms/form";
 import { renderGraphControls } from "./graph-controls";
 import { createNodeEditor, type NodeEditor } from "./node-editor";
 import { paintResults } from "./results";
 import { renderSettings, section } from "./settings";
 import { renderTrace, stateTrace } from "./trace";
+import { writeWorkflowNode } from "./write";
 
 /** Id estable de vista Obsidian (legado `composio-*`; no renombrar). */
 export const INSPECTOR_VIEW_TYPE = "composio-workflow-inspector";
@@ -42,7 +42,7 @@ export class WorkflowInspectorView extends ItemView {
   private editing?: { key: string; card: Card; editor: NodeEditor };
 
   constructor(
-    leaf: WorkspaceLeaf, private readonly plugin: VaultEnginePlugin,
+    leaf: WorkspaceLeaf, private readonly plugin: WorkflowHost,
     private readonly drafts: Map<string, NodeEditor>,
   ) {
     super(leaf);
@@ -72,7 +72,7 @@ export class WorkflowInspectorView extends ItemView {
 
   /**
    * Fija el destino del panel. `nodeId` elige un nodo; `null` vuelve a la vista
-   * del workflow (sin nodo) cuando el Canvas se queda sin selección.
+   * del workflow (sin nodo) cuando el editor se queda sin selección.
    */
   selectedNode(): string | undefined {
     return this.selected;
@@ -244,7 +244,7 @@ export class WorkflowInspectorView extends ItemView {
     } else {
       if (opened) throw new Error(t("wf.editor.loading"));
       if (typeof change === "string") throw new Error(t("wf.insp.openForYaml"));
-      await updateCanvasNode(this.app, path, card.node.id, change, { expected: editor.source, beforeWrite: ensureIdle });
+      await writeWorkflowNode(this.app, path, card.node.id, change, { expected: editor.source, beforeWrite: ensureIdle });
     }
     this.releaseEditor(key, editor);
     if (path === this.path && !this.syncLive(true)) await this.loadGraph(path);

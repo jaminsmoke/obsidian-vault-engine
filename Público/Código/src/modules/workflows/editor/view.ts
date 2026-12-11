@@ -2,7 +2,7 @@ import { TextFileView, type TFile, type WorkspaceLeaf } from "obsidian";
 import { t } from "../../../core/i18n";
 import { errorMessage } from "../../../core/runtime/errors";
 import { ensureLeafHeader, refreshLeafHeader } from "../../../core/runtime/leaf-header";
-import type VaultEnginePlugin from "../../../main";
+import type { WorkflowHost } from "../host";
 import { isWorkflowExtension, workflowFileExtensions } from "../document/format";
 import type { WorkflowSnapshot } from "../engine/controller";
 import type { WorkflowInputs } from "../engine/inputs";
@@ -18,7 +18,7 @@ export class WorkflowFileView extends TextFileView {
   private source?: string;
   private opened = false;
 
-  constructor(leaf: WorkspaceLeaf, private readonly plugin: VaultEnginePlugin) { super(leaf); }
+  constructor(leaf: WorkspaceLeaf, private readonly plugin: WorkflowHost) { super(leaf); }
 
   getViewType() { return WORKFLOW_EDITOR_VIEW; }
   getDisplayText() { return this.file?.basename ?? t("wf.editor.canvas"); }
@@ -132,7 +132,7 @@ export class WorkflowFileView extends TextFileView {
   }
 }
 
-export function registerWorkflowEditor(plugin: VaultEnginePlugin): void {
+export function registerWorkflowEditor(plugin: WorkflowHost): void {
   const { workspace } = plugin.app;
   plugin.registerView(WORKFLOW_EDITOR_VIEW, (leaf) => new WorkflowFileView(leaf, plugin));
   plugin.registerExtensions(workflowFileExtensions(), WORKFLOW_EDITOR_VIEW);

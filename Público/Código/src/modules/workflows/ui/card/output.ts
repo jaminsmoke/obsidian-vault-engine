@@ -7,7 +7,7 @@ import {
 import { t } from "../../../../core/i18n";
 import { isRecord } from "../../../../core/data/guards";
 import { prettyJson } from "../../../../core/data/json";
-import type { WorkflowNodeState } from "../../engine/run";
+import type { WorkflowNodeState } from "../../run-types";
 import type { PrintNode } from "../../nodes/types";
 
 const automatic: PrintNode = { type: "print", id: "salida", format: "auto", columns: [] };

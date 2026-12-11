@@ -1,7 +1,7 @@
 import { parseYaml, stringifyYaml } from "obsidian";
 import { isRecord } from "../../../../../core/data/guards";
 import { t } from "../../../../../core/i18n";
-import type VaultEnginePlugin from "../../../../../main";
+import type { WorkflowHost } from "../../../host";
 import { parseWorkflowNode } from "../../../nodes/parse";
 import { isWorkflowWriteTool, workflowSelectableTools } from "../../../nodes/read-tools";
 import type { ToolNode } from "../../../nodes/types";
@@ -11,7 +11,7 @@ export function renderToolForm(
   parent: HTMLElement,
   node: ToolNode,
   save: SaveNode,
-  plugin: VaultEnginePlugin,
+  plugin: WorkflowHost,
 ) {
   const form = parent.createDiv({ cls: "ve-workflow-inspector-form" });
 

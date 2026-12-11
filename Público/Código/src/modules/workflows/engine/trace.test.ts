@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { openWorkflowFence } from "../document/fence";
+import { openWorkflowFence } from "../shared/fence";
 import { readWorkflowGraph } from "../document/graph";
 import { runWorkflow, type WorkflowNodeState, type WorkflowResult } from "./run";
 import {

@@ -13,7 +13,7 @@ const SOURCES = [
   "register-plugin-commands.ts",
   "register-vault-system.ts",
   "../modules/workflows/lifecycle/commands.ts",
-  "../modules/workflows/canvas/commands.ts",
+  "../modules/workflows/editor/commands.ts",
 ];
 
 function commandNameKeys(): string[] {

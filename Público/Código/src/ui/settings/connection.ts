@@ -11,7 +11,7 @@ import {
 import { groupUserIds } from "../../integrations/others/composio/user-ids";
 import { ConfirmMessageModal, UserIdPickerModal } from "../modals";
 import type { KeyCapabilityProbe } from "../../integrations/others/composio/scope-probe";
-import { localizeSecretControl } from "../../modules/workflows/ui/inspector/field-label";
+import { localizeSecretControl } from "../field-label";
 import type { VaultEngineSettingTab } from "./tab";
 import type { ApiKeyScope } from "../../core/plugin-settings";
 

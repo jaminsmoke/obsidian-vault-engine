@@ -1,7 +1,7 @@
 import { Modal, type App } from "obsidian";
 import { t } from "../../../core/i18n";
 import { errorMessage } from "../../../core/runtime/errors";
-import { resolveWorkflowInput, type WorkflowInputs } from "../engine/inputs";
+import { resolveWorkflowInput, type WorkflowInputs } from "./inputs";
 import type { WorkflowInput } from "../nodes/types";
 
 type Options = {

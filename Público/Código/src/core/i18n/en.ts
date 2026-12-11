@@ -696,7 +696,6 @@ export const en = {
   "wf.field.sort": "Sort",
   "wf.field.op": "Operation",
   "wf.cmdAddNode": "Add workflow node",
-  "wf.canvasCenter": "Could not find the center of the workflow view.",
   "wf.pickFamily": "Choose a node family",
   "wf.pickNode": "Search for a node by name or category…",
   "wf.noReadTools": "There are no read tools in the current catalog. Check Connections and the toolkits in Settings.",
@@ -714,9 +713,7 @@ export const en = {
   "wp.noWorkflows": "This page does not reference any workflow yet.",
 
   // workflows: canvas, controller, workspace errors
-  "wfe.canvasReadonly": "The workflow is read-only: it cannot be saved.",
   "wfe.canvasNotFound": "Workflow file not found.",
-  "wfe.reopenEdit": "Reopen the workflow in edit mode to add the node.",
   "wfe.nodeNotFound": "Node {id} not found in the workflow.",
   "wfe.workflowNotFound": "Workflow {id} not found.",
   "wfe.workflowNotFoundStart": "Workflow {id} with start {start} not found.",

@@ -1,7 +1,6 @@
 import { prettyJson } from "../../../../core/data/json";
 import { t } from "../../../../core/i18n";
-import type { NestedTrace, WorkflowTrace } from "../../engine/trace";
-import type { WorkflowNodeState } from "../../engine/run";
+import type { NestedTrace, WorkflowNodeState, WorkflowTrace } from "../../run-types";
 import { section } from "./settings";
 
 function renderPreview(parent: HTMLElement, data: unknown): void {

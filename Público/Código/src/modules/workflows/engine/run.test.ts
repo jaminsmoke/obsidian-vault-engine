@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { setLocaleOverride, withLocale } from "../../../core/i18n";
-import { WORKFLOW_FENCE_LANG } from "../document/fence";
+import { WORKFLOW_FENCE_LANG } from "../shared/fence";
 import { readWorkflowGraph } from "../document/graph";
 import { enterCall, type CallFrame } from "./calls";
 import {

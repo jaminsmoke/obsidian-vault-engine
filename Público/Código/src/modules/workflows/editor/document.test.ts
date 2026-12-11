@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { openWorkflowFence } from "../document/fence";
+import { openWorkflowFence } from "../shared/fence";
 import { nodeLibrary } from "../nodes/library";
 import {
   addNode, bindNumber, connectFlow, deleteNode, disconnectFlow, editNode, inspect, move, patchNode, read, serialize,

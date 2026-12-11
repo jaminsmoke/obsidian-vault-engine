@@ -17,9 +17,9 @@ describe("isWorkflowGraphPath", () => {
     expect(isWorkflowGraphPath("Notas/Prueba.workflow")).toBe(true);
   });
 
-  test("acepta un .canvas dentro de Lógica", () => {
-    expect(isWorkflowGraphPath(`${LOGICA}/Dataview/Flujo.canvas`)).toBe(true);
-    expect(isWorkflowGraphPath("Privado/Lógica/Secreto.canvas")).toBe(true);
+  test("ignora los .canvas aunque estén dentro de Lógica (P240)", () => {
+    expect(isWorkflowGraphPath(`${LOGICA}/Dataview/Flujo.canvas`)).toBe(false);
+    expect(isWorkflowGraphPath("Privado/Lógica/Secreto.canvas")).toBe(false);
   });
 
   test("ignora un .canvas suelto y las notas", () => {

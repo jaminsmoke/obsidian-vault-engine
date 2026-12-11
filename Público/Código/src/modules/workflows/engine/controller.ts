@@ -3,7 +3,7 @@ import type { ComposioTool } from "../../../integrations/others/composio/client"
 import { executionErrorMessage, isExecutionFailed } from "../../../integrations/others/composio/execution/execution";
 import { t } from "../../../core/i18n";
 import { errorMessage } from "../../../core/runtime/errors";
-import type VaultEnginePlugin from "../../../main";
+import type { WorkflowHost } from "../host";
 import {
   isWorkflowSourceExtension,
   parseWorkflowDocument,
@@ -92,7 +92,7 @@ export class WorkflowController {
   private readonly pageOpen = new PageOpenGuard();
   private readonly fileOpen = new FileOpenGuard();
 
-  constructor(private readonly plugin: VaultEnginePlugin) {}
+  constructor(private readonly plugin: WorkflowHost) {}
 
   snapshot(
     path: string | undefined,

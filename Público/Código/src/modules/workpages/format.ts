@@ -1,11 +1,11 @@
 import { isRecord, optionalText } from "../../core/data/guards";
 import { t } from "../../core/i18n";
-import { isValidBaseRef } from "../workflows/shared/base-ref";
 import {
   WORKPAGE_FILE_EXTENSION,
   isFileExtension,
+  isValidBaseRef,
   pathHasExtension,
-} from "../workflows/shared/extensions";
+} from "../workflows/model";
 
 export { WORKPAGE_FILE_EXTENSION };
 

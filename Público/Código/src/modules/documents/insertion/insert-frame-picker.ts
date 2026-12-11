@@ -8,7 +8,7 @@ import { insertEmptyComposioBlock, insertFrameIntoNote } from "./insert-frame";
 import { blockOptions } from "../../../integrations/others/composio/tools/snippet";
 import { frameChoice } from "./frame-commands";
 import type VaultEnginePlugin from "../../../main";
-import { WorkflowPicker, type WorkflowChoice } from "../../workflows/ui/picker";
+import { WorkflowPicker, type WorkflowChoice } from "../../workflows";
 
 /** Abre suggesters tool → tipo de marco e inserta en la nota activa. */
 export async function promptInsertFrame(

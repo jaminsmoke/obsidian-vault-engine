@@ -2,7 +2,7 @@ import { t } from "../../../../../core/i18n";
 import { errorMessage } from "../../../../../core/runtime/errors";
 import { DEFAULT_DATAVIEW_LIMIT } from "../../../../../core/runtime/time/limits";
 import { runDataviewQuery } from "../../../../../integrations/obsidian/dataview";
-import type VaultEnginePlugin from "../../../../../main";
+import type { WorkflowHost } from "../../../host";
 import { resolveInputs } from "../../../engine/inputs";
 import { interpolateInputs } from "../../../engine/values";
 import { parseDataviewSettings } from "../../../nodes/parse";
@@ -10,7 +10,7 @@ import type { EventNode, WorkflowNode } from "../../../nodes/types";
 import { WorkflowOutput } from "../../card/output";
 import { formActions, formRow, type SaveNode } from "./form";
 
-type Context = { plugin: VaultEnginePlugin; start?: EventNode; path: string; save: SaveNode };
+type Context = { plugin: WorkflowHost; start?: EventNode; path: string; save: SaveNode };
 
 export function renderDataviewForm(parent: HTMLElement, node: Extract<WorkflowNode, { type: "dataview" }>, context: Context) {
   const form = parent.createDiv({ cls: "ve-workflow-inspector-form" });

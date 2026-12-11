@@ -15,7 +15,7 @@ import {
   type WorkflowDocument,
 } from "./format";
 import { withLocale } from "../../../core/i18n";
-import { openWorkflowFence } from "./fence";
+import { openWorkflowFence } from "../shared/fence";
 import { readWorkflowGraph, type WorkflowGraph } from "./graph";
 
 const workflowPath = resolve(

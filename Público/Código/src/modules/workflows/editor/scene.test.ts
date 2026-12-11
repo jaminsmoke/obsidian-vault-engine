@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { t, withLocale } from "../../../core/i18n";
-import { openWorkflowFence } from "../document/fence";
+import { openWorkflowFence } from "../shared/fence";
 import { connectFlow, inspect, type Draft } from "./document";
 import type { Renderer } from "./renderer";
 import { createScene } from "./scene";
@@ -12,13 +12,13 @@ const card = (fileId: string, config: Record<string, unknown>) => ({
   text: openWorkflowFence(stringify(config)),
 });
 
-function surface(draft: Draft, findTool?: Parameters<typeof createScene>[1]) {
+function surface(draft: Draft) {
   const sends: unknown[][] = [];
   const renderer = {
     send: (...args: unknown[]) => { sends.push(args); },
     get: () => 0,
   } as unknown as Renderer;
-  const scene = createScene(renderer, findTool);
+  const scene = createScene(renderer);
   scene.sync(draft);
   return { scene, sends };
 }
@@ -95,9 +95,7 @@ test("la cabecera de una herramienta solo lleva Familia · Destino", () => {
     type: "tool", id: "consulta", label: "Repositorios", tool: "GITHUB_LIST_REPOS",
     account: "cuenta-local", paginate: { path: "rows", pageSize: 10, maxPages: 2 },
   })], edges: [] }, parse);
-  const { sends } = withLocale("es", () => surface(draft, (slug) => ({
-    slug, name: "List repositories", description: "", toolkit: { slug: "github", name: "GitHub" },
-  })));
+  const { sends } = withLocale("es", () => surface(draft));
   expect(sends.find(([command]) => command === "node")?.slice(2, 6))
     .toEqual(["Repositorios", "", "Llamada · Herramienta", "tool"]);
 });

@@ -1,4 +1,4 @@
-import type VaultEnginePlugin from "../../../../../main";
+import type { WorkflowHost } from "../../../host";
 import type { EventNode, WorkflowNode } from "../../../nodes/types";
 import { renderCallForm } from "./call";
 import { renderCallDestination } from "./call-destination";
@@ -14,7 +14,7 @@ import { renderTemplaterForm } from "./templater";
 import { renderToolForm } from "./tool";
 
 export type NodeFormContext = {
-  plugin: VaultEnginePlugin;
+  plugin: WorkflowHost;
   path: string;
   start?: EventNode;
   save: SaveNode;
