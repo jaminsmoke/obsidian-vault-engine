@@ -4,6 +4,11 @@ Cuerpo publicado en cada release de GitHub.
 
 ## Sin publicar
 
+## 0.8.98
+
+- **Familia Evento completa (P244).** Tres subtipos nuevos con su icono: **Al modificar una nota** (`file-modify`, con `match` y `debounce`, 3 s por defecto), **Intervalo** (`interval`, `every` de 1 min a 24 h) y **Programado** (`schedule`, hora `HH:MM` y días de la semana opcionales). Los disparos automáticos nunca escriben ni ejecutan Templater, respetan el modo seguro y solo se registran si el evento tiene `workflow`; un único reloj de 20 s se limpia al descargar el plugin. El inspector del evento edita los parámetros (`inputs`) en una tabla (nombre, tipo, valor por defecto y opciones o rango) y muestra los campos de cada subtipo. En el selector de nodos, cada subtipo aparece y se busca por su nombre («Evento · Intervalo»…) y se crea ya configurado.
+- **Pines dentro del nodo en el editor Kismet (P245).** Los pines y puertos de ejecución y de datos quedan dentro del cuerpo del nodo, con la etiqueta separada del glifo. Dibujo, clic y extremos de los cables usan la misma geometría, y un test garantiza al menos 8 px de margen hasta el borde.
+
 ## 0.8.97
 
 - **Documentación de workflows al día (P243).** La guía de workflows describe el editor propio de `.workflow`, el bloque `ve-workflow`, la lectura de `.canvas` antiguos sin editor ni inspector, el evento `file-open` con `match` (carpeta, glob o etiqueta) y sus cuatro subtipos, y los colores de familia. Los READMEs del código reflejan la nueva estructura.
