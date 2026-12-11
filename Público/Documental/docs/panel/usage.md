@@ -111,7 +111,9 @@ Ajustes → Vault Engine Tools se organiza por páginas:
   **Re-descubrir** tras editarlo a mano. Cada nivel muestra la **cascada de
   reglas** (Project / Zona / SubVault, valor efectivo y su fuente); la zona
   puede fijar su `publicAccess` por defecto con Heredar, Denegar o Permitir, y
-  el panel avisa antes de dejar el acceso efectivo en Permitir. También puedes
+  el panel avisa antes de dejar el acceso efectivo en Permitir. Ese valor
+  efectivo es el que aplica el motor cuando una Lógica privada intenta llamar a
+  una pública. También puedes
   organizar documentos o inicializar el proyecto. Si la bóveda aún no es un Project
   Vault, la página ofrece crearlo. La fila **Ajustes de Obsidian** decide si
   la higiene puede editar `.obsidian/app.json` (preguntar, permitido o no

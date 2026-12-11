@@ -50,6 +50,11 @@ export { isZoneVisible, publicPublication } from "./model/visibility";
 export { validateContainment } from "./model/containment";
 export type { ContainmentIssue } from "./model/containment";
 export { canLogicalActOn, publicAccessFromProtocol } from "./model/permissions";
+export {
+  effectivePublicAccessForPath,
+  effectivePublicAccessForSubvault,
+  subvaultContaining,
+} from "./model/effective-access";
 export type { LogicalActor, VaultTarget } from "./model/permissions";
 
 export { discoverProjectVault } from "./discover";

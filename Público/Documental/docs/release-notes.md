@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.81
+
+- **La cascada de `publicAccess` manda en Lógica (P198).** El guardia de llamadas resuelve el permiso efectivo de la subbóveda que contiene el workflow (Project → Zona → SubVault, campo a campo) en vez de leer solo el valor propio. Sin definición sigue denegando, el override más específico gana en ambos sentidos y la Lógica se localiza por la ruta de origen, no por la primera del snapshot.
+
 ## 0.8.80
 
 - **Reglas de zona y cascada visible (P197).** La zona ya puede fijar su `publicAccess` por defecto (`Heredar`, `Denegar` o `Permitir`) en `zoneRules`, sin tocar el resto del protocolo ni la otra zona. El panel añade una tabla campo × Project / Zona / SubVault con el valor efectivo y su fuente, deshabilita Guardar sin cambios, resume lo que va a cambiar y pide confirmación cuando el acceso efectivo pasa a Permitir.

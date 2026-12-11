@@ -1,10 +1,8 @@
 import { t } from "../../../core/i18n";
-import {
-  canLogicalActOn,
-  logicalZoneOf,
-  publicAccessFromProtocol,
-  type ProjectVaultSnapshot,
-} from "../../vault-system";
+import { logicalZoneOf } from "../../vault-system/logical";
+import { effectivePublicAccessForPath } from "../../vault-system/model/effective-access";
+import { canLogicalActOn } from "../../vault-system/model/permissions";
+import type { ProjectVaultSnapshot } from "../../vault-system/model/types";
 
 /**
  * Impide que un workflow en Lógica privada llame a uno público
@@ -22,13 +20,9 @@ export function assertLogicalCallAllowed(
     if (to === "private") throw new Error(t("wfe.logicalCallDenied"));
     return;
   }
-  let publicAccess: "deny" | "allow" = "deny";
-  if (projectVault) {
-    const sub = projectVault.subvaults.find(
-      (item) => item.protocol.type === "logica" && item.protocol.zone === "private",
-    );
-    if (sub) publicAccess = publicAccessFromProtocol(sub.protocol);
-  }
+  const publicAccess: "deny" | "allow" = projectVault
+    ? effectivePublicAccessForPath(projectVault, fromPath)
+    : "deny";
   if (!canLogicalActOn({ zone: "private", type: "logica", publicAccess }, { zone: to })) {
     throw new Error(t("wfe.logicalCallDenied"));
   }
