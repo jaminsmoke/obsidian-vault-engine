@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.91
+
+- **Markdown limpio y puerta de commit (P214).** El catálogo de reglas crece con `markdownClean`, un subconjunto propio y sin dependencias para notas (espacios al final, tabuladores de sangría, exceso de líneas en blanco y encabezados sin espacio), evaluado como el resto en Salud y en su fila. Y las reglas ya pueden bloquear commits de verdad: desde Avanzado se instala optativamente la **puerta de commit**, que escribe un script standalone en la bóveda y un bloque marcado en tu hook `pre-commit` (sin pisar hooks ajenos ni un `core.hooksPath` alternativo); al commitear bloquea por líneas o lint en lo staged, avisa con enlaces rotos, y desinstalarla restaura el estado anterior. Sin Node, avisa y deja pasar.
+
 ## 0.8.90
 
 - **Sidebar y visor en el panel de control (P213).** El dashboard deja la columna infinita de secciones plegables por un layout estilo Ajustes: a la izquierda, el árbol Proyecto → Zonas → SubVaults (con el contador de problemas de cada nodo) y, debajo, el menú de secciones del nodo elegido; a la derecha, el visor muestra **una sola sección cada vez** —Alertas, Detalles (por defecto al abrir, también en Zona en solo lectura), Salud, Reglas, Herencia o Avanzado— sin breadcrumb ni sección Contenido. El modal se ensancha a 920px y en pantallas estrechas el sidebar pasa a franja superior.
