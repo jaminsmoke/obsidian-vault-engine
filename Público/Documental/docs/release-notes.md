@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.89
+
+- **Descripciones por tipo y comodidad en Reglas (P212).** Al elegir el tipo en el alta de una regla aparece una descripción breve integrada que explica qué comprueba cada tipo (máx. líneas, lint del proyecto o enlaces), junto a etiquetas visibles en los campos de script. El formulario de alta se pliega cuando ya hay reglas, la meta de cada fila deja de repetir el tipo y el estado de fallo por enlaces se lee en una línea con el peor caso en el tooltip y en Salud.
+
 ## 0.8.88
 
 - **Lint y enlaces como reglas personalizadas (P208).** El catálogo cerrado crece con dos tipos: `lintClean` para subbóvedas de código —delega en el script `lint` del `package.json` de la propia subbóveda (runner por lockfile: bun/pnpm/yarn/npm), cuenta errores y warnings contra tu máximo, y **solo se ejecuta al pulsar «Ejecutar lint»**, nunca al abrir el panel— y `linkCheck` para Documental y Lógica, que comprueba automáticamente wikilinks, enlaces markdown y referencias de workflows contra el índice de la bóveda, con ofensores origen → destino. La puerta de commit con hook y el markdownlint completo quedan diseñados en la ficha, para una tanda posterior si se aprueban.
