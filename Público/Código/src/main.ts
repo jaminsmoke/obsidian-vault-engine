@@ -43,19 +43,20 @@ import { disconnectAllLocal } from "./host/disconnect-all";
 import { loadSettings, saveSettings, setProjectApiKey } from "./host/settings-io";
 import { ensureLeafHeader } from "./core/runtime/leaf-header";
 import {
-  INSPECTOR_VIEW_TYPE,
+  DETAILS_VIEW_TYPE,
+  LEGACY_DETAILS_VIEW_TYPE,
   isWorkflowGraphPath,
   isWorkflowSourceExtension,
   registerWorkflowTriggers,
   registerLogicalWorkflowCommands,
   registerWorkflowCommands,
   registerWorkflowEditor,
-  shouldShowInspector,
+  shouldShowDetails,
   WORKFLOW_EDITOR_VIEW,
   WorkflowCard,
   WorkflowController,
   WorkflowFileView,
-  WorkflowInspectorView,
+  WorkflowDetailsView,
   type NodeEditor,
   type NodeSelection,
 } from "./modules/workflows";
@@ -97,13 +98,13 @@ export default class VaultEnginePlugin extends Plugin {
     { result: ComposioExecutionResult; at: number }
   >();
   private blockValues = new Map<string, string>();
-  /** Workflow que se enseñó en el inspector al abrirlo. */
-  private inspectorPath?: string;
-  private lastInspectedWorkflow?: string;
-  private inspectorOpening?: Promise<WorkspaceLeaf | undefined>;
-  private readonly inspectorDrafts = new Map<string, NodeEditor>();
-  /** Workflows cuya pestaña del inspector cerró el usuario en esta sesión. */
-  private readonly inspectorDismissed = new Set<string>();
+  /** Workflow que se enseñó en el panel Details al abrirlo. */
+  private detailsPath?: string;
+  private lastDetailsWorkflow?: string;
+  private detailsOpening?: Promise<WorkspaceLeaf | undefined>;
+  private readonly detailsDrafts = new Map<string, NodeEditor>();
+  /** Workflows cuya pestaña Details cerró el usuario en esta sesión. */
+  private readonly detailsDismissed = new Set<string>();
 
   // Implementaciones en `src/plugin/`: funciones con `this: VaultEnginePlugin`.
   loadSettings = loadSettings;
@@ -140,14 +141,16 @@ export default class VaultEnginePlugin extends Plugin {
 
     // P127: el panel de tools vive en Ajustes; se detachan leaves huérfanas.
     this.app.workspace.onLayoutReady(() => this.detachLegacyToolLeaves());
-    this.registerView(INSPECTOR_VIEW_TYPE, (leaf) => new WorkflowInspectorView(leaf, this, this.inspectorDrafts));
+    // P247: el panel Details cambió de id; las pestañas guardadas con el anterior pasan al nuevo.
+    this.app.workspace.onLayoutReady(() => { void this.migrateLegacyDetailsLeaves(); });
+    this.registerView(DETAILS_VIEW_TYPE, (leaf) => new WorkflowDetailsView(leaf, this, this.detailsDrafts));
     this.registerEvent(this.app.workspace.on("active-leaf-change", () => {
-      void this.autoShowInspector();
+      void this.autoShowDetails();
     }));
     // Si el usuario cierra la pestaña, no se vuelve a abrir sola para ese workflow.
     this.registerEvent(this.app.workspace.on("layout-change", () => {
-      if (this.inspectorPath && !this.hasInspector()) {
-        this.inspectorDismissed.add(this.inspectorPath);
+      if (this.detailsPath && !this.hasDetails()) {
+        this.detailsDismissed.add(this.detailsPath);
       }
     }));
     registerWorkflowEditor(this);
@@ -226,6 +229,14 @@ export default class VaultEnginePlugin extends Plugin {
    * `composio-tools-view`). Se mantiene: workspaces antiguos pueden arrastrar
    * esas pestañas en workspace.json indefinidamente.
    */
+  private async migrateLegacyDetailsLeaves(): Promise<void> {
+    const legacy = this.app.workspace.getLeavesOfType(LEGACY_DETAILS_VIEW_TYPE);
+    if (!legacy.length) return;
+    const [first, ...rest] = legacy;
+    for (const leaf of rest) leaf.detach();
+    await first.setViewState({ type: DETAILS_VIEW_TYPE, active: false });
+  }
+
   private detachLegacyToolLeaves(): void {
     for (const type of [PANEL_VIEW_TYPE, LEGACY_PANEL_VIEW_TYPE]) {
       for (const leaf of this.app.workspace.getLeavesOfType(type)) {
@@ -234,15 +245,15 @@ export default class VaultEnginePlugin extends Plugin {
     }
   }
 
-  async inspectWorkflow(path?: string, nodeId?: string): Promise<void> {
+  async showWorkflowDetails(path?: string, nodeId?: string): Promise<void> {
     const file = this.app.workspace.getActiveFile();
     const target = path ?? (file && isWorkflowSourceExtension(file.extension) ? file.path : undefined);
-    const leaf = await this.quietInspectorLeaf();
+    const leaf = await this.quietDetailsLeaf();
     if (!leaf) return;
-    const view = await this.inspectorView(leaf);
+    const view = await this.detailsView(leaf);
     if (target) {
-      this.inspectorPath = target;
-      this.inspectorDismissed.delete(target);
+      this.detailsPath = target;
+      this.detailsDismissed.delete(target);
       if (nodeId) this.selectWorkflowNode(target, nodeId);
     }
     if (view) await view.setTarget(target, nodeId);
@@ -250,55 +261,55 @@ export default class VaultEnginePlugin extends Plugin {
   }
 
   /**
-   * Vista del inspector de esa hoja. Obsidian restaura las vistas del lateral
-   * de forma diferida: hasta que se carga, `leaf.view` no es la del inspector.
+   * Vista del panel Details de esa hoja. Obsidian restaura las vistas del lateral
+   * de forma diferida: hasta que se carga, `leaf.view` no es la del panel Details.
    */
-  private async inspectorView(leaf: WorkspaceLeaf): Promise<WorkflowInspectorView | undefined> {
-    if (!(leaf.view instanceof WorkflowInspectorView)) {
-      await leaf.setViewState({ type: INSPECTOR_VIEW_TYPE, active: false });
+  private async detailsView(leaf: WorkspaceLeaf): Promise<WorkflowDetailsView | undefined> {
+    if (!(leaf.view instanceof WorkflowDetailsView)) {
+      await leaf.setViewState({ type: DETAILS_VIEW_TYPE, active: false });
     }
-    return leaf.view instanceof WorkflowInspectorView ? leaf.view : undefined;
+    return leaf.view instanceof WorkflowDetailsView ? leaf.view : undefined;
   }
 
-  private hasInspector(): boolean {
-    return this.app.workspace.getLeavesOfType(INSPECTOR_VIEW_TYPE).length > 0;
+  private hasDetails(): boolean {
+    return this.app.workspace.getLeavesOfType(DETAILS_VIEW_TYPE).length > 0;
   }
 
   /**
-   * Pestaña del inspector en el sidebar derecho, sin activarla. Reutiliza la
+   * Pestaña del panel Details en el sidebar derecho, sin activarla. Reutiliza la
    * que ya existe y nunca reemplaza la pestaña del panel de Composio.
    */
-  private async quietInspectorLeaf(): Promise<WorkspaceLeaf | undefined> {
+  private async quietDetailsLeaf(): Promise<WorkspaceLeaf | undefined> {
     const existing: WorkspaceLeaf | undefined =
-      this.app.workspace.getLeavesOfType(INSPECTOR_VIEW_TYPE)[0];
+      this.app.workspace.getLeavesOfType(DETAILS_VIEW_TYPE)[0];
     if (existing) {
-      await this.inspectorView(existing);
+      await this.detailsView(existing);
       return existing;
     }
-    if (this.inspectorOpening) return this.inspectorOpening;
+    if (this.detailsOpening) return this.detailsOpening;
     const opening = async () => {
       const right = this.app.workspace.getRightLeaf(false);
       const free = right?.view.getViewType() === "empty" ? right : undefined;
       const leaf = free ?? this.app.workspace.getRightLeaf(true) ?? undefined;
       if (!leaf) return;
-      await leaf.setViewState({ type: INSPECTOR_VIEW_TYPE, active: false });
+      await leaf.setViewState({ type: DETAILS_VIEW_TYPE, active: false });
       return leaf;
     };
-    this.inspectorOpening = opening();
-    try { return await this.inspectorOpening; }
-    finally { this.inspectorOpening = undefined; }
+    this.detailsOpening = opening();
+    try { return await this.detailsOpening; }
+    finally { this.detailsOpening = undefined; }
   }
 
-  /** Enseña el workflow en el inspector sin quitar el foco al editor. */
-  private async showInspector(path: string): Promise<void> {
-    const leaf = await this.quietInspectorLeaf();
+  /** Enseña el workflow en el panel Details sin quitar el foco al editor. */
+  private async showDetails(path: string): Promise<void> {
+    const leaf = await this.quietDetailsLeaf();
     if (!leaf) return;
     if (this.app.workspace.getActiveFile()?.path !== path) return;
-    this.inspectorPath = path;
-    this.inspectorDismissed.delete(path);
-    const view = await this.inspectorView(leaf);
+    this.detailsPath = path;
+    this.detailsDismissed.delete(path);
+    const view = await this.detailsView(leaf);
     if (view) await view.setTarget(path);
-    if (this.inspectorPath !== path) return;
+    if (this.detailsPath !== path) return;
     const split = this.app.workspace.rightSplit;
     if (split?.collapsed) split.expand();
     // Enseña la pestaña sin mover el foco del teclado fuera del editor.
@@ -306,44 +317,44 @@ export default class VaultEnginePlugin extends Plugin {
   }
 
   /** Abre un workflow: enseña su pestaña, sin abrir ventanas ni pestañas de más. */
-  private async autoShowInspector(): Promise<void> {
+  private async autoShowDetails(): Promise<void> {
     const file = this.app.workspace.getActiveFile();
     // Fuera de un workflow no hay nada que inspeccionar: el panel se retira.
     if (file && !isWorkflowGraphPath(file.path)) {
-      this.hideInspector();
+      this.hideDetails();
       return;
     }
-    if (file && file.path !== this.lastInspectedWorkflow) {
-      this.lastInspectedWorkflow = file.path;
-      this.inspectorDismissed.clear();
+    if (file && file.path !== this.lastDetailsWorkflow) {
+      this.lastDetailsWorkflow = file.path;
+      this.detailsDismissed.clear();
     }
-    const open = this.hasInspector();
-    if (!open && !this.inspectorOpening && file?.path === this.inspectorPath) {
-      this.workflowInspectorClosed(this.inspectorPath);
+    const open = this.hasDetails();
+    if (!open && !this.detailsOpening && file?.path === this.detailsPath) {
+      this.workflowDetailsClosed(this.detailsPath);
     }
-    const show = shouldShowInspector({
-      enabled: this.settings.inspectorOnOpen !== false,
+    const show = shouldShowDetails({
+      enabled: this.settings.detailsOnOpen !== false,
       path: file?.path,
-      current: this.inspectorPath,
+      current: this.detailsPath,
       open,
-      dismissed: this.inspectorDismissed,
+      dismissed: this.detailsDismissed,
     });
-    if (show && file) await this.showInspector(file.path);
+    if (show && file) await this.showDetails(file.path);
   }
 
-  /** Retira la pestaña del inspector; no cuenta como cierre del usuario. */
-  private hideInspector(): void {
-    const leaf = this.app.workspace.getLeavesOfType(INSPECTOR_VIEW_TYPE)[0];
+  /** Retira la pestaña Details; no cuenta como cierre del usuario. */
+  private hideDetails(): void {
+    const leaf = this.app.workspace.getLeavesOfType(DETAILS_VIEW_TYPE)[0];
     if (!leaf) return;
-    this.inspectorPath = undefined;
+    this.detailsPath = undefined;
     leaf.detach();
   }
 
-  workflowInspectorClosed(path?: string): void {
-    if (path && this.inspectorPath === path) this.inspectorDismissed.add(path);
+  workflowDetailsClosed(path?: string): void {
+    if (path && this.detailsPath === path) this.detailsDismissed.add(path);
   }
 
-  /** Elige el nodo en el workflow abierto, desde la lista del inspector. */
+  /** Elige el nodo en el workflow abierto, desde la lista del panel Details. */
   selectWorkflowNode(path: string, nodeId: string): boolean {
     return this.workflowEditor(path)?.selectNode(nodeId) ?? false;
   }
@@ -354,27 +365,27 @@ export default class VaultEnginePlugin extends Plugin {
     const editors = this.app.workspace.getLeavesOfType(WORKFLOW_EDITOR_VIEW)
       .map((item) => item.view)
       .filter((view): view is WorkflowFileView => view instanceof WorkflowFileView && view.file?.path === path);
-    return editors.find((view) => view.inspectorSession()) ?? editors[0];
+    return editors.find((view) => view.detailsSession()) ?? editors[0];
   }
 
-  /** Nodo elegido en el inspector, para restaurarlo al reabrir el editor. */
-  inspectorSelection(path: string): string | undefined {
-    if (this.inspectorPath !== path) return undefined;
-    const leaf = this.app.workspace.getLeavesOfType(INSPECTOR_VIEW_TYPE)[0];
-    return leaf?.view instanceof WorkflowInspectorView ? leaf.view.selectedNode() : undefined;
+  /** Nodo elegido en el panel Details, para restaurarlo al reabrir el editor. */
+  detailsSelection(path: string): string | undefined {
+    if (this.detailsPath !== path) return undefined;
+    const leaf = this.app.workspace.getLeavesOfType(DETAILS_VIEW_TYPE)[0];
+    return leaf?.view instanceof WorkflowDetailsView ? leaf.view.selectedNode() : undefined;
   }
 
-  /** Nodo elegido en el editor: el inspector cambia a ese nodo, o al workflow. */
+  /** Nodo elegido en el editor: el panel Details cambia a ese nodo, o al workflow. */
   async followWorkflowSelection(selection: NodeSelection): Promise<void> {
-    await this.refreshWorkflowInspector(selection.path, selection.nodeId ?? null);
+    await this.refreshWorkflowDetails(selection.path, selection.nodeId ?? null);
   }
 
-  async refreshWorkflowInspector(path: string, nodeId?: string | null): Promise<void> {
-    if (this.inspectorPath !== path) return;
-    const leaf = this.app.workspace.getLeavesOfType(INSPECTOR_VIEW_TYPE)[0];
+  async refreshWorkflowDetails(path: string, nodeId?: string | null): Promise<void> {
+    if (this.detailsPath !== path) return;
+    const leaf = this.app.workspace.getLeavesOfType(DETAILS_VIEW_TYPE)[0];
     if (!leaf) return;
-    const view = await this.inspectorView(leaf);
-    if (view && this.inspectorPath === path) await view.setTarget(path, nodeId);
+    const view = await this.detailsView(leaf);
+    if (view && this.detailsPath === path) await view.setTarget(path, nodeId);
   }
 
   get toolsUpdatedAt(): number {

@@ -63,8 +63,8 @@ export interface VaultEngineSettings {
   integrations: Record<string, boolean>;
   /** Instalación asistida con la API interna de Obsidian (experimental). */
   assistedInstall: boolean;
-  /** Muestra la pestaña del inspector al abrir un workflow (por defecto, sí). */
-  inspectorOnOpen?: boolean;
+  /** Muestra la pestaña Details al abrir un workflow (por defecto, sí). */
+  detailsOnOpen?: boolean;
   /**
    * El usuario omitió la oferta de inicializar Project Vault en una carpeta
    * vacía (P136). El comando manual sigue disponible.
@@ -113,7 +113,7 @@ export const DEFAULT_SETTINGS: VaultEngineSettings = {
   pluginsSkipped: [],
   integrations: {},
   assistedInstall: true,
-  inspectorOnOpen: true,
+  detailsOnOpen: true,
   projectVaultInitSkipped: false,
   projectVaultHygieneConsent: "ask",
 };

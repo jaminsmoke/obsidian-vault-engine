@@ -45,8 +45,11 @@ export async function loadSettings(this: VaultEnginePlugin): Promise<void> {
   if (typeof this.settings.permitirConfirmFalse !== "boolean") {
     this.settings.permitirConfirmFalse = false;
   }
-  if (typeof this.settings.inspectorOnOpen !== "boolean") {
-    this.settings.inspectorOnOpen = true;
+  if (typeof this.settings.detailsOnOpen !== "boolean") {
+    // P247: `inspectorOnOpen` pasó a `detailsOnOpen`; se conserva el valor elegido.
+    const legacy = (this.settings as { inspectorOnOpen?: unknown }).inspectorOnOpen;
+    this.settings.detailsOnOpen = typeof legacy === "boolean" ? legacy : true;
+    delete (this.settings as { inspectorOnOpen?: unknown }).inspectorOnOpen;
   }
   if (typeof this.settings.projectVaultInitSkipped !== "boolean") {
     this.settings.projectVaultInitSkipped = false;

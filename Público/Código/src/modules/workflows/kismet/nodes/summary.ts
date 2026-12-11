@@ -18,7 +18,7 @@ function dataviewSummary(node: DataviewNode): string {
   return group ? `${kind} · ${t("wf.summary.dataviewGroup", { field: group })}` : kind;
 }
 
-/** Configuración visible de la tarjeta. Los valores editables se consultan en el inspector. */
+/** Configuración visible de la tarjeta. Los valores editables se consultan en el panel Details. */
 export function nodeSummary(node: Exclude<WorkflowNode, EventNode>, { tool, variableType }: SummaryContext = {}): string {
   switch (node.type) {
     case "tool": {

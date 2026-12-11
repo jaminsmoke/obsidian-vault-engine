@@ -4,7 +4,7 @@ import { errorMessage } from "../../../../core/runtime/errors";
 import type { WorkflowHost } from "../../host";
 import { isWorkflowSourceExtension } from "../document/format";
 import { read, type Card, type Draft } from "../editor/scene/document";
-import type { WorkflowInspectorSession } from "../editor/surface";
+import type { WorkflowDetailsSession } from "../editor/surface";
 import type { WorkflowSnapshot } from "../../engine/controller";
 import { nodeLibrary } from "../nodes/library";
 import { describeNodeState } from "../nodes/state";
@@ -16,8 +16,11 @@ import { renderSettings, section } from "./settings";
 import { renderTrace, stateTrace } from "./trace";
 import { writeWorkflowNode } from "./write";
 
-/** Id estable de vista Obsidian (legado `composio-*`; no renombrar). */
-export const INSPECTOR_VIEW_TYPE = "composio-workflow-inspector";
+/** Id de la vista Obsidian del panel Details (P247). */
+export const DETAILS_VIEW_TYPE = "ve-workflow-details";
+
+/** Id anterior (P247): las pestañas guardadas con él se migran al cargar. */
+export const LEGACY_DETAILS_VIEW_TYPE = "composio-workflow-inspector";
 
 type RunParts = {
   status: HTMLElement;
@@ -29,11 +32,11 @@ type RunParts = {
   shown?: WorkflowSnapshot;
 };
 
-export class WorkflowInspectorView extends ItemView {
+export class WorkflowDetailsView extends ItemView {
   private path?: string;
   private selected?: string;
   private draft?: Draft;
-  private live?: WorkflowInspectorSession;
+  private live?: WorkflowDetailsSession;
   private wireKey?: string;
   private loadError?: string;
   private revision = 0;
@@ -48,8 +51,8 @@ export class WorkflowInspectorView extends ItemView {
     super(leaf);
   }
 
-  getViewType(): string { return INSPECTOR_VIEW_TYPE; }
-  getDisplayText(): string { return t("wf.insp.title"); }
+  getViewType(): string { return DETAILS_VIEW_TYPE; }
+  getDisplayText(): string { return t("wf.details.title"); }
   getIcon(): string { return "scan-search"; }
 
   async onOpen(): Promise<void> {
@@ -63,7 +66,7 @@ export class WorkflowInspectorView extends ItemView {
   }
 
   async onClose(): Promise<void> {
-    this.plugin.workflowInspectorClosed(this.path);
+    this.plugin.workflowDetailsClosed(this.path);
     this.unsubscribe?.();
     this.revision += 1;
     this.runParts = undefined;
@@ -94,7 +97,7 @@ export class WorkflowInspectorView extends ItemView {
     if (nodeId === null) this.selected = undefined;
     else if (nodeId) this.selected = nodeId;
     else if (changed && next) {
-      const selection = this.plugin.workflowEditor(next)?.inspectorSession()?.inspectorState().selection;
+      const selection = this.plugin.workflowEditor(next)?.detailsSession()?.detailsState().selection;
       if (selection && "node" in selection) this.selected = selection.node;
     }
     const selectionChanged = this.selected !== before;
@@ -110,9 +113,9 @@ export class WorkflowInspectorView extends ItemView {
   }
 
   private syncLive(force = false): boolean {
-    const live = this.path ? this.plugin.workflowEditor(this.path)?.inspectorSession() : undefined;
+    const live = this.path ? this.plugin.workflowEditor(this.path)?.detailsSession() : undefined;
     if (!live) return false;
-    const state = live.inspectorState();
+    const state = live.detailsState();
     const wireKey = state.selection && "wire" in state.selection ? state.selection.wire.key : undefined;
     const redraw = force || this.live !== live || this.draft !== state.draft || this.wireKey !== wireKey;
     this.revision++;
@@ -133,7 +136,7 @@ export class WorkflowInspectorView extends ItemView {
     let message: string | undefined;
     try {
       const file = this.app.vault.getFileByPath(path);
-      if (!file || !isWorkflowSourceExtension(file.extension)) throw new Error(t("wf.insp.notFound"));
+      if (!file || !isWorkflowSourceExtension(file.extension)) throw new Error(t("wf.details.notFound"));
       draft = read(await this.app.vault.read(file), (source) => parseYaml(source) as unknown);
     } catch (error) {
       message = errorMessage(error);
@@ -153,27 +156,27 @@ export class WorkflowInspectorView extends ItemView {
     const previous = this.retainEditor();
     this.runParts = undefined;
     root.empty();
-    const wrap = root.createDiv({ cls: "ve-workflow-inspector" });
+    const wrap = root.createDiv({ cls: "ve-details" });
     const { path, draft } = this;
     if (!path) {
-      wrap.createDiv({ cls: "ve-workflow-status", text: t("wf.insp.empty") });
+      wrap.createDiv({ cls: "ve-workflow-status", text: t("wf.details.empty") });
       return;
     }
     wrap.createEl("h4", { text: path.split("/").pop() ?? path });
     wrap.createDiv({ cls: "ve-workflow-detail", text: path });
-    if (this.loadError) wrap.createDiv({ cls: "ve-workflow-inspector-error", text: this.loadError });
+    if (this.loadError) wrap.createDiv({ cls: "ve-details-error", text: this.loadError });
     if (!draft) return;
     const { graph } = draft;
     const status = wrap.createDiv({ cls: "ve-workflow-status" });
-    const list = wrap.createDiv({ cls: "ve-workflow-inspector-list" });
+    const list = wrap.createDiv({ cls: "ve-details-list" });
     const rows: RunParts["rows"] = new Map();
     for (const [id, node] of graph.nodes) {
       const button = list.createEl("button", {
-        cls: "ve-workflow-inspector-node", attr: { "aria-pressed": String(id === this.selected) },
+        cls: "ve-details-node", attr: { "aria-pressed": String(id === this.selected) },
       });
       button.toggleClass("is-active", id === this.selected);
-      button.createSpan({ cls: "ve-workflow-inspector-node-name", text: node.label ?? nodeLibrary[node.type].title });
-      rows.set(id, { button, status: button.createSpan({ cls: "ve-workflow-inspector-node-state" }) });
+      button.createSpan({ cls: "ve-details-node-name", text: node.label ?? nodeLibrary[node.type].title });
+      rows.set(id, { button, status: button.createSpan({ cls: "ve-details-node-state" }) });
       button.onclick = () => {
         if (this.selected === id) return;
         // La misma selección en el workflow: el panel y el grafo no se separan.
@@ -199,9 +202,9 @@ export class WorkflowInspectorView extends ItemView {
         discard: () => { this.releaseEditor(key, editor); this.render(); },
       });
     }
-    const connections = this.live && renderGraphControls(wrap, this.live, this.live.inspectorState(), this.selected);
+    const connections = this.live && renderGraphControls(wrap, this.live, this.live.detailsState(), this.selected);
     const outcome = wrap.createDiv();
-    const results = wrap.createEl("details", { cls: "ve-workflow-inspector-section" });
+    const results = wrap.createEl("details", { cls: "ve-details-section" });
     results.createEl("summary", { text: t("wf.editor.outputTitle") });
     results.open = true;
     const output = results.createDiv({ cls: "ve-workflow-editor-result" });
@@ -234,21 +237,21 @@ export class WorkflowInspectorView extends ItemView {
     change: string | Record<string, unknown>, notice?: string,
   ) {
     const ensureIdle = () => {
-      if (this.plugin.workflows.isRunning(path)) throw new Error(t("wf.insp.waitRun"));
+      if (this.plugin.workflows.isRunning(path)) throw new Error(t("wf.details.waitRun"));
     };
     ensureIdle();
     const opened = this.plugin.workflowEditor(path);
-    const live = opened?.inspectorSession();
+    const live = opened?.detailsSession();
     if (live) {
       live.editNode(card.node.id, editor.source, change);
     } else {
       if (opened) throw new Error(t("wf.editor.loading"));
-      if (typeof change === "string") throw new Error(t("wf.insp.openForYaml"));
+      if (typeof change === "string") throw new Error(t("wf.details.openForYaml"));
       await writeWorkflowNode(this.app, path, card.node.id, change, { expected: editor.source, beforeWrite: ensureIdle });
     }
     this.releaseEditor(key, editor);
     if (path === this.path && !this.syncLive(true)) await this.loadGraph(path);
-    new Notice(notice ?? t("wf.insp.nodeUpdated", { id: card.node.id }));
+    new Notice(notice ?? t("wf.details.nodeUpdated", { id: card.node.id }));
   }
 
   private renderRun(): void {
@@ -256,12 +259,12 @@ export class WorkflowInspectorView extends ItemView {
     if (!parts || !draft || !path) return;
     const snapshot = this.plugin.workflows.snapshot(this.path);
     const running = snapshot?.status === "running";
-    const label = !snapshot ? t("wf.insp.noRuns")
+    const label = !snapshot ? t("wf.details.noRuns")
       : running ? t("detail.running")
-      : snapshot.status === "done" ? t("wf.insp.lastDone")
-      : t("wf.insp.errorPrefix", { message: snapshot.message ?? "" });
+      : snapshot.status === "done" ? t("wf.details.lastDone")
+      : t("wf.details.errorPrefix", { message: snapshot.message ?? "" });
     parts.status.setText(label);
-    const locked = this.live?.inspectorState().busy || this.plugin.workflows.isRunning(path);
+    const locked = this.live?.detailsState().busy || this.plugin.workflows.isRunning(path);
     const editing = this.editing;
     if (editing) editing.editor.update(locked, editing.card.settings, Boolean(this.live));
     parts.connections?.setRunning(locked);
@@ -281,12 +284,12 @@ export class WorkflowInspectorView extends ItemView {
     parts.outcome.empty();
     if (!this.selected) return;
     const state = snapshot?.nodes.get(this.selected);
-    const run = section(parts.outcome, t("wf.insp.lastRun"));
+    const run = section(parts.outcome, t("wf.details.lastRun"));
     const trace = stateTrace(state);
     if (trace) renderTrace(run, trace, 0);
-    else run.createDiv({ cls: "ve-workflow-status", text: t("wf.insp.noTrace") });
+    else run.createDiv({ cls: "ve-workflow-status", text: t("wf.details.noTrace") });
     if (state?.status === "error") {
-      section(parts.outcome, t("common.error")).createDiv({ cls: "ve-workflow-inspector-error", text: state.message });
+      section(parts.outcome, t("common.error")).createDiv({ cls: "ve-details-error", text: state.message });
     }
   }
 }

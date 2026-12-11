@@ -11,7 +11,7 @@ export const DEFAULT_SETTINGS_SECTION: SettingsSectionId = "integrations";
 
 /** Filas declarativas por sección (ids de setting), para tests y auditoría. */
 export const SECTION_ROW_IDS: Record<SettingsSectionId, readonly string[]> = {
-  general: ["locale-mode", "inspector-open", "vaults"],
+  general: ["locale-mode", "details-open", "vaults"],
   security: ["safe-mode", "trusted", "image-domains"],
   integrations: [
     "composio",
@@ -49,7 +49,7 @@ export function isSettingsSectionId(value: unknown): value is SettingsSectionId 
 }
 
 export function normalizeSettingsSection(value: unknown): SettingsSectionId {
-  // Legado: Workspaces pasó a Avanzado y, con P234, el inspector vive en General.
+  // Legado: Workspaces pasó a Avanzado y, con P234, el panel Details vive en General.
   if (value === "workspaces") return "general";
   // Legado P234: Avanzado (URL base) se fundió en Integraciones → Composio → Conexión.
   if (value === "advanced") return "integrations";

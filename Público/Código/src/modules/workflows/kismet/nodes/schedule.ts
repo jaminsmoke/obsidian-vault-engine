@@ -2,7 +2,7 @@ import type { Weekday } from "./types";
 
 /** Días en el orden de `Date.getDay()` (0 = domingo). */
 export const weekdayList: readonly Weekday[] = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
-/** Orden de lectura (lunes primero) para inspector y documentación. */
+/** Orden de lectura (lunes primero) para panel Details y documentación. */
 export const weekdayDisplayOrder: readonly Weekday[] = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
 
 export const DEBOUNCE_DEFAULT_MS = 3_000;

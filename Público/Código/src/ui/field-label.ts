@@ -1,6 +1,6 @@
 import { t, type MessageKey } from "../core/i18n";
 
-/** Claves técnicas del inspector → etiqueta visible. El `title` conserva la clave. */
+/** Claves técnicas del panel Details → etiqueta visible. El `title` conserva la clave. */
 const FIELD_LABELS: Record<string, MessageKey> = {
   id: "wf.field.id",
   label: "wf.field.label",
@@ -32,7 +32,7 @@ const FIELD_LABELS: Record<string, MessageKey> = {
   days: "wf.field.days",
 };
 
-export function inspectorFieldLabel(title: string): { text: string; title?: string } {
+export function detailsFieldLabel(title: string): { text: string; title?: string } {
   const key = FIELD_LABELS[title];
   if (!key) return { text: title };
   const text = t(key);

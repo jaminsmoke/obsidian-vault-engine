@@ -8,17 +8,17 @@ import { formActions, formRow, type SaveNode } from "./form";
 const formats = ["auto", "text", "json", "list", "table"] as const;
 
 export function renderPrintForm(parent: HTMLElement, node: PrintNode, save: SaveNode) {
-  const form = parent.createDiv({ cls: "ve-workflow-inspector-form" });
+  const form = parent.createDiv({ cls: "ve-details-form" });
   const format = formRow(form, "format").row.createEl("select");
   for (const value of formats) {
     format.createEl("option", { value, text: t(`wf.summary.format.${value}`) }).selected = value === node.format;
   }
   const item = formRow(form, "item").row.createEl("input", {
-    type: "text", placeholder: t("wf.insp.itemPlaceholder"),
+    type: "text", placeholder: t("wf.details.itemPlaceholder"),
   });
   item.value = node.item ?? "";
   const link = formRow(form, "link").row.createEl("input", {
-    type: "text", placeholder: t("wf.insp.linkPlaceholder"),
+    type: "text", placeholder: t("wf.details.linkPlaceholder"),
   });
   link.value = node.link ?? "";
   const columns = formRow(form, "columns").row.createEl("textarea");
@@ -27,12 +27,12 @@ export function renderPrintForm(parent: HTMLElement, node: PrintNode, save: Save
   columns.spellcheck = false;
   const sort = formRow(form, "sort").row.createEl("textarea");
   sort.value = node.sort ? stringifyYaml(node.sort) : "";
-  sort.placeholder = t("wf.insp.sortPlaceholder");
+  sort.placeholder = t("wf.details.sortPlaceholder");
   sort.rows = 3;
   sort.spellcheck = false;
 
   const editor = formActions(form);
-  editor.addSave(t("wf.insp.save"), async () => {
+  editor.addSave(t("wf.details.save"), async () => {
     const rawColumns = columns.value.trim();
     const parsedColumns: unknown = rawColumns ? parseYaml(rawColumns) : [];
     if (!Array.isArray(parsedColumns)) throw new Error(t("wfe.columnsList", { id: node.id }));

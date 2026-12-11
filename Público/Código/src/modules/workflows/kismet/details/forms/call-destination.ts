@@ -22,8 +22,8 @@ export function renderCallDestination(
 ): void {
   if (!isCallNode(node)) return;
   const current = node.type;
-  const form = parent.createDiv({ cls: "ve-workflow-inspector-form" });
-  const select = formRow(form, t("wf.insp.callDestination")).row.createEl("select");
+  const form = parent.createDiv({ cls: "ve-details-form" });
+  const select = formRow(form, t("wf.details.callDestination")).row.createEl("select");
   for (const destination of callDestinationList) {
     select.createEl("option", {
       value: destination,
@@ -40,7 +40,7 @@ export function renderCallDestination(
     try {
       await save(
         destinationPatch(node, destination, choice),
-        t("wf.insp.destinationChanged", { destination: callDestinations[destination].label }),
+        t("wf.details.destinationChanged", { destination: callDestinations[destination].label }),
       );
     } catch (error) {
       fail(error);
@@ -91,12 +91,12 @@ export function renderCallDestination(
     if (destination === current) return;
     new ConfirmMessageModal(
       plugin.app,
-      t("wf.insp.changeDestination"),
-      t("wf.insp.destinationConfirmBody", {
+      t("wf.details.changeDestination"),
+      t("wf.details.destinationConfirmBody", {
         current: callDestinations[current].label,
         destination: callDestinations[destination].label,
       }),
-      t("wf.insp.changeDestination"),
+      t("wf.details.changeDestination"),
       () => { void pick(destination).catch(fail); },
       true,
     ).open();

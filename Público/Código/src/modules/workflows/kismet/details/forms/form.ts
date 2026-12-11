@@ -1,6 +1,6 @@
 import { t } from "../../../../../core/i18n";
 import { errorMessage } from "../../../../../core/runtime/errors";
-import { inspectorFieldLabel } from "../../../../../ui/field-label";
+import { detailsFieldLabel } from "../../../../../ui/field-label";
 
 export type SaveNode = (patch: Record<string, unknown>, notice?: string) => Promise<void>;
 let groupCount = 0;
@@ -8,9 +8,9 @@ let groupCount = 0;
 export type RenderedEditor = { setRunning: (running: boolean) => void };
 
 export function formRow(form: HTMLElement, title: string) {
-  const label = inspectorFieldLabel(title);
-  const row = form.createEl("label", { cls: "ve-workflow-inspector-row" });
-  const name = row.createSpan({ cls: "ve-workflow-inspector-label", text: label.text });
+  const label = detailsFieldLabel(title);
+  const row = form.createEl("label", { cls: "ve-details-row" });
+  const name = row.createSpan({ cls: "ve-details-label", text: label.text });
   if (label.title) name.title = label.title;
   return { row, name };
 }
@@ -29,9 +29,9 @@ export function formCheck(form: HTMLElement, title: string, checked: boolean) {
  * `role="group"` en vez de `<label>`, para no anidar etiquetas (P246).
  */
 export function formGroup(form: HTMLElement, title: string) {
-  const label = inspectorFieldLabel(title);
-  const row = form.createDiv({ cls: "ve-workflow-inspector-row", attr: { role: "group" } });
-  const name = row.createSpan({ cls: "ve-workflow-inspector-label", text: label.text });
+  const label = detailsFieldLabel(title);
+  const row = form.createDiv({ cls: "ve-details-row", attr: { role: "group" } });
+  const name = row.createSpan({ cls: "ve-details-label", text: label.text });
   if (label.title) name.title = label.title;
   const id = `ve-wf-group-${++groupCount}`;
   name.id = id;
@@ -40,15 +40,15 @@ export function formGroup(form: HTMLElement, title: string) {
 }
 
 export function formActions(form: HTMLElement, buildExtra?: (actions: HTMLElement, status: HTMLElement) => void) {
-  const actions = form.createDiv({ cls: "ve-workflow-inspector-actions" });
+  const actions = form.createDiv({ cls: "ve-details-actions" });
   const status = form.createDiv({ cls: "ve-workflow-status" });
   const buttons: HTMLButtonElement[] = [];
   let running = false;
   let saving = false;
   const update = () => {
     for (const button of buttons) button.disabled = running || saving;
-    if (!saving && running) status.setText(t("wf.insp.waitRun"));
-    else if (!saving && status.textContent === t("wf.insp.waitRun")) status.empty();
+    if (!saving && running) status.setText(t("wf.details.waitRun"));
+    else if (!saving && status.textContent === t("wf.details.waitRun")) status.empty();
   };
   buildExtra?.(actions, status);
   return {
@@ -59,7 +59,7 @@ export function formActions(form: HTMLElement, buildExtra?: (actions: HTMLElemen
       const run = async () => {
         saving = true;
         update();
-        status.setText(t("wf.insp.saving"));
+        status.setText(t("wf.details.saving"));
         try {
           await commit();
           status.empty();

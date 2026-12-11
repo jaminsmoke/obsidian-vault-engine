@@ -19,7 +19,7 @@ describe("settings sections (P126)", () => {
     for (const id of SETTINGS_SECTIONS) {
       expect(SECTION_ROW_IDS[id].length).toBeGreaterThan(0);
     }
-    expect(SECTION_ROW_IDS.general).toEqual(["locale-mode", "inspector-open", "vaults"]);
+    expect(SECTION_ROW_IDS.general).toEqual(["locale-mode", "details-open", "vaults"]);
     expect(SECTION_ROW_IDS.integrations).toContain("base-url");
     expect(SECTION_ROW_IDS.integrations).not.toContain("obsidian-core");
     expect(SECTION_ROW_IDS.integrations.slice(0, 5)).toEqual([

@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test";
-import { isWorkflowGraphPath, shouldShowInspector, type InspectorOpenState } from "./open-policy";
+import { isWorkflowGraphPath, shouldShowDetails, type DetailsOpenState } from "./open-policy";
 
 const LOGICA = "Público/Lógica";
 
-const state = (patch: Partial<InspectorOpenState> = {}): InspectorOpenState => ({
+const state = (patch: Partial<DetailsOpenState> = {}): DetailsOpenState => ({
   enabled: true,
   path: `${LOGICA}/GitHub/Repositories List/Flujo.workflow`,
   current: undefined,
@@ -29,28 +29,28 @@ describe("isWorkflowGraphPath", () => {
   });
 });
 
-describe("shouldShowInspector", () => {
+describe("shouldShowDetails", () => {
   test("enseña la pestaña al abrir un workflow", () => {
-    expect(shouldShowInspector(state())).toBe(true);
+    expect(shouldShowDetails(state())).toBe(true);
   });
 
   test("no hace nada con el ajuste apagado o sin archivo", () => {
-    expect(shouldShowInspector(state({ enabled: false }))).toBe(false);
-    expect(shouldShowInspector(state({ path: undefined }))).toBe(false);
+    expect(shouldShowDetails(state({ enabled: false }))).toBe(false);
+    expect(shouldShowDetails(state({ path: undefined }))).toBe(false);
   });
 
   test("no reabre un workflow que el usuario cerró", () => {
     const path = `${LOGICA}/GitHub/Repositories List/Flujo.workflow`;
-    expect(shouldShowInspector(state({ dismissed: new Set([path]) }))).toBe(false);
+    expect(shouldShowDetails(state({ dismissed: new Set([path]) }))).toBe(false);
   });
 
   test("no repite si ya muestra ese mismo workflow", () => {
     const path = `${LOGICA}/GitHub/Repositories List/Flujo.workflow`;
-    expect(shouldShowInspector(state({ open: true, current: path }))).toBe(false);
+    expect(shouldShowDetails(state({ open: true, current: path }))).toBe(false);
   });
 
   test("cambia de workflow con la pestaña abierta", () => {
-    expect(shouldShowInspector(state({
+    expect(shouldShowDetails(state({
       open: true,
       current: `${LOGICA}/Otro/Flujo.workflow`,
     }))).toBe(true);

@@ -10,7 +10,7 @@ export type Preview = { value: unknown; truncated: boolean };
 export type { NestedNode, NestedTrace, TraceOutput, WorkflowTrace } from "../run-types";
 import type { NestedTrace } from "../run-types";
 
-/** Nodos que muestra el inspector por cada flujo llamado. */
+/** Nodos que muestra el panel Details por cada flujo llamado. */
 export const maxNestedNodes = 40;
 
 /** Recorta los nodos visibles de una traza anidada y conserva el total para avisar. */
@@ -60,7 +60,7 @@ function cut(value: unknown, depth: number, state: { truncated: boolean }): unkn
 }
 
 /**
- * Vista previa de un dato para el inspector: recorta listas, profundidad y tamaño,
+ * Vista previa de un dato para el panel Details: recorta listas, profundidad y tamaño,
  * y sustituye por `••••` cualquier valor cuya clave huela a credencial.
  */
 export function preview(data: unknown): Preview {

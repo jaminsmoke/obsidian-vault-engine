@@ -237,7 +237,7 @@ export class WorkflowController {
         inputs: {},
         outputs: [],
         unnamedReturns: 0,
-        message: t("wf.insp.contractMissing"),
+        message: t("wf.details.contractMissing"),
       };
     }
     try {
@@ -415,7 +415,7 @@ export class WorkflowController {
   private async readGraph(path: string, view?: TextFileView): Promise<WorkflowGraph> {
     const file = this.plugin.app.vault.getFileByPath(path);
     if (!file || !isWorkflowSourceExtension(file.extension)) {
-      throw new Error(t("wf.insp.notFound"));
+      throw new Error(t("wf.details.notFound"));
     }
     const source = view?.file?.path === path ? view.getViewData() : await this.plugin.app.vault.read(file);
     return readWorkflowGraph(
@@ -535,7 +535,7 @@ export class WorkflowController {
       execution.graphs.set(target.path, graph);
     }
     execution.assertScope();
-    // Un flujo llamado no publica Base; su traza sí se guarda para el inspector.
+    // Un flujo llamado no publica Base; su traza sí se guarda para el panel Details.
     const states = new Map<string, WorkflowNodeState>();
     const describe = (error?: string): NestedTrace => {
       const nodes = [...states].flatMap(([id, state]) => {

@@ -1,13 +1,13 @@
 import { t } from "../../../../core/i18n";
 import { errorMessage } from "../../../../core/runtime/errors";
 import { controls } from "../editor/scene/controls";
-import type { WorkflowInspectorSession } from "../editor/surface";
+import type { WorkflowDetailsSession } from "../editor/surface";
 import type { Pin } from "../editor/scene/scene";
 
-type GraphState = ReturnType<WorkflowInspectorSession["inspectorState"]>;
+type GraphState = ReturnType<WorkflowDetailsSession["detailsState"]>;
 
 export function renderGraphControls(
-  root: HTMLElement, session: WorkflowInspectorSession, state: GraphState, node?: string,
+  root: HTMLElement, session: WorkflowDetailsSession, state: GraphState, node?: string,
 ) {
   const { draft, pins, selection, wires } = state;
   const ui = controls(root.ownerDocument);

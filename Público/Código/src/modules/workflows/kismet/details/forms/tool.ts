@@ -13,7 +13,7 @@ export function renderToolForm(
   save: SaveNode,
   plugin: WorkflowHost,
 ) {
-  const form = parent.createDiv({ cls: "ve-workflow-inspector-form" });
+  const form = parent.createDiv({ cls: "ve-details-form" });
 
   const tools = new Map<string, string>();
   for (const tool of workflowSelectableTools(plugin.tools, plugin.settings.allowWriteActions)) {
@@ -21,27 +21,27 @@ export function renderToolForm(
     tools.set(tool.slug, isWorkflowWriteTool(tool) ? `${base} · ${t("wf.toolWrites")}` : base);
   }
   if (!tools.has(node.tool)) tools.set(node.tool, node.tool);
-  const tool = formRow(form, t("wf.insp.tool")).row.createEl("select");
+  const tool = formRow(form, t("wf.details.tool")).row.createEl("select");
   for (const [slug, label] of [...tools].sort((a, b) => a[1].localeCompare(b[1]))) {
     tool.createEl("option", { value: slug, text: label }).selected = slug === node.tool;
   }
   if (plugin.tools.length === 0) {
-    form.createEl("p", { text: t("wf.insp.toolsHint"), cls: "ve-hint" });
+    form.createEl("p", { text: t("wf.details.toolsHint"), cls: "ve-hint" });
   }
 
-  const account = formRow(form, t("wf.insp.account")).row.createEl("input", { type: "text" });
+  const account = formRow(form, t("wf.details.account")).row.createEl("input", { type: "text" });
   account.value = node.account ?? "";
 
-  const args = formRow(form, t("wf.insp.args")).row.createEl("textarea");
+  const args = formRow(form, t("wf.details.args")).row.createEl("textarea");
   args.value = stringifyYaml(node.args ?? {});
   args.rows = 6;
   args.spellcheck = false;
 
-  const paginate = formCheck(form, t("wf.insp.paginate"), Boolean(node.paginate));
-  const fields = form.createDiv({ cls: "ve-workflow-inspector-form" });
+  const paginate = formCheck(form, t("wf.details.paginate"), Boolean(node.paginate));
+  const fields = form.createDiv({ cls: "ve-details-form" });
   fields.hidden = !paginate.input.checked;
   const path = formRow(fields, "path").row.createEl("input", {
-    type: "text", placeholder: t("wf.insp.paginatePath"),
+    type: "text", placeholder: t("wf.details.paginatePath"),
   });
   path.value = node.paginate?.path ?? "";
   const pageSize = formRow(fields, "pageSize").row.createEl("input", {
@@ -55,7 +55,7 @@ export function renderToolForm(
   paginate.input.onchange = () => { fields.hidden = !paginate.input.checked; };
 
   const editor = formActions(form);
-  editor.addSave(t("wf.insp.save"), async () => {
+  editor.addSave(t("wf.details.save"), async () => {
     const raw = args.value.trim();
     const parsed: unknown = raw ? parseYaml(raw) : {};
     if (!isRecord(parsed)) throw new Error(t("wfe.argsObject", { id: node.id }));

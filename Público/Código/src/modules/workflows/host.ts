@@ -24,10 +24,10 @@ export interface WorkflowHost extends Pick<Plugin, "app" | "addCommand" | "regis
   refreshTools(force?: boolean): Promise<ComposioTool[]>;
   triggerEvent: WorkflowController["triggerEvent"];
   workflowEditor(path: string): WorkflowFileView | undefined;
-  inspectWorkflow(path?: string, nodeId?: string): Promise<void>;
-  refreshWorkflowInspector(path: string, nodeId?: string | null): Promise<void>;
+  showWorkflowDetails(path?: string, nodeId?: string): Promise<void>;
+  refreshWorkflowDetails(path: string, nodeId?: string | null): Promise<void>;
   followWorkflowSelection(selection: NodeSelection): Promise<void>;
-  inspectorSelection(path: string): string | undefined;
+  detailsSelection(path: string): string | undefined;
   selectWorkflowNode(path: string, nodeId: string): boolean;
-  workflowInspectorClosed(path?: string): void;
+  workflowDetailsClosed(path?: string): void;
 }

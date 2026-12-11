@@ -22,7 +22,7 @@ export function createNodeEditor(
   let bindings: Bindings | undefined;
   const form = panel.createDiv();
   const editor = renderNodeForm(form, node, { ...context, save: async (patch, notice) => {
-    if (yamlDirty()) throw new Error(t("wf.insp.resolveDraft"));
+    if (yamlDirty()) throw new Error(t("wf.details.resolveDraft"));
     if (bindings) await bindings.save(patch, notice);
   } });
   const initialForm = formValues(form);
@@ -45,18 +45,18 @@ export function createNodeEditor(
     };
   });
   yamlActions.addSave(t("wf.editor.apply"), async () => {
-    if (formDirty()) throw new Error(t("wf.insp.resolveDraft"));
+    if (formDirty()) throw new Error(t("wf.details.resolveDraft"));
     if (yamlDirty() && bindings) await bindings.save(yaml.value);
   });
 
-  const draft = panel.createDiv({ cls: "ve-workflow-inspector-actions" });
+  const draft = panel.createDiv({ cls: "ve-details-actions" });
   const message = draft.createSpan({ cls: "ve-workflow-status" });
-  const discard = draft.createEl("button", { text: t("wf.insp.discardDraft"), attr: { type: "button" } });
+  const discard = draft.createEl("button", { text: t("wf.details.discardDraft"), attr: { type: "button" } });
   discard.onclick = () => bindings?.discard();
   let stale = false;
   function updateDraft() {
     draft.hidden = !dirty() && !stale;
-    message.textContent = t(stale ? "wf.insp.staleDraft" : "wf.insp.pendingDraft");
+    message.textContent = t(stale ? "wf.details.staleDraft" : "wf.details.pendingDraft");
   }
   panel.addEventListener("input", updateDraft);
   panel.addEventListener("change", updateDraft);

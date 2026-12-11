@@ -13,7 +13,7 @@ el editor de grafos del plugin. El documento guarda tarjetas y flechas en
 JSON, y cada tarjeta lleva su configuración en un bloque ` ```ve-workflow `
 (los bloques antiguos ` ```composio-workflow ` se siguen leyendo). Un `.canvas`
 antiguo se sigue leyendo y ejecutando, pero se abre en el Canvas de Obsidian,
-sin inspector ni comandos de workflow: para editarlo como workflow, pásalo a
+sin panel Details ni comandos de workflow: para editarlo como workflow, pásalo a
 `.workflow`.
 
 > **Empieza simple.** Si es tu primera vez, crea un `.workflow` con el comando
@@ -50,7 +50,7 @@ Para añadir un nodo hay dos caminos:
   con los workflows que declaran identificador bajo Lógica.
 
 
-Haz clic derecho en un nodo y elige **Editar nodo** para abrir el inspector
+Haz clic derecho en un nodo y elige **Editar nodo** para abrir el panel **Details** (Detalles)
 en la pestaña derecha: ahí editas los ajustes con un formulario, o abres la
 **Configuración YAML** si prefieres el texto. El editor valida los enlaces,
 guarda los cambios en el archivo y ofrece deshacer, rehacer y encuadrar.
@@ -69,7 +69,7 @@ Cada familia tiene un color fijo en la cabecera del nodo y en las tarjetas:
 Evento rojo, Llamada cian, Control ámbar, Variable rosa y Salida verde. Dentro
 de una familia, cada tipo y cada subtipo de evento lleva su propio icono.
 
-En el inspector, el selector **Destino de la llamada** cambia entre los
+En el panel Details, el selector **Destino de la llamada** cambia entre los
 cuatro tipos de la familia Llamada. El cambio reescribe la tarjeta, borra
 los campos del destino anterior y conserva `id`, etiqueta y posición. Las
 tarjetas muestran Entrada y Salida según su función, un resumen de su
@@ -105,7 +105,7 @@ un argumento toma el ID del elemento actual.
 El nodo `event` decide el arranque. Los siete subtipos:
 
 - **Manual:** pulsas Ejecutar workflow. Si el archivo aún usa `type: start`,
-  el plugin lo trata como manual y el inspector ofrece **Migrar a evento**.
+  el plugin lo trata como manual y el panel Details ofrece **Migrar a evento**.
 - **Al abrir la página (`page-open`):** se ejecuta **una vez por apertura**
   de la work page que lo referencia (dos pestañas son dos aperturas). Con
   modo seguro activo, la página y los workflows que ejecuta deben estar en
@@ -198,7 +198,7 @@ days: [mon, tue, wed, thu, fri]
 `file-modify`, `interval` y `schedule` se lanzan sin que pulses nada, así
 que nunca escriben (ni crean notas con Templater, ni herramientas de
 escritura) y respetan el modo seguro. Solo entran en el registro si el
-evento tiene `workflow`: el inspector avisa si falta y, al añadir un evento
+evento tiene `workflow`: el panel Details avisa si falta y, al añadir un evento
 a un workflow que ya tiene uno, lo copia. Los relojes se revisan cada 20 s
 y se paran al cerrar Obsidian; lo que tocaba con Obsidian cerrado no se
 recupera.
@@ -220,7 +220,7 @@ plugin comprueba nombres, tipos, rangos y opciones, y si algo falla te dice
 qué parámetro es. Sin parámetros declarados, el workflow se ejecuta igual
 que siempre.
 
-En el inspector del evento, **Parámetros** es una tabla editable: nombre,
+En el panel Details del evento, **Parámetros** es una tabla editable: nombre,
 tipo, valor por defecto y una columna extra (opciones separadas por comas
 en texto, `min..max` en número). Al guardar, el plugin valida la tabla igual
 que el YAML.
@@ -229,7 +229,7 @@ que el YAML.
 
 El nodo `if` admite `eq`, `neq`, `gt`, `gte`, `lt`, `lte`, `exists` y
 `older-than-days` (esta última compara una fecha con un número de días).
-En el inspector puedes editar ruta, operador y valor; el valor se convierte
+En el panel Details puedes editar ruta, operador y valor; el valor se convierte
 al tipo que toca (sí/no, números o texto) y acepta referencias
 `{{input.nombre}}`.
 
@@ -254,16 +254,16 @@ con identificador declarado bajo `Público/Lógica/` o `Privado/Lógica/`.
 - `return` registra el dato con `name` para otros workflows y paneles. Con
   `base`, asigna los campos de la lista a las columnas de la Base.
 
-## Inspector y traza
+## Panel Details y traza
 
-Al abrir un workflow, su **inspector** aparece en una pestaña del sidebar
+Al abrir un workflow, su panel **Details** (Detalles) aparece en una pestaña del sidebar
 derecho, sin abrir ventana nueva ni quitarte el foco. El panel sigue tu selección en los dos sentidos: al elegir un nodo en
 el lienzo cambia a ese nodo, y al pulsarlo en la lista se marca la tarjeta.
 Sin nodo elegido muestra la lista y el estado del workflow. Al pasar a una
-nota, la pestaña se pospone o se cierra; el ajuste **Abrir el inspector con
-el workflow** (Ajustes → Integraciones → Obsidian) lo desactiva, y si cierras la pestaña no
+nota, la pestaña se pospone o se cierra; el ajuste **Mostrar los detalles con
+el workflow** (Ajustes → General) lo desactiva, y si cierras la pestaña no
 vuelve sola para ese workflow hasta que abras otro. También se abre con el
-comando **Inspeccionar workflow activo**.
+comando **Mostrar detalles del workflow**.
 
 Ahí ves los ajustes del nodo, su última ejecución —entrada, salidas por
 puerto y tiempo— y el error si lo hubo. En un nodo `call` verás además lo
@@ -272,7 +272,7 @@ descarta al cerrar Obsidian o al cambiar de cuenta, y los valores sensibles
 (token, contraseña, clave…) se muestran ocultos.
 
 En un `.workflow` abierto, Deshacer y Rehacer incluyen las ediciones del
-inspector. Si dejas una configuración sin guardar y cambias de nodo o de
+panel Details. Si dejas una configuración sin guardar y cambias de nodo o de
 workflow, el borrador queda vinculado a ese nodo durante la sesión.
 
 ## Dataview y Templater en workflows
@@ -295,7 +295,7 @@ Puedes usar `{{input.nombre}}` dentro del texto de la consulta, y el campo
 opcional `origin` fija la nota de referencia para rutas relativas (una
 ruta, un wikilink o un parámetro); sin `origin` se usa la nota que lanza el
 panel, o el propio `.workflow`. No se admite `{{item.*}}` dentro de la
-consulta, porque una query devuelve varias filas. El inspector deja editar
+consulta, porque una query devuelve varias filas. El panel Details deja editar
 `query`, `limit` y `origin`, y el botón **Probar consulta** muestra una
 vista previa con los valores por defecto del evento sin lanzar el workflow.
 

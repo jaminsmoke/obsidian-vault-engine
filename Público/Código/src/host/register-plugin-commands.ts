@@ -8,7 +8,7 @@ import { isWorkflowSourceExtension, promptCustomEvent } from "../modules/workflo
 import { ConnectModal } from "../ui/modals";
 import type VaultEnginePlugin from "../main";
 
-/** Comandos del host (frames, tools, settings, inspector). */
+/** Comandos del host (frames, tools, settings, panel Details). */
 export function registerPluginCommands(plugin: VaultEnginePlugin): void {
   plugin.addCommand({
     id: "open-view",
@@ -99,11 +99,11 @@ export function registerPluginCommands(plugin: VaultEnginePlugin): void {
 
   plugin.addCommand({
     id: "inspect-workflow",
-    name: t("cmd.inspectWorkflow"),
+    name: t("cmd.showWorkflowDetails"),
     checkCallback: (checking) => {
       const file = plugin.app.workspace.getActiveFile();
       if (!file || !isWorkflowSourceExtension(file.extension)) return false;
-      if (!checking) void plugin.inspectWorkflow(file.path);
+      if (!checking) void plugin.showWorkflowDetails(file.path);
       return true;
     },
   });

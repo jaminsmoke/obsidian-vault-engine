@@ -99,7 +99,7 @@ export function rewriteCardInJson(
     : undefined;
   if (!card) throw new Error(t("wfe.nodeNotFound", { id: nodeId }));
   if (expected !== undefined && fence.exec(card.text)?.[2] !== expected) {
-    throw new Error(t("wf.insp.staleDraft"));
+    throw new Error(t("wf.details.staleDraft"));
   }
   const text = patchCardText(card.text, nodeId, patch, yaml);
   const from = JSON.stringify(card.text);

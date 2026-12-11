@@ -40,7 +40,7 @@ export class WorkflowFileView extends TextFileView {
     this.opened = false;
     this.lifecycle?.abort();
     this.surface = undefined;
-    if (this.file) void this.plugin.refreshWorkflowInspector(this.file.path);
+    if (this.file) void this.plugin.refreshWorkflowDetails(this.file.path);
   }
 
   setViewData(source: string, clear: boolean) {
@@ -64,7 +64,7 @@ export class WorkflowFileView extends TextFileView {
   }
 
   selectNode(node: string) { return this.surface?.selectNode(node) ?? false; }
-  inspectorSession() { return this.surface; }
+  detailsSession() { return this.surface; }
 
   private async mount() {
     const file = this.file;
@@ -88,7 +88,7 @@ export class WorkflowFileView extends TextFileView {
           if (!scope.signal.aborted) void this.plugin.followWorkflowSelection({ path: file.path, nodeId });
         },
         edit: (nodeId) => {
-          if (!scope.signal.aborted) void this.plugin.inspectWorkflow(file.path, nodeId);
+          if (!scope.signal.aborted) void this.plugin.showWorkflowDetails(file.path, nodeId);
         },
         run: async (
           event: string,
@@ -115,9 +115,9 @@ export class WorkflowFileView extends TextFileView {
       }, scope.signal);
       if (!scope.signal.aborted) {
         this.surface = surface;
-        const selected = this.plugin.inspectorSelection(file.path);
+        const selected = this.plugin.detailsSelection(file.path);
         if (selected) surface.selectNode(selected);
-        else void this.plugin.refreshWorkflowInspector(file.path);
+        else void this.plugin.refreshWorkflowDetails(file.path);
       }
     } catch (error) {
       if (scope.signal.aborted) return;

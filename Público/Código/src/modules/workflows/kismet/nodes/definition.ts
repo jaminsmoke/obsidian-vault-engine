@@ -15,8 +15,8 @@ export type NodeCreation = {
 /**
  * Contrato declarativo de un tipo de nodo (P242). Cada familia en
  * `families/<familia>` declara sus tipos; `library.ts` los reúne en el
- * registro central. El parseo, el formulario del inspector y el ejecutor
- * siguen en `parse.ts`, `inspector/forms` y `engine/run.ts`, indexados
+ * registro central. El parseo, el formulario del panel Details y el ejecutor
+ * siguen en `parse.ts`, `details/forms` y `engine/run.ts`, indexados
  * por el mismo `NodeKind` (switch exhaustivo).
  */
 export type NodeDefinition = {
@@ -24,7 +24,7 @@ export type NodeDefinition = {
   family: NodeFamily;
   title: string;
   help: string;
-  /** Icono Lucide (paleta, inspector, tarjetas). */
+  /** Icono Lucide (paleta, panel Details, tarjetas). */
   icon: string;
   /** Clave del icono de línea dibujado en la cabecera del editor. */
   glyph: string;
@@ -41,7 +41,7 @@ export type EventSubtypeDefinition = {
   kind: EventKind;
   title: string;
   help: string;
-  /** Icono Lucide (paleta e inspector). */
+  /** Icono Lucide (paleta e panel Details). */
   icon: string;
   /** Clave del icono de línea de la cabecera. */
   glyph: string;

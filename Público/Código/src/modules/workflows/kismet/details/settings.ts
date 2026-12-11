@@ -2,31 +2,31 @@ import { prettyJson } from "../../../../core/data/json";
 import { t } from "../../../../core/i18n";
 import { nodeLibrary } from "../nodes/library";
 import type { WorkflowNode } from "../nodes/types";
-import { inspectorFieldLabel } from "../../../../ui/field-label";
+import { detailsFieldLabel } from "../../../../ui/field-label";
 
 export function section(parent: HTMLElement, title: string): HTMLElement {
-  const box = parent.createDiv({ cls: "ve-workflow-inspector-section" });
+  const box = parent.createDiv({ cls: "ve-details-section" });
   box.createEl("h5", { text: title });
   return box;
 }
 
 export function renderSettings(parent: HTMLElement, node: WorkflowNode): HTMLElement {
-  const box = section(parent, t("wf.insp.settings"));
+  const box = section(parent, t("wf.details.settings"));
   const rows: [string, string][] = [
-    [t("wf.insp.type"), `${nodeLibrary[node.type].title} (${node.type})`],
+    [t("wf.details.type"), `${nodeLibrary[node.type].title} (${node.type})`],
     ["id", node.id],
   ];
   if (node.label) rows.push(["label", node.label]);
   switch (node.type) {
     case "tool":
-      rows.push([t("wf.insp.tool"), node.tool]);
-      if (node.account) rows.push([t("wf.insp.account"), node.account]);
+      rows.push([t("wf.details.tool"), node.tool]);
+      if (node.account) rows.push([t("wf.details.account"), node.account]);
       rows.push(["args", prettyJson(node.args)]);
       if (node.paginate) rows.push(["paginate", prettyJson(node.paginate)]);
       break;
     case "call":
-      rows.push([t("wf.insp.workflow"), node.workflow]);
-      if (node.output) rows.push([t("wf.insp.output"), node.output]);
+      rows.push([t("wf.details.workflow"), node.workflow]);
+      if (node.output) rows.push([t("wf.details.output"), node.output]);
       rows.push(["with", prettyJson(node.with ?? {})]);
       break;
     case "if":
@@ -60,9 +60,9 @@ export function renderSettings(parent: HTMLElement, node: WorkflowNode): HTMLEle
       if (node.legacyStart) rows.push(["format", t("wf.event.legacy")]);
       break;
   }
-  const table = box.createEl("table", { cls: "ve-workflow-inspector-table" });
+  const table = box.createEl("table", { cls: "ve-details-table" });
   for (const [key, text] of rows) {
-    const label = inspectorFieldLabel(key);
+    const label = detailsFieldLabel(key);
     const row = table.createEl("tr");
     const head = row.createEl("th", { text: label.text, attr: { scope: "row" } });
     if (label.title) head.title = label.title;

@@ -4,19 +4,19 @@ import type { TemplaterNode } from "../../nodes/types";
 import { formActions, formCheck, formRow, type SaveNode } from "./form";
 
 export function renderTemplaterForm(parent: HTMLElement, node: TemplaterNode, save: SaveNode) {
-  const form = parent.createDiv({ cls: "ve-workflow-inspector-form" });
+  const form = parent.createDiv({ cls: "ve-details-form" });
   const template = formRow(form, "template").row.createEl("input", {
-    type: "text", placeholder: t("wf.insp.templatePlaceholder"),
+    type: "text", placeholder: t("wf.details.templatePlaceholder"),
   });
   template.value = node.template;
   const folder = formRow(form, "folder").row.createEl("input", { type: "text" });
   folder.value = node.folder ?? "";
   const name = formRow(form, "name").row.createEl("input", { type: "text" });
   name.value = node.name ?? "";
-  const open = formCheck(form, t("wf.insp.openAfterCreate"), Boolean(node.open));
+  const open = formCheck(form, t("wf.details.openAfterCreate"), Boolean(node.open));
 
   const editor = formActions(form);
-  editor.addSave(t("wf.insp.save"), async () => {
+  editor.addSave(t("wf.details.save"), async () => {
     const patch = {
       type: "templater",
       template: template.value.trim(),

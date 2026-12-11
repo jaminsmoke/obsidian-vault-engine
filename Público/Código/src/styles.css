@@ -4,3 +4,4 @@
 @import "./modules/vault-system/host/explorer/vault-explorer.css";
 @import "./modules/workflows/panels/styles.css";
 @import "./modules/workflows/kismet/editor/styles.css";
+@import "./modules/workflows/kismet/details/details.css";

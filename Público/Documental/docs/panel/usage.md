@@ -173,7 +173,7 @@ Ajustes → Vault Engine Tools se organiza por páginas:
     - **Herramientas**: panel de conexiones y catálogo de apps.
   - **Plugins de Obsidian**: instalación asistida, plugins recomendados y
     revisión de integraciones.
-  - **Obsidian**: inspector al abrir un workflow y enlace a los ajustes de
+  - **Obsidian**: panel Details al abrir un workflow y enlace a los ajustes de
     Obsidian.
 - **Seguridad**: modo seguro, carpetas de confianza y hosts de imagen.
 - **Avanzado**: URL base de la API.

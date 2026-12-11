@@ -116,8 +116,8 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
   function editingLocked() { return busy || actions.plugin.workflows.isRunning(actions.path); }
 
   function ensureEditable() {
-    if (signal.aborted) throw new Error(t("wf.insp.notFound"));
-    if (editingLocked()) throw new Error(t("wf.insp.waitRun"));
+    if (signal.aborted) throw new Error(t("wf.details.notFound"));
+    if (editingLocked()) throw new Error(t("wf.details.waitRun"));
   }
 
   function refresh() {
@@ -383,8 +383,8 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
         signal.throwIfAborted();
         apply(snapshot);
         status.textContent = snapshot.status === "done"
-          ? t("wf.insp.lastDone")
-          : t("wf.insp.errorPrefix", { message: snapshot.message ?? "" });
+          ? t("wf.details.lastDone")
+          : t("wf.details.errorPrefix", { message: snapshot.message ?? "" });
       } catch (error) {
         if (!signal.aborted) status.textContent = errorMessage(error);
       } finally {
@@ -416,10 +416,10 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
       select({ node: id }, true);
       return true;
     },
-    inspectorState: () => ({ draft: log.value, selection: picked, pins: scene.pins(), wires: scene.wires(), busy: editingLocked() }),
+    detailsState: () => ({ draft: log.value, selection: picked, pins: scene.pins(), wires: scene.wires(), busy: editingLocked() }),
     editNode(id: string, expected: string, change: string | Record<string, unknown>) {
       ensureEditable();
-      if (log.value.cards.get(id)?.settings !== expected) throw new Error(t("wf.insp.staleDraft"));
+      if (log.value.cards.get(id)?.settings !== expected) throw new Error(t("wf.details.staleDraft"));
       const document = typeof change === "string"
         ? editNode(log.value, id, change, parse)
         : patchNode(log.value, id, change, parse, stringify);
@@ -435,4 +435,4 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
 }
 
 export type WorkflowSurface = Awaited<ReturnType<typeof mountWorkflowSurface>>;
-export type WorkflowInspectorSession = Pick<WorkflowSurface, "inspectorState" | "editNode" | "connect" | "disconnect" | "remove">;
+export type WorkflowDetailsSession = Pick<WorkflowSurface, "detailsState" | "editNode" | "connect" | "disconnect" | "remove">;

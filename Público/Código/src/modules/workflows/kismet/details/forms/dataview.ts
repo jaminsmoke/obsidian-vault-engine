@@ -13,15 +13,15 @@ import { formActions, formRow, type SaveNode } from "./form";
 type Context = { plugin: WorkflowHost; start?: EventNode; path: string; save: SaveNode };
 
 export function renderDataviewForm(parent: HTMLElement, node: Extract<WorkflowNode, { type: "dataview" }>, context: Context) {
-  const form = parent.createDiv({ cls: "ve-workflow-inspector-form" });
-  const query = formRow(form, t("wf.insp.query")).row.createEl("textarea", { cls: "ve-workflow-query" });
+  const form = parent.createDiv({ cls: "ve-details-form" });
+  const query = formRow(form, t("wf.details.query")).row.createEl("textarea", { cls: "ve-workflow-query" });
   query.value = node.query;
-  query.placeholder = t("wf.insp.queryPlaceholder");
+  query.placeholder = t("wf.details.queryPlaceholder");
   query.rows = 6;
   query.wrap = "soft";
-  const limit = formRow(form, t("wf.insp.limit")).row.createEl("input", { type: "number", attr: { min: "1", max: "2000" } });
+  const limit = formRow(form, t("wf.details.limit")).row.createEl("input", { type: "number", attr: { min: "1", max: "2000" } });
   limit.value = String(node.limit ?? DEFAULT_DATAVIEW_LIMIT);
-  const origin = formRow(form, t("wf.insp.origin")).row.createEl("input", { type: "text", placeholder: t("wf.insp.originPlaceholder") });
+  const origin = formRow(form, t("wf.details.origin")).row.createEl("input", { type: "text", placeholder: t("wf.details.originPlaceholder") });
   origin.value = node.origin ?? "";
   const read = () => parseDataviewSettings({
     query: query.value.trim(), limit: Number(limit.value), origin: origin.value.trim() || undefined,
@@ -29,10 +29,10 @@ export function renderDataviewForm(parent: HTMLElement, node: Extract<WorkflowNo
 
   const preview = form.createDiv({ cls: "ve-workflow-dataview-preview" });
   const editor = formActions(form, (actions, status) => {
-    const test = actions.createEl("button", { text: t("wf.insp.testQuery") });
+    const test = actions.createEl("button", { text: t("wf.details.testQuery") });
     const run = async () => {
       test.disabled = true;
-      status.setText(t("wf.insp.testing"));
+      status.setText(t("wf.details.testing"));
       preview.empty();
       try {
         const settings = read();
@@ -44,7 +44,7 @@ export function renderDataviewForm(parent: HTMLElement, node: Extract<WorkflowNo
           });
         const output = new WorkflowOutput();
         output.renderValue(preview, rows);
-        status.setText(t("wf.insp.testOk", { count: rows.length }));
+        status.setText(t("wf.details.testOk", { count: rows.length }));
       } catch (error) {
         status.setText(errorMessage(error));
       } finally {
@@ -53,7 +53,7 @@ export function renderDataviewForm(parent: HTMLElement, node: Extract<WorkflowNo
     };
     test.onclick = () => { void run(); };
   });
-  editor.addSave(t("wf.insp.save"), async () => {
+  editor.addSave(t("wf.details.save"), async () => {
     const settings = read();
     await context.save({ query: settings.query, limit: settings.limit, origin: settings.origin });
   });

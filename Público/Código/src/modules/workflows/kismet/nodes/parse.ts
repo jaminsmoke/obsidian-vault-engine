@@ -27,7 +27,7 @@ export const ifOperatorLabels: Record<IfOperator, string> = {
 
 export type IfSettings = { path?: string; op: IfOperator; value?: unknown };
 
-/** Ajustes del nodo dataview, compartidos por el Canvas y el inspector. */
+/** Ajustes del nodo dataview, compartidos por el Canvas y el panel Details. */
 export type DataviewSettings = { query: string; limit: number; origin?: string };
 
 export function parseDataviewSettings(data: unknown, id: string): DataviewSettings {
@@ -41,7 +41,7 @@ export function parseDataviewSettings(data: unknown, id: string): DataviewSettin
   };
 }
 
-/** Ajustes de un nodo if, compartidos por el Canvas y el inspector. */
+/** Ajustes de un nodo if, compartidos por el Canvas y el panel Details. */
 export function parseIfSettings(data: unknown, where: string): IfSettings {
   if (!isRecord(data)) throw new Error(t("wfe.expectedObject", { where }));
   const op = option(data.op, ifOperators);
@@ -55,7 +55,7 @@ export function parseIfSettings(data: unknown, where: string): IfSettings {
   return { path: string(data.path), op, value: data.value };
 }
 
-/** Convierte lo escrito en el inspector al valor que entiende el motor. */
+/** Convierte lo escrito en el panel Details al valor que entiende el motor. */
 export function ifValueFromText(op: IfOperator, text: string): unknown {
   if (op === "exists") return undefined;
   const trimmed = text.trim();

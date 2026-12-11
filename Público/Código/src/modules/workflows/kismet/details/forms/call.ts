@@ -12,15 +12,15 @@ import type { WorkflowHost } from "../../../host";
 import { formActions, formRow, type SaveNode } from "./form";
 
 function renderContractPanel(parent: HTMLElement, contract: CallContract): void {
-  const box = parent.createDiv({ cls: "ve-workflow-inspector-contract" });
-  box.createDiv({ cls: "ve-workflow-inspector-contract-title", text: t("wf.insp.contract") });
+  const box = parent.createDiv({ cls: "ve-details-contract" });
+  box.createDiv({ cls: "ve-details-contract-title", text: t("wf.details.contract") });
 
   if (contract.status !== "ok") {
     box.createDiv({
       cls: "ve-workflow-detail",
-      text: contract.message ?? t("wf.insp.contractMissing"),
+      text: contract.message ?? t("wf.details.contractMissing"),
     });
-    box.createDiv({ cls: "ve-workflow-detail", text: t("wf.insp.contractKeepRef") });
+    box.createDiv({ cls: "ve-workflow-detail", text: t("wf.details.contractKeepRef") });
     return;
   }
 
@@ -31,11 +31,11 @@ function renderContractPanel(parent: HTMLElement, contract: CallContract): void 
     });
   }
 
-  const inputsTitle = box.createDiv({ text: t("wf.insp.contractInputs") });
-  inputsTitle.addClass("ve-workflow-inspector-contract-section");
+  const inputsTitle = box.createDiv({ text: t("wf.details.contractInputs") });
+  inputsTitle.addClass("ve-details-contract-section");
   const inputNames = Object.keys(contract.inputs);
   if (!inputNames.length) {
-    box.createDiv({ cls: "ve-workflow-detail", text: t("wf.insp.contractNoInputs") });
+    box.createDiv({ cls: "ve-workflow-detail", text: t("wf.details.contractNoInputs") });
   } else {
     for (const name of inputNames) {
       const spec = contract.inputs[name];
@@ -46,10 +46,10 @@ function renderContractPanel(parent: HTMLElement, contract: CallContract): void 
     }
   }
 
-  const outputsTitle = box.createDiv({ text: t("wf.insp.contractOutputs") });
-  outputsTitle.addClass("ve-workflow-inspector-contract-section");
+  const outputsTitle = box.createDiv({ text: t("wf.details.contractOutputs") });
+  outputsTitle.addClass("ve-details-contract-section");
   if (!contract.outputs.length) {
-    box.createDiv({ cls: "ve-workflow-detail", text: t("wf.insp.contractNoOutputs") });
+    box.createDiv({ cls: "ve-workflow-detail", text: t("wf.details.contractNoOutputs") });
   } else {
     box.createDiv({
       cls: "ve-workflow-detail",
@@ -59,12 +59,12 @@ function renderContractPanel(parent: HTMLElement, contract: CallContract): void 
   if (contract.unnamedReturns > 0) {
     box.createDiv({
       cls: "ve-workflow-detail",
-      text: t("wf.insp.contractUnnamed", { count: String(contract.unnamedReturns) }),
+      text: t("wf.details.contractUnnamed", { count: String(contract.unnamedReturns) }),
     });
   }
   box.createDiv({
     cls: "ve-workflow-detail",
-    text: t("wf.insp.contractEmptyOutput"),
+    text: t("wf.details.contractEmptyOutput"),
   });
 }
 
@@ -74,15 +74,15 @@ export function renderCallForm(
   save: SaveNode,
   plugin: WorkflowHost,
 ) {
-  const form = parent.createDiv({ cls: "ve-workflow-inspector-form" });
+  const form = parent.createDiv({ cls: "ve-details-form" });
   const contractHost = form.createDiv();
 
-  const workflow = formRow(form, t("wf.insp.workflow")).row.createEl("input", {
-    type: "text", placeholder: t("wf.insp.workflowIdPlaceholder"),
+  const workflow = formRow(form, t("wf.details.workflow")).row.createEl("input", {
+    type: "text", placeholder: t("wf.details.workflowIdPlaceholder"),
   });
   workflow.value = node.workflow;
-  const output = formRow(form, t("wf.insp.output")).row.createEl("input", {
-    type: "text", placeholder: t("wf.insp.outputPlaceholder"),
+  const output = formRow(form, t("wf.details.output")).row.createEl("input", {
+    type: "text", placeholder: t("wf.details.outputPlaceholder"),
   });
   output.value = node.output ?? "";
   const withValues = formRow(form, "with").row.createEl("textarea");
@@ -107,7 +107,7 @@ export function renderCallForm(
   workflow.addEventListener("change", () => { void refreshContract(); });
 
   const editor = formActions(form);
-  editor.addSave(t("wf.insp.save"), async () => {
+  editor.addSave(t("wf.details.save"), async () => {
     const raw = withValues.value.trim();
     const parsed: unknown = raw ? parseYaml(raw) : undefined;
     if (parsed !== undefined && !isRecord(parsed)) throw new Error(t("wfe.withObject", { id: node.id }));
@@ -116,14 +116,14 @@ export function renderCallForm(
     contract = await plugin.workflows.resolveCallContract(workflow.value.trim());
     const issues = validateCallContract(contract, withKeys, outputValue);
     if (issues.unknownWith.length) {
-      throw new Error(t("wf.insp.contractUnknownWith", {
+      throw new Error(t("wf.details.contractUnknownWith", {
         key: issues.unknownWith[0],
         workflow: workflow.value.trim() || node.workflow,
         id: node.id,
       }));
     }
     if (issues.unknownOutput) {
-      throw new Error(t("wf.insp.contractUnknownOutput", {
+      throw new Error(t("wf.details.contractUnknownOutput", {
         output: issues.unknownOutput,
         workflow: workflow.value.trim() || node.workflow,
         id: node.id,

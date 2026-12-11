@@ -14,23 +14,23 @@ type SpecLabels = { title: MessageKey; add: MessageKey; remove: MessageKey; help
 function renderSpecRows(
   parent: HTMLElement, initial: Record<string, WorkflowInput> | undefined, labels: SpecLabels,
 ): () => InputRow[] {
-  const box = parent.createDiv({ cls: "ve-workflow-inspector-section" });
+  const box = parent.createDiv({ cls: "ve-details-section" });
   box.createEl("h5", { text: t(labels.title) });
   if (labels.help) box.createEl("p", { text: t(labels.help), cls: "ve-hint" });
-  const rowsBox = box.createDiv({ cls: "ve-workflow-inspector-form" });
+  const rowsBox = box.createDiv({ cls: "ve-details-form" });
   const rows: Array<{ read: () => InputRow; row: HTMLDivElement }> = [];
   const addRow = (initialRow: InputRow = { name: "", type: "text", fallback: "", extra: "" }) => {
     const row = rowsBox.createDiv({ cls: labels.extra ? "ve-workflow-var-row has-extra" : "ve-workflow-var-row" });
-    const name = row.createEl("input", { type: "text", placeholder: t("wf.insp.varName") });
+    const name = row.createEl("input", { type: "text", placeholder: t("wf.details.varName") });
     name.value = initialRow.name;
     const type = row.createEl("select");
     for (const value of ["text", "number", "boolean"] as const) {
       type.createEl("option", { value, text: t(`wf.summary.type.${value}`) }).selected = value === initialRow.type;
     }
-    const fallback = row.createEl("input", { type: "text", placeholder: t("wf.insp.varDefault") });
+    const fallback = row.createEl("input", { type: "text", placeholder: t("wf.details.varDefault") });
     fallback.value = initialRow.fallback;
     const extra = labels.extra
-      ? row.createEl("input", { type: "text", placeholder: t("wf.insp.inputExtra") })
+      ? row.createEl("input", { type: "text", placeholder: t("wf.details.inputExtra") })
       : undefined;
     if (extra) extra.value = initialRow.extra;
     const remove = row.createEl("button", { text: t(labels.remove), attr: { type: "button" } });
@@ -54,7 +54,7 @@ function renderSpecRows(
 }
 
 export function renderEventForm(parent: HTMLElement, node: EventNode, save: SaveNode) {
-  const form = parent.createDiv({ cls: "ve-workflow-inspector-form" });
+  const form = parent.createDiv({ cls: "ve-details-form" });
   const event = formRow(form, "event").row.createEl("select");
   for (const value of eventKindList) {
     event.createEl("option", { value, text: eventKinds[value].title }).selected = node.event === value;
@@ -62,7 +62,7 @@ export function renderEventForm(parent: HTMLElement, node: EventNode, save: Save
   const help = form.createEl("p", { cls: "ve-hint" });
   const risk = form.createEl("p", { text: t("wf.event.automaticRisk"), cls: "ve-hint" });
   const nameRow = formRow(form, "name").row;
-  const name = nameRow.createEl("input", { type: "text", placeholder: t("wf.insp.eventNamePlaceholder") });
+  const name = nameRow.createEl("input", { type: "text", placeholder: t("wf.details.eventNamePlaceholder") });
   name.value = node.name ?? "";
   const matchRow = formRow(form, "match").row;
   const match = matchRow.createEl("input", { type: "text", placeholder: t("wf.event.matchPlaceholder") });
@@ -87,7 +87,7 @@ export function renderEventForm(parent: HTMLElement, node: EventNode, save: Save
     return { day, check };
   });
   const timingHelp = form.createEl("p", { text: t("wf.event.timingHelp"), cls: "ve-hint" });
-  const workflow = formRow(form, "workflow").row.createEl("input", { type: "text", placeholder: t("wf.insp.workflowIdPlaceholder") });
+  const workflow = formRow(form, "workflow").row.createEl("input", { type: "text", placeholder: t("wf.details.workflowIdPlaceholder") });
   workflow.value = node.workflow ?? "";
   const needsWorkflow = form.createEl("p", { text: t("wf.event.needsWorkflow"), cls: "ve-hint mod-warning" });
   const value = formRow(form, "value").row.createEl("textarea");
@@ -117,17 +117,17 @@ export function renderEventForm(parent: HTMLElement, node: EventNode, save: Save
   sync();
 
   const readInputs = renderSpecRows(form, node.inputs, {
-    title: "wf.insp.inputs", add: "wf.insp.addInput", remove: "wf.insp.removeInput", help: "wf.insp.inputsHelp", extra: true,
+    title: "wf.details.inputs", add: "wf.details.addInput", remove: "wf.details.removeInput", help: "wf.details.inputsHelp", extra: true,
   });
   const readVars = renderSpecRows(form, node.vars, {
-    title: "wf.insp.variables", add: "wf.insp.addVariable", remove: "wf.insp.removeVariable", extra: false,
+    title: "wf.details.variables", add: "wf.details.addVariable", remove: "wf.details.removeVariable", extra: false,
   });
 
   const editor = formActions(form);
   if (node.legacyStart) {
     editor.addSave(t("wf.event.migrate"), () => save({ type: "event", event: "manual" }, t("wf.event.migrated")), false);
   }
-  editor.addSave(t("wf.insp.save"), async () => {
+  editor.addSave(t("wf.details.save"), async () => {
     const kind = event.value as EventKind;
     const raw = value.value.trim();
     const days = dayChecks.filter(({ check }) => check.checked).map(({ day }) => day);

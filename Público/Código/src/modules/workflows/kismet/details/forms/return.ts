@@ -6,17 +6,17 @@ import type { ReturnNode } from "../../nodes/types";
 import { formActions, formRow, type SaveNode } from "./form";
 
 export function renderReturnForm(parent: HTMLElement, node: ReturnNode, save: SaveNode) {
-  const form = parent.createDiv({ cls: "ve-workflow-inspector-form" });
+  const form = parent.createDiv({ cls: "ve-details-form" });
   const name = formRow(form, "name").row.createEl("input", { type: "text" });
   name.value = node.name;
-  const base = formRow(form, t("wf.insp.base")).row.createEl("textarea");
+  const base = formRow(form, t("wf.details.base")).row.createEl("textarea");
   base.value = node.base ? stringifyYaml(node.base) : "";
-  base.placeholder = t("wf.insp.basePlaceholder");
+  base.placeholder = t("wf.details.basePlaceholder");
   base.rows = 4;
   base.spellcheck = false;
 
   const editor = formActions(form);
-  editor.addSave(t("wf.insp.save"), async () => {
+  editor.addSave(t("wf.details.save"), async () => {
     const raw = base.value.trim();
     const parsed: unknown = raw ? parseYaml(raw) : undefined;
     if (parsed !== undefined && !isRecord(parsed)) throw new Error(t("wfe.baseColumns", { id: node.id }));

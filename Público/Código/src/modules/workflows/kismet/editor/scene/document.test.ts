@@ -71,7 +71,7 @@ describe("edición directa del documento workflow", () => {
     expect(inspect(viaYaml, parse).cards.get("consulta")?.node).toMatchObject({ type: "templater" });
   });
 
-  test("el inspector migra el evento y el historial conserva notas, aristas y coordenadas", () => {
+  test("el panel Details migra el evento y el historial conserva notas, aristas y coordenadas", () => {
     const node = card("e", { type: "start", id: "inicio", label: "Inicio" });
     const text = "Nota al principio\n\n" + node.text + "\n\nNota al pie";
     const edge = { id: "e-p", fromNode: "e", toNode: "p" };

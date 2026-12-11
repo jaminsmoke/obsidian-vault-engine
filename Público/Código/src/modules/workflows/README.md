@@ -11,7 +11,7 @@ Puerta pública: `index.ts`. Su parte pura (sin Obsidian, usable en tests de otr
 | `kismet/editor/renderer/` | Renderer Canvas 2D: geometría, cámara, iconos y contraste. |
 | `kismet/editor/scene/` | Escena (nodos, pines, cables), documento editable, historial, controles y eventos. |
 | `kismet/palette/` | Selector de nodos por familia y tipo. |
-| `kismet/inspector/` | Inspector lateral y formularios por tipo de nodo. |
+| `kismet/details/` | Panel lateral Details y formularios por tipo de nodo. |
 | `engine/` | Motor: ejecución, disparo de eventos, trazas, entradas y su formulario. |
 | `registry/` | Índice de workflows y eventos del vault. |
 | `storage/` | Publicación de salidas en `.base`. |

@@ -16,15 +16,15 @@ export function stateTrace(state: WorkflowNodeState | undefined): WorkflowTrace 
 export function renderTrace(parent: HTMLElement, trace: WorkflowTrace, depth: number): void {
   const meta = parent.createDiv({ cls: "ve-workflow-footer" });
   meta.createSpan({ text: `${trace.ms} ms` });
-  if (trace.truncated) meta.createSpan({ text: t("wf.insp.truncated") });
-  parent.createDiv({ cls: "ve-workflow-detail", text: t("wf.insp.input") });
+  if (trace.truncated) meta.createSpan({ text: t("wf.details.truncated") });
+  parent.createDiv({ cls: "ve-workflow-detail", text: t("wf.details.input") });
   renderPreview(parent, trace.input);
   if (trace.args !== undefined) {
-    parent.createDiv({ cls: "ve-workflow-detail", text: t("wf.insp.args") });
+    parent.createDiv({ cls: "ve-workflow-detail", text: t("wf.details.args") });
     renderPreview(parent, trace.args);
   }
   if (trace.vars !== undefined) {
-    parent.createDiv({ cls: "ve-workflow-detail", text: t("wf.insp.vars") });
+    parent.createDiv({ cls: "ve-workflow-detail", text: t("wf.details.vars") });
     renderPreview(parent, trace.vars);
   }
   for (const output of trace.outputs) {
@@ -32,35 +32,35 @@ export function renderTrace(parent: HTMLElement, trace: WorkflowTrace, depth: nu
       cls: "ve-workflow-detail",
       text:
         output.size !== undefined
-          ? t("wf.insp.outputSized", { port: output.port, size: output.size })
-          : t("wf.insp.outputPort", { port: output.port }),
+          ? t("wf.details.outputSized", { port: output.port, size: output.size })
+          : t("wf.details.outputPort", { port: output.port }),
     });
     renderPreview(parent, output.preview);
   }
   if (depth >= 3 || !trace.nested?.length) return;
-  const box = section(parent, t("wf.insp.nested", { count: trace.nested.length }));
+  const box = section(parent, t("wf.details.nested", { count: trace.nested.length }));
   for (const nested of trace.nested) renderNested(box, nested, depth + 1);
 }
 
 function renderNested(parent: HTMLElement, nested: NestedTrace, depth: number): void {
-  const card = parent.createDiv({ cls: "ve-workflow-inspector-nested" });
+  const card = parent.createDiv({ cls: "ve-details-nested" });
   card.createEl("h6", { text: nested.workflow });
-  if (nested.error) card.createDiv({ cls: "ve-workflow-inspector-error", text: nested.error });
-  card.createDiv({ cls: "ve-workflow-detail", text: t("wf.insp.params") });
+  if (nested.error) card.createDiv({ cls: "ve-details-error", text: nested.error });
+  card.createDiv({ cls: "ve-workflow-detail", text: t("wf.details.params") });
   renderPreview(card, nested.params);
   for (const node of nested.nodes) {
-    const row = card.createDiv({ cls: "ve-workflow-inspector-nested-node" });
-    row.createSpan({ cls: "ve-workflow-inspector-node-name", text: node.label ?? node.id });
-    if (node.error) row.createSpan({ cls: "ve-workflow-inspector-error", text: node.error });
+    const row = card.createDiv({ cls: "ve-details-nested-node" });
+    row.createSpan({ cls: "ve-details-node-name", text: node.label ?? node.id });
+    if (node.error) row.createSpan({ cls: "ve-details-error", text: node.error });
     else if (node.trace) row.createSpan({ cls: "ve-workflow-detail", text: `${node.trace.ms} ms` });
     if (node.trace && depth < 3) {
-      renderTrace(row.createDiv({ cls: "ve-workflow-inspector-nested-run" }), node.trace, depth + 1);
+      renderTrace(row.createDiv({ cls: "ve-details-nested-run" }), node.trace, depth + 1);
     }
   }
   if (nested.totalNodes !== undefined) {
     card.createDiv({
       cls: "ve-workflow-detail",
-      text: t("wf.insp.nestedCapped", { shown: nested.nodes.length, total: nested.totalNodes }),
+      text: t("wf.details.nestedCapped", { shown: nested.nodes.length, total: nested.totalNodes }),
     });
   }
 }
