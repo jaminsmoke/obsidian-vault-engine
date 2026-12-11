@@ -327,7 +327,6 @@ export const es: Record<MessageKey, string> = {
   "security.urlOk": "Endpoint HTTPS en {host}.",
   "security.urlForeign": "Host ajeno a Composio {host} (confirmado).",
   "security.urlBad": "{reason}",
-  "security.actionSettings": "Ajustes",
   "security.actionOnboarding": "Asistente",
   "security.actionScopedDocs": "Docs clave acotada",
 
@@ -934,6 +933,15 @@ export const es: Record<MessageKey, string> = {
   "integrations.installFailed": "No se pudo instalar {name}. Puedes abrir su ficha de Complementos.",
   "integrations.resolving": "Buscando la última versión…",
   "integrations.resolveFailed": "No se pudo resolver la última versión de {name}.",
+  "security.actionConnection": "Abrir Conexión",
+  "security.actionCatalog": "Abrir Catálogo",
+  "conn.errorSummary": "No se pudo consultar Composio",
+  "conn.loadErrorTitle": "No se pudieron cargar las apps de Composio",
+  "conn.loadErrorHint": "Revisa la Project API key y la URL base en Conexión y vuelve a intentarlo.",
+  "onboarding.stepCreate": "Crear clave",
+  "onboarding.stepPaste": "Guardar clave",
+  "onboarding.stepConnect": "Conectar app",
+  "onboarding.stepInsert": "Primer bloque",
   ...settingsEs,
   ...vaultSystemEs,
 };

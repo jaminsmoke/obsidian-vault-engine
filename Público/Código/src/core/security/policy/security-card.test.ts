@@ -15,6 +15,31 @@ const okUrl: BaseUrlCheck = {
 };
 
 describe("security-card", () => {
+  test("cada acción lleva a un destino concreto con su propia etiqueta (P236)", () => {
+    withLocale("es", () => {
+      const rows = buildSecurityRows({
+        hasKey: false,
+        secrets: false,
+        strength: "débil",
+        allowWriteActions: true,
+        toolkits: "",
+        urlCheck: okUrl,
+      });
+      const targets = Object.fromEntries(rows.map((row) => [row.id, row.actionId]));
+      expect(targets).toMatchObject({
+        store: "open-connection",
+        scope: "open-onboarding",
+        write: "open-catalog",
+        toolkits: "open-catalog",
+        url: "open-connection",
+      });
+      for (const row of rows) {
+        expect(row.actionLabel).toBeTruthy();
+        expect(row.actionLabel).not.toBe("Ajustes");
+      }
+    });
+  });
+
   test("marca almacén débil y escritura activa como warn/bad", () => {
     withLocale("es", () => {
       const rows = buildSecurityRows({

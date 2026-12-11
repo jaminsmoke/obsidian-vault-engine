@@ -27,10 +27,9 @@ export function getSettingDefinitions(this: VaultEngineSettingTab): SettingDefin
   const projectFeedback = this.keyFeedback?.kind === "project" ? this.keyFeedback : null;
   const storeHint = storeHintText(secrets, strength);
   const projectFeedbackDesc = keyDesc(
-    hasProjectKey
-      ? t("settings.keyDescSaved", { hint: scopedKeySettingsHint() })
-      : t("settings.keyDescRequired", { hint: scopedKeySettingsHint() }),
+    hasProjectKey ? t("settings.keyDescSaved") : t("settings.keyDescRequired"),
     projectFeedback,
+    { summary: t("settings.keyPermsSummary"), body: scopedKeySettingsHint() },
   );
   const urlCheck = validateBaseUrl(settings.baseUrl);
   const baseUrlDesc = urlCheck.ok

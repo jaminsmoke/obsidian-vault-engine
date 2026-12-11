@@ -273,27 +273,29 @@ export function renderUserRow(this: VaultEngineSettingTab, setting: Setting): vo
 
   // No es un login: solo dice con qué user_id de Composio se buscan las
   // cuentas. Esto muestra los que ya existen para no escribirlo a ciegas.
-  setting.addExtraButton((button) =>
-    button
-      .setIcon("search")
-      .setTooltip(t("settings.viewUserIdsTip"))
-      .onClick(async () => {
-        button.setDisabled(true);
-        try {
-          const accounts = await this.plugin.client.listConnectedAccounts({ projectWide: true });
-          const groups = groupUserIds(accounts);
-          new UserIdPickerModal(this.app, groups, (userId) => {
-            if (!captured) return;
-            captured.setValue(userId);
-            void this.commitUserId(captured);
-          }).open();
-        } catch (error) {
-          noticeError(error);
-        } finally {
-          button.setDisabled(false);
-        }
-      }),
-  );
+  // P236: enlace con texto bajo la descripción; la lupa sola no se entendía.
+  const browse = setting.descEl.createDiv().createEl("button", {
+    cls: "ve-inline-link",
+    text: t("settings.viewUserIds"),
+    attr: { type: "button", title: t("settings.viewUserIdsTip") },
+  });
+  browse.disabled = !this.plugin.settings.projectApiKey.trim();
+  browse.onclick = async () => {
+    browse.disabled = true;
+    try {
+      const accounts = await this.plugin.client.listConnectedAccounts({ projectWide: true });
+      const groups = groupUserIds(accounts);
+      new UserIdPickerModal(this.app, groups, (userId) => {
+        if (!captured) return;
+        captured.setValue(userId);
+        void this.commitUserId(captured);
+      }).open();
+    } catch (error) {
+      noticeError(error);
+    } finally {
+      browse.disabled = false;
+    }
+  };
 }
 
 export async function commitUserId(

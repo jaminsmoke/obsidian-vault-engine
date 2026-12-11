@@ -14,7 +14,8 @@ export type SecurityRow = {
   label: string;
   detail: string;
   actionLabel?: string;
-  actionId?: "open-settings" | "open-docs" | "open-view";
+  /** Destino concreto del botón de la fila (P236: nada de un «Ajustes» genérico). */
+  actionId?: "open-connection" | "open-catalog" | "open-onboarding" | "open-docs";
 };
 
 export type SecurityCardInput = {
@@ -68,8 +69,8 @@ function storeRow(secrets: boolean, strength: EncryptionStrength): SecurityRow {
         detail: secrets
           ? t("security.storeSecretsOk")
           : t("security.storeLegacyStrong"),
-        actionLabel: t("security.actionSettings"),
-        actionId: "open-settings",
+        actionLabel: t("security.actionConnection"),
+        actionId: "open-connection",
       };
     case "unencrypted":
       return {
@@ -79,8 +80,8 @@ function storeRow(secrets: boolean, strength: EncryptionStrength): SecurityRow {
         detail: secrets
           ? t("security.storeUnencrypted", { backend })
           : t("security.storeLegacyWeak"),
-        actionLabel: t("security.actionSettings"),
-        actionId: "open-settings",
+        actionLabel: t("security.actionConnection"),
+        actionId: "open-connection",
       };
     case "unknown":
       return {
@@ -90,8 +91,8 @@ function storeRow(secrets: boolean, strength: EncryptionStrength): SecurityRow {
         detail: secrets
           ? t("security.storeUnknownEncryption", { backend })
           : t("security.storeLegacyUnknown"),
-        actionLabel: t("security.actionSettings"),
-        actionId: "open-settings",
+        actionLabel: t("security.actionConnection"),
+        actionId: "open-connection",
       };
     case "unverifiable":
       return {
@@ -99,8 +100,8 @@ function storeRow(secrets: boolean, strength: EncryptionStrength): SecurityRow {
         level: "ok",
         label: t("security.storeLabel"),
         detail: t("security.storeUnverifiable", { backend }),
-        actionLabel: t("security.actionSettings"),
-        actionId: "open-settings",
+        actionLabel: t("security.actionConnection"),
+        actionId: "open-connection",
       };
     case "unavailable":
       return {
@@ -108,8 +109,8 @@ function storeRow(secrets: boolean, strength: EncryptionStrength): SecurityRow {
         level: "bad",
         label: t("security.storeLabel"),
         detail: t("security.storeNone"),
-        actionLabel: t("security.actionSettings"),
-        actionId: "open-settings",
+        actionLabel: t("security.actionConnection"),
+        actionId: "open-connection",
       };
     default: {
       const _exhaustive: never = state;
@@ -126,7 +127,7 @@ function scopeRow(hasKey: boolean): SecurityRow {
       label: t("security.scopeLabel"),
       detail: t("security.scopeMissing"),
       actionLabel: t("security.actionOnboarding"),
-      actionId: "open-settings",
+      actionId: "open-onboarding",
     };
   }
   return {
@@ -146,8 +147,8 @@ function writeRow(allowWrite: boolean): SecurityRow {
       level: "warn",
       label: t("security.writeLabel"),
       detail: t("security.writeOn"),
-      actionLabel: t("security.actionSettings"),
-      actionId: "open-settings",
+      actionLabel: t("security.actionCatalog"),
+      actionId: "open-catalog",
     };
   }
   return {
@@ -155,8 +156,8 @@ function writeRow(allowWrite: boolean): SecurityRow {
     level: "ok",
     label: t("security.writeLabel"),
     detail: t("security.writeOff"),
-    actionLabel: t("security.actionSettings"),
-    actionId: "open-settings",
+    actionLabel: t("security.actionCatalog"),
+    actionId: "open-catalog",
   };
 }
 
@@ -171,8 +172,8 @@ function toolkitsRow(toolkits: string): SecurityRow {
       level: "warn",
       label: t("security.toolkitsLabel"),
       detail: t("security.toolkitsAll"),
-      actionLabel: t("security.actionSettings"),
-      actionId: "open-settings",
+      actionLabel: t("security.actionCatalog"),
+      actionId: "open-catalog",
     };
   }
   return {
@@ -180,8 +181,8 @@ function toolkitsRow(toolkits: string): SecurityRow {
     level: "ok",
     label: t("security.toolkitsLabel"),
     detail: t("security.toolkitsLimited", { count: list.length, list: list.join(", ") }),
-    actionLabel: t("security.actionSettings"),
-    actionId: "open-settings",
+    actionLabel: t("security.actionCatalog"),
+    actionId: "open-catalog",
   };
 }
 
@@ -192,8 +193,8 @@ function urlRow(urlCheck: BaseUrlCheck): SecurityRow {
       level: "ok",
       label: t("security.urlLabel"),
       detail: t("security.urlOk", { host: urlCheck.host }),
-      actionLabel: t("security.actionSettings"),
-      actionId: "open-settings",
+      actionLabel: t("security.actionConnection"),
+      actionId: "open-connection",
     };
   }
   if (urlCheck.pideConfirmar) {
@@ -202,8 +203,8 @@ function urlRow(urlCheck: BaseUrlCheck): SecurityRow {
       level: "warn",
       label: t("security.urlLabel"),
       detail: t("security.urlForeign", { host: urlCheck.host }),
-      actionLabel: t("security.actionSettings"),
-      actionId: "open-settings",
+      actionLabel: t("security.actionConnection"),
+      actionId: "open-connection",
     };
   }
   return {
@@ -211,8 +212,8 @@ function urlRow(urlCheck: BaseUrlCheck): SecurityRow {
     level: "bad",
     label: t("security.urlLabel"),
     detail: t("security.urlBad", { reason: urlCheck.motivo }),
-    actionLabel: t("security.actionSettings"),
-    actionId: "open-settings",
+    actionLabel: t("security.actionConnection"),
+    actionId: "open-connection",
   };
 }
 

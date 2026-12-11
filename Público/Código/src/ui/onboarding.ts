@@ -50,10 +50,7 @@ export class OnboardingModal extends Modal {
     const { contentEl } = this;
     contentEl.empty();
     contentEl.createEl("h3", { text: t("onboarding.title") });
-    contentEl.createEl("p", {
-      cls: "ve-hint",
-      text: t("onboarding.stepOf", { step: this.step + 1, total: 4 }),
-    });
+    this.renderSteps(contentEl);
     this.statusEl = contentEl.createEl("p", { cls: "ve-hint" });
 
     switch (this.step) {
@@ -75,9 +72,8 @@ export class OnboardingModal extends Modal {
       }
     }
 
-    const footer = contentEl.createDiv({ cls: "ve-actions ve-onboarding-footer" });
-    const skip = footer.createEl("button", { text: t("onboarding.skip") });
-    skip.onclick = () => void this.skip();
+    // P236: pie con «Atrás» a la izquierda y «Saltar» discreto a la derecha.
+    const footer = contentEl.createDiv({ cls: "ve-onboarding-footer" });
     if (this.step > 0) {
       const back = footer.createEl("button", { text: t("onboarding.back") });
       back.onclick = () => {
@@ -85,6 +81,34 @@ export class OnboardingModal extends Modal {
         this.render();
       };
     }
+    const skip = footer.createEl("button", {
+      text: t("onboarding.skip"),
+      cls: "ve-ghost-button ve-onboarding-skip",
+    });
+    skip.onclick = () => void this.skip();
+  }
+
+  /** Barra de pasos (P236): hechos, actual y pendientes. */
+  private renderSteps(parent: HTMLElement): void {
+    const labels = [
+      t("onboarding.stepCreate"),
+      t("onboarding.stepPaste"),
+      t("onboarding.stepConnect"),
+      t("onboarding.stepInsert"),
+    ];
+    const bar = parent.createEl("ol", {
+      cls: "ve-onboarding-steps",
+      attr: { "aria-label": t("onboarding.stepOf", { step: this.step + 1, total: labels.length }) },
+    });
+    labels.forEach((label, index) => {
+      const state = index < this.step ? "is-done" : index === this.step ? "is-current" : "";
+      const item = bar.createEl("li", {
+        cls: `ve-onboarding-step ${state}`.trim(),
+        attr: index === this.step ? { "aria-current": "step" } : {},
+      });
+      item.createSpan({ cls: "ve-onboarding-step-dot", text: String(index + 1) });
+      item.createSpan({ cls: "ve-onboarding-step-label", text: label });
+    });
   }
 
   private renderCreateKey(): void {

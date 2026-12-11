@@ -139,29 +139,41 @@ export function renderStatusCard(this: VaultEngineSettingTab, setting: Setting):
       });
       const actionId = row.actionId;
       action.onclick = () => {
-        if (actionId === "open-docs") {
-          window.open(SCOPED_KEY_DOCS_URL, "_blank");
-          return;
+        switch (actionId) {
+          case "open-docs":
+            window.open(SCOPED_KEY_DOCS_URL, "_blank");
+            return;
+          case "open-onboarding":
+            this.plugin.openOnboarding();
+            return;
+          case "open-catalog":
+            this.plugin.openSettingsSection("catalog");
+            return;
+          case "open-connection":
+            this.plugin.openSettingsSection("connection");
+            return;
+          default: {
+            const _exhaustive: never = actionId;
+            return _exhaustive;
+          }
         }
-        if (actionId === "open-view") {
-          this.plugin.openToolsSettings();
-          return;
-        }
-        this.plugin.openSettings();
       };
     }
   }
 
+  // P236: acciones principales y utilidades en dos filas fijas (antes un único
+  // wrap dejaba «Copiar diagnóstico» suelto en otra línea).
   const actions = card.createDiv({ cls: "ve-actions" });
   const test = actions.createEl("button", { text: t("settings.testConnection") });
   test.disabled = !configured;
   const openView = actions.createEl("button", { text: t("settings.openView"), cls: "mod-cta" });
   openView.onclick = () => this.plugin.openToolsSettings();
-  const onboard = actions.createEl("button", { text: t("settings.openOnboarding") });
+  const tools = card.createDiv({ cls: "ve-actions ve-actions-secondary" });
+  const onboard = tools.createEl("button", { text: t("settings.openOnboarding") });
   onboard.onclick = () => this.plugin.openOnboarding();
-  const execLog = actions.createEl("button", { text: t("settings.openExecutionLog") });
+  const execLog = tools.createEl("button", { text: t("settings.openExecutionLog") });
   execLog.onclick = () => this.plugin.openExecutionLog();
-  const copy = actions.createEl("button", { text: t("settings.copyDiagnostics") });
+  const copy = tools.createEl("button", { text: t("settings.copyDiagnostics") });
   copy.onclick = () => void this.copyDiagnostic();
 
   const feedback = card.createDiv({ cls: "ve-status-feedback" });

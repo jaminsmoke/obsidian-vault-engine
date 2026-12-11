@@ -45,8 +45,7 @@ export const settingsEs = {
   "settings.userIdConfirm": "Cambiar User ID",
   "settings.groupAccounts": "Cuentas conectadas",
   "settings.accountsName": "Cuentas del User ID actual",
-  "settings.accountsDesc":
-    "Cuentas conectadas en Composio para «{userId}». El nombre visible queda oculto hasta pulsar «Mostrar».",
+  "settings.accountsDesc": "Cuentas conectadas en Composio para «{userId}».",
   "settings.accountsNeedKey": "Configura la Project API key para listar las cuentas.",
   "settings.accountsLoading": "Cargando cuentas…",
   "settings.accountsEmpty": "No hay cuentas conectadas para este User ID.",
@@ -145,8 +144,8 @@ export const settingsEs = {
   "settings.groupAccountsHeading": "Cuentas conectadas",
   "settings.groupCatalogPolicy": "Catálogo y ejecución",
   "settings.groupCatalogCache": "Cachés",
-  "settings.keyDescSaved": "Guardada. Elige o crea otro secreto para reemplazarla. {hint}",
-  "settings.keyDescRequired": "Obligatoria. Crea o elige un secreto con la clave de Composio → Project Settings → API keys. {hint}",
+  "settings.keyDescSaved": "Guardada. Elige o crea otro secreto para reemplazarla.",
+  "settings.keyDescRequired": "Obligatoria. Crea o elige un secreto con tu clave de Composio (Project Settings → API keys).",
   "settings.userIdName": "User ID de Composio",
   "settings.userIdDesc": "El nombre con el que se guardan tus cuentas conectadas. Ahora mismo: «{userId}». Al cambiarlo se crea una sesión nueva y se dejan de ver las cuentas del anterior.",
   "settings.storeName": "Almacén de las claves",
@@ -219,4 +218,7 @@ export const settingsEs = {
   "settings.vaults.zonesAndSubvaults": "Zonas y subbóvedas",
   "settings.vaults.rowHint": "Pulsa una zona o subbóveda para abrir su panel de control.",
   "settings.vaults.openPanelOf": "Abrir el panel de {name}",
+  "settings.keyPermsSummary": "Permisos recomendados",
+  "settings.viewUserIds": "Ver los User ID que ya existen en el proyecto",
+  "settings.accountsConnectApps": "Conectar apps en Herramientas",
 } as const;

@@ -100,11 +100,24 @@ export function richDesc(text: string): DocumentFragment {
   return fragment;
 }
 
-/** Descripción de la fila con el resultado de la última prueba, si lo hay. */
-export function keyDesc(desc: string, feedback: KeyFeedback | null): string | DocumentFragment {
-  if (!feedback) return desc;
+/**
+ * Descripción de la fila con el resultado de la última prueba, si lo hay.
+ * `details` pliega el texto largo (permisos recomendados) en un `<details>` (P236).
+ */
+export function keyDesc(
+  desc: string,
+  feedback: KeyFeedback | null,
+  details?: { summary: string; body: string },
+): string | DocumentFragment {
+  if (!feedback && !details) return desc;
   const fragment = createFragment();
   fragment.createSpan({ text: desc });
+  if (details) {
+    const fold = fragment.createEl("details", { cls: "ve-desc-details" });
+    fold.createEl("summary", { text: details.summary });
+    fold.createDiv({ text: details.body });
+  }
+  if (!feedback) return fragment;
   const tone = feedback.tone ?? (feedback.ok ? "ok" : "error");
   fragment.createDiv({
     cls: `ve-status-feedback is-${tone}`,

@@ -53,14 +53,14 @@ export class ExecutionLogModal extends Modal {
     });
 
     const actions = contentEl.createDiv({ cls: "ve-actions" });
-    const copy = actions.createEl("button", {
-      text: t("execLog.copy"),
-      cls: "mod-cta",
-    });
-    copy.disabled = this.plugin.executionLog.size() === 0;
+    const empty = this.plugin.executionLog.size() === 0;
+    // P236: sin entradas, «Copiar» no es la acción principal.
+    const copy = actions.createEl("button", { text: t("execLog.copy") });
+    copy.toggleClass("mod-cta", !empty);
+    copy.disabled = empty;
     copy.onclick = () => void this.copy();
     const clear = actions.createEl("button", { text: t("execLog.clear") });
-    clear.disabled = this.plugin.executionLog.size() === 0;
+    clear.disabled = empty;
     clear.onclick = () => {
       this.plugin.executionLog.clear();
       this.render();

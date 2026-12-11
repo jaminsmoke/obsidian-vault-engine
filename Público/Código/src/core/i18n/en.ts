@@ -322,7 +322,6 @@ export const en = {
   "security.urlOk": "HTTPS endpoint on {host}.",
   "security.urlForeign": "Non-Composio host {host} (confirmed).",
   "security.urlBad": "{reason}",
-  "security.actionSettings": "Settings",
   "security.actionOnboarding": "Assistant",
   "security.actionScopedDocs": "Scoped key docs",
 
@@ -929,6 +928,15 @@ export const en = {
   "integrations.installFailed": "Could not install {name}. You can open its Community plugins page.",
   "integrations.resolving": "Looking up the latest version…",
   "integrations.resolveFailed": "Could not resolve the latest version of {name}.",
+  "security.actionConnection": "Open Connection",
+  "security.actionCatalog": "Open Catalog",
+  "conn.errorSummary": "Could not reach Composio",
+  "conn.loadErrorTitle": "Could not load Composio apps",
+  "conn.loadErrorHint": "Check the Project API key and base URL in Connection, then try again.",
+  "onboarding.stepCreate": "Create key",
+  "onboarding.stepPaste": "Save key",
+  "onboarding.stepConnect": "Connect app",
+  "onboarding.stepInsert": "First block",
   ...settingsEn,
   ...vaultSystemEn,
 } as const;

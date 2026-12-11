@@ -1,4 +1,4 @@
-import { Notice, Setting } from "obsidian";
+import { Notice, Setting, setIcon } from "obsidian";
 import { t } from "../../core/i18n";
 import { errorMessage } from "../../core/runtime/errors";
 import { noticeError } from "../../core/runtime/notice";
@@ -20,10 +20,12 @@ export type AccountsLoadState =
 export function renderAccountsSection(this: VaultEngineSettingTab, setting: Setting): void {
   setting.settingEl.addClass("ve-accounts-section");
   const host = setting.controlEl.createDiv({ cls: "ve-accounts-panel" });
+  // La fila se pinta antes de entrar en el DOM: el primer pintado no puede
+  // depender de `isConnected` (P236: antes quedaba vacía sin clave).
   paintAccountsPanel(this, host);
 
   if (this.accountsLoadState.kind === "idle" && this.plugin.settings.projectApiKey.trim()) {
-    void refreshAccounts(this);
+    void refreshAccounts(this, host);
   }
 }
 
@@ -57,14 +59,9 @@ export function renderDisconnectAllRow(this: VaultEngineSettingTab, setting: Set
   );
 }
 
-function accountsHost(tab: VaultEngineSettingTab): HTMLElement | null {
-  return tab.containerEl.querySelector(".ve-accounts-panel");
-}
-
-async function refreshAccounts(tab: VaultEngineSettingTab): Promise<void> {
+async function refreshAccounts(tab: VaultEngineSettingTab, host: HTMLElement): Promise<void> {
   tab.accountsLoadState = { kind: "loading" };
-  const loadingHost = accountsHost(tab);
-  if (loadingHost) paintAccountsPanel(tab, loadingHost);
+  paintAccountsPanel(tab, host);
   try {
     const raw = await tab.plugin.client.listConnectedAccounts({ projectWide: true });
     const currentUser = tab.plugin.client.userId;
@@ -74,38 +71,37 @@ async function refreshAccounts(tab: VaultEngineSettingTab): Promise<void> {
   } catch (error) {
     tab.accountsLoadState = { kind: "error", message: errorMessage(error) };
   }
-  const host = accountsHost(tab);
-  if (host) paintAccountsPanel(tab, host);
+  // La subpágina pudo cerrarse mientras se cargaba.
+  if (host.isConnected) paintAccountsPanel(tab, host);
 }
 
 function paintAccountsPanel(tab: VaultEngineSettingTab, host: HTMLElement): void {
-  if (!host.isConnected) return;
   host.empty();
   const hasKey = Boolean(tab.plugin.settings.projectApiKey.trim());
   if (!hasKey) {
-    host.createDiv({
-      text: t("settings.accountsNeedKey"),
-      cls: "ve-hint",
-    });
+    accountsEmptyState(host, "key-round", t("settings.accountsNeedKey"));
     return;
   }
 
+  const loadState = tab.accountsLoadState;
   const toolbar = host.createDiv({ cls: "ve-accounts-toolbar" });
   const refresh = toolbar.createEl("button", { text: t("common.refresh") });
-  refresh.onclick = () => void refreshAccounts(tab);
-  const toggle = toolbar.createEl("button", {
-    text: tab.accountsShowNames
-      ? t("settings.hideDisplayNames")
-      : t("settings.showDisplayNames"),
-    cls: "ve-ghost-button",
-  });
-  toggle.onclick = () => {
-    tab.accountsShowNames = !tab.accountsShowNames;
-    const current = accountsHost(tab);
-    if (current) paintAccountsPanel(tab, current);
-  };
+  refresh.disabled = loadState.kind === "loading";
+  refresh.onclick = () => void refreshAccounts(tab, host);
+  // «Mostrar nombres» solo tiene sentido con cuentas listadas.
+  if (loadState.kind === "ready" && loadState.accounts.length) {
+    const toggle = toolbar.createEl("button", {
+      text: tab.accountsShowNames
+        ? t("settings.hideDisplayNames")
+        : t("settings.showDisplayNames"),
+      cls: "ve-ghost-button",
+    });
+    toggle.onclick = () => {
+      tab.accountsShowNames = !tab.accountsShowNames;
+      paintAccountsPanel(tab, host);
+    };
+  }
 
-  const loadState = tab.accountsLoadState;
   if (loadState.kind === "idle" || loadState.kind === "loading") {
     host.createDiv({
       text: t("settings.accountsLoading"),
@@ -122,10 +118,9 @@ function paintAccountsPanel(tab: VaultEngineSettingTab, host: HTMLElement): void
   }
 
   if (!loadState.accounts.length) {
-    host.createDiv({
-      text: t("settings.accountsEmpty"),
-      cls: "ve-hint",
-    });
+    const empty = accountsEmptyState(host, "plug-zap", t("settings.accountsEmpty"));
+    const open = empty.createEl("button", { text: t("settings.accountsConnectApps") });
+    open.onclick = () => tab.plugin.openToolsSettings();
     return;
   }
 
@@ -133,6 +128,14 @@ function paintAccountsPanel(tab: VaultEngineSettingTab, host: HTMLElement): void
   for (const account of loadState.accounts) {
     paintAccountRow(tab, list, account);
   }
+}
+
+/** Estado vacío con icono y texto (P236). */
+function accountsEmptyState(host: HTMLElement, icon: string, text: string): HTMLElement {
+  const empty = host.createDiv({ cls: "ve-accounts-empty" });
+  setIcon(empty.createSpan({ cls: "ve-accounts-empty-icon" }), icon);
+  empty.createSpan({ text });
+  return empty;
 }
 
 function paintAccountRow(

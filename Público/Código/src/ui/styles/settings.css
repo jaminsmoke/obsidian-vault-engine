@@ -104,9 +104,16 @@
 }
 
 .ve-onboarding-modal .ve-onboarding-footer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   margin-top: 12px;
   padding-top: 8px;
   border-top: 1px solid var(--background-modifier-border);
+}
+
+.ve-onboarding-modal .ve-onboarding-skip {
+  margin-left: auto;
 }
 
 .ve-status-card .ve-hint {
@@ -547,4 +554,177 @@
 
 .ve-breadcrumb + h3 {
   margin-top: 16px;
+}
+
+/* ---------- Composio: Estado, Conexión, Herramientas y asistente (P236) ---------- */
+
+.ve-status-card .ve-actions-secondary {
+  margin-top: 6px;
+}
+
+.ve-status-card .ve-actions-secondary button {
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+}
+
+.ve-status-card .ve-actions-secondary button:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.ve-desc-details {
+  margin-top: 4px;
+}
+
+.ve-desc-details > summary {
+  width: fit-content;
+  color: var(--text-accent);
+  cursor: pointer;
+}
+
+.ve-desc-details > div {
+  margin-top: 4px;
+  padding: 6px 8px;
+  border-left: 2px solid var(--background-modifier-border);
+  color: var(--text-muted);
+}
+
+.ve-accounts-empty {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px dashed var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.ve-accounts-empty-icon {
+  display: inline-flex;
+  color: var(--text-faint);
+}
+
+.ve-accounts-empty button {
+  margin-left: auto;
+}
+
+.ve-load-error {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  border: 1px solid rgba(var(--color-red-rgb), 0.35);
+  border-radius: var(--radius-m);
+  background: rgba(var(--color-red-rgb), 0.06);
+}
+
+.ve-load-error-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-error);
+  font-weight: var(--font-semibold);
+}
+
+.ve-load-error-icon {
+  display: inline-flex;
+}
+
+.ve-load-error-body {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.ve-load-error-detail {
+  display: block;
+  overflow-wrap: anywhere;
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+}
+
+.ve-load-error .ve-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ve-onboarding-steps {
+  display: flex;
+  gap: 6px;
+  margin: 4px 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.ve-onboarding-step {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding-top: 6px;
+  border-top: 3px solid var(--background-modifier-border);
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+}
+
+.ve-onboarding-step.is-done {
+  border-top-color: var(--interactive-accent);
+  color: var(--text-muted);
+}
+
+.ve-onboarding-step.is-current {
+  border-top-color: var(--interactive-accent);
+  color: var(--text-normal);
+  font-weight: var(--font-semibold);
+}
+
+.ve-onboarding-step-dot {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--background-modifier-border);
+  font-size: 10px;
+}
+
+.ve-onboarding-step.is-done .ve-onboarding-step-dot,
+.ve-onboarding-step.is-current .ve-onboarding-step-dot {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.ve-onboarding-step-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.setting-item-description .ve-inline-link,
+.ve-inline-link {
+  height: auto;
+  margin-top: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-accent);
+  font-size: inherit;
+  cursor: pointer;
+}
+
+.ve-inline-link:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.setting-item-description .ve-inline-link:disabled,
+.ve-inline-link:disabled {
+  color: var(--text-faint);
+  cursor: default;
 }

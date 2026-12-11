@@ -1,4 +1,4 @@
-import { SearchComponent } from "obsidian";
+import { SearchComponent, setIcon } from "obsidian";
 import type { ComposioTool, ComposioToolkitStatus } from "../../../integrations/others/composio/client";
 import { t } from "../../../core/i18n";
 import type { ToolsPanel } from "./panel";
@@ -20,6 +20,32 @@ export {
 } from "./connections-fetch";
 export { connectToolkit, renderToolkit } from "./connections-toolkit";
 
+/**
+ * Error de carga limpio (P236): título traducido, detalle técnico atenuado y
+ * acceso directo a Conexión junto a «Reintentar».
+ */
+function renderLoadError(
+  panel: ToolsPanel,
+  list: HTMLElement,
+  detail: string,
+  retry: () => void,
+): void {
+  const box = list.createDiv({ cls: "ve-load-error" });
+  const title = box.createDiv({ cls: "ve-load-error-title" });
+  setIcon(title.createSpan({ cls: "ve-load-error-icon" }), "alert-triangle");
+  title.createSpan({ text: t("conn.loadErrorTitle") });
+  box.createDiv({ cls: "ve-load-error-body", text: t("conn.loadErrorHint") });
+  box.createEl("code", { cls: "ve-load-error-detail", text: detail });
+  const actions = box.createDiv({ cls: "ve-actions" });
+  const again = actions.createEl("button", { text: t("conn.retry") });
+  again.onclick = retry;
+  const connection = actions.createEl("button", {
+    text: t("view.openConnectionSettings"),
+    cls: "mod-cta",
+  });
+  connection.onclick = () => panel.plugin.openSettingsSection("connection");
+}
+
 export function renderConnections(
   this: ToolsPanel,
   root: HTMLElement,
@@ -31,7 +57,11 @@ export function renderConnections(
   }
   const connected = this.connectedCount();
   const summary = chrome.createDiv({ cls: "ve-summary" });
-  if (this.toolkitsLoaded) {
+  const failed = this.toolkitFilter === "connected" ? this.connectedError : this.toolkitError;
+  if (failed) {
+    // P236: con error no se queda «Consultando…» a la vez que el aviso rojo.
+    summary.setText(t("conn.errorSummary"));
+  } else if (this.toolkitsLoaded) {
     const updated = formatCatalogTime(this.plugin.toolkitsUpdatedAt);
     summary.setText(
       t("conn.summary", { connected, total: this.toolkits.length }) +
@@ -85,16 +115,14 @@ export function renderConnections(
     this.repaintConnections = paint;
     list.empty();
     if (this.toolkitError) {
-      list.createDiv({ text: this.toolkitError, cls: "ve-block-error" });
-      const retry = list.createEl("button", { text: t("conn.retry") });
-      retry.onclick = () => void this.refreshToolkits();
+      renderLoadError(this, list, this.toolkitError, () => void this.refreshToolkits());
       return;
     }
     if (this.toolkitFilter === "connected" && !this.connectedLoaded) {
       if (this.connectedError) {
-        list.createDiv({ text: this.connectedError, cls: "ve-block-error" });
-        const retry = list.createEl("button", { text: t("conn.retry") });
-        retry.onclick = () => void this.ensureConnectedToolkits(true);
+        renderLoadError(this, list, this.connectedError, () =>
+          void this.ensureConnectedToolkits(true),
+        );
       } else {
         list.createDiv({ text: t("conn.checkingConnected"), cls: "ve-hint" });
       }

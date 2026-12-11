@@ -45,8 +45,7 @@ export const settingsEn = {
   "settings.userIdConfirm": "Change User ID",
   "settings.groupAccounts": "Connected accounts",
   "settings.accountsName": "Accounts for the current User ID",
-  "settings.accountsDesc":
-    "Connected accounts in Composio for “{userId}”. Display names stay hidden until you press Show.",
+  "settings.accountsDesc": "Accounts connected in Composio for “{userId}”.",
   "settings.accountsNeedKey": "Configure the Project API key to list accounts.",
   "settings.accountsLoading": "Loading accounts…",
   "settings.accountsEmpty": "No connected accounts for this User ID.",
@@ -146,8 +145,8 @@ export const settingsEn = {
   "settings.groupAccountsHeading": "Connected accounts",
   "settings.groupCatalogPolicy": "Catalog and execution",
   "settings.groupCatalogCache": "Caches",
-  "settings.keyDescSaved": "Saved. Choose or create another secret to replace it. {hint}",
-  "settings.keyDescRequired": "Required. Create or choose a secret with the key from Composio → Project Settings → API keys. {hint}",
+  "settings.keyDescSaved": "Saved. Pick or create another secret to replace it.",
+  "settings.keyDescRequired": "Required. Create or pick a secret with your Composio key (Project Settings → API keys).",
   "settings.userIdName": "Composio User ID",
   "settings.userIdDesc": "The name your connected accounts are stored under. Right now: “{userId}”. Changing it creates a new session and you stop seeing the previous one's accounts.",
   "settings.storeName": "Key storage",
@@ -220,4 +219,7 @@ export const settingsEn = {
   "settings.vaults.zonesAndSubvaults": "Zones and subvaults",
   "settings.vaults.rowHint": "Click a zone or subvault to open its control panel.",
   "settings.vaults.openPanelOf": "Open the panel for {name}",
+  "settings.keyPermsSummary": "Recommended permissions",
+  "settings.viewUserIds": "Browse the User IDs that already exist in the project",
+  "settings.accountsConnectApps": "Connect apps in Tools",
 } as const;
