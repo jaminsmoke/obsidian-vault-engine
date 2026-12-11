@@ -12,7 +12,7 @@ import {
   userRuleKindLabel,
 } from "../../protocol/user-rules";
 import { PANEL_CLASS } from "./panel-classes";
-import { actionButton, numberInput, ruleIcon, textInput } from "./panel-inputs";
+import { actionButton, labeledField, numberInput, ruleIcon, textInput } from "./panel-inputs";
 
 export type RuleCreateFormOptions = {
   ownRules: ScopeUserRule[];
@@ -21,7 +21,11 @@ export type RuleCreateFormOptions = {
   onChange: (rules: ScopeUserRule[]) => void;
 };
 
-/** Formulario de alta de regla propia (P219): colapsable, con descripción por tipo. */
+/**
+ * Formulario de alta de regla propia (P219): colapsable, con descripción por tipo.
+ * P237: título «Nueva regla» (el «+ Añadir regla» queda solo en el botón final),
+ * campos etiquetados en rejilla y parámetros del tipo en su propia fila.
+ */
 export function renderRuleCreateForm(parent: HTMLElement, options: RuleCreateFormOptions): void {
   const { ownRules } = options;
   const form = parent.createDiv({ cls: "ve-vault-rule-create" });
@@ -29,8 +33,8 @@ export function renderRuleCreateForm(parent: HTMLElement, options: RuleCreateFor
     cls: "ve-vault-rule-create-title ve-vault-rule-create-toggle",
     type: "button",
   });
-  ruleIcon(formTitle, "plus");
-  formTitle.createSpan({ text: t("vs.panel.ruleAdd") });
+  ruleIcon(formTitle, "list-plus");
+  formTitle.createSpan({ text: t("vs.panel.ruleNew") });
   const chevron = formTitle.createSpan({ cls: "ve-vault-rule-create-chevron" });
   setIcon(chevron, "chevron-down");
 
@@ -44,23 +48,25 @@ export function renderRuleCreateForm(parent: HTMLElement, options: RuleCreateFor
   });
 
   const fields = createBody.createDiv({ cls: "ve-vault-rule-create-fields" });
-  const kindSelect = fields.createEl("select", { cls: "ve-vault-rule-kind-select" });
+  const kindSelect = labeledField(fields, t("vs.panel.ruleKindLabel")).createEl("select", {
+    cls: "ve-vault-rule-kind-select",
+  });
   for (const kind of USER_RULE_KINDS) {
     const option = kindSelect.createEl("option", { text: userRuleKindLabel(kind) });
     option.value = kind;
   }
   kindSelect.setAttribute("aria-label", t("vs.panel.ruleKindLabel"));
   kindSelect.setAttribute("aria-describedby", "ve-vault-rule-kind-desc");
-  const nameInput = fields.createEl("input", {
+  const nameInput = labeledField(fields, t("vs.panel.ruleNamePlaceholder")).createEl("input", {
     cls: PANEL_CLASS.input,
     type: "text",
-    placeholder: t("vs.panel.ruleNamePlaceholder"),
   });
   nameInput.setAttribute("aria-label", t("vs.panel.ruleNamePlaceholder"));
 
+  const params = createBody.createDiv({ cls: "ve-vault-rule-create-params" });
   let newMaxLines = USER_RULE_DEFAULTS.maxLines;
   const maxLinesInput = numberInput(
-    fields,
+    params,
     t("vs.panel.ruleMaxLinesLabel"),
     newMaxLines,
     undefined,
@@ -69,7 +75,7 @@ export function renderRuleCreateForm(parent: HTMLElement, options: RuleCreateFor
     },
   );
 
-  const lintFields = fields.createDiv({ cls: "ve-vault-rule-lint-fields" });
+  const lintFields = params.createDiv({ cls: "ve-vault-rule-lint-fields" });
   const scriptInput = textInput(
     lintFields,
     t("vs.panel.ruleLintScriptLabel"),
@@ -94,7 +100,7 @@ export function renderRuleCreateForm(parent: HTMLElement, options: RuleCreateFor
   setIcon(kindDescIcon, "info");
   const kindDescText = kindDesc.createSpan();
 
-  const markdownFields = fields.createDiv({ cls: "ve-vault-rule-lint-fields" });
+  const markdownFields = params.createDiv({ cls: "ve-vault-rule-lint-fields" });
   let newMaxBlanks = USER_RULE_DEFAULTS.maxConsecutiveBlanks;
   numberInput(
     markdownFields,
@@ -125,7 +131,8 @@ export function renderRuleCreateForm(parent: HTMLElement, options: RuleCreateFor
   kindSelect.addEventListener("change", syncKindFields);
   syncKindFields();
 
-  actionButton(createBody, "plus", t("vs.panel.ruleAdd"), () => {
+  const actions = createBody.createDiv({ cls: "ve-vault-rule-create-actions" });
+  const addButton = actionButton(actions, "plus", t("vs.panel.ruleAdd"), () => {
     const kind = currentKind();
     const taken = new Set([...ownRules.map((r) => r.id), ...options.effectiveIds]);
     const prefix =
@@ -155,4 +162,5 @@ export function renderRuleCreateForm(parent: HTMLElement, options: RuleCreateFor
       },
     ]);
   });
+  addButton.addClass("mod-cta");
 }

@@ -24,6 +24,7 @@ import {
 import { evaluateUserRuleCached } from "../../evaluation/cached";
 import { ruleEvalAdapterForApp } from "../obsidian";
 import { panelChip } from "./panel-chips";
+import { healthSummary } from "./panel-health-summary";
 import { errorText, noticeError } from "../notices";
 
 type HealthItemId = "gitignore" | "hygiene" | "structure" | "icons";
@@ -232,8 +233,17 @@ export function renderPanelHealth(
         : all;
       if (!box.isConnected) return;
       box.empty();
+      const summary = healthSummary(items);
+      const summaryEl = box.createDiv({ cls: "ve-vault-health-summary" });
+      summaryEl.dataset.state = summary.ok === summary.total ? "ok" : "bad";
+      setIcon(
+        summaryEl.createSpan({ cls: "ve-vault-health-summary-icon" }),
+        summary.ok === summary.total ? "heart-pulse" : "alert-triangle",
+      );
+      summaryEl.createSpan({ text: t("vs.panel.healthSummary", summary) });
+      const list = box.createDiv({ cls: "ve-vault-health-list" });
       for (const item of items) {
-        const row = box.createDiv({ cls: "ve-vault-health-row" });
+        const row = list.createDiv({ cls: "ve-vault-health-row" });
         row.dataset.state =
           item.ok === true ? "ok" : item.ok === false ? "bad" : "na";
         const icon = row.createSpan({ cls: "ve-vault-health-icon" });
@@ -275,8 +285,11 @@ export function renderPanelHealth(
         }
       }
       if (options.organize) {
-        new Setting(box)
+        const tools = box.createDiv({ cls: "ve-vault-health-tools" });
+        tools.createDiv({ cls: "ve-vault-health-tools-title", text: t("vs.panel.healthToolsHeading") });
+        new Setting(tools)
           .setName(t("vs.panel.healthOrganize"))
+          .setDesc(t("vs.panel.healthOrganizeDesc"))
           .addButton((button) =>
             button.setButtonText(t("vs.panel.openNode")).onClick(() => {
               openDocumentMoves(plugin);

@@ -1,7 +1,7 @@
 import { Setting, setIcon, type App, type DataAdapter } from "obsidian";
 import { t } from "../../../../core/i18n";
 import type { ProjectVaultSnapshot, VaultZone } from "../../model/types";
-import { confirmCommitGate } from "../commit-gate/commit-gate";
+import { confirmCommitGate, isCommitGateInstalled } from "../commit-gate/commit-gate";
 import { defaultLintExec } from "../lint-exec";
 
 /** Etiqueta localizada de la zona (compartida por cabecera, detalles e issues). */
@@ -36,16 +36,19 @@ export type PanelAdvancedOptions = {
   onGateInstalled: () => void;
 };
 
-/** Sección «Avanzado» del panel (P219): acciones sobre el protocolo y la puerta de commit. */
+/**
+ * Sección «Avanzado» del panel (P219): acciones sobre el protocolo y la puerta de commit.
+ * P237: botones con icono y texto, vista previa con estilo y estado real de la puerta
+ * (solo se ofrece la acción que aplica).
+ */
 export function renderPanelAdvanced(contentEl: HTMLElement, options: PanelAdvancedOptions): void {
   const { path, json } = options;
 
   const bar = contentEl.createDiv({ cls: "ve-vault-actionbar" });
   const action = (icon: string, label: string, run: () => void): void => {
-    const button = bar.createEl("button", { cls: "ve-vault-action" });
-    button.setAttribute("aria-label", label);
-    button.setAttribute("title", label);
-    setIcon(button, icon);
+    const button = bar.createEl("button", { cls: "ve-vault-action", type: "button" });
+    setIcon(button.createSpan({ cls: "ve-vault-action-icon" }), icon);
+    button.createSpan({ text: label });
     button.addEventListener("click", run);
   };
   action("folder-open", t("vs.panel.openProtocol"), () => options.onOpenProtocol(path));
@@ -54,41 +57,51 @@ export function renderPanelAdvanced(contentEl: HTMLElement, options: PanelAdvanc
   action("refresh-cw", t("vs.panel.rediscover"), () => options.onRediscover());
 
   const preview = contentEl.createEl("details", { cls: "ve-vault-json-preview" });
-  preview.createEl("summary", { text: t("vs.panel.preview") });
+  const summary = preview.createEl("summary");
+  setIcon(summary.createSpan({ cls: "ve-vault-json-preview-chevron" }), "chevron-right");
+  summary.createSpan({ text: t("vs.panel.preview") });
+  summary.createSpan({ cls: "ve-vault-json-preview-path", text: path });
   preview.createEl("pre", { text: json });
 
   const fsAdapter = options.adapter as DataAdapter & { getBasePath?: () => string };
   const basePath =
     typeof fsAdapter.getBasePath === "function" ? fsAdapter.getBasePath() : "";
-  new Setting(contentEl)
+  const gate = new Setting(contentEl)
     .setName(t("vs.panel.commitGateTitle"))
-    .setDesc(t("vs.panel.commitGateDesc"))
-    .addButton((button) =>
-      button
-        .setButtonText(t("vs.panel.commitGateInstall"))
-        .onClick(() => {
-          void confirmCommitGate(
-            options.app,
-            true,
-            options.adapter,
-            defaultLintExec,
-            basePath,
-            () => options.onGateInstalled(),
-          );
-        }),
-    )
-    .addButton((button) =>
-      button
-        .setButtonText(t("vs.panel.commitGateUninstall"))
-        .onClick(() => {
-          void confirmCommitGate(
-            options.app,
-            false,
-            options.adapter,
-            defaultLintExec,
-            basePath,
-            () => options.onGateInstalled(),
-          );
-        }),
+    .setDesc(t("vs.panel.commitGateDesc"));
+  gate.settingEl.addClass("ve-vault-commit-gate");
+  const state = gate.nameEl.createSpan({ cls: "ve-vault-gate-state" });
+  state.setText(t("vs.panel.commitGateStateChecking"));
+  const run = (install: boolean): void => {
+    void confirmCommitGate(
+      options.app,
+      install,
+      options.adapter,
+      defaultLintExec,
+      basePath,
+      () => options.onGateInstalled(),
     );
+  };
+
+  void isCommitGateInstalled(options.adapter).then(
+    (installed) => {
+      if (!state.isConnected) return;
+      state.dataset.state = installed ? "on" : "off";
+      state.empty();
+      setIcon(state.createSpan({ cls: "ve-vault-gate-state-icon" }), installed ? "shield-check" : "shield-off");
+      state.createSpan({
+        text: installed ? t("vs.panel.commitGateStateInstalled") : t("vs.panel.commitGateStateMissing"),
+      });
+      gate.addButton((button) => {
+        button
+          .setButtonText(installed ? t("vs.panel.commitGateUninstall") : t("vs.panel.commitGateInstall"))
+          .onClick(() => run(!installed));
+        if (installed) button.setDestructive();
+        else button.setCta();
+      });
+    },
+    () => {
+      if (state.isConnected) state.setText(t("vs.panel.healthCheckError"));
+    },
+  );
 }

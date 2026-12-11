@@ -2,7 +2,7 @@ import { setIcon } from "obsidian";
 import { PANEL_CLASS } from "./panel-classes";
 
 /** Campo con etiqueta en línea (contenedor común de los inputs de reglas). */
-function labeledField(parent: HTMLElement, label: string): HTMLElement {
+export function labeledField(parent: HTMLElement, label: string): HTMLElement {
   const wrap = parent.createSpan({ cls: PANEL_CLASS.field });
   wrap.createSpan({ cls: PANEL_CLASS.fieldLabel, text: label });
   return wrap;

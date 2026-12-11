@@ -60,6 +60,7 @@ function renderAccessSegmented(
     const icon = button.createSpan({ cls: "ve-vault-segment-icon" });
     setIcon(icon, entry.icon);
     button.createSpan({ text: entry.label });
+    setIcon(button.createSpan({ cls: "ve-vault-segment-check" }), "check");
     button.addEventListener("click", () => select(entry.value, false));
     button.addEventListener("keydown", (event) => {
       if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
@@ -112,6 +113,7 @@ function renderRuleEffective(
   options: RuleRowsOptions,
 ): void {
   host.empty();
+  host.createSpan({ cls: "ve-vault-rule-effective-label", text: t("vs.panel.effectiveLabel") });
   if (row.field === "publicAccess") {
     if (row.effective === undefined) {
       panelChip(host, t("vs.panel.valueUnset"), {

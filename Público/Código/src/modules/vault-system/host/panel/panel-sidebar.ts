@@ -43,6 +43,7 @@ export function renderPanelSidebar(
 ): void {
   const { snapshot, selected } = options;
   const tree = parent.createDiv({ cls: "ve-vault-tree" });
+  tree.createDiv({ cls: "ve-vault-sidebar-heading", text: t("vs.panel.sidebarScopes") });
   const nodes: TreeNode[] = [];
   flattenTree(snapshot, { kind: "project" }, 0, nodes);
 
@@ -121,6 +122,7 @@ export function renderPanelSectionMenu(
   },
 ): void {
   const menu = parent.createDiv({ cls: "ve-vault-section-menu" });
+  menu.createDiv({ cls: "ve-vault-sidebar-heading", text: t("vs.panel.sidebarSections") });
   for (const section of options.sections) {
     const item = menu.createEl("button", {
       cls: "ve-vault-section-menu-item",

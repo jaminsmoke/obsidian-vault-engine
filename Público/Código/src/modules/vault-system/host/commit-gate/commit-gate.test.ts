@@ -8,6 +8,7 @@ import {
   COMMIT_GATE_SCRIPT_PATH,
   commitGateScript,
   installCommitGate,
+  isCommitGateInstalled,
   uninstallCommitGate,
   type CommitGateAdapter,
 } from "./commit-gate";
@@ -178,4 +179,16 @@ describe("script generado (repo temporal real)", () => {
       }
     }
   }, 30_000);
+});
+
+describe("estado instalado de la puerta (P237)", () => {
+  test("refleja la instalación y la desinstalación reales", async () => {
+    const { adapter } = fakeAdapter();
+    const git = fakeGit({ hooksPath: null, inside: true });
+    expect(await isCommitGateInstalled(adapter)).toBe(false);
+    await installCommitGate(adapter, git, "/tmp/vault");
+    expect(await isCommitGateInstalled(adapter)).toBe(true);
+    await uninstallCommitGate(adapter, git, "/tmp/vault");
+    expect(await isCommitGateInstalled(adapter)).toBe(false);
+  });
 });

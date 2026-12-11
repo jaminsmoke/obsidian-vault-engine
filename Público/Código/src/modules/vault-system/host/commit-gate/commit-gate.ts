@@ -112,6 +112,13 @@ async function gitConfigGet(exec: LintExec, cwd: string): Promise<string | null>
   return result.code === 0 && value ? value : null;
 }
 
+/** Estado real de la puerta (P237): instalada si existe su script en la bóveda. */
+export async function isCommitGateInstalled(
+  adapter: Pick<CommitGateAdapter, "exists">,
+): Promise<boolean> {
+  return adapter.exists(COMMIT_GATE_SCRIPT_PATH);
+}
+
 /** Instala la puerta de commit (opt-in explícito desde el panel). */
 export async function installCommitGate(
   adapter: CommitGateAdapter,
