@@ -120,7 +120,7 @@ export function renderPanelUserRules(
 
     const meta = row.createDiv({ cls: "ve-vault-rule-meta" });
     meta.createSpan({
-      text: `${userRuleKindLabel(rule.kind)} · ${userRuleParamsSummary(rule.kind, rule.params)}`,
+      text: userRuleParamsSummary(rule.kind, rule.params),
     });
     const stateHost = meta.createSpan({ cls: "ve-vault-rule-state-text" });
     stateHost.dataset.state = rule.enabled ? "enabled" : "disabled";
@@ -176,7 +176,12 @@ export function renderPanelUserRules(
         );
       }
       if (rule.kind === "lintClean") {
-        const scriptInput = actions.createEl("input", {
+        const scriptWrap = actions.createSpan({ cls: "ve-vault-rule-number" });
+        scriptWrap.createSpan({
+          cls: "ve-vault-rule-number-label",
+          text: t("vs.panel.ruleLintScriptLabel"),
+        });
+        const scriptInput = scriptWrap.createEl("input", {
           cls: "ve-vault-rule-input ve-vault-rule-input-inline",
           type: "text",
         });
@@ -325,18 +330,33 @@ export function renderPanelUserRules(
   }
 
   const form = parent.createDiv({ cls: "ve-vault-rule-create" });
-  const formTitle = form.createDiv({ cls: "ve-vault-rule-create-title" });
+  const formTitle = form.createEl("button", {
+    cls: "ve-vault-rule-create-title ve-vault-rule-create-toggle",
+    type: "button",
+  });
   const formIcon = formTitle.createSpan({ cls: "ve-vault-rule-icon" });
   setIcon(formIcon, "plus");
   formTitle.createSpan({ text: t("vs.panel.ruleAdd") });
+  const chevron = formTitle.createSpan({ cls: "ve-vault-rule-create-chevron" });
+  setIcon(chevron, "chevron-down");
 
-  const fields = form.createDiv({ cls: "ve-vault-rule-create-fields" });
+  const createBody = form.createDiv({ cls: "ve-vault-rule-create-body" });
+  const formOpenByDefault = effective.length === 0;
+  createBody.hidden = !formOpenByDefault;
+  formTitle.setAttribute("aria-expanded", String(formOpenByDefault));
+  formTitle.addEventListener("click", () => {
+    createBody.hidden = !createBody.hidden;
+    formTitle.setAttribute("aria-expanded", String(!createBody.hidden));
+  });
+
+  const fields = createBody.createDiv({ cls: "ve-vault-rule-create-fields" });
   const kindSelect = fields.createEl("select", { cls: "ve-vault-rule-kind-select" });
   for (const kind of USER_RULE_KINDS) {
     const option = kindSelect.createEl("option", { text: userRuleKindLabel(kind) });
     option.value = kind;
   }
   kindSelect.setAttribute("aria-label", t("vs.panel.ruleKindLabel"));
+  kindSelect.setAttribute("aria-describedby", "ve-vault-rule-kind-desc");
   const nameInput = fields.createEl("input", {
     cls: "ve-vault-rule-input",
     type: "text",
@@ -356,7 +376,12 @@ export function renderPanelUserRules(
   );
 
   const lintFields = fields.createDiv({ cls: "ve-vault-rule-lint-fields" });
-  const scriptInput = lintFields.createEl("input", {
+  const scriptWrap = lintFields.createSpan({ cls: "ve-vault-rule-number" });
+  scriptWrap.createSpan({
+    cls: "ve-vault-rule-number-label",
+    text: t("vs.panel.ruleLintScriptLabel"),
+  });
+  const scriptInput = scriptWrap.createEl("input", {
     cls: "ve-vault-rule-input ve-vault-rule-input-inline",
     type: "text",
   });
@@ -373,16 +398,31 @@ export function renderPanelUserRules(
     },
   );
 
+  const kindDesc = createBody.createDiv({
+    cls: "ve-vault-rule-kind-desc",
+    attr: { id: "ve-vault-rule-kind-desc" },
+  });
+  const kindDescIcon = kindDesc.createSpan({ cls: "ve-vault-rule-kind-desc-icon" });
+  setIcon(kindDescIcon, "info");
+  const kindDescText = kindDesc.createSpan();
+
   const currentKind = (): UserRuleKind => kindSelect.value as UserRuleKind;
   const syncKindFields = (): void => {
     const kind = currentKind();
     maxLinesInput.closest(".ve-vault-rule-number")?.toggleAttribute("hidden", kind !== "maxLinesPerFile");
     lintFields.hidden = kind !== "lintClean";
+    kindDescText.setText(
+      kind === "lintClean"
+        ? t("vs.panel.ruleKindDescLintClean")
+        : kind === "linkCheck"
+          ? t("vs.panel.ruleKindDescLinkCheck")
+          : t("vs.panel.ruleKindDescMaxLines"),
+    );
   };
   kindSelect.addEventListener("change", syncKindFields);
   syncKindFields();
 
-  actionButton(form, "plus", t("vs.panel.ruleAdd"), () => {
+  actionButton(createBody, "plus", t("vs.panel.ruleAdd"), () => {
     const kind = currentKind();
     const taken = new Set([...ownRules.map((r) => r.id), ...effective.map((r) => r.id)]);
     const prefix = kind === "lintClean" ? "lint" : kind === "linkCheck" ? "links" : "max-lines";
@@ -452,16 +492,13 @@ export async function refreshPanelRuleStatuses(
       if (!el.isConnected) return;
       el.dataset.status = result.status;
       const worst = result.offenders[0];
-      const worstText = worst
-        ? worst.target
-          ? t("vs.panel.ruleLinkWorst", { path: worst.path, target: worst.target })
-          : t("vs.panel.ruleEvalWorst", { path: worst.path, lines: worst.lines })
-        : "";
       el.textContent =
         result.status === "ok"
           ? t("vs.panel.ruleEvalOk", { count: result.scanned })
           : result.status === "fail"
-            ? `${worst?.target ? t("vs.panel.ruleLinkFail", { count: result.violationCount }) : t("vs.panel.ruleEvalFail", { count: result.violationCount })}${worstText ? ` — ${worstText}` : ""}`
+            ? worst?.target
+              ? t("vs.panel.ruleLinkFail", { count: result.violationCount })
+              : t("vs.panel.ruleEvalFail", { count: result.violationCount })
             : result.status === "unknown"
               ? t("vs.panel.ruleEvalUnknown", { count: result.scanned })
               : t("vs.panel.ruleEvalError");

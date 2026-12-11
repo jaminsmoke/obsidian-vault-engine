@@ -123,7 +123,9 @@ Ajustes → Vault Engine Tools se organiza por páginas:
   **Reglas** reúne, en una sola sección, tus reglas personalizadas (grupo
   «Tus reglas») y las del sistema (grupo «Del sistema», con candado). Las tuyas
   se definen por ámbito desde el catálogo cerrado (hoy: máx. líneas por
-  archivo), se heredan hacia abajo y se ven en cada panel con su origen; en un
+  archivo, lint del proyecto y enlaces; al elegir el tipo en el alta, una
+  descripción breve explica qué comprueba cada uno), se heredan hacia abajo y
+  se ven en cada panel con su origen; en un
   nivel inferior puedes apagarlas o estrechar sus parámetros, nunca aflojar lo
   heredado, y puedes **bloquearlas** en un nivel para que no se puedan tocar
   desde abajo (solo ese nivel las desbloquea; bloqueada ≠ apagada: se sigue
