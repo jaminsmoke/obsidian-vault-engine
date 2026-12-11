@@ -1,6 +1,6 @@
-import { t } from "../../../../core/i18n";
-import { eventSubtypes } from "./families/event";
-import type { EventKind, EventNode } from "./types";
+import { t } from "../../../../../../core/i18n";
+import { eventSubtypes } from "./index";
+import type { EventKind, EventNode } from "../../types";
 
 /** Subtipos de Evento; se declaran en `families/event`. */
 export const eventKinds = eventSubtypes;

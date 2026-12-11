@@ -1,5 +1,5 @@
-import { t } from "../../../../core/i18n";
-import type { WorkflowNode } from "./types";
+import { t } from "../../../../../../core/i18n";
+import type { WorkflowNode } from "../../types";
 
 /** Los cuatro tipos que forman la familia Llamada. */
 export type CallDestination = "tool" | "call" | "dataview" | "templater";

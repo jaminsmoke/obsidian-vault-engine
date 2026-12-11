@@ -1,4 +1,4 @@
-import type { WorkflowInput } from "./types";
+import type { WorkflowInput } from "../../types";
 
 export type CallContractStatus = "ok" | "missing" | "ambiguous" | "unreadable";
 

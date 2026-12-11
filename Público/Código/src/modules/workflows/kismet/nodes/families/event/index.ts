@@ -1,7 +1,7 @@
 import { t } from "../../../../../../core/i18n";
 import type { EventSubtypeDefinition, FamilyDefinition, NodeDefinition } from "../../definition";
 import { familyPalette, typePalette } from "../../node-palette";
-import { DEBOUNCE_DEFAULT_MS, formatDuration, INTERVAL_DEFAULT_MS } from "../../schedule";
+import { DEBOUNCE_DEFAULT_MS, formatDuration, INTERVAL_DEFAULT_MS } from "./schedule";
 import type { EventKind } from "../../types";
 
 const accent = typePalette.event.accent;

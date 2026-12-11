@@ -1,8 +1,8 @@
 import { asText } from "../../../../../core/data";
 import { t, type MessageKey } from "../../../../../core/i18n";
 import { errorMessage } from "../../../../../core/runtime/errors";
-import { eventKindList, eventKinds, isAutomaticEventKind } from "../../nodes/event-presentation";
-import { inputRowsFromSpecs, specsFromInputRows, type InputRow } from "../../nodes/input-rows";
+import { eventKindList, eventKinds, isAutomaticEventKind } from "../../nodes/families/event/presentation";
+import { inputRowsFromSpecs, specsFromInputRows, type InputRow } from "../../nodes/families/event/input-rows";
 import type { EventKind, EventNode } from "../../nodes/types";
 import { detailArray } from "../ui/array";
 import {

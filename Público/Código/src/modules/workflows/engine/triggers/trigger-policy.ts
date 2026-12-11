@@ -1,6 +1,6 @@
 import { isTrustedNotePath, type SafeModeSettings } from "../../../../core/security/policy/safe-mode";
 import { t } from "../../../../core/i18n";
-import { isAutomaticEventKind } from "../../kismet/nodes/event-presentation";
+import { isAutomaticEventKind } from "../../kismet/nodes/families/event/presentation";
 import type { EventKind } from "../../kismet/nodes/types";
 import type { WorkpageOpening } from "../../../workpages/open-context";
 

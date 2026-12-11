@@ -1,5 +1,5 @@
 import { t } from "../../../../../core/i18n";
-import { weekdayDisplayOrder } from "../../nodes/schedule";
+import { weekdayDisplayOrder } from "../../nodes/families/event/schedule";
 import type { Weekday } from "../../nodes/types";
 import { el, uniqueId } from "./dom";
 

@@ -1,7 +1,7 @@
 import type { ComposioTool } from "../../../../integrations/others/composio/client";
 import { t } from "../../../../core/i18n";
-import { inputName } from "./inputs";
-import { ifOperatorLabels } from "./parse";
+import { inputName } from "./families/event/inputs";
+import { ifOperatorLabels } from "./families/control/parse";
 import type { DataviewNode, EventNode, WorkflowInput, WorkflowNode } from "./types";
 
 type SummaryContext = {

@@ -1,4 +1,4 @@
-import type { Weekday } from "./types";
+import type { Weekday } from "../../types";
 
 /** Días en el orden de `Date.getDay()` (0 = domingo). */
 export const weekdayList: readonly Weekday[] = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];

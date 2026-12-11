@@ -1,6 +1,6 @@
 import { asText } from "../../../../../core/data";
 import { t } from "../../../../../core/i18n";
-import { ifOperatorLabels, ifOperators, ifValueFromText, type IfOperator } from "../../nodes/parse";
+import { ifOperatorLabels, ifOperators, ifValueFromText, type IfOperator } from "../../nodes/families/control/parse";
 import type { IfNode } from "../../nodes/types";
 import { selectControl, textControl } from "../ui/controls";
 import { detailSection } from "../ui/section";

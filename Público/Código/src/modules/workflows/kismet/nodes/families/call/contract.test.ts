@@ -4,7 +4,7 @@ import {
   returnOutputsFromNodes,
   validateCallContract,
   type CallContract,
-} from "./call-contract";
+} from "./contract";
 
 const okContract = (): CallContract => ({
   status: "ok",

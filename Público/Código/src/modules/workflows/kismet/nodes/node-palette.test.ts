@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { headerStyleFor, headerStyles } from "../editor/renderer/renderer-icons";
 import type { NodeKind } from "./definition";
-import { eventKindList, eventKinds } from "./event-presentation";
+import { eventKindList, eventKinds } from "./families/event/presentation";
 import { familyList, glyphAccents, nodeFamilies, nodeLibrary } from "./library";
 import { familyPalette, typePalette } from "./node-palette";
 import type { EventKind } from "./types";

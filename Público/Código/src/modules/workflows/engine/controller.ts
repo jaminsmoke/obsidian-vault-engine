@@ -5,7 +5,7 @@ import type { WorkpageOpening } from "../../workpages/open-context";
 import { canUseLogicalWorkflows } from "../../vault-system";
 import type { WorkflowHost } from "../host";
 import type { WorkflowGraph } from "../kismet/document/graph";
-import type { CallContract } from "../kismet/nodes/call-contract";
+import type { CallContract } from "../kismet/nodes/families/call/contract";
 import type { WorkflowInput } from "../kismet/nodes/types";
 import type { WorkflowTarget } from "../registry/entries";
 import { createWorkflowRegistry } from "../registry/obsidian";

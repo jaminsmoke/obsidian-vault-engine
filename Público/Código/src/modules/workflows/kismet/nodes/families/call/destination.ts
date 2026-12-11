@@ -1,6 +1,6 @@
-import { t } from "../../../../core/i18n";
-import { parseWorkflowNode } from "./parse";
-import type { CallDestination, CallFamilyNode } from "./call-presentation";
+import { t } from "../../../../../../core/i18n";
+import { parseWorkflowNode } from "../../parse";
+import type { CallDestination, CallFamilyNode } from "./presentation";
 
 export type DestinationChoice = { tool?: string; workflow?: string };
 

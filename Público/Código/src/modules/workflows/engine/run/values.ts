@@ -1,7 +1,7 @@
 import { isRecord } from "../../../../core/data/guards";
 import { getByPath } from "../../../../core/data";
 import { t } from "../../../../core/i18n";
-import { inputName } from "../../kismet/nodes/inputs";
+import { inputName } from "../../kismet/nodes/families/event/inputs";
 import type { IfNode, PrintNode } from "../../kismet/nodes/types";
 import type { WorkflowInputs, WorkflowVars } from "./inputs";
 

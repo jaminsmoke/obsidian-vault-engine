@@ -1,4 +1,4 @@
-import { localMinute } from "../../kismet/nodes/schedule";
+import { localMinute } from "../../kismet/nodes/families/event/schedule";
 import type { WorkflowEntry } from "../../registry/entries";
 
 type Timers = {

@@ -1,6 +1,6 @@
 import { t } from "../../../../core/i18n";
-import { eventKinds, isAutomaticEventKind } from "../nodes/event-presentation";
-import { formatDuration } from "../nodes/schedule";
+import { eventKinds, isAutomaticEventKind } from "../nodes/families/event/presentation";
+import { formatDuration } from "../nodes/families/event/schedule";
 import type { EventNode, WorkflowNode } from "../nodes/types";
 import type { WorkflowGraph } from "../document/graph";
 

@@ -1,7 +1,7 @@
 import { setIcon } from "obsidian";
 import { t } from "../../../../core/i18n";
-import { callDestinations, isCallNode } from "../../kismet/nodes/call-presentation";
-import { describeEvent } from "../../kismet/nodes/event-presentation";
+import { callDestinations, isCallNode } from "../../kismet/nodes/families/call/presentation";
+import { describeEvent } from "../../kismet/nodes/families/event/presentation";
 import { nodeFamilies, nodeLibrary } from "../../kismet/nodes/library";
 import { nodeSummary } from "../../kismet/nodes/summary";
 import type { WorkflowNode } from "../../kismet/nodes/types";

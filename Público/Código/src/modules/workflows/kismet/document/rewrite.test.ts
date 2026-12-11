@@ -4,7 +4,8 @@ import { openWorkflowFence, WORKFLOW_FENCE_LANG } from "../../shared/fence";
 import { readWorkflowGraph } from "./graph";
 import { canvasText, patchCanvas, patchCardText, rewriteCardInJson, type Yaml } from "./rewrite";
 import { workflowSource } from "./graph";
-import { ifValueFromText, parseIfSettings, parseWorkflowNode } from "../nodes/parse";
+import { ifValueFromText, parseIfSettings } from "../nodes/families/control/parse";
+import { parseWorkflowNode } from "../nodes/parse";
 
 const yaml: Yaml = {
   parse: (source) => Bun.YAML.parse(source),

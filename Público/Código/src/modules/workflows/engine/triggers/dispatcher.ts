@@ -3,7 +3,7 @@ import { isTrustedNotePath } from "../../../../core/security/policy/safe-mode";
 import type { WorkpageOpening } from "../../../workpages/open-context";
 import { canUseLogicalWorkflows } from "../../../vault-system";
 import type { WorkflowHost } from "../../host";
-import { DEBOUNCE_DEFAULT_MS } from "../../kismet/nodes/schedule";
+import { DEBOUNCE_DEFAULT_MS } from "../../kismet/nodes/families/event/schedule";
 import type { WorkflowLookup } from "../../registry/lookup";
 import { runKey } from "../run/run-key";
 import { FileOpenGuard } from "./file-open";

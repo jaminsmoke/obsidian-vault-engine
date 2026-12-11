@@ -1,5 +1,5 @@
 import { isRecord } from "../../../../core/data/guards";
-import { eventKinds } from "./event-presentation";
+import { eventKinds } from "./families/event/presentation";
 import { nodeLibrary } from "./library";
 import type { WorkflowNode } from "./types";
 

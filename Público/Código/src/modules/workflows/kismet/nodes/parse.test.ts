@@ -1,12 +1,8 @@
 ﻿import { describe, expect, test } from "bun:test";
 import { withLocale } from "../../../../core/i18n";
-import {
-  ifOperators,
-  ifValueFromText,
-  parseDataviewSettings,
-  parseIfSettings,
-  parseWorkflowNode,
-} from "./parse";
+import { parseDataviewSettings } from "./families/call/parse";
+import { ifOperators, ifValueFromText, parseIfSettings } from "./families/control/parse";
+import { parseWorkflowNode } from "./parse";
 
 describe("parseIfSettings", () => {
   test("exige un objeto", () => {

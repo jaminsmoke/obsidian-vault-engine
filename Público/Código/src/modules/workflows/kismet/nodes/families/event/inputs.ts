@@ -1,6 +1,6 @@
-import { isRecord } from "../../../../core/data/guards";
-import { t } from "../../../../core/i18n";
-import type { WorkflowInput } from "./types";
+import { isRecord } from "../../../../../../core/data/guards";
+import { t } from "../../../../../../core/i18n";
+import type { WorkflowInput } from "../../types";
 
 const reference = /^\{\{\s*input\.([a-z][a-z0-9_]*)\s*\}\}$/;
 const namePattern = /^[a-z][a-z0-9_]*$/;

@@ -1,4 +1,4 @@
-import type { ComposioTool } from "../../../../integrations/others/composio/client";
+import type { ComposioTool } from "../../../../../../integrations/others/composio/client";
 
 function toolTags(tool: Pick<ComposioTool, "tags">): string[] {
   return (tool.tags ?? []).map((tag) => tag.toLowerCase());

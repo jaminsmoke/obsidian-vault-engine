@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
-import type { ToolNode, WorkflowNode } from "./types";
-import { destinationPatch } from "./call-destination";
-import { callDestinationList, isCallNode } from "./call-presentation";
+import type { ToolNode, WorkflowNode } from "../../types";
+import { destinationPatch } from "./destination";
+import { callDestinationList, isCallNode } from "./presentation";
 
 const tool: ToolNode = {
   id: "leer", label: "Leer repos", type: "tool", tool: "GITHUB_LIST_REPOSITORIES",

@@ -6,7 +6,8 @@ Puerta pública: `index.ts`. Su parte pura (sin Obsidian, usable en tests de otr
 | --- | --- |
 | `kismet/` | Todo el grafo de nodos. |
 | `kismet/document/` | Formato `.workflow` (JSON de tarjetas y flechas), lectura del grafo y reescritura de tarjetas. |
-| `kismet/nodes/` | Tipos de nodo, parseo, resúmenes y pines. `definition.ts` es el contrato `NodeDefinition`; `families/<familia>/` declara cada tipo (y los subtipos de Evento); `library.ts` es el registro central; `node-palette.ts`, la única fuente de color. |
+| `kismet/nodes/` | Tipos de nodo, parseo, resúmenes y pines. `definition.ts` es el contrato `NodeDefinition`; `library.ts` es el registro central; `node-palette.ts`, la única fuente de color; `parse.ts` valida lo común y delega en cada familia (`fields.ts` son los helpers compartidos). |
+| `kismet/nodes/families/<familia>/` | Todo lo propio de cada familia: `index.ts` declara sus tipos (y los subtipos de Evento) y `parse.ts` los valida. `event/` añade presentación, horarios (`schedule.ts`) y entradas (`inputs.ts`, `input-rows.ts`); `call/`, presentación, destino, contrato y tools de lectura/escritura (`read-tools.ts`). |
 | `kismet/editor/` | Editor propio de `.workflow`: `view.ts`, `surface.ts`, `commands.ts`, `styles.css`. |
 | `kismet/editor/renderer/` | Renderer Canvas 2D: geometría, cámara, iconos y contraste. |
 | `kismet/editor/scene/` | Escena (nodos, pines, cables), documento editable, historial, controles y eventos. |

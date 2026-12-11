@@ -1,7 +1,7 @@
 import { t } from "../../../../core/i18n";
 import { errorMessage } from "../../../../core/runtime/errors";
 import type { WorkflowGraph } from "../../kismet/document/graph";
-import { returnOutputsFromNodes, type CallContract } from "../../kismet/nodes/call-contract";
+import { returnOutputsFromNodes, type CallContract } from "../../kismet/nodes/families/call/contract";
 import type { WorkflowTarget } from "../../registry/entries";
 
 type ContractDeps = {

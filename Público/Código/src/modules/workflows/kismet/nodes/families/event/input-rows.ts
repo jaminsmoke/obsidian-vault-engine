@@ -1,6 +1,6 @@
-import { t } from "../../../../core/i18n";
+import { t } from "../../../../../../core/i18n";
 import { parseInputs } from "./inputs";
-import type { WorkflowInput } from "./types";
+import type { WorkflowInput } from "../../types";
 
 /** Fila editable de un parámetro (`inputs`) o variable (`vars`) del evento. */
 export type InputRow = {

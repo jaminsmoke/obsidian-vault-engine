@@ -4,7 +4,7 @@ import { errorMessage } from "../../../../../core/runtime/errors";
 import type { WorkflowGraph } from "../../document/graph";
 import { eventSubtypes } from "../../nodes/families/event";
 import { parseWorkflowNode } from "../../nodes/parse";
-import { formatDuration } from "../../nodes/schedule";
+import { formatDuration } from "../../nodes/families/event/schedule";
 import type { EventKind } from "../../nodes/types";
 
 /** Configuración YAML del nodo tras aplicar el cambio (`undefined` borra la clave). */

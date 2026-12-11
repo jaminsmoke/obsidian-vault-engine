@@ -1,4 +1,4 @@
-import { eventKindList, eventKinds } from "../nodes/event-presentation";
+import { eventKindList, eventKinds } from "../nodes/families/event/presentation";
 import { nodeFamilies, nodeLibrary, type NodeDefinition, type NodeFamily } from "../nodes/library";
 import type { EventKind } from "../nodes/types";
 

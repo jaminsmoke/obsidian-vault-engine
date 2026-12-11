@@ -4,7 +4,7 @@ import { readWorkflowGraph, workflowSource, type WorkflowEdge, type WorkflowGrap
 import { patchCardText, replaceCardSource } from "../../document/rewrite";
 import { parseWorkflowDocument, serializeWorkflowDocument, type WorkflowDocument } from "../../document/format";
 import type { WorkflowNode } from "../../nodes/types";
-import { callDestinationList } from "../../nodes/call-presentation";
+import { callDestinationList } from "../../nodes/families/call/presentation";
 import { createNodeText, nextNodeId, nodeFamilies } from "../../nodes/library";
 import type { NodeChoice } from "../../palette/node-picker";
 

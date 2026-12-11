@@ -2,7 +2,7 @@ import { expect, test } from "bun:test";
 import { withLocale } from "../../../../core/i18n";
 import { existingNodeIds, readWorkflowGraph } from "../document/graph";
 import { createNodeText, nextNodeId, nodeFamilies, nodeLibrary } from "./library";
-import { isWorkflowReadTool } from "./read-tools";
+import { isWorkflowReadTool } from "./families/call/read-tools";
 
 test("las cinco familias reparten los diez tipos", () => {
   expect(Object.keys(nodeFamilies)).toEqual(["event", "call", "control", "variable", "output"]);

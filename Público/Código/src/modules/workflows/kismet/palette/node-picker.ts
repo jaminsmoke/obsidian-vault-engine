@@ -2,9 +2,9 @@ import { Notice } from "obsidian";
 import { t } from "../../../../core/i18n";
 import { errorMessage } from "../../../../core/runtime/errors";
 import type { WorkflowHost } from "../../host";
-import { eventKindList, eventKinds } from "../nodes/event-presentation";
+import { eventKindList, eventKinds } from "../nodes/families/event/presentation";
 import type { NodeDefinition } from "../nodes/library";
-import { isWorkflowWriteTool, workflowSelectableTools } from "../nodes/read-tools";
+import { isWorkflowWriteTool, workflowSelectableTools } from "../nodes/families/call/read-tools";
 import type { EventKind } from "../nodes/types";
 import {
   buildFamilyTypeChoices,

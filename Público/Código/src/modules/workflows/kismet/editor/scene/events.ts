@@ -1,5 +1,5 @@
 import { t } from "../../../../../core/i18n";
-import { describeEvent } from "../../nodes/event-presentation";
+import { describeEvent } from "../../nodes/families/event/presentation";
 import type { EventNode } from "../../nodes/types";
 
 function customTitle(node: EventNode): string | undefined {

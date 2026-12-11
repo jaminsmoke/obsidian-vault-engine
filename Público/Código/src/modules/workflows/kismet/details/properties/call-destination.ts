@@ -2,11 +2,11 @@ import { Notice } from "obsidian";
 import { t } from "../../../../../core/i18n";
 import { errorMessage } from "../../../../../core/runtime/errors";
 import { ConfirmMessageModal } from "../../../../../ui/modals";
-import { destinationPatch, type DestinationChoice } from "../../nodes/call-destination";
+import { destinationPatch, type DestinationChoice } from "../../nodes/families/call/destination";
 import {
   callDestinationList, callDestinations, isCallNode, type CallDestination,
-} from "../../nodes/call-presentation";
-import { isWorkflowWriteTool, workflowSelectableTools } from "../../nodes/read-tools";
+} from "../../nodes/families/call/presentation";
+import { isWorkflowWriteTool, workflowSelectableTools } from "../../nodes/families/call/read-tools";
 import { WorkflowPicker } from "../../../shared/picker";
 import { selectControl } from "../ui/controls";
 import type { PropertyContext } from "./context";

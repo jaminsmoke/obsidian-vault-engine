@@ -1,7 +1,7 @@
 import { t } from "../../../../../core/i18n";
 import type { WorkflowEdge, WorkflowPort } from "../../document/graph";
-import { callDestinations, isCallNode } from "../../nodes/call-presentation";
-import { inputName } from "../../nodes/inputs";
+import { callDestinations, isCallNode } from "../../nodes/families/call/presentation";
+import { inputName } from "../../nodes/families/event/inputs";
 import { nodeFamilies, nodeLibrary } from "../../nodes/library";
 import type { EventNode, WorkflowNode } from "../../nodes/types";
 
