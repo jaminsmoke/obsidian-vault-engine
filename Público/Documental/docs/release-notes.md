@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.78
+
+- **El panel de control es un dashboard navegable (P196).** Una sola ventana permite bajar de Project a Zona y a SubVault y volver por la ruta de migas, con datos reales del snapshot (id, ruta, git, publicación, subbóvedas visibles/totales y track). Los hechos de protocolo muestran su valor concreto con candado, y se puede abrir el protocolo del nodo, copiar su ruta o su JSON, ver una vista previa de solo lectura y **Re-descubrir** tras editar el archivo a mano. Guardar ya no cierra el panel: lo refresca en el sitio.
+
 ## 0.8.77
 
 - **Deshacer tolera la reescritura de enlaces de Obsidian.** El diario guarda una huella del Markdown sin destinos de enlace y la recalcula al terminar el lote; un cambio causado por la actualización automática de enlaces ya no bloquea el deshacer, mientras que una edición real sigue siendo un conflicto. Las pestañas diferidas de workflow y work page se refrescan también con reintentos tras restaurar el layout.

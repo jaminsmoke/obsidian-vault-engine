@@ -105,8 +105,11 @@ Ajustes → Vault Engine Tools se organiza por páginas:
 - **General**: idioma del plugin y subpágina **Bóvedas**. Ahí ves el Project
   Vault (raíz, git y publicación), las zonas **Privada** y **Pública** con su
   número de subbóvedas, cada subbóveda con tipo y acceso público, y los avisos
-  de contención. Cada nodo tiene **Abrir panel**; también puedes organizar
-  documentos o inicializar el proyecto. Si la bóveda aún no es un Project
+  de contención. Cada nodo tiene **Abrir panel**, un dashboard que navega de
+  Project a Zona y SubVault sin cerrarse, resume git, publicación, track y
+  subbóvedas, y permite abrir o copiar el protocolo, verlo en JSON y
+  **Re-descubrir** tras editarlo a mano. También puedes organizar documentos o
+  inicializar el proyecto. Si la bóveda aún no es un Project
   Vault, la página ofrece crearlo. La fila **Ajustes de Obsidian** decide si
   la higiene puede editar `.obsidian/app.json` (preguntar, permitido o no
   aplicar) para ocultar ruido y detectar todas las extensiones.

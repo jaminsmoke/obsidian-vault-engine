@@ -12,6 +12,8 @@ import type {
 export type ProtocolFact = {
   id: string;
   messageKey: MessageKey;
+  /** Valor concreto del nodo que el panel muestra junto a la explicación (P196). */
+  value?: string;
 };
 
 /** Capa de opcionales en la cascada project → zone → subvault. */
@@ -123,39 +125,48 @@ export function optionalLayersForTarget(
   return layers;
 }
 
-/** Hechos de protocolo fijos según el nodo. */
+/** Hechos de protocolo fijos según el nodo, con el valor concreto (P196). */
 export function protocolFactsFor(
   target:
-    | { kind: "project"; id: string }
-    | { kind: "zone"; zone: VaultZone }
-    | { kind: "subvault"; type: VaultType; zone: VaultZone },
+    | { kind: "project"; id: string; zones?: { private: string; public: string } }
+    | { kind: "zone"; zone: VaultZone; path?: string }
+    | { kind: "subvault"; type: VaultType; zone: VaultZone; path?: string },
 ): ProtocolFact[] {
   switch (target.kind) {
-    case "project":
+    case "project": {
+      const zones = target.zones
+        ? `${target.zones.private}, ${target.zones.public}`
+        : undefined;
       return [
-        { id: "project-id", messageKey: "vs.protocol.projectId" },
-        { id: "project-zones", messageKey: "vs.protocol.projectZones" },
+        { id: "project-id", messageKey: "vs.protocol.projectId", value: target.id },
+        { id: "project-zones", messageKey: "vs.protocol.projectZones", value: zones },
       ];
+    }
     case "zone":
       if (target.zone === "private") {
         return [
-          { id: "private-local", messageKey: "vs.protocol.privateLocalOk" },
+          { id: "private-local", messageKey: "vs.protocol.privateLocalOk", value: target.path },
           { id: "private-no-remote", messageKey: "vs.protocol.privateNoRemote" },
           { id: "private-no-publish", messageKey: "vs.protocol.privateNoPublish" },
         ];
       }
       return [
-        { id: "public-publishable", messageKey: "vs.protocol.publicPublishable" },
+        {
+          id: "public-publishable",
+          messageKey: "vs.protocol.publicPublishable",
+          value: target.path,
+        },
       ];
     case "subvault": {
       const facts: ProtocolFact[] = [
-        { id: "subvault-type", messageKey: "vs.protocol.subvaultType" },
-        { id: "subvault-zone", messageKey: "vs.protocol.subvaultZone" },
+        { id: "subvault-type", messageKey: "vs.protocol.subvaultType", value: target.type },
+        { id: "subvault-zone", messageKey: "vs.protocol.subvaultZone", value: target.zone },
       ];
       if (target.zone === "private") {
         facts.push({
           id: "private-no-remote",
           messageKey: "vs.protocol.privateNoRemote",
+          value: target.path,
         });
       }
       return facts;
