@@ -5,6 +5,7 @@ Cuerpo publicado en cada release de GitHub.
 ## Sin publicar
 
 - **Alcance de Composio ante fallos transitorios (P221).** La sonda degrada la clave a solo lectura solo ante un HTTP 403. Un error de red, un 429 o un 5xx deja el alcance sin determinar, no lo guarda como degradación y Conexión y Estado ofrecen reintentar sin pedir otra clave. El aviso de clave de solo lectura ya no promete el catálogo de apps, que sigue necesitando sesión.
+- **Lint en Windows (P222).** `npm`, `pnpm` y `yarn` se lanzan por su shim `.cmd` sin activar un shell (`bun` sigue siendo un ejecutable). Si el proceso no arranca, el mensaje nombra el binario y la causa. «Confiar en esta carpeta» avisa de que también confía en notas y bloques, y en la raíz del proyecto el modo seguro explica por qué no puede ejecutarse.
 
 ## 0.8.92
 

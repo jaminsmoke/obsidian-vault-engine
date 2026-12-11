@@ -2,12 +2,22 @@ import type {
   RuleEvalAdapter,
   RuleEvaluation,
 } from "./types";
+import { isLintSpawnFailure, lintExecErrorText } from "./lint-bin";
+
+export type LintExecResult = {
+  code: number;
+  output: string;
+  /** Binario que se intentó lanzar (`npm.cmd`, `bun`…). */
+  binary?: string;
+  /** Causa corta: `ENOENT`, `exit 1`, … */
+  cause?: string;
+};
 
 export type LintExec = (
   argv: string[],
   cwd: string,
   timeoutMs: number,
-) => Promise<{ code: number; output: string }>;
+) => Promise<LintExecResult>;
 
 export type ResolvedLintCommand = {
   argv: string[];
@@ -108,7 +118,9 @@ export async function executeResolvedLint(
   maxWarnings: number,
 ): Promise<RuleEvaluation> {
   const result = await exec(resolved.argv, resolved.cwd, 120_000);
-  if (result.code === -1 && !result.output.trim()) {
+  if (isLintSpawnFailure(result)) {
+    const binary = result.binary || resolved.argv[0] || resolved.command;
+    const cause = result.cause || (result.code === -1 ? "ENOENT" : `exit ${result.code}`);
     return {
       status: "error",
       scanned: 0,
@@ -117,6 +129,7 @@ export async function executeResolvedLint(
       partial: false,
       ran: false,
       command: resolved.command,
+      detail: lintExecErrorText(binary, cause, result.output),
     };
   }
   const { errors, warnings } = parseLintCounts(result.output);

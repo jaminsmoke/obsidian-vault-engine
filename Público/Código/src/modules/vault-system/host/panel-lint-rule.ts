@@ -11,6 +11,7 @@ import {
   decideLintRun,
   defaultLintExec,
   executeResolvedLint,
+  lintSafeModeBlock,
   resolveLintCommand,
   type ResolvedLintCommand,
   type RuleEvalAdapter,
@@ -142,7 +143,10 @@ export async function runPanelLintRule(
 
   if (decision === "blocked-safe-mode") {
     el.dataset.status = "unknown";
-    el.textContent = t("vs.panel.ruleLintBlockedSafeMode");
+    el.textContent =
+      lintSafeModeBlock(scopePath) === "root"
+        ? t("vs.panel.ruleLintBlockedRoot")
+        : t("vs.panel.ruleLintBlockedSafeMode");
     new Notice(el.textContent);
     return;
   }
@@ -177,7 +181,7 @@ export async function runPanelLintRule(
             errors: result.errors ?? 0,
             warnings: result.warnings ?? 0,
           })
-        : t("vs.panel.ruleEvalError");
+        : (result.detail ?? t("vs.panel.ruleEvalError"));
   if (result.command) el.setAttribute("title", result.command);
   new Notice(el.textContent);
 }
