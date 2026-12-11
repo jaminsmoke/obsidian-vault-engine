@@ -1,4 +1,5 @@
 import { t } from "../../../../../../core/i18n";
+import { DEFAULT_DATAVIEW_LIMIT } from "../../../../../../core/runtime/time/limits";
 import type { FamilyDefinition, NodeDefinition } from "../../definition";
 import { familyPalette, typePalette } from "../../node-palette";
 
@@ -11,6 +12,7 @@ const tool: NodeDefinition = {
     if (!tool || !/^[A-Z][A-Z0-9_]*$/.test(tool.slug)) throw new Error(t("wf.chooseTool"));
     return [`tool: ${tool.slug}`, `label: ${JSON.stringify(tool.name || tool.slug)}`, "args: {}"];
   },
+  defaults: { "paginate.pageSize": 100, "paginate.maxPages": 20 },
 };
 
 const dataview: NodeDefinition = {
@@ -20,6 +22,7 @@ const dataview: NodeDefinition = {
   get help() { return t("wf.node.dataview.help"); },
   size: { width: 400, height: 210 },
   body: () => ["query: LIST"],
+  defaults: { limit: DEFAULT_DATAVIEW_LIMIT },
 };
 
 const templater: NodeDefinition = {
@@ -29,6 +32,7 @@ const templater: NodeDefinition = {
   get help() { return t("wf.node.templater.help"); },
   size: { width: 400, height: 220 },
   body: () => ['template: "Plantillas/Nota.md"'],
+  defaults: { open: false },
 };
 
 const call: NodeDefinition = {

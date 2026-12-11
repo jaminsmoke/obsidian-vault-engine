@@ -31,18 +31,21 @@ export const eventSubtypes: Record<EventKind, EventSubtypeDefinition> = {
     get title() { return t("wf.event.fileModify"); },
     get help() { return t("wf.event.fileModifyHelp"); },
     body: () => ['match: "Notas/**"', `debounce: ${formatDuration(DEBOUNCE_DEFAULT_MS)}`],
+    defaults: { debounce: formatDuration(DEBOUNCE_DEFAULT_MS) },
   },
   interval: {
     kind: "interval", icon: "timer", glyph: "timer", accent,
     get title() { return t("wf.event.interval"); },
     get help() { return t("wf.event.intervalHelp"); },
     body: () => [`every: ${formatDuration(INTERVAL_DEFAULT_MS)}`],
+    defaults: { every: formatDuration(INTERVAL_DEFAULT_MS) },
   },
   schedule: {
     kind: "schedule", icon: "calendar-clock", glyph: "calendar-clock", accent,
     get title() { return t("wf.event.schedule"); },
     get help() { return t("wf.event.scheduleHelp"); },
     body: () => ['time: "09:00"'],
+    defaults: { time: "09:00" },
   },
   custom: {
     kind: "custom", icon: "radio", glyph: "radio", accent,

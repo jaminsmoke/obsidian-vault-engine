@@ -9,6 +9,7 @@ const print: NodeDefinition = {
   get help() { return t("wf.node.print.help"); },
   size: { width: 420, height: 340 },
   body: () => ["format: auto"],
+  defaults: { format: "auto" },
 };
 
 const output: NodeDefinition = {

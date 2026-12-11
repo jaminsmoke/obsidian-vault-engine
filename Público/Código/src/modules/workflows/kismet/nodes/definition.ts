@@ -34,6 +34,12 @@ export type NodeDefinition = {
   size: { width: number; height: number };
   /** Líneas YAML propias del tipo, después de `type` e `id`. */
   body: (creation: NodeCreation) => string[];
+  /**
+   * Valores por defecto en forma de editor (P248): lo que vale un campo cuando
+   * no está en el YAML y lo que restaura `↩` en el panel Details. Claves con
+   * punto para campos anidados (`paginate.pageSize`). Duraciones como texto.
+   */
+  defaults?: Readonly<Record<string, unknown>>;
 };
 
 /** Subtipo de la familia Evento (`event: <kind>`). */
@@ -47,6 +53,12 @@ export type EventSubtypeDefinition = {
   glyph: string;
   accent: number;
   body: (creation: NodeCreation) => string[];
+  /**
+   * Valores por defecto en forma de editor (P248): lo que vale un campo cuando
+   * no está en el YAML y lo que restaura `↩` en el panel Details. Claves con
+   * punto para campos anidados (`paginate.pageSize`). Duraciones como texto.
+   */
+  defaults?: Readonly<Record<string, unknown>>;
 };
 
 export type FamilyDefinition = {
