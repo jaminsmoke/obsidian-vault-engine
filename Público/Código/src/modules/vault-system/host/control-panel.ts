@@ -1,4 +1,4 @@
-import { Modal, Notice, Setting, TFile, type ButtonComponent } from "obsidian";
+import { Modal, Notice, Setting, TFile, setIcon, type ButtonComponent } from "obsidian";
 import { t } from "../../../core/i18n";
 import { ConfirmMessageModal } from "../../../ui/modals";
 import { syncProjectVaultIcons } from "../../../integrations/obsidian/iconic";
@@ -20,15 +20,12 @@ import {
 import {
   findSubvault,
   subvaultTypeDisplay,
-  vaultTrackDisplay,
-  vaultTrackLabelForNode,
   type VaultTreeRole,
 } from "../model/tree";
 import {
   dashboardChildren,
   dashboardLabel,
   dashboardTrail,
-  zoneSubvaultCounts,
   type DashboardTarget,
 } from "../model/dashboard";
 import { effectiveAfterDraft } from "../model/cascade";
@@ -36,7 +33,6 @@ import {
   mergeProjectPublicAccess,
   mergeSubVaultPublicAccess,
   mergeZonePublicAccess,
-  withSubVaultZone,
 } from "../model/rule-edits";
 import type { ProjectVaultSnapshot, PublicAccess, VaultZone } from "../model/types";
 import { discoverProjectVaultFromAppAsync } from "./obsidian";
@@ -57,6 +53,8 @@ import {
   type PanelSectionHandle,
   type PanelSectionId,
 } from "./panel-sections";
+import { renderPanelHeader } from "./panel-header";
+import { renderPanelChildren } from "./panel-content";
 
 export type ControlPanelTarget = DashboardTarget;
 
@@ -249,89 +247,6 @@ class VaultControlPanelModal extends Modal {
     });
   }
 
-  /** Datos del nodo bajo el título (antes sección Resumen; P201 los convierte en chips). */
-  private renderMeta(contentEl: HTMLElement, snapshot: ProjectVaultSnapshot): void {
-    const meta = contentEl.createDiv({ cls: "ve-vault-meta" });
-    const chip = (label: string, value: string): void => {
-      const item = meta.createSpan({ cls: "ve-vault-meta-item" });
-      item.createSpan({ cls: "ve-vault-meta-label", text: label });
-      item.createSpan({ cls: "ve-vault-meta-value", text: value });
-    };
-
-    chip(t("vs.panel.project"), snapshot.protocol.id);
-
-    if (this.target.kind === "project") {
-      chip(t("vs.panel.path"), snapshot.root || "/");
-      chip(t("vs.panel.git"), this.gitDisplay(snapshot));
-      chip(t("vs.panel.publication"), this.publicationDisplay(snapshot));
-      chip(
-        t("vs.panel.subvaults"),
-        `${snapshot.visible.length}/${snapshot.subvaults.length}`,
-      );
-    } else if (this.target.kind === "zone") {
-      chip(t("vs.panel.zone"), this.zoneDisplay(this.target.zone));
-      chip(t("vs.panel.path"), this.target.path);
-      const counts = zoneSubvaultCounts(snapshot, this.target.zone);
-      chip(t("vs.panel.subvaults"), `${counts.visible}/${counts.total}`);
-    } else {
-      const sub = findSubvault(this.target.path, snapshot);
-      chip(t("vs.panel.name"), sub?.protocol.title || this.target.path);
-      chip(t("vs.panel.type"), sub ? subvaultTypeDisplay(sub.protocol.type) : "—");
-      chip(t("vs.panel.zone"), sub ? this.zoneDisplay(sub.protocol.zone) : "—");
-      chip(t("vs.panel.path"), this.target.path);
-      chip(t("vs.panel.publication"), this.publicationDisplay(snapshot));
-    }
-
-    chip(
-      t("vs.panel.track"),
-      vaultTrackDisplay(
-        vaultTrackLabelForNode(
-          snapshot.git,
-          this.nodeRole(),
-          this.nodeZone(snapshot),
-        ),
-      ),
-    );
-  }
-
-  private renderChildren(
-    contentEl: HTMLElement,
-    snapshot: ProjectVaultSnapshot,
-    children: ControlPanelTarget[],
-  ): void {
-    for (const child of children) {
-      const setting = new Setting(contentEl)
-        .setName(dashboardLabel(snapshot, child))
-        .setDesc(this.childDescription(snapshot, child))
-        .addButton((button) =>
-          button
-            .setButtonText(t("vs.panel.openNode"))
-            .onClick(() => this.navigate(child)),
-        );
-      setting.settingEl.addClass("ve-vault-child");
-    }
-  }
-
-  private childDescription(
-    snapshot: ProjectVaultSnapshot,
-    child: ControlPanelTarget,
-  ): string {
-    if (child.kind === "zone") {
-      const counts = zoneSubvaultCounts(snapshot, child.zone);
-      return `${child.path} · ${counts.visible}/${counts.total}`;
-    }
-    if (child.kind === "project") {
-      return snapshot.root;
-    }
-    const sub = findSubvault(child.path, snapshot);
-    if (!sub) return child.path;
-    return [
-      child.path,
-      subvaultTypeDisplay(sub.protocol.type),
-      this.zoneDisplay(sub.protocol.zone),
-    ].join(" · ");
-  }
-
   private renderProtocol(contentEl: HTMLElement, snapshot: ProjectVaultSnapshot): void {
     const facts =
       this.target.kind === "project"
@@ -366,8 +281,11 @@ class VaultControlPanelModal extends Modal {
           : fact.id === "subvault-zone" && sub
             ? this.zoneDisplay(sub.protocol.zone)
             : fact.value;
-      const suffix = value ? ` — ${value}` : "";
-      protocolList.createEl("li", { text: `🔒 ${t(fact.messageKey)}${suffix}` });
+      const item = protocolList.createEl("li", { cls: "ve-vault-fact" });
+      item.createSpan({ cls: "ve-vault-fact-label", text: t(fact.messageKey) });
+      if (value) {
+        item.createSpan({ cls: "ve-vault-fact-value", text: value });
+      }
     }
   }
 
@@ -375,44 +293,26 @@ class VaultControlPanelModal extends Modal {
     const path = this.protocolPath(snapshot);
     const json = this.protocolJson(snapshot);
 
-    new Setting(contentEl)
-      .setName(t("vs.panel.openProtocol"))
-      .setDesc(path)
-      .addButton((button) =>
-        button
-          .setButtonText(t("vs.panel.openProtocol"))
-          .onClick(() => this.openProtocol(path)),
-      );
-
-    new Setting(contentEl)
-      .setName(t("vs.panel.copyPath"))
-      .setDesc(path)
-      .addButton((button) =>
-        button.setButtonText(t("vs.panel.copyPath")).onClick(() => {
-          void this.copy(path);
-        }),
-      );
-
-    new Setting(contentEl)
-      .setName(t("vs.panel.copyJson"))
-      .addButton((button) =>
-        button.setButtonText(t("vs.panel.copyJson")).onClick(() => {
-          void this.copy(json);
-        }),
-      );
+    const bar = contentEl.createDiv({ cls: "ve-vault-actionbar" });
+    const action = (icon: string, label: string, run: () => void): void => {
+      const button = bar.createEl("button", { cls: "ve-vault-action" });
+      button.setAttribute("aria-label", label);
+      button.setAttribute("title", label);
+      setIcon(button, icon);
+      button.addEventListener("click", run);
+    };
+    action("folder-open", t("vs.panel.openProtocol"), () =>
+      void this.openProtocol(path),
+    );
+    action("copy", t("vs.panel.copyPath"), () => void this.copy(path));
+    action("braces", t("vs.panel.copyJson"), () => void this.copy(json));
+    action("refresh-cw", t("vs.panel.rediscover"), () =>
+      void this.rediscover(),
+    );
 
     const preview = contentEl.createEl("details", { cls: "ve-vault-json-preview" });
     preview.createEl("summary", { text: t("vs.panel.preview") });
     preview.createEl("pre", { text: json });
-
-    new Setting(contentEl)
-      .setName(t("vs.panel.rediscover"))
-      .setDesc(t("vs.panel.rediscoverDesc"))
-      .addButton((button) =>
-        button.setButtonText(t("vs.panel.rediscover")).onClick(() => {
-          void this.rediscover();
-        }),
-      );
   }
 
   private renderRules(contentEl: HTMLElement, snapshot: ProjectVaultSnapshot): void {
@@ -547,9 +447,14 @@ class VaultControlPanelModal extends Modal {
       text: t("vs.panel.intro"),
       cls: "ve-modal-hint",
     });
-    this.renderMeta(contentEl, snapshot);
-
     const issues = issuesForTarget(snapshot, this.target);
+    renderPanelHeader(contentEl, this.target, snapshot, {
+      zoneDisplay: (zone) => this.zoneDisplay(zone),
+      publicationDisplay: (current) => this.publicationDisplay(current),
+      issuesCount: issues.length,
+      onJumpToIssues: () => this.jumpToIssues(),
+    });
+
     if (issues.length > 0) {
       const section = this.section("issues", contentEl, t("vs.panel.issues"));
       section.setSummary(String(issues.length));
@@ -582,7 +487,13 @@ class VaultControlPanelModal extends Modal {
       );
     }
 
-    const protocol = this.section("protocol", contentEl, t("vs.panel.protocol"));
+    const protocol = this.section(
+      "protocol",
+      contentEl,
+      t("vs.panel.protocol"),
+      "lock",
+      t("vs.panel.protocolFixed"),
+    );
     this.renderProtocol(protocol.body, snapshot);
     this.renderActions(protocol.body, snapshot);
 
@@ -593,16 +504,37 @@ class VaultControlPanelModal extends Modal {
     if (children.length > 0) {
       const content = this.section("content", contentEl, t("vs.panel.children"));
       content.setSummary(String(children.length));
-      this.renderChildren(content.body, snapshot, children);
+      renderPanelChildren(
+        content.body,
+        snapshot,
+        children,
+        (zone) => this.zoneDisplay(zone),
+        (child) => this.navigate(child),
+      );
     }
+  }
+
+  private jumpToIssues(): void {
+    const section = this.sectionEls.issues;
+    if (!section) return;
+    section.open = true;
+    section.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }
 
   private section(
     id: PanelSectionId,
     parent: HTMLElement,
     title: string,
+    icon?: string,
+    summary?: string,
   ): PanelSectionHandle {
-    const handle = panelSection(parent, title, this.sectionState[id]);
+    const handle = panelSection(
+      parent,
+      title,
+      this.sectionState[id],
+      icon,
+      summary,
+    );
     this.sectionEls[id] = handle.details;
     return handle;
   }

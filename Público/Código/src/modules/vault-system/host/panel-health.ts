@@ -1,4 +1,4 @@
-import { Notice, Setting } from "obsidian";
+import { Notice, Setting, setIcon } from "obsidian";
 import { t } from "../../../core/i18n";
 import {
   projectVaultIconStatus,
@@ -158,6 +158,13 @@ function healthStats(items: HealthItem[]): HealthStats {
   return { total: items.length, ok, pending };
 }
 
+/** Palabra del estado: el icono y el color nunca van solos (P201). */
+export function healthStatusText(ok: boolean | null): string {
+  if (ok === true) return t("vs.panel.healthStatusOk");
+  if (ok === false) return t("vs.panel.healthStatusPending");
+  return t("vs.panel.healthStatusNa");
+}
+
 /** Texto del resumen de la cabecera («3/4 correcto» o «1 pendiente»). */
 export function healthSummaryText(stats: HealthStats): string {
   if (stats.pending > 0) {
@@ -203,21 +210,39 @@ export function renderPanelHealth(
       options.onSummary?.(healthStats(items));
       box.empty();
       for (const item of items) {
-        const setting = new Setting(box).setName(item.label).setDesc(item.detail);
-        setting.settingEl.addClass(
+        const row = box.createDiv({ cls: "ve-vault-health-row" });
+        row.dataset.state =
+          item.ok === true ? "ok" : item.ok === false ? "bad" : "na";
+        const icon = row.createSpan({ cls: "ve-vault-health-icon" });
+        setIcon(
+          icon,
           item.ok === true
-            ? "ve-vault-health-ok"
+            ? "check-circle"
             : item.ok === false
-              ? "ve-vault-health-bad"
-              : "ve-vault-health-na",
+              ? "alert-triangle"
+              : "minus-circle",
         );
+        const main = row.createDiv({ cls: "ve-vault-health-main" });
+        main.createDiv({ cls: "ve-vault-health-label", text: item.label });
+        if (item.ok !== true) {
+          main.createDiv({
+            cls: "ve-vault-health-detail",
+            text: item.detail,
+          });
+        }
+        row.createSpan({
+          cls: "ve-vault-health-status",
+          text: healthStatusText(item.ok),
+        });
         if (item.action && item.actionLabel) {
           const action = item.action;
-          setting.addButton((button) =>
-            button.setButtonText(item.actionLabel!).onClick(() => {
-              void runHealth(action);
-            }),
-          );
+          const button = row.createEl("button", {
+            cls: "ve-vault-health-action",
+            text: item.actionLabel,
+          });
+          button.addEventListener("click", () => {
+            void runHealth(action);
+          });
         }
       }
       if (options.organize) {

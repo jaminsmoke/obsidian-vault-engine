@@ -1,4 +1,5 @@
 import { t } from "../../../core/i18n";
+import { panelChip } from "./panel-chips";
 import { cascadeRows } from "../model/cascade";
 import type { DashboardTarget } from "../model/dashboard";
 import type { VaultTreeRole } from "../model/tree";
@@ -21,6 +22,7 @@ export function renderCascadeTable(
     t("vs.panel.scope.zone"),
     t("vs.panel.scope.subvault"),
     t("vs.panel.cascadeEffective"),
+    t("vs.panel.cascadeSource"),
   ]) {
     head.createEl("th", { text: label });
   }
@@ -48,17 +50,25 @@ export function renderCascadeTable(
     cell(row.levels.zone);
     cell(row.levels.subvault);
 
-    const effective =
-      row.effective === undefined
-        ? "—"
-        : access
-          ? displayAccess(row.effective as PublicAccess)
-          : row.effective;
-    const source = row.source
-      ? row.source === nodeRole
-        ? t("vs.panel.sourceOwn")
-        : t("vs.panel.sourceInherited", { level: scopeLabel(row.source) })
-      : "";
-    tr.createEl("td", { text: source ? `${effective} · ${source}` : effective });
+    const effective = tr.createEl("td", { cls: "ve-vault-cascade-effective" });
+    if (row.effective === undefined) {
+      effective.setText("—");
+    } else if (access) {
+      const value = row.effective as PublicAccess;
+      panelChip(effective, displayAccess(value), {
+        kind: "access",
+        value: value ?? "inherit",
+      });
+    } else {
+      effective.setText(row.effective);
+    }
+    tr.createEl("td", {
+      cls: "ve-vault-cascade-source",
+      text: row.source
+        ? row.source === nodeRole
+          ? t("vs.panel.sourceOwn")
+          : t("vs.panel.sourceInherited", { level: scopeLabel(row.source) })
+        : "—",
+    });
   }
 }

@@ -259,37 +259,380 @@
   display: none;
 }
 
-.ve-vault-issues {
-  margin: 0 0 1rem;
-  color: var(--text-error);
-  font-size: var(--font-ui-small);
+.ve-vault-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0 0 0.5rem;
+}
+
+.ve-vault-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.1rem 0.5rem;
+  border: none;
+  border-radius: var(--radius-s);
+  background: var(--background-modifier-hover);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-medium);
+  line-height: 1.5;
+  white-space: nowrap;
+  box-shadow: none;
+  height: auto;
+}
+
+.ve-vault-chip-icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.ve-vault-chip-icon svg {
+  width: 12px;
+  height: 12px;
+}
+
+.ve-vault-chip[data-kind="track"][data-value="local"] {
+  background: rgba(var(--color-orange-rgb), 0.18);
+  color: var(--color-orange);
+}
+
+.ve-vault-chip[data-kind="track"][data-value="git"] {
+  background: rgba(var(--color-blue-rgb), 0.18);
+  color: var(--color-blue);
+}
+
+.ve-vault-chip[data-kind="track"][data-value="remote"] {
+  background: rgba(var(--color-green-rgb), 0.18);
+  color: var(--color-green);
+}
+
+.ve-vault-chip[data-kind="publication"][data-value="local"] {
+  background: rgba(var(--color-blue-rgb), 0.18);
+  color: var(--color-blue);
+}
+
+.ve-vault-chip[data-kind="publication"][data-value="cloud"] {
+  background: rgba(var(--color-green-rgb), 0.18);
+  color: var(--color-green);
+}
+
+.ve-vault-chip[data-kind="lock"] {
+  background: rgba(var(--color-red-rgb), 0.14);
+  color: var(--color-red);
+}
+
+.ve-vault-chip[data-kind="issues"] {
+  background: rgba(var(--color-red-rgb), 0.18);
+  color: var(--color-red);
+  cursor: pointer;
+}
+
+.ve-vault-chip[data-kind="access"][data-value="allow"] {
+  background: rgba(var(--color-green-rgb), 0.18);
+  color: var(--color-green);
+}
+
+.ve-vault-chip[data-kind="access"][data-value="deny"] {
+  background: rgba(var(--color-red-rgb), 0.18);
+  color: var(--color-red);
+}
+
+.ve-vault-chip:focus-visible {
+  outline: 2px solid var(--text-accent);
+  outline-offset: 1px;
+}
+
+.ve-vault-section-icon {
+  display: inline-flex;
+  color: var(--text-muted);
+}
+
+.ve-vault-section-icon svg {
+  width: 15px;
+  height: 15px;
 }
 
 .ve-vault-issue-item {
-  margin: 0 0 0.75rem;
-  padding: 0.5rem 0.6rem;
-  border: 1px solid var(--background-modifier-border);
+  margin: 0 0 0.6rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid rgba(var(--color-red-rgb), 0.35);
+  border-left: 3px solid var(--color-red);
   border-radius: var(--radius-s);
+  background: rgba(var(--color-red-rgb), 0.06);
 }
 
-.ve-vault-issue-item .setting-item {
-  padding: 0.35rem 0 0;
-  border: none;
+.ve-vault-issue-head {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
 }
 
-.ve-vault-health-ok .setting-item-name::before {
-  content: "● ";
+.ve-vault-issue-icon {
+  display: inline-flex;
+  color: var(--color-red);
+}
+
+.ve-vault-issue-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.ve-vault-issue-title {
+  font-weight: var(--font-semibold);
+}
+
+.ve-vault-issue-code {
+  margin-inline-start: auto;
+  color: var(--text-faint);
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-smaller);
+}
+
+.ve-vault-issue-explain {
+  margin: 0.3rem 0 0;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.ve-vault-issue-path {
+  margin: 0.2rem 0 0;
+  color: var(--text-faint);
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-smaller);
+  overflow-wrap: anywhere;
+}
+
+.ve-vault-issue-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.4rem;
+}
+
+.ve-vault-issue-actions button {
+  font-size: var(--font-ui-smaller);
+}
+
+.ve-vault-health {
+  display: flex;
+  flex-direction: column;
+}
+
+.ve-vault-health-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.ve-vault-health-row:last-of-type {
+  border-bottom: none;
+}
+
+.ve-vault-health-icon {
+  display: inline-flex;
+  padding-top: 0.1rem;
+  color: var(--text-muted);
+}
+
+.ve-vault-health-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.ve-vault-health-row[data-state="ok"] .ve-vault-health-icon {
   color: var(--text-success);
 }
 
-.ve-vault-health-bad .setting-item-name::before {
-  content: "● ";
+.ve-vault-health-row[data-state="bad"] .ve-vault-health-icon {
   color: var(--text-error);
 }
 
-.ve-vault-health-na .setting-item-name::before {
-  content: "● ";
+.ve-vault-health-row[data-state="na"] .ve-vault-health-icon {
   color: var(--text-faint);
+}
+
+.ve-vault-health-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.ve-vault-health-label {
+  font-size: var(--font-ui-small);
+}
+
+.ve-vault-health-detail {
+  margin-top: 0.1rem;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.ve-vault-health-status {
+  align-self: center;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  white-space: nowrap;
+}
+
+.ve-vault-health-row[data-state="ok"] .ve-vault-health-status {
+  color: var(--text-success);
+}
+
+.ve-vault-health-row[data-state="bad"] .ve-vault-health-status {
+  color: var(--text-error);
+}
+
+.ve-vault-health-action {
+  align-self: center;
+  font-size: var(--font-ui-smaller);
+}
+
+.ve-vault-fact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem;
+  padding: 0.25rem 0;
+}
+
+.ve-vault-fact + .ve-vault-fact {
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+.ve-vault-fact-label {
+  color: var(--text-muted);
+}
+
+.ve-vault-fact-value {
+  color: var(--text-normal);
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-semibold);
+}
+
+.ve-vault-actionbar {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0 0 0.4rem;
+}
+
+.ve-vault-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.ve-vault-action:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.ve-vault-action:focus-visible {
+  outline: 2px solid var(--text-accent);
+  outline-offset: 1px;
+}
+
+.ve-vault-action svg {
+  width: 16px;
+  height: 16px;
+}
+
+.ve-vault-node-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.ve-vault-node-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  height: auto;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--text-normal);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.ve-vault-node-row:hover {
+  background: var(--background-modifier-hover);
+  border-color: var(--background-modifier-border-hover);
+}
+
+.ve-vault-node-row:focus-visible {
+  outline: 2px solid var(--text-accent);
+  outline-offset: 1px;
+}
+
+.ve-vault-node-icon {
+  display: inline-flex;
+  color: var(--text-muted);
+}
+
+.ve-vault-node-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.ve-vault-node-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.ve-vault-node-name {
+  display: block;
+  font-weight: var(--font-medium);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ve-vault-node-chips {
+  margin: 0.15rem 0 0;
+}
+
+.ve-vault-node-chips .ve-vault-chip {
+  padding: 0 0.35rem;
+  background: transparent;
+  border: 1px solid var(--background-modifier-border);
+}
+
+.ve-vault-node-chevron {
+  display: inline-flex;
+  color: var(--text-faint);
+}
+
+.ve-vault-node-chevron svg {
+  width: 16px;
+  height: 16px;
+}
+
+.ve-vault-cascade-effective {
+  white-space: nowrap;
+}
+
+.ve-vault-cascade-source {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
 }
 
 .ve-vault-cascade {

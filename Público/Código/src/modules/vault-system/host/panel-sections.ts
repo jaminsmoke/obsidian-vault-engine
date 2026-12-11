@@ -31,12 +31,19 @@ export function panelSection(
   parent: HTMLElement,
   title: string,
   open: boolean,
+  icon?: string,
+  summaryText?: string,
 ): PanelSectionHandle {
   const details = parent.createEl("details", { cls: "ve-vault-section" });
   details.open = open;
   const summary = details.createEl("summary", { cls: "ve-vault-section-head" });
+  if (icon) {
+    const iconEl = summary.createSpan({ cls: "ve-vault-section-icon" });
+    setIcon(iconEl, icon);
+  }
   summary.createSpan({ cls: "ve-vault-section-title", text: title });
   const summaryEl = summary.createSpan({ cls: "ve-vault-section-summary" });
+  if (summaryText) summaryEl.setText(summaryText);
   const body = details.createDiv({ cls: "ve-vault-section-body" });
   return {
     details,
