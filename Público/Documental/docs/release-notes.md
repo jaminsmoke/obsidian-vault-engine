@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.87
+
+- **Pasada visual del panel (P211).** Nueva jerarquía tipográfica y de color en todo el panel de control: títulos de sección más grandes, grupos en mayúsculas, valores técnicos (id, rutas, conteos) en mono y roles de color estrictos solo con variables del tema. Chips solo donde aportan estado (cabecera, efectivo, valores del sistema, bloqueo, Salud en columna) y fuera donde estorbaban (origen y Activa pasan a texto con icono). Detalles usa filas propias compactas, las reglas del sistema respiran a todo ancho, el modal se ensancha a 680px y el pie fijo ya no tapa el último contenido.
+
 ## 0.8.86
 
 - **Detalles propios y Herencia solo con el acceso (P209).** El nombre deja de vivir en la cascada: Proyecto y SubVault estrenan una sección **Detalles** bajo Salud con su nombre editable y sus datos fijos (la Zona no la muestra), y **Herencia** queda reducida a lo que de verdad se hereda: el acceso a público, con su línea Proyecto → Zona → SubVault.
