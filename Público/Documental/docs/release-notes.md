@@ -2,6 +2,15 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.92
+
+- **Lint con confirmación y modo seguro (P216).** Ejecutar una regla `lintClean` ya no lanza el script a ciegas: la orden se resuelve por nombre y se pasa como argv sin shell, y salvo carpeta confiable o recordada el panel muestra el comando exacto, la carpeta y el texto del script antes de correrlo. En modo seguro, una carpeta no confiable queda bloqueada con aviso en vez de ejecutarse.
+- **Claves Composio de solo lectura (P215).** Una clave acotada sin permisos de sesión ya no se rechaza al guardarla: se valida con una sola lectura y el alcance inferido (solo lectura, gestión de sesión o ejecución) se muestra en Conexión y Estado. Con alcance insuficiente, ejecutar herramientas o conectar cuentas se bloquea con un mensaje claro en vez de un «Invalid API key».
+- **Enlaces mucho más rápidos (P217).** `linkCheck` deja de escanear la bóveda por cada enlace: construye un índice único por nombre, ruta y título, y lee los archivos por lotes cediendo el hilo a la interfaz. El resultado es el mismo y las bóvedas grandes dejan de congelar el panel al comprobar.
+- **Estado honesto de SecretStorage (P220).** Si el almacén de secretos no cifra en el sistema actual (por ejemplo, Linux sin keyring), Estado lo dice en ámbar («SecretStorage sin cifrar») en vez de pintarlo en verde; cuando el cifrado no se puede confirmar se muestra como tal, y el diagnóstico incluye el backend concreto.
+- **Limpieza y modularización (P219).** Fuera el código muerto confirmado (el huérfano `panel-content`, claves i18n sin uso, imports y constantes muertas), los literales de carpeta de configuración sustituidos por el `configDir` real de cada bóveda, y `knip` en CI para que no vuelva a aparecer. El núcleo puro de evaluación de reglas sale de `host/` a su propio módulo y el panel se parte por responsabilidades (lint, formulario de reglas, Avanzado), sin cambios visibles.
+- **Editor de workflows en TypeScript (P218).** El lienzo de `.workflow` deja el C++/ImGui compilado a WASM (WebGL2, ~900 KB opacos en `main.js`) por un renderer en Canvas 2D dentro del propio plugin: mismos nodos, pines tipados, enlaces, zoom, paneo, selección en ambos sentidos con el inspector, traza de ejecución y errores, sin cargar binarios al arrancar y sin exigir GPU. `main.js` baja de ~1,8 MB a ~970 KB y el formato de los workflows no cambia.
+
 ## 0.8.91
 
 - **Markdown limpio y puerta de commit (P214).** El catálogo de reglas crece con `markdownClean`, un subconjunto propio y sin dependencias para notas (espacios al final, tabuladores de sangría, exceso de líneas en blanco y encabezados sin espacio), evaluado como el resto en Salud y en su fila. Y las reglas ya pueden bloquear commits de verdad: desde Avanzado se instala optativamente la **puerta de commit**, que escribe un script standalone en la bóveda y un bloque marcado en tu hook `pre-commit` (sin pisar hooks ajenos ni un `core.hooksPath` alternativo); al commitear bloquea por líneas o lint en lo staged, avisa con enlaces rotos, y desinstalarla restaura el estado anterior. Sin Node, avisa y deja pasar.
