@@ -4,6 +4,8 @@ Cuerpo publicado en cada release de GitHub.
 
 ## Sin publicar
 
+## 0.8.95
+
 - **Puerta de commit con carpetas acentuadas (P229).** El script del gate lee los archivos staged con `git diff -z` y `core.quotePath=false`. Con la configuración por defecto de git, `Privado/Código/…` y `Privado/Lógica/…` llegaban escapados (`C\303\263digo`), no casaban con ninguna subbóveda y sus reglas de `vault.json` no bloqueaban el commit. El test de paridad fuerza ahora ese escape para que no vuelva a colarse.
 
 ## 0.8.94
