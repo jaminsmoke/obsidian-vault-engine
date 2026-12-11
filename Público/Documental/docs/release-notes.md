@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.76
+
+- **Las pestañas diferidas recuperan su nombre.** Además de refrescar la cabecera al cargar y al restaurar el layout, las hojas de workflow y work page se cargan si Obsidian las dejó diferidas. Así una pestaña en segundo plano no se queda con `composio-workflow-editor` tras recargar el plugin.
+
 ## 0.8.75
 
 - **Documentación sin el antiguo panel lateral.** La portada describe el panel donde vive ahora (Ajustes → Integraciones → Composio → Herramientas) y la sección «Conexiones (vista lateral)» pasa a «Conexiones y cuentas», con su ancla actualizada en Primeros pasos.

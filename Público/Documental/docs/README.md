@@ -10,9 +10,9 @@ Documentación pública de [Vault Engine for Obsidian](https://github.com/jamins
 | 2 | [Panel y uso](panel/usage.md) | Abrir el panel, la vista de Conexiones, ejecutar e insertar herramientas, barra de documento e integraciones opcionales. |
 | 3 | [Bloques](blocks/blocks.md) | Los 9 tipos de bloque (`value`, `fields`, `list`, `table`, `chart`, `timeline`, `button`, `actions`, `form`) y la variante en línea `composio:`, con variables, refresco y caché. |
 | 4 | [Workflows](workflows/workflows.md) | Lógica, workflows (`.workflow`), work pages y paneles: nodos, eventos, inspector y publicación en Bases. |
-| 5 | [Seguridad](security.md) | Almacenamiento de la clave (SecretStorage), clave acotada recomendada, superficie de red y modo seguro de bloques. |
+| 5 [Seguridad](SECURITY.md))) | Almacenamiento de la clave (SecretStorage), clave acotada recomendada, superficie de red y modo seguro de bloques. |
 
-En español; la ficha principal del repositorio está en inglés: [`README.md`](../../../README.md) · [`README.es.md`](../../../README.es.md).
+En español; la ficha principal del repositorio está en inglés[`README.md`](README.md))) ·[`README.es.md`](README.es.md)).
 
 ## Referencia del repositorio
 
@@ -20,7 +20,7 @@ En español; la ficha principal del repositorio está en inglés: [`README.md`](
 - [Ficha para el catálogo de Obsidian](community.md) — textos y checklist para community.obsidian.md.
 - [Capturas](images/) — imágenes enlazadas desde el README y este manual.
 
-> The public tool catalogue lives at `Público/Documental/Conexiones/` (local, not versioned). Internal design notes live under `Privado/Documental/Documentación/` (also local). Spanish README: [`README.es.md`](../../../README.es.md).
+> The public tool catalogue lives at `Público/Documental/Conexiones/` (local, not versioned). Internal design notes live under `Privado/Documental/Documentación/` (also local). Spanish README:[`README.es.md`](README.es.md)).
 >
 > **Vault System:** the repo root is the Obsidian Project Vault (`.obsidian` + `project-vault.json`). Content is split into `Público/` and `Privado/` with Documental · Código · Lógica subvaults. Each zone and subvault has a control panel: open it from the gear next to its name in the explorer, from the folder context menu, or with the *Open the Project Vault panel* command for the project level. Containment problems (a public subvault under the private zone, a `vault.json` whose zone does not match its folder) are listed in that panel and announced once when the vault loads. Zone folder names are fixed by the protocol: a different `zones` value is normalized to `Privado`/`Público` with a warning; the npm package root is `Público/Código/`; workflows live under `Público/Lógica/` and `Privado/Lógica/`; this manual is `Público/Documental/docs/`.
 

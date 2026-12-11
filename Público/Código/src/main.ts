@@ -52,7 +52,7 @@ import { WorkflowCard } from "./modules/workflows/ui/card/card";
 import { INSPECTOR_VIEW_TYPE, WorkflowInspectorView } from "./modules/workflows/ui/inspector/inspector";
 import type { NodeEditor } from "./modules/workflows/ui/inspector/node-editor";
 import { isWorkflowGraphPath, shouldShowInspector } from "./modules/workflows/ui/inspector/open-policy";
-import { refreshLeafHeader } from "./core/runtime/leaf-header";
+import { ensureLeafHeader } from "./core/runtime/leaf-header";
 import { getCanvasSurface } from "./modules/workflows/canvas/native";
 import {
   selectWorkflowNode as selectWorkflowNodeInCanvas,
@@ -159,7 +159,7 @@ export default class VaultEnginePlugin extends Plugin {
     // P194: pestañas restauradas antes de registrar la vista recuperan el título.
     this.app.workspace.onLayoutReady(() => {
       for (const leaf of this.app.workspace.getLeavesOfType(WORKPAGE_VIEW_TYPE)) {
-        refreshLeafHeader(leaf);
+        void ensureLeafHeader(leaf);
       }
     });
     this.addSettingTab(new VaultEngineSettingTab(this.app, this));
