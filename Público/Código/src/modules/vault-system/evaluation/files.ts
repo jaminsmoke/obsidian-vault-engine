@@ -1,11 +1,9 @@
 import { t } from "../../../core/i18n";
 import {
   BINARY_EXTENSIONS,
-  configDirNormOf,
   countLines,
   DEFAULT_CAP,
   extensionOf,
-  isNoiseFolder,
   MAX_FILE_BYTES,
   type EvaluateOptions,
   type RuleEvalAdapter,
@@ -13,6 +11,7 @@ import {
   type RuleEvaluationStatus,
   type RuleOffender,
 } from "./types";
+import { walkFolders } from "./walk";
 
 /** Evalúa `maxLinesPerFile` sobre el subárbol indicado. Nunca lanza. */
 export async function evaluateMaxLines(
@@ -22,46 +21,30 @@ export async function evaluateMaxLines(
   options: EvaluateOptions = {},
 ): Promise<RuleEvaluation> {
   const cap = options.cap ?? DEFAULT_CAP;
-  const configDirNorm = configDirNormOf(adapter);
   const violations: RuleOffender[] = [];
   let scanned = 0;
-  let partial = false;
   let errored = false;
 
-  const queue: string[] = [scopePath];
-  while (queue.length > 0 && !partial) {
-    const folder = queue.shift() as string;
-    let listed: { files: string[]; folders: string[] };
-    try {
-      listed = await adapter.list(folder);
-    } catch {
-      partial = true;
-      continue;
-    }
-    for (const sub of listed.folders) {
-      if (!isNoiseFolder(sub, configDirNorm)) queue.push(sub);
-    }
-    for (const file of listed.files) {
-      if (scanned >= cap) {
-        partial = true;
-        break;
-      }
-      if (BINARY_EXTENSIONS.has(extensionOf(file))) continue;
+  const { partial } = await walkFolders(adapter, scopePath, {
+    onFile: async (file) => {
+      if (scanned >= cap) return "stop";
+      if (BINARY_EXTENSIONS.has(extensionOf(file))) return undefined;
       try {
         if (adapter.stat) {
           const stat = await adapter.stat(file);
-          if (!stat || stat.size > MAX_FILE_BYTES) continue;
+          if (!stat || stat.size > MAX_FILE_BYTES) return undefined;
         }
         const content = await adapter.read(file);
-        if (content.includes("\0")) continue;
+        if (content.includes("\0")) return undefined;
         scanned += 1;
         const lines = countLines(content);
         if (lines > maxLines) violations.push({ path: file, lines });
       } catch {
         errored = true;
       }
-    }
-  }
+      return undefined;
+    },
+  });
 
   violations.sort((a, b) => b.lines - a.lines);
   const status: RuleEvaluationStatus =
@@ -86,39 +69,22 @@ export async function evaluateMarkdownClean(
   options: EvaluateOptions = {},
 ): Promise<RuleEvaluation> {
   const cap = options.cap ?? DEFAULT_CAP;
-  const configDirNorm = configDirNormOf(adapter);
   const offenders: RuleOffender[] = [];
   let scanned = 0;
-  let partial = false;
   let errored = false;
 
-  const queue: string[] = [scopePath];
-  while (queue.length > 0 && !partial) {
-    const folder = queue.shift() as string;
-    let listed: { files: string[]; folders: string[] };
-    try {
-      listed = await adapter.list(folder);
-    } catch {
-      partial = true;
-      continue;
-    }
-    for (const sub of listed.folders) {
-      if (!isNoiseFolder(sub, configDirNorm)) queue.push(sub);
-    }
-    for (const file of listed.files) {
-      if (extensionOf(file) !== "md") continue;
-      if (scanned >= cap) {
-        partial = true;
-        break;
-      }
+  const { partial } = await walkFolders(adapter, scopePath, {
+    onFile: async (file) => {
+      if (extensionOf(file) !== "md") return undefined;
+      if (scanned >= cap) return "stop";
       let content: string;
       try {
         content = await adapter.read(file);
       } catch {
         errored = true;
-        continue;
+        return undefined;
       }
-      if (content.includes("\0")) continue;
+      if (content.includes("\0")) return undefined;
       scanned += 1;
 
       const fileLines = content.split("\n");
@@ -169,8 +135,9 @@ export async function evaluateMarkdownClean(
         }
       });
       flushBlanks();
-    }
-  }
+      return undefined;
+    },
+  });
 
   offenders.sort((a, b) => a.path.localeCompare(b.path) || a.lines - b.lines);
   return {

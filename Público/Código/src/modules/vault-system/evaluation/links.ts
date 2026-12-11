@@ -1,9 +1,7 @@
 import {
-  configDirNormOf,
   DEFAULT_CAP,
   dirOf,
   extensionOf,
-  isNoiseFolder,
   normalizePosix,
   type EvaluateOptions,
   type RuleEvalAdapter,
@@ -11,6 +9,7 @@ import {
   type RuleOffender,
 } from "./types";
 import { isPathInside } from "../../../core/data/paths/inside";
+import { walkFolders } from "./walk";
 
 const LINK_FILE_EXTENSIONS = new Set(["md", "workflow", "workpage", "canvas"]);
 
@@ -36,29 +35,12 @@ async function collectVaultFiles(
   cap: number,
 ): Promise<{ files: Set<string>; partial: boolean }> {
   const files = new Set<string>();
-  const configDirNorm = configDirNormOf(adapter);
-  const queue: string[] = [""];
-  let partial = false;
-  while (queue.length > 0 && !partial) {
-    const folder = queue.shift() as string;
-    let listed: { files: string[]; folders: string[] };
-    try {
-      listed = await adapter.list(folder);
-    } catch {
-      partial = true;
-      break;
-    }
-    for (const sub of listed.folders) {
-      if (!isNoiseFolder(sub, configDirNorm)) queue.push(sub);
-    }
-    for (const file of listed.files) {
+  const { partial } = await walkFolders(adapter, "", {
+    onFile: (file) => {
       files.add(file);
-      if (files.size >= cap) {
-        partial = true;
-        break;
-      }
-    }
-  }
+      return files.size >= cap ? "stop" : undefined;
+    },
+  });
   return { files, partial };
 }
 
