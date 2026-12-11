@@ -12,6 +12,14 @@ El cifrado y qué ocurre al mover la bóveda están en la sección [Privacy and 
 
 La **Organization API key** se eliminó en 0.5.12: no aportaba más que una etiqueta de proyecto y su alcance es mayor que el de la clave de proyecto. Al actualizar se borran `orgApiKeyEncrypted` / `orgApiKeySecretId` de `data.json` y el secreto asociado.
 
+### Cifrado de SecretStorage
+
+Obsidian cifra los secretos en el **proceso principal** con `safeStorage` de Electron (DPAPI en Windows, Keychain en macOS, keyring en Linux). El plugin no puede llamar a `safeStorage.isEncryptionAvailable()` si `@electron/remote` no está expuesto al renderer, que es lo habitual en Obsidian de escritorio reciente: Electron retiró `remote` y Obsidian no lo habilita para plugins. Eso no significa que el sistema deje de cifrar.
+
+- En **Windows y macOS**, si el módulo no está, Estado trata el almacén como cifrado por el sistema y no muestra el ámbar «Cifrado no confirmado».
+- Si el módulo responde y `isEncryptionAvailable()` es **falso**, o en Linux el backend es `basic_text`, el aviso ámbar de «sin cifrar» se mantiene.
+- Si en Linux el módulo no está y no se puede leer el backend, el estado es **no comprobable desde el plugin** (distinto del ámbar): no afirma que haya cifrado ni que falte.
+
 ### Cifrado legado en Linux
 
 Si SecretStorage no está disponible y Electron usa `safeStorage` con backend `basic_text`, el cifrado es débil (contraseña fija). Ajustes muestra el distintivo «Cifrado débil» y explica el riesgo; no bloquea el guardado. Con SecretStorage activo, ese backend solo afecta al camino de respaldo.

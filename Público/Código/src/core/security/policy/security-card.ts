@@ -93,6 +93,15 @@ function storeRow(secrets: boolean, strength: EncryptionStrength): SecurityRow {
         actionLabel: t("security.actionSettings"),
         actionId: "open-settings",
       };
+    case "unverifiable":
+      return {
+        id: "store",
+        level: "ok",
+        label: t("security.storeLabel"),
+        detail: t("security.storeUnverifiable", { backend }),
+        actionLabel: t("security.actionSettings"),
+        actionId: "open-settings",
+      };
     case "unavailable":
       return {
         id: "store",
@@ -102,6 +111,10 @@ function storeRow(secrets: boolean, strength: EncryptionStrength): SecurityRow {
         actionLabel: t("security.actionSettings"),
         actionId: "open-settings",
       };
+    default: {
+      const _exhaustive: never = state;
+      return _exhaustive;
+    }
   }
 }
 

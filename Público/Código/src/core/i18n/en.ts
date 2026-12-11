@@ -304,6 +304,7 @@ export const en = {
   "security.storeSecretsOk": "SecretStorage is available.",
   "security.storeUnencrypted": "SecretStorage stores without encryption on this system ({backend}). Enable a keyring on Linux (gnome-keyring/kwallet) or use a read-only key.",
   "security.storeUnknownEncryption": "Encryption by SecretStorage cannot be confirmed on this system ({backend}).",
+  "security.storeUnverifiable": "Encryption cannot be checked from the plugin ({backend}). That does not mean secrets are stored in clear text.",
   "security.storeLegacyStrong": "Legacy Electron encryption looks strong.",
   "security.storeLegacyWeak": "Legacy encryption is weak (basic_text). Prefer SecretStorage or a system secret manager.",
   "security.storeLegacyUnknown": "Legacy encryption backend is unknown.",

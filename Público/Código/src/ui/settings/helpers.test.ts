@@ -21,8 +21,8 @@ describe("storeBadge", () => {
         text: t("settings.secretStorage"),
       });
       expect(storeBadge(true, "ninguno")).toEqual({
-        cls: "ve-badge is-yellow",
-        text: t("settings.secretStorageUnknown"),
+        cls: "ve-badge is-gray",
+        text: t("settings.secretStorageUnverifiable"),
       });
       expect(storeBadge(true, "débil")).toEqual({
         cls: "ve-badge is-yellow",
@@ -72,7 +72,7 @@ describe("storeHintText", () => {
       }),
     );
     expect(storeHintText(true, "ninguno")).toBe(
-      t("settings.storeSecretsUnknown", {
+      t("settings.storeSecretsUnverifiable", {
         backend: encryptionBackendLabel("ninguno"),
       }),
     );

@@ -70,6 +70,23 @@ describe("security-card", () => {
     });
   });
 
+  test("módulo ausente en Linux no es el ámbar de sin cifrar (P223)", () => {
+    withLocale("es", () => {
+      const rows = buildSecurityRows({
+        hasKey: true,
+        secrets: true,
+        strength: "ninguno",
+        allowWriteActions: false,
+        toolkits: "github",
+        urlCheck: okUrl,
+      });
+      const store = rows.find((row) => row.id === "store");
+      expect(store?.level).toBe("ok");
+      expect(store?.detail).toContain("No se puede comprobar");
+      expect(store?.detail).not.toContain("sin cifrar");
+    });
+  });
+
   test("URL inválida pone la fila en bad", () => {
     withLocale("es", () => {
       const rows = buildSecurityRows({

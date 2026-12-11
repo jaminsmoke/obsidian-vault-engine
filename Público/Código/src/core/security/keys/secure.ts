@@ -10,17 +10,46 @@ export type SafeStorageLike = {
 /** Fuerza del cifrado legado de Electron (`safeStorage`). */
 export type EncryptionStrength = "fuerte" | "débil" | "desconocido" | "ninguno";
 
-/** Estado efectivo del almacén de secretos a efectos de Estado (P220). */
-export type SecretStorageEncryptionState = "encrypted" | "unencrypted" | "unknown" | "unavailable";
+/**
+ * Estado efectivo del almacén de secretos a efectos de Estado (P220/P223).
+ * `unverifiable` es «no comprobable desde el plugin», distinto del ámbar
+ * «sin cifrar».
+ */
+export type SecretStorageEncryptionState =
+  | "encrypted"
+  | "unencrypted"
+  | "unknown"
+  | "unavailable"
+  | "unverifiable";
 
 /**
- * Combina la disponibilidad de SecretStorage de Obsidian con la fuerza del
- * backend de Electron: sin backend conocido nunca se afirma cifrado.
+ * Qué se pudo leer de `safeStorage` (P223).
+ * `null` / `unavailable`: `@electron/remote` no está en el renderer.
+ * `false` / `disabled`: el módulo responde y `isEncryptionAvailable()` es falso.
+ * `true` / `available`: el cifrado se pudo confirmar.
+ */
+export type SafeStorageProbe = "available" | "unavailable" | "disabled";
+
+type SafeStorageInspection = { probe: SafeStorageProbe; storage: SafeStorageLike | null };
+
+/**
+ * Combina SecretStorage, la fuerza del backend y si el plugin pudo leer
+ * `safeStorage`. En Windows y macOS, si el módulo no está expuesto, el
+ * cifrado del sistema (DPAPI / Keychain) sigue activo en el proceso principal.
  */
 export function secretStorageEncryptionState(
   secretsAvailable: boolean,
   strength: EncryptionStrength,
+  probe: SafeStorageProbe | boolean | null = "available",
+  platform: NodeJS.Platform = "linux",
 ): SecretStorageEncryptionState {
+  const kind = normalizeProbe(probe);
+  if (kind === "disabled") return "unencrypted";
+  if (kind === "unavailable") {
+    if (!secretsAvailable) return "unavailable";
+    if (platform === "win32" || platform === "darwin") return "encrypted";
+    return "unverifiable";
+  }
   switch (strength) {
     case "fuerte":
       return "encrypted";
@@ -29,7 +58,7 @@ export function secretStorageEncryptionState(
     case "desconocido":
       return "unknown";
     case "ninguno":
-      return secretsAvailable ? "unknown" : "unavailable";
+      return secretsAvailable ? "unverifiable" : "unavailable";
     default: {
       const _exhaustive: never = strength;
       return _exhaustive;
@@ -37,26 +66,41 @@ export function secretStorageEncryptionState(
   }
 }
 
-function getSafeStorage(): SafeStorageLike | null {
+function normalizeProbe(probe: SafeStorageProbe | boolean | null): SafeStorageProbe {
+  if (probe === null || probe === "unavailable") return "unavailable";
+  if (probe === false || probe === "disabled") return "disabled";
+  return "available";
+}
+
+function inspection(): SafeStorageInspection {
   try {
     const nodeRequire = (window as unknown as { require?: (id: string) => unknown }).require;
     const remote = nodeRequire?.("@electron/remote") as
       | { safeStorage?: Partial<SafeStorageLike> }
       | undefined;
     const storage = remote?.safeStorage;
-    if (
-      storage &&
-      typeof storage.isEncryptionAvailable === "function" &&
-      storage.isEncryptionAvailable() &&
-      typeof storage.encryptString === "function" &&
-      typeof storage.decryptString === "function"
-    ) {
-      return storage as SafeStorageLike;
+    if (!storage || typeof storage.isEncryptionAvailable !== "function") {
+      return { probe: "unavailable", storage: null };
     }
+    let available = false;
+    try {
+      available = Boolean(storage.isEncryptionAvailable());
+    } catch {
+      return { probe: "unavailable", storage: null };
+    }
+    if (!available) return { probe: "disabled", storage: storage as SafeStorageLike };
+    if (typeof storage.encryptString !== "function" || typeof storage.decryptString !== "function") {
+      return { probe: "unavailable", storage: null };
+    }
+    return { probe: "available", storage: storage as SafeStorageLike };
   } catch {
-    // safeStorage is not available on this platform.
+    return { probe: "unavailable", storage: null };
   }
-  return null;
+}
+
+function getSafeStorage(): SafeStorageLike | null {
+  const found = inspection();
+  return found.probe === "available" ? found.storage : null;
 }
 
 export function isEncryptionAvailable(): boolean {
@@ -69,16 +113,29 @@ export function isEncryptionAvailable(): boolean {
  */
 export function encryptionBackend(
   platform: NodeJS.Platform = process.platform,
-  storage: SafeStorageLike | null = getSafeStorage(),
+  storage?: SafeStorageLike | null,
+  probe?: SafeStorageProbe,
 ): EncryptionStrength {
-  if (!storage) return "ninguno";
+  const explicit = storage !== undefined || probe !== undefined;
+  const live = explicit ? undefined : inspection();
+  const resolvedStorage = explicit ? (storage ?? null) : (live?.storage ?? null);
+  const resolvedProbe: SafeStorageProbe =
+    probe ?? (explicit ? (resolvedStorage ? "available" : "unavailable") : (live?.probe ?? "unavailable"));
+  if (resolvedProbe === "unavailable") {
+    // El renderer no ve @electron/remote. Obsidian cifra en el proceso
+    // principal: DPAPI en Windows y Keychain en macOS (P223).
+    if (platform === "win32" || platform === "darwin") return "fuerte";
+    return "ninguno";
+  }
+  if (resolvedProbe === "disabled") return "débil";
+  if (!resolvedStorage) return "ninguno";
   if (platform === "win32" || platform === "darwin") return "fuerte";
   if (platform !== "linux") return "desconocido";
 
   let backend = "";
   try {
-    if (typeof storage.getSelectedStorageBackend === "function") {
-      backend = String(storage.getSelectedStorageBackend() ?? "").toLowerCase();
+    if (typeof resolvedStorage.getSelectedStorageBackend === "function") {
+      backend = String(resolvedStorage.getSelectedStorageBackend() ?? "").toLowerCase();
     }
   } catch {
     return "desconocido";
