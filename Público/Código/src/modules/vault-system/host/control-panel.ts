@@ -1,49 +1,21 @@
-import { Modal, Notice, TFile } from "obsidian";
+import { Modal, Notice } from "obsidian";
 import { t } from "../../../core/i18n";
 import { ConfirmMessageModal } from "../../../ui/modals";
-import { syncProjectVaultIcons } from "../../../integrations/obsidian/iconic";
 import type VaultEnginePlugin from "../../../main";
-import {
-  PROJECT_VAULT_PROTOCOL_NAME,
-  SUBVAULT_PROTOCOL_NAME,
-} from "../model/paths";
-import {
-  allowsPublicAccessRule,
-  optionalLayersForTarget,
-  resolveOptionalRules,
-} from "../protocol/rules";
-import {
-  serializeProjectVaultProtocol,
-  serializeSubVaultProtocol,
-} from "../protocol/format";
 import { findSubvault } from "../model/tree";
-import {
-  dashboardLabel,
-  zoneSubvaultCounts,
-  type DashboardTarget,
-} from "../model/dashboard";
-import { cascadeRowsAfterDraft, effectiveAfterDraft } from "../model/cascade";
-import { persistControlDraft } from "./panel-persist";
+import { dashboardLabel, zoneSubvaultCounts, type DashboardTarget } from "../model/dashboard";
+import { effectiveUserRules } from "../model/user-rules";
+import type { ProjectVaultSnapshot } from "../model/types";
+import { issuesForTarget } from "../model/issues";
 import { PANEL_CLASS } from "./panel-classes";
 import { ruleIcon } from "./panel-inputs";
-import { effectiveUserRules, ownScopeUserRules } from "../model/user-rules";
-import { clearUserRuleEvaluationCache } from "../evaluation/cached";
 import {
   publicationDisplayForSnapshot,
   renderPanelAdvanced,
   zoneDisplayLabel,
 } from "./panel-advanced";
-import type {
-  ProjectVaultSnapshot,
-  PublicAccess,
-  ScopeUserRule,
-  VaultZone,
-} from "../model/types";
-import { discoverProjectVaultFromAppAsync, ruleEvalAdapterForApp } from "./obsidian";
-import { refreshProjectVaultExplorer } from "./explorer-refresh";
-import { applyProjectVaultHygiene } from "./hygiene";
-import { issuesForTarget } from "../model/issues";
-import { renderPanelHealth, type HealthItemId } from "./panel-health";
+import { ruleEvalAdapterForApp } from "./obsidian";
+import { renderPanelHealth } from "./panel-health";
 import { renderPanelIssues } from "./panel-issues";
 import { renderRuleRows, type RuleRowsRefresh } from "./panel-rules";
 import { panelScopeLabel, renderPanelTitle, type PanelSectionId } from "./panel-sections";
@@ -56,13 +28,29 @@ import {
 import { renderPanelHeader } from "./panel-header";
 import { renderPanelFixedRules } from "./panel-fixed-rules";
 import { renderPanelDetailsForNode } from "./panel-details";
-import {
-  refreshPanelRuleStatuses,
-  renderPanelUserRules,
-  runPanelLintRule,
-  userRuleScopePath,
-} from "./panel-user-rules";
+import { renderPanelUserRules } from "./panel-user-rules";
+import { refreshPanelRuleStatuses } from "./panel-user-rule-status";
+import { runPanelLintRule, userRuleScopePath } from "./panel-lint-rule";
 import { noticeError } from "./notices";
+import {
+  canEditPublicAccess,
+  cascadeRowsForDraft,
+  createDraftState,
+  draftBecomesPublic,
+  draftChangeList,
+  isDraftDirty,
+  protocolJsonFor,
+  protocolPathFor,
+  publicAccessLabel,
+  showsHealthFor,
+  type ControlDraftState,
+} from "./panel-draft";
+import {
+  copyToClipboard,
+  openProtocolFile,
+  rediscoverProjectVault,
+  saveControlPanelDraft,
+} from "./panel-actions";
 
 export type ControlPanelTarget = DashboardTarget;
 
@@ -89,23 +77,21 @@ export function openVaultControlPanel(
   modal.open();
 }
 
+/**
+ * Modal del panel (P232): orquesta navegación, render por sección y pie.
+ * El estado de borradores vive en `panel-draft` y las acciones en `panel-actions`.
+ */
 class VaultControlPanelModal extends Modal {
   private target: ControlPanelTarget;
   private activeSection: PanelSectionId = "details";
   private resetViewportScroll = false;
-  private draftTitle = "";
-  private draftPublicAccess: PublicAccess | undefined;
-  private draftCustomRules: ScopeUserRule[] = [];
-  private initialTitle = "";
-  private initialPublicAccess: PublicAccess | undefined;
-  private initialCustomRules: ScopeUserRule[] = [];
+  private state: ControlDraftState | null = null;
   private saving = false;
   private rediscovering = false;
   private saveButton: HTMLButtonElement | null = null;
   private changesEl: HTMLElement | null = null;
   private rulesRefresh: RuleRowsRefresh | null = null;
   private confirmedClose = false;
-
 
   constructor(
     private readonly plugin: VaultEnginePlugin,
@@ -125,7 +111,7 @@ class VaultControlPanelModal extends Modal {
     }
     this.activeSection = "details";
     this.resetViewportScroll = true;
-    this.resetDrafts(snapshot);
+    this.state = createDraftState(snapshot, this.target);
     this.render();
   }
 
@@ -137,17 +123,10 @@ class VaultControlPanelModal extends Modal {
   /** Cerrar con cambios sin guardar pide confirmación (P202). */
   override close(): void {
     if (!this.confirmedClose && this.isDirty()) {
-      new ConfirmMessageModal(
-        this.app,
-        t("vs.panel.discardTitle"),
-        t("vs.panel.discardBody"),
-        t("vs.panel.discard"),
-        () => {
-          this.confirmedClose = true;
-          super.close();
-        },
-        true,
-      ).open();
+      this.confirmDiscard(() => {
+        this.confirmedClose = true;
+        super.close();
+      });
       return;
     }
     super.close();
@@ -159,39 +138,31 @@ class VaultControlPanelModal extends Modal {
     this.close();
   }
 
-  private resetDrafts(snapshot: ProjectVaultSnapshot): void {
-    const layers = optionalLayersForTarget(snapshot, this.target);
-    const resolved = resolveOptionalRules(layers);
-    this.draftTitle = resolved.title.value ?? "";
-    this.draftPublicAccess = this.ownPublicAccess(snapshot);
-    this.draftCustomRules = ownScopeUserRules(snapshot, this.target);
-    this.initialTitle = this.draftTitle;
-    this.initialPublicAccess = this.draftPublicAccess;
-    this.initialCustomRules = JSON.parse(
-      JSON.stringify(this.draftCustomRules),
-    ) as ScopeUserRule[];
+  private get draft(): ControlDraftState["draft"] {
+    if (!this.state) throw new Error("control panel draft not initialised");
+    return this.state.draft;
   }
 
-  /** Valor propio del nivel abierto (no el heredado). */
-  private ownPublicAccess(snapshot: ProjectVaultSnapshot): PublicAccess | undefined {
-    if (this.target.kind === "project") return snapshot.protocol.rules?.publicAccess;
-    if (this.target.kind === "zone") {
-      return snapshot.protocol.zoneRules?.[this.target.zone]?.publicAccess;
-    }
-    return findSubvault(this.target.path, snapshot)?.protocol.publicAccess;
+  private isDirty(): boolean {
+    const snapshot = this.plugin.projectVault;
+    return Boolean(snapshot && this.state && isDraftDirty(snapshot, this.target, this.state));
+  }
+
+  private confirmDiscard(onConfirm: () => void): void {
+    new ConfirmMessageModal(
+      this.app,
+      t("vs.panel.discardTitle"),
+      t("vs.panel.discardBody"),
+      t("vs.panel.discard"),
+      onConfirm,
+      true,
+    ).open();
   }
 
   /** Navega dentro de la misma ventana (P196), protegiendo el borrador (P202). */
   private navigate(target: ControlPanelTarget): void {
     if (this.isDirty()) {
-      new ConfirmMessageModal(
-        this.app,
-        t("vs.panel.discardTitle"),
-        t("vs.panel.discardBody"),
-        t("vs.panel.discard"),
-        () => this.applyNavigation(target),
-        true,
-      ).open();
+      this.confirmDiscard(() => this.applyNavigation(target));
       return;
     }
     this.applyNavigation(target);
@@ -205,212 +176,27 @@ class VaultControlPanelModal extends Modal {
       this.activeSection = "details";
     }
     this.resetViewportScroll = true;
-    this.resetDrafts(snapshot);
+    this.state = createDraftState(snapshot, target);
     this.render();
   }
 
-  private nodeZone(snapshot: ProjectVaultSnapshot): VaultZone | undefined {
-    if (this.target.kind === "project") return undefined;
-    if (this.target.kind === "zone") return this.target.zone;
-    return findSubvault(this.target.path, snapshot)?.protocol.zone;
-  }
-
-  private protocolPath(snapshot: ProjectVaultSnapshot): string {
-    if (this.target.kind === "subvault") {
-      const folder = this.target.path;
-      if (findSubvault(folder, snapshot)) {
-        return `${folder}/${SUBVAULT_PROTOCOL_NAME}`;
-      }
-    }
-    return PROJECT_VAULT_PROTOCOL_NAME;
-  }
-
-  private protocolJson(snapshot: ProjectVaultSnapshot): string {
-    if (this.target.kind === "subvault") {
-      const sub = findSubvault(this.target.path, snapshot);
-      if (sub) return serializeSubVaultProtocol(sub.protocol);
-    }
-    return serializeProjectVaultProtocol(snapshot.protocol);
-  }
-
-  private renderActions(contentEl: HTMLElement, snapshot: ProjectVaultSnapshot): void {
-    renderPanelAdvanced(contentEl, {
-      app: this.plugin.app,
-      adapter: this.plugin.app.vault.adapter,
-      path: this.protocolPath(snapshot),
-      json: this.protocolJson(snapshot),
-      onOpenProtocol: (path) => void this.openProtocol(path),
-      onCopy: (text) => void this.copy(text),
-      onRediscover: () => void this.rediscover(),
-      onGateInstalled: () => this.render(),
-    });
-  }
-
-  /** Detalles del ámbito (P209/P211/P213): delega por ámbito en panel-details. */
-  private renderDetails(contentEl: HTMLElement, snapshot: ProjectVaultSnapshot): void {
-    const counts =
-      this.target.kind === "zone" ? zoneSubvaultCounts(snapshot, this.target.zone) : undefined;
-    renderPanelDetailsForNode(contentEl, {
-      title: this.draftTitle,
-      targetKind: this.target.kind,
-      ...(this.target.kind === "project" ? { projectId: snapshot.protocol.id } : {}),
-      ...(this.target.kind === "zone" && counts
-        ? { zoneLabel: zoneDisplayLabel(this.target.zone), visible: counts.visible, total: counts.total }
-        : {}),
-      path: this.target.kind === "project" ? snapshot.root || "/" : this.target.path,
-      onTitleChange: (value) => {
-        this.draftTitle = value;
-        this.syncDirty();
-      },
-    });
-  }
-
-  private ruleGroupTitle(parent: HTMLElement, icon: string, label: string): void {
-    const group = parent.createDiv({ cls: "ve-vault-rules-group" });
-    ruleIcon(group, icon);
-    group.createSpan({ text: label });
-  }
-
-  private renderUserRules(contentEl: HTMLElement, snapshot: ProjectVaultSnapshot): void {
-    this.ruleGroupTitle(contentEl, "list-checks", t("vs.panel.userRulesGroup"));
-    renderPanelUserRules(contentEl, {
-      snapshot,
-      target: this.target,
-      ownRules: this.draftCustomRules,
-      scopeLabel: panelScopeLabel,
-      onChange: (rules) => {
-        this.draftCustomRules = rules;
-        this.syncDirty();
-        this.render();
-      },
-      onRunLint: (ruleId) => {
-        void runPanelLintRule(
-          contentEl,
-          ruleEvalAdapterForApp(this.plugin.app),
-          snapshot,
-          this.target,
-          this.draftCustomRules,
-          ruleId,
-          this.app,
-          {
-            modoSeguro: this.plugin.settings.modoSeguro,
-            carpetasConfiables: this.plugin.settings.carpetasConfiables,
-          },
-          async (folder) => {
-            if (!this.plugin.settings.carpetasConfiables.includes(folder)) {
-              this.plugin.settings.carpetasConfiables = [
-                ...this.plugin.settings.carpetasConfiables,
-                folder,
-              ];
-              await this.plugin.saveSettings();
-            }
-          },
-        );
-      },
-    });
-    this.ruleGroupTitle(contentEl, "lock", t("vs.panel.systemRules"));
-    renderPanelFixedRules(contentEl, snapshot, this.target);
-  }
-
-  private renderRules(contentEl: HTMLElement, snapshot: ProjectVaultSnapshot): void {
-    contentEl.createEl("p", {
-      text: t("vs.panel.intro"),
-      cls: PANEL_CLASS.hint,
-    });
-
-    this.rulesRefresh = renderRuleRows(contentEl, {
-      targetKind: this.target.kind,
-      nodeRole: this.target.kind,
-      accessApplicable: this.canEditPublicAccess(),
-      draftAccess: this.draftPublicAccess,
-      rows: this.cascadeRowsWithDraft(snapshot),
-      allowRisk: this.allowRisk(),
-      displayAccess: (value) => this.displayAccess(value),
-      scopeLabel: panelScopeLabel,
-      onAccessChange: (value) => {
-        this.draftPublicAccess = value;
-        this.refreshRuleRows();
-        this.syncDirty();
-      },
-    });
-    this.refreshRuleRows();
-  }
-
-  private cascadeRowsWithDraft(
+  private sectionsForNode(
     snapshot: ProjectVaultSnapshot,
-  ): ReturnType<typeof cascadeRowsAfterDraft> {
-    const draft: { publicAccess?: PublicAccess } = {};
-    if (this.canEditPublicAccess()) draft.publicAccess = this.draftPublicAccess;
-    return cascadeRowsAfterDraft(snapshot, this.target, draft);
+    node: ControlPanelTarget,
+  ): PanelSectionMenuItem[] {
+    return panelSectionsForNode(snapshot, node, showsHealthFor(node));
   }
 
-  /** Refresca línea y efectivo sin reconstruir los controles (foco intacto). */
-  private refreshRuleRows(): void {
-    const snapshot = this.plugin.projectVault;
-    if (!snapshot || !this.rulesRefresh) return;
-    this.rulesRefresh(this.cascadeRowsWithDraft(snapshot), this.allowRisk());
-  }
-
-  private allowRisk(): boolean {
-    const snapshot = this.plugin.projectVault;
-    if (!snapshot || !this.canEditPublicAccess()) return false;
-    const before = resolveOptionalRules(
-      optionalLayersForTarget(snapshot, this.target),
-    ).publicAccess.value;
-    const after = effectiveAfterDraft(
-      snapshot,
-      this.target,
-      this.draftPublicAccess,
-    );
-    return after === "allow" && before !== "allow";
-  }
-
-  private renderFooter(contentEl: HTMLElement): void {
-    const footer = contentEl.createDiv({ cls: "ve-vault-footer" });
-    this.changesEl = footer.createSpan({ cls: "ve-vault-footer-status" });
-    const actions = footer.createDiv({ cls: "ve-vault-footer-actions" });
-    const cancel = actions.createEl("button", { text: t("common.cancel") });
-    cancel.addEventListener("click", () => this.close());
-    const save = actions.createEl("button", {
-      text: t("vs.panel.saveChanges"),
-      cls: "mod-cta",
-    });
-    save.addEventListener("click", () => this.requestSave());
-    this.saveButton = save;
-    this.syncDirty();
-  }
-
-  private requestSave(): void {
-    const snapshot = this.plugin.projectVault;
-    if (!snapshot || !this.isDirty()) return;
-    const before = resolveOptionalRules(
-      optionalLayersForTarget(snapshot, this.target),
-    ).publicAccess.value;
-    const after = effectiveAfterDraft(
-      snapshot,
-      this.target,
-      this.draftPublicAccess,
-    );
-    if (after === "allow" && before !== "allow") {
-      new ConfirmMessageModal(
-        this.app,
-        t("vs.panel.confirmAllowTitle"),
-        t("vs.panel.confirmAllowBody"),
-        t("vs.panel.save"),
-        () => {
-          void this.save();
-        },
-        true,
-      ).open();
-      return;
-    }
-    void this.save();
+  private showSection(id: PanelSectionId): void {
+    this.activeSection = id;
+    this.resetViewportScroll = true;
+    this.render();
   }
 
   private render(): void {
     const { contentEl } = this;
     const snapshot = this.plugin.projectVault;
-    if (!snapshot) {
+    if (!snapshot || !this.state) {
       this.close();
       return;
     }
@@ -444,11 +230,7 @@ class VaultControlPanelModal extends Modal {
     renderPanelSectionMenu(sidebar, {
       sections,
       active: this.activeSection,
-      onSelect: (id) => {
-        this.activeSection = id;
-        this.resetViewportScroll = true;
-        this.render();
-      },
+      onSelect: (id) => this.showSection(id),
     });
 
     const viewport = layout.createDiv({ cls: "ve-vault-viewport" });
@@ -458,23 +240,12 @@ class VaultControlPanelModal extends Modal {
       zoneDisplay: (zone) => zoneDisplayLabel(zone),
       publicationDisplay: (current) => publicationDisplayForSnapshot(current),
       issuesCount: issues.length,
-      onJumpToIssues: () => {
-        this.activeSection = "issues";
-        this.resetViewportScroll = true;
-        this.render();
-      },
+      onJumpToIssues: () => this.showSection("issues"),
     });
     this.renderActiveSection(body, snapshot, issues);
     this.renderFooter(viewport);
     body.scrollTop = this.resetViewportScroll ? 0 : previousScroll;
     this.resetViewportScroll = false;
-  }
-
-  private sectionsForNode(
-    snapshot: ProjectVaultSnapshot,
-    node: ControlPanelTarget,
-  ): PanelSectionMenuItem[] {
-    return panelSectionsForNode(snapshot, node, this.showsHealthFor(node));
   }
 
   private renderActiveSection(
@@ -483,24 +254,14 @@ class VaultControlPanelModal extends Modal {
     issues: ReturnType<typeof issuesForTarget>,
   ): void {
     switch (this.activeSection) {
-      case "issues": {
-        if (issues.length === 0) {
-          viewport.createEl("p", { text: t("vs.panel.noIssues"), cls: PANEL_CLASS.hint });
-          break;
-        }
-        renderPanelIssues(viewport, this.plugin, this.target, snapshot, {
-          openProtocol: (path) => void this.openProtocol(path),
-          copy: (text) => void this.copy(text),
-          refresh: () => this.rediscover(),
-          zoneDisplay: (zone) => zoneDisplayLabel(zone),
-        });
+      case "issues":
+        this.renderIssues(viewport, snapshot, issues);
         break;
-      }
       case "health":
         renderPanelHealth(viewport, this.plugin, snapshot, () => this.rediscover(), {
-          items: this.healthItemIds(),
+          items: this.target.kind === "project" ? undefined : ["gitignore"],
           organize: this.target.kind === "project",
-          userRules: effectiveUserRules(snapshot, this.target, this.draftCustomRules),
+          userRules: effectiveUserRules(snapshot, this.target, this.draft.customRules),
           ruleScopePath: userRuleScopePath(snapshot, this.target),
         });
         break;
@@ -514,100 +275,175 @@ class VaultControlPanelModal extends Modal {
           ruleEvalAdapterForApp(this.plugin.app),
           snapshot,
           this.target,
-          this.draftCustomRules,
+          this.draft.customRules,
         );
         break;
       case "inheritance":
-        this.renderRules(viewport, snapshot);
+        this.renderInheritance(viewport, snapshot);
         break;
       case "advanced":
-        this.renderActions(viewport, snapshot);
+        this.renderAdvanced(viewport, snapshot);
         break;
     }
   }
 
-  /** Salud solo en Project y en la zona privada (su exclusión de Git). */
-  private showsHealthFor(node: ControlPanelTarget): boolean {
-    return (
-      node.kind === "project" || (node.kind === "zone" && node.zone === "private")
+  private renderIssues(
+    viewport: HTMLElement,
+    snapshot: ProjectVaultSnapshot,
+    issues: ReturnType<typeof issuesForTarget>,
+  ): void {
+    if (issues.length === 0) {
+      viewport.createEl("p", { text: t("vs.panel.noIssues"), cls: PANEL_CLASS.hint });
+      return;
+    }
+    renderPanelIssues(viewport, this.plugin, this.target, snapshot, {
+      openProtocol: (path) => void openProtocolFile(this.app, path),
+      copy: (text) => void copyToClipboard(text),
+      refresh: () => this.rediscover(),
+      zoneDisplay: (zone) => zoneDisplayLabel(zone),
+    });
+  }
+
+  /** Detalles del ámbito (P209/P211/P213): delega por ámbito en panel-details. */
+  private renderDetails(contentEl: HTMLElement, snapshot: ProjectVaultSnapshot): void {
+    const counts =
+      this.target.kind === "zone" ? zoneSubvaultCounts(snapshot, this.target.zone) : undefined;
+    renderPanelDetailsForNode(contentEl, {
+      title: this.draft.title,
+      targetKind: this.target.kind,
+      ...(this.target.kind === "project" ? { projectId: snapshot.protocol.id } : {}),
+      ...(this.target.kind === "zone" && counts
+        ? { zoneLabel: zoneDisplayLabel(this.target.zone), visible: counts.visible, total: counts.total }
+        : {}),
+      path: this.target.kind === "project" ? snapshot.root || "/" : this.target.path,
+      onTitleChange: (value) => {
+        this.draft.title = value;
+        this.syncDirty();
+      },
+    });
+  }
+
+  private ruleGroupTitle(parent: HTMLElement, icon: string, label: string): void {
+    const group = parent.createDiv({ cls: "ve-vault-rules-group" });
+    ruleIcon(group, icon);
+    group.createSpan({ text: label });
+  }
+
+  private renderUserRules(contentEl: HTMLElement, snapshot: ProjectVaultSnapshot): void {
+    this.ruleGroupTitle(contentEl, "list-checks", t("vs.panel.userRulesGroup"));
+    renderPanelUserRules(contentEl, {
+      snapshot,
+      target: this.target,
+      ownRules: this.draft.customRules,
+      scopeLabel: panelScopeLabel,
+      onChange: (rules) => {
+        this.draft.customRules = rules;
+        this.syncDirty();
+        this.render();
+      },
+      onRunLint: (ruleId) => void this.runLint(contentEl, snapshot, ruleId),
+    });
+    this.ruleGroupTitle(contentEl, "lock", t("vs.panel.systemRules"));
+    renderPanelFixedRules(contentEl, snapshot, this.target);
+  }
+
+  private async runLint(
+    contentEl: HTMLElement,
+    snapshot: ProjectVaultSnapshot,
+    ruleId: string,
+  ): Promise<void> {
+    const settings = this.plugin.settings;
+    await runPanelLintRule(
+      contentEl,
+      ruleEvalAdapterForApp(this.plugin.app),
+      snapshot,
+      this.target,
+      this.draft.customRules,
+      ruleId,
+      this.app,
+      { modoSeguro: settings.modoSeguro, carpetasConfiables: settings.carpetasConfiables },
+      async (folder) => {
+        if (settings.carpetasConfiables.includes(folder)) return;
+        settings.carpetasConfiables = [...settings.carpetasConfiables, folder];
+        await this.plugin.saveSettings();
+      },
     );
   }
 
-  private healthItemIds(): HealthItemId[] | undefined {
-    if (this.target.kind === "project") return undefined;
-    return ["gitignore"];
+  /** Sección «Herencia»: cascada de `publicAccess` con el borrador aplicado. */
+  private renderInheritance(contentEl: HTMLElement, snapshot: ProjectVaultSnapshot): void {
+    contentEl.createEl("p", { text: t("vs.panel.intro"), cls: PANEL_CLASS.hint });
+    this.rulesRefresh = renderRuleRows(contentEl, {
+      targetKind: this.target.kind,
+      nodeRole: this.target.kind,
+      accessApplicable: canEditPublicAccess(snapshot, this.target),
+      draftAccess: this.draft.publicAccess,
+      rows: cascadeRowsForDraft(snapshot, this.target, this.draft.publicAccess),
+      allowRisk: this.allowRisk(),
+      displayAccess: (value) => publicAccessLabel(this.target, value),
+      scopeLabel: panelScopeLabel,
+      onAccessChange: (value) => {
+        this.draft.publicAccess = value;
+        this.refreshRuleRows();
+        this.syncDirty();
+      },
+    });
+    this.refreshRuleRows();
   }
 
-  private canEditTitle(): boolean {
-    return this.target.kind === "project" || this.target.kind === "subvault";
-  }
-
-  private canEditPublicAccess(): boolean {
-    if (this.target.kind === "project" || this.target.kind === "zone") return true;
+  /** Refresca línea y efectivo sin reconstruir los controles (foco intacto). */
+  private refreshRuleRows(): void {
     const snapshot = this.plugin.projectVault;
-    if (!snapshot) return false;
-    const sub = findSubvault(this.target.path, snapshot);
-    if (!sub) return false;
-    return allowsPublicAccessRule(sub.protocol.zone, sub.protocol.type);
+    if (!snapshot || !this.rulesRefresh) return;
+    this.rulesRefresh(
+      cascadeRowsForDraft(snapshot, this.target, this.draft.publicAccess),
+      this.allowRisk(),
+    );
   }
 
-  private displayAccess(value: PublicAccess | undefined): string {
-    if (value === "allow") return t("vs.panel.publicAccessAllow");
-    if (value === "deny") return t("vs.panel.publicAccessDeny");
-    return this.target.kind === "project"
-      ? t("vs.panel.valueUnset")
-      : t("vs.panel.valueInherit");
+  private allowRisk(): boolean {
+    const snapshot = this.plugin.projectVault;
+    if (!snapshot || !canEditPublicAccess(snapshot, this.target)) return false;
+    return draftBecomesPublic(snapshot, this.target, this.draft.publicAccess);
   }
 
-  private titleDirty(): boolean {
-    return this.canEditTitle() && this.draftTitle.trim() !== this.initialTitle;
+  private renderAdvanced(contentEl: HTMLElement, snapshot: ProjectVaultSnapshot): void {
+    renderPanelAdvanced(contentEl, {
+      app: this.plugin.app,
+      adapter: this.plugin.app.vault.adapter,
+      path: protocolPathFor(snapshot, this.target),
+      json: protocolJsonFor(snapshot, this.target),
+      onOpenProtocol: (path) => void openProtocolFile(this.app, path),
+      onCopy: (text) => void copyToClipboard(text),
+      onRediscover: () => void this.rediscover(),
+      onGateInstalled: () => this.render(),
+    });
   }
 
-  private accessDirty(): boolean {
-    return this.canEditPublicAccess() && this.draftPublicAccess !== this.initialPublicAccess;
-  }
-
-  private customRulesDirty(): boolean {
-    return JSON.stringify(this.draftCustomRules) !== JSON.stringify(this.initialCustomRules);
-  }
-
-  private isDirty(): boolean {
-    return this.titleDirty() || this.accessDirty() || this.customRulesDirty();
-  }
-
-  private changeList(): string[] {
-    const changes: string[] = [];
-    if (this.titleDirty()) {
-      changes.push(
-        t("vs.panel.changeTitle", {
-          from: this.initialTitle,
-          to: this.draftTitle.trim(),
-        }),
-      );
-    }
-    if (this.accessDirty()) {
-      changes.push(
-        t("vs.panel.changeAccess", {
-          from: this.displayAccess(this.initialPublicAccess),
-          to: this.displayAccess(this.draftPublicAccess),
-        }),
-      );
-    }
-    if (this.customRulesDirty()) {
-      changes.push(t("vs.panel.changeCustomRules"));
-    }
-    return changes;
+  private renderFooter(contentEl: HTMLElement): void {
+    const footer = contentEl.createDiv({ cls: "ve-vault-footer" });
+    this.changesEl = footer.createSpan({ cls: "ve-vault-footer-status" });
+    const actions = footer.createDiv({ cls: "ve-vault-footer-actions" });
+    const cancel = actions.createEl("button", { text: t("common.cancel") });
+    cancel.addEventListener("click", () => this.close());
+    const save = actions.createEl("button", {
+      text: t("vs.panel.saveChanges"),
+      cls: "mod-cta",
+    });
+    save.addEventListener("click", () => this.requestSave());
+    this.saveButton = save;
+    this.syncDirty();
   }
 
   private syncDirty(): void {
+    const snapshot = this.plugin.projectVault;
     const dirty = this.isDirty();
     if (this.saveButton) this.saveButton.disabled = !dirty;
     if (!this.changesEl) return;
-    const changes = this.changeList();
+    const changes =
+      dirty && snapshot && this.state ? draftChangeList(snapshot, this.target, this.state) : [];
     this.changesEl.setText(
-      dirty
-        ? t("vs.panel.footerChanges", { count: changes.length })
-        : t("vs.panel.noChanges"),
+      dirty ? t("vs.panel.footerChanges", { count: changes.length }) : t("vs.panel.noChanges"),
     );
     this.changesEl.toggleClass("is-dirty", dirty);
     if (dirty) {
@@ -617,41 +453,33 @@ class VaultControlPanelModal extends Modal {
     }
   }
 
-  private async openProtocol(path: string): Promise<void> {
-    const file = this.app.vault.getAbstractFileByPath(path);
-    if (!(file instanceof TFile)) {
-      new Notice(t("vs.panel.protocolMissing"));
+  private requestSave(): void {
+    const snapshot = this.plugin.projectVault;
+    if (!snapshot || !this.isDirty()) return;
+    if (draftBecomesPublic(snapshot, this.target, this.draft.publicAccess)) {
+      new ConfirmMessageModal(
+        this.app,
+        t("vs.panel.confirmAllowTitle"),
+        t("vs.panel.confirmAllowBody"),
+        t("vs.panel.save"),
+        () => void this.save(),
+        true,
+      ).open();
       return;
     }
-    await this.app.workspace.getLeaf(false).openFile(file);
-  }
-
-  private async copy(text: string): Promise<void> {
-    try {
-      await navigator.clipboard.writeText(text);
-      new Notice(t("vs.panel.copied"));
-    } catch (error) {
-      noticeError(error);
-    }
+    void this.save();
   }
 
   private async rediscover(): Promise<void> {
     if (this.rediscovering) return;
     this.rediscovering = true;
     try {
-      const next = await discoverProjectVaultFromAppAsync(this.plugin.app);
-      if (!next) {
-        new Notice(t("vs.panel.noSnapshot"));
-        return;
+      const next = await rediscoverProjectVault(this.plugin);
+      if (!next) return;
+      if (this.target.kind === "subvault" && !findSubvault(this.target.path, next)) {
+        this.target = { kind: "project" };
       }
-      this.plugin.projectVault = next;
-      clearUserRuleEvaluationCache();
-      refreshProjectVaultExplorer();
-      const nodeExists =
-        this.target.kind !== "subvault" ||
-        Boolean(findSubvault(this.target.path, next));
-      if (!nodeExists) this.target = { kind: "project" };
-      this.resetDrafts(next);
+      this.state = createDraftState(next, this.target);
       this.render();
       new Notice(t("vs.panel.rediscovered"));
     } catch (error) {
@@ -667,36 +495,14 @@ class VaultControlPanelModal extends Modal {
     if (!snapshot) return;
     this.saving = true;
     try {
-      const wrote = await persistControlDraft({
-        write: (path, data) => this.plugin.app.vault.adapter.write(path, data),
+      const refreshed = await saveControlPanelDraft(
+        this.plugin,
         snapshot,
-        target: this.target,
-        title: this.draftTitle,
-        publicAccess: this.draftPublicAccess,
-        customRules: this.draftCustomRules,
-      });
-      if (!wrote) {
-        if (
-          (this.target.kind === "project" || this.target.kind === "subvault") &&
-          !this.draftTitle.trim()
-        ) {
-          new Notice(t("vs.panel.titleRequired"));
-        }
-        return;
-      }
-
-      const refreshed = await discoverProjectVaultFromAppAsync(this.plugin.app);
-      if (refreshed) {
-        this.plugin.projectVault = refreshed;
-        clearUserRuleEvaluationCache();
-        this.resetDrafts(refreshed);
-      }
-      refreshProjectVaultExplorer();
-      if (this.plugin.projectVault) {
-        applyProjectVaultHygiene(this.plugin.app, { syncFilters: false });
-        syncProjectVaultIcons(this.plugin.app, this.plugin.settings);
-      }
-      new Notice(t("vs.panel.saved"));
+        this.target,
+        this.draft,
+      );
+      if (refreshed === false) return;
+      if (refreshed) this.state = createDraftState(refreshed, this.target);
       this.render();
     } catch (error) {
       noticeError(error);

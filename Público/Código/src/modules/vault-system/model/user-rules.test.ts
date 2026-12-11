@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import {
-  ancestorMaxLines,
+  ancestorParamLimit,
   effectiveUserRules,
   ownScopeUserRules,
 } from "./user-rules";
@@ -90,12 +90,12 @@ describe("effectiveUserRules", () => {
     expect(loosened[0]?.enabled).toBe(true);
   });
 
-  test("ancestorMaxLines y ownScopeUserRules leen las capas correctas", () => {
+  test("ancestorParamLimit y ownScopeUserRules leen las capas correctas", () => {
     const snap = snapshot();
     expect(
-      ancestorMaxLines(snap, { kind: "subvault", path: "Privado/Lógica" }, "lines"),
+      ancestorParamLimit(snap, { kind: "subvault", path: "Privado/Lógica" }, "lines", "maxLines"),
     ).toBe(500);
-    expect(ancestorMaxLines(snap, { kind: "zone", zone: "private", path: "Privado" }, "lines")).toBe(1000);
+    expect(ancestorParamLimit(snap, { kind: "zone", zone: "private", path: "Privado" }, "lines", "maxLines")).toBe(1000);
     expect(ownScopeUserRules(snap, { kind: "project" })[0]?.id).toBe("lines");
     expect(ownScopeUserRules(snap, { kind: "zone", zone: "public", path: "Público" })).toEqual([]);
   });

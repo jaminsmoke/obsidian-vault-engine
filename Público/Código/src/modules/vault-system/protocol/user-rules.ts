@@ -19,7 +19,7 @@ export const USER_RULE_DEFAULTS: Readonly<Required<UserRuleParams>> = {
   maxConsecutiveBlanks: 2,
 };
 
-export const USER_RULE_CATALOG: Record<UserRuleKind, UserRuleCatalogEntry> = {
+const USER_RULE_CATALOG: Record<UserRuleKind, UserRuleCatalogEntry> = {
   maxLinesPerFile: {
     kind: "maxLinesPerFile",
     defaultParams: { maxLines: USER_RULE_DEFAULTS.maxLines },

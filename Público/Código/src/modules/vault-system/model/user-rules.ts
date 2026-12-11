@@ -40,50 +40,21 @@ export function ownScopeUserRules(
   return cloneRules(own?.rules.customRules);
 }
 
-/** Mínimo heredado de `maxLines` para `id` desde los niveles superiores al abierto. */
-export function ancestorMaxLines(
-  snapshot: ProjectVaultSnapshot,
-  target: DashboardTarget,
-  id: string,
-): number | undefined {
-  const layers = optionalLayersForTarget(snapshot, target);
-  const ancestors = layers.slice(0, -1);
-  let min: number | undefined;
-  for (const layer of ancestors) {
-    const rule = layer.rules.customRules?.find((candidate) => candidate.id === id);
-    const maxLines = rule?.params?.maxLines;
-    if (maxLines !== undefined) min = min === undefined ? maxLines : Math.min(min, maxLines);
-  }
-  return min;
-}
+/** Parámetro numérico de regla que un nivel inferior solo puede estrechar. */
+export type NumericUserRuleParam = "maxLines" | "maxWarnings" | "maxConsecutiveBlanks";
 
-/** Mínimo heredado de `maxWarnings` para `id` desde los niveles superiores. */
-export function ancestorMaxWarnings(
+/** Mínimo heredado de `param` para `id` desde los niveles superiores al abierto. */
+export function ancestorParamLimit(
   snapshot: ProjectVaultSnapshot,
   target: DashboardTarget,
   id: string,
+  param: NumericUserRuleParam,
 ): number | undefined {
   const layers = optionalLayersForTarget(snapshot, target);
   let min: number | undefined;
   for (const layer of layers.slice(0, -1)) {
     const rule = layer.rules.customRules?.find((candidate) => candidate.id === id);
-    const value = rule?.params?.maxWarnings;
-    if (value !== undefined) min = min === undefined ? value : Math.min(min, value);
-  }
-  return min;
-}
-
-/** Mínimo heredado de `maxConsecutiveBlanks` para `id` desde los niveles superiores. */
-export function ancestorMaxConsecutiveBlanks(
-  snapshot: ProjectVaultSnapshot,
-  target: DashboardTarget,
-  id: string,
-): number | undefined {
-  const layers = optionalLayersForTarget(snapshot, target);
-  let min: number | undefined;
-  for (const layer of layers.slice(0, -1)) {
-    const rule = layer.rules.customRules?.find((candidate) => candidate.id === id);
-    const value = rule?.params?.maxConsecutiveBlanks;
+    const value = rule?.params?.[param];
     if (value !== undefined) min = min === undefined ? value : Math.min(min, value);
   }
   return min;

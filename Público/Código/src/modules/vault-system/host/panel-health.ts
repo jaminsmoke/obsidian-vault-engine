@@ -26,7 +26,7 @@ import { ruleEvalAdapterForApp } from "./obsidian";
 import { panelChip } from "./panel-chips";
 import { errorText, noticeError } from "./notices";
 
-export type HealthItemId = "gitignore" | "hygiene" | "structure" | "icons";
+type HealthItemId = "gitignore" | "hygiene" | "structure" | "icons";
 
 type HealthItem = {
   id: string;
