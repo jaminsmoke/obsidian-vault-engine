@@ -5,7 +5,7 @@ import {
   isFileExtension,
   isValidBaseRef,
   pathHasExtension,
-} from "../workflows/model";
+} from "../workflows/api";
 
 export { WORKPAGE_FILE_EXTENSION };
 

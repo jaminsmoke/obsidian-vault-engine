@@ -1,6 +1,6 @@
 # workflows — mapa del módulo
 
-Puerta pública: `index.ts`. Su parte pura (sin Obsidian, usable en tests de otros módulos) está en `model.ts`. Fuera del módulo no se importan rutas internas.
+Puerta pública: `index.ts`. Su parte pura (sin Obsidian, usable en tests de otros módulos) está en `api.ts`. Fuera del módulo no se importan rutas internas.
 
 | Carpeta / archivo | Rol |
 | --- | --- |
@@ -18,15 +18,17 @@ Puerta pública: `index.ts`. Su parte pura (sin Obsidian, usable en tests de otr
 | `engine/triggers/` | Disparos automáticos: `dispatcher.ts` (`file-open`, `file-modify`, `interval`, `schedule`, `page-open`), filtro `note-match.ts`, guardas, política, debounce/reloj y registro en el plugin. |
 | `registry/` | Índice de workflows y eventos del vault. |
 | `storage/` | Publicación de salidas en `.base`. |
-| `panels/` | Tarjeta de panel `type: view`, configuración, salida, evento custom y estilos. |
-| `lifecycle/` | Comandos y creación de workflows y work pages. |
+| `cards/` | Tarjeta de panel `type: view` (`card/`), configuración, evento custom y su hoja `card.css` (el panel Details tiene la suya, `kismet/details/details.css`). |
+| `lifecycle/` | Comandos (`commands.ts`), creación y validación de workflows y work pages; los modales viven en `lifecycle/modals/`. |
 | `templates/` | Plantillas de workflow nuevo. |
 | `shared/` | Extensiones de archivo, fence `ve-workflow`, referencias a Base y selector genérico. |
 | `host.ts` | `WorkflowHost`: lo que el módulo necesita del plugin. |
 | `run-types.ts` | Tipos neutros de una ejecución (estado de nodo, resultados, trazas). |
+| `__fixtures__/` | Workflows y work pages de ejemplo que leen los tests. |
 
 ## Reglas
 
-- `kismet/` no depende de `panels/` salvo para pintar resultados (`panels/card/output`); `panels/` sí usa `kismet/`.
+- `kismet/` no depende de `cards/` salvo para pintar resultados (`cards/card/output`); `cards/` sí usa `kismet/`.
 - Sin ciclos entre subcarpetas (`kismet/document`, `kismet/nodes`, `engine`, …). En `engine/`, `triggers/` no importa `controller.ts` y `run/` no importa `triggers/` salvo la política (`trigger-policy.ts`).
 - Los `.canvas` antiguos se siguen leyendo y ejecutando, pero ya no hay adaptador del Canvas nativo (P240).
+- Sin exports internos muertos: `npm run knip` también pasa `knip --include exports,types` con `knip.workflows.json`, limitado a `workflows/` (P253). Fuera del módulo quedan exports sin usar heredados que no se tocan aquí.

@@ -10,16 +10,16 @@ export type Camera = { offsetX: number; offsetY: number; zoom: number };
 
 export const NODE_WIDTH = 250;
 export const HEADER_HEIGHT = 48;
-export const BODY_TOP_PAD = 6;
-export const ROW_HEIGHT = 24;
+const BODY_TOP_PAD = 6;
+const ROW_HEIGHT = 24;
 /** Distancia del centro del pin al borde interior del nodo (P245). */
-export const PIN_INSET = 16;
+const PIN_INSET = 16;
 /** Hueco entre el centro del pin y su etiqueta. */
 export const PIN_LABEL_GAP = 13;
 /** Margen mínimo entre cualquier glifo de pin y el borde del nodo. */
 export const PIN_MIN_MARGIN = 8;
-export const MIN_ZOOM = 0.15;
-export const MAX_ZOOM = 3;
+const MIN_ZOOM = 0.15;
+const MAX_ZOOM = 3;
 
 export function createCamera(): Camera {
   return { offsetX: 0, offsetY: 0, zoom: 1 };
@@ -155,7 +155,7 @@ export function linkControls(a: Point, b: Point): [Point, Point] {
   ];
 }
 
-export function bezierPoint(a: Point, c1: Point, c2: Point, b: Point, t: number): Point {
+function bezierPoint(a: Point, c1: Point, c2: Point, b: Point, t: number): Point {
   const u = 1 - t;
   const w0 = u * u * u;
   const w1 = 3 * u * u * t;

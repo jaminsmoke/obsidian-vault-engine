@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { isWorkflowGraphPath, shouldShowDetails, type DetailsOpenState } from "./open-policy";
+import { isWorkflowPath } from "../document/format";
+import { shouldShowDetails, type DetailsOpenState } from "./open-policy";
 
 const LOGICA = "Público/Lógica";
 
@@ -12,20 +13,20 @@ const state = (patch: Partial<DetailsOpenState> = {}): DetailsOpenState => ({
   ...patch,
 });
 
-describe("isWorkflowGraphPath", () => {
+describe("isWorkflowPath (qué abre Details)", () => {
   test("acepta un .workflow en cualquier carpeta", () => {
-    expect(isWorkflowGraphPath("Notas/Prueba.workflow")).toBe(true);
+    expect(isWorkflowPath("Notas/Prueba.workflow")).toBe(true);
   });
 
   test("ignora los .canvas aunque estén dentro de Lógica (P240)", () => {
-    expect(isWorkflowGraphPath(`${LOGICA}/Dataview/Flujo.canvas`)).toBe(false);
-    expect(isWorkflowGraphPath("Privado/Lógica/Secreto.canvas")).toBe(false);
+    expect(isWorkflowPath(`${LOGICA}/Dataview/Flujo.canvas`)).toBe(false);
+    expect(isWorkflowPath("Privado/Lógica/Secreto.canvas")).toBe(false);
   });
 
   test("ignora un .canvas suelto y las notas", () => {
-    expect(isWorkflowGraphPath("Revisión de marcos.canvas")).toBe(false);
-    expect(isWorkflowGraphPath("Paneles/Informe.md")).toBe(false);
-    expect(isWorkflowGraphPath("Workflows/GitHub/Flujo.canvas")).toBe(false);
+    expect(isWorkflowPath("Revisión de marcos.canvas")).toBe(false);
+    expect(isWorkflowPath("Paneles/Informe.md")).toBe(false);
+    expect(isWorkflowPath("Workflows/GitHub/Flujo.canvas")).toBe(false);
   });
 });
 

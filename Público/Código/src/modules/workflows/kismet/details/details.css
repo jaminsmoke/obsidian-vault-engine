@@ -1,4 +1,4 @@
-/* Panel Details de workflows (P247: antes «inspector», en panels/styles.css). */
+/* Panel Details de workflows (P247: antes «inspector»; separado de las tarjetas, que viven en cards/card.css). */
 
 .ve-details {
   display: grid;

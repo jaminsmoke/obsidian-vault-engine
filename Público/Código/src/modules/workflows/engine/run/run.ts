@@ -26,7 +26,7 @@ export type RequestBudget = { used: number; max: number };
 export type CallOutcome = { results: Map<string, WorkflowResult>; trace?: NestedTrace };
 
 /** Error de un nodo concreto: guarda qué nodo falló para poder anidar el camino. */
-export class WorkflowNodeError extends Error {
+class WorkflowNodeError extends Error {
   constructor(message: string, readonly node: string) {
     super(message);
     this.name = "WorkflowNodeError";

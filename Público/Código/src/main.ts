@@ -45,7 +45,7 @@ import { ensureLeafHeader } from "./core/runtime/leaf-header";
 import {
   DETAILS_VIEW_TYPE,
   LEGACY_DETAILS_VIEW_TYPE,
-  isWorkflowGraphPath,
+  isWorkflowPath,
   isWorkflowSourceExtension,
   registerWorkflowTriggers,
   registerLogicalWorkflowCommands,
@@ -318,7 +318,7 @@ export default class VaultEnginePlugin extends Plugin {
   private async autoShowDetails(): Promise<void> {
     const file = this.app.workspace.getActiveFile();
     // Fuera de un workflow no hay nada que inspeccionar: el panel se retira.
-    if (file && !isWorkflowGraphPath(file.path)) {
+    if (file && !isWorkflowPath(file.path)) {
       this.hideDetails();
       return;
     }

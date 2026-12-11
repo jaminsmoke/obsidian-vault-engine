@@ -9,7 +9,7 @@
     "dev": "node esbuild.config.mjs",
     "bump": "node scripts/bump-version.mjs",
     "lint": "eslint .",
-    "knip": "knip --include files,dependencies,devDependencies,unlisted",
+    "knip": "knip --include files,dependencies,devDependencies,unlisted && knip -c knip.workflows.json --include exports,types",
     "test": "bun test",
     "setup:hooks": "git config core.hooksPath .githooks"
   },

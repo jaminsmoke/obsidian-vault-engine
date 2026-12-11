@@ -2,7 +2,7 @@ import type { WorkflowEdge } from "../kismet/document/graph";
 import type { WorkflowNodeState, WorkflowResult } from "./run/run";
 import { runKey } from "./run/run-key";
 
-export type WorkflowRunStep = { node: string; state: WorkflowNodeState["status"] } | { edge: WorkflowEdge };
+type WorkflowRunStep = { node: string; state: WorkflowNodeState["status"] } | { edge: WorkflowEdge };
 
 export type WorkflowSnapshot = {
   scope: string;

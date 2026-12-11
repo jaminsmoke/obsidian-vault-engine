@@ -2,7 +2,7 @@ import { eventKindList, eventKinds } from "../nodes/families/event/presentation"
 import { nodeFamilies, nodeLibrary, type NodeDefinition, type NodeFamily } from "../nodes/library";
 import type { EventKind } from "../nodes/types";
 
-export type FirstStepKind = "family" | "type";
+type FirstStepKind = "family" | "type";
 
 export type FirstStepChoice = {
   kind: FirstStepKind;
@@ -25,7 +25,7 @@ const familyIcons: Record<NodeFamily, string> = {
   output: "list-tree",
 };
 
-export function familyOrder(): NodeFamily[] {
+function familyOrder(): NodeFamily[] {
   return Object.keys(nodeFamilies) as NodeFamily[];
 }
 

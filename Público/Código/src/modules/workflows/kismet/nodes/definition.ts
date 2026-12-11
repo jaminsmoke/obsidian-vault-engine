@@ -5,7 +5,7 @@ export type NodeKind = WorkflowNode["type"];
 export type NodeFamily = PaletteFamily;
 
 /** Datos con los que se crea una tarjeta nueva (paleta, plantillas). */
-export type NodeCreation = {
+type NodeCreation = {
   id: string;
   tool?: { slug: string; name: string };
   workflow?: string;
@@ -14,10 +14,10 @@ export type NodeCreation = {
 
 /**
  * Contrato declarativo de un tipo de nodo (P242). Cada familia en
- * `families/<familia>` declara sus tipos; `library.ts` los reúne en el
- * registro central. El parseo, el formulario del panel Details y el ejecutor
- * siguen en `parse.ts`, `details/properties` y `engine/run.ts`, indexados
- * por el mismo `NodeKind` (switch exhaustivo).
+ * `families/<familia>` declara sus tipos (`index.ts`) y los valida
+ * (`parse.ts`); `library.ts` los reúne en el registro central. El formulario
+ * del panel Details y el ejecutor siguen en `details/properties` y
+ * `engine/run/run.ts`, indexados por el mismo `NodeKind` (switch exhaustivo).
  */
 export type NodeDefinition = {
   type: NodeKind;

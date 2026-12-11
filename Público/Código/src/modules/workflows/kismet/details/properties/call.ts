@@ -3,7 +3,7 @@ import { errorMessage } from "../../../../../core/runtime/errors";
 import { runDataviewQuery } from "../../../../../integrations/obsidian/dataview";
 import { resolveInputs } from "../../../engine/run/inputs";
 import { interpolateInputs } from "../../../engine/run/values";
-import { WorkflowOutput } from "../../../panels/card/output";
+import { WorkflowOutput } from "../../../cards/card/output";
 import { formatInputSpec, validateCallContract, type CallContract } from "../../nodes/families/call/contract";
 import { parseDataviewSettings } from "../../nodes/families/call/parse";
 import { isWorkflowWriteTool, workflowSelectableTools } from "../../nodes/families/call/read-tools";

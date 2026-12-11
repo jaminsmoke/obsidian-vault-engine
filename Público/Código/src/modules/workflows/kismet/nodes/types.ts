@@ -55,7 +55,7 @@ export type TemplaterNode = NamedNode & {
   name?: string;
   open?: boolean;
 };
-export type ForNode = NamedNode & { type: "for"; path?: string };
+type ForNode = NamedNode & { type: "for"; path?: string };
 export type IfNode = NamedNode & {
   type: "if";
   path?: string;
@@ -77,7 +77,7 @@ export type CallNode = NamedNode & {
   with?: Record<string, unknown>;
   output?: string;
 };
-export type SetNode = NamedNode & {
+type SetNode = NamedNode & {
   type: "set";
   name: string;
   value: unknown;

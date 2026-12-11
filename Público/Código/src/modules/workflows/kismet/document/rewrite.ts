@@ -11,7 +11,7 @@ export type Yaml = {
 const fence = WORKFLOW_FENCE_PATCH_RE;
 
 /** Id del nodo que declara una tarjeta, si tiene uno. */
-export function cardNodeId(text: string, yaml: Yaml): string | undefined {
+function cardNodeId(text: string, yaml: Yaml): string | undefined {
   const match = fence.exec(text);
   if (!match) return undefined;
   try {

@@ -15,7 +15,7 @@ import {
   workpageRefToPanelSource,
 } from "./format";
 
-const examplePath = resolve(import.meta.dir, "../workflows/fixtures/workpages/herramienta.workpage");
+const examplePath = resolve(import.meta.dir, "../workflows/__fixtures__/workpages/herramienta.workpage");
 
 describe("work page formato", () => {
   test("reconoce la extensión .workpage", () => {
@@ -37,15 +37,15 @@ describe("work page formato", () => {
   });
 
   test("detecta JSON vs Markdown en .workpage", () => {
-    const jsonPath = resolve(import.meta.dir, "../workflows/fixtures/workpages/herramienta.v1-json.workpage");
-    const mdPath = resolve(import.meta.dir, "../workflows/fixtures/workpages/herramienta.v1-md.workpage");
+    const jsonPath = resolve(import.meta.dir, "../workflows/__fixtures__/workpages/herramienta.v1-json.workpage");
+    const mdPath = resolve(import.meta.dir, "../workflows/__fixtures__/workpages/herramienta.v1-md.workpage");
     expect(detectWorkpageKind(readFileSync(jsonPath, "utf8"))).toBe("json");
     expect(detectWorkpageKind(readFileSync(mdPath, "utf8"))).toBe("markdown");
     expect(stripMarkdownFrontmatter("---\na: 1\n---\n\n# Hola\n")).toBe("# Hola\n");
   });
 
   test("parsea el gemelo V1 con header y sections", () => {
-    const path = resolve(import.meta.dir, "../workflows/fixtures/workpages/herramienta.v1-json.workpage");
+    const path = resolve(import.meta.dir, "../workflows/__fixtures__/workpages/herramienta.v1-json.workpage");
     const doc = parseWorkpageDocument(readFileSync(path, "utf8"));
     expect(doc.header?.banner).toBe("Público/Documental/docs/images/panel/panel.png");
     expect(doc.header?.subtitle).toContain("JSON");

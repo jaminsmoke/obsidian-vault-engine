@@ -20,12 +20,12 @@ import { readWorkflowGraph, type WorkflowGraph } from "./graph";
 
 const workflowPath = resolve(
   import.meta.dir,
-  "../../fixtures/workflows/repositorios-sin-actividad.workflow",
+  "../../__fixtures__/workflows/repositorios-sin-actividad.workflow",
 );
 
 const nativeCanvasPath = resolve(
   import.meta.dir,
-  "../../fixtures/native-canvas.canvas",
+  "../../__fixtures__/native-canvas.canvas",
 );
 
 const workflowsRoot = resolve(

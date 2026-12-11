@@ -63,7 +63,7 @@ describe("paleta única y contrato NodeDefinition (P117, P242)", () => {
   });
 
   test("el CSS no redefine colores de familia", () => {
-    const css = readFileSync(new URL("../../panels/styles.css", import.meta.url), "utf8");
+    const css = readFileSync(new URL("../../cards/card.css", import.meta.url), "utf8");
     expect(css).not.toMatch(/data-family="[a-z]+"\]\s*\{\s*--workflow-color/);
   });
 });

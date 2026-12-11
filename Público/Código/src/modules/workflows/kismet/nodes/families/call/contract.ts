@@ -1,6 +1,6 @@
 import type { WorkflowInput } from "../../types";
 
-export type CallContractStatus = "ok" | "missing" | "ambiguous" | "unreadable";
+type CallContractStatus = "ok" | "missing" | "ambiguous" | "unreadable";
 
 export type CallContract = {
   status: CallContractStatus;

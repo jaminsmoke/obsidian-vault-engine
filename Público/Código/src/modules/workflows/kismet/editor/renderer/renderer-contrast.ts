@@ -20,7 +20,7 @@ function channelLuminance(value: number): number {
   return value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
 }
 
-export function relativeLuminance(rgb: RgbUnit): number {
+function relativeLuminance(rgb: RgbUnit): number {
   return (
     0.2126 * channelLuminance(rgb[0]) +
     0.7152 * channelLuminance(rgb[1]) +

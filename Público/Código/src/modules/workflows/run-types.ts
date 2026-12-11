@@ -19,7 +19,7 @@ export type WorkflowTrace = {
   nested?: NestedTrace[];
 };
 
-export type NestedNode = {
+type NestedNode = {
   id: string;
   label?: string;
   type: WorkflowNode["type"];

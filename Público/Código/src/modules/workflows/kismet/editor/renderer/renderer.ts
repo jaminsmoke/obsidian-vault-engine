@@ -33,7 +33,7 @@ export type Renderer = {
   theme: () => void;
 };
 
-export class WorkflowGraphicsError extends Error {
+class WorkflowGraphicsError extends Error {
   constructor() {
     super(t("wf.editor.canvasFailed"));
   }

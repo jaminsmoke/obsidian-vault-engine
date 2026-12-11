@@ -34,7 +34,7 @@ export function sectionOf(root: HTMLElement): DetailSection | undefined {
 }
 
 /** Texto del contador: «1 elemento» / «3 elementos». */
-export function countLabel(count: number): string {
+function countLabel(count: number): string {
   return t(count === 1 ? "wf.details.itemsOne" : "wf.details.itemsMany", { count });
 }
 

@@ -18,7 +18,6 @@ import {
 } from "../templates/catalog";
 import { WORKFLOW_FILE_EXTENSION } from "../shared/extensions";
 import { resolveLogicalFolder, validateWorkflowCreation, workpageFileFromTitle } from "./validation";
-export { workflowFileFromTitle, workpageFileFromTitle } from "./validation";
 
 export { canUseLogicalWorkflows };
 export type { WorkflowTemplateId };

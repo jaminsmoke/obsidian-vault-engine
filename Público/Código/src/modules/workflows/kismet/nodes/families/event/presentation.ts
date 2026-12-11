@@ -8,7 +8,7 @@ export const eventKinds = eventSubtypes;
 export const eventKindList = Object.keys(eventKinds) as EventKind[];
 
 /** Eventos que se disparan sin un clic del usuario. */
-export const automaticEventKinds: readonly EventKind[] = ["page-open", "file-open", "file-modify", "interval", "schedule"];
+const automaticEventKinds: readonly EventKind[] = ["page-open", "file-open", "file-modify", "interval", "schedule"];
 
 export function isAutomaticEventKind(kind: EventKind): boolean {
   return automaticEventKinds.includes(kind);
@@ -25,10 +25,4 @@ export function describeEvent(node: EventNode) {
     icon,
     legacy: node.legacyStart ? t("wf.event.legacy") : undefined,
   };
-}
-
-export function eventSettingsSummary(node: EventNode): string {
-  const inputs = Object.keys(node.inputs ?? {});
-  const params = inputs.length ? t("wf.summary.eventInputs", { names: inputs.join(", ") }) : undefined;
-  return [params, node.workflow].filter(Boolean).join(" · ");
 }

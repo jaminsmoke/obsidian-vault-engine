@@ -5,7 +5,6 @@ import { setLocaleOverride, withLocale } from "../../../../core/i18n";
 import { openWorkflowFence } from "../../shared/fence";
 import { readWorkflowGraph } from "../../kismet/document/graph";
 import { resolveInputs, usesOnlyDefaults } from "./inputs";
-import { runKey } from "./run-key";
 import { runWorkflow, type WorkflowNodeState } from "./run";
 import { parseWorkflowNode } from "../../kismet/nodes/parse";
 
@@ -150,20 +149,17 @@ describe("parámetros de workflow", () => {
     });
   });
 
-  test("las claves de ejecución separan paneles y los valores predeterminados publican", () => {
+  test("los valores predeterminados publican", () => {
     const start = parseWorkflowNode(Bun.YAML.parse(["type: start", "id: inicio", ...dias].join("\n")));
     if (start.type !== "event") throw new Error("Se esperaba un nodo de evento.");
     expect(resolveInputs(start)).toEqual({ dias: 30 });
     expect(usesOnlyDefaults(start)).toBe(true);
     expect(usesOnlyDefaults(start, { dias: 30 })).toBe(true);
     expect(usesOnlyDefaults(start, { dias: 60 })).toBe(false);
-    expect(runKey("a.canvas", "inicio", { b: 2, a: 1 })).toBe(runKey("a.canvas", "inicio", { a: 1, b: 2 }));
-    expect(runKey("a.canvas", "inicio", {}, "A.md")).not.toBe(runKey("a.canvas", "inicio", {}, "B.md"));
-    expect(runKey("a#b", "c")).not.toBe(runKey("a", "b#c"));
   });
 
   test("el Canvas de repositorios acepta un umbral distinto al predeterminado", async () => {
-    const path = resolve(import.meta.dir, "../../fixtures/workflows/repositorios-sin-actividad.workflow");
+    const path = resolve(import.meta.dir, "../../__fixtures__/workflows/repositorios-sin-actividad.workflow");
     const graph = readWorkflowGraph(JSON.parse(readFileSync(path, "utf8")) as unknown, Bun.YAML.parse);
     const outputs = await runWorkflow(graph, "inicio", {
       now: () => Date.parse("2026-11-30T12:00:00Z"),

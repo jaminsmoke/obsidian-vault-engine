@@ -51,7 +51,7 @@ function identifier(draft: Draft, prefix: string) {
 }
 
 /** Identificador de workflow que declaran los eventos del documento, si es único. */
-export function ownWorkflowId(draft: Draft): string | undefined {
+function ownWorkflowId(draft: Draft): string | undefined {
   const ids = new Set<string>();
   for (const node of draft.graph.nodes.values()) {
     if (node.type === "event" && node.workflow) ids.add(node.workflow);
@@ -157,7 +157,7 @@ export function connectFlow(draft: Draft, from: string, port: WorkflowPort, to: 
   return { ...draft.document, edges: [...(draft.document.edges ?? []), edge] };
 }
 
-export function connected(draft: Draft, start: string, target: string): boolean {
+function connected(draft: Draft, start: string, target: string): boolean {
   const next = [start];
   const seen = new Set<string>();
   while (next.length) {

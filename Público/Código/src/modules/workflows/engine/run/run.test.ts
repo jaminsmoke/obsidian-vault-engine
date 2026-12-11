@@ -47,7 +47,7 @@ describe("workflows del Canvas nativo", () => {
   afterEach(() => { setLocaleOverride(null); });
 
   test("el Canvas de la bóveda ejecuta el listado paginado y devuelve las dos ramas ordenadas", async () => {
-    const path = resolve(import.meta.dir, "../../fixtures/workflows/repositorios-sin-actividad.workflow");
+    const path = resolve(import.meta.dir, "../../__fixtures__/workflows/repositorios-sin-actividad.workflow");
     const graph = readWorkflowGraph(JSON.parse(readFileSync(path, "utf8")) as unknown, Bun.YAML.parse);
     const state = recorded();
     const cutoff = "2026-10-31T12:00:00Z";
@@ -474,7 +474,7 @@ describe("llamadas entre Canvas", () => {
   });
 
   test("el Canvas de ejemplo llama con 60 días y deja los archivados", async () => {
-    const root = resolve(import.meta.dir, "../../fixtures/workflows");
+    const root = resolve(import.meta.dir, "../../__fixtures__/workflows");
     const load = (path: string) =>
       readWorkflowGraph(JSON.parse(readFileSync(resolve(root, path), "utf8")) as unknown, Bun.YAML.parse);
     const example = load("repositorios-archivados.workflow");

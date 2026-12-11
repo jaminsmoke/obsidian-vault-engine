@@ -1,13 +1,13 @@
 
 /** Límites de lo que se guarda de una ejecución en memoria. */
-export const previewLimits = { items: 20, depth: 4, chars: 4000 };
+const previewLimits = { items: 20, depth: 4, chars: 4000 };
 
 const secretNames = ["token", "secret", "password", "authorization", "apikey"];
 const hidden = "••••";
 
 export type Preview = { value: unknown; truncated: boolean };
 
-export type { NestedNode, NestedTrace, TraceOutput, WorkflowTrace } from "../../run-types";
+export type { NestedTrace, TraceOutput, WorkflowTrace } from "../../run-types";
 import type { NestedTrace } from "../../run-types";
 
 /** Nodos que muestra el panel Details por cada flujo llamado. */

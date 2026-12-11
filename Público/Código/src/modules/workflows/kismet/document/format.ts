@@ -7,13 +7,13 @@ import {
   pathHasExtension,
 } from "../../shared/extensions";
 
-export { CANVAS_FILE_EXTENSION, WORKFLOW_FILE_EXTENSION };
+export { WORKFLOW_FILE_EXTENSION };
 
 /** Código estable (independiente del idioma) de un archivo sin grafo válido. */
-export const INVALID_WORKFLOW_GRAPH_CODE = "invalid-workflow-graph";
+const INVALID_WORKFLOW_GRAPH_CODE = "invalid-workflow-graph";
 
 /** El archivo parsea como JSON pero no contiene un grafo (`nodes`). */
-export class InvalidWorkflowGraphError extends Error {
+class InvalidWorkflowGraphError extends Error {
   readonly code = INVALID_WORKFLOW_GRAPH_CODE;
 
   constructor() {
@@ -46,7 +46,7 @@ export function isWorkflowExtension(extension: string): boolean {
   return isFileExtension(extension, WORKFLOW_FILE_EXTENSION);
 }
 
-export function isCanvasExtension(extension: string): boolean {
+function isCanvasExtension(extension: string): boolean {
   return isFileExtension(extension, CANVAS_FILE_EXTENSION);
 }
 

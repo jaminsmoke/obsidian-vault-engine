@@ -17,7 +17,7 @@ type Pin = {
 type Wire = { key: string; source: Pin; target: Pin; flow?: WorkflowEdge; list?: boolean };
 type Selection = { node: string } | { wire: Wire };
 
-export function flowKey(edge: WorkflowEdge) { return edge.from + ":" + edge.port + ":" + edge.to; }
+function flowKey(edge: WorkflowEdge) { return edge.from + ":" + edge.port + ":" + edge.to; }
 const pinKey = (pin: Pin) => pin.node + ":" + pin.key;
 
 function nodeHeader(node: WorkflowNode) {
@@ -168,5 +168,4 @@ export function createScene(renderer: Renderer) {
     linkState: (edge: WorkflowEdge, state: number) => renderer.send("link_state", linkId(flowKey(edge)), state),
   };
 }
-export type Scene = ReturnType<typeof createScene>;
 export type { Pin, Selection };

@@ -2,7 +2,7 @@
 export const WORKFLOW_FENCE_LANG = "ve-workflow";
 
 /** Lenguajes aceptados al leer (legado `composio-workflow` + actual). */
-export const WORKFLOW_FENCE_LANGS = ["composio-workflow", "ve-workflow"] as const;
+const WORKFLOW_FENCE_LANGS = ["composio-workflow", "ve-workflow"] as const;
 
 const langs = WORKFLOW_FENCE_LANGS.join("|");
 
