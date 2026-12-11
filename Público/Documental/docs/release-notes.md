@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.71
+
+- **La higiene del explorador pide permiso.** Vault Engine ya no edita `.obsidian/app.json` por su cuenta: la primera vez con cambios pendientes pregunta si aplicar los filtros de ruido y «Detectar todas las extensiones de archivo», con «Ahora no» y «No volver a preguntar». La decisión se guarda y se puede cambiar en Ajustes → Bóvedas → Ajustes de Obsidian; el informe de inicialización detalla qué se tocó.
+
 ## 0.8.70
 
 - **Retirada la dependencia temporal de prueba.** Excalidraw vuelve a no ser una integración recomendada; 0.8.69 solo sirvió para verificar la instalación asistida y el refresco de Integraciones.

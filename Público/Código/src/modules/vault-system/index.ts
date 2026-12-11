@@ -70,6 +70,12 @@ export {
 export { discoverProjectVaultFromAppAsync } from "./host/obsidian";
 export { applyProjectVaultHygiene } from "./host/hygiene";
 export {
+  ensureHygieneConsent,
+  hygieneAllowed,
+  normalizeHygieneConsent,
+  promptHygieneConsentOnce,
+} from "./host/hygiene-consent";
+export {
   isExplorerPaintLocked,
   refreshProjectVaultExplorer,
   registerProjectVaultExplorer,

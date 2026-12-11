@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { withLocale } from "../../../core/i18n";
-import { initIgnoreKey, initReportKey, initWarningLines } from "./init-messages";
+import { initHygieneLines, initIgnoreKey, initReportKey, initWarningLines } from "./init-messages";
 
 describe("mensaje del init (P178)", () => {
   test("una bóveda ya inicializada y sin cambios lo dice", () => {
@@ -79,6 +79,38 @@ describe("avisos del init según Git (P190)", () => {
       }).join("\n");
       expect(text).toContain("No se pudo comprobar .gitignore");
       expect(text).not.toContain("versionados");
+    });
+  });
+});
+
+describe("higiene del app.json en el informe del init (P191)", () => {
+  test("sin permiso dice que no se tocó", () => {
+    withLocale("es", () => {
+      expect(initHygieneLines({ allowed: false, changes: null })).toEqual([
+        "No se modificó el app.json de Obsidian (higiene no autorizada).",
+      ]);
+    });
+  });
+
+  test("con permiso detalla filtros y extensión", () => {
+    withLocale("es", () => {
+      const lines = initHygieneLines({
+        allowed: true,
+        changes: { filtersAdded: ["node_modules", ".git"], showUnsupportedFiles: true },
+      });
+      expect(lines[0]).toContain("node_modules, .git");
+      expect(lines[1]).toContain("Detectar todas las extensiones");
+    });
+  });
+
+  test("con permiso y sin cambios dice que ya estaba", () => {
+    withLocale("es", () => {
+      expect(
+        initHygieneLines({
+          allowed: true,
+          changes: { filtersAdded: [], showUnsupportedFiles: false },
+        }),
+      ).toEqual(["No se modificó el app.json de Obsidian: ya tenía los valores."]);
     });
   });
 });

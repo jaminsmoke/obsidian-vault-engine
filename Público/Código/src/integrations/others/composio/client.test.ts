@@ -106,6 +106,7 @@ test("una bóveda nueva conecta, resuelve el catálogo, inserta y ejecuta con la
     pluginsSkipped: [],
     integrations: {},
     assistedInstall: false,
+    projectVaultHygieneConsent: "ask",
   };
   const client = new ComposioClient(() => settings, async () => {});
   const requests: { path: string; args: Record<string, unknown> | null; query: URLSearchParams }[] = [];
@@ -189,6 +190,7 @@ test("una URL base inválida no envía la clave a la red", async () => {
     pluginsSkipped: [],
     integrations: {},
     assistedInstall: false,
+    projectVaultHygieneConsent: "ask",
   };
   const client = new ComposioClient(() => settings, async () => {});
 
@@ -229,6 +231,7 @@ test("la sesión de ejecución lleva la política y rechaza tools fuera de ella"
     pluginsSkipped: [],
     integrations: {},
     assistedInstall: false,
+    projectVaultHygieneConsent: "ask",
   };
   const bodies: Record<string, unknown>[] = [];
   requestUrl.mockImplementation(async ({ url, body }) => {
@@ -289,6 +292,7 @@ test("cambiar la política renueva la sesión de ejecución y conserva la de con
     pluginsSkipped: [],
     integrations: {},
     assistedInstall: false,
+    projectVaultHygieneConsent: "ask",
   };
   const sessionBodies: Record<string, unknown>[] = [];
   requestUrl.mockImplementation(async ({ body }) => {

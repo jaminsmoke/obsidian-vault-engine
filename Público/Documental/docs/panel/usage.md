@@ -107,7 +107,9 @@ Ajustes → Vault Engine Tools se organiza por páginas:
   número de subbóvedas, cada subbóveda con tipo y acceso público, y los avisos
   de contención. Cada nodo tiene **Abrir panel**; también puedes organizar
   documentos o inicializar el proyecto. Si la bóveda aún no es un Project
-  Vault, la página ofrece crearlo.
+  Vault, la página ofrece crearlo. La fila **Ajustes de Obsidian** decide si
+  la higiene puede editar `.obsidian/app.json` (preguntar, permitido o no
+  aplicar) para ocultar ruido y detectar todas las extensiones.
 - **Integraciones**: tres subpáginas:
   - **Composio**: resumen de la clave y el User ID, y dentro de ella:
     - **Estado**: conexión y semáforo de seguridad.

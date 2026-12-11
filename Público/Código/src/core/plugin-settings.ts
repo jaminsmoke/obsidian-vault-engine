@@ -1,3 +1,6 @@
+/** Decisión sobre la higiene del explorador en `.obsidian/app.json` (P191). */
+export type ProjectVaultHygieneConsent = "ask" | "granted" | "denied";
+
 /** Ajustes persistidos del plugin (producto + integración Composio). */
 export interface VaultEngineSettings {
   baseUrl: string;
@@ -62,6 +65,8 @@ export interface VaultEngineSettings {
    * vacía (P136). El comando manual sigue disponible.
    */
   projectVaultInitSkipped: boolean;
+  /** Permiso para que la higiene del Project Vault edite `.obsidian/app.json`. */
+  projectVaultHygieneConsent: ProjectVaultHygieneConsent;
   /** Diario de movimientos de documentos pendientes de deshacer. */
   documentMoveJournal?: { source: string; destination: string; hash: string; pending: boolean }[];
 }
@@ -98,4 +103,5 @@ export const DEFAULT_SETTINGS: VaultEngineSettings = {
   assistedInstall: true,
   inspectorOnOpen: true,
   projectVaultInitSkipped: false,
+  projectVaultHygieneConsent: "ask",
 };

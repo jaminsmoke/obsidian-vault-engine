@@ -1,4 +1,5 @@
 import { t } from "../../../core/i18n";
+import type { HygieneChanges } from "../host/hygiene";
 import type { GitPresence } from "../model/types";
 
 /** Elección del mensaje del init según lo que realmente cambió (P178). */
@@ -65,4 +66,25 @@ export function initWarningLines(input: {
   }
   if (input.git !== "none") lines.push(t("vs.init.trackedWarning"));
   return lines;
+}
+
+/**
+ * P191: el informe dice qué claves de `.obsidian/app.json` se tocaron, o que no
+ * se tocó nada por falta de permiso o porque ya estaban los valores.
+ */
+export function initHygieneLines(input: {
+  allowed: boolean;
+  changes: HygieneChanges | null;
+}): string[] {
+  if (!input.allowed) return [t("vs.hygiene.reportSkipped")];
+  const lines: string[] = [];
+  if (input.changes?.filtersAdded.length) {
+    lines.push(
+      t("vs.hygiene.reportFilters", { filters: input.changes.filtersAdded.join(", ") }),
+    );
+  }
+  if (input.changes?.showUnsupportedFiles) {
+    lines.push(t("vs.hygiene.reportExtensions"));
+  }
+  return lines.length ? lines : [t("vs.hygiene.reportUnchanged")];
 }

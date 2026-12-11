@@ -39,6 +39,14 @@ Al inicializar un Project Vault, el plugin añade al `.gitignore` de la raíz un
 
 **Esto no protege archivos que Git ya sigue.** Revisa el índice y el contenido de los commits antes de publicar; `.gitignore` no elimina archivos del índice ni del historial. Revisa también la configuración y las reglas de Git de tu repositorio. El plugin no modifica archivos ya versionados ni el historial.
 
+## Ajustes de Obsidian (higiene del explorador)
+
+Al detectar un Project Vault, Vault Engine puede ajustar `.obsidian/app.json` de la bóveda: añade filtros de ruido (`node_modules`, `.git`, …) a `userIgnoreFilters` y activa `showUnsupportedFiles` («Detectar todas las extensiones de archivo»). **No lo hace sin permiso.**
+
+La primera vez que hay cambios pendientes pregunta con tres opciones: **Aplicar**, **Ahora no** (vuelve a preguntar en otra sesión) y **No volver a preguntar**. La decisión se guarda en `data.json` como `projectVaultHygieneConsent` (`ask`, `granted` o `denied`) y se puede cambiar en Ajustes → General → **Bóvedas** → **Ajustes de Obsidian**.
+
+El informe de inicialización indica qué se añadió, si ya estaba o si no se tocó por falta de permiso. Para revertirlo, desactiva «Detectar todas las extensiones de archivo» y quita los filtros añadidos en Obsidian → Archivos y enlaces; el plugin no vuelve a escribirlos mientras la decisión sea **No aplicar**.
+
 ## Organizar documentos del Project Vault
 
 El comando **Organizar documentos del Project Vault**, también accesible tras inicializarlo, propone archivos `.md`, `.txt` y `.pdf` visibles directamente en la raíz. No propone archivos ocultos, carpetas ni código. Revisa la selección y los destinos antes de confirmar: por defecto van a Documental privado, pero elegir un destino público puede hacerlos publicables. El explorador debe detectar las extensiones para que Obsidian indexe los archivos.

@@ -1,6 +1,8 @@
 import { Setting, SettingPage, type SettingDefinitionItem } from "obsidian";
 import { t } from "../../../core/i18n";
 import {
+  applyProjectVaultHygiene,
+  normalizeHygieneConsent,
   openDocumentMoves,
   openInitProjectVaultModal,
   openVaultControlPanel,
@@ -77,6 +79,37 @@ class VaultsSettingsPage extends SettingPage {
           .setButtonText(t("settings.vaults.openPanel"))
           .setCta()
           .onClick(() => openVaultControlPanel(this.tab.plugin, { kind: "project" })),
+      );
+
+    const hygieneConsent = normalizeHygieneConsent(
+      this.tab.plugin.settings.projectVaultHygieneConsent,
+    );
+    new Setting(this.containerEl)
+      .setName(t("settings.vaults.hygiene"))
+      .setDesc(
+        t("settings.vaults.hygieneDesc", {
+          state: t(
+            hygieneConsent === "granted"
+              ? "settings.vaults.hygieneGranted"
+              : hygieneConsent === "denied"
+                ? "settings.vaults.hygieneDenied"
+                : "settings.vaults.hygieneAsk",
+          ),
+        }),
+      )
+      .addDropdown((dropdown) =>
+        dropdown
+          .addOption("ask", t("settings.vaults.hygieneAsk"))
+          .addOption("granted", t("settings.vaults.hygieneGranted"))
+          .addOption("denied", t("settings.vaults.hygieneDenied"))
+          .setValue(hygieneConsent)
+          .onChange(async (value) => {
+            const consent = normalizeHygieneConsent(value);
+            this.tab.plugin.settings.projectVaultHygieneConsent = consent;
+            await this.tab.plugin.saveSettings();
+            if (consent === "granted") applyProjectVaultHygiene(this.tab.plugin.app);
+            this.tab.update();
+          }),
       );
 
     new Setting(this.containerEl)

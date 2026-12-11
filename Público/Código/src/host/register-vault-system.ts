@@ -5,6 +5,8 @@ import type VaultEnginePlugin from "../main";
 import {
   applyProjectVaultHygiene,
   discoverProjectVaultFromAppAsync,
+  hygieneAllowed,
+  promptHygieneConsentOnce,
   openInitProjectVaultModal,
   openDocumentMoves,
   offerPrivateIgnore,
@@ -29,7 +31,12 @@ export function registerVaultSystemHost(plugin: VaultEnginePlugin): void {
       new Notice(t("vs.issues.notice", { count: snapshot.issues.length }), 8000);
     }
     void offerPrivateIgnore(plugin);
-    applyProjectVaultHygiene(plugin.app);
+    // P191: sin permiso explícito no se toca `.obsidian/app.json`.
+    if (hygieneAllowed(plugin.settings.projectVaultHygieneConsent)) {
+      applyProjectVaultHygiene(plugin.app);
+    } else {
+      promptHygieneConsentOnce(plugin);
+    }
     syncProjectVaultIcons(plugin.app, plugin.settings);
     plugin.registerEvent(
       plugin.app.metadataCache.on("resolved", () => {

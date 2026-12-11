@@ -9,10 +9,11 @@ import {
   isEligibleForProjectVaultInit,
   projectVaultIdFromName,
 } from "../scaffold/init-eligibility";
-import { initReportKey, initWarningLines } from "../scaffold/init-messages";
+import { initHygieneLines, initReportKey, initWarningLines } from "../scaffold/init-messages";
 import { scaffoldEmptyProjectVault } from "../scaffold/scaffold";
 import { mergeProjectVaultGitignore } from "../scaffold/gitignore-template";
-import { applyProjectVaultHygiene } from "./hygiene";
+import { applyProjectVaultHygiene, type HygieneChanges } from "./hygiene";
+import { ensureHygieneConsent } from "./hygiene-consent";
 import { detectGitPresenceAsync } from "../git/presence";
 import { discoverProjectVaultFromAppAsync } from "./obsidian";
 import { refreshProjectVaultExplorer } from "./explorer-refresh";
@@ -205,7 +206,10 @@ class InitProjectVaultModal extends Modal {
           throw new Error(t("vs.init.customZones"));
         }
       }
+      // P191: la higiene edita `.obsidian/app.json`; se pide permiso antes.
+      const hygieneAllowedNow = await ensureHygieneConsent(this.plugin);
       const report = await scaffoldEmptyProjectVault(this.app, { id, title });
+      let hygieneChanges: HygieneChanges | null = null;
       let ignoreResult: "created" | "updated" | "unchanged" | "needed" | undefined;
       try {
         ignoreResult = await privateIgnore(this.app, ZONE_FOLDER.private, true);
@@ -213,7 +217,9 @@ class InitProjectVaultModal extends Modal {
         report.failed.push({ path: ".gitignore", message: error instanceof Error ? error.message : String(error) });
       }
       try {
-        applyProjectVaultHygiene(this.app);
+        if (hygieneAllowedNow) {
+          hygieneChanges = applyProjectVaultHygiene(this.app).changes;
+        }
         this.plugin.projectVault = await discoverProjectVaultFromAppAsync(this.app);
         refreshProjectVaultExplorer();
         if (this.plugin.projectVault) syncProjectVaultIcons(this.app, this.plugin.settings);
@@ -239,12 +245,15 @@ class InitProjectVaultModal extends Modal {
         async (path) =>
           (await adapter.exists(path)) ? adapter.read(path) : undefined,
       ).catch(() => "none" as const);
-      const warning = initWarningLines({
-        outside,
-        ignoreResult: ignoreResult ?? null,
-        hadGitignore,
-        git,
-      }).join("\n");
+      const warning = [
+        ...initWarningLines({
+          outside,
+          ignoreResult: ignoreResult ?? null,
+          hadGitignore,
+          git,
+        }),
+        ...initHygieneLines({ allowed: hygieneAllowedNow, changes: hygieneChanges }),
+      ].join("\n");
       if (report.failed.length || report.missing.length) {
         const failed = report.failed.map((entry) => `${entry.path}: ${entry.message}`).join("; ");
         this.reportText = [summary, failed && t("vs.init.failed", { files: failed }),
