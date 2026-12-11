@@ -1,4 +1,4 @@
-import { Setting, SettingPage, type SettingDefinitionItem } from "obsidian";
+import { setIcon, Setting, SettingPage, type SettingDefinitionItem } from "obsidian";
 import { t } from "../../../core/i18n";
 import {
   applyProjectVaultHygiene,
@@ -7,6 +7,7 @@ import {
   openDocumentMoves,
   openInitProjectVaultModal,
   openVaultControlPanel,
+  panelTargetIcon,
 } from "../../../modules/vault-system/host";
 import { type ProjectVaultSnapshot, subvaultTypeDisplay } from "../../../modules/vault-system";
 import { renderBreadcrumb } from "../breadcrumb";
@@ -128,51 +129,46 @@ class VaultsSettingsPage extends SettingPage {
           .onClick(() => openInitProjectVaultModal(this.tab.plugin)),
       );
 
-    this.containerEl.createEl("h3", { text: t("settings.vaults.zones") });
-    for (const zone of ["private", "public"] as const) {
+    // P235: zonas y subbóvedas agrupadas; cada fila abre su panel (sin columna de botones).
+    this.containerEl.createEl("h3", { text: t("settings.vaults.zonesAndSubvaults") });
+    this.containerEl.createDiv({ cls: "ve-vaults-hint", text: t("settings.vaults.rowHint") });
+    for (const zone of ["public", "private"] as const) {
       const path = zones[zone];
-      const count = snapshot.subvaults.filter((sub) => sub.protocol.zone === zone).length;
-      new Setting(this.containerEl)
-        .setName(path)
-        .setDesc(
-          t("settings.vaults.zoneDesc", {
-            kind: zone === "private" ? t("settings.vaults.private") : t("settings.vaults.public"),
-            count,
-          }),
-        )
-        .addButton((button) =>
-          button
-            .setButtonText(t("settings.vaults.openPanel"))
-            .onClick(() =>
-              openVaultControlPanel(this.tab.plugin, { kind: "zone", zone, path }),
-            ),
-        );
-    }
-
-    if (snapshot.subvaults.length) {
-      this.containerEl.createEl("h3", { text: t("settings.vaults.subvaults") });
-      for (const sub of snapshot.subvaults) {
-        const desc = [
-          subvaultTypeDisplay(sub.protocol.type),
-          sub.protocol.zone === "private"
-            ? t("settings.vaults.private")
-            : t("settings.vaults.public"),
-          sub.protocol.publicAccess
-            ? t("settings.vaults.publicAccess", { value: sub.protocol.publicAccess })
-            : "",
-        ]
-          .filter(Boolean)
-          .join(" · ");
-        new Setting(this.containerEl)
-          .setName(sub.protocol.title || sub.path)
-          .setDesc(desc)
-          .addButton((button) =>
-            button
-              .setButtonText(t("settings.vaults.openPanel"))
-              .onClick(() =>
-                openVaultControlPanel(this.tab.plugin, { kind: "subvault", path: sub.path }),
-              ),
-          );
+      const subs = snapshot.subvaults.filter((sub) => sub.protocol.zone === zone);
+      const card = this.containerEl.createDiv({ cls: "ve-vaults-zone" });
+      this.renderRow(card, {
+        cls: "is-zone",
+        icon: zone === "private" ? "lock" : "globe",
+        name: path,
+        meta: t("settings.vaults.zoneDesc", {
+          kind: zone === "private" ? t("settings.vaults.private") : t("settings.vaults.public"),
+          count: subs.length,
+        }),
+        target: { kind: "zone", zone, path },
+      });
+      for (const sub of subs) {
+        const access = sub.protocol.publicAccess;
+        const name = sub.protocol.title || sub.path;
+        const type = subvaultTypeDisplay(sub.protocol.type);
+        this.renderRow(card, {
+          cls: "is-subvault",
+          icon: panelTargetIcon("subvault", sub.protocol.type),
+          name,
+          // El tipo ya lo dicen el icono y, casi siempre, el título.
+          meta: name.toLowerCase() === type.toLowerCase() ? sub.path : `${type} · ${sub.path}`,
+          badge: access
+            ? {
+                text: t("settings.vaults.publicAccess", {
+                  value:
+                    access === "allow"
+                      ? t("vs.panel.publicAccessAllow")
+                      : t("vs.panel.publicAccessDeny"),
+                }),
+                cls: access === "allow" ? "is-yellow" : "is-gray",
+              }
+            : undefined,
+          target: { kind: "subvault", path: sub.path },
+        });
       }
     }
 
@@ -183,7 +179,31 @@ class VaultsSettingsPage extends SettingPage {
       }
     }
   }
+
+  /** Fila clicable (zona o subbóveda) que abre el panel de control de su nodo. */
+  private renderRow(parent: HTMLElement, row: VaultRow): void {
+    const button = parent.createEl("button", {
+      cls: `ve-vaults-row ${row.cls}`,
+      attr: { type: "button", "aria-label": t("settings.vaults.openPanelOf", { name: row.name }) },
+    });
+    setIcon(button.createSpan({ cls: "ve-vaults-row-icon" }), row.icon);
+    const body = button.createSpan({ cls: "ve-vaults-row-body" });
+    body.createSpan({ cls: "ve-vaults-row-name", text: row.name });
+    body.createSpan({ cls: "ve-vaults-row-meta", text: row.meta });
+    if (row.badge) button.createSpan({ cls: `ve-badge ${row.badge.cls}`, text: row.badge.text });
+    setIcon(button.createSpan({ cls: "ve-vaults-row-chevron" }), "chevron-right");
+    button.addEventListener("click", () => openVaultControlPanel(this.tab.plugin, row.target));
+  }
 }
+
+type VaultRow = {
+  cls: string;
+  icon: string;
+  name: string;
+  meta: string;
+  badge?: { text: string; cls: string };
+  target: Parameters<typeof openVaultControlPanel>[1];
+};
 
 /** Entrada de página para General. */
 export function buildVaultsSettingsPage(tab: VaultEngineSettingTab): SettingDefinitionItem {

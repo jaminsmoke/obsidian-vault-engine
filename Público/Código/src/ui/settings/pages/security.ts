@@ -1,6 +1,7 @@
 import type { SettingDefinitionItem } from "obsidian";
 import { t } from "../../../core/i18n";
 import { breadcrumbItem } from "../breadcrumb";
+import { richDesc } from "../helpers";
 
 /** Página Ajustes → Seguridad. */
 export function buildSecuritySettingsPage(): SettingDefinitionItem {
@@ -30,11 +31,11 @@ export function buildSecuritySettingsPage(): SettingDefinitionItem {
       {
         id: "image-domains",
         name: t("settings.imageDomainsName"),
-        desc: t("settings.imageDomainsDesc"),
+        desc: richDesc(t("settings.imageDomainsDesc")),
         control: {
           type: "text",
           key: "dominiosImagenPermitidos",
-          placeholder: "github.com, avatars.githubusercontent.com",
+          placeholder: "github.com, imgur.com",
         },
       },
     ],

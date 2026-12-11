@@ -1,7 +1,22 @@
 import { describe, expect, test } from "bun:test";
 import { t, withLocale } from "../../core/i18n";
 import { encryptionBackendLabel } from "../../core/security/keys/secure";
-import { formatBytes, storeBadge, storeHintText } from "./helpers";
+import { formatBytes, splitInlineCode, storeBadge, storeHintText } from "./helpers";
+
+describe("splitInlineCode (P235)", () => {
+  test("separa el código entre comillas invertidas", () => {
+    expect(splitInlineCode("Hosts para `format: image` con modo seguro")).toEqual([
+      { text: "Hosts para ", code: false },
+      { text: "format: image", code: true },
+      { text: " con modo seguro", code: false },
+    ]);
+  });
+
+  test("sin comillas devuelve un único tramo y descarta tramos vacíos", () => {
+    expect(splitInlineCode("texto plano")).toEqual([{ text: "texto plano", code: false }]);
+    expect(splitInlineCode("`confirm: false`")).toEqual([{ text: "confirm: false", code: true }]);
+  });
+});
 
 describe("formatBytes", () => {
   test("bytes, kilobytes y megabytes", () => {

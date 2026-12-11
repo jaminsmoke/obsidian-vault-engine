@@ -82,6 +82,24 @@ export function formatBytes(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
+/** Trocea `texto con \`código\`` en tramos de texto y de código (P235). */
+export function splitInlineCode(text: string): { text: string; code: boolean }[] {
+  return text
+    .split("`")
+    .map((part, index) => ({ text: part, code: index % 2 === 1 }))
+    .filter((part) => part.text.length > 0);
+}
+
+/** Descripción con los tramos entre comillas invertidas pintados como `<code>`. */
+export function richDesc(text: string): DocumentFragment {
+  const fragment = createFragment();
+  for (const part of splitInlineCode(text)) {
+    if (part.code) fragment.createEl("code", { text: part.text });
+    else fragment.appendText(part.text);
+  }
+  return fragment;
+}
+
 /** Descripción de la fila con el resultado de la última prueba, si lo hay. */
 export function keyDesc(desc: string, feedback: KeyFeedback | null): string | DocumentFragment {
   if (!feedback) return desc;

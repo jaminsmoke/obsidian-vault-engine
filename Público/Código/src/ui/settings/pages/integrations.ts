@@ -22,10 +22,21 @@ import { refreshSettingsPage } from "./refresh";
 import { rememberSection } from "./remember-section";
 import { buildStatusSettingsPage } from "./status";
 
-function integrationStatus(state: PluginState): string {
-  if (state === "enabled") return t("integrations.statusEnabled");
-  if (state === "disabled") return t("integrations.statusDisabled");
-  return t("integrations.statusMissing");
+function integrationStatus(state: PluginState): { text: string; cls: string } {
+  if (state === "enabled") return { text: t("integrations.statusEnabled"), cls: "is-green" };
+  if (state === "disabled") return { text: t("integrations.statusDisabled"), cls: "is-yellow" };
+  return { text: t("integrations.statusMissing"), cls: "is-gray" };
+}
+
+/** Descripción + badges de estado (P235) en vez de `· Habilitado · Dependencia`. */
+function integrationDesc(desc: string, state: PluginState, required: boolean): DocumentFragment {
+  const fragment = createFragment();
+  fragment.createDiv({ text: desc });
+  const badges = fragment.createDiv({ cls: "ve-integration-badges" });
+  const status = integrationStatus(state);
+  badges.createSpan({ cls: `ve-badge ${status.cls}`, text: status.text });
+  if (required) badges.createSpan({ cls: "ve-badge is-blue", text: t("integrations.dependency") });
+  return fragment;
 }
 
 export interface ComposioPageOptions {
@@ -73,7 +84,7 @@ function pluginItems(tab: VaultEngineSettingTab): SettingDefinitionItem[] {
       return {
         id: `integration-${recommended.id}`,
         name: t(recommended.nameKey),
-        desc: `${t(recommended.descKey)} · ${integrationStatus(state)}${recommended.required ? ` · ${t("integrations.dependency")}` : ""}`,
+        desc: integrationDesc(t(recommended.descKey), state, Boolean(recommended.required)),
         render: (setting: Setting) => {
           rememberSection(tab, "integrations");
           if (state === "enabled") {

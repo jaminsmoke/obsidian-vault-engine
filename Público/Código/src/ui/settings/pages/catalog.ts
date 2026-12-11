@@ -3,7 +3,7 @@ import { t } from "../../../core/i18n";
 import { noticeError } from "../../../core/runtime/notice";
 import type { VaultEngineSettingTab } from "../tab";
 import { breadcrumbItem } from "../breadcrumb";
-import { formatBytes } from "../helpers";
+import { formatBytes, richDesc } from "../helpers";
 import { rememberSection } from "./remember-section";
 
 /** Página Ajustes → Catálogo. */
@@ -42,7 +42,7 @@ export function buildCatalogSettingsPage(
           {
             id: "confirm-false",
             name: t("settings.confirmFalseName"),
-            desc: t("settings.confirmFalseDesc"),
+            desc: richDesc(t("settings.confirmFalseDesc")),
             control: { type: "toggle", key: "permitirConfirmFalse" },
           },
           {

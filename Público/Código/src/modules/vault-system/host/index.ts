@@ -16,6 +16,7 @@ export {
   registerProjectVaultExplorer,
 } from "./explorer/explorer";
 export { openVaultControlPanel } from "./panel/control-panel";
+export { panelTargetIcon } from "./panel/panel-sections";
 export { registerVaultControlMenu } from "./explorer/explorer-menu";
 export { openDocumentMoves } from "./document-moves-modal";
 export {
