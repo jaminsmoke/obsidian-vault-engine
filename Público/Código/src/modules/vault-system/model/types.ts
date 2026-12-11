@@ -13,6 +13,26 @@ export type VaultType = "documental" | "codigo" | "logica";
 /** Acceso del Logical privado sobre lo público. */
 export type PublicAccess = "deny" | "allow";
 
+/** Tipo de regla personalizada del catálogo cerrado (P206). */
+export type UserRuleKind = "maxLinesPerFile";
+
+/** Parámetros de una regla personalizada; cada tipo usa las suyas. */
+export type UserRuleParams = {
+  maxLines?: number;
+};
+
+/**
+ * Instancia de regla personalizada en un ámbito (definición u override).
+ * Sin `enabled`/`params` en un nivel inferior = se hereda del superior.
+ */
+export type ScopeUserRule = {
+  id: string;
+  kind: UserRuleKind;
+  name?: string;
+  enabled?: boolean;
+  params?: UserRuleParams;
+};
+
 /**
  * Reglas opcionales (editables / en cascada).
  * El protocolo fijo vive en código; esto solo guarda overrides del usuario.
@@ -22,6 +42,8 @@ export type OptionalVaultRules = {
   title?: string;
   /** Default de publicAccess para hijos (solo tiene efecto en Lógica privada). */
   publicAccess?: PublicAccess;
+  /** Reglas personalizadas definidas u override en este ámbito (P206). */
+  customRules?: ScopeUserRule[];
 };
 
 export type ProjectVaultProtocol = {

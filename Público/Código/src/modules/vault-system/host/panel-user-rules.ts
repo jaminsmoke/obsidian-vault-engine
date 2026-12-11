@@ -1,0 +1,233 @@
+import { setIcon } from "obsidian";
+import { t } from "../../../core/i18n";
+import type { DashboardTarget } from "../model/dashboard";
+import type { VaultTreeRole } from "../model/tree";
+import type { ProjectVaultSnapshot, ScopeUserRule } from "../model/types";
+import {
+  ancestorDisabled,
+  ancestorMaxLines,
+  effectiveUserRules,
+} from "../model/user-rules";
+import {
+  clampMaxLines,
+  tightenMaxLines,
+  USER_RULE_CATALOG,
+  userRuleKindLabel,
+  userRuleParamsSummary,
+} from "../protocol/user-rules";
+import { panelChip } from "./panel-chips";
+
+export type PanelUserRulesOptions = {
+  snapshot: ProjectVaultSnapshot;
+  target: DashboardTarget;
+  /** Borrador de instancias del propio ámbito (se guarda con Guardar cambios). */
+  ownRules: ScopeUserRule[];
+  scopeLabel: (role: VaultTreeRole) => string;
+  onChange: (rules: ScopeUserRule[]) => void;
+};
+
+function numberInput(
+  parent: HTMLElement,
+  label: string,
+  value: number | undefined,
+  max: number | undefined,
+  onCommit: (value: number) => void,
+): HTMLInputElement {
+  const wrap = parent.createSpan({ cls: "ve-vault-rule-number" });
+  wrap.createSpan({ cls: "ve-vault-rule-number-label", text: label });
+  const input = wrap.createEl("input", {
+    cls: "ve-vault-rule-input ve-vault-rule-input-inline",
+    type: "number",
+  });
+  input.value = value === undefined ? "" : String(value);
+  if (max !== undefined) input.max = String(max);
+  input.setAttribute("aria-label", label);
+  input.addEventListener("change", () => {
+    const parsed = Number.parseInt(input.value, 10);
+    if (Number.isFinite(parsed)) onCommit(parsed);
+  });
+  return input;
+}
+
+function actionButton(
+  parent: HTMLElement,
+  icon: string,
+  label: string,
+  onClick: () => void,
+): HTMLButtonElement {
+  const button = parent.createEl("button", {
+    cls: "ve-vault-rule-action-btn",
+    type: "button",
+  });
+  const iconEl = button.createSpan({ cls: "ve-vault-rule-action-icon" });
+  setIcon(iconEl, icon);
+  button.createSpan({ text: label });
+  button.addEventListener("click", onClick);
+  return button;
+}
+
+/**
+ * Sección «Reglas» (tuyas) del panel (P206): efectivas del ámbito con
+ * origen y estado; propias editables y heredadas apagables/estrechables.
+ * Los cambios viven en el borrador del modal hasta Guardar cambios.
+ */
+export function renderPanelUserRules(
+  parent: HTMLElement,
+  options: PanelUserRulesOptions,
+): void {
+  const { snapshot, target, ownRules } = options;
+  parent.createEl("p", { cls: "ve-modal-hint", text: t("vs.panel.userRulesIntro") });
+
+  const effective = effectiveUserRules(snapshot, target, ownRules);
+  if (effective.length === 0) {
+    parent.createEl("p", { cls: "ve-modal-hint", text: t("vs.panel.ruleEmpty") });
+  }
+
+  for (const rule of effective) {
+    const row = parent.createDiv({ cls: "ve-vault-user-rule-row" });
+    row.dataset.ruleId = rule.id;
+
+    const head = row.createDiv({ cls: "ve-vault-rule-head" });
+    const icon = head.createSpan({ cls: "ve-vault-rule-icon" });
+    setIcon(icon, "ruler");
+    head.createSpan({
+      cls: "ve-vault-rule-name",
+      text: rule.name ?? userRuleKindLabel(rule.kind),
+    });
+    const originHost = head.createSpan({ cls: "ve-vault-rule-origin" });
+    panelChip(
+      originHost,
+      rule.origin === target.kind
+        ? t("vs.panel.ruleOriginOwn")
+        : t("vs.panel.ruleOriginInherited", {
+            level: options.scopeLabel(rule.origin),
+          }),
+      { kind: "neutral", icon: "corner-up-left" },
+    );
+
+    const meta = row.createDiv({ cls: "ve-vault-rule-meta" });
+    meta.createSpan({
+      text: `${userRuleKindLabel(rule.kind)} · ${userRuleParamsSummary(rule.kind, rule.params)}`,
+    });
+    const stateHost = meta.createSpan({ cls: "ve-vault-rule-state" });
+    panelChip(stateHost, rule.enabled ? t("vs.panel.ruleActive") : t("vs.panel.ruleDisabled"), {
+      kind: rule.enabled ? "access" : "neutral",
+      ...(rule.enabled ? { value: "allow", icon: "check" } : { icon: "circle-slash" }),
+    });
+    const status = meta.createSpan({ cls: "ve-vault-rule-status" });
+    status.dataset.ruleStatus = rule.id;
+
+    const own = ownRules.find((candidate) => candidate.id === rule.id);
+    const ancestorMin = ancestorMaxLines(snapshot, target, rule.id);
+    const actions = row.createDiv({ cls: "ve-vault-rule-actions" });
+
+    if (own) {
+      numberInput(
+        actions,
+        t("vs.panel.ruleMaxLinesLabel"),
+        own.params?.maxLines ?? rule.params.maxLines,
+        ancestorMin,
+        (value) => {
+          options.onChange(
+            ownRules.map((candidate) =>
+              candidate.id === rule.id
+                ? { ...candidate, params: { maxLines: tightenMaxLines(ancestorMin, value) } }
+                : candidate,
+            ),
+          );
+        },
+      );
+      if (own.enabled === false) {
+        if (!ancestorDisabled(snapshot, target, rule.id)) {
+          actionButton(actions, "power", t("vs.panel.ruleEnableHere"), () => {
+            options.onChange(
+              ownRules.map((candidate) =>
+                candidate.id === rule.id ? { ...candidate, enabled: true } : candidate,
+              ),
+            );
+          });
+        }
+      } else {
+        actionButton(actions, "power-off", t("vs.panel.ruleDisableHere"), () => {
+          options.onChange(
+            ownRules.map((candidate) =>
+              candidate.id === rule.id ? { ...candidate, enabled: false } : candidate,
+            ),
+          );
+        });
+      }
+      actionButton(actions, "trash-2", t("vs.panel.ruleRemoveHere"), () => {
+        options.onChange(ownRules.filter((candidate) => candidate.id !== rule.id));
+      });
+    } else {
+      const tightenInput = numberInput(
+        actions,
+        t("vs.panel.ruleMaxLinesLabel"),
+        ancestorMin,
+        ancestorMin,
+        () => undefined,
+      );
+      const tightenButton = actionButton(actions, "arrow-down-wide-narrow", t("vs.panel.ruleTightenHere"), () => {
+        const parsed = Number.parseInt(tightenInput.value, 10);
+        if (!Number.isFinite(parsed) || parsed <= 0) return;
+        if (ancestorMin !== undefined && parsed >= ancestorMin) return;
+        options.onChange([
+          ...ownRules,
+          { id: rule.id, kind: rule.kind, params: { maxLines: clampMaxLines(parsed) } },
+        ]);
+      });
+      tightenButton.disabled =
+        ancestorMin !== undefined &&
+        !(Number.parseInt(tightenInput.value, 10) > 0 && Number.parseInt(tightenInput.value, 10) < ancestorMin);
+      tightenInput.addEventListener("input", () => {
+        const parsed = Number.parseInt(tightenInput.value, 10);
+        tightenButton.disabled =
+          !Number.isFinite(parsed) ||
+          parsed <= 0 ||
+          (ancestorMin !== undefined && parsed >= ancestorMin);
+      });
+      if (!ancestorDisabled(snapshot, target, rule.id)) {
+        actionButton(actions, "power-off", t("vs.panel.ruleDisableHere"), () => {
+          options.onChange([...ownRules, { id: rule.id, kind: rule.kind, enabled: false }]);
+        });
+      }
+    }
+  }
+
+  const form = parent.createDiv({ cls: "ve-vault-rule-create" });
+  const formTitle = form.createDiv({ cls: "ve-vault-rule-create-title" });
+  const formIcon = formTitle.createSpan({ cls: "ve-vault-rule-icon" });
+  setIcon(formIcon, "plus");
+  formTitle.createSpan({ text: t("vs.panel.ruleAdd") });
+
+  const fields = form.createDiv({ cls: "ve-vault-rule-create-fields" });
+  const nameInput = fields.createEl("input", {
+    cls: "ve-vault-rule-input",
+    type: "text",
+    placeholder: t("vs.panel.ruleNamePlaceholder"),
+  });
+  nameInput.setAttribute("aria-label", t("vs.panel.ruleNamePlaceholder"));
+  let newMaxLines = USER_RULE_CATALOG.maxLinesPerFile.defaultParams.maxLines;
+  numberInput(fields, t("vs.panel.ruleMaxLinesLabel"), newMaxLines, undefined, (value) => {
+    newMaxLines = clampMaxLines(value);
+  });
+
+  actionButton(form, "plus", t("vs.panel.ruleAdd"), () => {
+    const taken = new Set([...ownRules.map((r) => r.id), ...effective.map((r) => r.id)]);
+    let id: string;
+    do {
+      id = `max-lines-${Math.random().toString(36).slice(2, 8)}`;
+    } while (taken.has(id));
+    const name = nameInput.value.trim();
+    options.onChange([
+      ...ownRules,
+      {
+        id,
+        kind: "maxLinesPerFile",
+        ...(name ? { name: name.slice(0, 80) } : {}),
+        enabled: true,
+        params: { maxLines: newMaxLines },
+      },
+    ]);
+  });
+}

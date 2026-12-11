@@ -1,4 +1,5 @@
 import type { VaultTreeRole } from "../model/tree";
+import { parseScopeUserRules } from "./user-rules";
 import type {
   OptionalVaultRules,
   ProjectVaultSnapshot,
@@ -76,6 +77,9 @@ export function clampOptionalRules(
   ) {
     out.publicAccess = rules.publicAccess;
   }
+  if (rules.customRules && rules.customRules.length > 0) {
+    out.customRules = rules.customRules;
+  }
   return out;
 }
 
@@ -128,5 +132,7 @@ export function parseOptionalVaultRules(raw: unknown): OptionalVaultRules | unde
   if (record.publicAccess === "deny" || record.publicAccess === "allow") {
     out.publicAccess = record.publicAccess;
   }
+  const customRules = parseScopeUserRules(record.customRules);
+  if (customRules) out.customRules = customRules;
   return Object.keys(out).length > 0 ? out : undefined;
 }

@@ -1,0 +1,113 @@
+import { describe, expect, test } from "bun:test";
+import {
+  ancestorMaxLines,
+  effectiveUserRules,
+  ownScopeUserRules,
+} from "./user-rules";
+import type { ProjectVaultSnapshot } from "./types";
+
+function snapshot(): ProjectVaultSnapshot {
+  const subs = [
+    {
+      path: "Privado/Lógica",
+      protocol: {
+        vaultSystemVersion: 1,
+        kind: "subvault" as const,
+        type: "logica" as const,
+        zone: "private" as const,
+        title: "Lógica",
+        publicAccess: "deny" as const,
+        rules: {
+          customRules: [
+            { id: "lines", kind: "maxLinesPerFile" as const, enabled: false },
+          ],
+        },
+      },
+    },
+  ];
+  return {
+    root: "",
+    protocol: {
+      vaultSystemVersion: 1,
+      kind: "project-vault",
+      id: "demo",
+      title: "Demo",
+      zones: { private: "Privado", public: "Público" },
+      rules: {
+        customRules: [
+          {
+            id: "lines",
+            kind: "maxLinesPerFile",
+            name: "Límite global",
+            enabled: true,
+            params: { maxLines: 1000 },
+          },
+        ],
+      },
+      zoneRules: {
+        private: {
+          customRules: [{ id: "lines", kind: "maxLinesPerFile", params: { maxLines: 500 } }],
+        },
+      },
+    },
+    git: "local",
+    publication: "local",
+    subvaults: subs,
+    visible: subs,
+    issues: [],
+  };
+}
+
+describe("effectiveUserRules", () => {
+  test("proyecto define y zona estrecha; subbóveda apaga sin reactivar", () => {
+    const snap = snapshot();
+
+    const project = effectiveUserRules(snap, { kind: "project" });
+    expect(project).toHaveLength(1);
+    expect(project[0]?.enabled).toBe(true);
+    expect(project[0]?.params.maxLines).toBe(1000);
+    expect(project[0]?.origin).toBe("project");
+    expect(project[0]?.ownDefined).toBe(true);
+
+    const zone = effectiveUserRules(snap, { kind: "zone", zone: "private", path: "Privado" });
+    expect(zone[0]?.params.maxLines).toBe(500);
+    expect(zone[0]?.paramsSource).toBe("zone");
+    expect(zone[0]?.origin).toBe("project");
+
+    const sub = effectiveUserRules(snap, { kind: "subvault", path: "Privado/Lógica" });
+    expect(sub[0]?.enabled).toBe(false);
+    expect(sub[0]?.params.maxLines).toBe(500);
+    expect(sub[0]?.ownDefined).toBe(true);
+  });
+
+  test("aflojar en un nivel inferior no sube el máximo heredado", () => {
+    const snap = snapshot();
+    const loosened = effectiveUserRules(snap, { kind: "subvault", path: "Privado/Lógica" }, [
+      { id: "lines", kind: "maxLinesPerFile", enabled: true, params: { maxLines: 2000 } },
+    ]);
+    expect(loosened[0]?.params.maxLines).toBe(500);
+    // El override propio sustituye a la instancia guardada (enabled propio manda).
+    expect(loosened[0]?.enabled).toBe(true);
+  });
+
+  test("ancestorMaxLines y ownScopeUserRules leen las capas correctas", () => {
+    const snap = snapshot();
+    expect(
+      ancestorMaxLines(snap, { kind: "subvault", path: "Privado/Lógica" }, "lines"),
+    ).toBe(500);
+    expect(ancestorMaxLines(snap, { kind: "zone", zone: "private", path: "Privado" }, "lines")).toBe(1000);
+    expect(ownScopeUserRules(snap, { kind: "project" })[0]?.id).toBe("lines");
+    expect(ownScopeUserRules(snap, { kind: "zone", zone: "public", path: "Público" })).toEqual([]);
+  });
+
+  test("borrar el override de zona restaura el valor de proyecto en borrador", () => {
+    const snap = snapshot();
+    const preview = effectiveUserRules(
+      snap,
+      { kind: "zone", zone: "private", path: "Privado" },
+      [],
+    );
+    expect(preview[0]?.params.maxLines).toBe(1000);
+    expect(preview[0]?.ownDefined).toBe(false);
+  });
+});

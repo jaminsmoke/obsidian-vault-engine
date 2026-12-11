@@ -25,11 +25,20 @@ import {
 } from "../model/dashboard";
 import { cascadeRowsAfterDraft, effectiveAfterDraft } from "../model/cascade";
 import {
+  mergeProjectCustomRules,
   mergeProjectPublicAccess,
+  mergeSubVaultCustomRules,
   mergeSubVaultPublicAccess,
+  mergeZoneCustomRules,
   mergeZonePublicAccess,
 } from "../model/rule-edits";
-import type { ProjectVaultSnapshot, PublicAccess, VaultZone } from "../model/types";
+import { ownScopeUserRules } from "../model/user-rules";
+import type {
+  ProjectVaultSnapshot,
+  PublicAccess,
+  ScopeUserRule,
+  VaultZone,
+} from "../model/types";
 import { discoverProjectVaultFromAppAsync } from "./obsidian";
 import { refreshProjectVaultExplorer } from "./explorer-refresh";
 import { applyProjectVaultHygiene } from "./hygiene";
@@ -51,6 +60,7 @@ import {
 import { renderPanelHeader } from "./panel-header";
 import { renderPanelChildren } from "./panel-content";
 import { renderPanelFixedRules } from "./panel-fixed-rules";
+import { renderPanelUserRules } from "./panel-user-rules";
 
 export type ControlPanelTarget = DashboardTarget;
 
@@ -82,8 +92,10 @@ class VaultControlPanelModal extends Modal {
   private trail: ControlPanelTarget[] = [];
   private draftTitle = "";
   private draftPublicAccess: PublicAccess | undefined;
+  private draftCustomRules: ScopeUserRule[] = [];
   private initialTitle = "";
   private initialPublicAccess: PublicAccess | undefined;
+  private initialCustomRules: ScopeUserRule[] = [];
   private saving = false;
   private rediscovering = false;
   private saveButton: HTMLButtonElement | null = null;
@@ -151,8 +163,12 @@ class VaultControlPanelModal extends Modal {
     const resolved = resolveOptionalRules(layers);
     this.draftTitle = resolved.title.value ?? "";
     this.draftPublicAccess = this.ownPublicAccess(snapshot);
+    this.draftCustomRules = ownScopeUserRules(snapshot, this.target);
     this.initialTitle = this.draftTitle;
     this.initialPublicAccess = this.draftPublicAccess;
+    this.initialCustomRules = JSON.parse(
+      JSON.stringify(this.draftCustomRules),
+    ) as ScopeUserRule[];
   }
 
   /** Valor propio del nivel abierto (no el heredado). */
@@ -309,6 +325,20 @@ class VaultControlPanelModal extends Modal {
     const preview = contentEl.createEl("details", { cls: "ve-vault-json-preview" });
     preview.createEl("summary", { text: t("vs.panel.preview") });
     preview.createEl("pre", { text: json });
+  }
+
+  private renderUserRules(contentEl: HTMLElement, snapshot: ProjectVaultSnapshot): void {
+    renderPanelUserRules(contentEl, {
+      snapshot,
+      target: this.target,
+      ownRules: this.draftCustomRules,
+      scopeLabel: (role) => this.scopeLabelFor(role),
+      onChange: (rules) => {
+        this.draftCustomRules = rules;
+        this.syncDirty();
+        this.render();
+      },
+    });
   }
 
   private renderRules(contentEl: HTMLElement, snapshot: ProjectVaultSnapshot): void {
@@ -479,6 +509,9 @@ class VaultControlPanelModal extends Modal {
       );
     }
 
+    const userRules = this.section("userRules", contentEl, t("vs.panel.rules"));
+    this.renderUserRules(userRules.body, snapshot);
+
     const inheritance = this.section(
       "inheritance",
       contentEl,
@@ -615,8 +648,12 @@ class VaultControlPanelModal extends Modal {
     return this.canEditPublicAccess() && this.draftPublicAccess !== this.initialPublicAccess;
   }
 
+  private customRulesDirty(): boolean {
+    return JSON.stringify(this.draftCustomRules) !== JSON.stringify(this.initialCustomRules);
+  }
+
   private isDirty(): boolean {
-    return this.titleDirty() || this.accessDirty();
+    return this.titleDirty() || this.accessDirty() || this.customRulesDirty();
   }
 
   private changeList(): string[] {
@@ -636,6 +673,9 @@ class VaultControlPanelModal extends Modal {
           to: this.displayAccess(this.draftPublicAccess),
         }),
       );
+    }
+    if (this.customRulesDirty()) {
+      changes.push(t("vs.panel.changeCustomRules"));
     }
     return changes;
   }
@@ -716,19 +756,26 @@ class VaultControlPanelModal extends Modal {
           new Notice(t("vs.panel.titleRequired"));
           return;
         }
-        const next = mergeProjectPublicAccess(
-          { ...snapshot.protocol, title },
-          this.draftPublicAccess,
+        const next = mergeProjectCustomRules(
+          mergeProjectPublicAccess(
+            { ...snapshot.protocol, title },
+            this.draftPublicAccess,
+          ),
+          this.draftCustomRules,
         );
         await this.plugin.app.vault.adapter.write(
           PROJECT_VAULT_PROTOCOL_NAME,
           serializeProjectVaultProtocol(next),
         );
       } else if (this.target.kind === "zone") {
-        const next = mergeZonePublicAccess(
-          snapshot.protocol,
+        const next = mergeZoneCustomRules(
+          mergeZonePublicAccess(
+            snapshot.protocol,
+            this.target.zone,
+            this.draftPublicAccess,
+          ),
           this.target.zone,
-          this.draftPublicAccess,
+          this.draftCustomRules,
         );
         await this.plugin.app.vault.adapter.write(
           PROJECT_VAULT_PROTOCOL_NAME,
@@ -743,13 +790,14 @@ class VaultControlPanelModal extends Modal {
           return;
         }
         const base = { ...sub.protocol, title };
-        const next = allowsPublicAccessRule(sub.protocol.zone, sub.protocol.type)
+        const withAccess = allowsPublicAccessRule(sub.protocol.zone, sub.protocol.type)
           ? mergeSubVaultPublicAccess(base, this.draftPublicAccess)
           : (() => {
               const cleaned = { ...base };
               delete cleaned.publicAccess;
               return cleaned;
             })();
+        const next = mergeSubVaultCustomRules(withAccess, this.draftCustomRules);
         const filePath = `${sub.path}/${SUBVAULT_PROTOCOL_NAME}`;
         await this.plugin.app.vault.adapter.write(
           filePath,

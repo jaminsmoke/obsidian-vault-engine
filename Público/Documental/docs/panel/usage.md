@@ -109,8 +109,8 @@ Ajustes → Vault Engine Tools se organiza por páginas:
   Project a Zona y SubVault sin cerrarse. Su título identifica el nodo y su
   ámbito, y una cabecera con chips resume track, publicación, visibilidad,
   candado en privados y número de problemas; los datos secundarios (id, ruta,
-  tipo y zona) quedan debajo. El orden es **Alertas → Salud → Herencia →
-  Reglas fijas → Contenido → Avanzado**, con cada sección plegable y su estado conservado al
+  tipo y zona) quedan debajo. El orden es **Alertas → Salud → Reglas →
+  Herencia → Reglas fijas → Contenido → Avanzado**, con cada sección plegable y su estado conservado al
   guardar o **Re-descubrir**; Salud colapsada enseña su resumen y usa icono y
   palabra, nunca solo color. Abrir el protocolo, copiar su ruta o su JSON,
   re-descubrir y ver el JSON en RAW viven en **Avanzado**, cerrada por defecto
@@ -118,6 +118,12 @@ Ajustes → Vault Engine Tools se organiza por páginas:
   con título humano y el código técnico en pequeño, y mantienen sus acciones
   (abrir, copiar y corregir `zone_mismatch` sin mover carpetas). El contenido
   son filas clicables con icono, tipo y zona.
+
+  **Reglas** son las tuyas, definidas por ámbito desde el catálogo cerrado
+  (hoy: máx. líneas por archivo). Se heredan hacia abajo y se ven en cada
+  panel con su origen; en un nivel inferior puedes apagarlas o estrechar sus
+  parámetros, nunca aflojar lo heredado. Se guardan con el pie fijo de cambios
+  junto al título y el acceso.
 
   **Herencia** se presenta en filas, una por campo (Título y Acceso a público):
   cada fila muestra la línea de herencia Proyecto → Zona → SubVault con el
