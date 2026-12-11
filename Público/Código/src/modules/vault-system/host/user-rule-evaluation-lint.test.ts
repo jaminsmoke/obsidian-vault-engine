@@ -49,7 +49,7 @@ describe("evaluateLinkCheck", () => {
     const result = await evaluateLinkCheck(adapter, "Lógica");
     expect(result.status).toBe("fail");
     expect(result.violationCount).toBe(2);
-    expect(result.offenders.map((o) => o.target)).toEqual(["Inexistente", "./falta.md"]);
+    expect(result.offenders.map((o) => o.target)).toEqual(["./falta.md", "Inexistente"]);
   });
 
   test("sin rotos devuelve ok y respeta el ámbito", async () => {
@@ -74,6 +74,21 @@ describe("evaluateLinkCheck", () => {
     expect(result.status).toBe("fail");
     expect(result.offenders[0]?.target).toBe("Lógica/no-existe.md");
   });
+});
+
+describe("evaluateLinkCheck (rendimiento P217)", () => {
+  test("5.000 notas con índice: rápido y mismos ofensores", async () => {
+    const files: Record<string, string> = { "Destino.md": "destino" };
+    for (let i = 0; i < 5000; i += 1) {
+      files[`n${i}.md`] = "[[Destino]] [[Roto]]";
+    }
+    const started = performance.now();
+    const result = await evaluateLinkCheck(fakeAdapter(files), "", { cap: 10_000 });
+    const elapsed = performance.now() - started;
+    expect(result.violationCount).toBe(5000);
+    expect(result.scanned).toBe(5001);
+    expect(elapsed).toBeLessThan(3000);
+  }, 20_000);
 });
 
 describe("evaluateLintClean", () => {

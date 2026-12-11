@@ -170,7 +170,25 @@ async function collectVaultFiles(
   return { files, partial };
 }
 
-function linkResolves(targetRaw: string, fromFile: string, allFiles: Set<string>): boolean {
+type LinkIndex = {
+  paths: Set<string>;
+  byName: Set<string>;
+  byStem: Set<string>;
+};
+
+/** Índice único por evaluación (P217): resolución por nombre/stem en O(1). */
+function buildLinkIndex(allFiles: Set<string>): LinkIndex {
+  const byName = new Set<string>();
+  const byStem = new Set<string>();
+  for (const file of allFiles) {
+    const name = file.split("/").pop() as string;
+    byName.add(name);
+    byStem.add(name.includes(".") ? name.slice(0, name.lastIndexOf(".")) : name);
+  }
+  return { paths: allFiles, byName, byStem };
+}
+
+function linkResolves(targetRaw: string, fromFile: string, index: LinkIndex): boolean {
   let target = targetRaw.trim();
   const hash = target.indexOf("#");
   if (hash >= 0) target = target.slice(0, hash);
@@ -187,15 +205,10 @@ function linkResolves(targetRaw: string, fromFile: string, allFiles: Set<string>
     normalizePosix(target),
     normalizePosix(`${dirOf(fromFile)}/${target}`),
   ].filter(Boolean);
-  if (candidates.some((candidate) => allFiles.has(candidate))) return true;
+  if (candidates.some((candidate) => index.paths.has(candidate))) return true;
 
   const base = target.split("/").pop() as string;
-  for (const file of allFiles) {
-    const name = file.split("/").pop() as string;
-    const stem = name.includes(".") ? name.slice(0, name.lastIndexOf(".")) : name;
-    if (name === base || stem === base) return true;
-  }
-  return false;
+  return index.byName.has(base) || index.byStem.has(base);
 }
 
 function extractLinkTargets(file: string, content: string): string[] {
@@ -223,7 +236,10 @@ export async function evaluateLinkCheck(
   options: EvaluateOptions = {},
 ): Promise<RuleEvaluation> {
   const cap = options.cap ?? DEFAULT_CAP;
-  const { files: allFiles, partial: indexPartial } = await collectVaultFiles(adapter, 5000);
+  const { files: allFiles, partial: indexPartial } = await collectVaultFiles(
+    adapter,
+    Math.max(5000, cap + 1000),
+  );
 
   const inScope = (file: string): boolean =>
     !scopePath || file === scopePath || file.startsWith(`${scopePath}/`);
@@ -231,34 +247,52 @@ export async function evaluateLinkCheck(
     .filter((file) => inScope(file) && LINK_FILE_EXTENSIONS.has(extensionOf(file)))
     .sort();
 
+  const index = buildLinkIndex(allFiles);
   const offenders: RuleOffender[] = [];
   const seen = new Set<string>();
   let scanned = 0;
   let partial = indexPartial;
-  for (const file of toCheck) {
+
+  // Lecturas por lotes cediendo el hilo entre lotes (P217): la UI no se congela.
+  const CHUNK = 50;
+  for (let start = 0; start < toCheck.length; start += CHUNK) {
     if (scanned >= cap) {
       partial = true;
       break;
     }
-    let content: string;
-    try {
-      content = await adapter.read(file);
-    } catch {
-      partial = true;
-      continue;
+    const chunk = toCheck.slice(start, Math.min(toCheck.length, start + CHUNK, start + (cap - scanned)));
+    const results = await Promise.all(
+      chunk.map(async (file) => {
+        try {
+          return { file, content: await adapter.read(file) };
+        } catch {
+          return { file, content: null as string | null };
+        }
+      }),
+    );
+    for (const { file, content } of results) {
+      if (content === null) {
+        partial = true;
+        continue;
+      }
+      if (content.includes("\0")) continue;
+      scanned += 1;
+      for (const target of extractLinkTargets(file, content)) {
+        if (linkResolves(target, file, index)) continue;
+        const key = `${file}->${target}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        offenders.push({ path: file, lines: 0, target });
+      }
     }
-    if (content.includes("\0")) continue;
-    scanned += 1;
-    for (const target of extractLinkTargets(file, content)) {
-      if (linkResolves(target, file, allFiles)) continue;
-      const key = `${file}->${target}`;
-      if (seen.has(key)) continue;
-      seen.add(key);
-      offenders.push({ path: file, lines: 0, target });
+    if (start + CHUNK < toCheck.length) {
+      await new Promise((resolve) => setTimeout(resolve, 0));
     }
   }
 
-  offenders.sort((a, b) => a.path.localeCompare(b.path));
+  offenders.sort(
+    (a, b) => a.path.localeCompare(b.path) || (a.target ?? "").localeCompare(b.target ?? ""),
+  );
   return {
     status: offenders.length > 0 ? "fail" : partial ? "unknown" : "ok",
     scanned,
