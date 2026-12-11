@@ -52,10 +52,57 @@ export async function undoDocumentMoves(journal: MoveJournalEntry[], host: MoveH
   }
 }
 
-/** Solo documentos visibles de la raíz; nunca incluye código ni archivos ocultos. */
-export function planDocumentMoves(paths: readonly string[], privateDocumental: string): DocumentMove[] {
-  return paths.filter((path) => !path.includes("/") && !path.includes("\\")
-    && !path.startsWith(".") && /\.(md|txt|pdf)$/i.test(path))
+/** Extensiones de documentación que el organizador puede mover (P192). */
+export const DOCUMENT_EXTENSIONS = [
+  "md",
+  "txt",
+  "pdf",
+  "docx",
+  "csv",
+  "xlsx",
+  "png",
+  "jpg",
+  "jpeg",
+  "webp",
+] as const;
+
+const DOCUMENT_PATTERN = new RegExp(`\\.(${DOCUMENT_EXTENSIONS.join("|")})$`, "i");
+
+function normalizedPath(path: string): string {
+  return path.replace(/\\/g, "/").replace(/^\/+/, "");
+}
+
+export interface PlanDocumentMovesOptions {
+  /** Recorre subcarpetas y conserva la ruta relativa bajo Documental. */
+  includeSubfolders?: boolean;
+  /** Zonas y subbóvedas ya organizadas que nunca se escanean. */
+  excludeRoots?: readonly string[];
+}
+
+/**
+ * Planifica documentos existentes. Sin `includeSubfolders`, solo la raíz
+ * (comportamiento de P162). Nunca incluye código, ocultos, `node_modules` ni
+ * las zonas ya organizadas. En subcarpetas conserva la ruta bajo Documental
+ * para no colisionar entre carpetas con el mismo nombre de archivo.
+ */
+export function planDocumentMoves(
+  paths: readonly string[],
+  privateDocumental: string,
+  options: PlanDocumentMovesOptions = {},
+): DocumentMove[] {
+  const excluded = (options.excludeRoots ?? [])
+    .map(normalizedPath)
+    .filter(Boolean);
+  return paths
+    .map(normalizedPath)
+    .filter((path) => {
+      const parts = path.split("/");
+      if (!path || parts.some((part) => !part || part.startsWith("."))) return false;
+      if (parts.includes("node_modules")) return false;
+      if (excluded.some((root) => path === root || path.startsWith(`${root}/`))) return false;
+      if (!options.includeSubfolders && parts.length !== 1) return false;
+      return DOCUMENT_PATTERN.test(path);
+    })
     .sort((a, b) => a.localeCompare(b))
     .map((source) => ({ source, destination: `${privateDocumental}/${source}`, selected: true }));
 }
@@ -66,7 +113,7 @@ export function validDocumentDestination(path: string, source: string, roots: re
   const parts = path.split("/");
   if (parts.some((part) => !part || part.startsWith(".") || /[:*?"<>|]/.test(part)
     || Array.from(part).some((character) => character.charCodeAt(0) < 32))) return false;
-  const extension = source.match(/\.(md|txt|pdf)$/i)?.[0].toLowerCase();
+  const extension = DOCUMENT_PATTERN.exec(source)?.[0].toLowerCase();
   if (!extension || !path.toLowerCase().endsWith(extension)) return false;
   return roots.some((root) => path.startsWith(`${root}/`));
 }

@@ -49,7 +49,7 @@ El informe de inicialización indica qué se añadió, si ya estaba o si no se t
 
 ## Organizar documentos del Project Vault
 
-El comando **Organizar documentos del Project Vault**, también accesible tras inicializarlo, propone archivos `.md`, `.txt` y `.pdf` visibles directamente en la raíz. No propone archivos ocultos, carpetas ni código. Revisa la selección y los destinos antes de confirmar: por defecto van a Documental privado, pero elegir un destino público puede hacerlos publicables. El explorador debe detectar las extensiones para que Obsidian indexe los archivos.
+El comando **Organizar documentos del Project Vault**, también accesible tras inicializarlo, propone documentos visibles de la raíz. Con **Incluir subcarpetas** recorre también las carpetas y conserva su ruta bajo Documental; sin esa opción solo mira la raíz. Acepta `.md`, `.txt`, `.pdf`, `.docx`, `.csv`, `.xlsx` e imágenes `.png`, `.jpg`, `.jpeg` y `.webp`. Nunca propone código, archivos ocultos, `node_modules` ni las zonas ya organizadas. Revisa la selección y los destinos antes de confirmar: por defecto van a Documental privado, pero elegir un destino público puede hacerlos publicables. El explorador debe detectar las extensiones para que Obsidian indexe los archivos.
 
 El último lote guarda rutas y huellas en `documentMoveJournal` dentro del `data.json` local del plugin. «Deshacer último lote» comprueba que los documentos no hayan cambiado y que los destinos originales sigan libres; un lote nuevo sustituye el diario anterior. La operación usa la API de Obsidian para actualizar enlaces, sujeto a la configuración de actualización de enlaces de Obsidian. No actualiza referencias externas ni imports.
 

@@ -2,13 +2,43 @@ import { describe, expect, test } from "bun:test";
 import { applyDocumentMoves, undoDocumentMoves, planDocumentMoves, validDocumentDestination, validateDocumentMoves, type MoveHost, type MoveJournalEntry } from "./document-moves";
 
 describe("planDocumentMoves", () => {
-  test("propone solo documentos visibles de la raíz en privado", () => {
+  test("por defecto propone solo documentos visibles de la raíz en privado", () => {
     expect(planDocumentMoves(["readme.md", "Informe.PDF", "nota.txt", ".secreto.md", "src/app.ts", "index.js", "x.workflow"], "Privado/Documental"))
       .toEqual([
         { source: "Informe.PDF", destination: "Privado/Documental/Informe.PDF", selected: true },
         { source: "nota.txt", destination: "Privado/Documental/nota.txt", selected: true },
         { source: "readme.md", destination: "Privado/Documental/readme.md", selected: true },
       ]);
+  });
+
+  test("con subcarpetas conserva la ruta y excluye zonas, ocultos y ruido (P192)", () => {
+    const moves = planDocumentMoves(
+      [
+        "docs/guia.md",
+        "Notas sueltas/reunion.pdf",
+        "docs/img/diagrama.png",
+        "docs/presupuesto.docx",
+        "docs/datos.csv",
+        "src/app.ts",
+        "node_modules/pkg/readme.md",
+        ".hidden/nota.md",
+        "Privado/Documental/ya.md",
+        "Público/Documental/otra.md",
+        "raiz.txt",
+      ],
+      "Privado/Documental",
+      { includeSubfolders: true, excludeRoots: ["Privado", "Público"] },
+    );
+    expect(moves.map((move) => move.source)).toEqual([
+      "docs/datos.csv",
+      "docs/guia.md",
+      "docs/img/diagrama.png",
+      "docs/presupuesto.docx",
+      "Notas sueltas/reunion.pdf",
+      "raiz.txt",
+    ]);
+    expect(moves[1].destination).toBe("Privado/Documental/docs/guia.md");
+    expect(moves[4].destination).toBe("Privado/Documental/Notas sueltas/reunion.pdf");
   });
 });
 
@@ -73,6 +103,12 @@ describe("validDocumentDestination", () => {
       expect(validDocumentDestination(path, "a.md", roots)).toBe(false);
     }
   });
+  test("acepta las extensiones ampliadas de documentación", () => {
+    for (const source of ["a.docx", "b.csv", "c.png"]) {
+      expect(validDocumentDestination(`Privado/Documental/${source}`, source, roots)).toBe(true);
+    }
+  });
+
   test("detecta destinos duplicados y ya existentes", async () => {
     const moves = [
       { source: "a.md", destination: "Privado/Documental/a.md", selected: true },

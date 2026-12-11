@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.72
+
+- **El organizador de documentos mira dentro de las carpetas.** Un interruptor «Incluir subcarpetas» recorre la bóveda y conserva la ruta bajo Documental, agrupada por carpeta de origen. Añade `.docx`, `.csv`, `.xlsx` e imágenes de documentación; sigue excluyendo código, ocultos, `node_modules` y las zonas ya organizadas. El aviso de lista vacía explica el alcance y las extensiones.
+
 ## 0.8.71
 
 - **La higiene del explorador pide permiso.** Vault Engine ya no edita `.obsidian/app.json` por su cuenta: la primera vez con cambios pendientes pregunta si aplicar los filtros de ruido y «Detectar todas las extensiones de archivo», con «Ahora no» y «No volver a preguntar». La decisión se guarda y se puede cambiar en Ajustes → Bóvedas → Ajustes de Obsidian; el informe de inicialización detalla qué se tocó.
