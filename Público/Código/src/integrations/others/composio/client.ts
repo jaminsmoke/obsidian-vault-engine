@@ -10,6 +10,11 @@ import {
 } from "./execution/execution-policy";
 import type { ExecutionLog, ExecutionOrigin } from "./execution/execution-log";
 import { validateBaseUrl } from "./settings/settings";
+import {
+  classifyScopeProbeError,
+  scopeFromProbeSteps,
+  type KeyCapabilityProbe,
+} from "./scope-probe";
 import { connectionKey, toolCatalogFilter, toolCatalogKey } from "./tools/catalog-key";
 
 /** Sube cuando cambia la forma de crear la sesión y hay que renovarla. */
@@ -126,6 +131,8 @@ export class ComposioClient {
   >();
   /** Lo asigna el plugin; solo vive en memoria. */
   executionLog: ExecutionLog | null = null;
+  /** Última sonda de alcance. No se persiste: un fallo transitorio no degrada la clave. */
+  private lastProbe: KeyCapabilityProbe | null = null;
 
   constructor(
     private getSettings: () => VaultEngineSettings,
@@ -142,6 +149,15 @@ export class ComposioClient {
 
   get accountScope(): string {
     return connectionKey(this.settings());
+  }
+
+  /** Sonda de alcance de esta sesión (P221). `null` si aún no se ha probado. */
+  get scopeProbe(): KeyCapabilityProbe | null {
+    return this.lastProbe;
+  }
+
+  clearScopeProbe(): void {
+    this.lastProbe = null;
   }
 
   private base(): string {
@@ -309,6 +325,8 @@ export class ComposioClient {
     search?: string,
     connectedOnly = false,
   ): Promise<ComposioToolkitStatus[]> {
+    // El catálogo de apps va por la sesión. Una clave de solo lectura no puede
+    // abrirlo; el aviso de Ajustes lo dice así, en vez de prometerlo (P221).
     this.assertKeyScope("session");
     const sessionId = await this.createSession();
     const items: ComposioToolkitStatus[] = [];
@@ -447,27 +465,72 @@ export class ComposioClient {
   }
 
   /**
-   * Valida la clave solo con lectura e infiere su alcance (P215): el probe
-   * de sesión/ejecución crea sesión de verdad; si el servidor lo deniega,
-   * el alcance baja sin invalidar la clave.
+   * Valida la clave con una lectura e infiere su alcance (P215/P221).
+   * Solo un 403 en sesión o ejecución degrada y se persiste. Un fallo de
+   * red, 429 o 5xx deja el alcance sin determinar y no toca lo guardado.
+   * Un 401/403 en `GET /tools` sí se propaga: sin lectura de herramientas
+   * la clave no sirve ni como solo lectura.
    */
-  async probeKeyCapabilities(): Promise<{ toolCount: number; scope: ApiKeyScope }> {
-    const data = await this.request<{ total_items?: number }>("/tools?limit=1", {
-      headers: this.projectHeaders(),
-    });
-    const session = await this.createSession(true, "connections")
-      .then(() => true)
-      .catch(() => false);
-    const execute = session
-      ? await this.createSession(true, "execution")
-          .then(() => true)
-          .catch(() => false)
-      : false;
-    const scope: ApiKeyScope = execute ? "execute" : session ? "session" : "readonly";
+  async probeKeyCapabilities(): Promise<KeyCapabilityProbe> {
+    const previous = this.settings().projectApiKeyScope;
+    let toolCount = 0;
+    try {
+      const data = await this.request<{ total_items?: number }>("/tools?limit=1", {
+        headers: this.projectHeaders(),
+      });
+      toolCount = data.total_items ?? 0;
+    } catch (error) {
+      const status = httpStatus(error);
+      if (status === 401 || status === 403) throw error;
+      return this.rememberUndetermined(toolCount, previous, error);
+    }
+
+    const session = await this.probeStep(() => this.createSession(true, "connections"));
+    const execute =
+      session.step === "ok"
+        ? await this.probeStep(() => this.createSession(true, "execution"))
+        : { step: "denied" as const, error: session.error };
+    const combined = scopeFromProbeSteps(session.step, execute.step);
+    if (!combined.determined) {
+      const error = session.step === "transient" ? session.error : execute.error;
+      return this.rememberUndetermined(toolCount, previous, error);
+    }
+    return this.persistScope(toolCount, combined.scope);
+  }
+
+  private async persistScope(toolCount: number, scope: ApiKeyScope): Promise<KeyCapabilityProbe> {
     const settings = this.settings();
     settings.projectApiKeyScope = scope;
     await this.save();
-    return { toolCount: data.total_items ?? 0, scope };
+    const probe: KeyCapabilityProbe = { toolCount, scope, determined: true };
+    this.lastProbe = probe;
+    return probe;
+  }
+
+  private async probeStep(
+    run: () => Promise<unknown>,
+  ): Promise<{ step: "ok"; error: undefined } | { step: "denied" | "transient"; error: unknown }> {
+    try {
+      await run();
+      return { step: "ok", error: undefined };
+    } catch (error) {
+      return { step: classifyScopeProbeError(error), error };
+    }
+  }
+
+  private rememberUndetermined(
+    toolCount: number,
+    previous: ApiKeyScope | undefined,
+    error: unknown,
+  ): KeyCapabilityProbe {
+    const probe: KeyCapabilityProbe = {
+      toolCount,
+      scope: previous,
+      determined: false,
+      reason: explainComposioError(error),
+    };
+    this.lastProbe = probe;
+    return probe;
   }
 
   async validateProjectKey(): Promise<number> {

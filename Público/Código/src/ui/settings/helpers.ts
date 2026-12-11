@@ -5,7 +5,7 @@ import {
   type EncryptionStrength,
 } from "../../core/security/keys/secure";
 
-export type KeyFeedback = { text: string; ok: boolean };
+export type KeyFeedback = { text: string; ok: boolean; tone?: "ok" | "warn" | "error" };
 
 export function storeBadge(
   secrets: boolean,
@@ -79,8 +79,9 @@ export function keyDesc(desc: string, feedback: KeyFeedback | null): string | Do
   if (!feedback) return desc;
   const fragment = createFragment();
   fragment.createSpan({ text: desc });
+  const tone = feedback.tone ?? (feedback.ok ? "ok" : "error");
   fragment.createDiv({
-    cls: `ve-status-feedback ${feedback.ok ? "is-ok" : "is-error"}`,
+    cls: `ve-status-feedback is-${tone}`,
     text: feedback.text,
   });
   return fragment;
