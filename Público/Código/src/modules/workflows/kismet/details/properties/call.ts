@@ -1,8 +1,8 @@
 import { t } from "../../../../../core/i18n";
 import { errorMessage } from "../../../../../core/runtime/errors";
 import { runDataviewQuery } from "../../../../../integrations/obsidian/dataview";
-import { resolveInputs } from "../../../engine/inputs";
-import { interpolateInputs } from "../../../engine/values";
+import { resolveInputs } from "../../../engine/run/inputs";
+import { interpolateInputs } from "../../../engine/run/values";
 import { WorkflowOutput } from "../../../panels/card/output";
 import { formatInputSpec, validateCallContract, type CallContract } from "../../nodes/call-contract";
 import { parseDataviewSettings } from "../../nodes/parse";

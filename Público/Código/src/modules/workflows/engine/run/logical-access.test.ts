@@ -3,7 +3,7 @@ import {
   effectivePublicAccessForPath,
   type ProjectVaultSnapshot,
   type PublicAccess,
-} from "../../vault-system";
+} from "../../../vault-system";
 import { assertLogicalCallAllowed } from "./logical-access";
 
 function snapshot(options: {

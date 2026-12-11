@@ -1,16 +1,16 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { setLocaleOverride, withLocale } from "../../../core/i18n";
-import { WORKFLOW_FENCE_LANG } from "../shared/fence";
-import { readWorkflowGraph } from "../kismet/document/graph";
+import { setLocaleOverride, withLocale } from "../../../../core/i18n";
+import { WORKFLOW_FENCE_LANG } from "../../shared/fence";
+import { readWorkflowGraph } from "../../kismet/document/graph";
 import { enterCall, type CallFrame } from "./calls";
 import {
   runWorkflow, type RequestBudget, type WorkflowNodeState, type WorkflowResult,
 } from "./run";
-import type { ToolNode } from "../kismet/nodes/types";
-import { createNoteFromTemplate } from "../../../integrations/obsidian/templater";
-import { setIntegrationConsent, TEMPLATER_PLUGIN_ID } from "../../../integrations/obsidian/plugins";
+import type { ToolNode } from "../../kismet/nodes/types";
+import { createNoteFromTemplate } from "../../../../integrations/obsidian/templater";
+import { setIntegrationConsent, TEMPLATER_PLUGIN_ID } from "../../../../integrations/obsidian/plugins";
 
 type Edge = { fromNode: string; toNode: string; label?: string };
 
@@ -47,7 +47,7 @@ describe("workflows del Canvas nativo", () => {
   afterEach(() => { setLocaleOverride(null); });
 
   test("el Canvas de la bóveda ejecuta el listado paginado y devuelve las dos ramas ordenadas", async () => {
-    const path = resolve(import.meta.dir, "../fixtures/workflows/repositorios-sin-actividad.workflow");
+    const path = resolve(import.meta.dir, "../../fixtures/workflows/repositorios-sin-actividad.workflow");
     const graph = readWorkflowGraph(JSON.parse(readFileSync(path, "utf8")) as unknown, Bun.YAML.parse);
     const state = recorded();
     const cutoff = "2026-10-31T12:00:00Z";
@@ -474,7 +474,7 @@ describe("llamadas entre Canvas", () => {
   });
 
   test("el Canvas de ejemplo llama con 60 días y deja los archivados", async () => {
-    const root = resolve(import.meta.dir, "../fixtures/workflows");
+    const root = resolve(import.meta.dir, "../../fixtures/workflows");
     const load = (path: string) =>
       readWorkflowGraph(JSON.parse(readFileSync(resolve(root, path), "utf8")) as unknown, Bun.YAML.parse);
     const example = load("repositorios-archivados.workflow");

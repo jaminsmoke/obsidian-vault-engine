@@ -1,8 +1,8 @@
-import { isRecord } from "../../../core/data/guards";
-import { getByPath } from "../../../core/data";
-import { t } from "../../../core/i18n";
-import { inputName } from "../kismet/nodes/inputs";
-import type { IfNode, PrintNode } from "../kismet/nodes/types";
+import { isRecord } from "../../../../core/data/guards";
+import { getByPath } from "../../../../core/data";
+import { t } from "../../../../core/i18n";
+import { inputName } from "../../kismet/nodes/inputs";
+import type { IfNode, PrintNode } from "../../kismet/nodes/types";
 import type { WorkflowInputs, WorkflowVars } from "./inputs";
 
 function substitute(value: unknown, inputs: WorkflowInputs, vars: WorkflowVars): unknown {

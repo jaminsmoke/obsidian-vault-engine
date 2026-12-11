@@ -1,5 +1,5 @@
-import { localMinute } from "../kismet/nodes/schedule";
-import type { WorkflowEntry } from "../registry/entries";
+import { localMinute } from "../../kismet/nodes/schedule";
+import type { WorkflowEntry } from "../../registry/entries";
 
 type Timers = {
   set: (callback: () => void, ms: number) => number;

@@ -4,8 +4,8 @@ import { errorMessage } from "../../../../core/runtime/errors";
 import { ensureLeafHeader, refreshLeafHeader } from "../../../../core/runtime/leaf-header";
 import type { WorkflowHost } from "../../host";
 import { isWorkflowExtension, workflowFileExtensions } from "../document/format";
-import type { WorkflowSnapshot } from "../../engine/controller";
-import type { WorkflowInputs } from "../../engine/inputs";
+import type { WorkflowSnapshot } from "../../engine/snapshots";
+import type { WorkflowInputs } from "../../engine/run/inputs";
 import { mountWorkflowSurface, type WorkflowSurface } from "./surface";
 
 /** Id estable de vista Obsidian (legado `composio-*`; no renombrar). */

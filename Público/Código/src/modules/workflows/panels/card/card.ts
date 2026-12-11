@@ -14,9 +14,9 @@ import { WorkflowOutput } from "./output";
 import { WorkflowBaseEmbed } from "./base-embed";
 import { snapshotForCard } from "./snapshot";
 import { workpageOpeningFor } from "../../../workpages/open-context";
-import { allowsPageOpen } from "../../engine/trigger-policy";
-import { WorkflowParamsModal } from "../../engine/params-modal";
-import type { WorkflowInputs } from "../../engine/inputs";
+import { allowsPageOpen } from "../../engine/triggers/trigger-policy";
+import { WorkflowParamsModal } from "../../engine/run/params-modal";
+import type { WorkflowInputs } from "../../engine/run/inputs";
 
 export class WorkflowCard extends MarkdownRenderChild {
   private config?: WorkflowNode | Panel;

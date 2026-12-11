@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import type { WorkflowEntry } from "../registry/entries";
+import type { WorkflowEntry } from "../../registry/entries";
 import { Debouncer, TimedTriggers } from "./triggers";
 
 function fakeTimers() {

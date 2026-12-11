@@ -5,10 +5,10 @@ import type { WorkflowHost } from "../../host";
 import { ConfirmMessageModal } from "../../../../ui/modals";
 import type { WorkflowDocument } from "../document/format";
 import type { WorkflowEdge } from "../document/graph";
-import type { WorkflowSnapshot } from "../../engine/controller";
-import type { WorkflowInputs } from "../../engine/inputs";
+import type { WorkflowSnapshot } from "../../engine/snapshots";
+import type { WorkflowInputs } from "../../engine/run/inputs";
 import { pickWorkflowNode } from "../palette/node-picker";
-import { WorkflowParamsModal } from "../../engine/params-modal";
+import { WorkflowParamsModal } from "../../engine/run/params-modal";
 import { controls } from "./scene/controls";
 import { addNode, bindNumber, setWorkflowId as workflowIdDocument, connectFlow, deleteNode, disconnectFlow, editNode, inspect, move, patchNode,
   read, serialize, unbindNumber, type Draft, type Point } from "./scene/document";

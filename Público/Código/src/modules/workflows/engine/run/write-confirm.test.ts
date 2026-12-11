@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import type { WorkflowGraph } from "../kismet/document/graph";
-import type { WorkflowNode } from "../kismet/nodes/types";
+import type { WorkflowGraph } from "../../kismet/document/graph";
+import type { WorkflowNode } from "../../kismet/nodes/types";
 import { graphNeedsWriteConfirm } from "./write-confirm";
 
 function graphWithTools(...slugs: string[]): WorkflowGraph {

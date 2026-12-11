@@ -12,7 +12,9 @@ Puerta pública: `index.ts`. Su parte pura (sin Obsidian, usable en tests de otr
 | `kismet/editor/scene/` | Escena (nodos, pines, cables), documento editable, historial, controles y eventos. |
 | `kismet/palette/` | Selector de nodos por familia y tipo. |
 | `kismet/details/` | Panel lateral Details: kit `ui/`, vista de nodo y propiedades por familia (`properties/`). |
-| `engine/` | Motor: ejecución, disparo de eventos, trazas, entradas y su formulario. |
+| `engine/` | Motor. `controller.ts` orquesta (registro, dedup de ejecuciones, snapshots y disparos); `snapshots.ts` guarda el estado observable de cada ejecución. |
+| `engine/run/` | Ejecución del grafo (`run.ts`, `execution.ts`), valores, entradas y su formulario, `run-key.ts`, llamadas anidadas, acceso lógico, trazas, publicación en Base y confirmación de escritura. |
+| `engine/triggers/` | Disparos automáticos: `dispatcher.ts` (`file-open`, `file-modify`, `interval`, `schedule`, `page-open`), filtro `note-match.ts`, guardas, política, debounce/reloj y registro en el plugin. |
 | `registry/` | Índice de workflows y eventos del vault. |
 | `storage/` | Publicación de salidas en `.base`. |
 | `panels/` | Tarjeta de panel `type: view`, configuración, salida, evento custom y estilos. |
@@ -25,5 +27,5 @@ Puerta pública: `index.ts`. Su parte pura (sin Obsidian, usable en tests de otr
 ## Reglas
 
 - `kismet/` no depende de `panels/` salvo para pintar resultados (`panels/card/output`); `panels/` sí usa `kismet/`.
-- Sin ciclos entre subcarpetas (`kismet/document`, `kismet/nodes`, `engine`, …).
+- Sin ciclos entre subcarpetas (`kismet/document`, `kismet/nodes`, `engine`, …). En `engine/`, `triggers/` no importa `controller.ts` y `run/` no importa `triggers/` salvo la política (`trigger-policy.ts`).
 - Los `.canvas` antiguos se siguen leyendo y ejecutando, pero ya no hay adaptador del Canvas nativo (P240).

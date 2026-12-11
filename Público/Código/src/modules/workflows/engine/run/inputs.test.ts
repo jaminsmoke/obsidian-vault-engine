@@ -1,12 +1,13 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { setLocaleOverride, withLocale } from "../../../core/i18n";
-import { openWorkflowFence } from "../shared/fence";
-import { readWorkflowGraph } from "../kismet/document/graph";
-import { resolveInputs, runKey, usesOnlyDefaults } from "./inputs";
+import { setLocaleOverride, withLocale } from "../../../../core/i18n";
+import { openWorkflowFence } from "../../shared/fence";
+import { readWorkflowGraph } from "../../kismet/document/graph";
+import { resolveInputs, usesOnlyDefaults } from "./inputs";
+import { runKey } from "./run-key";
 import { runWorkflow, type WorkflowNodeState } from "./run";
-import { parseWorkflowNode } from "../kismet/nodes/parse";
+import { parseWorkflowNode } from "../../kismet/nodes/parse";
 
 type Edge = { fromNode: string; toNode: string; label?: string };
 
@@ -162,7 +163,7 @@ describe("parámetros de workflow", () => {
   });
 
   test("el Canvas de repositorios acepta un umbral distinto al predeterminado", async () => {
-    const path = resolve(import.meta.dir, "../fixtures/workflows/repositorios-sin-actividad.workflow");
+    const path = resolve(import.meta.dir, "../../fixtures/workflows/repositorios-sin-actividad.workflow");
     const graph = readWorkflowGraph(JSON.parse(readFileSync(path, "utf8")) as unknown, Bun.YAML.parse);
     const outputs = await runWorkflow(graph, "inicio", {
       now: () => Date.parse("2026-11-30T12:00:00Z"),

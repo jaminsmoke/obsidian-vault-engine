@@ -1,4 +1,4 @@
-import type { WorkpageOpening } from "../../workpages/open-context";
+import type { WorkpageOpening } from "../../../workpages/open-context";
 
 /** Evita repetir un disparo durante la misma apertura, aunque el DOM se reconstruya. */
 export class PageOpenGuard {

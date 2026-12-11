@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
-import { openWorkflowFence } from "../shared/fence";
-import { readWorkflowGraph } from "../kismet/document/graph";
+import { openWorkflowFence } from "../../shared/fence";
+import { readWorkflowGraph } from "../../kismet/document/graph";
 import { runWorkflow, type WorkflowNodeState } from "./run";
 
 type Edge = { fromNode: string; toNode: string; label?: string };

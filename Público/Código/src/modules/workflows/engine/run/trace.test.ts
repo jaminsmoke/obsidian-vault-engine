@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { openWorkflowFence } from "../shared/fence";
-import { readWorkflowGraph } from "../kismet/document/graph";
+import { openWorkflowFence } from "../../shared/fence";
+import { readWorkflowGraph } from "../../kismet/document/graph";
 import { runWorkflow, type WorkflowNodeState, type WorkflowResult } from "./run";
 import {
   maxNestedNodes, NestedCallError, preview, trimNestedNodes, type NestedTrace,

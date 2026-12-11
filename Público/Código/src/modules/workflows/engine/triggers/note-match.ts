@@ -1,13 +1,13 @@
-import { isPathInside } from "../../../core/data/paths/inside";
-import { forwardSlashes } from "../../../core/data/paths/posix";
+import { isPathInside } from "../../../../core/data/paths/inside";
+import { forwardSlashes } from "../../../../core/data/paths/posix";
 
 /**
- * ¿La nota abierta encaja con el filtro `match` de un evento file-open?
+ * ¿La nota encaja con el filtro `match` de un evento `file-open` o `file-modify`?
  * - Prefijo de carpeta: `Privado` o `Privado/`
  * - Glob de carpeta: `Privado/**`
  * - Etiqueta: `tag:#nombre` (frontmatter `tags`)
  */
-export function noteMatchesFileOpen(
+export function noteMatchesFilter(
   notePath: string,
   match: string,
   noteTags: readonly string[] = [],

@@ -7,8 +7,8 @@ const hidden = "••••";
 
 export type Preview = { value: unknown; truncated: boolean };
 
-export type { NestedNode, NestedTrace, TraceOutput, WorkflowTrace } from "../run-types";
-import type { NestedTrace } from "../run-types";
+export type { NestedNode, NestedTrace, TraceOutput, WorkflowTrace } from "../../run-types";
+import type { NestedTrace } from "../../run-types";
 
 /** Nodos que muestra el panel Details por cada flujo llamado. */
 export const maxNestedNodes = 40;

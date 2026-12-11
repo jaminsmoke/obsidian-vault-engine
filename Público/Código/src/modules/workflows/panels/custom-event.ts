@@ -3,7 +3,7 @@ import { t } from "../../../core/i18n";
 import { errorMessage } from "../../../core/runtime/errors";
 import type { WorkflowHost } from "../host";
 import type { WorkflowEntry } from "../registry/entries";
-import { WorkflowParamsModal } from "../engine/params-modal";
+import { WorkflowParamsModal } from "../engine/run/params-modal";
 import { WorkflowPicker } from "../shared/picker";
 
 async function launch(

@@ -5,7 +5,7 @@ import type { WorkflowHost } from "../../host";
 import { isWorkflowSourceExtension } from "../document/format";
 import { read, type Card, type Draft } from "../editor/scene/document";
 import type { WorkflowDetailsSession } from "../editor/surface";
-import type { WorkflowSnapshot } from "../../engine/controller";
+import type { WorkflowSnapshot } from "../../engine/snapshots";
 import { describeNodeState } from "../nodes/state";
 import { isRecord } from "../../../../core/data/guards";
 import { renderNodeView, type NodeView } from "./node-view";

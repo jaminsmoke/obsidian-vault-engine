@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { withLocale } from "../../../core/i18n";
+import { withLocale } from "../../../../core/i18n";
 import { enterCall, maxCallDepth } from "./calls";
 
 const frame = (key: string, name = key) => ({ key, name });

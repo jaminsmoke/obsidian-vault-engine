@@ -1,5 +1,5 @@
 import { TFile } from "obsidian";
-import type { WorkflowHost } from "../host";
+import type { WorkflowHost } from "../../host";
 import { TRIGGER_TICK_MS } from "./triggers";
 
 /**

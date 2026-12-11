@@ -1,10 +1,10 @@
-import { t } from "../../../core/i18n";
+import { t } from "../../../../core/i18n";
 import {
   canLogicalActOn,
   effectivePublicAccessForPath,
   logicalZoneOf,
   type ProjectVaultSnapshot,
-} from "../../vault-system";
+} from "../../../vault-system";
 
 /**
  * Impide que un workflow en Lógica privada llame a uno público

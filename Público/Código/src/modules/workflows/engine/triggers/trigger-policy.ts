@@ -1,8 +1,8 @@
-import { isTrustedNotePath, type SafeModeSettings } from "../../../core/security/policy/safe-mode";
-import { t } from "../../../core/i18n";
-import { isAutomaticEventKind } from "../kismet/nodes/event-presentation";
-import type { EventKind } from "../kismet/nodes/types";
-import type { WorkpageOpening } from "../../workpages/open-context";
+import { isTrustedNotePath, type SafeModeSettings } from "../../../../core/security/policy/safe-mode";
+import { t } from "../../../../core/i18n";
+import { isAutomaticEventKind } from "../../kismet/nodes/event-presentation";
+import type { EventKind } from "../../kismet/nodes/types";
+import type { WorkpageOpening } from "../../../workpages/open-context";
 
 export function allowsPageOpen(
   opening: WorkpageOpening | undefined, target: string, settings: SafeModeSettings,
