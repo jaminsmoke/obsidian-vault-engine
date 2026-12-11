@@ -1,7 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import {
+  decideLintRun,
   evaluateLintClean,
   evaluateLinkCheck,
+  resolveLintCommand,
   type LintExec,
   type RuleEvalAdapter,
 } from "./user-rule-evaluation";
@@ -124,5 +126,28 @@ describe("evaluateLintClean", () => {
     const result = await evaluateLintClean(adapter, exec, "/vault", "Código", "lint; rm -rf /", 0);
     expect(result.status).toBe("unknown");
     expect(ran).toBe(false);
+  });
+});
+
+describe("política de ejecución (P216)", () => {
+  test("decideLintRun: seguro bloquea lo no confiable; sin seguro confirma salvo recordada", () => {
+    expect(decideLintRun({ modoSeguro: true, trusted: true, remembered: false })).toBe("run");
+    expect(decideLintRun({ modoSeguro: true, trusted: false, remembered: true })).toBe("blocked-safe-mode");
+    expect(decideLintRun({ modoSeguro: false, trusted: false, remembered: true })).toBe("run");
+    expect(decideLintRun({ modoSeguro: false, trusted: false, remembered: false })).toBe("confirm");
+  });
+
+  test("resolveLintCommand separa argv del texto del script (hostil no se interpola)", async () => {
+    const adapter = fakeAdapter({
+      "Código/package.json": JSON.stringify({
+        scripts: { lint: "eslint .; rm -rf /" },
+      }),
+      "Código/package-lock.json": "",
+    });
+    const resolved = await resolveLintCommand(adapter, "/vault", "Código", "lint");
+    expect(resolved?.argv).toEqual(["npm", "run", "lint"]);
+    expect(resolved?.command).toBe("npm run lint");
+    expect(resolved?.scriptText).toBe("eslint .; rm -rf /");
+    expect(resolved?.cwd).toBe("/vault/Código");
   });
 });

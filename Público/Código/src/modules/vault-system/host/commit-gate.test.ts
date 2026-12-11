@@ -39,7 +39,8 @@ function fakeAdapter(initial: Record<string, string> = {}): {
 }
 
 function fakeGit(state: { hooksPath: string | null; inside: boolean }): LintExec {
-  return async (command) => {
+  return async (argv) => {
+    const command = argv.join(" ");
     if (command.includes("rev-parse")) {
       return state.inside
         ? { code: 0, output: "true\n" }

@@ -59,7 +59,7 @@ import {
 } from "./panel-sidebar";
 import { renderPanelHeader } from "./panel-header";
 import { renderPanelFixedRules } from "./panel-fixed-rules";
-import { renderPanelDetails } from "./panel-details";
+import { renderPanelDetailsForNode } from "./panel-details";
 import {
   refreshPanelRuleStatuses,
   renderPanelUserRules,
@@ -352,24 +352,17 @@ class VaultControlPanelModal extends Modal {
       );
   }
 
-  /** Detalles del ámbito (P209/P211/P213): en Zona, solo lectura (nombre fijo, ruta, conteos). */
+  /** Detalles del ámbito (P209/P211/P213): delega por ámbito en panel-details. */
   private renderDetails(contentEl: HTMLElement, snapshot: ProjectVaultSnapshot): void {
-    if (this.target.kind === "zone") {
-      const counts = zoneSubvaultCounts(snapshot, this.target.zone);
-      const row = (label: string, value: string): void => {
-        const line = contentEl.createDiv({ cls: "ve-vault-detail-row" });
-        line.createSpan({ cls: "ve-vault-detail-label", text: label });
-        line.createSpan({ cls: "ve-vault-detail-value ve-vault-mono", text: value });
-      };
-      row(t("vs.panel.zone"), this.zoneDisplay(this.target.zone));
-      row(t("vs.panel.path"), this.target.path);
-      row(t("vs.panel.subvaults"), `${counts.visible}/${counts.total}`);
-      return;
-    }
-    renderPanelDetails(contentEl, {
+    const counts =
+      this.target.kind === "zone" ? zoneSubvaultCounts(snapshot, this.target.zone) : undefined;
+    renderPanelDetailsForNode(contentEl, {
       title: this.draftTitle,
       targetKind: this.target.kind,
       ...(this.target.kind === "project" ? { projectId: snapshot.protocol.id } : {}),
+      ...(this.target.kind === "zone" && counts
+        ? { zoneLabel: this.zoneDisplay(this.target.zone), visible: counts.visible, total: counts.total }
+        : {}),
       path: this.target.kind === "project" ? snapshot.root || "/" : this.target.path,
       onTitleChange: (value) => {
         this.draftTitle = value;
@@ -405,6 +398,20 @@ class VaultControlPanelModal extends Modal {
           this.target,
           this.draftCustomRules,
           ruleId,
+          this.app,
+          {
+            modoSeguro: this.plugin.settings.modoSeguro,
+            carpetasConfiables: this.plugin.settings.carpetasConfiables,
+          },
+          async (folder) => {
+            if (!this.plugin.settings.carpetasConfiables.includes(folder)) {
+              this.plugin.settings.carpetasConfiables = [
+                ...this.plugin.settings.carpetasConfiables,
+                folder,
+              ];
+              await this.plugin.saveSettings();
+            }
+          },
         );
       },
     });

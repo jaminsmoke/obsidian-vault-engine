@@ -135,7 +135,9 @@ Ajustes → Vault Engine Tools se organiza por páginas:
   ve en Salud y en cada fila: Cumple, No cumple con los peores casos, o Apagada.
   El lint de código (`lintClean`) es la excepción: no se auto-ejecuta —delega
   en el script `lint` del `package.json` de la subbóveda (nunca un comando del
-  protocolo) y se lanza solo al pulsar «Ejecutar lint» en su fila—; `linkCheck`
+  protocolo) y se lanza solo tras confirmar el comando exacto al pulsar
+  «Ejecutar lint» en su fila (con modo seguro activo y carpeta no confiable no
+  se ejecuta)—; `linkCheck`
   comprueba automáticamente enlaces y referencias de workflows del ámbito.
   Opcionalmente, en **Avanzado** puedes instalar la **puerta de commit**: un
   hook opt-in (con confirmación y desinstalación que restaura el estado

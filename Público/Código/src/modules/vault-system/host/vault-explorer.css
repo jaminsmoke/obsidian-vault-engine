@@ -1332,6 +1332,16 @@
   display: none;
 }
 
+.ve-vault-lint-remember {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.7rem 0;
+  color: var(--text-normal);
+  font-size: var(--font-ui-small);
+  cursor: pointer;
+}
+
 .ve-vault-footer {
   position: sticky;
   bottom: 0;

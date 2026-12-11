@@ -269,10 +269,35 @@ export async function evaluateLinkCheck(
 }
 
 export type LintExec = (
-  command: string,
+  argv: string[],
   cwd: string,
   timeoutMs: number,
 ) => Promise<{ code: number; output: string }>;
+
+export type ResolvedLintCommand = {
+  argv: string[];
+  command: string;
+  cwd: string;
+  runner: string;
+  scriptName: string;
+  scriptText: string;
+  scopePath: string;
+};
+
+export type LintRunDecision = "run" | "confirm" | "blocked-safe-mode";
+
+/**
+ * Política de ejecución (P216): en modo seguro solo carpetas confiables
+ * corren directo; sin modo seguro se confirma salvo carpeta recordada.
+ */
+export function decideLintRun(args: {
+  modoSeguro: boolean;
+  trusted: boolean;
+  remembered: boolean;
+}): LintRunDecision {
+  if (args.modoSeguro) return args.trusted ? "run" : "blocked-safe-mode";
+  return args.remembered ? "run" : "confirm";
+}
 
 const SCRIPT_NAME_PATTERN = /^[a-zA-Z0-9][a-zA-Z0-9:_-]*$/;
 
@@ -285,26 +310,17 @@ function parseLintCounts(output: string): { errors: number; warnings: number } {
 }
 
 /**
- * Lint del proyecto (P208): ejecuta el script por nombre del `package.json`
- * del ámbito con el runner que diga el lockfile. Solo a demanda explícita.
+ * Resuelve el comando de lint sin ejecutarlo (P216): runner por lockfile y
+ * script por nombre validado; el texto del script solo se muestra, no se
+ * interpola. Devuelve null si no hay `package.json` o ese script.
  */
-export async function evaluateLintClean(
+export async function resolveLintCommand(
   adapter: RuleEvalAdapter,
-  exec: LintExec,
   basePath: string,
   scopePath: string,
   scriptName: string,
-  maxWarnings: number,
-): Promise<RuleEvaluation> {
-  const unknown: RuleEvaluation = {
-    status: "unknown",
-    scanned: 0,
-    violationCount: 0,
-    offenders: [],
-    partial: false,
-    ran: false,
-  };
-  if (!SCRIPT_NAME_PATTERN.test(scriptName)) return unknown;
+): Promise<ResolvedLintCommand | null> {
+  if (!SCRIPT_NAME_PATTERN.test(scriptName)) return null;
 
   const pkgPath = scopePath ? `${scopePath}/package.json` : "package.json";
   let scriptText: unknown;
@@ -312,28 +328,61 @@ export async function evaluateLintClean(
     const parsed = JSON.parse(await adapter.read(pkgPath)) as { scripts?: Record<string, unknown> };
     scriptText = parsed.scripts?.[scriptName];
   } catch {
-    return unknown;
+    return null;
   }
-  if (typeof scriptText !== "string" || !scriptText.trim()) return unknown;
+  if (typeof scriptText !== "string" || !scriptText.trim()) return null;
 
+  let argvPrefix = ["bun", "run"];
   let runner = "bun run";
   try {
     const listed = await adapter.list(scopePath);
     const names = new Set([...listed.files, ...listed.folders].map((p) => p.split("/").pop()));
-    if (names.has("pnpm-lock.yaml")) runner = "pnpm run";
-    else if (names.has("yarn.lock")) runner = "yarn";
-    else if (names.has("package-lock.json")) runner = "npm run";
+    if (names.has("pnpm-lock.yaml")) {
+      argvPrefix = ["pnpm", "run"];
+      runner = "pnpm run";
+    } else if (names.has("yarn.lock")) {
+      argvPrefix = ["yarn"];
+      runner = "yarn";
+    } else if (names.has("package-lock.json")) {
+      argvPrefix = ["npm", "run"];
+      runner = "npm run";
+    }
   } catch {
-    return unknown;
+    return null;
   }
 
-  const command = `${runner} ${scriptName}`;
+  const argv = [...argvPrefix, scriptName];
   const cwd = [basePath.replace(/\\/g, "/").replace(/\/$/, ""), scopePath]
     .filter(Boolean)
     .join("/");
-  const result = await exec(command, cwd, 120_000);
+  return {
+    argv,
+    command: argv.join(" "),
+    cwd,
+    runner,
+    scriptName,
+    scriptText: scriptText.trim(),
+    scopePath,
+  };
+}
+
+/** Ejecuta un comando de lint ya resuelto y clasifica el resultado. */
+export async function executeResolvedLint(
+  exec: LintExec,
+  resolved: ResolvedLintCommand,
+  maxWarnings: number,
+): Promise<RuleEvaluation> {
+  const result = await exec(resolved.argv, resolved.cwd, 120_000);
   if (result.code === -1 && !result.output.trim()) {
-    return { ...unknown, status: "error", ran: false, command };
+    return {
+      status: "error",
+      scanned: 0,
+      violationCount: 0,
+      offenders: [],
+      partial: false,
+      ran: false,
+      command: resolved.command,
+    };
   }
   const { errors, warnings } = parseLintCounts(result.output);
   const failing = result.code !== 0 || errors > 0 || warnings > maxWarnings;
@@ -346,21 +395,48 @@ export async function evaluateLintClean(
     errors,
     warnings,
     ran: true,
-    command,
+    command: resolved.command,
   };
 }
 
+/**
+ * Lint del proyecto (P208/P216): resuelve y ejecuta el script por nombre del
+ * `package.json` del ámbito. Solo invocar tras la política de confirmación.
+ */
+export async function evaluateLintClean(
+  adapter: RuleEvalAdapter,
+  exec: LintExec,
+  basePath: string,
+  scopePath: string,
+  scriptName: string,
+  maxWarnings: number,
+): Promise<RuleEvaluation> {
+  const resolved = await resolveLintCommand(adapter, basePath, scopePath, scriptName);
+  if (!resolved) {
+    return {
+      status: "unknown",
+      scanned: 0,
+      violationCount: 0,
+      offenders: [],
+      partial: false,
+      ran: false,
+    };
+  }
+  return executeResolvedLint(exec, resolved, maxWarnings);
+}
+
 type NodeChildProcess = {
-  exec: (
-    command: string,
+  execFile: (
+    file: string,
+    args: string[],
     options: { cwd: string; timeout: number; maxBuffer: number },
     callback: (error: (Error & { code?: unknown }) | null, stdout: string, stderr: string) => void,
   ) => void;
 };
 
-/** Exec por defecto vía `child_process` de escritorio; sin él, código -1. */
+/** Exec por defecto sin shell (`execFile` con argv); sin él, código -1. */
 export function defaultLintExec(
-  command: string,
+  argv: string[],
   cwd: string,
   timeoutMs: number,
 ): Promise<{ code: number; output: string }> {
@@ -368,9 +444,9 @@ export function defaultLintExec(
     require?: (id: string) => unknown;
   }).require;
   const cp = requireFn?.("node:child_process") as NodeChildProcess | undefined;
-  if (!cp?.exec) return Promise.resolve({ code: -1, output: "" });
+  if (!cp?.execFile || argv.length === 0) return Promise.resolve({ code: -1, output: "" });
   return new Promise((resolve) => {
-    cp.exec(command, { cwd, timeout: timeoutMs, maxBuffer: 10 * 1024 * 1024 }, (error, stdout, stderr) => {
+    cp.execFile(argv[0], argv.slice(1), { cwd, timeout: timeoutMs, maxBuffer: 10 * 1024 * 1024 }, (error, stdout, stderr) => {
       const code = error
         ? typeof error.code === "number"
           ? error.code
