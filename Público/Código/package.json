@@ -9,6 +9,7 @@
     "dev": "node esbuild.config.mjs",
     "bump": "node scripts/bump-version.mjs",
     "lint": "eslint .",
+    "knip": "knip --include files,dependencies,devDependencies,unlisted",
     "test": "bun test",
     "setup:hooks": "git config core.hooksPath .githooks"
   },
@@ -26,7 +27,9 @@
     "eslint": "^10.16.0",
     "eslint-plugin-obsidianmd": "^0.6.0",
     "happy-dom": "^21.0.4",
+    "knip": "^6.55.0",
     "obsidian": "^1.8.7",
+    "tslib": "^2.9.1",
     "typescript": "^5.7.0"
   }
 }

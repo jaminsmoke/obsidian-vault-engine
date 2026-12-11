@@ -1,8 +1,7 @@
 import { PROJECT_VAULT_IGNORE_FILTERS } from "../hygiene/hygiene";
 
-/** Entradas técnicas que no cuentan como contenido del proyecto. */
+/** Entradas técnicas que no cuentan como contenido (la carpeta de config se excluye vía `configDir`). */
 const ROOT_NOISE = new Set([
-  ".obsidian",
   ".git",
   ".gitignore",
   ".gitattributes",

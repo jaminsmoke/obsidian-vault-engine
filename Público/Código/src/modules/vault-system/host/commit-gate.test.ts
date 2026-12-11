@@ -7,6 +7,7 @@ import {
   COMMIT_GATE_HOOK_PATH,
   COMMIT_GATE_SCRIPT,
   COMMIT_GATE_SCRIPT_PATH,
+  commitGateScript,
   installCommitGate,
   uninstallCommitGate,
   type CommitGateAdapter,
@@ -62,6 +63,14 @@ function fakeGit(state: { hooksPath: string | null; inside: boolean }): LintExec
     return { code: 0, output: "" };
   };
 }
+
+describe("commitGateScript (P219)", () => {
+  test("inyecta el configDir real sin literal fijo", () => {
+    expect(commitGateScript(".config-personal")).toContain('var CONFIG_DIR = ".config-personal"');
+    expect(commitGateScript(".config-personal")).not.toContain("__VAULT_ENGINE_CONFIG_DIR__");
+    expect(commitGateScript()).toContain('var CONFIG_DIR = ""');
+  });
+});
 
 describe("installCommitGate / uninstallCommitGate", () => {
   test("instala script+hook, fija hooksPath y desinstalar restaura", async () => {

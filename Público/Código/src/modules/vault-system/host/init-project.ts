@@ -206,7 +206,7 @@ class InitProjectVaultModal extends Modal {
           throw new Error(t("vs.init.customZones"));
         }
       }
-      // P191: la higiene edita `.obsidian/app.json`; se pide permiso antes.
+      // P191: la higiene edita `configDir/app.json`; se pide permiso antes.
       const hygieneAllowedNow = await ensureHygieneConsent(this.plugin);
       const report = await scaffoldEmptyProjectVault(this.app, { id, title });
       let hygieneChanges: HygieneChanges | null = null;

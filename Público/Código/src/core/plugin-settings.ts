@@ -1,4 +1,4 @@
-/** Decisión sobre la higiene del explorador en `.obsidian/app.json` (P191). */
+/** Decisión sobre la higiene del explorador en `configDir/app.json` (P191). */
 export type ProjectVaultHygieneConsent = "ask" | "granted" | "denied";
 
 /** Alcance efectivo inferido de la clave de proyecto al validarla (P215). */
@@ -70,7 +70,7 @@ export interface VaultEngineSettings {
    * vacía (P136). El comando manual sigue disponible.
    */
   projectVaultInitSkipped: boolean;
-  /** Permiso para que la higiene del Project Vault edite `.obsidian/app.json`. */
+  /** Permiso para que la higiene del Project Vault edite `configDir/app.json`. */
   projectVaultHygieneConsent: ProjectVaultHygieneConsent;
   /** Diario de movimientos de documentos pendientes de deshacer. */
   documentMoveJournal?: {

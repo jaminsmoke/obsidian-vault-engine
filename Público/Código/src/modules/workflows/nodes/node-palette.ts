@@ -70,10 +70,4 @@ export function canvasColorForFamily(family: PaletteFamily): FamilySwatch["canva
   return familyPalette[family].canvas;
 }
 
-export function accentForType(type: PaletteKind): number {
-  return typePalette[type].accent;
-}
 
-export function accentHex(accent: number): string {
-  return `#${accent.toString(16).padStart(6, "0")}`;
-}

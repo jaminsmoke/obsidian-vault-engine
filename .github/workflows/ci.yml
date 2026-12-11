@@ -38,6 +38,9 @@ jobs:
       - name: Lint
         run: bunx eslint .
 
+      - name: Código muerto (knip)
+        run: bun run knip
+
       - name: Comprobar artefactos
         working-directory: .
         run: |

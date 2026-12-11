@@ -1,4 +1,5 @@
-import type { App } from "obsidian";
+import type { App, DataAdapter } from "obsidian";
+import type { RuleEvalAdapter } from "../evaluation/types";
 import { discoverProjectVault } from "../discover";
 import {
   ALL_VAULT_TYPES,
@@ -53,4 +54,26 @@ export async function discoverProjectVaultFromAppAsync(
   });
 
   return snapshot;
+}
+
+/**
+ * Adapter mínimo para evaluar reglas (P219): delega en el `DataAdapter` del
+ * vault y expone el `configDir` real, sin asumir su nombre.
+ */
+export function ruleEvalAdapterForApp(
+  app: App,
+): RuleEvalAdapter & { getBasePath?: () => string } {
+  const adapter = app.vault.adapter as DataAdapter & { getBasePath?: () => string };
+  return {
+    list: (path) => adapter.list(path),
+    read: (path) => adapter.read(path),
+    stat: async (path) => {
+      const stat = await adapter.stat(path);
+      return stat && stat.type === "file" ? { size: stat.size } : null;
+    },
+    ...(typeof adapter.getBasePath === "function"
+      ? { getBasePath: () => (adapter.getBasePath as () => string)() }
+      : {}),
+    getConfigDir: () => app.vault.configDir,
+  };
 }

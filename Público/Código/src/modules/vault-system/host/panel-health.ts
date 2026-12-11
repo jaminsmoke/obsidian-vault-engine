@@ -21,6 +21,7 @@ import {
   userRuleParamsSummary,
 } from "../protocol/user-rules";
 import { evaluateUserRuleCached } from "./user-rule-evaluation";
+import { ruleEvalAdapterForApp } from "./obsidian";
 import { panelChip } from "./panel-chips";
 
 export type HealthItemId = "gitignore" | "hygiene" | "structure" | "icons";
@@ -60,6 +61,7 @@ async function healthItems(
   options: PanelHealthOptions = {},
 ): Promise<HealthItem[]> {
   const adapter = plugin.app.vault.adapter;
+  const ruleAdapter = ruleEvalAdapterForApp(plugin.app);
   const privateFolder = snapshot.protocol.zones.private;
 
   let ignoreOk = false;
@@ -169,7 +171,7 @@ async function healthItems(
     if (!rule.enabled || rule.kind === "lintClean") continue;
     const label = `${rule.name ?? userRuleKindLabel(rule.kind)} · ${userRuleParamsSummary(rule.kind, rule.params)}`;
     try {
-      const result = await evaluateUserRuleCached(adapter, rule, options.ruleScopePath ?? "");
+      const result = await evaluateUserRuleCached(ruleAdapter, rule, options.ruleScopePath ?? "");
       const worst = result.offenders[0];
       ruleItems.push({
         id: `rule:${rule.id}`,

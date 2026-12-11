@@ -18,7 +18,6 @@ import {
   ROLE_ATTR,
   ROLE_TAG_CLASS,
   TRACK_CLASS,
-  TRAILING_CLASS,
   WARNING_CLASS,
 } from "./explorer-trailing";
 

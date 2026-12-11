@@ -6,7 +6,7 @@ import {
   type RuleEvalAdapter,
 } from "./user-rule-evaluation";
 
-function fakeAdapter(files: Record<string, string>): RuleEvalAdapter {
+function fakeAdapter(files: Record<string, string>, configDir?: string): RuleEvalAdapter {
   const foldersOf = (path: string): string[] => {
     const out = new Set<string>();
     for (const file of Object.keys(files)) {
@@ -34,6 +34,7 @@ function fakeAdapter(files: Record<string, string>): RuleEvalAdapter {
       const content = files[path];
       return content === undefined ? null : { size: content.length };
     },
+    ...(configDir !== undefined ? { getConfigDir: () => configDir } : {}),
   };
 }
 
@@ -87,6 +88,21 @@ describe("evaluateMaxLines", () => {
     expect(result.status).toBe("unknown");
     expect(result.partial).toBe(true);
     expect(result.scanned).toBeLessThanOrEqual(2);
+  });
+
+  test("salta la carpeta de config real vía getConfigDir, sin literal fijo (P219)", async () => {
+    const adapter = fakeAdapter(
+      {
+        "ok.md": lines(2),
+        ".config-personal/grande.md": lines(999),
+        ".obsidian/otra.md": lines(999),
+      },
+      ".config-personal",
+    );
+    const result = await evaluateMaxLines(adapter, "", 10);
+    expect(result.status).toBe("fail");
+    expect(result.scanned).toBe(2);
+    expect(result.offenders.map((o) => o.path)).toEqual([".obsidian/otra.md"]);
   });
 
   test("respeta el subárbol del ámbito", async () => {

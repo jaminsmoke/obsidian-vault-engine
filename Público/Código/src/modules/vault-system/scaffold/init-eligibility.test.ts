@@ -27,6 +27,7 @@ describe("isEligibleForProjectVaultInit (P136)", () => {
       isEligibleForProjectVaultInit({
         hasProjectProtocol: false,
         rootEntryNames: [".obsidian", ".git", ".gitignore"],
+        configDir: ".obsidian",
       }),
     ).toBe(true);
   });
@@ -36,6 +37,7 @@ describe("isEligibleForProjectVaultInit (P136)", () => {
       isEligibleForProjectVaultInit({
         hasProjectProtocol: false,
         rootEntryNames: [".obsidian", "Notes"],
+        configDir: ".obsidian",
       }),
     ).toBe(true);
   });
@@ -43,7 +45,7 @@ describe("isEligibleForProjectVaultInit (P136)", () => {
 
 describe("projectVaultInitState (P161)", () => {
   test("distingue contenido, raíz vacía y protocolo existente", () => {
-    expect(projectVaultInitState({ hasProjectProtocol: false, rootEntryNames: [".obsidian", "node_modules"] })).toBe("empty");
+    expect(projectVaultInitState({ hasProjectProtocol: false, rootEntryNames: [".obsidian", "node_modules"], configDir: ".obsidian" })).toBe("empty");
     expect(projectVaultInitState({ hasProjectProtocol: false, rootEntryNames: ["README.md"] })).toBe("with-content");
     expect(projectVaultInitState({ hasProjectProtocol: true, rootEntryNames: ["README.md"] })).toBe("initialized");
     expect(projectVaultInitState({ hasProjectProtocol: false, rootEntryNames: [".config-personal"], configDir: ".config-personal" })).toBe("empty");
@@ -62,7 +64,7 @@ describe("countOutsideZoneFiles", () => {
       visited.push(path);
       if (!entries[path]) throw new Error(`No se debe leer ${path}`);
       return entries[path];
-    }, ["Privado", "Público"]);
+    }, ["Privado", "Público"], ".obsidian");
     expect(count).toBe(4);
     expect(visited).toEqual(["", "src", "src/docs"]);
   });

@@ -1,4 +1,4 @@
-import { Modal, Notice, Setting, TFile, setIcon } from "obsidian";
+import { Modal, Notice, TFile, setIcon } from "obsidian";
 import { t } from "../../../core/i18n";
 import { ConfirmMessageModal } from "../../../ui/modals";
 import { syncProjectVaultIcons } from "../../../integrations/obsidian/iconic";
@@ -32,18 +32,19 @@ import {
   mergeZonePublicAccess,
 } from "../model/rule-edits";
 import { effectiveUserRules, ownScopeUserRules } from "../model/user-rules";
+import { clearUserRuleEvaluationCache } from "./user-rule-evaluation";
 import {
-  clearUserRuleEvaluationCache,
-  defaultLintExec,
-} from "./user-rule-evaluation";
-import { confirmCommitGate } from "./commit-gate";
+  publicationDisplayForSnapshot,
+  renderPanelAdvanced,
+  zoneDisplayLabel,
+} from "./panel-advanced";
 import type {
   ProjectVaultSnapshot,
   PublicAccess,
   ScopeUserRule,
   VaultZone,
 } from "../model/types";
-import { discoverProjectVaultFromAppAsync } from "./obsidian";
+import { discoverProjectVaultFromAppAsync, ruleEvalAdapterForApp } from "./obsidian";
 import { refreshProjectVaultExplorer } from "./explorer-refresh";
 import { applyProjectVaultHygiene } from "./hygiene";
 import { issuesForTarget } from "../model/issues";
@@ -255,101 +256,17 @@ class VaultControlPanelModal extends Modal {
     return serializeProjectVaultProtocol(snapshot.protocol);
   }
 
-  private zoneDisplay(zone: VaultZone): string {
-    return zone === "private" ? t("vs.panel.zonePrivate") : t("vs.panel.zonePublic");
-  }
-
-  private gitDisplay(snapshot: ProjectVaultSnapshot): string {
-    switch (snapshot.git) {
-      case "none":
-        return t("settings.vaults.gitNone");
-      case "local":
-        return t("settings.vaults.gitLocal");
-      case "remote":
-        return t("settings.vaults.gitRemote");
-      default: {
-        const _exhaustive: never = snapshot.git;
-        return _exhaustive;
-      }
-    }
-  }
-
-  private publicationDisplay(snapshot: ProjectVaultSnapshot): string {
-    switch (snapshot.publication) {
-      case "hidden":
-        return t("settings.vaults.pubHidden");
-      case "local":
-        return t("settings.vaults.pubLocal");
-      case "cloud":
-        return t("settings.vaults.pubCloud");
-      default: {
-        const _exhaustive: never = snapshot.publication;
-        return _exhaustive;
-      }
-    }
-  }
-
   private renderActions(contentEl: HTMLElement, snapshot: ProjectVaultSnapshot): void {
-    const path = this.protocolPath(snapshot);
-    const json = this.protocolJson(snapshot);
-
-    const bar = contentEl.createDiv({ cls: "ve-vault-actionbar" });
-    const action = (icon: string, label: string, run: () => void): void => {
-      const button = bar.createEl("button", { cls: "ve-vault-action" });
-      button.setAttribute("aria-label", label);
-      button.setAttribute("title", label);
-      setIcon(button, icon);
-      button.addEventListener("click", run);
-    };
-    action("folder-open", t("vs.panel.openProtocol"), () =>
-      void this.openProtocol(path),
-    );
-    action("copy", t("vs.panel.copyPath"), () => void this.copy(path));
-    action("braces", t("vs.panel.copyJson"), () => void this.copy(json));
-    action("refresh-cw", t("vs.panel.rediscover"), () =>
-      void this.rediscover(),
-    );
-
-    const preview = contentEl.createEl("details", { cls: "ve-vault-json-preview" });
-    preview.createEl("summary", { text: t("vs.panel.preview") });
-    preview.createEl("pre", { text: json });
-
-    const fsAdapter = this.plugin.app.vault.adapter as unknown as {
-      getBasePath?: () => string;
-    };
-    const basePath =
-      typeof fsAdapter.getBasePath === "function" ? fsAdapter.getBasePath() : "";
-    new Setting(contentEl)
-      .setName(t("vs.panel.commitGateTitle"))
-      .setDesc(t("vs.panel.commitGateDesc"))
-      .addButton((button) =>
-        button
-          .setButtonText(t("vs.panel.commitGateInstall"))
-          .onClick(() => {
-            void confirmCommitGate(
-              this.app,
-              true,
-              this.plugin.app.vault.adapter,
-              defaultLintExec,
-              basePath,
-              () => this.render(),
-            );
-          }),
-      )
-      .addButton((button) =>
-        button
-          .setButtonText(t("vs.panel.commitGateUninstall"))
-          .onClick(() => {
-            void confirmCommitGate(
-              this.app,
-              false,
-              this.plugin.app.vault.adapter,
-              defaultLintExec,
-              basePath,
-              () => this.render(),
-            );
-          }),
-      );
+    renderPanelAdvanced(contentEl, {
+      app: this.plugin.app,
+      adapter: this.plugin.app.vault.adapter,
+      path: this.protocolPath(snapshot),
+      json: this.protocolJson(snapshot),
+      onOpenProtocol: (path) => void this.openProtocol(path),
+      onCopy: (text) => void this.copy(text),
+      onRediscover: () => void this.rediscover(),
+      onGateInstalled: () => this.render(),
+    });
   }
 
   /** Detalles del ámbito (P209/P211/P213): delega por ámbito en panel-details. */
@@ -361,7 +278,7 @@ class VaultControlPanelModal extends Modal {
       targetKind: this.target.kind,
       ...(this.target.kind === "project" ? { projectId: snapshot.protocol.id } : {}),
       ...(this.target.kind === "zone" && counts
-        ? { zoneLabel: this.zoneDisplay(this.target.zone), visible: counts.visible, total: counts.total }
+        ? { zoneLabel: zoneDisplayLabel(this.target.zone), visible: counts.visible, total: counts.total }
         : {}),
       path: this.target.kind === "project" ? snapshot.root || "/" : this.target.path,
       onTitleChange: (value) => {
@@ -393,7 +310,7 @@ class VaultControlPanelModal extends Modal {
       onRunLint: (ruleId) => {
         void runPanelLintRule(
           contentEl,
-          this.plugin.app.vault.adapter,
+          ruleEvalAdapterForApp(this.plugin.app),
           snapshot,
           this.target,
           this.draftCustomRules,
@@ -561,8 +478,8 @@ class VaultControlPanelModal extends Modal {
     const viewport = layout.createDiv({ cls: "ve-vault-viewport" });
     const issues = issuesForTarget(snapshot, this.target);
     renderPanelHeader(viewport, this.target, snapshot, {
-      zoneDisplay: (zone) => this.zoneDisplay(zone),
-      publicationDisplay: (current) => this.publicationDisplay(current),
+      zoneDisplay: (zone) => zoneDisplayLabel(zone),
+      publicationDisplay: (current) => publicationDisplayForSnapshot(current),
       issuesCount: issues.length,
       onJumpToIssues: () => {
         this.activeSection = "issues";
@@ -598,7 +515,7 @@ class VaultControlPanelModal extends Modal {
           openProtocol: (path) => void this.openProtocol(path),
           copy: (text) => void this.copy(text),
           refresh: () => this.rediscover(),
-          zoneDisplay: (zone) => this.zoneDisplay(zone),
+          zoneDisplay: (zone) => zoneDisplayLabel(zone),
         });
         break;
       }
@@ -617,7 +534,7 @@ class VaultControlPanelModal extends Modal {
         this.renderUserRules(viewport, snapshot);
         void refreshPanelRuleStatuses(
           viewport,
-          this.plugin.app.vault.adapter,
+          ruleEvalAdapterForApp(this.plugin.app),
           snapshot,
           this.target,
           this.draftCustomRules,

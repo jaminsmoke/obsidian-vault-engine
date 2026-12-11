@@ -31,7 +31,7 @@ export function registerVaultSystemHost(plugin: VaultEnginePlugin): void {
       new Notice(t("vs.issues.notice", { count: snapshot.issues.length }), 8000);
     }
     void offerPrivateIgnore(plugin);
-    // P191: sin permiso explícito no se toca `.obsidian/app.json`.
+    // P191: sin permiso explícito no se toca `configDir/app.json`.
     if (hygieneAllowed(plugin.settings.projectVaultHygieneConsent)) {
       applyProjectVaultHygiene(plugin.app);
     } else {

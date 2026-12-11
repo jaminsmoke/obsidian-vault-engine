@@ -6,7 +6,7 @@ export function normalizeHygieneConsent(value: unknown): ProjectVaultHygieneCons
   return "ask";
 }
 
-/** Solo se escribe `.obsidian/app.json` con permiso explícito. */
+/** Solo se escribe `configDir/app.json` con permiso explícito. */
 export function hygieneAllowed(value: unknown): boolean {
   return normalizeHygieneConsent(value) === "granted";
 }

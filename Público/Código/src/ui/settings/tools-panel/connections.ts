@@ -3,21 +3,6 @@ import type { ComposioTool, ComposioToolkitStatus } from "../../../integrations/
 import { t } from "../../../core/i18n";
 import type { ToolsPanel } from "./panel";
 import { formatCatalogTime } from "./helpers";
-import {
-  accountLabel,
-  accountsFor,
-  accountSelectionKey,
-  connectedCount,
-  ensureAccounts,
-  isConnected,
-} from "./connections-accounts";
-import {
-  ensureConnectedToolkits,
-  ensureToolkits,
-  refreshToolkits,
-  scheduleRemoteSearch,
-} from "./connections-fetch";
-import { connectToolkit, renderToolkit } from "./connections-toolkit";
 
 export {
   accountLabel,

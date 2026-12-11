@@ -69,7 +69,7 @@ export function initWarningLines(input: {
 }
 
 /**
- * P191: el informe dice qué claves de `.obsidian/app.json` se tocaron, o que no
+ * P191: el informe dice qué claves de `configDir/app.json` se tocaron, o que no
  * se tocó nada por falta de permiso o porque ya estaban los valores.
  */
 export function initHygieneLines(input: {

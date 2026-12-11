@@ -1,4 +1,4 @@
-/** Id de comunidad (carpeta `.obsidian/plugins/<id>/`). */
+/** Id de comunidad (carpeta `<configDir>/plugins/<id>/`). */
 export const PLUGIN_ID = "vault-engine";
 
 /** Id anterior del listing archivado (Composio Tools / Vault Engine). */

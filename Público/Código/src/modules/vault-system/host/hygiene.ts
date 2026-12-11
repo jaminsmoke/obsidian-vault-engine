@@ -20,7 +20,7 @@ type MetadataCacheHygiene = {
   unresolvedLinks: Record<string, Record<string, number>>;
 };
 
-/** Diferencias que la higiene introduciría en `.obsidian/app.json` (P191). */
+/** Diferencias que la higiene introduciría en `configDir/app.json` (P191). */
 export type HygieneChanges = {
   filtersAdded: string[];
   showUnsupportedFiles: boolean;
