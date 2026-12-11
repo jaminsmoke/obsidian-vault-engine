@@ -106,17 +106,28 @@ Ajustes → Vault Engine Tools se organiza por páginas:
   Vault (raíz, git y publicación), las zonas **Privada** y **Pública** con su
   número de subbóvedas, cada subbóveda con tipo y acceso público, y los avisos
   de contención. Cada nodo tiene **Abrir panel**, un dashboard que navega de
-  Project a Zona y SubVault sin cerrarse, resume git, publicación, track y
-  subbóvedas, y permite abrir o copiar el protocolo, verlo en JSON y
-  **Re-descubrir** tras editarlo a mano. Cada nivel muestra la **cascada de
-  reglas** (Project / Zona / SubVault, valor efectivo y su fuente); la zona
-  puede fijar su `publicAccess` por defecto con Heredar, Denegar o Permitir, y
-  el panel avisa antes de dejar el acceso efectivo en Permitir. Ese valor
-  efectivo es el que aplica el motor cuando una Lógica privada intenta llamar a
-  una pública. Los problemas de contención son accionables (abrir o copiar el
-  protocolo y corregir `zone_mismatch` sin mover carpetas) y la sección **Salud**
-  revisa `.gitignore`, higiene de `app.json`, estructura e iconos, con su acción
-  cuando falta algo. También puedes
+  Project a Zona y SubVault sin cerrarse. Su título identifica el nodo y su
+  ámbito, y una cabecera con chips resume track, publicación, visibilidad,
+  candado en privados y número de problemas; los datos secundarios (id, ruta,
+  tipo y zona) quedan debajo. El orden es **Alertas → Salud → Protocolo →
+  Reglas → Contenido**, con cada sección plegable y su estado conservado al
+  guardar o **Re-descubrir**; Salud colapsada enseña su resumen y usa icono y
+  palabra, nunca solo color. El protocolo se presenta como hechos campo/valor
+  con un único candado en la cabecera y una barra de iconos para abrirlo,
+  copiar su ruta o su JSON y re-descubrir. Las alertas se leen como callouts
+  con título humano y el código técnico en pequeño, y mantienen sus acciones
+  (abrir, copiar y corregir `zone_mismatch` sin mover carpetas). El contenido
+  son filas clicables con icono, tipo y zona.
+
+  **Reglas** usa un control segmentado (Heredar o Sin definir · Denegar ·
+  Permitir) con aviso inline antes de dejar el acceso efectivo en Permitir y
+  confirmación al guardar. La **cascada en vivo** muestra, por campo, los tres
+  niveles con el abierto destacado, el valor efectivo del borrador y su fuente;
+  ese efectivo coincide con lo que se guardará y es el que aplica el motor
+  cuando una Lógica privada intenta llamar a una pública. Un pie fijo refleja
+  los cambios («● 2 cambios», con la lista al pasar el ratón), deshabilita
+  Guardar sin cambios y pide confirmación antes de descartar el borrador al
+  navegar o cerrar. También puedes
   organizar documentos o inicializar el proyecto. Si la bóveda aún no es un Project
   Vault, la página ofrece crearlo. La fila **Ajustes de Obsidian** decide si
   la higiene puede editar `.obsidian/app.json` (preguntar, permitido o no

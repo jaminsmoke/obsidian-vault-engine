@@ -1,5 +1,9 @@
 import { describe, expect, test } from "bun:test";
-import { cascadeRows, effectiveAfterDraft } from "./cascade";
+import {
+  cascadeRows,
+  cascadeRowsAfterDraft,
+  effectiveAfterDraft,
+} from "./cascade";
 import type { ProjectVaultSnapshot } from "./types";
 
 function snapshot(): ProjectVaultSnapshot {
@@ -60,5 +64,37 @@ describe("cascada del panel (P197)", () => {
     expect(effectiveAfterDraft(snapshot(), zone, undefined)).toBe("deny");
     expect(effectiveAfterDraft(snapshot(), zone, "allow")).toBe("allow");
     expect(effectiveAfterDraft(snapshot(), { kind: "project" }, "allow")).toBe("allow");
+  });
+});
+
+describe("cascada con borrador (P202)", () => {
+  const target = { kind: "subvault" as const, path: "Privado/Lógica" };
+
+  test("el borrador de publicAccess cambia el efectivo en vivo", () => {
+    const allow = cascadeRowsAfterDraft(snapshot(), target, { publicAccess: "deny" });
+    const access = allow.find((row) => row.field === "publicAccess");
+    expect(access?.levels.subvault).toBe("deny");
+    expect(access?.effective).toBe("deny");
+    expect(access?.source).toBe("subvault");
+  });
+
+  test("heredar (undefined) elimina el valor propio del nivel abierto", () => {
+    const rows = cascadeRowsAfterDraft(snapshot(), target, {
+      publicAccess: undefined,
+    });
+    const access = rows.find((row) => row.field === "publicAccess");
+    expect(access?.levels.subvault).toBeUndefined();
+    expect(access?.effective).toBe("deny");
+    expect(access?.source).toBe("zone");
+  });
+
+  test("el borrador de título no toca publicAccess si no se envía", () => {
+    const rows = cascadeRowsAfterDraft(snapshot(), target, { title: "Lógica nueva" });
+    const title = rows.find((row) => row.field === "title");
+    const access = rows.find((row) => row.field === "publicAccess");
+    expect(title?.levels.subvault).toBe("Lógica nueva");
+    expect(title?.effective).toBe("Lógica nueva");
+    expect(access?.effective).toBe("allow");
+    expect(access?.source).toBe("subvault");
   });
 });

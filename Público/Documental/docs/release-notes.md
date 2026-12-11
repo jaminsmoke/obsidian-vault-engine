@@ -2,6 +2,12 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.83
+
+- **Panel reordenado y titulado por nodo (P200).** El dashboard abre con Alertas, sigue con Salud, Protocolo, Reglas y Contenido, y cada sección se puede plegar conservando su estado al guardar o re-descubrir. El título del modal identifica el nodo y su ámbito («ObsidianVaultEngine · Proyecto», «Privado · Zona», «Lógica · Subbóveda»), y los datos del resumen pasan a una cabecera compacta.
+- **Indicadores visuales claros (P201).** Chips de track, publicación, visibilidad, candado privado y número de problemas con los tintes del tema; Salud usa icono y palabra (Correcto / Pendiente / No aplica), las alertas se leen como callouts con título humano y el protocolo como hechos campo/valor con un único candado. Abrir, copiar y re-descubrir pasan a una barra de iconos, y el contenido a filas clicables con icono, tipo y zona.
+- **Reglas cómodas y protegidas (P202).** `publicAccess` se elige con un control segmentado (Heredar o Sin definir · Denegar · Permitir) y aviso inline antes de Permitir. La cascada en vivo muestra el efectivo del borrador y su fuente con el nivel abierto destacado, un pie fijo resume los cambios y deshabilita Guardar sin ellos, y navegar o cerrar con cambios pide confirmación de descarte. Guardar o re-descubrir conserva scroll y secciones abiertas.
+
 ## 0.8.82
 
 - **Problemas accionables y Salud en el panel (P199).** Cada problema de contención muestra su código, una explicación del arreglo y botones para abrir el protocolo o copiar la ruta; `zone_mismatch` se puede corregir en el `vault.json` con confirmación y sin mover carpetas. La nueva sección **Salud** comprueba la exclusión de Privado en `.gitignore`, la higiene de `app.json`, la estructura del esqueleto y los iconos de Iconic, cada una con su acción y respetando los consentimientos existentes.

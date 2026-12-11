@@ -4,7 +4,7 @@ import {
   type RuleLayer,
 } from "../protocol/rules";
 import type { DashboardTarget } from "./dashboard";
-import { findSubvault, type VaultTreeRole } from "./tree";
+import type { VaultTreeRole } from "./tree";
 import type { PublicAccess, ProjectVaultSnapshot } from "./types";
 
 export type CascadeField = "title" | "publicAccess";
@@ -22,28 +22,27 @@ export type CascadeRow = {
   source?: VaultTreeRole;
 };
 
-/** Filas campo × Project/Zona/SubVault de la cascada del nodo. */
-export function cascadeRows(
-  snapshot: ProjectVaultSnapshot,
-  target: DashboardTarget,
-): CascadeRow[] {
-  const sub =
-    target.kind === "subvault" ? findSubvault(target.path, snapshot) : undefined;
-  const zone =
-    target.kind === "zone"
-      ? target.zone
-      : sub?.protocol.zone;
-  const zoneRules = zone ? snapshot.protocol.zoneRules?.[zone] : undefined;
-  const layers = optionalLayersForTarget(snapshot, target);
+/** Borrador del nodo abierto; `publicAccess` presente = se aplica (undefined = heredar). */
+export type CascadeDraft = {
+  title?: string;
+  publicAccess?: PublicAccess;
+};
+
+function buildRows(layers: RuleLayer[]): CascadeRow[] {
   const resolved = resolveOptionalRules(layers);
+  const rulesAt = (role: VaultTreeRole) =>
+    layers.find((layer) => layer.scope === role)?.rules;
+  const project = rulesAt("project");
+  const zone = rulesAt("zone");
+  const subvault = rulesAt("subvault");
 
   return [
     {
       field: "title",
       levels: {
-        project: snapshot.protocol.title,
-        zone: zoneRules?.title,
-        subvault: sub?.protocol.title,
+        project: project?.title,
+        zone: zone?.title,
+        subvault: subvault?.title,
       },
       effective: resolved.title.value,
       source: resolved.title.source,
@@ -51,14 +50,48 @@ export function cascadeRows(
     {
       field: "publicAccess",
       levels: {
-        project: snapshot.protocol.rules?.publicAccess,
-        zone: zoneRules?.publicAccess,
-        subvault: sub?.protocol.publicAccess,
+        project: project?.publicAccess,
+        zone: zone?.publicAccess,
+        subvault: subvault?.publicAccess,
       },
       effective: resolved.publicAccess.value,
       source: resolved.publicAccess.source,
     },
   ];
+}
+
+/** Filas campo × Project/Zona/SubVault de la cascada del nodo. */
+export function cascadeRows(
+  snapshot: ProjectVaultSnapshot,
+  target: DashboardTarget,
+): CascadeRow[] {
+  return buildRows(optionalLayersForTarget(snapshot, target));
+}
+
+/**
+ * Cascada con el borrador aplicado al nivel abierto (P202): el efectivo que
+ * verá el usuario es exactamente el que se guardaría.
+ */
+export function cascadeRowsAfterDraft(
+  snapshot: ProjectVaultSnapshot,
+  target: DashboardTarget,
+  draft: CascadeDraft,
+): CascadeRow[] {
+  const hasAccess = "publicAccess" in draft;
+  const layers = optionalLayersForTarget(snapshot, target).map((layer) => {
+    if (layer.scope !== target.kind) return layer;
+    const rules = { ...layer.rules };
+    if (hasAccess) {
+      if (draft.publicAccess === undefined) {
+        delete rules.publicAccess;
+      } else {
+        rules.publicAccess = draft.publicAccess;
+      }
+    }
+    if (draft.title !== undefined) rules.title = draft.title;
+    return { ...layer, rules };
+  });
+  return buildRows(layers);
 }
 
 /**
@@ -70,18 +103,7 @@ export function effectiveAfterDraft(
   target: DashboardTarget,
   draft: PublicAccess | undefined,
 ): PublicAccess | undefined {
-  const role: VaultTreeRole = target.kind;
-  const layers: RuleLayer[] = optionalLayersForTarget(snapshot, target).map(
-    (layer) => {
-      if (layer.scope !== role) return layer;
-      const rules = { ...layer.rules };
-      if (draft === undefined) {
-        delete rules.publicAccess;
-      } else {
-        rules.publicAccess = draft;
-      }
-      return { ...layer, rules };
-    },
-  );
-  return resolveOptionalRules(layers).publicAccess.value;
+  const rows = cascadeRowsAfterDraft(snapshot, target, { publicAccess: draft });
+  const row = rows.find((entry) => entry.field === "publicAccess");
+  return row?.effective as PublicAccess | undefined;
 }

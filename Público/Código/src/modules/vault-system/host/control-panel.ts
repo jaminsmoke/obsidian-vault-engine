@@ -1,4 +1,4 @@
-import { Modal, Notice, Setting, TFile, setIcon, type ButtonComponent } from "obsidian";
+import { Modal, Notice, Setting, TFile, setIcon } from "obsidian";
 import { t } from "../../../core/i18n";
 import { ConfirmMessageModal } from "../../../ui/modals";
 import { syncProjectVaultIcons } from "../../../integrations/obsidian/iconic";
@@ -28,7 +28,7 @@ import {
   dashboardTrail,
   type DashboardTarget,
 } from "../model/dashboard";
-import { effectiveAfterDraft } from "../model/cascade";
+import { cascadeRowsAfterDraft, effectiveAfterDraft } from "../model/cascade";
 import {
   mergeProjectPublicAccess,
   mergeSubVaultPublicAccess,
@@ -45,7 +45,7 @@ import {
   type HealthItemId,
 } from "./panel-health";
 import { renderPanelIssues } from "./panel-issues";
-import { renderCascadeTable } from "./panel-cascade";
+import { renderAccessSegmented, renderLiveCascade } from "./panel-rules";
 import {
   defaultPanelSectionState,
   panelSection,
@@ -72,7 +72,7 @@ export function openVaultControlPanel(
   if (activePanel) {
     const previous = activePanel;
     activePanel = null;
-    previous.close();
+    previous.dismiss();
   }
   const modal: VaultControlPanelModal = new VaultControlPanelModal(plugin, target, () => {
     if (activePanel === modal) activePanel = null;
@@ -90,8 +90,11 @@ class VaultControlPanelModal extends Modal {
   private initialPublicAccess: PublicAccess | undefined;
   private saving = false;
   private rediscovering = false;
-  private saveButton: ButtonComponent | null = null;
+  private saveButton: HTMLButtonElement | null = null;
   private changesEl: HTMLElement | null = null;
+  private cascadeHost: HTMLElement | null = null;
+  private allowWarningEl: HTMLElement | null = null;
+  private confirmedClose = false;
   /** Secciones colapsables: estado por sesión del modal (P200). */
   private sectionState = defaultPanelSectionState();
   private sectionEls: Partial<Record<PanelSectionId, HTMLDetailsElement>> = {};
@@ -123,6 +126,31 @@ class VaultControlPanelModal extends Modal {
     this.onClosed?.();
   }
 
+  /** Cerrar con cambios sin guardar pide confirmación (P202). */
+  override close(): void {
+    if (!this.confirmedClose && this.isDirty()) {
+      new ConfirmMessageModal(
+        this.app,
+        t("vs.panel.discardTitle"),
+        t("vs.panel.discardBody"),
+        t("vs.panel.discard"),
+        () => {
+          this.confirmedClose = true;
+          super.close();
+        },
+        true,
+      ).open();
+      return;
+    }
+    super.close();
+  }
+
+  /** Cierre programático (abrir otro panel) sin preguntar. */
+  dismiss(): void {
+    this.confirmedClose = true;
+    this.close();
+  }
+
   private resetDrafts(snapshot: ProjectVaultSnapshot): void {
     const layers = optionalLayersForTarget(snapshot, this.target);
     const resolved = resolveOptionalRules(layers);
@@ -141,8 +169,23 @@ class VaultControlPanelModal extends Modal {
     return findSubvault(this.target.path, snapshot)?.protocol.publicAccess;
   }
 
-  /** Navega dentro de la misma ventana (P196). */
+  /** Navega dentro de la misma ventana (P196), protegiendo el borrador (P202). */
   private navigate(target: ControlPanelTarget): void {
+    if (this.isDirty()) {
+      new ConfirmMessageModal(
+        this.app,
+        t("vs.panel.discardTitle"),
+        t("vs.panel.discardBody"),
+        t("vs.panel.discard"),
+        () => this.applyNavigation(target),
+        true,
+      ).open();
+      return;
+    }
+    this.applyNavigation(target);
+  }
+
+  private applyNavigation(target: ControlPanelTarget): void {
     const snapshot = this.plugin.projectVault;
     if (!snapshot) return;
     this.target = target;
@@ -325,6 +368,7 @@ class VaultControlPanelModal extends Modal {
         .addText((text) =>
           text.setValue(this.draftTitle).onChange((value) => {
             this.draftTitle = value;
+            this.refreshCascade();
             this.syncDirty();
           }),
         );
@@ -332,27 +376,31 @@ class VaultControlPanelModal extends Modal {
 
     if (this.canEditPublicAccess()) {
       hasEditable = true;
-      const inheritValue = this.target.kind === "project" ? "unset" : "inherit";
       new Setting(contentEl)
         .setName(t("vs.panel.publicAccess"))
-        .setDesc(t("vs.panel.publicAccessDesc"))
-        .addDropdown((dropdown) =>
-          dropdown
-            .addOption(
-              inheritValue,
-              this.target.kind === "project"
-                ? t("vs.panel.valueUnset")
-                : t("vs.panel.valueInherit"),
-            )
-            .addOption("deny", t("vs.panel.publicAccessDeny"))
-            .addOption("allow", t("vs.panel.publicAccessAllow"))
-            .setValue(this.draftPublicAccess ?? inheritValue)
-            .onChange((value) => {
-              this.draftPublicAccess =
-                value === "allow" ? "allow" : value === "deny" ? "deny" : undefined;
-              this.syncDirty();
-            }),
-        );
+        .setDesc(t("vs.panel.publicAccessDesc"));
+      const control = contentEl.createDiv({ cls: "ve-vault-rules-control" });
+      renderAccessSegmented(control, {
+        value: this.draftPublicAccess,
+        inheritLabel:
+          this.target.kind === "project"
+            ? t("vs.panel.valueUnset")
+            : t("vs.panel.valueInherit"),
+        label: t("vs.panel.publicAccess"),
+        onChange: (value) => {
+          this.draftPublicAccess = value;
+          this.refreshAllowWarning();
+          this.refreshCascade();
+          this.syncDirty();
+        },
+      });
+      this.allowWarningEl = control.createDiv({ cls: "ve-vault-allow-warning" });
+      const icon = this.allowWarningEl.createSpan({
+        cls: "ve-vault-allow-warning-icon",
+      });
+      setIcon(icon, "alert-triangle");
+      this.allowWarningEl.createSpan({ text: t("vs.panel.allowWarning") });
+      this.refreshAllowWarning();
     }
 
     if (!hasEditable) {
@@ -362,34 +410,62 @@ class VaultControlPanelModal extends Modal {
       });
     }
 
-    renderCascadeTable(
-      contentEl,
+    contentEl.createEl("p", {
+      text: t("vs.panel.cascadeLive"),
+      cls: "ve-vault-live-heading",
+    });
+    this.cascadeHost = contentEl.createDiv({ cls: "ve-vault-live-host" });
+    this.refreshCascade();
+  }
+
+  private refreshCascade(): void {
+    const snapshot = this.plugin.projectVault;
+    if (!snapshot || !this.cascadeHost) return;
+    const draft: { title?: string; publicAccess?: PublicAccess } = {};
+    if (this.canEditTitle()) draft.title = this.draftTitle;
+    if (this.canEditPublicAccess()) draft.publicAccess = this.draftPublicAccess;
+    this.cascadeHost.empty();
+    renderLiveCascade(this.cascadeHost, {
+      rows: cascadeRowsAfterDraft(snapshot, this.target, draft),
+      nodeRole: this.nodeRole(),
+      displayAccess: (value) => this.displayAccess(value),
+      scopeLabel: (role) => this.scopeLabelFor(role),
+    });
+  }
+
+  /** Aviso inline en ámbar cuando guardar dejaría el efectivo en Permitir. */
+  private refreshAllowWarning(): void {
+    if (!this.allowWarningEl) return;
+    this.allowWarningEl.toggleClass("is-visible", this.allowRisk());
+  }
+
+  private allowRisk(): boolean {
+    const snapshot = this.plugin.projectVault;
+    if (!snapshot || !this.canEditPublicAccess()) return false;
+    const before = resolveOptionalRules(
+      optionalLayersForTarget(snapshot, this.target),
+    ).publicAccess.value;
+    const after = effectiveAfterDraft(
       snapshot,
       this.target,
-      this.nodeRole(),
-      (value) => this.displayAccess(value),
-      (role) => this.scopeLabelFor(role),
+      this.draftPublicAccess,
     );
+    return after === "allow" && before !== "allow";
+  }
 
-    this.changesEl = contentEl.createEl("p", {
-      text: this.isDirty()
-        ? t("vs.panel.changes", { list: this.changeList().join("; ") })
-        : t("vs.panel.noChanges"),
-      cls: "ve-modal-hint",
+  private renderFooter(contentEl: HTMLElement): void {
+    const footer = contentEl.createDiv({ cls: "ve-vault-footer" });
+    this.changesEl = footer.createSpan({ cls: "ve-vault-footer-status" });
+    const actions = footer.createDiv({ cls: "ve-vault-footer-actions" });
+    const cancel = actions.createEl("button", { text: t("common.cancel") });
+    cancel.addEventListener("click", () => this.close());
+    const save = actions.createEl("button", {
+      text: t("vs.panel.saveChanges"),
+      cls: "mod-cta",
     });
-
-    new Setting(contentEl)
-      .addButton((button) =>
-        button.setButtonText(t("common.cancel")).onClick(() => this.close()),
-      )
-      .addButton((button) => {
-        this.saveButton = button;
-        button
-          .setButtonText(t("vs.panel.save"))
-          .setCta()
-          .setDisabled(!hasEditable || !this.isDirty())
-          .onClick(() => this.requestSave());
-      });
+    save.addEventListener("click", () => this.requestSave());
+    this.saveButton = save;
+    this.syncDirty();
   }
 
   private requestSave(): void {
@@ -427,6 +503,7 @@ class VaultControlPanelModal extends Modal {
       return;
     }
     this.captureSectionState();
+    const scrollTop = contentEl.scrollTop;
     contentEl.empty();
     contentEl.addClass("ve-vault-dashboard");
 
@@ -512,6 +589,9 @@ class VaultControlPanelModal extends Modal {
         (child) => this.navigate(child),
       );
     }
+
+    this.renderFooter(contentEl);
+    contentEl.scrollTop = scrollTop;
   }
 
   private jumpToIssues(): void {
@@ -636,13 +716,20 @@ class VaultControlPanelModal extends Modal {
   }
 
   private syncDirty(): void {
-    this.saveButton?.setDisabled(!this.canEditTitle() && !this.canEditPublicAccess() ? true : !this.isDirty());
-    if (this.changesEl) {
-      this.changesEl.setText(
-        this.isDirty()
-          ? t("vs.panel.changes", { list: this.changeList().join("; ") })
-          : t("vs.panel.noChanges"),
-      );
+    const dirty = this.isDirty();
+    if (this.saveButton) this.saveButton.disabled = !dirty;
+    if (!this.changesEl) return;
+    const changes = this.changeList();
+    this.changesEl.setText(
+      dirty
+        ? t("vs.panel.footerChanges", { count: changes.length })
+        : t("vs.panel.noChanges"),
+    );
+    this.changesEl.toggleClass("is-dirty", dirty);
+    if (dirty) {
+      this.changesEl.setAttribute("title", changes.join("; "));
+    } else {
+      this.changesEl.removeAttribute("title");
     }
   }
 
