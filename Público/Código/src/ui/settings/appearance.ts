@@ -28,7 +28,6 @@ const ROW_ICONS: Record<string, IconName> = {
   "integration-dataview": "table",
   "integration-templater-obsidian": "file-pen",
   "integration-iconic": "smile",
-  "integration-obsidian-excalidraw-plugin": "image",
   "integrations-review": "list-checks",
 };
 
@@ -100,7 +99,6 @@ const ROW_LABEL_KEYS = {
   "integration-dataview": "integrations.dataviewName",
   "integration-templater-obsidian": "integrations.templaterName",
   "integration-iconic": "integrations.iconicName",
-  "integration-obsidian-excalidraw-plugin": "integrations.excalidrawName",
   "integrations-review": "integrations.review",
 } as const satisfies Record<keyof typeof ROW_ICONS, Parameters<typeof t>[0]>;
 

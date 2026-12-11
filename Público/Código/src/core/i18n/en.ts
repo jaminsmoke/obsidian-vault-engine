@@ -915,8 +915,6 @@ export const en = {
   "integrations.templaterDesc": "Create notes from your templates with workflow results. Templates can run JavaScript.",
   "integrations.iconicName": "Iconic",
   "integrations.iconicDesc": "Folder icons for Project Vault zones and typed subvaults (Public/Private, Documental, Código, Lógica).",
-  "integrations.excalidrawName": "Excalidraw (test)",
-  "integrations.excalidrawDesc": "Temporary plugin to check the assisted install from GitHub.",
   "integrations.statusEnabled": "Enabled",
   "integrations.statusDisabled": "Installed, disabled",
   "integrations.statusMissing": "Not installed",

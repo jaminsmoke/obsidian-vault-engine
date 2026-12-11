@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.70
+
+- **Retirada la dependencia temporal de prueba.** Excalidraw vuelve a no ser una integración recomendada; 0.8.69 solo sirvió para verificar la instalación asistida y el refresco de Integraciones.
+
 ## 0.8.69
 
 - **Versión de prueba de la instalación asistida (P185/P187).** Añade Excalidraw como integración recomendada temporal para comprobar la descarga y habilitación desde GitHub y el refresco de la fila. Se retira en la siguiente versión.

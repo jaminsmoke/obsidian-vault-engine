@@ -41,7 +41,6 @@ export const SECTION_ROW_IDS: Record<SettingsSectionId, readonly string[]> = {
     "integration-dataview",
     "integration-templater-obsidian",
     "integration-iconic",
-    "integration-obsidian-excalidraw-plugin",
     "integrations-review",
   ],
   advanced: ["base-url"],

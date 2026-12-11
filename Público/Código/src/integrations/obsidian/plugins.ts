@@ -4,9 +4,7 @@ export type RecommendedPluginId =
   | "editing-toolbar"
   | "dataview"
   | "templater-obsidian"
-  | "iconic"
-  // TEMPORAL (prueba P185/P187): se retira al terminar la verificación.
-  | "obsidian-excalidraw-plugin";
+  | "iconic";
 
 export const TEMPLATER_PLUGIN_ID = "templater-obsidian";
 
@@ -71,13 +69,6 @@ export const RECOMMENDED_PLUGINS: readonly RecommendedPlugin[] = [
     repo: "gfxholo/iconic",
     nameKey: "integrations.iconicName",
     descKey: "integrations.iconicDesc",
-  },
-  // TEMPORAL (prueba P185/P187): se retira al terminar la verificación.
-  {
-    id: "obsidian-excalidraw-plugin",
-    repo: "zsviczian/obsidian-excalidraw-plugin",
-    nameKey: "integrations.excalidrawName",
-    descKey: "integrations.excalidrawDesc",
   },
 ];
 
