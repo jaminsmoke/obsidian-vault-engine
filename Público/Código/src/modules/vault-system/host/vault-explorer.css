@@ -182,6 +182,30 @@
   font-size: var(--font-ui-small);
 }
 
+.ve-vault-cascade {
+  width: 100%;
+  margin: 0 0 1rem;
+  border-collapse: collapse;
+  font-size: var(--font-ui-small);
+}
+
+.ve-vault-cascade th,
+.ve-vault-cascade td {
+  padding: 0.3rem 0.4rem;
+  border: 1px solid var(--background-modifier-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.ve-vault-cascade thead th {
+  color: var(--text-muted);
+  font-weight: var(--font-medium);
+}
+
+.ve-vault-cascade tbody th {
+  font-weight: var(--font-medium);
+}
+
 .ve-vault-json-preview {
   margin: 0.5rem 0 1rem;
   font-size: var(--font-ui-small);

@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.80
+
+- **Reglas de zona y cascada visible (P197).** La zona ya puede fijar su `publicAccess` por defecto (`Heredar`, `Denegar` o `Permitir`) en `zoneRules`, sin tocar el resto del protocolo ni la otra zona. El panel añade una tabla campo × Project / Zona / SubVault con el valor efectivo y su fuente, deshabilita Guardar sin cambios, resume lo que va a cambiar y pide confirmación cuando el acceso efectivo pasa a Permitir.
+
 ## 0.8.79
 
 - **Ajustes del dashboard del Vault System (P196).** La ruta del proyecto muestra `/` cuando la bóveda es la raíz, el resumen usa los nombres traducidos de tipo y zona en vez de `logica`/`private`, y la subbóveda muestra su nombre en lugar de duplicar «Ruta».

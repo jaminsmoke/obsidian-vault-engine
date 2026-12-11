@@ -1,5 +1,6 @@
-import { Modal, Notice, Setting, TFile } from "obsidian";
+import { Modal, Notice, Setting, TFile, type ButtonComponent } from "obsidian";
 import { t } from "../../../core/i18n";
+import { ConfirmMessageModal } from "../../../ui/modals";
 import { syncProjectVaultIcons } from "../../../integrations/obsidian/iconic";
 import type VaultEnginePlugin from "../../../main";
 import {
@@ -31,6 +32,12 @@ import {
   type DashboardTarget,
 } from "../model/dashboard";
 import { issuesForTarget } from "../model/issues";
+import { cascadeRows, effectiveAfterDraft } from "../model/cascade";
+import {
+  mergeProjectPublicAccess,
+  mergeSubVaultPublicAccess,
+  mergeZonePublicAccess,
+} from "../model/rule-edits";
 import type { ProjectVaultSnapshot, PublicAccess, VaultZone } from "../model/types";
 import { discoverProjectVaultFromAppAsync } from "./obsidian";
 import { refreshProjectVaultExplorer } from "./explorer-refresh";
@@ -66,8 +73,12 @@ class VaultControlPanelModal extends Modal {
   private trail: ControlPanelTarget[] = [];
   private draftTitle = "";
   private draftPublicAccess: PublicAccess | undefined;
+  private initialTitle = "";
+  private initialPublicAccess: PublicAccess | undefined;
   private saving = false;
   private rediscovering = false;
+  private saveButton: ButtonComponent | null = null;
+  private changesEl: HTMLElement | null = null;
 
   constructor(
     private readonly plugin: VaultEnginePlugin,
@@ -98,7 +109,18 @@ class VaultControlPanelModal extends Modal {
     const layers = optionalLayersForTarget(snapshot, this.target);
     const resolved = resolveOptionalRules(layers);
     this.draftTitle = resolved.title.value ?? "";
-    this.draftPublicAccess = resolved.publicAccess.value;
+    this.draftPublicAccess = this.ownPublicAccess(snapshot);
+    this.initialTitle = this.draftTitle;
+    this.initialPublicAccess = this.draftPublicAccess;
+  }
+
+  /** Valor propio del nivel abierto (no el heredado). */
+  private ownPublicAccess(snapshot: ProjectVaultSnapshot): PublicAccess | undefined {
+    if (this.target.kind === "project") return snapshot.protocol.rules?.publicAccess;
+    if (this.target.kind === "zone") {
+      return snapshot.protocol.zoneRules?.[this.target.zone]?.publicAccess;
+    }
+    return findSubvault(this.target.path, snapshot)?.protocol.publicAccess;
   }
 
   /** Navega dentro de la misma ventana (P196). */
@@ -383,6 +405,58 @@ class VaultControlPanelModal extends Modal {
       );
   }
 
+  /** Tabla campo × Project / Zona / SubVault → efectivo con su fuente (P197). */
+  private renderCascade(contentEl: HTMLElement, snapshot: ProjectVaultSnapshot): void {
+    contentEl.createEl("h3", { text: t("vs.panel.cascade") });
+    const table = contentEl.createEl("table", { cls: "ve-vault-cascade" });
+    const head = table.createEl("thead").createEl("tr");
+    for (const label of [
+      "",
+      t("vs.panel.scope.project"),
+      t("vs.panel.scope.zone"),
+      t("vs.panel.scope.subvault"),
+      t("vs.panel.cascadeEffective"),
+    ]) {
+      head.createEl("th", { text: label });
+    }
+
+    const body = table.createEl("tbody");
+    for (const row of cascadeRows(snapshot, this.target)) {
+      const tr = body.createEl("tr");
+      tr.createEl("th", {
+        text: row.field === "title" ? t("vs.panel.titleField") : t("vs.panel.publicAccess"),
+      });
+      const access = row.field === "publicAccess";
+      const cell = (value: string | undefined): void => {
+        const text =
+          value === undefined
+            ? "—"
+            : access
+              ? this.displayAccess(value as PublicAccess)
+              : value;
+        tr.createEl("td", { text });
+      };
+      cell(row.levels.project);
+      cell(row.levels.zone);
+      cell(row.levels.subvault);
+
+      const effective =
+        row.effective === undefined
+          ? "—"
+          : access
+            ? this.displayAccess(row.effective as PublicAccess)
+            : row.effective;
+      const source = row.source
+        ? row.source === this.nodeRole()
+          ? t("vs.panel.sourceOwn")
+          : t("vs.panel.sourceInherited", {
+              level: this.scopeLabelFor(row.source),
+            })
+        : "";
+      tr.createEl("td", { text: source ? `${effective} · ${source}` : effective });
+    }
+  }
+
   private renderRules(contentEl: HTMLElement): void {
     contentEl.createEl("h3", { text: t("vs.panel.rules") });
 
@@ -395,22 +469,32 @@ class VaultControlPanelModal extends Modal {
         .addText((text) =>
           text.setValue(this.draftTitle).onChange((value) => {
             this.draftTitle = value;
+            this.syncDirty();
           }),
         );
     }
 
     if (this.canEditPublicAccess()) {
       hasEditable = true;
+      const inheritValue = this.target.kind === "project" ? "unset" : "inherit";
       new Setting(contentEl)
         .setName(t("vs.panel.publicAccess"))
         .setDesc(t("vs.panel.publicAccessDesc"))
         .addDropdown((dropdown) =>
           dropdown
+            .addOption(
+              inheritValue,
+              this.target.kind === "project"
+                ? t("vs.panel.valueUnset")
+                : t("vs.panel.valueInherit"),
+            )
             .addOption("deny", t("vs.panel.publicAccessDeny"))
             .addOption("allow", t("vs.panel.publicAccessAllow"))
-            .setValue(this.draftPublicAccess ?? "deny")
+            .setValue(this.draftPublicAccess ?? inheritValue)
             .onChange((value) => {
-              this.draftPublicAccess = value === "allow" ? "allow" : "deny";
+              this.draftPublicAccess =
+                value === "allow" ? "allow" : value === "deny" ? "deny" : undefined;
+              this.syncDirty();
             }),
         );
     }
@@ -422,19 +506,52 @@ class VaultControlPanelModal extends Modal {
       });
     }
 
+    this.changesEl = contentEl.createEl("p", {
+      text: this.isDirty()
+        ? t("vs.panel.changes", { list: this.changeList().join("; ") })
+        : t("vs.panel.noChanges"),
+      cls: "ve-modal-hint",
+    });
+
     new Setting(contentEl)
       .addButton((button) =>
         button.setButtonText(t("common.cancel")).onClick(() => this.close()),
       )
-      .addButton((button) =>
+      .addButton((button) => {
+        this.saveButton = button;
         button
           .setButtonText(t("vs.panel.save"))
           .setCta()
-          .setDisabled(!hasEditable)
-          .onClick(() => {
-            void this.save();
-          }),
-      );
+          .setDisabled(!hasEditable || !this.isDirty())
+          .onClick(() => this.requestSave());
+      });
+  }
+
+  private requestSave(): void {
+    const snapshot = this.plugin.projectVault;
+    if (!snapshot || !this.isDirty()) return;
+    const before = resolveOptionalRules(
+      optionalLayersForTarget(snapshot, this.target),
+    ).publicAccess.value;
+    const after = effectiveAfterDraft(
+      snapshot,
+      this.target,
+      this.draftPublicAccess,
+    );
+    if (after === "allow" && before !== "allow") {
+      new ConfirmMessageModal(
+        this.app,
+        t("vs.panel.confirmAllowTitle"),
+        t("vs.panel.confirmAllowBody"),
+        t("vs.panel.save"),
+        () => {
+          void this.save();
+        },
+        true,
+      ).open();
+      return;
+    }
+    void this.save();
   }
 
   private render(): void {
@@ -458,6 +575,7 @@ class VaultControlPanelModal extends Modal {
     this.renderChildren(contentEl, snapshot);
     this.renderIssues(contentEl, snapshot);
     this.renderProtocol(contentEl, snapshot);
+    this.renderCascade(contentEl, snapshot);
     this.renderActions(contentEl, snapshot);
     this.renderRules(contentEl);
   }
@@ -467,12 +585,79 @@ class VaultControlPanelModal extends Modal {
   }
 
   private canEditPublicAccess(): boolean {
-    if (this.target.kind !== "subvault") return false;
+    if (this.target.kind === "project" || this.target.kind === "zone") return true;
     const snapshot = this.plugin.projectVault;
     if (!snapshot) return false;
     const sub = findSubvault(this.target.path, snapshot);
     if (!sub) return false;
     return allowsPublicAccessRule(sub.protocol.zone, sub.protocol.type);
+  }
+
+  private displayAccess(value: PublicAccess | undefined): string {
+    if (value === "allow") return t("vs.panel.publicAccessAllow");
+    if (value === "deny") return t("vs.panel.publicAccessDeny");
+    return this.target.kind === "project"
+      ? t("vs.panel.valueUnset")
+      : t("vs.panel.valueInherit");
+  }
+
+  private scopeLabelFor(role: "project" | "zone" | "subvault"): string {
+    switch (role) {
+      case "project":
+        return t("vs.panel.scope.project");
+      case "zone":
+        return t("vs.panel.scope.zone");
+      case "subvault":
+        return t("vs.panel.scope.subvault");
+      default: {
+        const _exhaustive: never = role;
+        return _exhaustive;
+      }
+    }
+  }
+
+  private titleDirty(): boolean {
+    return this.canEditTitle() && this.draftTitle.trim() !== this.initialTitle;
+  }
+
+  private accessDirty(): boolean {
+    return this.canEditPublicAccess() && this.draftPublicAccess !== this.initialPublicAccess;
+  }
+
+  private isDirty(): boolean {
+    return this.titleDirty() || this.accessDirty();
+  }
+
+  private changeList(): string[] {
+    const changes: string[] = [];
+    if (this.titleDirty()) {
+      changes.push(
+        t("vs.panel.changeTitle", {
+          from: this.initialTitle,
+          to: this.draftTitle.trim(),
+        }),
+      );
+    }
+    if (this.accessDirty()) {
+      changes.push(
+        t("vs.panel.changeAccess", {
+          from: this.displayAccess(this.initialPublicAccess),
+          to: this.displayAccess(this.draftPublicAccess),
+        }),
+      );
+    }
+    return changes;
+  }
+
+  private syncDirty(): void {
+    this.saveButton?.setDisabled(!this.canEditTitle() && !this.canEditPublicAccess() ? true : !this.isDirty());
+    if (this.changesEl) {
+      this.changesEl.setText(
+        this.isDirty()
+          ? t("vs.panel.changes", { list: this.changeList().join("; ") })
+          : t("vs.panel.noChanges"),
+      );
+    }
   }
 
   private async openProtocol(path: string): Promise<void> {
@@ -533,12 +718,25 @@ class VaultControlPanelModal extends Modal {
           new Notice(t("vs.panel.titleRequired"));
           return;
         }
-        const next = { ...snapshot.protocol, title };
+        const next = mergeProjectPublicAccess(
+          { ...snapshot.protocol, title },
+          this.draftPublicAccess,
+        );
         await this.plugin.app.vault.adapter.write(
           PROJECT_VAULT_PROTOCOL_NAME,
           serializeProjectVaultProtocol(next),
         );
-      } else if (this.target.kind === "subvault") {
+      } else if (this.target.kind === "zone") {
+        const next = mergeZonePublicAccess(
+          snapshot.protocol,
+          this.target.zone,
+          this.draftPublicAccess,
+        );
+        await this.plugin.app.vault.adapter.write(
+          PROJECT_VAULT_PROTOCOL_NAME,
+          serializeProjectVaultProtocol(next),
+        );
+      } else {
         const sub = findSubvault(this.target.path, snapshot);
         if (!sub) return;
         const title = this.draftTitle.trim();
@@ -546,12 +744,14 @@ class VaultControlPanelModal extends Modal {
           new Notice(t("vs.panel.titleRequired"));
           return;
         }
-        const next = { ...sub.protocol, title };
-        if (allowsPublicAccessRule(sub.protocol.zone, sub.protocol.type)) {
-          next.publicAccess = this.draftPublicAccess ?? "deny";
-        } else {
-          delete next.publicAccess;
-        }
+        const base = { ...sub.protocol, title };
+        const next = allowsPublicAccessRule(sub.protocol.zone, sub.protocol.type)
+          ? mergeSubVaultPublicAccess(base, this.draftPublicAccess)
+          : (() => {
+              const cleaned = { ...base };
+              delete cleaned.publicAccess;
+              return cleaned;
+            })();
         const filePath = `${sub.path}/${SUBVAULT_PROTOCOL_NAME}`;
         await this.plugin.app.vault.adapter.write(
           filePath,
