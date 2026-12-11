@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.82
+
+- **Problemas accionables y Salud en el panel (P199).** Cada problema de contención muestra su código, una explicación del arreglo y botones para abrir el protocolo o copiar la ruta; `zone_mismatch` se puede corregir en el `vault.json` con confirmación y sin mover carpetas. La nueva sección **Salud** comprueba la exclusión de Privado en `.gitignore`, la higiene de `app.json`, la estructura del esqueleto y los iconos de Iconic, cada una con su acción y respetando los consentimientos existentes.
+
 ## 0.8.81
 
 - **La cascada de `publicAccess` manda en Lógica (P198).** El guardia de llamadas resuelve el permiso efectivo de la subbóveda que contiene el workflow (Project → Zona → SubVault, campo a campo) en vez de leer solo el valor propio. Sin definición sigue denegando, el override más específico gana en ambos sentidos y la Lógica se localiza por la ruta de origen, no por la primera del snapshot.

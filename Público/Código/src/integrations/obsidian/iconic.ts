@@ -97,6 +97,26 @@ function writeIcon(plugin: IconicPlugin, path: string, icon: string): boolean {
 }
 
 /**
+ * Estado de los iconos sin escribir: cuántos faltan y si Iconic aplica.
+ * `applicable: false` = sin plugin o sin consentimiento (no es un fallo).
+ */
+export function projectVaultIconStatus(
+  app: unknown,
+  settings: IconicConsent,
+): { applicable: boolean; pending: number } {
+  if (!hasIntegrationConsent(settings, ICONIC_PLUGIN_ID)) {
+    return { applicable: false, pending: 0 };
+  }
+  const plugin = iconicOf(app);
+  if (!plugin) return { applicable: false, pending: 0 };
+  let pending = 0;
+  for (const { path, icon } of projectVaultFolderIcons()) {
+    if (readIcon(plugin, path) !== icon) pending += 1;
+  }
+  return { applicable: true, pending };
+}
+
+/**
  * Aplica iconos de zona/subbóveda vía Iconic si hay consentimiento y plugin.
  * Por defecto no pisa iconos que el usuario ya haya puesto.
  */

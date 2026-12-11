@@ -31,17 +31,20 @@ import {
   zoneSubvaultCounts,
   type DashboardTarget,
 } from "../model/dashboard";
-import { issuesForTarget } from "../model/issues";
-import { cascadeRows, effectiveAfterDraft } from "../model/cascade";
+import { effectiveAfterDraft } from "../model/cascade";
 import {
   mergeProjectPublicAccess,
   mergeSubVaultPublicAccess,
   mergeZonePublicAccess,
+  withSubVaultZone,
 } from "../model/rule-edits";
 import type { ProjectVaultSnapshot, PublicAccess, VaultZone } from "../model/types";
 import { discoverProjectVaultFromAppAsync } from "./obsidian";
 import { refreshProjectVaultExplorer } from "./explorer-refresh";
 import { applyProjectVaultHygiene } from "./hygiene";
+import { renderPanelHealth } from "./panel-health";
+import { renderPanelIssues } from "./panel-issues";
+import { renderCascadeTable } from "./panel-cascade";
 
 export type ControlPanelTarget = DashboardTarget;
 
@@ -310,16 +313,6 @@ class VaultControlPanelModal extends Modal {
     ].join(" · ");
   }
 
-  private renderIssues(contentEl: HTMLElement, snapshot: ProjectVaultSnapshot): void {
-    const issues = issuesForTarget(snapshot, this.target);
-    if (issues.length === 0) return;
-    contentEl.createEl("h3", { text: t("vs.panel.issues") });
-    const issueList = contentEl.createEl("ul", { cls: "ve-vault-issues" });
-    for (const issue of issues) {
-      issueList.createEl("li", { text: issue.message, cls: "ve-vault-issue" });
-    }
-  }
-
   private renderProtocol(contentEl: HTMLElement, snapshot: ProjectVaultSnapshot): void {
     contentEl.createEl("h3", { text: t("vs.panel.protocol") });
     const facts =
@@ -403,58 +396,6 @@ class VaultControlPanelModal extends Modal {
           void this.rediscover();
         }),
       );
-  }
-
-  /** Tabla campo × Project / Zona / SubVault → efectivo con su fuente (P197). */
-  private renderCascade(contentEl: HTMLElement, snapshot: ProjectVaultSnapshot): void {
-    contentEl.createEl("h3", { text: t("vs.panel.cascade") });
-    const table = contentEl.createEl("table", { cls: "ve-vault-cascade" });
-    const head = table.createEl("thead").createEl("tr");
-    for (const label of [
-      "",
-      t("vs.panel.scope.project"),
-      t("vs.panel.scope.zone"),
-      t("vs.panel.scope.subvault"),
-      t("vs.panel.cascadeEffective"),
-    ]) {
-      head.createEl("th", { text: label });
-    }
-
-    const body = table.createEl("tbody");
-    for (const row of cascadeRows(snapshot, this.target)) {
-      const tr = body.createEl("tr");
-      tr.createEl("th", {
-        text: row.field === "title" ? t("vs.panel.titleField") : t("vs.panel.publicAccess"),
-      });
-      const access = row.field === "publicAccess";
-      const cell = (value: string | undefined): void => {
-        const text =
-          value === undefined
-            ? "—"
-            : access
-              ? this.displayAccess(value as PublicAccess)
-              : value;
-        tr.createEl("td", { text });
-      };
-      cell(row.levels.project);
-      cell(row.levels.zone);
-      cell(row.levels.subvault);
-
-      const effective =
-        row.effective === undefined
-          ? "—"
-          : access
-            ? this.displayAccess(row.effective as PublicAccess)
-            : row.effective;
-      const source = row.source
-        ? row.source === this.nodeRole()
-          ? t("vs.panel.sourceOwn")
-          : t("vs.panel.sourceInherited", {
-              level: this.scopeLabelFor(row.source),
-            })
-        : "";
-      tr.createEl("td", { text: source ? `${effective} · ${source}` : effective });
-    }
   }
 
   private renderRules(contentEl: HTMLElement): void {
@@ -573,9 +514,22 @@ class VaultControlPanelModal extends Modal {
 
     this.renderSummary(contentEl, snapshot);
     this.renderChildren(contentEl, snapshot);
-    this.renderIssues(contentEl, snapshot);
+    renderPanelIssues(contentEl, this.plugin, this.target, snapshot, {
+      openProtocol: (path) => void this.openProtocol(path),
+      copy: (text) => void this.copy(text),
+      refresh: () => this.rediscover(),
+      zoneDisplay: (zone) => this.zoneDisplay(zone),
+    });
+    renderPanelHealth(contentEl, this.plugin, snapshot, () => this.rediscover());
     this.renderProtocol(contentEl, snapshot);
-    this.renderCascade(contentEl, snapshot);
+    renderCascadeTable(
+      contentEl,
+      snapshot,
+      this.target,
+      this.nodeRole(),
+      (value) => this.displayAccess(value),
+      (role) => this.scopeLabelFor(role),
+    );
     this.renderActions(contentEl, snapshot);
     this.renderRules(contentEl);
   }

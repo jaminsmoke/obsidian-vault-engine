@@ -182,6 +182,33 @@
   font-size: var(--font-ui-small);
 }
 
+.ve-vault-issue-item {
+  margin: 0 0 0.75rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+}
+
+.ve-vault-issue-item .setting-item {
+  padding: 0.35rem 0 0;
+  border: none;
+}
+
+.ve-vault-health-ok .setting-item-name::before {
+  content: "● ";
+  color: var(--text-success);
+}
+
+.ve-vault-health-bad .setting-item-name::before {
+  content: "● ";
+  color: var(--text-error);
+}
+
+.ve-vault-health-na .setting-item-name::before {
+  content: "● ";
+  color: var(--text-faint);
+}
+
 .ve-vault-cascade {
   width: 100%;
   margin: 0 0 1rem;

@@ -51,7 +51,7 @@ export async function shouldOfferProjectVaultInit(
 }
 
 /** Comprueba y, si se solicita, actualiza el .gitignore sin reemplazar contenido concurrente. */
-async function privateIgnore(app: App, folder: string, apply: boolean): Promise<"created" | "updated" | "unchanged" | "needed"> {
+export async function privateIgnore(app: App, folder: string, apply: boolean): Promise<"created" | "updated" | "unchanged" | "needed"> {
   const adapter = app.vault.adapter;
   if (!(await adapter.exists(".gitignore"))) {
     const merged = mergeProjectVaultGitignore("", folder);

@@ -113,7 +113,10 @@ Ajustes → Vault Engine Tools se organiza por páginas:
   puede fijar su `publicAccess` por defecto con Heredar, Denegar o Permitir, y
   el panel avisa antes de dejar el acceso efectivo en Permitir. Ese valor
   efectivo es el que aplica el motor cuando una Lógica privada intenta llamar a
-  una pública. También puedes
+  una pública. Los problemas de contención son accionables (abrir o copiar el
+  protocolo y corregir `zone_mismatch` sin mover carpetas) y la sección **Salud**
+  revisa `.gitignore`, higiene de `app.json`, estructura e iconos, con su acción
+  cuando falta algo. También puedes
   organizar documentos o inicializar el proyecto. Si la bóveda aún no es un Project
   Vault, la página ofrece crearlo. La fila **Ajustes de Obsidian** decide si
   la higiene puede editar `.obsidian/app.json` (preguntar, permitido o no

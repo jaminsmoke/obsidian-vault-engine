@@ -86,6 +86,18 @@ function joinRoot(root: string, relative: string): string {
   return `${base}/${rel}`;
 }
 
+/** Archivos del plan que faltan en disco (comprobación de estructura). */
+export async function missingScaffoldFiles(
+  plan: ScaffoldPlan,
+  exists: (path: string) => Promise<boolean>,
+): Promise<string[]> {
+  const missing: string[] = [];
+  for (const file of plan.files) {
+    if (!(await exists(file.path))) missing.push(file.path);
+  }
+  return missing;
+}
+
 /** Plan de esqueleto vacío: carpetas + protocolos mínimos (sin contenido). */
 export function planEmptyProjectVault(options: ScaffoldProjectOptions): ScaffoldPlan {
   const root = options.root?.trim() ?? "";

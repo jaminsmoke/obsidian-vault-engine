@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 import {
   ICONIC_PLUGIN_ID,
   projectVaultFolderIcons,
+  projectVaultIconStatus,
   syncProjectVaultIcons,
 } from "./iconic";
 
@@ -50,6 +51,27 @@ describe("projectVaultFolderIcons", () => {
     expect(paths).toContain("Público/Lógica");
     expect(paths).not.toContain("Público/Lógica/Workspaces");
     expect(projectVaultFolderIcons()).toHaveLength(8);
+  });
+});
+
+describe("projectVaultIconStatus (P199)", () => {
+  test("sin consentimiento no aplica y no cuenta pendientes", () => {
+    const { app } = appWithIcons();
+    expect(projectVaultIconStatus(app, { integrations: {} })).toEqual({
+      applicable: false,
+      pending: 0,
+    });
+  });
+
+  test("cuenta los iconos que faltan sin escribir", () => {
+    const { app } = appWithIcons({
+      Privado: { icon: "lucide-lock" },
+    });
+    const status = projectVaultIconStatus(app, {
+      integrations: { [ICONIC_PLUGIN_ID]: true },
+    });
+    expect(status.applicable).toBe(true);
+    expect(status.pending).toBe(projectVaultFolderIcons().length - 1);
   });
 });
 

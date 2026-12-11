@@ -3,6 +3,7 @@ import {
   mergeProjectPublicAccess,
   mergeSubVaultPublicAccess,
   mergeZonePublicAccess,
+  withSubVaultZone,
 } from "./rule-edits";
 import type { ProjectVaultProtocol, SubVaultProtocol } from "./types";
 
@@ -60,5 +61,23 @@ describe("edición de reglas (P197)", () => {
     };
     expect(mergeSubVaultPublicAccess(sub, undefined).publicAccess).toBeUndefined();
     expect(mergeSubVaultPublicAccess(sub, "allow").publicAccess).toBe("allow");
+  });
+
+  test("corrige la zona y retira el acceso público ilegal", () => {
+    const sub: SubVaultProtocol = {
+      vaultSystemVersion: 1,
+      kind: "subvault",
+      type: "logica",
+      zone: "private",
+      title: "Lógica",
+      publicAccess: "allow",
+      rules: { title: "Reservado" },
+    };
+    const fixed = withSubVaultZone(sub, "public");
+    expect(fixed.zone).toBe("public");
+    expect(fixed.title).toBe("Lógica");
+    expect(fixed.rules).toEqual({ title: "Reservado" });
+    expect(fixed.publicAccess).toBeUndefined();
+    expect(withSubVaultZone(sub, "private").publicAccess).toBe("allow");
   });
 });

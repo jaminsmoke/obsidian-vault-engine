@@ -55,6 +55,17 @@ El último lote guarda rutas y huellas en `documentMoveJournal` dentro del `data
 
 Si un error interrumpe un movimiento, el diario puede conservar una entrada pendiente y bloquear nuevos lotes y el deshacer automático. Antes de intervenir, haz una copia de seguridad, revisa ambos caminos del archivo y el diario, y recupera los archivos manualmente; solo después de comprobar el resultado retira el diario pendiente de `data.json` con Obsidian cerrado. La herramienta no sustituye una copia de seguridad.
 
+## Zona privada y Git
+
+El panel de control del Project Vault incluye una sección **Salud** que comprueba, sin cambiar nada hasta que pulses su acción:
+
+- que `.gitignore` excluye la carpeta de la zona privada (`/Privado/`);
+- el estado de la higiene de `.obsidian/app.json` (filtros de ruido y detección de extensiones), con el consentimiento de siempre;
+- que están todos los protocolos y carpetas del esqueleto;
+- los iconos de subbóveda cuando Iconic está habilitado y con consentimiento.
+
+Añadir la exclusión no deja de seguir archivos que Git ya versionaba: revísalos antes de publicar. La tabla de problemas de contención explica cada código y, en `zone_mismatch`, ofrece corregir el campo `zone` del `vault.json` sin mover ninguna carpeta; los demás códigos solo abren el protocolo y explican el arreglo.
+
 ## Comprobación antes de publicar
 
 CI y el workflow de release revisan los archivos versionados de la revisión con Gitleaks y ocultan los valores detectados en el log. La comprobación también bloquea los `data.json` de plugins y las filas generadas en `_datos/` si se añaden a Git. Si un ejemplo genera un falso positivo, ajusta el ejemplo o documenta una excepción limitada a ese caso.

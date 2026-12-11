@@ -1,3 +1,4 @@
+import { allowsPublicAccessRule } from "../protocol/rules";
 import type {
   ProjectVaultProtocol,
   PublicAccess,
@@ -54,6 +55,19 @@ export function mergeProjectPublicAccess(
   } else {
     delete next.rules;
   }
+  return next;
+}
+
+/**
+ * Corrige la zona de una subbóveda (P199, `zone_mismatch`) al de su carpeta.
+ * Conserva título y resto del protocolo; retira `publicAccess` si deja de ser legal.
+ */
+export function withSubVaultZone(
+  protocol: SubVaultProtocol,
+  zone: VaultZone,
+): SubVaultProtocol {
+  const next: SubVaultProtocol = { ...protocol, zone };
+  if (!allowsPublicAccessRule(zone, protocol.type)) delete next.publicAccess;
   return next;
 }
 
