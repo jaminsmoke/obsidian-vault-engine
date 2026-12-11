@@ -23,6 +23,8 @@ export const settingsEn = {
   "settings.keyScopeUndeterminedBadge": "Scope undetermined",
   "settings.keyScopeUndetermined": "The scope could not be determined ({reason}). The saved scope was left unchanged. Retry; a new key is not required.",
   "settings.retryScope": "Retry",
+  "settings.secretChange": "Change",
+  "settings.secretAdd": "Add",
   "settings.keepPreviousWithKey": "{message} The previous key is kept (…{last4}) —scope: {scope}—.",
   "settings.testOkScope": "{count} tools · scope: {scope}",
   "settings.keyUnlinked": "Project API key unlinked.",

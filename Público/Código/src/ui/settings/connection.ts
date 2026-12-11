@@ -11,6 +11,7 @@ import {
 import { groupUserIds } from "../../integrations/others/composio/user-ids";
 import { ConfirmMessageModal, UserIdPickerModal } from "../modals";
 import type { KeyCapabilityProbe } from "../../integrations/others/composio/scope-probe";
+import { localizeSecretControl } from "../../modules/workflows/ui/inspector/field-label";
 import type { VaultEngineSettingTab } from "./tab";
 import type { ApiKeyScope } from "../../core/plugin-settings";
 
@@ -149,6 +150,8 @@ export function renderKeyRow(
   if (store) {
     const secret = new SecretComponent(this.app, setting.controlEl);
     if (secretId) secret.setValue(secretId);
+    localizeSecretControl(setting.controlEl);
+    queueMicrotask(() => localizeSecretControl(setting.controlEl));
     secret.onChange((id) => {
       void (async () => {
         if (this.keyFeedback?.kind === "project") this.keyFeedback = null;

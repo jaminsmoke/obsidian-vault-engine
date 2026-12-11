@@ -10,8 +10,8 @@
   background: var(--background-primary, #191720);
 }
 .ve-workflow-editor h2, .ve-workflow-editor p, .ve-workflow-editor h3, .ve-workflow-editor pre { margin: 0; }
-.ve-workflow-editor-toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; }
-.ve-workflow-editor-toolbar label { display: grid; gap: 3px; }
+.ve-workflow-editor-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ve-workflow-editor-toolbar label { display: inline-flex; align-items: center; gap: 6px; }
 .ve-workflow-editor-toolbar label, .ve-workflow-editor [role="status"] {
   font-size: .88em;
   color: var(--text-muted, #c0b8cc);
@@ -28,7 +28,14 @@
   border-radius: 7px;
   touch-action: none;
 }
-.ve-workflow-editor canvas:focus-visible { outline: 2px solid var(--interactive-accent, #c0a3ff); }
+.ve-workflow-editor canvas:focus {
+  outline: 1px solid var(--background-modifier-border);
+  outline-offset: 0;
+}
+.ve-workflow-editor canvas:focus-visible {
+  outline: 2px solid var(--interactive-accent, #c0a3ff);
+  outline-offset: 2px;
+}
 .ve-workflow-editor canvas[data-cursor="grab"] { cursor: grab; }
 .ve-workflow-editor canvas[data-cursor="move"] { cursor: move; }
 .ve-workflow-editor canvas[data-cursor="crosshair"] { cursor: crosshair; }

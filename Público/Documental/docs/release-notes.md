@@ -7,6 +7,7 @@ Cuerpo publicado en cada release de GitHub.
 - **Alcance de Composio ante fallos transitorios (P221).** La sonda degrada la clave a solo lectura solo ante un HTTP 403. Un error de red, un 429 o un 5xx deja el alcance sin determinar, no lo guarda como degradación y Conexión y Estado ofrecen reintentar sin pedir otra clave. El aviso de clave de solo lectura ya no promete el catálogo de apps, que sigue necesitando sesión.
 - **Lint en Windows (P222).** `npm`, `pnpm` y `yarn` se lanzan por su shim `.cmd` sin activar un shell (`bun` sigue siendo un ejecutable). Si el proceso no arranca, el mensaje nombra el binario y la causa. «Confiar en esta carpeta» avisa de que también confía en notas y bloques, y en la raíz del proyecto el modo seguro explica por qué no puede ejecutarse.
 - **Cifrado de SecretStorage (P223).** Si `@electron/remote` no está en el renderer, Windows y macOS dejan de mostrar el ámbar «Cifrado no confirmado»: el cifrado lo hace el proceso principal (DPAPI / Keychain). Linux sin poder leer el backend pasa a «no comprobable», distinto del aviso ámbar de `basic_text` o de `isEncryptionAvailable()` en falso.
+- **Editor de workflows (P224).** Los subtítulos de nodo en tema claro pasan a texto oscuro legible. La etiqueta Evento queda en línea con su desplegable y el borde morado del lienzo solo destaca al enfocar con teclado. El inspector traduce las claves de campo y el botón Change de Conexión. La clave `wf.editor.webgl` pasa a Canvas 2D y desaparece `webglUsingCanvas`.
 
 ## 0.8.92
 

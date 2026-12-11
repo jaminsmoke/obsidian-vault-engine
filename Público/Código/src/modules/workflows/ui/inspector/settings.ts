@@ -2,6 +2,7 @@ import { prettyJson } from "../../../../core/data/json";
 import { t } from "../../../../core/i18n";
 import { nodeLibrary } from "../../nodes/library";
 import type { WorkflowNode } from "../../nodes/types";
+import { inspectorFieldLabel } from "./field-label";
 
 export function section(parent: HTMLElement, title: string): HTMLElement {
   const box = parent.createDiv({ cls: "ve-workflow-inspector-section" });
@@ -61,8 +62,10 @@ export function renderSettings(parent: HTMLElement, node: WorkflowNode): HTMLEle
   }
   const table = box.createEl("table", { cls: "ve-workflow-inspector-table" });
   for (const [key, text] of rows) {
+    const label = inspectorFieldLabel(key);
     const row = table.createEl("tr");
-    row.createEl("th", { text: key, attr: { scope: "row" } });
+    const head = row.createEl("th", { text: label.text, attr: { scope: "row" } });
+    if (label.title) head.title = label.title;
     row.createEl("td", { text });
   }
   return box;

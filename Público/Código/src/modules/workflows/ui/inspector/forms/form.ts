@@ -1,12 +1,15 @@
 import { t } from "../../../../../core/i18n";
 import { errorMessage } from "../../../../../core/runtime/errors";
+import { inspectorFieldLabel } from "../field-label";
 
 export type SaveNode = (patch: Record<string, unknown>, notice?: string) => Promise<void>;
 export type RenderedEditor = { setRunning: (running: boolean) => void };
 
 export function formRow(form: HTMLElement, title: string) {
+  const label = inspectorFieldLabel(title);
   const row = form.createEl("label", { cls: "ve-workflow-inspector-row" });
-  const name = row.createSpan({ cls: "ve-workflow-inspector-label", text: title });
+  const name = row.createSpan({ cls: "ve-workflow-inspector-label", text: label.text });
+  if (label.title) name.title = label.title;
   return { row, name };
 }
 

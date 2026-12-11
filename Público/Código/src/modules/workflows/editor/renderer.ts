@@ -17,6 +17,7 @@ import {
   type Point,
   type Rect,
 } from "./renderer-geometry";
+import { headerSubtitleCss } from "./renderer-contrast";
 import { drawHeaderIcon, headerStyleFor } from "./renderer-icons";
 
 /**
@@ -32,7 +33,7 @@ export type Renderer = {
 
 export class WorkflowGraphicsError extends Error {
   constructor() {
-    super(t("wf.editor.webgl"));
+    super(t("wf.editor.canvas"));
   }
 }
 
@@ -347,7 +348,7 @@ export function createRenderer(canvas: HTMLCanvasElement, signal: AbortSignal, c
     ctx!.fillText(fitText(node.title, NODE_WIDTH - 44), rect.x + 36, rect.y + 8);
     if (node.annotation) {
       ctx!.font = `11px ${fontFamily}`;
-      ctx!.fillStyle = "rgba(240,240,240,0.78)";
+      ctx!.fillStyle = headerSubtitleCss(palette.light);
       ctx!.fillText(fitText(node.annotation, NODE_WIDTH - 44), rect.x + 36, rect.y + 28);
     }
     ctx!.restore();
