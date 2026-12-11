@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.90
+
+- **Sidebar y visor en el panel de control (P213).** El dashboard deja la columna infinita de secciones plegables por un layout estilo Ajustes: a la izquierda, el árbol Proyecto → Zonas → SubVaults (con el contador de problemas de cada nodo) y, debajo, el menú de secciones del nodo elegido; a la derecha, el visor muestra **una sola sección cada vez** —Alertas, Detalles (por defecto al abrir, también en Zona en solo lectura), Salud, Reglas, Herencia o Avanzado— sin breadcrumb ni sección Contenido. El modal se ensancha a 920px y en pantallas estrechas el sidebar pasa a franja superior.
+
 ## 0.8.89
 
 - **Descripciones por tipo y comodidad en Reglas (P212).** Al elegir el tipo en el alta de una regla aparece una descripción breve integrada que explica qué comprueba cada tipo (máx. líneas, lint del proyecto o enlaces), junto a etiquetas visibles en los campos de script. El formulario de alta se pliega cuando ya hay reglas, la meta de cada fila deja de repetir el tipo y el estado de fallo por enlaces se lee en una línea con el peor caso en el tooltip y en Salud.
