@@ -97,7 +97,7 @@ export const vaultSystemEn = {
   "vs.panel.ruleLintScriptLabel": "Lint script (package.json)",
   "vs.panel.ruleMaxWarningsLabel": "Max warnings",
   "vs.panel.open": "Open control panel",
-  "cmd.openVaultPanel": "Open the Project Vault panel",
+  "cmd.openVaultPanel": "Open Project Vault control panel",
   "vs.panel.save": "Save",
   "vs.panel.saved": "Vault rules saved.",
   "vs.panel.noSnapshot": "No Project Vault is loaded.",

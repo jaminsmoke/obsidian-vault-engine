@@ -70,7 +70,7 @@ export function registerPluginCommands(plugin: VaultEnginePlugin): void {
 
   plugin.addCommand({
     id: "connect-toolkit",
-    name: t("modal.connect.title"),
+    name: t("cmd.connectToolkit"),
     callback: () => new ConnectModal(plugin.app, plugin).open(),
   });
 

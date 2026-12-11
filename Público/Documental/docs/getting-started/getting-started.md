@@ -46,7 +46,7 @@ probando con lecturas; la escritura se activa cuando tú decidas.
 Sin clave guardada, el **asistente de configuración** se abre solo al activar
 el plugin. Te guía paso a paso: crear la clave, probarla, conectar una app e
 insertar un bloque de ejemplo. Puedes saltarlo y volver cuando quieras,
-desde el comando *Abrir el asistente de configuración de Composio* o desde el
+desde el comando *Abrir asistente de configuración de Composio* o desde el
 botón en Ajustes.
 
 Para hacerlo a mano, en Ajustes → Vault Engine Tools:

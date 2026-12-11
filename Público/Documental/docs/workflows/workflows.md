@@ -104,7 +104,7 @@ El nodo `event` decide el arranque. Los tres subtipos:
   carpetas de confianza. Las notas Markdown normales no se autoejecutan al
   abrirse: se ejecutan con su botón.
 - **Personalizado (`custom`):** se lanza por nombre con el comando
-  **Lanzar un evento**, que muestra un selector y, si el evento
+  **Lanzar evento…**, que muestra un selector y, si el evento
   declara parámetros, un formulario. Los nombres son únicos en la bóveda;
   si uno se repite, el selector indica las rutas afectadas y permite seguir
   con los demás. Un evento custom sin workflow no entra en el registro.
@@ -180,7 +180,7 @@ Sin nodo elegido muestra la lista y el estado del workflow. Al pasar a una
 nota, la pestaña se pospone o se cierra; el ajuste **Abrir el inspector con
 el workflow** (Ajustes → Integraciones → Obsidian) lo desactiva, y si cierras la pestaña no
 vuelve sola para ese workflow hasta que abras otro. También se abre con el
-comando **Inspeccionar el workflow activo**.
+comando **Inspeccionar workflow activo**.
 
 Ahí ves los ajustes del nodo, su última ejecución —entrada, salidas por
 puerto y tiempo— y el error si lo hubo. En un nodo `call` verás además lo

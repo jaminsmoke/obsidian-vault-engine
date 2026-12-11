@@ -12,7 +12,7 @@ Herramientas** y puedes abrirlo de
 tres formas equivalentes:
 
 - Con el **icono de puzzle** de la barra lateral.
-- Con el comando **Abrir ajustes de Vault Engine**.
+- Con el comando **Abrir ajustes** (o **Abrir herramientas de Composio**, que va directo al panel).
 - Desde el elemento **Vault Engine** de la barra de estado.
 
 Si todavía no has guardado la clave del proyecto, el panel te muestra un

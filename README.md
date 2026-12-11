@@ -89,7 +89,7 @@ Available types: `value`, `fields`, `list`, `table`, `chart`, `timeline`, `form`
 
 ## Usage
 
-- Open the panel in **Settings → Vault Engine → Tools**, or from the puzzle icon, the **Open Vault Engine settings** command or the **Vault Engine** status bar item.
+- Open the panel in **Settings → Vault Engine → Tools**, or from the puzzle icon, the **Open settings** or **Open Composio tools** commands or the **Vault Engine** status bar item.
 - Search for a tool, fill in the fields and press **Run**.
 - **Use current note** fills content fields from the open note.
 - **Insert result** pastes the JSON into the note.
