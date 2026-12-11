@@ -2,6 +2,11 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.84
+
+- **Sin sección Protocolo (P203).** El panel reordena a Alertas → Salud → Reglas → Contenido y deja el JSON del protocolo, copiarlo y re-descubrir en una sección «Avanzado» cerrada por defecto al final. Los hechos fijos quedan en la cabecera (chips y meta) y donde importan.
+- **Reglas en filas claras (P204).** Cada regla (Título y Acceso a público) se presenta como una fila a ancho completo con su línea de herencia Proyecto → Zona → Subbóveda: nodos definidos, heredados y ganador marcados, efectivo en vivo con chip de color semántico y fuente. Las etiquetas cambian por nivel (en Proyecto y Zona, el acceso es el valor *por defecto* para sus Lógica privadas) y las filas no aplicables se muestran atenuadas con su motivo.
+
 ## 0.8.83
 
 - **Panel reordenado y titulado por nodo (P200).** El dashboard abre con Alertas, sigue con Salud, Protocolo, Reglas y Contenido, y cada sección se puede plegar conservando su estado al guardar o re-descubrir. El título del modal identifica el nodo y su ámbito («ObsidianVaultEngine · Proyecto», «Privado · Zona», «Lógica · Subbóveda»), y los datos del resumen pasan a una cabecera compacta.
