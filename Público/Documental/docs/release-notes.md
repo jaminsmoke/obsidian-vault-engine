@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.74
+
+- **Pestañas con el nombre del archivo.** Las vistas de workflow y work page refrescan su título al terminar de cargar el archivo y al restaurar el layout, en vez de quedarse con el identificador técnico `composio-*`. El texto de respaldo de work page ya está traducido (es/en).
+
 ## 0.8.73
 
 - **El organizador avisa antes de perder el deshacer.** Al mover un lote nuevo con otro sin deshacer, pide confirmación y dice cuántos archivos dejarán de poder volver. Deshacer ahora explica los archivos que ya estaban en su sitio, distingue conflictos reales y refresca el listado para no decir que no hay documentos cuando han vuelto a la raíz.

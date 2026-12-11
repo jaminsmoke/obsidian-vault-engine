@@ -3,10 +3,12 @@ import {
   MarkdownRenderer,
   TextFileView,
   type MarkdownPostProcessorContext,
+  type TFile,
   type WorkspaceLeaf,
 } from "obsidian";
 import { t } from "../../core/i18n";
 import { errorMessage } from "../../core/runtime/errors";
+import { refreshLeafHeader } from "../../core/runtime/leaf-header";
 import type VaultEnginePlugin from "../../main";
 import { WorkflowCard } from "../workflows/ui/card/card";
 import { registerWorkpageOpening, type WorkpageOpening } from "./open-context";
@@ -46,11 +48,17 @@ export class WorkpageView extends TextFileView {
   }
 
   getDisplayText(): string {
-    return this.file?.basename ?? "Work page";
+    return this.file?.basename ?? t("wp.viewTitle");
   }
 
   getIcon(): string {
     return "layout-dashboard";
+  }
+
+  /** P194: el título depende del archivo; refresca la pestaña al cargarlo. */
+  async onLoadFile(file: TFile): Promise<void> {
+    await super.onLoadFile(file);
+    refreshLeafHeader(this.leaf);
   }
 
   async onOpen(): Promise<void> {

@@ -716,6 +716,7 @@ export const en = {
   "wf.pickWorkflow": "Search for the workflow you want to call…",
   "wp.formatMarkdown": "Format · Markdown",
   "wp.formatJson": "Format · JSON",
+  "wp.viewTitle": "Work page",
   "wp.details": "Page details",
   "wp.bannerMissing": "Image not found: {path}",
   "wp.noWorkflows": "This page does not reference any workflow yet.",

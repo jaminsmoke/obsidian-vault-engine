@@ -721,6 +721,7 @@ export const es: Record<MessageKey, string> = {
   "wf.pickWorkflow": "Busca el workflow que quieres llamar…",
   "wp.formatMarkdown": "Formato · Markdown",
   "wp.formatJson": "Formato · JSON",
+  "wp.viewTitle": "Página de trabajo",
   "wp.details": "Detalles de la página",
   "wp.bannerMissing": "No se encontró la imagen: {path}",
   "wp.noWorkflows": "Esta página aún no referencia ningún workflow.",

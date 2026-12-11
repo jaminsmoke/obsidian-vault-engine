@@ -1,6 +1,7 @@
-import { TextFileView, type WorkspaceLeaf } from "obsidian";
+import { TextFileView, type TFile, type WorkspaceLeaf } from "obsidian";
 import { t } from "../../../core/i18n";
 import { errorMessage } from "../../../core/runtime/errors";
+import { refreshLeafHeader } from "../../../core/runtime/leaf-header";
 import type VaultEnginePlugin from "../../../main";
 import { isWorkflowExtension, workflowFileExtensions } from "../document/format";
 import type { WorkflowSnapshot } from "../engine/controller";
@@ -22,6 +23,12 @@ export class WorkflowFileView extends TextFileView {
   getViewType() { return WORKFLOW_EDITOR_VIEW; }
   getDisplayText() { return this.file?.basename ?? t("wf.editor.canvas"); }
   getIcon() { return "workflow"; }
+
+  /** P194: el título depende del archivo; refresca la pestaña al cargarlo. */
+  async onLoadFile(file: TFile): Promise<void> {
+    await super.onLoadFile(file);
+    refreshLeafHeader(this.leaf);
+  }
 
   async onOpen() {
     this.opened = true;
@@ -140,6 +147,8 @@ export function registerWorkflowEditor(plugin: VaultEnginePlugin): void {
   };
   workspace.onLayoutReady(() => {
     for (const leaf of workspace.getLeavesOfType("canvas")) void restored(leaf);
+    // P194: pestañas restauradas antes de registrar la vista recuperan el título.
+    for (const leaf of workspace.getLeavesOfType(WORKFLOW_EDITOR_VIEW)) refreshLeafHeader(leaf);
   });
   plugin.registerEvent(workspace.on("active-leaf-change", (leaf) => { void restored(leaf); }));
 }
