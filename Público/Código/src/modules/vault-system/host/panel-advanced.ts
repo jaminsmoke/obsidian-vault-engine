@@ -2,7 +2,7 @@ import { Setting, setIcon, type App, type DataAdapter } from "obsidian";
 import { t } from "../../../core/i18n";
 import type { ProjectVaultSnapshot, VaultZone } from "../model/types";
 import { confirmCommitGate } from "./commit-gate";
-import { defaultLintExec } from "./user-rule-evaluation";
+import { defaultLintExec } from "./lint-exec";
 
 /** Etiqueta localizada de la zona (compartida por cabecera, detalles e issues). */
 export function zoneDisplayLabel(zone: VaultZone): string {

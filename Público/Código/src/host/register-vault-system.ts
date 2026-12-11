@@ -15,7 +15,7 @@ import {
   registerProjectVaultInitOffer,
   registerVaultControlMenu,
   openVaultControlPanel,
-} from "../modules/vault-system";
+} from "../modules/vault-system/host";
 
 /** Registra explorer, oferta de init, discover y comando Project Vault. */
 export function registerVaultSystemHost(plugin: VaultEnginePlugin): void {

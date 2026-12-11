@@ -13,11 +13,10 @@ import type { ControlPanelTarget } from "./control-panel";
 import {
   clearVaultTags,
   isHtmlElement,
-  paintFolderTitle,
   ROOT_CLASS,
-  rootItemContainer,
   titleHasVaultChrome,
-} from "./explorer-dom";
+} from "./explorer-trailing";
+import { paintFolderTitle, rootItemContainer } from "./explorer-dom";
 import { clearMemberMarks, markProjectMembers } from "./explorer-members";
 import {
   ensureSyntheticRoot,

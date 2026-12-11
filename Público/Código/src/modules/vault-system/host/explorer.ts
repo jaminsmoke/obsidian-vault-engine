@@ -1,6 +1,7 @@
 import type { Plugin } from "obsidian";
 import type VaultEnginePlugin from "../../../main";
-import { isHtmlElement, ROOT_CLASS, rootItemContainer } from "./explorer-dom";
+import { isHtmlElement, ROOT_CLASS } from "./explorer-trailing";
+import { rootItemContainer } from "./explorer-dom";
 import {
   isExplorerPaintLocked,
   onExplorerPaintUnlock,
@@ -16,7 +17,6 @@ import { clearMemberMarks } from "./explorer-members";
 import { teardownSyntheticRoot } from "./explorer-synthetic-root";
 
 export { refreshProjectVaultExplorer } from "./explorer-refresh";
-export { isExplorerPaintLocked, withExplorerPaintLock } from "./explorer-paint-lock";
 
 /** True si falta el root sintético en algún file explorer visible. */
 function projectRootMissing(plugin: VaultEnginePlugin): boolean {

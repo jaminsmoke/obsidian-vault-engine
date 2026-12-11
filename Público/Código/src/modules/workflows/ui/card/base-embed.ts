@@ -1,6 +1,6 @@
 import { Component, MarkdownRenderer, type App } from "obsidian";
 import { errorMessage } from "../../../../core/runtime/errors";
-import { isUnderLogical } from "../../../vault-system/logical";
+import { isUnderLogical } from "../../../vault-system";
 
 /** Reabre la vista nativa cuando se publica una generación de archivos nueva. */
 export class WorkflowBaseEmbed extends Component {

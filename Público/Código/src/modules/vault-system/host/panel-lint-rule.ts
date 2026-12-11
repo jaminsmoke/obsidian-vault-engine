@@ -9,13 +9,13 @@ import type { ProjectVaultSnapshot, ScopeUserRule } from "../model/types";
 import { effectiveUserRules } from "../model/user-rules";
 import {
   decideLintRun,
-  defaultLintExec,
   executeResolvedLint,
-  lintSafeModeBlock,
   resolveLintCommand,
   type ResolvedLintCommand,
-  type RuleEvalAdapter,
-} from "./user-rule-evaluation";
+} from "../evaluation/lint";
+import { defaultLintExec } from "./lint-exec";
+import { lintSafeModeBlock } from "../evaluation/lint-bin";
+import type { RuleEvalAdapter } from "../evaluation/types";
 
 /** Ruta del subárbol que evalúa las reglas del ámbito abierto. */
 export function userRuleScopePath(

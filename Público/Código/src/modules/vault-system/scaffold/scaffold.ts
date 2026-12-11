@@ -7,9 +7,6 @@ import {
   type ScaffoldProjectOptions,
 } from "./scaffold-plan";
 
-export type { ScaffoldFile, ScaffoldPlan, ScaffoldProjectOptions } from "./scaffold-plan";
-export { planEmptyProjectVault } from "./scaffold-plan";
-
 /**
  * Crea en el vault Obsidian el esqueleto vacío del Project Vault.
  * No sobrescribe protocolos existentes.

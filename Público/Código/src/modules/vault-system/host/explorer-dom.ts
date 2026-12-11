@@ -21,28 +21,6 @@ import {
   WARNING_CLASS,
 } from "./explorer-trailing";
 
-export {
-  TAG_CLASS,
-  ROLE_TAG_CLASS,
-  TRACK_CLASS,
-  CONTROL_CLASS,
-  TRAILING_CLASS,
-  WARNING_CLASS,
-  ROOT_CLASS,
-  MEMBER_CLASS,
-  ROLE_ATTR,
-  CONTROL_BOUND_ATTR,
-  ROOT_ATTR,
-  BOUND_ATTR,
-  isHtmlElement,
-  ensureTrailing,
-  ensureTag,
-  clearVaultTags,
-  orderTrailing,
-  titleHasVaultChrome,
-  isOwnPaintNode,
-} from "./explorer-trailing";
-
 /**
  * Contenedor de ítems de primer nivel del file explorer.
  * Prefiere el wrap cuyos hijos son carpetas/archivos del árbol (no un empty-state).

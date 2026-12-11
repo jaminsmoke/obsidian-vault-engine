@@ -36,7 +36,7 @@ async function listRootEntryNames(plugin: VaultEnginePlugin): Promise<string[]> 
 }
 
 /** True si conviene ofrecer el init (sin protocolo + raíz casi vacía). */
-export async function shouldOfferProjectVaultInit(
+async function shouldOfferProjectVaultInit(
   plugin: VaultEnginePlugin,
 ): Promise<boolean> {
   if (plugin.settings.projectVaultInitSkipped) return false;

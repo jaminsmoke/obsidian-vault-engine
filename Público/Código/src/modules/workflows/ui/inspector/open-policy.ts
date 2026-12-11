@@ -1,4 +1,4 @@
-import { isUnderLogical } from "../../../vault-system/logical";
+import { isUnderLogical } from "../../../vault-system";
 import { isCanvasPath, isWorkflowPath } from "../../document/format";
 
 /** Un `.workflow` siempre; un `.canvas` solo dentro de Lógica. */

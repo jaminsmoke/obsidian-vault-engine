@@ -1,6 +1,6 @@
 import type { App } from "obsidian";
 import { t } from "../../../core/i18n";
-import type { LintExec } from "./user-rule-evaluation";
+import type { LintExec } from "../evaluation/lint";
 
 import { COMMIT_GATE_SCRIPT } from "./commit-gate-script";
 

@@ -1,10 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import {
-  countLines,
-  evaluateMarkdownClean,
-  evaluateMaxLines,
-  type RuleEvalAdapter,
-} from "./user-rule-evaluation";
+import { countLines, type RuleEvalAdapter } from "../evaluation/types";
+import { evaluateMarkdownClean, evaluateMaxLines } from "../evaluation/files";
 
 function fakeAdapter(files: Record<string, string>, configDir?: string): RuleEvalAdapter {
   const foldersOf = (path: string): string[] => {

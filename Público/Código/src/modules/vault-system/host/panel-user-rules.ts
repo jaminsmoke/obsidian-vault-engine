@@ -20,7 +20,8 @@ import {
 } from "../protocol/user-rules";
 import { panelChip } from "./panel-chips";
 import { actionButton, numberInput, renderRuleCreateForm } from "./panel-rule-form";
-import { evaluateUserRuleCached, type RuleEvalAdapter } from "./user-rule-evaluation";
+import { evaluateUserRuleCached } from "../evaluation/cached";
+import type { RuleEvalAdapter } from "../evaluation/types";
 import { runPanelLintRule, userRuleScopePath } from "./panel-lint-rule";
 
 export { runPanelLintRule, userRuleScopePath };

@@ -1,7 +1,7 @@
 import { TFile, TFolder, normalizePath, parseYaml, type App, type Vault } from "obsidian";
 import { t } from "../../../core/i18n";
 import { ensureLeafFolder } from "../../../core/runtime/vault-path";
-import { isUnderLogical, logicalRoots } from "../../vault-system/logical";
+import { isUnderLogical, logicalRoots } from "../../vault-system";
 import { manifestName, isProjectionManifest, rowFilePattern, type BaseProjection } from "./rows";
 import { publishPrepared } from "./swap";
 import { BasePublications } from "./publications";

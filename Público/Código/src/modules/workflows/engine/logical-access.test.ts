@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test";
-import { effectivePublicAccessForPath } from "../../vault-system/model/effective-access";
-import type {
-  ProjectVaultSnapshot,
-  PublicAccess,
-} from "../../vault-system/model/types";
+import {
+  effectivePublicAccessForPath,
+  type ProjectVaultSnapshot,
+  type PublicAccess,
+} from "../../vault-system";
 import { assertLogicalCallAllowed } from "./logical-access";
 
 function snapshot(options: {

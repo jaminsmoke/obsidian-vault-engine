@@ -13,7 +13,7 @@ import {
   serializeProjectVaultProtocol,
   serializeSubVaultProtocol,
 } from "../protocol/format";
-export type ScaffoldFile = {
+type ScaffoldFile = {
   path: string;
   content: string;
 };

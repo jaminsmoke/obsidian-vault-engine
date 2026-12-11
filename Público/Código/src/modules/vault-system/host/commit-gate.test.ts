@@ -12,7 +12,7 @@ import {
   uninstallCommitGate,
   type CommitGateAdapter,
 } from "./commit-gate";
-import type { LintExec } from "./user-rule-evaluation";
+import type { LintExec } from "../evaluation/lint";
 
 function fakeAdapter(initial: Record<string, string> = {}): {
   adapter: CommitGateAdapter;

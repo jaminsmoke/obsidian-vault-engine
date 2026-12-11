@@ -6,9 +6,8 @@ import {
   openDocumentMoves,
   openInitProjectVaultModal,
   openVaultControlPanel,
-  subvaultTypeDisplay,
-} from "../../../modules/vault-system";
-import type { ProjectVaultSnapshot } from "../../../modules/vault-system/model/types";
+} from "../../../modules/vault-system/host";
+import { type ProjectVaultSnapshot, subvaultTypeDisplay } from "../../../modules/vault-system";
 import type { VaultEngineSettingTab } from "../tab";
 
 function gitLabel(snapshot: ProjectVaultSnapshot): string {

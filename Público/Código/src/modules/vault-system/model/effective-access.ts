@@ -7,7 +7,7 @@ import type {
 } from "./types";
 
 /** Subbóveda que contiene la ruta (o coincide con ella). */
-export function subvaultContaining(
+function subvaultContaining(
   path: string,
   snapshot: ProjectVaultSnapshot,
 ): SubVaultRef | undefined {
@@ -22,7 +22,7 @@ export function subvaultContaining(
  * `publicAccess` efectivo de una Lógica privada: Project → Zona → SubVault,
  * campo a campo, con defecto seguro `deny`.
  */
-export function effectivePublicAccessForSubvault(
+function effectivePublicAccessForSubvault(
   snapshot: ProjectVaultSnapshot,
   sub: SubVaultRef,
 ): PublicAccess {

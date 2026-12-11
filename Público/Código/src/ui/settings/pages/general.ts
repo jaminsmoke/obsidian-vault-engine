@@ -1,6 +1,6 @@
 import type { SettingDefinitionItem } from "obsidian";
 import { normalizeLocaleMode, setLocaleMode, t, type LocaleMode } from "../../../core/i18n";
-import { refreshProjectVaultExplorer } from "../../../modules/vault-system";
+import { refreshProjectVaultExplorer } from "../../../modules/vault-system/host";
 import type { VaultEngineSettingTab } from "../tab";
 import { rememberSection } from "./remember-section";
 import { buildVaultsSettingsPage } from "./vaults";

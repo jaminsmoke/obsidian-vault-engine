@@ -20,7 +20,7 @@ import {
   userRuleKindLabel,
   userRuleParamsSummary,
 } from "../protocol/user-rules";
-import { evaluateUserRuleCached } from "./user-rule-evaluation";
+import { evaluateUserRuleCached } from "../evaluation/cached";
 import { ruleEvalAdapterForApp } from "./obsidian";
 import { panelChip } from "./panel-chips";
 

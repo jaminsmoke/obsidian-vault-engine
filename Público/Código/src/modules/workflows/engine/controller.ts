@@ -16,7 +16,7 @@ import type { EventKind } from "../nodes/types";
 import { graphNeedsWriteConfirm } from "./write-confirm";
 import { projectBaseRows } from "../storage/rows";
 import { publishBaseRows } from "../storage/vault";
-import { canUseLogicalWorkflows } from "../../vault-system/logical";
+import { canUseLogicalWorkflows } from "../../vault-system";
 import { runDataviewQuery } from "../../../integrations/obsidian/dataview";
 import { createNoteFromTemplate } from "../../../integrations/obsidian/templater";
 import { enterCall, type CallFrame } from "./calls";

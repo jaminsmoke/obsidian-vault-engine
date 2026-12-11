@@ -25,7 +25,7 @@ import {
 import { cascadeRowsAfterDraft, effectiveAfterDraft } from "../model/cascade";
 import { persistControlDraft } from "./panel-persist";
 import { effectiveUserRules, ownScopeUserRules } from "../model/user-rules";
-import { clearUserRuleEvaluationCache } from "./user-rule-evaluation";
+import { clearUserRuleEvaluationCache } from "../evaluation/cached";
 import {
   publicationDisplayForSnapshot,
   renderPanelAdvanced,

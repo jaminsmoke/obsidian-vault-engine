@@ -1,6 +1,5 @@
 import { t } from "../../../core/i18n";
-import { logicalRoot } from "../../vault-system/logical";
-import type { VaultZone } from "../../vault-system/model/types";
+import { logicalRoot, type VaultZone } from "../../vault-system";
 import { WORKFLOW_FILE_EXTENSION, WORKPAGE_FILE_EXTENSION } from "../shared/extensions";
 
 function fileFromTitle(

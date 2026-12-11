@@ -1,10 +1,11 @@
 import {
   ALL_VAULT_TYPES,
   ALL_VAULT_ZONES,
-  ZONE_FOLDER,
   subvaultFolder,
-} from "../../modules/vault-system/model/paths";
-import type { VaultType, VaultZone } from "../../modules/vault-system/model/types";
+  type VaultType,
+  type VaultZone,
+  ZONE_FOLDER,
+} from "../../modules/vault-system";
 import { hasIntegrationConsent } from "./plugins";
 
 /** Id de comunidad de Iconic (sustituto mantenido de Iconize). */

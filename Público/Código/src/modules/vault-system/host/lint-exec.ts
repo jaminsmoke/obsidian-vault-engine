@@ -1,16 +1,9 @@
 /**
- * Fachada de host (P219): el núcleo puro vive en `../evaluation/`; aquí solo
- * queda el `execFile` por defecto, que necesita el `require` de Electron.
+ * `execFile` por defecto para el lint del proyecto (necesita el `require` de
+ * Electron, por eso vive en host). El núcleo puro está en `../evaluation/`.
  */
 import { lintProcessInvocation } from "../evaluation/lint-bin";
 import type { LintExecResult } from "../evaluation/lint";
-
-export * from "../evaluation/types";
-export * from "../evaluation/files";
-export * from "../evaluation/links";
-export * from "../evaluation/lint";
-export * from "../evaluation/lint-bin";
-export * from "../evaluation/cached";
 
 type NodeChildProcess = {
   execFile: (

@@ -2,11 +2,11 @@ import { describe, expect, test } from "bun:test";
 import {
   decideLintRun,
   evaluateLintClean,
-  evaluateLinkCheck,
   resolveLintCommand,
   type LintExec,
-  type RuleEvalAdapter,
-} from "./user-rule-evaluation";
+} from "../evaluation/lint";
+import { evaluateLinkCheck } from "../evaluation/links";
+import type { RuleEvalAdapter } from "../evaluation/types";
 
 function fakeAdapter(files: Record<string, string>): RuleEvalAdapter {
   const foldersOf = (path: string): string[] => {
