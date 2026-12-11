@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.88
+
+- **Lint y enlaces como reglas personalizadas (P208).** El catálogo cerrado crece con dos tipos: `lintClean` para subbóvedas de código —delega en el script `lint` del `package.json` de la propia subbóveda (runner por lockfile: bun/pnpm/yarn/npm), cuenta errores y warnings contra tu máximo, y **solo se ejecuta al pulsar «Ejecutar lint»**, nunca al abrir el panel— y `linkCheck` para Documental y Lógica, que comprueba automáticamente wikilinks, enlaces markdown y referencias de workflows contra el índice de la bóveda, con ofensores origen → destino. La puerta de commit con hook y el markdownlint completo quedan diseñados en la ficha, para una tanda posterior si se aprueban.
+
 ## 0.8.87
 
 - **Pasada visual del panel (P211).** Nueva jerarquía tipográfica y de color en todo el panel de control: títulos de sección más grandes, grupos en mayúsculas, valores técnicos (id, rutas, conteos) en mono y roles de color estrictos solo con variables del tema. Chips solo donde aportan estado (cabecera, efectivo, valores del sistema, bloqueo, Salud en columna) y fuera donde estorbaban (origen y Activa pasan a texto con icono). Detalles usa filas propias compactas, las reglas del sistema respiran a todo ancho, el modal se ensancha a 680px y el pie fijo ya no tapa el último contenido.
