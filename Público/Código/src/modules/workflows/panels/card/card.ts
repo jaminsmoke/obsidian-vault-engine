@@ -6,6 +6,7 @@ import { ConfirmMessageModal } from "../../../../ui/modals";
 import { isWorkflowSourcePath } from "../../kismet/document/format";
 import type { WorkflowTarget } from "../../registry/entries";
 import { nodeLibrary } from "../../kismet/nodes/library";
+import { accentCss, familyPalette } from "../../kismet/nodes/node-palette";
 import type { WorkflowNode } from "../../kismet/nodes/types";
 import { renderNodeHeading, renderNodePorts } from "./appearance";
 import { parseCard, type Panel } from "../config";
@@ -157,10 +158,12 @@ export class WorkflowCard extends MarkdownRenderChild {
     const snapshot = snapshotForCard(store, config, path, this.panelTarget, this.ctx.sourcePath, this.manualParams);
     const controls = this.controls ?? this.containerEl;
     controls.empty();
+    const family = panel ? "output" : nodeLibrary[config.type].family;
     const root = controls.createDiv({
       cls: "ve-workflow-card",
-      attr: { "data-kind": config.type, "data-family": panel ? "output" : nodeLibrary[config.type].family },
+      attr: { "data-kind": config.type, "data-family": family },
     });
+    root.setCssProps({ "--workflow-color": accentCss(familyPalette[family].accent) });
     if (panel) {
       if (config.workflow) root.dataset.workflow = config.workflow;
       root.createEl(this.panelHeading, { text: config.label ?? config.workflow ?? t("wf.card.workflow") });

@@ -6,11 +6,7 @@
   --workflow-color: var(--text-accent);
 }
 
-.ve-workflow-card[data-family="event"] { --workflow-color: var(--color-red); }
-.ve-workflow-card[data-family="call"] { --workflow-color: var(--color-cyan); }
-.ve-workflow-card[data-family="control"] { --workflow-color: var(--color-orange); }
-.ve-workflow-card[data-family="variable"] { --workflow-color: var(--color-yellow); }
-.ve-workflow-card[data-family="output"] { --workflow-color: var(--color-green); }
+/* --workflow-color lo fija card.ts desde kismet/nodes/node-palette.ts (P242). */
 
 .ve-workflow-card :is(h2, h3) {
   margin: 0;

@@ -62,7 +62,7 @@ export function addNode(draft: Draft, choice: NodeChoice, point: Point): { docum
       ...draft.document,
       nodes: [...draft.document.nodes, {
         id, type: "text", x: Math.round(point.x), y: Math.round(point.y), ...definition.size,
-        color: nodeFamilies[definition.family].color, text,
+        color: nodeFamilies[definition.family].canvas, text,
       }],
     },
   };

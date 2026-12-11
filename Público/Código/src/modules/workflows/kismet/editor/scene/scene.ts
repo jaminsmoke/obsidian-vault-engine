@@ -28,7 +28,7 @@ function nodeHeader(node: WorkflowNode) {
   const destination = isCallNode(node) ? callDestinations[node.type].short : title;
   // Cabecera = título + subtítulo Familia · Contexto. nodeSummary queda fuera del nodo.
   const annotation = `${nodeFamilies[definition.family].label} · ${destination}`;
-  return { title: label || title, detail: "", annotation, appearance: node.type };
+  return { title: label || title, detail: "", annotation, appearance: definition.glyph };
 }
 
 function describe(draft: Draft) {

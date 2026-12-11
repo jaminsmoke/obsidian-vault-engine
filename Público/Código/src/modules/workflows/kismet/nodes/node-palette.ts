@@ -1,8 +1,11 @@
 /**
- * Fuente única de color (P117).
- * - `canvas`: índice nativo del Canvas de Obsidian (1–6), por familia.
- * - `accent`: RGB del acento del editor integrado (renderer-icons.ts), por tipo.
- * El test `node-palette.test.ts` comprueba que los iconos usan estos acentos.
+ * Fuente única de color de los nodos (P117, P242).
+ * - `canvas`: índice de color del formato Canvas (1 rojo, 2 naranja,
+ *   3 amarillo, 4 verde, 5 cian, 6 morado) que se guarda en cada tarjeta.
+ * - `accent`: RGB del acento, por familia y por tipo.
+ * Las familias (`families/*`), la cabecera del editor (`renderer-icons.ts`)
+ * y la tarjeta de panel (`--workflow-color`) leen de aquí; no hay colores
+ * de familia en CSS.
  */
 export type PaletteFamily = "event" | "call" | "control" | "variable" | "output";
 export type PaletteKind =
@@ -29,10 +32,10 @@ export type TypeSwatch = {
 };
 
 export const familyPalette: Record<PaletteFamily, FamilySwatch> = {
-  event: { canvas: "6", accent: 0xc03a47 },
+  event: { canvas: "1", accent: 0xc03a47 },
   call: { canvas: "5", accent: 0x4ab3d2 },
-  control: { canvas: "3", accent: 0xeeb15f },
-  variable: { canvas: "2", accent: 0xd18cab },
+  control: { canvas: "2", accent: 0xeeb15f },
+  variable: { canvas: "6", accent: 0xd18cab },
   output: { canvas: "4", accent: 0x86c26f },
 };
 
@@ -49,25 +52,6 @@ export const typePalette: Record<PaletteKind, TypeSwatch> = {
   return: { family: "output", accent: 0x56bda8 },
 };
 
-/** Clave de icono del editor → tipo (o alias de evento). */
-export const headerAccentKeys: Record<string, number> = {
-  zap: typePalette.event.accent,
-  "file-clock": typePalette.event.accent,
-  radio: typePalette.event.accent,
-  history: typePalette.event.accent,
-  tool: typePalette.tool.accent,
-  dataview: typePalette.dataview.accent,
-  templater: typePalette.templater.accent,
-  if: typePalette.if.accent,
-  for: typePalette.for.accent,
-  set: typePalette.set.accent,
-  call: typePalette.call.accent,
-  print: typePalette.print.accent,
-  return: typePalette.return.accent,
-};
-
-export function canvasColorForFamily(family: PaletteFamily): FamilySwatch["canvas"] {
-  return familyPalette[family].canvas;
+export function accentCss(accent: number): string {
+  return `#${accent.toString(16).padStart(6, "0")}`;
 }
-
-

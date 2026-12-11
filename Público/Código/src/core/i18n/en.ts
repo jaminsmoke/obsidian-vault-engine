@@ -525,8 +525,6 @@ export const en = {
   "wf.destination.workflow": "Workflow",
   "wf.destination.dataview": "Dataview",
   "wf.destination.templater": "Templater",
-  "wf.node.start.title": "Manual start",
-  "wf.node.start.help": "Triggers the workflow with a button.",
   "wf.node.event.title": "Event",
   "wf.node.event.help": "Starts the workflow manually, when a page or note opens, or through a custom event.",
   "wf.event.legacy": "Legacy format (start)",

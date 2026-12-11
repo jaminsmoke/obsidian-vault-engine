@@ -1,9 +1,9 @@
-import { headerAccentKeys } from "../../nodes/node-palette";
+import { glyphAccents } from "../../nodes/library";
 
 /**
- * Iconos de línea de la cabecera del nodo (P218): mismos trazos que el
- * antiguo `header.cpp` (rejilla de 16×16), ahora dibujados en Canvas 2D.
- * El acento sale de la tabla única de `node-palette.ts` (P117).
+ * Iconos de línea de la cabecera del nodo (P218), en una rejilla de 16×16
+ * dibujada con Canvas 2D. Cada clave es el `glyph` de un tipo de nodo o de
+ * un subtipo de Evento; el acento sale de su definición (P242).
  */
 export type HeaderIconStyle = {
   accent: number;
@@ -20,17 +20,18 @@ const STROKES: Record<string, ReadonlyArray<ReadonlyArray<readonly [number, numb
     [[11, 7], [14, 8], [15, 11], [14, 14], [11, 15], [8, 14], [7, 11], [8, 8], [11, 7]],
     [[11, 9], [11, 11], [13, 11]],
   ],
+  "file-input": [
+    [[6, 5], [6, 2], [11, 2], [14, 5], [14, 14], [6, 14], [6, 11]],
+    [[11, 2], [11, 5], [14, 5]],
+    [[1, 8], [10, 8]],
+    [[7, 5], [10, 8], [7, 11]],
+  ],
   radio: [
     [[7, 8], [8, 7], [9, 8], [8, 9], [7, 8]],
     [[5, 5], [4, 8], [5, 11]],
     [[11, 5], [12, 8], [11, 11]],
     [[3, 3], [1, 6], [1, 10], [3, 13]],
     [[13, 3], [15, 6], [15, 10], [13, 13]],
-  ],
-  history: [
-    [[2, 6], [4, 3], [8, 2], [12, 3], [14, 6], [14, 10], [12, 13], [8, 14], [4, 13], [2, 10]],
-    [[2, 2], [2, 6], [6, 6]],
-    [[8, 5], [8, 8], [11, 10]],
   ],
   tool: [
     [[5, 2], [5, 6]],
@@ -88,7 +89,7 @@ const FALLBACK_STROKES: ReadonlyArray<ReadonlyArray<readonly [number, number]>> 
 export const headerStyles: Record<string, HeaderIconStyle> = Object.fromEntries(
   Object.entries(STROKES).map(([key, strokes]) => [
     key,
-    { accent: headerAccentKeys[key] ?? FALLBACK_ACCENT, strokes },
+    { accent: glyphAccents[key] ?? FALLBACK_ACCENT, strokes },
   ]),
 );
 

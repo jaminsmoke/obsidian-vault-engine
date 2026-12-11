@@ -530,8 +530,6 @@ export const es: Record<MessageKey, string> = {
   "wf.destination.workflow": "Workflow",
   "wf.destination.dataview": "Dataview",
   "wf.destination.templater": "Templater",
-  "wf.node.start.title": "Inicio manual",
-  "wf.node.start.help": "Dispara el workflow con un botón.",
   "wf.node.event.title": "Evento",
   "wf.node.event.help": "Inicia el workflow manualmente, al abrir una página o nota, o mediante un evento personalizado.",
   "wf.event.legacy": "Formato antiguo (start)",

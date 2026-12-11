@@ -1,5 +1,4 @@
 import { t } from "../../../../../core/i18n";
-import { headerAccentKeys } from "../../nodes/node-palette";
 import {
   centerOn,
   createCamera,
@@ -24,8 +23,8 @@ import { drawHeaderIcon, headerStyleFor } from "./renderer-icons";
 
 /**
  * Renderer TypeScript del editor de workflows (P218): Canvas 2D sin WebGL
- * ni WASM. Mantiene la interfaz `send/get/theme` que ya consumen `scene` y
- * `surface`, con la misma semántica de comandos que el antiguo `lab_*` de C++.
+ * ni WASM. Expone `send/get/theme`, la interfaz de comandos que consumen
+ * `scene` y `surface`.
  */
 export type Renderer = {
   send: (name: string, ...args: Array<string | number>) => void;
@@ -77,7 +76,6 @@ type Drag =
   | { kind: "pan"; startX: number; startY: number; offsetX: number; offsetY: number }
   | { kind: "link"; from: number; current: Point; hoverPin: number; valid: boolean };
 
-const FALLBACK_ACCENT = 0x98a4b5;
 
 function rgbCss(rgb: Rgb, alpha = 1): string {
   const channel = (value: number) => Math.round(Math.min(1, Math.max(0, value)) * 255);
@@ -226,7 +224,7 @@ export function createRenderer(canvas: HTMLCanvasElement, signal: AbortSignal, c
   }
 
   function accentRgbFor(appearance: string): Rgb {
-    const accent = headerAccentKeys[appearance] ?? headerStyleFor(appearance).accent ?? FALLBACK_ACCENT;
+    const accent = headerStyleFor(appearance).accent;
     return hexToRgb(accent);
   }
 

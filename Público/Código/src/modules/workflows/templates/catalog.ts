@@ -80,10 +80,10 @@ export function buildWorkflowTemplate(
   template: WorkflowTemplateId,
   workflowId: string,
 ): string {
-  const eventColor = nodeFamilies.event.color;
-  const callColor = nodeFamilies.call.color;
-  const controlColor = nodeFamilies.control.color;
-  const outputColor = nodeFamilies.output.color;
+  const eventColor = nodeFamilies.event.canvas;
+  const callColor = nodeFamilies.call.canvas;
+  const controlColor = nodeFamilies.control.canvas;
+  const outputColor = nodeFamilies.output.canvas;
 
   switch (template) {
     case "blank":
