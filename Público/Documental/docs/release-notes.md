@@ -2,6 +2,11 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.86
+
+- **Detalles propios y Herencia solo con el acceso (P209).** El nombre deja de vivir en la cascada: Proyecto y SubVault estrenan una sección **Detalles** bajo Salud con su nombre editable y sus datos fijos (la Zona no la muestra), y **Herencia** queda reducida a lo que de verdad se hereda: el acceso a público, con su línea Proyecto → Zona → SubVault.
+- **Una sola sección Reglas, con candados (P210).** Tus reglas personalizadas y las del sistema comparten sección en dos grupos («Tus reglas» y «Del sistema» con candado). Además, una regla tuya se puede **bloquear en un nivel**: desde abajo se ve bloqueada —sigue evaluándose, pero no se puede apagar ni estrechar— hasta que el nivel que la bloqueó la desbloquea.
+
 ## 0.8.85
 
 - **Reglas fijas y Herencia con nombre propio (P205).** La antigua sección de reglas pasa a llamarse **Herencia** (título y acceso a público en cascada), y el panel estrena **Reglas fijas**: una fila por concepto del protocolo con su valor único y su porqué —repositorio remoto bloqueado en Privado y permitido en Público, nombres de zona, contención, privado fuera de la publicación, id del proyecto y tipo/zona de la subbóveda— en vez de frases sueltas.
