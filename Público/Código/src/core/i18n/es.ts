@@ -920,6 +920,8 @@ export const es: Record<MessageKey, string> = {
   "integrations.templaterDesc": "Crear notas con tus plantillas a partir de resultados de workflows. Las plantillas pueden ejecutar JavaScript.",
   "integrations.iconicName": "Iconic",
   "integrations.iconicDesc": "Iconos de carpeta para zonas y subbóvedas del Project Vault (Público/Privado, Documental, Código, Lógica).",
+  "integrations.excalidrawName": "Excalidraw (prueba)",
+  "integrations.excalidrawDesc": "Plugin temporal para comprobar la instalación asistida desde GitHub.",
   "integrations.statusEnabled": "Habilitado",
   "integrations.statusDisabled": "Instalado, deshabilitado",
   "integrations.statusMissing": "No instalado",
