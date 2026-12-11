@@ -109,12 +109,12 @@ Ajustes → Vault Engine Tools se organiza por páginas:
   Project a Zona y SubVault sin cerrarse. Su título identifica el nodo y su
   ámbito, y una cabecera con chips resume track, publicación, visibilidad,
   candado en privados y número de problemas; los datos secundarios (id, ruta,
-  tipo y zona) quedan debajo. El orden es **Alertas → Salud → Protocolo →
-  Reglas → Contenido**, con cada sección plegable y su estado conservado al
+  tipo y zona) quedan debajo. El orden es **Alertas → Salud → Reglas →
+  Contenido → Avanzado**, con cada sección plegable y su estado conservado al
   guardar o **Re-descubrir**; Salud colapsada enseña su resumen y usa icono y
-  palabra, nunca solo color. El protocolo se presenta como hechos campo/valor
-  con un único candado en la cabecera y una barra de iconos para abrirlo,
-  copiar su ruta o su JSON y re-descubrir. Las alertas se leen como callouts
+  palabra, nunca solo color. Abrir el protocolo, copiar su ruta o su JSON,
+  re-descubrir y ver el JSON en RAW viven en **Avanzado**, cerrada por defecto
+  tras Contenido. Las alertas se leen como callouts
   con título humano y el código técnico en pequeño, y mantienen sus acciones
   (abrir, copiar y corregir `zone_mismatch` sin mover carpetas). El contenido
   son filas clicables con icono, tipo y zona.

@@ -10,7 +10,6 @@ import {
 import {
   allowsPublicAccessRule,
   optionalLayersForTarget,
-  protocolFactsFor,
   resolveOptionalRules,
 } from "../protocol/rules";
 import {
@@ -290,48 +289,6 @@ class VaultControlPanelModal extends Modal {
     });
   }
 
-  private renderProtocol(contentEl: HTMLElement, snapshot: ProjectVaultSnapshot): void {
-    const facts =
-      this.target.kind === "project"
-        ? protocolFactsFor({
-            kind: "project",
-            id: snapshot.protocol.id,
-            zones: snapshot.protocol.zones,
-          })
-        : this.target.kind === "zone"
-          ? protocolFactsFor({
-              kind: "zone",
-              zone: this.target.zone,
-              path: this.target.path,
-            })
-          : protocolFactsFor({
-              kind: "subvault",
-              type: findSubvault(this.target.path, snapshot)?.protocol.type ?? "documental",
-              zone:
-                findSubvault(this.target.path, snapshot)?.protocol.zone ?? "private",
-              path: this.target.path,
-            });
-    const sub = this.target.kind === "subvault"
-      ? findSubvault(this.target.path, snapshot)
-      : undefined;
-    const protocolList = contentEl.createEl("ul", {
-      cls: "ve-vault-protocol-list",
-    });
-    for (const fact of facts) {
-      const value =
-        fact.id === "subvault-type" && sub
-          ? subvaultTypeDisplay(sub.protocol.type)
-          : fact.id === "subvault-zone" && sub
-            ? this.zoneDisplay(sub.protocol.zone)
-            : fact.value;
-      const item = protocolList.createEl("li", { cls: "ve-vault-fact" });
-      item.createSpan({ cls: "ve-vault-fact-label", text: t(fact.messageKey) });
-      if (value) {
-        item.createSpan({ cls: "ve-vault-fact-value", text: value });
-      }
-    }
-  }
-
   private renderActions(contentEl: HTMLElement, snapshot: ProjectVaultSnapshot): void {
     const path = this.protocolPath(snapshot);
     const json = this.protocolJson(snapshot);
@@ -359,6 +316,11 @@ class VaultControlPanelModal extends Modal {
   }
 
   private renderRules(contentEl: HTMLElement, snapshot: ProjectVaultSnapshot): void {
+    contentEl.createEl("p", {
+      text: t("vs.panel.intro"),
+      cls: "ve-modal-hint",
+    });
+
     let hasEditable = false;
     if (this.canEditTitle()) {
       hasEditable = true;
@@ -520,10 +482,6 @@ class VaultControlPanelModal extends Modal {
     );
 
     this.renderBreadcrumb(contentEl);
-    contentEl.createEl("p", {
-      text: t("vs.panel.intro"),
-      cls: "ve-modal-hint",
-    });
     const issues = issuesForTarget(snapshot, this.target);
     renderPanelHeader(contentEl, this.target, snapshot, {
       zoneDisplay: (zone) => this.zoneDisplay(zone),
@@ -564,16 +522,6 @@ class VaultControlPanelModal extends Modal {
       );
     }
 
-    const protocol = this.section(
-      "protocol",
-      contentEl,
-      t("vs.panel.protocol"),
-      "lock",
-      t("vs.panel.protocolFixed"),
-    );
-    this.renderProtocol(protocol.body, snapshot);
-    this.renderActions(protocol.body, snapshot);
-
     const rules = this.section("rules", contentEl, t("vs.panel.rules"));
     this.renderRules(rules.body, snapshot);
 
@@ -589,6 +537,14 @@ class VaultControlPanelModal extends Modal {
         (child) => this.navigate(child),
       );
     }
+
+    const advanced = this.section(
+      "advanced",
+      contentEl,
+      t("vs.panel.advanced"),
+      "settings",
+    );
+    this.renderActions(advanced.body, snapshot);
 
     this.renderFooter(contentEl);
     contentEl.scrollTop = scrollTop;

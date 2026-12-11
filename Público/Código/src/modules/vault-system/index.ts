@@ -123,11 +123,9 @@ export {
   allowsPublicAccessRule,
   clampOptionalRules,
   optionalLayersForTarget,
-  protocolFactsFor,
   resolveOptionalRules,
 } from "./protocol/rules";
 export type {
-  ProtocolFact,
   ResolvedOptionalRules,
   RuleLayer,
 } from "./protocol/rules";

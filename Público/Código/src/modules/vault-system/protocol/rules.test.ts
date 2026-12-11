@@ -3,7 +3,6 @@ import {
   allowsPublicAccessRule,
   clampOptionalRules,
   optionalLayersForTarget,
-  protocolFactsFor,
   resolveOptionalRules,
 } from "./rules";
 import { vaultTrackLabelForNode } from "../model/tree";
@@ -100,7 +99,7 @@ describe("vaultTrackLabelForNode", () => {
   });
 });
 
-describe("optionalLayersForTarget / protocolFactsFor", () => {
+describe("optionalLayersForTarget", () => {
   test("capas project→zone→subvault", () => {
     const layers = optionalLayersForTarget(snapshot(), {
       kind: "subvault",
@@ -114,19 +113,5 @@ describe("optionalLayersForTarget / protocolFactsFor", () => {
     const resolved = resolveOptionalRules(layers);
     expect(resolved.title.value).toBe("Lógica");
     expect(resolved.publicAccess.value).toBe("allow");
-  });
-
-  test("hechos de protocolo por nodo", () => {
-    expect(protocolFactsFor({ kind: "project", id: "demo" }).length).toBeGreaterThan(0);
-    expect(
-      protocolFactsFor({ kind: "zone", zone: "private" }).some(
-        (fact) => fact.id === "private-no-remote",
-      ),
-    ).toBe(true);
-    expect(
-      protocolFactsFor({ kind: "zone", zone: "public" }).some(
-        (fact) => fact.id === "public-publishable",
-      ),
-    ).toBe(true);
   });
 });
