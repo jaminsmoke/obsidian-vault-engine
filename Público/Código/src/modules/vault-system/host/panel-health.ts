@@ -35,19 +35,11 @@ type HealthItem = {
   action?: () => Promise<void>;
 };
 
-export type HealthStats = {
-  total: number;
-  ok: number;
-  pending: number;
-};
-
 export type PanelHealthOptions = {
   /** Subconjunto de comprobaciones que afectan al nodo abierto. */
   items?: HealthItemId[];
   /** Organizar documentos solo tiene sentido en el Project. */
   organize?: boolean;
-  /** Resumen para la cabecera colapsable (P200). */
-  onSummary?: (stats: HealthStats) => void;
   /** Reglas personalizadas efectivas del ámbito (evaluadas en Salud, P207). */
   userRules?: EffectiveUserRule[];
   /** Ruta del subárbol a evaluar para esas reglas. */
@@ -197,28 +189,11 @@ async function healthItems(
   return [...fixed, ...ruleItems];
 }
 
-function healthStats(items: HealthItem[]): HealthStats {
-  const ok = items.filter((item) => item.ok === true).length;
-  const pending = items.filter((item) => item.ok === false).length;
-  return { total: items.length, ok, pending };
-}
-
 /** Palabra del estado: el icono y el color nunca van solos (P201). */
-export function healthStatusText(ok: boolean | null): string {
+function healthStatusText(ok: boolean | null): string {
   if (ok === true) return t("vs.panel.healthStatusOk");
   if (ok === false) return t("vs.panel.healthStatusPending");
   return t("vs.panel.healthStatusNa");
-}
-
-/** Texto del resumen de la cabecera («3/4 correcto» o «1 pendiente»). */
-export function healthSummaryText(stats: HealthStats): string {
-  if (stats.pending > 0) {
-    return t("vs.panel.healthSummaryPending", { count: stats.pending });
-  }
-  return t("vs.panel.healthSummaryOk", {
-    ok: stats.ok,
-    total: stats.total,
-  });
 }
 
 async function runHealth(action: () => Promise<void>): Promise<void> {
@@ -255,7 +230,6 @@ export function renderPanelHealth(
           )
         : all;
       if (!box.isConnected) return;
-      options.onSummary?.(healthStats(items));
       box.empty();
       for (const item of items) {
         const row = box.createDiv({ cls: "ve-vault-health-row" });

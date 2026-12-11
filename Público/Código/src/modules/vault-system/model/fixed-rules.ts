@@ -4,7 +4,7 @@ import type { ProjectVaultSnapshot, VaultZone } from "./types";
 import type { DashboardTarget } from "./dashboard";
 
 /** Tono del valor de una regla fija: permitido, bloqueado o fijo. */
-export type FixedRuleValueKind = "allowed" | "blocked" | "fixed";
+type FixedRuleValueKind = "allowed" | "blocked" | "fixed";
 
 export type FixedRuleRow = {
   id: string;

@@ -33,7 +33,7 @@ export function isEligibleForProjectVaultInit(options: {
   return projectVaultInitState(options) !== "initialized";
 }
 
-export function isInitNoise(path: string, configDir = ""): boolean {
+function isInitNoise(path: string, configDir = ""): boolean {
   const parts = path.replace(/\\/g, "/").replace(/^\/+/, "").split("/");
   const configRoot = configDir.replace(/\\/g, "/").replace(/^\/+/, "").split("/")[0];
   return parts.some((part) => ROOT_NOISE.has(part)) || (configRoot !== "" && parts[0] === configRoot);

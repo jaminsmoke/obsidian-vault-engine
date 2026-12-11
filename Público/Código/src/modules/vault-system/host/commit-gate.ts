@@ -25,15 +25,15 @@ export type CommitGateResult =
   | { status: "installed" | "already" | "removed" | "not-installed" }
   | { status: "refused"; reason: "not-git" | "hooks-path" | "git-config"; detail?: string };
 
-export const COMMIT_GATE_DIR = ".vault-engine";
+const COMMIT_GATE_DIR = ".vault-engine";
 export const COMMIT_GATE_SCRIPT_PATH = `${COMMIT_GATE_DIR}/commit-gate.mjs`;
 export const COMMIT_GATE_HOOK_PATH = ".githooks/pre-commit";
-export const COMMIT_GATE_INSTALL_PATH = `${COMMIT_GATE_DIR}/install.json`;
+const COMMIT_GATE_INSTALL_PATH = `${COMMIT_GATE_DIR}/install.json`;
 
 const MARK_START = "# vault-engine:commit-gate:start";
 const MARK_END = "# vault-engine:commit-gate:end";
 
-export function commitGateShimBlock(): string {
+function commitGateShimBlock(): string {
   return [
     MARK_START,
     '_gate_root="$(git rev-parse --show-toplevel 2>/dev/null)"',
@@ -71,10 +71,6 @@ async function gitConfigGet(exec: LintExec, cwd: string): Promise<string | null>
   const result = await exec(["git", "config", "--get", "core.hooksPath"], cwd, 15_000);
   const value = result.output.trim();
   return result.code === 0 && value ? value : null;
-}
-
-export async function isCommitGateInstalled(adapter: CommitGateAdapter): Promise<boolean> {
-  return adapter.exists(COMMIT_GATE_SCRIPT_PATH);
 }
 
 /** Instala la puerta de commit (opt-in explícito desde el panel). */

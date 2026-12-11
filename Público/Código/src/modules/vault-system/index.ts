@@ -49,7 +49,7 @@ export type { PathExists, ReadText } from "./git/presence";
 export { isZoneVisible, publicPublication } from "./model/visibility";
 export { validateContainment } from "./model/containment";
 export type { ContainmentIssue } from "./model/containment";
-export { canLogicalActOn, publicAccessFromProtocol } from "./model/permissions";
+export { canLogicalActOn } from "./model/permissions";
 export {
   effectivePublicAccessForPath,
   effectivePublicAccessForSubvault,
@@ -108,7 +108,6 @@ export {
   isVaultZoneFolder,
   resolveFolderZone,
   subvaultTypeDisplay,
-  subvaultTypeLabel,
   vaultTrackDisplay,
   vaultTrackLabel,
   vaultTrackLabelForNode,

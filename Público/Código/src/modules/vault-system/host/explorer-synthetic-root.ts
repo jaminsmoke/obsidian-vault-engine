@@ -4,7 +4,6 @@ import {
   BOUND_ATTR,
   CONTROL_CLASS,
   isHtmlElement,
-  MEMBER_CLASS,
   ROOT_ATTR,
   ROOT_CLASS,
   TAG_CLASS,
@@ -14,15 +13,7 @@ import {
 /** Estado de colapso del root sintético (sobrevive a repaints). */
 let projectCollapsed = false;
 
-export function isExplorerTreeItem(el: HTMLElement): boolean {
-  return el.classList.contains("nav-folder") || el.classList.contains("nav-file");
-}
-
-export function isProjectCollapsed(): boolean {
-  return projectCollapsed;
-}
-
-export function setProjectCollapsed(folder: HTMLElement, collapsed: boolean): void {
+function setProjectCollapsed(folder: HTMLElement, collapsed: boolean): void {
   projectCollapsed = collapsed;
   folder.classList.toggle("is-collapsed", collapsed);
   const icon = folder.querySelector(":scope > .nav-folder-title .collapse-icon");
@@ -106,45 +97,4 @@ export function ensureSyntheticRoot(
   setProjectCollapsed(folder, projectCollapsed);
   rootChildren.insertBefore(folder, rootChildren.firstChild);
   return folder;
-}
-
-/**
- * Marca el primer nivel como miembros del Project Vault **sin reparentar**.
- * Migración: si aún hay ítems dentro del bucket (versiones ≤0.8.25), los saca.
- */
-export function markProjectMembers(
-  rootChildren: HTMLElement,
-  synthetic: HTMLElement,
-): void {
-  const bucket = synthetic.querySelector(":scope > .nav-folder-children");
-  if (bucket && isHtmlElement(bucket)) {
-    for (const child of Array.from(bucket.children)) {
-      if (!isHtmlElement(child) || !isExplorerTreeItem(child)) continue;
-      rootChildren.insertBefore(child, synthetic.nextSibling);
-    }
-  }
-
-  // Quitar marcas stale de ítems reciclados por Obsidian.
-  for (const member of Array.from(rootChildren.querySelectorAll(`:scope > .${MEMBER_CLASS}`))) {
-    if (!isHtmlElement(member)) continue;
-    if (member === synthetic) continue;
-    if (!isExplorerTreeItem(member)) member.classList.remove(MEMBER_CLASS);
-  }
-
-  for (const child of Array.from(rootChildren.children)) {
-    if (!isHtmlElement(child) || child === synthetic) continue;
-    if (!isExplorerTreeItem(child)) continue;
-    if (child.classList.contains(ROOT_CLASS)) continue;
-    child.classList.add(MEMBER_CLASS);
-  }
-}
-
-/** @deprecated Alias: el layout nuevo ya no reparenta; solo marca. */
-export const wrapProjectMembers = markProjectMembers;
-
-export function clearMemberMarks(rootChildren: HTMLElement): void {
-  for (const member of Array.from(rootChildren.querySelectorAll(`.${MEMBER_CLASS}`))) {
-    if (!isHtmlElement(member)) continue;
-    member.classList.remove(MEMBER_CLASS);
-  }
 }

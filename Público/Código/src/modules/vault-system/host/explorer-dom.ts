@@ -96,7 +96,7 @@ function readControlTarget(el: HTMLElement): ControlPanelTarget | undefined {
   return undefined;
 }
 
-export function ensureControlButton(
+function ensureControlButton(
   title: HTMLElement,
   plugin: VaultEnginePlugin,
   target: ControlPanelTarget,

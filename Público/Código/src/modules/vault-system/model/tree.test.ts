@@ -6,7 +6,6 @@ import {
   isVaultZoneFolder,
   resolveFolderZone,
   subvaultTypeDisplay,
-  subvaultTypeLabel,
   vaultTrackDisplay,
   vaultTrackLabel,
   vaultTrackLabelForNode,
@@ -144,13 +143,5 @@ describe("visibleZoneFolders", () => {
       "Privado",
       "Público",
     ]);
-  });
-});
-
-describe("subvaultTypeLabel", () => {
-  test("nombres cortos de tipo", () => {
-    expect(subvaultTypeLabel("documental")).toBe("documental");
-    expect(subvaultTypeLabel("codigo")).toBe("codigo");
-    expect(subvaultTypeLabel("logica")).toBe("logica");
   });
 });

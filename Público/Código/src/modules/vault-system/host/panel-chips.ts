@@ -1,7 +1,7 @@
 import { setIcon } from "obsidian";
 
 /** Tono del chip; el CSS lo traduce a los tintes del tema. */
-export type VaultChipKind =
+type VaultChipKind =
   | "track"
   | "publication"
   | "visibility"

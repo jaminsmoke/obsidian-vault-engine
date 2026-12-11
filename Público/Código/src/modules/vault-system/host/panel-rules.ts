@@ -5,9 +5,9 @@ import type { PublicAccess } from "../model/types";
 import type { VaultTreeRole } from "../model/tree";
 import { panelChip } from "./panel-chips";
 
-export type AccessDraft = PublicAccess | undefined;
+type AccessDraft = PublicAccess | undefined;
 
-export type SegmentedAccessOptions = {
+type SegmentedAccessOptions = {
   value: AccessDraft;
   inheritLabel: string;
   label: string;
@@ -20,7 +20,7 @@ type SegmentEntry = { value: AccessDraft; label: string; icon: string };
  * Control segmentado de tres opciones (P202): foco visible, flechas y
  * texto además del color. `undefined` = heredar / sin definir.
  */
-export function renderAccessSegmented(
+function renderAccessSegmented(
   parent: HTMLElement,
   options: SegmentedAccessOptions,
 ): void {

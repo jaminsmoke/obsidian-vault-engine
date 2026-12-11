@@ -9,7 +9,7 @@ export type PanelDetailsOptions = {
 };
 
 /** Detalles de Zona (P213): solo lectura —nombre fijo, ruta y conteos—. */
-export function renderPanelZoneDetails(
+function renderPanelZoneDetails(
   contentEl: HTMLElement,
   options: { zoneLabel: string; path: string; visible: number; total: number },
 ): void {
@@ -46,7 +46,7 @@ export function renderPanelDetailsForNode(
 }
 
 /** Detalles del ámbito (P209/P211): nombre editable + datos fijos en mono. */
-export function renderPanelDetails(
+function renderPanelDetails(
   contentEl: HTMLElement,
   options: PanelDetailsOptions,
 ): void {

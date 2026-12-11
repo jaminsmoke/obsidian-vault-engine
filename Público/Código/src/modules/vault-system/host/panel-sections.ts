@@ -10,11 +10,6 @@ export type PanelSectionId =
   | "inheritance"
   | "advanced";
 
-/** «Nombre · Ámbito» para el título del modal (P200). */
-export function panelModalTitle(label: string, scope: string): string {
-  return `${label} · ${scope}`;
-}
-
 /** Icono Lucide del nodo abierto. */
 export function panelTargetIcon(
   kind: "project" | "zone" | "subvault",
@@ -45,5 +40,5 @@ export function renderPanelTitle(
   titleEl.empty();
   const icon = titleEl.createSpan({ cls: "ve-vault-title-icon" });
   setIcon(icon, panelTargetIcon(kind, type));
-  titleEl.createSpan({ cls: "ve-vault-title-text", text: panelModalTitle(label, scope) });
+  titleEl.createSpan({ cls: "ve-vault-title-text", text: `${label} · ${scope}` });
 }

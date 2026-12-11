@@ -85,8 +85,3 @@ export function promptHygieneConsentOnce(plugin: VaultEnginePlugin): void {
     });
   }, 1200);
 }
-
-/** Solo para tests. */
-export function resetHygienePromptForTests(): void {
-  promptedThisSession = false;
-}

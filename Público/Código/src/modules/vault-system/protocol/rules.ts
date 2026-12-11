@@ -15,7 +15,7 @@ export type RuleLayer = {
 };
 
 /** Resultado resuelto: valor efectivo + de dónde viene. */
-export type ResolvedOptionalField<T> = {
+type ResolvedOptionalField<T> = {
   value: T | undefined;
   source: VaultTreeRole | undefined;
 };

@@ -55,7 +55,7 @@ export function countLines(content: string): number {
   return content.endsWith("\n") ? parts - 1 : parts;
 }
 
-export function normalizeConfigDirName(configDir: string): string {
+function normalizeConfigDirName(configDir: string): string {
   return configDir.replace(/\\/g, "/").replace(/^\/+|\/+$/g, "");
 }
 

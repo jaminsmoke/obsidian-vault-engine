@@ -30,7 +30,7 @@ export const USER_RULE_CATALOG: Record<UserRuleKind, UserRuleCatalogEntry> = {
 export const USER_RULE_KINDS = Object.keys(USER_RULE_CATALOG) as UserRuleKind[];
 
 /** Tope y suelo sanos para `maxLines` al parsear o editar. */
-export const MAX_LINES_MIN = 1;
+const MAX_LINES_MIN = 1;
 export const MAX_LINES_MAX = 1_000_000;
 
 export function clampMaxLines(value: number): number {
@@ -72,7 +72,7 @@ function parseUserRuleParams(raw: unknown): UserRuleParams | undefined {
 }
 
 /** Parsea una regla de ámbito tolerante: id/kind desconocidos la descartan. */
-export function parseScopeUserRule(raw: unknown): ScopeUserRule | undefined {
+function parseScopeUserRule(raw: unknown): ScopeUserRule | undefined {
   if (!isRecord(raw)) return undefined;
   const id = typeof raw.id === "string" ? raw.id.trim() : "";
   if (!id || id.length > 64 || !/^[a-z0-9][a-z0-9-_]*$/i.test(id)) return undefined;

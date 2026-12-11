@@ -171,22 +171,6 @@ export function classifyVaultFolder(
   return undefined;
 }
 
-/** Tipo de subbóveda para etiqueta opcional más específica. */
-export function subvaultTypeLabel(type: VaultType): string {
-  switch (type) {
-    case "documental":
-      return "documental";
-    case "codigo":
-      return "codigo";
-    case "logica":
-      return "logica";
-    default: {
-      const _exhaustive: never = type;
-      return _exhaustive;
-    }
-  }
-}
-
 /** Carpetas de zona que deben colgar del root sintético (visibles según git). */
 export function visibleZoneFolders(snapshot: ProjectVaultSnapshot): string[] {
   const out: string[] = [];

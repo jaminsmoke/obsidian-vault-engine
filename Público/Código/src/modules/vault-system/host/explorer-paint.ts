@@ -18,15 +18,12 @@ import {
   rootItemContainer,
   titleHasVaultChrome,
 } from "./explorer-dom";
+import { clearMemberMarks, markProjectMembers } from "./explorer-members";
 import {
-  clearMemberMarks,
   ensureSyntheticRoot,
-  markProjectMembers,
   reapplyProjectCollapsed,
   teardownSyntheticRoot,
 } from "./explorer-synthetic-root";
-
-export { mutationNeedsRepaint } from "./explorer-mutations";
 
 export function paintExplorer(composio: VaultEnginePlugin): void {
   const snapshot = composio.projectVault;

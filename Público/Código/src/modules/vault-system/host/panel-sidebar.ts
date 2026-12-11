@@ -10,7 +10,7 @@ import type { ProjectVaultSnapshot } from "../model/types";
 import { issuesForTarget } from "../model/issues";
 import { panelTargetIcon, type PanelSectionId } from "./panel-sections";
 
-export function sameDashboardTarget(a: DashboardTarget, b: DashboardTarget): boolean {
+function sameDashboardTarget(a: DashboardTarget, b: DashboardTarget): boolean {
   if (a.kind !== b.kind) return false;
   if (a.kind === "project") return true;
   if (a.kind === "zone" && b.kind === "zone") return a.zone === b.zone && a.path === b.path;

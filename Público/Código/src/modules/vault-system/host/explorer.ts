@@ -12,10 +12,8 @@ import {
 } from "./explorer-mutations";
 import { paintExplorer } from "./explorer-paint";
 import { bindProjectVaultExplorerRefresh } from "./explorer-refresh";
-import {
-  clearMemberMarks,
-  teardownSyntheticRoot,
-} from "./explorer-synthetic-root";
+import { clearMemberMarks } from "./explorer-members";
+import { teardownSyntheticRoot } from "./explorer-synthetic-root";
 
 export { refreshProjectVaultExplorer } from "./explorer-refresh";
 export { isExplorerPaintLocked, withExplorerPaintLock } from "./explorer-paint-lock";
