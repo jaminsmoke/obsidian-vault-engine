@@ -28,6 +28,11 @@ export async function loadSettings(this: VaultEnginePlugin): Promise<void> {
     typeof data?.sessionVersion === "number" ? data.sessionVersion : 1;
   this.settings.keyRevision =
     typeof data?.keyRevision === "number" ? data.keyRevision : 0;
+  const storedScope = (data as { projectApiKeyScope?: unknown } | null)?.projectApiKeyScope;
+  this.settings.projectApiKeyScope =
+    storedScope === "readonly" || storedScope === "session" || storedScope === "execute"
+      ? storedScope
+      : undefined;
   // Modo seguro: activo en vaults nuevos; al migrar se deja desactivado.
   if (data == null) this.settings.modoSeguro = true;
   else if (typeof data.modoSeguro !== "boolean") this.settings.modoSeguro = false;
@@ -123,6 +128,7 @@ export async function setProjectApiKey(this: VaultEnginePlugin, value: string): 
     this.settings.projectApiKey = "";
     this.settings.projectApiKeySecretId = "";
     this.settings.projectApiKeyEncrypted = "";
+    this.settings.projectApiKeyScope = undefined;
     if (previous) this.settings.keyRevision += 1;
     this.settings.sessionId = "";
     this.clearBlockCache();
@@ -149,7 +155,10 @@ export async function setProjectApiKey(this: VaultEnginePlugin, value: string): 
     this.settings.projectApiKeyEncrypted = encrypted;
     new Notice(t("main.legacySaved"));
   }
-  if (previous !== trimmed) this.settings.keyRevision += 1;
+  if (previous !== trimmed) {
+    this.settings.keyRevision += 1;
+    this.settings.projectApiKeyScope = undefined;
+  }
   this.settings.sessionId = "";
   this.clearBlockCache();
   this.clearExecutionLog();

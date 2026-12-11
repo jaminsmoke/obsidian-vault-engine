@@ -11,6 +11,7 @@ import {
 import { validateBaseUrl } from "../../integrations/others/composio/settings/settings";
 import type { VaultEngineSettingTab } from "./tab";
 import { storeBadge } from "./helpers";
+import { keyScopeLabel } from "./connection";
 
 export function renderStatusCard(this: VaultEngineSettingTab, setting: Setting): void {
   const settings = this.plugin.settings;
@@ -52,6 +53,17 @@ export function renderStatusCard(this: VaultEngineSettingTab, setting: Setting):
   }
   if (configured && settings.sessionId) {
     head.createSpan({ cls: "ve-badge is-blue", text: t("settings.sessionActive") });
+  }
+  if (configured && settings.projectApiKeyScope) {
+    head.createSpan({
+      cls:
+        settings.projectApiKeyScope === "readonly"
+          ? "ve-badge is-yellow"
+          : settings.projectApiKeyScope === "session"
+            ? "ve-badge is-blue"
+            : "ve-badge is-green",
+      text: keyScopeLabel(settings.projectApiKeyScope),
+    });
   }
 
   const summary: string[] = [];
@@ -132,9 +144,15 @@ export async function testConnection(
   feedback.removeClass("is-ok", "is-error");
   feedback.setText(t("settings.testing"));
   try {
-    const count = await this.plugin.client.validateProjectKey();
+    const probe = await this.plugin.client.probeKeyCapabilities();
     feedback.addClass("is-ok");
-    feedback.setText(t("settings.testOk", { count }));
+    feedback.setText(
+      t("settings.testOkScope", {
+        count: probe.toolCount,
+        scope: keyScopeLabel(probe.scope),
+      }),
+    );
+    this.update();
   } catch (error) {
     feedback.addClass("is-error");
     feedback.setText(errorMessage(error));
@@ -153,6 +171,7 @@ export async function copyDiagnostic(this: VaultEngineSettingTab): Promise<void>
     t("diag.header", { version: this.plugin.manifest.version }),
     t("diag.baseUrl", { url: settings.baseUrl }),
     t("diag.projectKey", { value: settings.projectApiKey ? yes : no }),
+    t("diag.keyScope", { value: keyScopeLabel(settings.projectApiKeyScope) }),
     t("diag.store", {
       value: secrets ? t("settings.secretStorage") : encryptionBackendLabel(strength),
     }),

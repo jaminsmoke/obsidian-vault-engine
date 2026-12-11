@@ -1,6 +1,9 @@
 /** Decisión sobre la higiene del explorador en `.obsidian/app.json` (P191). */
 export type ProjectVaultHygieneConsent = "ask" | "granted" | "denied";
 
+/** Alcance efectivo inferido de la clave de proyecto al validarla (P215). */
+export type ApiKeyScope = "readonly" | "session" | "execute";
+
 /** Ajustes persistidos del plugin (producto + integración Composio). */
 export interface VaultEngineSettings {
   baseUrl: string;
@@ -9,6 +12,8 @@ export interface VaultEngineSettings {
   projectApiKeyEncrypted: string;
   /** Nombre del secreto en `app.secretStorage` (no el valor). */
   projectApiKeySecretId: string;
+  /** Alcance inferido al validar la clave (P215); sin sondear, undefined. */
+  projectApiKeyScope?: ApiKeyScope;
   /** Sube al cambiar de clave; alimenta `accountScope` sin guardar secretos. */
   keyRevision: number;
   projectId: string;

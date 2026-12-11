@@ -11,6 +11,19 @@ import {
 import { groupUserIds } from "../../integrations/others/composio/user-ids";
 import { ConfirmMessageModal, UserIdPickerModal } from "../modals";
 import type { VaultEngineSettingTab } from "./tab";
+import type { ApiKeyScope } from "../../core/plugin-settings";
+
+function keyLast4(key: string): string {
+  const trimmed = key.trim();
+  return trimmed.length >= 4 ? trimmed.slice(-4) : "••••";
+}
+
+export function keyScopeLabel(scope: ApiKeyScope | undefined): string {
+  if (scope === "readonly") return t("settings.keyScopeReadonly");
+  if (scope === "session") return t("settings.keyScopeSession");
+  if (scope === "execute") return t("settings.keyScopeExecute");
+  return t("settings.keyScopeUnknown");
+}
 
 export function renderKeyRow(
   this: VaultEngineSettingTab,
@@ -24,26 +37,41 @@ export function renderKeyRow(
     previous: string,
     previousId: string,
     shapeAviso?: string,
+    previousScope?: ApiKeyScope,
   ): Promise<void> => {
     try {
-      await this.plugin.client.validateProjectKey();
+      const probe = await this.plugin.client.probeKeyCapabilities();
+      const text =
+        shapeAviso ??
+        (probe.scope === "readonly"
+          ? t("settings.keyValidReadonly")
+          : probe.scope === "session"
+            ? t("settings.keyValidSession")
+            : t("settings.keyValidFeedback"));
       this.keyFeedback = {
         kind: "project",
         ok: true,
-        text: shapeAviso ?? t("settings.keyValidFeedback"),
+        text,
       };
-      new Notice(t("settings.keyValid"));
+      new Notice(text);
     } catch (error) {
       const message = explainComposioError(error);
       const discard = httpStatus(error) === 401 || httpStatus(error) === 403;
       if (discard) {
         this.plugin.settings.projectApiKey = previous;
         this.plugin.settings.projectApiKeySecretId = previousId;
+        this.plugin.settings.projectApiKeyScope = previousScope;
         await this.plugin.saveSettings();
         this.keyFeedback = {
           kind: "project",
           ok: false,
-          text: t("settings.keepPrevious", { message }),
+          text: previous
+            ? t("settings.keepPreviousWithKey", {
+                message,
+                last4: keyLast4(previous),
+                scope: keyScopeLabel(previousScope),
+              })
+            : t("settings.keepPrevious", { message }),
         };
       } else {
         this.keyFeedback = {
@@ -65,16 +93,18 @@ export function renderKeyRow(
     }
     const previous = this.plugin.settings.projectApiKey;
     const previousId = this.plugin.settings.projectApiKeySecretId;
+    const previousScope = this.plugin.settings.projectApiKeyScope;
     this.plugin.settings.projectApiKey = value;
     this.plugin.settings.projectApiKeySecretId = id;
     this.plugin.settings.projectApiKeyEncrypted = "";
+    this.plugin.settings.projectApiKeyScope = undefined;
     if (previous !== value || previousId !== id) this.plugin.settings.keyRevision += 1;
     this.plugin.settings.sessionId = "";
     this.plugin.clearBlockCache();
     this.plugin.invalidateToolkits();
     this.plugin.invalidateTools();
     await this.plugin.saveSettings();
-    await finishProjectValidation(previous, previousId, shape.aviso);
+    await finishProjectValidation(previous, previousId, shape.aviso, previousScope);
   };
 
   const applyPlaintext = async (value: string): Promise<void> => {
@@ -85,9 +115,10 @@ export function renderKeyRow(
     }
     const previous = this.plugin.settings.projectApiKey;
     const previousId = this.plugin.settings.projectApiKeySecretId;
+    const previousScope = this.plugin.settings.projectApiKeyScope;
     const ok = await this.plugin.setProjectApiKey(value);
     if (!ok) return;
-    await finishProjectValidation(previous, previousId, shape.aviso);
+    await finishProjectValidation(previous, previousId, shape.aviso, previousScope);
   };
 
   if (store) {

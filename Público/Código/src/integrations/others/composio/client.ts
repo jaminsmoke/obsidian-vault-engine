@@ -1,6 +1,6 @@
 import { requestUrl } from "obsidian";
 import { t } from "../../../core/i18n";
-import type { VaultEngineSettings } from "../../../core/plugin-settings";
+import type { ApiKeyScope, VaultEngineSettings } from "../../../core/plugin-settings";
 import { explainComposioError, httpStatus } from "../../../core/runtime/errors";
 import {
   executionPolicy,
@@ -309,6 +309,7 @@ export class ComposioClient {
     search?: string,
     connectedOnly = false,
   ): Promise<ComposioToolkitStatus[]> {
+    this.assertKeyScope("session");
     const sessionId = await this.createSession();
     const items: ComposioToolkitStatus[] = [];
     let cursor: string | undefined;
@@ -345,6 +346,7 @@ export class ComposioClient {
     account?: string,
     meta: ExecuteMeta = { origin: "panel" },
   ): Promise<ComposioExecutionResult> {
+    this.assertKeyScope("execute");
     const policy = executionPolicy(this.settings());
     // Defensa en profundidad: el servidor también rechaza la tool, pero así no
     // sale ninguna petición con un toolkit que Ajustes no permite.
@@ -381,6 +383,7 @@ export class ComposioClient {
   }
 
   async connectToolkit(toolkit: string): Promise<ComposioLinkResponse> {
+    this.assertKeyScope("session");
     const sessionId = await this.createSession();
     return this.request<ComposioLinkResponse>(
       `/tool_router/session/${encodeURIComponent(sessionId)}/link`,
@@ -432,12 +435,44 @@ export class ComposioClient {
     return items;
   }
 
-  async validateProjectKey(): Promise<number> {
-    await this.createSession(true);
+  private assertKeyScope(need: "session" | "execute"): void {
+    const scope = this.settings().projectApiKeyScope;
+    if (!scope) return;
+    const rank: Record<ApiKeyScope, number> = { readonly: 0, session: 1, execute: 2 };
+    if (rank[scope] < rank[need]) {
+      throw new ComposioError(
+        t(need === "execute" ? "api.keyReadonly" : "api.keyNoSession"),
+      );
+    }
+  }
+
+  /**
+   * Valida la clave solo con lectura e infiere su alcance (P215): el probe
+   * de sesión/ejecución crea sesión de verdad; si el servidor lo deniega,
+   * el alcance baja sin invalidar la clave.
+   */
+  async probeKeyCapabilities(): Promise<{ toolCount: number; scope: ApiKeyScope }> {
     const data = await this.request<{ total_items?: number }>("/tools?limit=1", {
       headers: this.projectHeaders(),
     });
-    return data.total_items ?? 0;
+    const session = await this.createSession(true, "connections")
+      .then(() => true)
+      .catch(() => false);
+    const execute = session
+      ? await this.createSession(true, "execution")
+          .then(() => true)
+          .catch(() => false)
+      : false;
+    const scope: ApiKeyScope = execute ? "execute" : session ? "session" : "readonly";
+    const settings = this.settings();
+    settings.projectApiKeyScope = scope;
+    await this.save();
+    return { toolCount: data.total_items ?? 0, scope };
+  }
+
+  async validateProjectKey(): Promise<number> {
+    const probe = await this.probeKeyCapabilities();
+    return probe.toolCount;
   }
 
   resetSession(): void {

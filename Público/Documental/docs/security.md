@@ -27,6 +27,8 @@ No hace falta una Project API key con acceso total. Crea una [scoped project API
 
 Los permisos se eligen al crear la clave y no se pueden editar después. Si falta alguno, Composio responde 403 y Ajustes intenta nombrar el área. Opcional: restringe la clave a IPs concretas en el panel de Composio si tu red es fija. El plugin no rechaza las claves totales: solo recomienda acotarlas.
 
+Una clave de **solo lectura** (Tools y Connected accounts, sin Session management) también se acepta: al guardarla se valida solo con una lectura y el alcance inferido (solo lectura, gestión de sesión o ejecución) se muestra en Conexión y Estado; con ese alcance, ejecutar herramientas o conectar cuentas se bloquea con un mensaje claro en vez de un «Invalid API key». Para ejecutar hace falta además **Session tool execution** en escritura.
+
 ## data.json
 
 - Ruta: `<vault>/.obsidian/plugins/vault-engine/data.json`.

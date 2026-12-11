@@ -314,3 +314,43 @@ test("cambiar la política renueva la sesión de ejecución y conserva la de con
   expect(sessionBodies[2]).toMatchObject({ toolkits: { enable: ["gmail"] } });
   expect(sessionBodies[2].tags).toBeUndefined();
 });
+
+test("probeKeyCapabilities: la clave de solo lectura se acepta y queda marcada", async () => {
+  const settings = { ...DEFAULT_SETTINGS, projectApiKey: "ak_test0000", keyRevision: 1 };
+  const client = new ComposioClient(() => settings, async () => {});
+  requestUrl.mockImplementation(async ({ url }) => {
+    const path = new URL(url).pathname.replace("/api/v3.1", "");
+    if (path === "/tools") return { status: 200, json: { total_items: 7 } };
+    if (path === "/tool_router/session") {
+      return { status: 403, json: { error: { message: "Missing permission: Session management write" } } };
+    }
+    throw new Error(`Petición inesperada: ${path}`);
+  });
+
+  const probe = await client.probeKeyCapabilities();
+  expect(probe).toEqual({ toolCount: 7, scope: "readonly" });
+  expect(settings.projectApiKeyScope).toBe("readonly");
+  let caught: unknown;
+  try {
+    await client.execute("GMAIL_GET_PROFILE", {});
+  } catch (error) {
+    caught = error;
+  }
+  expect(caught).toBeInstanceOf(Error);
+  expect((caught as Error).message).toMatch(/solo lectura|read-only/i);
+});
+
+test("probeKeyCapabilities: con sesión y ejecución el alcance es execute", async () => {
+  const settings = { ...DEFAULT_SETTINGS, projectApiKey: "ak_test9999", keyRevision: 1 };
+  const client = new ComposioClient(() => settings, async () => {});
+  requestUrl.mockImplementation(async ({ url }) => {
+    const path = new URL(url).pathname.replace("/api/v3.1", "");
+    if (path === "/tools") return { status: 200, json: { total_items: 3 } };
+    if (path === "/tool_router/session") return { status: 200, json: { session_id: "s-ok" } };
+    throw new Error(`Petición inesperada: ${path}`);
+  });
+
+  const probe = await client.probeKeyCapabilities();
+  expect(probe.scope).toBe("execute");
+  expect(settings.projectApiKeyScope).toBe("execute");
+});
