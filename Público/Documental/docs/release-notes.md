@@ -2,6 +2,14 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.94
+
+- **Limpieza de vault-system (P226, P227).** Fuera el código muerto confirmado (funciones y tipos sin uso, el alias `wrapProjectMembers`, la migración `≤0.8.25` de los miembros de proyecto, claves i18n sin uso y 17 clases CSS `ve-vault-*` sin productor). El barrel `index.ts` pasa de 104 exports a la API de dominio que de verdad se consume, la integración con Obsidian sale por `host/index.ts` y desaparecen la fachada `user-rule-evaluation.ts` y los imports profundos desde fuera del módulo. Sin cambios visibles.
+- **Utilidades y rutas compartidas (P230, P228).** Los mensajes de error pasan por `errorMessage()` y `noticeError()`, y el panel comparte inputs, etiquetas de ámbito y clases CSS. Las rutas se normalizan con `posix()` y las comprobaciones de subruta usan un único `isPathInside()` por segmentos completos (también en workflows y modo seguro), con tests para rutas de Windows.
+- **Constantes únicas y puerta de commit alineada (P229).** Los defaults de reglas, timeouts, ruido, binarios y nombres de protocolo tienen una sola fuente, y el script de la puerta de commit los recibe inyectados con un test de paridad. Corrige tres derivas del gate: no reconocía `otf`, `mov`, `so` ni `dylib` como binarios, no encontraba las subbóvedas `Documental/Código/Lógica` (las reglas de `vault.json` no se aplicaban al commitear) y no excluía la carpeta de configuración del índice de enlaces. «Not a file» y «pending journal» se traducen.
+- **Recorrido común de carpetas (P231).** Las reglas de líneas, Markdown y enlaces recorren la bóveda con un único `walkFolders()` y la misma política de ruido, tope y resultado parcial.
+- **Panel de control por piezas (P232, P233).** El estado de borradores (cambios, pendiente de guardar, aviso al hacer pública una zona) vive en un módulo puro con tests, las acciones de guardar, redescubrir y copiar en otro y las filas de reglas en helpers propios (`control-panel.ts` baja de 707 a ~510 líneas y `renderPanelUserRules` de 314 a 20). `host/` se ordena en `panel/`, `explorer/` y `commit-gate/`, los problemas de contención se traducen en la presentación y no en el dominio, y el módulo sigue sin ciclos de importación. Sin cambios visibles.
+
 ## 0.8.93
 
 - **Alcance de Composio ante fallos transitorios (P221).** La sonda degrada la clave a solo lectura solo ante un HTTP 403. Un error de red, un 429 o un 5xx deja el alcance sin determinar, no lo guarda como degradación y Conexión y Estado ofrecen reintentar sin pedir otra clave. El aviso de clave de solo lectura ya no promete el catálogo de apps, que sigue necesitando sesión.
