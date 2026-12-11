@@ -105,6 +105,7 @@ export function renderPanelUserRules(
     const own = ownRules.find((candidate) => candidate.id === rule.id);
     const ancestorMin = ancestorMaxLines(snapshot, target, rule.id);
     const ancestorWarn = ancestorMaxWarnings(snapshot, target, rule.id);
+    const config = row.createDiv({ cls: "ve-vault-rule-config" });
     const actions = row.createDiv({ cls: "ve-vault-rule-actions" });
 
     if (rule.kind === "lintClean" && rule.enabled) {
@@ -134,7 +135,7 @@ export function renderPanelUserRules(
         );
       }
       if (rule.kind === "lintClean") {
-        const scriptWrap = actions.createSpan({ cls: "ve-vault-rule-number" });
+        const scriptWrap = config.createSpan({ cls: "ve-vault-rule-number" });
         scriptWrap.createSpan({
           cls: "ve-vault-rule-number-label",
           text: t("vs.panel.ruleLintScriptLabel"),
@@ -157,7 +158,7 @@ export function renderPanelUserRules(
           );
         });
         numberInput(
-          actions,
+          config,
           t("vs.panel.ruleMaxWarningsLabel"),
           own.params?.maxWarnings ?? rule.params.maxWarnings,
           ancestorWarn,

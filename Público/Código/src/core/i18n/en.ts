@@ -670,7 +670,7 @@ export const en = {
   "wf.editor.invalidSettings": "The condition settings are invalid.",
   "wf.editor.exists": "The “exists” operation takes no value.",
   "wf.editor.numberMissing": "The numeric link could not be found.",
-  "wf.editor.canvas": "This device could not open the Canvas 2D editor.",
+  "wf.editor.canvasFailed": "This device could not open the Canvas 2D editor.",
   "wf.field.id": "Id",
   "wf.field.label": "Label",
   "wf.field.inputs": "Inputs",

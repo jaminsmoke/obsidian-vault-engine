@@ -32,7 +32,8 @@ describe("claves del editor (P224)", () => {
     expect("wf.editor.webgl" in en).toBe(false);
     expect("wf.editor.webglUsingCanvas" in en).toBe(false);
     expect("wf.editor.webglUsingCanvas" in es).toBe(false);
-    expect(en["wf.editor.canvas"]).toMatch(/Canvas 2D/);
-    expect(es["wf.editor.canvas"]).toMatch(/Canvas 2D/);
+    expect(en["wf.editor.canvasFailed"]).toMatch(/Canvas 2D/);
+    expect(es["wf.editor.canvasFailed"]).toMatch(/Canvas 2D/);
+    expect(en["wf.editor.canvas"]).toBe("Workflow graph");
   });
 });

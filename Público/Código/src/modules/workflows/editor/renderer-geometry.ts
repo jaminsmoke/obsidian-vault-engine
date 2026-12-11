@@ -73,6 +73,49 @@ export function centerOn(camera: Camera, worldPoint: Point, viewport: { width: n
   };
 }
 
+export type HitRect = { id: number; x: number; y: number; width: number; height: number };
+
+/**
+ * Nodo bajo el punto. El último de la lista está encima (orden de pintado).
+ * O(N) pruebas de rectángulo; no recorre pines (P225).
+ */
+export function hitNodeIn(nodes: readonly HitRect[], world: Point): HitRect | undefined {
+  for (let index = nodes.length - 1; index >= 0; index -= 1) {
+    const node = nodes[index];
+    if (!node) continue;
+    if (
+      world.x >= node.x &&
+      world.x <= node.x + node.width &&
+      world.y >= node.y &&
+      world.y <= node.y + node.height
+    ) {
+      return node;
+    }
+  }
+  return undefined;
+}
+
+export function indexPinsByNode<T extends { nodeId: number }>(pins: Iterable<T>): Map<number, T[]> {
+  const index = new Map<number, T[]>();
+  for (const pin of pins) {
+    const list = index.get(pin.nodeId);
+    if (list) list.push(pin);
+    else index.set(pin.nodeId, [pin]);
+  }
+  return index;
+}
+
+/**
+ * Visitas a pines de un frame con el ratón encima.
+ * Antes: cada nodo llamaba a hit-test, y cada hit-test filtraba todos los pines.
+ * Después: un solo hit-test y cada nodo lee solo sus pines indexados.
+ */
+export function framePinVisits(nodeCount: number, pinsPerNode: number, indexed: boolean): number {
+  const pins = nodeCount * pinsPerNode;
+  if (nodeCount <= 0) return 0;
+  return indexed ? pins : nodeCount * nodeCount * pins;
+}
+
 export function nodeBodyHeight(pins: readonly { row: number }[]): number {
   const rows = pins.reduce((max, pin) => Math.max(max, pin.row + 1), 1);
   return HEADER_HEIGHT + BODY_TOP_PAD + ROW_HEIGHT * rows;

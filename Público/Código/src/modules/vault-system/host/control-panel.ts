@@ -23,14 +23,7 @@ import {
   type DashboardTarget,
 } from "../model/dashboard";
 import { cascadeRowsAfterDraft, effectiveAfterDraft } from "../model/cascade";
-import {
-  mergeProjectCustomRules,
-  mergeProjectPublicAccess,
-  mergeSubVaultCustomRules,
-  mergeSubVaultPublicAccess,
-  mergeZoneCustomRules,
-  mergeZonePublicAccess,
-} from "../model/rule-edits";
+import { persistControlDraft } from "./panel-persist";
 import { effectiveUserRules, ownScopeUserRules } from "../model/user-rules";
 import { clearUserRuleEvaluationCache } from "./user-rule-evaluation";
 import {
@@ -439,7 +432,7 @@ class VaultControlPanelModal extends Modal {
       return;
     }
     const previousScroll =
-      contentEl.querySelector<HTMLElement>(".ve-vault-viewport")?.scrollTop ?? 0;
+      contentEl.querySelector<HTMLElement>(".ve-vault-viewport-body")?.scrollTop ?? 0;
     contentEl.empty();
     contentEl.addClass("ve-vault-dashboard");
 
@@ -476,8 +469,9 @@ class VaultControlPanelModal extends Modal {
     });
 
     const viewport = layout.createDiv({ cls: "ve-vault-viewport" });
+    const body = viewport.createDiv({ cls: "ve-vault-viewport-body" });
     const issues = issuesForTarget(snapshot, this.target);
-    renderPanelHeader(viewport, this.target, snapshot, {
+    renderPanelHeader(body, this.target, snapshot, {
       zoneDisplay: (zone) => zoneDisplayLabel(zone),
       publicationDisplay: (current) => publicationDisplayForSnapshot(current),
       issuesCount: issues.length,
@@ -487,9 +481,9 @@ class VaultControlPanelModal extends Modal {
         this.render();
       },
     });
-    this.renderActiveSection(viewport, snapshot, issues);
+    this.renderActiveSection(body, snapshot, issues);
     this.renderFooter(viewport);
-    viewport.scrollTop = this.resetViewportScroll ? 0 : previousScroll;
+    body.scrollTop = this.resetViewportScroll ? 0 : previousScroll;
     this.resetViewportScroll = false;
   }
 
@@ -707,59 +701,22 @@ class VaultControlPanelModal extends Modal {
     if (!snapshot) return;
     this.saving = true;
     try {
-      if (this.target.kind === "project") {
-        const title = this.draftTitle.trim();
-        if (!title) {
+      const wrote = await persistControlDraft({
+        write: (path, data) => this.plugin.app.vault.adapter.write(path, data),
+        snapshot,
+        target: this.target,
+        title: this.draftTitle,
+        publicAccess: this.draftPublicAccess,
+        customRules: this.draftCustomRules,
+      });
+      if (!wrote) {
+        if (
+          (this.target.kind === "project" || this.target.kind === "subvault") &&
+          !this.draftTitle.trim()
+        ) {
           new Notice(t("vs.panel.titleRequired"));
-          return;
         }
-        const next = mergeProjectCustomRules(
-          mergeProjectPublicAccess(
-            { ...snapshot.protocol, title },
-            this.draftPublicAccess,
-          ),
-          this.draftCustomRules,
-        );
-        await this.plugin.app.vault.adapter.write(
-          PROJECT_VAULT_PROTOCOL_NAME,
-          serializeProjectVaultProtocol(next),
-        );
-      } else if (this.target.kind === "zone") {
-        const next = mergeZoneCustomRules(
-          mergeZonePublicAccess(
-            snapshot.protocol,
-            this.target.zone,
-            this.draftPublicAccess,
-          ),
-          this.target.zone,
-          this.draftCustomRules,
-        );
-        await this.plugin.app.vault.adapter.write(
-          PROJECT_VAULT_PROTOCOL_NAME,
-          serializeProjectVaultProtocol(next),
-        );
-      } else {
-        const sub = findSubvault(this.target.path, snapshot);
-        if (!sub) return;
-        const title = this.draftTitle.trim();
-        if (!title) {
-          new Notice(t("vs.panel.titleRequired"));
-          return;
-        }
-        const base = { ...sub.protocol, title };
-        const withAccess = allowsPublicAccessRule(sub.protocol.zone, sub.protocol.type)
-          ? mergeSubVaultPublicAccess(base, this.draftPublicAccess)
-          : (() => {
-              const cleaned = { ...base };
-              delete cleaned.publicAccess;
-              return cleaned;
-            })();
-        const next = mergeSubVaultCustomRules(withAccess, this.draftCustomRules);
-        const filePath = `${sub.path}/${SUBVAULT_PROTOCOL_NAME}`;
-        await this.plugin.app.vault.adapter.write(
-          filePath,
-          serializeSubVaultProtocol(next),
-        );
+        return;
       }
 
       const refreshed = await discoverProjectVaultFromAppAsync(this.plugin.app);

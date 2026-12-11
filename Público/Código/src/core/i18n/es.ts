@@ -675,7 +675,7 @@ export const es: Record<MessageKey, string> = {
   "wf.editor.invalidSettings": "La configuración de la condición no es válida.",
   "wf.editor.exists": "La operación «existe» no admite un valor.",
   "wf.editor.numberMissing": "No se encuentra el enlace numérico.",
-  "wf.editor.canvas": "Este dispositivo no pudo abrir el editor Canvas 2D.",
+  "wf.editor.canvasFailed": "Este dispositivo no pudo abrir el editor Canvas 2D.",
   "wf.field.id": "Identificador",
   "wf.field.label": "Etiqueta",
   "wf.field.inputs": "Entradas",

@@ -3,6 +3,9 @@ import {
   createCamera,
   distanceToLink,
   fitCamera,
+  framePinVisits,
+  hitNodeIn,
+  indexPinsByNode,
   nodeBodyHeight,
   pinCenter,
   screenToWorld,
@@ -65,5 +68,47 @@ describe("renderer-geometry (P218)", () => {
   test("shortenLabel recorta a 14 caracteres con tres puntos", () => {
     expect(shortenLabel("corto")).toBe("corto");
     expect(shortenLabel("una etiqueta bastante larga")).toBe("una etiqueta b...");
+  });
+
+  test("hitNodeIn elige el nodo de encima y no depende del número de pines (P225)", () => {
+    const nodes = [
+      { id: 1, x: 0, y: 0, width: 250, height: 120 },
+      { id: 2, x: 40, y: 20, width: 250, height: 120 },
+    ];
+    expect(hitNodeIn(nodes, { x: 50, y: 30 })?.id).toBe(2);
+    expect(hitNodeIn(nodes, { x: 10, y: 10 })?.id).toBe(1);
+    expect(hitNodeIn(nodes, { x: 900, y: 900 })).toBeUndefined();
+    const pins = [
+      { id: 10, nodeId: 1 },
+      { id: 11, nodeId: 1 },
+      { id: 20, nodeId: 2 },
+    ];
+    const index = indexPinsByNode(pins);
+    expect(index.get(1)?.map((pin) => pin.id)).toEqual([10, 11]);
+    expect(index.get(2)).toHaveLength(1);
+  });
+
+  test("500 nodos: el frame baja de N²·P visitas a una pasada por los pines (P225)", () => {
+    const nodes = 500;
+    const pinsPerNode = 8;
+    const before = framePinVisits(nodes, pinsPerNode, false);
+    const after = framePinVisits(nodes, pinsPerNode, true);
+    // Antes: 500 hit-tests × 500 nodos × 4000 pines = 1e9. Después: 4000.
+    expect(before).toBe(500 * 500 * 4000);
+    expect(after).toBe(4000);
+    expect(before / after).toBe(250_000);
+
+    const rects = Array.from({ length: nodes }, (_, index) => ({
+      id: index + 1,
+      x: (index % 25) * 260,
+      y: Math.floor(index / 25) * 180,
+      width: 250,
+      height: 160,
+    }));
+    const started = performance.now();
+    for (let query = 0; query < 1000; query += 1) {
+      hitNodeIn(rects, { x: 20 + (query % 25) * 260, y: 30 });
+    }
+    expect(performance.now() - started).toBeLessThan(80);
   });
 });
