@@ -36,6 +36,8 @@ export const vaultSystemEn = {
   "vs.panel.scope.subvault": "Subvault",
   "vs.panel.summary": "Summary",
   "vs.panel.id": "Id",
+  "vs.panel.project": "Project",
+  "vs.panel.name": "Name",
   "vs.panel.path": "Path",
   "vs.panel.type": "Type",
   "vs.panel.zone": "Zone",

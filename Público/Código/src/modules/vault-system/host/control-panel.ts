@@ -215,10 +215,10 @@ class VaultControlPanelModal extends Modal {
       list.createEl("dd", { text: value });
     };
 
-    row(t("vs.panel.id"), snapshot.protocol.id);
-    row(t("vs.panel.path"), snapshot.root);
+    row(t("vs.panel.project"), snapshot.protocol.id);
 
     if (this.target.kind === "project") {
+      row(t("vs.panel.path"), snapshot.root || "/");
       row(t("vs.panel.git"), this.gitDisplay(snapshot));
       row(t("vs.panel.publication"), this.publicationDisplay(snapshot));
       row(
@@ -232,6 +232,7 @@ class VaultControlPanelModal extends Modal {
       row(t("vs.panel.subvaults"), `${counts.visible}/${counts.total}`);
     } else {
       const sub = findSubvault(this.target.path, snapshot);
+      row(t("vs.panel.name"), sub?.protocol.title || this.target.path);
       row(t("vs.panel.type"), sub ? subvaultTypeDisplay(sub.protocol.type) : "—");
       row(t("vs.panel.zone"), sub ? this.zoneDisplay(sub.protocol.zone) : "—");
       row(t("vs.panel.path"), this.target.path);
@@ -319,12 +320,21 @@ class VaultControlPanelModal extends Modal {
                 findSubvault(this.target.path, snapshot)?.protocol.zone ?? "private",
               path: this.target.path,
             });
+    const sub = this.target.kind === "subvault"
+      ? findSubvault(this.target.path, snapshot)
+      : undefined;
     const protocolList = contentEl.createEl("ul", {
       cls: "ve-vault-protocol-list",
     });
     for (const fact of facts) {
-      const value = fact.value ? ` — ${fact.value}` : "";
-      protocolList.createEl("li", { text: `🔒 ${t(fact.messageKey)}${value}` });
+      const value =
+        fact.id === "subvault-type" && sub
+          ? subvaultTypeDisplay(sub.protocol.type)
+          : fact.id === "subvault-zone" && sub
+            ? this.zoneDisplay(sub.protocol.zone)
+            : fact.value;
+      const suffix = value ? ` — ${value}` : "";
+      protocolList.createEl("li", { text: `🔒 ${t(fact.messageKey)}${suffix}` });
     }
   }
 

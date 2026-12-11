@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.79
+
+- **Ajustes del dashboard del Vault System (P196).** La ruta del proyecto muestra `/` cuando la bóveda es la raíz, el resumen usa los nombres traducidos de tipo y zona en vez de `logica`/`private`, y la subbóveda muestra su nombre en lugar de duplicar «Ruta».
+
 ## 0.8.78
 
 - **El panel de control es un dashboard navegable (P196).** Una sola ventana permite bajar de Project a Zona y a SubVault y volver por la ruta de migas, con datos reales del snapshot (id, ruta, git, publicación, subbóvedas visibles/totales y track). Los hechos de protocolo muestran su valor concreto con candado, y se puede abrir el protocolo del nodo, copiar su ruta o su JSON, ver una vista previa de solo lectura y **Re-descubrir** tras editar el archivo a mano. Guardar ya no cierra el panel: lo refresca en el sitio.
