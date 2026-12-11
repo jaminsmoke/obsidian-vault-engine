@@ -1,4 +1,4 @@
-import { Modal, Notice, TFile, setIcon } from "obsidian";
+import { Modal, Notice, Setting, TFile, setIcon } from "obsidian";
 import { t } from "../../../core/i18n";
 import { ConfirmMessageModal } from "../../../ui/modals";
 import { syncProjectVaultIcons } from "../../../integrations/obsidian/iconic";
@@ -32,7 +32,11 @@ import {
   mergeZonePublicAccess,
 } from "../model/rule-edits";
 import { effectiveUserRules, ownScopeUserRules } from "../model/user-rules";
-import { clearUserRuleEvaluationCache } from "./user-rule-evaluation";
+import {
+  clearUserRuleEvaluationCache,
+  defaultLintExec,
+} from "./user-rule-evaluation";
+import { confirmCommitGate } from "./commit-gate";
 import type {
   ProjectVaultSnapshot,
   PublicAccess,
@@ -48,6 +52,7 @@ import { renderPanelIssues } from "./panel-issues";
 import { renderRuleRows, type RuleRowsRefresh } from "./panel-rules";
 import { renderPanelTitle, type PanelSectionId } from "./panel-sections";
 import {
+  panelSectionsForNode,
   renderPanelSectionMenu,
   renderPanelSidebar,
   type PanelSectionMenuItem,
@@ -308,6 +313,43 @@ class VaultControlPanelModal extends Modal {
     const preview = contentEl.createEl("details", { cls: "ve-vault-json-preview" });
     preview.createEl("summary", { text: t("vs.panel.preview") });
     preview.createEl("pre", { text: json });
+
+    const fsAdapter = this.plugin.app.vault.adapter as unknown as {
+      getBasePath?: () => string;
+    };
+    const basePath =
+      typeof fsAdapter.getBasePath === "function" ? fsAdapter.getBasePath() : "";
+    new Setting(contentEl)
+      .setName(t("vs.panel.commitGateTitle"))
+      .setDesc(t("vs.panel.commitGateDesc"))
+      .addButton((button) =>
+        button
+          .setButtonText(t("vs.panel.commitGateInstall"))
+          .onClick(() => {
+            void confirmCommitGate(
+              this.app,
+              true,
+              this.plugin.app.vault.adapter,
+              defaultLintExec,
+              basePath,
+              () => this.render(),
+            );
+          }),
+      )
+      .addButton((button) =>
+        button
+          .setButtonText(t("vs.panel.commitGateUninstall"))
+          .onClick(() => {
+            void confirmCommitGate(
+              this.app,
+              false,
+              this.plugin.app.vault.adapter,
+              defaultLintExec,
+              basePath,
+              () => this.render(),
+            );
+          }),
+      );
   }
 
   /** Detalles del ámbito (P209/P211/P213): en Zona, solo lectura (nombre fijo, ruta, conteos). */
@@ -531,25 +573,7 @@ class VaultControlPanelModal extends Modal {
     snapshot: ProjectVaultSnapshot,
     node: ControlPanelTarget,
   ): PanelSectionMenuItem[] {
-    const issues = issuesForTarget(snapshot, node).length;
-    const sections: PanelSectionMenuItem[] = [
-      {
-        id: "issues",
-        label: t("vs.panel.issues"),
-        icon: "shield-alert",
-        ...(issues > 0 ? { badge: issues } : {}),
-      },
-      { id: "details", label: t("vs.panel.details"), icon: "info" },
-    ];
-    if (this.showsHealthFor(node)) {
-      sections.push({ id: "health", label: t("vs.panel.health"), icon: "heart-pulse" });
-    }
-    sections.push(
-      { id: "userRules", label: t("vs.panel.rules"), icon: "list-checks" },
-      { id: "inheritance", label: t("vs.panel.inheritance"), icon: "corner-up-left" },
-      { id: "advanced", label: t("vs.panel.advanced"), icon: "settings" },
-    );
-    return sections;
+    return panelSectionsForNode(snapshot, node, this.showsHealthFor(node));
   }
 
   private renderActiveSection(

@@ -137,6 +137,10 @@ Ajustes → Vault Engine Tools se organiza por páginas:
   en el script `lint` del `package.json` de la subbóveda (nunca un comando del
   protocolo) y se lanza solo al pulsar «Ejecutar lint» en su fila—; `linkCheck`
   comprueba automáticamente enlaces y referencias de workflows del ámbito.
+  Opcionalmente, en **Avanzado** puedes instalar la **puerta de commit**: un
+  hook opt-in (con confirmación y desinstalación que restaura el estado
+  anterior) que bloquea commits cuyas líneas o lint violen tus reglas;
+  los enlaces solo avisan.
 
   **Detalles** reúne el nombre de ese ámbito —editable en Proyecto y SubVault
   (el del Proyecto solo se cambia en su panel) y fijo en Zona— junto a sus
