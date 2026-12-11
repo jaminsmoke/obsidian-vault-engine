@@ -2,7 +2,7 @@ import { Modal, Notice, Setting, TFile, type App } from "obsidian";
 import { t } from "../../../core/i18n";
 import { ensureFolderTree } from "../../../core/runtime/vault-path";
 import type VaultEnginePlugin from "../../../main";
-import { applyDocumentMoves, DOCUMENT_EXTENSIONS, planDocumentMoves, undoDocumentMovesDetailed, validateDocumentMoves, type DocumentMove, type MoveHost } from "../scaffold/document-moves";
+import { applyDocumentMoves, DOCUMENT_EXTENSIONS, normalizeLinkTargets, planDocumentMoves, undoDocumentMovesDetailed, validateDocumentMoves, type DocumentMove, type MoveHost } from "../scaffold/document-moves";
 
 class ReplaceJournalModal extends Modal {
   private confirmed = false;
@@ -57,10 +57,27 @@ function confirmReplaceJournal(app: App, count: number): Promise<boolean> {
   });
 }
 
-async function fingerprint(plugin: VaultEnginePlugin, path: string): Promise<string> {
-  const bytes = await plugin.app.vault.adapter.readBinary(path);
-  const hash = await crypto.subtle.digest("SHA-256", bytes);
+async function sha256(data: BufferSource): Promise<string> {
+  const hash = await crypto.subtle.digest("SHA-256", data);
   return Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+async function fingerprint(plugin: VaultEnginePlugin, path: string): Promise<string> {
+  return sha256(await plugin.app.vault.adapter.readBinary(path));
+}
+
+/** Hash de Markdown sin destinos de enlace, para tolerar reescrituras de Obsidian. */
+async function linkFingerprint(
+  plugin: VaultEnginePlugin,
+  path: string,
+): Promise<string | undefined> {
+  if (!/\.md$/i.test(path)) return undefined;
+  try {
+    const text = await plugin.app.vault.adapter.read(path);
+    return await sha256(new TextEncoder().encode(normalizeLinkTargets(text)));
+  } catch {
+    return undefined;
+  }
 }
 
 export function openDocumentMoves(plugin: VaultEnginePlugin): void {
@@ -164,6 +181,7 @@ class DocumentMovesModal extends Modal {
     return {
       exists: (path) => this.app.vault.adapter.exists(path),
       hash: (path) => fingerprint(this.plugin, path),
+      linkHash: (path) => linkFingerprint(this.plugin, path),
       prepare: (destination) => ensureFolderTree(this.app.vault, destination.slice(0, destination.lastIndexOf("/"))),
       rename: async (source, destination) => {
         const file = this.app.vault.getAbstractFileByPath(source);

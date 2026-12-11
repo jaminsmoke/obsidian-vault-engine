@@ -147,8 +147,14 @@ export function registerWorkflowEditor(plugin: VaultEnginePlugin): void {
   };
   workspace.onLayoutReady(() => {
     for (const leaf of workspace.getLeavesOfType("canvas")) void restored(leaf);
-    // P194: pestañas restauradas antes de registrar la vista recuperan el título.
-    for (const leaf of workspace.getLeavesOfType(WORKFLOW_EDITOR_VIEW)) void ensureLeafHeader(leaf);
+    // P194: Obsidian puede diferir las vistas justo después de restaurar el
+    // layout o recargar el plugin; se reintenta tras el primer render.
+    const refreshHeaders = () => {
+      for (const leaf of workspace.getLeavesOfType(WORKFLOW_EDITOR_VIEW)) void ensureLeafHeader(leaf);
+    };
+    refreshHeaders();
+    window.setTimeout(refreshHeaders, 500);
+    window.setTimeout(refreshHeaders, 1500);
   });
   plugin.registerEvent(workspace.on("active-leaf-change", (leaf) => { void restored(leaf); }));
 }

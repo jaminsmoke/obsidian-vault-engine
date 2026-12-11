@@ -68,7 +68,14 @@ export interface VaultEngineSettings {
   /** Permiso para que la higiene del Project Vault edite `.obsidian/app.json`. */
   projectVaultHygieneConsent: ProjectVaultHygieneConsent;
   /** Diario de movimientos de documentos pendientes de deshacer. */
-  documentMoveJournal?: { source: string; destination: string; hash: string; pending: boolean }[];
+  documentMoveJournal?: {
+    source: string;
+    destination: string;
+    hash: string;
+    /** Hash del Markdown sin destinos de enlace (P193). */
+    linkHash?: string;
+    pending: boolean;
+  }[];
 }
 
 export const DEFAULT_SETTINGS: VaultEngineSettings = {

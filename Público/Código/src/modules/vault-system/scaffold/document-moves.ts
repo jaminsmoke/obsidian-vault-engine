@@ -1,13 +1,40 @@
 export type DocumentMove = { source: string; destination: string; selected: boolean };
-export type MoveJournalEntry = { source: string; destination: string; hash: string; pending: boolean };
+export type MoveJournalEntry = {
+  source: string;
+  destination: string;
+  hash: string;
+  /** Hash del texto sin destinos de enlace (P193): tolera reescrituras de Obsidian. */
+  linkHash?: string;
+  pending: boolean;
+};
 
 export type MoveHost = {
   exists: (path: string) => Promise<boolean>;
   hash: (path: string) => Promise<string>;
+  /** Hash normalizado de Markdown; null/undefined en binarios u host sin soporte. */
+  linkHash?: (path: string) => Promise<string | null | undefined>;
   prepare: (destination: string) => Promise<void>;
   rename: (source: string, destination: string) => Promise<void>;
   save: (entries: MoveJournalEntry[]) => Promise<void>;
 };
+
+/** Quita los destinos de wikilinks y enlaces Markdown para comparar contenido. */
+export function normalizeLinkTargets(text: string): string {
+  return text
+    .replace(/(!?\[\[)([^\]|]*)(\|[^\]]*)?\]\]/g, (_match, open: string, _target: string, alias?: string) =>
+      `${open}${alias ?? ""}]]`)
+    .replace(/(!?\[[^\]]*\]\()[^)]*(\))/g, "$1$2");
+}
+
+async function sameContent(
+  host: MoveHost,
+  path: string,
+  entry: MoveJournalEntry,
+): Promise<boolean> {
+  if (await host.hash(path) === entry.hash) return true;
+  if (!entry.linkHash || !host.linkHash) return false;
+  return (await host.linkHash(path)) === entry.linkHash;
+}
 
 /** Un diario pendiente exige revisión manual: nunca adivinar qué archivo mover. */
 export async function applyDocumentMoves(moves: readonly DocumentMove[], journal: MoveJournalEntry[], host: MoveHost): Promise<void> {
@@ -22,17 +49,33 @@ export async function applyDocumentMoves(moves: readonly DocumentMove[], journal
     }
     if (!(await host.exists(move.source)) || await host.exists(move.destination)) throw new Error(move.source);
     await host.prepare(move.destination);
-    const entry = { source: move.source, destination: move.destination, hash: await host.hash(move.source), pending: true };
+    const entry: MoveJournalEntry = {
+      source: move.source,
+      destination: move.destination,
+      hash: await host.hash(move.source),
+      linkHash: (await host.linkHash?.(move.source)) ?? undefined,
+      pending: true,
+    };
     if (first) journal.splice(0);
     journal.push(entry);
     first = false;
     await host.save(journal);
     if (await host.exists(move.destination)) throw new Error(move.destination);
     await host.rename(move.source, move.destination);
-    for (const moved of journal) moved.hash = await host.hash(moved.destination);
+    for (const moved of journal) await refreshHashes(host, moved);
     entry.pending = false;
     await host.save(journal);
   }
+  // Los enlaces reescritos por Obsidian durante el lote cambian el hash de
+  // archivos ya movidos; el último pase deja el contenido real como referencia.
+  for (const moved of journal) await refreshHashes(host, moved);
+  await host.save(journal);
+}
+
+async function refreshHashes(host: MoveHost, entry: MoveJournalEntry): Promise<void> {
+  entry.hash = await host.hash(entry.destination);
+  const linkHash = await host.linkHash?.(entry.destination);
+  if (linkHash) entry.linkHash = linkHash;
 }
 
 export type UndoResult = {
@@ -59,7 +102,7 @@ export async function undoDocumentMovesDetailed(
     const entry = journal[journal.length - 1];
     const sourceExists = await host.exists(entry.source);
     if (!(await host.exists(entry.destination))) {
-      if (sourceExists && await host.hash(entry.source) === entry.hash) {
+      if (sourceExists && await sameContent(host, entry.source, entry)) {
         result.alreadyHome.push(entry.source);
         journal.pop();
         await host.save(journal);
@@ -68,7 +111,7 @@ export async function undoDocumentMovesDetailed(
       result.conflicts.push(entry.destination);
       break;
     }
-    if (sourceExists || await host.hash(entry.destination) !== entry.hash) {
+    if (sourceExists || !(await sameContent(host, entry.destination, entry))) {
       result.conflicts.push(entry.destination);
       break;
     }

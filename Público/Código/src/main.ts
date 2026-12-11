@@ -158,9 +158,14 @@ export default class VaultEnginePlugin extends Plugin {
     this.registerExtensions(workpageFileExtensions(), WORKPAGE_VIEW_TYPE);
     // P194: pestañas restauradas antes de registrar la vista recuperan el título.
     this.app.workspace.onLayoutReady(() => {
-      for (const leaf of this.app.workspace.getLeavesOfType(WORKPAGE_VIEW_TYPE)) {
-        void ensureLeafHeader(leaf);
-      }
+      const refreshHeaders = () => {
+        for (const leaf of this.app.workspace.getLeavesOfType(WORKPAGE_VIEW_TYPE)) {
+          void ensureLeafHeader(leaf);
+        }
+      };
+      refreshHeaders();
+      window.setTimeout(refreshHeaders, 500);
+      window.setTimeout(refreshHeaders, 1500);
     });
     this.addSettingTab(new VaultEngineSettingTab(this.app, this));
 

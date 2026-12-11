@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { applyDocumentMoves, undoDocumentMoves, undoDocumentMovesDetailed, planDocumentMoves, validDocumentDestination, validateDocumentMoves, type MoveHost, type MoveJournalEntry } from "./document-moves";
+import { applyDocumentMoves, normalizeLinkTargets, undoDocumentMoves, undoDocumentMovesDetailed, planDocumentMoves, validDocumentDestination, validateDocumentMoves, type MoveHost, type MoveJournalEntry } from "./document-moves";
 
 describe("planDocumentMoves", () => {
   test("por defecto propone solo documentos visibles de la raíz en privado", () => {
@@ -114,6 +114,51 @@ describe("diario de movimientos", () => {
     expect(result.undone).toBe(1);
     expect(result.conflicts).toEqual(["Privado/Documental/a.md"]);
     expect(journal.map((entry) => entry.source)).toEqual(["a.md"]);
+  });
+
+  test("tolera cambios de hash producidos por reescritura de enlaces (P193)", async () => {
+    const linkHash = normalizeLinkTargets("Ver [[Privado/Documental/nota|nota vieja]]");
+    const files = new Map([["Privado/Documental/a.md", "Ver [[nota-nueva|nota vieja]]"]]);
+    const journal: MoveJournalEntry[] = [{
+      source: "a.md",
+      destination: "Privado/Documental/a.md",
+      hash: "hash-anterior",
+      linkHash,
+      pending: false,
+    }];
+    const host: MoveHost = {
+      exists: async (path) => files.has(path),
+      hash: async (path) => { const content = files.get(path); if (content === undefined) throw new Error(path); return content; },
+      linkHash: async (path) => { const content = files.get(path); return content === undefined ? undefined : normalizeLinkTargets(content); },
+      prepare: async () => {},
+      rename: async (source, destination) => { const content = files.get(source); if (content === undefined) throw new Error(source); files.delete(source); files.set(destination, content); },
+      save: async () => {},
+    };
+    const result = await undoDocumentMovesDetailed(journal, host);
+    expect(result.conflicts).toEqual([]);
+    expect(result.undone).toBe(1);
+    expect(files.get("a.md")).toContain("[[nota-nueva|nota vieja]]");
+  });
+
+  test("sigue rechazando contenido editado de verdad", async () => {
+    const journal: MoveJournalEntry[] = [{
+      source: "a.md",
+      destination: "Privado/Documental/a.md",
+      hash: "hash-anterior",
+      linkHash: normalizeLinkTargets("texto original"),
+      pending: false,
+    }];
+    const files = new Map([["Privado/Documental/a.md", "texto editado"]]);
+    const host: MoveHost = {
+      exists: async (path) => files.has(path),
+      hash: async (path) => { const content = files.get(path); if (content === undefined) throw new Error(path); return content; },
+      linkHash: async (path) => { const content = files.get(path); return content === undefined ? undefined : normalizeLinkTargets(content); },
+      prepare: async () => {},
+      rename: async () => { throw new Error("no debería moverse"); },
+      save: async () => {},
+    };
+    const result = await undoDocumentMovesDetailed(journal, host);
+    expect(result.conflicts).toEqual(["Privado/Documental/a.md"]);
   });
 
   test("registra antes de mover y detiene el deshacer si falla una operación", async () => {
