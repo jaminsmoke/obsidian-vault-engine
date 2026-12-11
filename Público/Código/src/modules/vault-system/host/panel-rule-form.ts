@@ -6,7 +6,8 @@ import {
   clampMaxConsecutiveBlanks,
   clampMaxLines,
   clampMaxWarnings,
-  USER_RULE_CATALOG,
+  isValidScriptName,
+  USER_RULE_DEFAULTS,
   USER_RULE_KINDS,
   userRuleKindLabel,
 } from "../protocol/user-rules";
@@ -57,7 +58,7 @@ export function renderRuleCreateForm(parent: HTMLElement, options: RuleCreateFor
   });
   nameInput.setAttribute("aria-label", t("vs.panel.ruleNamePlaceholder"));
 
-  let newMaxLines = USER_RULE_CATALOG.maxLinesPerFile.defaultParams.maxLines ?? 1000;
+  let newMaxLines = USER_RULE_DEFAULTS.maxLines;
   const maxLinesInput = numberInput(
     fields,
     t("vs.panel.ruleMaxLinesLabel"),
@@ -72,9 +73,9 @@ export function renderRuleCreateForm(parent: HTMLElement, options: RuleCreateFor
   const scriptInput = textInput(
     lintFields,
     t("vs.panel.ruleLintScriptLabel"),
-    USER_RULE_CATALOG.lintClean.defaultParams.script ?? "lint",
+    USER_RULE_DEFAULTS.script,
   );
-  let newMaxWarnings = 0;
+  let newMaxWarnings: number = USER_RULE_DEFAULTS.maxWarnings;
   numberInput(
     lintFields,
     t("vs.panel.ruleMaxWarningsLabel"),
@@ -94,7 +95,7 @@ export function renderRuleCreateForm(parent: HTMLElement, options: RuleCreateFor
   const kindDescText = kindDesc.createSpan();
 
   const markdownFields = fields.createDiv({ cls: "ve-vault-rule-lint-fields" });
-  let newMaxBlanks = USER_RULE_CATALOG.markdownClean.defaultParams.maxConsecutiveBlanks ?? 2;
+  let newMaxBlanks = USER_RULE_DEFAULTS.maxConsecutiveBlanks;
   numberInput(
     markdownFields,
     t("vs.panel.ruleMaxBlanksLabel"),
@@ -135,7 +136,7 @@ export function renderRuleCreateForm(parent: HTMLElement, options: RuleCreateFor
     } while (taken.has(id));
     const name = nameInput.value.trim();
     const script = scriptInput.value.trim();
-    if (kind === "lintClean" && !/^[a-zA-Z0-9][a-zA-Z0-9:_-]*$/.test(script)) return;
+    if (kind === "lintClean" && !isValidScriptName(script)) return;
     options.onChange([
       ...ownRules,
       {

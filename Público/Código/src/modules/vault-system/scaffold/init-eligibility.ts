@@ -1,13 +1,14 @@
 import { PROJECT_VAULT_IGNORE_FILTERS } from "../hygiene/hygiene";
+import { GITIGNORE_FILE, PROJECT_VAULT_PROTOCOL_NAME } from "../model/paths";
 import { posix } from "../../../core/data/paths/posix";
 import { isPathInside } from "../../../core/data/paths/inside";
 
 /** Entradas técnicas que no cuentan como contenido (la carpeta de config se excluye vía `configDir`). */
 const ROOT_NOISE = new Set([
   ".git",
-  ".gitignore",
+  GITIGNORE_FILE,
   ".gitattributes",
-  "project-vault.json",
+  PROJECT_VAULT_PROTOCOL_NAME,
   ".DS_Store",
   "Thumbs.db",
   ...PROJECT_VAULT_IGNORE_FILTERS,

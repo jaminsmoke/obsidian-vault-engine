@@ -2,7 +2,7 @@ import { Modal, Notice, Setting, type App } from "obsidian";
 import { t } from "../../../core/i18n";
 import { syncProjectVaultIcons } from "../../../integrations/obsidian/iconic";
 import type VaultEnginePlugin from "../../../main";
-import { PROJECT_VAULT_PROTOCOL_NAME, ZONE_FOLDER } from "../model/paths";
+import { GITIGNORE_FILE, PROJECT_VAULT_PROTOCOL_NAME, ZONE_FOLDER } from "../model/paths";
 import { parseProjectVaultProtocol } from "../protocol/format";
 import {
   countOutsideZoneFiles,
@@ -18,7 +18,7 @@ import { detectGitPresenceAsync } from "../git/presence";
 import { discoverProjectVaultFromAppAsync } from "./obsidian";
 import { refreshProjectVaultExplorer } from "./explorer-refresh";
 import { openDocumentMoves } from "./document-moves";
-import { noticeError } from "./notices";
+import { NOTICE_MS, noticeError } from "./notices";
 import { errorMessage } from "../../../core/runtime/errors";
 import { posix } from "../../../core/data/paths/posix";
 
@@ -56,17 +56,17 @@ async function shouldOfferProjectVaultInit(
 /** Comprueba y, si se solicita, actualiza el .gitignore sin reemplazar contenido concurrente. */
 export async function privateIgnore(app: App, folder: string, apply: boolean): Promise<"created" | "updated" | "unchanged" | "needed"> {
   const adapter = app.vault.adapter;
-  if (!(await adapter.exists(".gitignore"))) {
+  if (!(await adapter.exists(GITIGNORE_FILE))) {
     const merged = mergeProjectVaultGitignore("", folder);
     if (!apply) return "needed";
-    await app.vault.create(".gitignore", merged.content);
+    await app.vault.create(GITIGNORE_FILE, merged.content);
     return "created";
   }
-  const merged = mergeProjectVaultGitignore(await adapter.read(".gitignore"), folder);
+  const merged = mergeProjectVaultGitignore(await adapter.read(GITIGNORE_FILE), folder);
   if (!merged.changed) return "unchanged";
   if (!apply) return "needed";
   let changed = false;
-  await adapter.process(".gitignore", (contents) => {
+  await adapter.process(GITIGNORE_FILE, (contents) => {
     const merged = mergeProjectVaultGitignore(contents, folder);
     changed = merged.changed;
     return merged.content;
@@ -84,13 +84,13 @@ export async function offerPrivateIgnore(plugin: VaultEnginePlugin): Promise<voi
     notice.messageEl.createEl("button", { text: t("vs.ignore.add") }).addEventListener("click", () => {
       notice.hide();
       void privateIgnore(plugin.app, project.protocol.zones.private, true).then((result) => {
-        new Notice(t(result === "unchanged" ? "vs.ignore.unchanged" : "vs.ignore.changed"), 15000);
+        new Notice(t(result === "unchanged" ? "vs.ignore.unchanged" : "vs.ignore.changed"), NOTICE_MS.long);
       }).catch((error: unknown) => {
-        noticeError(error, 10000);
+        noticeError(error, NOTICE_MS.error);
       });
     }, { once: true });
   } catch (error) {
-    new Notice(`${t("vs.ignore.checkFailed")}: ${errorMessage(error)}`, 15000);
+    new Notice(`${t("vs.ignore.checkFailed")}: ${errorMessage(error)}`, NOTICE_MS.long);
   }
 }
 
@@ -200,7 +200,7 @@ class InitProjectVaultModal extends Modal {
     try {
       const adapter = this.app.vault.adapter;
       // P189: distinguir un .gitignore previo del que crea el propio scaffold.
-      const hadGitignore = await adapter.exists(".gitignore");
+      const hadGitignore = await adapter.exists(GITIGNORE_FILE);
       const protocolExists = await adapter.exists(PROJECT_VAULT_PROTOCOL_NAME);
       const already = Boolean(this.plugin.projectVault) || protocolExists;
       if (protocolExists) {
@@ -217,7 +217,7 @@ class InitProjectVaultModal extends Modal {
       try {
         ignoreResult = await privateIgnore(this.app, ZONE_FOLDER.private, true);
       } catch (error) {
-        report.failed.push({ path: ".gitignore", message: errorMessage(error) });
+        report.failed.push({ path: GITIGNORE_FILE, message: errorMessage(error) });
       }
       try {
         if (hygieneAllowedNow) {
@@ -263,7 +263,7 @@ class InitProjectVaultModal extends Modal {
           report.missing.length && t("vs.init.missing", { files: report.missing.join(", ") }), warning]
           .filter(Boolean).join("\n");
         this.render();
-        new Notice(t("vs.init.incomplete"), 10000);
+        new Notice(t("vs.init.incomplete"), NOTICE_MS.error);
         return;
       }
       this.plugin.settings.projectVaultInitSkipped = false;

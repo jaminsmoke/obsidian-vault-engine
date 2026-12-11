@@ -1,6 +1,7 @@
 import {
   ALL_VAULT_TYPES,
   ALL_VAULT_ZONES,
+  GITIGNORE_FILE,
   PROJECT_VAULT_PROTOCOL_NAME,
   TYPE_FOLDER,
   subvaultFolder,
@@ -15,6 +16,7 @@ import {
 } from "../protocol/format";
 import { errorMessage } from "../../../core/runtime/errors";
 import { posix } from "../../../core/data/paths/posix";
+import { t } from "../../../core/i18n";
 
 type ScaffoldFile = {
   path: string;
@@ -53,7 +55,7 @@ export async function applyScaffoldPlan(plan: ScaffoldPlan, host: ScaffoldHost):
   for (const file of plan.files) {
     try {
       if (await host.exists(file.path)) {
-        if (!(await host.isFile(file.path))) throw new Error("Not a file");
+        if (!(await host.isFile(file.path))) throw new Error(t("vs.init.notAFile"));
         report.existing.push(file.path);
         continue;
       }
@@ -115,7 +117,7 @@ export function planEmptyProjectVault(options: ScaffoldProjectOptions): Scaffold
   });
 
   files.push({
-    path: joinRoot(root, ".gitignore"),
+    path: joinRoot(root, GITIGNORE_FILE),
     content: defaultProjectVaultGitignore(),
   });
 

@@ -4,6 +4,7 @@ import type {
 } from "./types";
 import { isLintSpawnFailure, lintExecErrorText } from "./lint-bin";
 import { forwardSlashes } from "../../../core/data/paths/posix";
+import { isValidScriptName } from "../protocol/user-rules";
 
 export type LintExecResult = {
   code: number;
@@ -45,7 +46,10 @@ export function decideLintRun(args: {
   return args.remembered ? "run" : "confirm";
 }
 
-const SCRIPT_NAME_PATTERN = /^[a-zA-Z0-9][a-zA-Z0-9:_-]*$/;
+/** Tiempo máximo del lint del proyecto (panel y puerta de commit). */
+export const LINT_TIMEOUT_MS = 120_000;
+/** Salida máxima capturada del lint (stdout+stderr). */
+export const LINT_MAX_BUFFER_BYTES = 10 * 1024 * 1024;
 
 function parseLintCounts(output: string): { errors: number; warnings: number } {
   const summary = output.match(/(\d+) problems?\s*\(([^)]*)\)/);
@@ -66,7 +70,7 @@ export async function resolveLintCommand(
   scopePath: string,
   scriptName: string,
 ): Promise<ResolvedLintCommand | null> {
-  if (!SCRIPT_NAME_PATTERN.test(scriptName)) return null;
+  if (!isValidScriptName(scriptName)) return null;
 
   const pkgPath = scopePath ? `${scopePath}/package.json` : "package.json";
   let scriptText: unknown;
@@ -118,7 +122,7 @@ export async function executeResolvedLint(
   resolved: ResolvedLintCommand,
   maxWarnings: number,
 ): Promise<RuleEvaluation> {
-  const result = await exec(resolved.argv, resolved.cwd, 120_000);
+  const result = await exec(resolved.argv, resolved.cwd, LINT_TIMEOUT_MS);
   if (isLintSpawnFailure(result)) {
     const binary = result.binary || resolved.argv[0] || resolved.command;
     const cause = result.cause || (result.code === -1 ? "ENOENT" : `exit ${result.code}`);

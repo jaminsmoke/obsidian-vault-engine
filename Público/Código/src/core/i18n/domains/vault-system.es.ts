@@ -234,6 +234,7 @@ export const vaultSystemEs = {
   "vs.init.failed": "Fallos: {files}.",
   "vs.init.missing": "Archivos pendientes: {files}.",
   "vs.init.incomplete": "Inicialización incompleta. Revisa el resumen y reintenta.",
+  "vs.init.notAFile": "Existe pero no es un archivo",
   "vs.init.ignoreWarning": "El .gitignore existente se ha conservado sin comprobar. Privado puede publicarse: revisa las reglas y los archivos ya versionados antes de subir cambios.",
   "vs.init.customZones": "El protocolo existente usa nombres de zona diferentes; no se pueden completar automáticamente sin riesgo. No se ha modificado ningún archivo.",
   "vs.hygiene.title": "Ajustes de Obsidian",
@@ -265,5 +266,6 @@ export const vaultSystemEs = {
   "vs.move.done": "Se movieron {count} documentos. Puedes deshacer el último lote.",
   "vs.move.recovery": "Revisa el diario documentMoveJournal en data.json y recupera los archivos manualmente si es necesario.",
   "vs.move.undone": "Se deshizo el último lote.",
+  "vs.move.pendingJournal": "Hay un lote de movimientos pendiente en el diario",
   "cmd.initProjectVault": "Inicializar Project Vault",
 } as const;

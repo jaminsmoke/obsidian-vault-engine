@@ -2,15 +2,55 @@ import type { App } from "obsidian";
 import { t } from "../../../core/i18n";
 import type { LintExec } from "../evaluation/lint";
 
-import { COMMIT_GATE_SCRIPT } from "./commit-gate-script";
+import { COMMIT_GATE_TEMPLATE } from "./commit-gate-script";
 import { posix } from "../../../core/data/paths/posix";
+import {
+  ALL_VAULT_TYPES,
+  PROJECT_VAULT_PROTOCOL_NAME,
+  SUBVAULT_PROTOCOL_NAME,
+  TYPE_FOLDER,
+  ZONE_FOLDER,
+} from "../model/paths";
+import { SCRIPT_NAME_PATTERN, USER_RULE_DEFAULTS } from "../protocol/user-rules";
+import { LINT_MAX_BUFFER_BYTES, LINT_TIMEOUT_MS } from "../evaluation/lint";
+import { LINK_INDEX_MIN_FILES } from "../evaluation/links";
+import { BINARY_EXTENSIONS, DEFAULT_CAP, MAX_FILE_BYTES, NOISE_FOLDERS } from "../evaluation/types";
 
-export { COMMIT_GATE_SCRIPT };
+/** Tiempo máximo de cada `git`/`chmod` al instalar o retirar la puerta. */
+const GATE_GIT_TIMEOUT_MS = 15_000;
 
-/** Script generado con el `configDir` real del vault inyectado (P219). */
+const COMMIT_GATE_DIR = ".vault-engine";
+
+/**
+ * Valores que recibe la plantilla standalone (P229): la fuente única son las
+ * constantes TS de los evaluadores, así el gate no puede derivar de ellas.
+ */
+export function commitGateInjections(configDir = ""): Readonly<Record<string, unknown>> {
+  return {
+    CONFIG_DIR: posix(configDir),
+    GATE_DIR: COMMIT_GATE_DIR,
+    PROJECT_PROTOCOL: PROJECT_VAULT_PROTOCOL_NAME,
+    SUBVAULT_PROTOCOL: SUBVAULT_PROTOCOL_NAME,
+    DEFAULT_ZONES: { ...ZONE_FOLDER },
+    TYPE_FOLDERS: ALL_VAULT_TYPES.map((type) => TYPE_FOLDER[type]),
+    NOISE_FOLDERS: [...NOISE_FOLDERS],
+    BINARY_EXTENSIONS: [...BINARY_EXTENSIONS],
+    MAX_FILE_BYTES,
+    LINK_INDEX_CAP: Math.max(LINK_INDEX_MIN_FILES, DEFAULT_CAP + 1000),
+    RULE_DEFAULTS: { ...USER_RULE_DEFAULTS },
+    SCRIPT_NAME_SOURCE: SCRIPT_NAME_PATTERN.source,
+    LINT_TIMEOUT_MS,
+    LINT_MAX_BUFFER: LINT_MAX_BUFFER_BYTES,
+  };
+}
+
+/** Script generado con el `configDir` real y las constantes TS inyectadas (P219/P229). */
 export function commitGateScript(configDir = ""): string {
-  const safe = JSON.stringify(posix(configDir)).slice(1, -1);
-  return COMMIT_GATE_SCRIPT.replace(/__VAULT_ENGINE_CONFIG_DIR__/g, () => safe);
+  const values = commitGateInjections(configDir);
+  return COMMIT_GATE_TEMPLATE.replace(/__VAULT_ENGINE_([A-Z_]+)__/g, (marker, name: string) => {
+    if (!(name in values)) throw new Error(`commit gate: marcador sin valor ${marker}`);
+    return JSON.stringify(values[name]);
+  });
 }
 
 export type CommitGateAdapter = {
@@ -25,7 +65,6 @@ export type CommitGateResult =
   | { status: "installed" | "already" | "removed" | "not-installed" }
   | { status: "refused"; reason: "not-git" | "hooks-path" | "git-config"; detail?: string };
 
-const COMMIT_GATE_DIR = ".vault-engine";
 export const COMMIT_GATE_SCRIPT_PATH = `${COMMIT_GATE_DIR}/commit-gate.mjs`;
 export const COMMIT_GATE_HOOK_PATH = ".githooks/pre-commit";
 const COMMIT_GATE_INSTALL_PATH = `${COMMIT_GATE_DIR}/install.json`;
@@ -37,9 +76,9 @@ function commitGateShimBlock(): string {
   return [
     MARK_START,
     '_gate_root="$(git rev-parse --show-toplevel 2>/dev/null)"',
-    'if [ -n "$_gate_root" ] && [ -f "$_gate_root/.vault-engine/commit-gate.mjs" ]; then',
+    `if [ -n "$_gate_root" ] && [ -f "$_gate_root/${COMMIT_GATE_SCRIPT_PATH}" ]; then`,
     '  if command -v node >/dev/null 2>&1; then',
-    '    node "$_gate_root/.vault-engine/commit-gate.mjs" || exit 1',
+    `    node "$_gate_root/${COMMIT_GATE_SCRIPT_PATH}" || exit 1`,
     '  else',
     '    echo "[vault-engine] puerta de commit omitida: node no está en el PATH" >&2',
     "  fi",
@@ -68,7 +107,7 @@ function withoutHookBlock(content: string): string {
 }
 
 async function gitConfigGet(exec: LintExec, cwd: string): Promise<string | null> {
-  const result = await exec(["git", "config", "--get", "core.hooksPath"], cwd, 15_000);
+  const result = await exec(["git", "config", "--get", "core.hooksPath"], cwd, GATE_GIT_TIMEOUT_MS);
   const value = result.output.trim();
   return result.code === 0 && value ? value : null;
 }
@@ -82,7 +121,7 @@ export async function installCommitGate(
 ): Promise<CommitGateResult> {
   if (await adapter.exists(COMMIT_GATE_SCRIPT_PATH)) return { status: "already" };
 
-  const inside = await exec(["git", "rev-parse", "--is-inside-work-tree"], basePath, 15_000);
+  const inside = await exec(["git", "rev-parse", "--is-inside-work-tree"], basePath, GATE_GIT_TIMEOUT_MS);
   if (inside.code !== 0) return { status: "refused", reason: "not-git" };
 
   const previousHooksPath = await gitConfigGet(exec, basePath);
@@ -112,7 +151,7 @@ export async function installCommitGate(
   );
 
   if (previousHooksPath !== ".githooks") {
-    const configured = await exec(["git", "config", "core.hooksPath", ".githooks"], basePath, 15_000);
+    const configured = await exec(["git", "config", "core.hooksPath", ".githooks"], basePath, GATE_GIT_TIMEOUT_MS);
     if (configured.code !== 0) {
       // Reversión best-effort de lo escrito.
       try {
@@ -129,7 +168,7 @@ export async function installCommitGate(
       return { status: "refused", reason: "git-config" };
     }
   }
-  await exec(["chmod", "+x", COMMIT_GATE_HOOK_PATH, COMMIT_GATE_SCRIPT_PATH], basePath, 15_000);
+  await exec(["chmod", "+x", COMMIT_GATE_HOOK_PATH, COMMIT_GATE_SCRIPT_PATH], basePath, GATE_GIT_TIMEOUT_MS);
   return { status: "installed" };
 }
 
@@ -166,9 +205,9 @@ export async function uninstallCommitGate(
   const currentHooksPath = await gitConfigGet(exec, basePath);
   if (currentHooksPath === ".githooks") {
     if (previousHooksPath) {
-      await exec(["git", "config", "core.hooksPath", previousHooksPath], basePath, 15_000);
+      await exec(["git", "config", "core.hooksPath", previousHooksPath], basePath, GATE_GIT_TIMEOUT_MS);
     } else {
-      await exec(["git", "config", "--unset", "core.hooksPath"], basePath, 15_000);
+      await exec(["git", "config", "--unset", "core.hooksPath"], basePath, GATE_GIT_TIMEOUT_MS);
     }
   }
 

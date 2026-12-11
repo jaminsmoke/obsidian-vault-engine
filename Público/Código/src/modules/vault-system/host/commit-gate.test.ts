@@ -5,7 +5,6 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
   COMMIT_GATE_HOOK_PATH,
-  COMMIT_GATE_SCRIPT,
   COMMIT_GATE_SCRIPT_PATH,
   commitGateScript,
   installCommitGate,
@@ -129,7 +128,7 @@ describe("script generado (repo temporal real)", () => {
     const dir = mkdtempSync(join(tmpdir(), "ve-gate-"));
     try {
       mkdirSync(join(dir, ".vault-engine"), { recursive: true });
-      writeFileSync(join(dir, ".vault-engine", "commit-gate.mjs"), COMMIT_GATE_SCRIPT);
+      writeFileSync(join(dir, ".vault-engine", "commit-gate.mjs"), commitGateScript());
       writeFileSync(
         join(dir, "project-vault.json"),
         JSON.stringify({

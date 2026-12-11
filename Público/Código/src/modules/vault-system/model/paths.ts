@@ -8,6 +8,9 @@ export const PROJECT_VAULT_PROTOCOL_NAME = "project-vault.json";
 /** Protocolo de cada subbóveda. */
 export const SUBVAULT_PROTOCOL_NAME = "vault.json";
 
+/** Archivo de exclusiones de git en la raíz del Project Vault. */
+export const GITIGNORE_FILE = ".gitignore";
+
 /** Versión actual del contrato Vault System. */
 export const VAULT_SYSTEM_FORMAT_VERSION = 1;
 

@@ -44,7 +44,9 @@ export type EvaluateOptions = {
 
 export const DEFAULT_CAP = 2000;
 export const MAX_FILE_BYTES = 1_000_000;
-const NOISE_SEGMENTS = new Set(["node_modules", ".git", "dist", "build", ".trash"]);
+/** Carpetas de ruido que la evaluación (y la puerta de commit) nunca recorre. */
+export const NOISE_FOLDERS: readonly string[] = ["node_modules", ".git", "dist", "build", ".trash"];
+const NOISE_SEGMENTS = new Set(NOISE_FOLDERS);
 
 export const BINARY_EXTENSIONS = new Set([
   "png", "jpg", "jpeg", "gif", "webp", "avif", "ico", "pdf", "zip", "gz", "tar",

@@ -14,7 +14,9 @@ import {
   clampMaxConsecutiveBlanks,
   clampMaxLines,
   clampMaxWarnings,
+  isValidScriptName,
   tightenMaxLines,
+  USER_RULE_DEFAULTS,
   userRuleKindLabel,
   userRuleParamsSummary,
 } from "../protocol/user-rules";
@@ -140,10 +142,10 @@ export function renderPanelUserRules(
         textInput(
           config,
           t("vs.panel.ruleLintScriptLabel"),
-          own.params?.script ?? rule.params.script ?? "lint",
+          own.params?.script ?? rule.params.script ?? USER_RULE_DEFAULTS.script,
           (value) => {
             const script = value.trim();
-            if (!/^[a-zA-Z0-9][a-zA-Z0-9:_-]*$/.test(script)) return;
+            if (!isValidScriptName(script)) return;
             options.onChange(
               ownRules.map((candidate) =>
                 candidate.id === rule.id

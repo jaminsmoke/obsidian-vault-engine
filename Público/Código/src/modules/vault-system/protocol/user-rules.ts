@@ -8,14 +8,25 @@ export type UserRuleCatalogEntry = {
   defaultParams: UserRuleParams;
 };
 
+/**
+ * Valores por defecto de cada parámetro: fuente única del catálogo, del
+ * resumen, del panel y de la puerta de commit (que los recibe inyectados).
+ */
+export const USER_RULE_DEFAULTS: Readonly<Required<UserRuleParams>> = {
+  maxLines: 1000,
+  script: "lint",
+  maxWarnings: 0,
+  maxConsecutiveBlanks: 2,
+};
+
 export const USER_RULE_CATALOG: Record<UserRuleKind, UserRuleCatalogEntry> = {
   maxLinesPerFile: {
     kind: "maxLinesPerFile",
-    defaultParams: { maxLines: 1000 },
+    defaultParams: { maxLines: USER_RULE_DEFAULTS.maxLines },
   },
   lintClean: {
     kind: "lintClean",
-    defaultParams: { script: "lint", maxWarnings: 0 },
+    defaultParams: { script: USER_RULE_DEFAULTS.script, maxWarnings: USER_RULE_DEFAULTS.maxWarnings },
   },
   linkCheck: {
     kind: "linkCheck",
@@ -23,7 +34,7 @@ export const USER_RULE_CATALOG: Record<UserRuleKind, UserRuleCatalogEntry> = {
   },
   markdownClean: {
     kind: "markdownClean",
-    defaultParams: { maxConsecutiveBlanks: 2 },
+    defaultParams: { maxConsecutiveBlanks: USER_RULE_DEFAULTS.maxConsecutiveBlanks },
   },
 };
 
@@ -43,7 +54,12 @@ export function tightenMaxLines(ancestorMin: number | undefined, value: number):
   return ancestorMin === undefined ? clamped : Math.min(clamped, ancestorMin);
 }
 
-const SCRIPT_NAME_PATTERN = /^[a-zA-Z0-9][a-zA-Z0-9:_-]*$/;
+/** Nombre de script npm aceptado para `lintClean` (nunca un comando). */
+export const SCRIPT_NAME_PATTERN = /^[a-zA-Z0-9][a-zA-Z0-9:_-]*$/;
+
+export function isValidScriptName(name: string): boolean {
+  return SCRIPT_NAME_PATTERN.test(name);
+}
 
 export function clampMaxWarnings(value: number): number {
   return Math.min(100_000, Math.max(0, Math.floor(value)));
@@ -59,7 +75,7 @@ function parseUserRuleParams(raw: unknown): UserRuleParams | undefined {
   if (typeof raw.maxLines === "number" && Number.isFinite(raw.maxLines)) {
     out.maxLines = clampMaxLines(raw.maxLines);
   }
-  if (typeof raw.script === "string" && SCRIPT_NAME_PATTERN.test(raw.script.trim())) {
+  if (typeof raw.script === "string" && isValidScriptName(raw.script.trim())) {
     out.script = raw.script.trim().slice(0, 40);
   }
   if (typeof raw.maxWarnings === "number" && Number.isFinite(raw.maxWarnings)) {
@@ -105,19 +121,18 @@ export function parseScopeUserRules(raw: unknown): ScopeUserRule[] | undefined {
 /** Resumen corto de parámetros para el panel (P206/P208). */
 export function userRuleParamsSummary(kind: UserRuleKind, params: UserRuleParams): string {
   if (kind === "maxLinesPerFile") {
-    const maxLines =
-      params.maxLines ?? USER_RULE_CATALOG.maxLinesPerFile.defaultParams.maxLines ?? 1000;
+    const maxLines = params.maxLines ?? USER_RULE_DEFAULTS.maxLines;
     return t("vs.panel.ruleMaxLinesSummary", { count: maxLines });
   }
   if (kind === "lintClean") {
     return t("vs.panel.ruleLintSummary", {
-      script: params.script ?? USER_RULE_CATALOG.lintClean.defaultParams.script ?? "lint",
-      count: params.maxWarnings ?? 0,
+      script: params.script ?? USER_RULE_DEFAULTS.script,
+      count: params.maxWarnings ?? USER_RULE_DEFAULTS.maxWarnings,
     });
   }
   if (kind === "markdownClean") {
     return t("vs.panel.ruleMarkdownSummary", {
-      count: params.maxConsecutiveBlanks ?? USER_RULE_CATALOG.markdownClean.defaultParams.maxConsecutiveBlanks ?? 2,
+      count: params.maxConsecutiveBlanks ?? USER_RULE_DEFAULTS.maxConsecutiveBlanks,
     });
   }
   return t("vs.panel.ruleLinkSummary");

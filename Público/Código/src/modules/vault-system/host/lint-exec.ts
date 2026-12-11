@@ -3,7 +3,7 @@
  * Electron, por eso vive en host). El núcleo puro está en `../evaluation/`.
  */
 import { lintProcessInvocation } from "../evaluation/lint-bin";
-import type { LintExecResult } from "../evaluation/lint";
+import { LINT_MAX_BUFFER_BYTES, type LintExecResult } from "../evaluation/lint";
 
 type NodeChildProcess = {
   execFile: (
@@ -37,7 +37,7 @@ export function defaultLintExec(
     cp.execFile(
       invocation.file,
       invocation.args,
-      { cwd, timeout: timeoutMs, maxBuffer: 10 * 1024 * 1024 },
+      { cwd, timeout: timeoutMs, maxBuffer: LINT_MAX_BUFFER_BYTES },
       (error, stdout, stderr) => {
         const errno = error && typeof error.code === "string" ? error.code : undefined;
         const code = error ? (typeof error.code === "number" ? error.code : 1) : 0;

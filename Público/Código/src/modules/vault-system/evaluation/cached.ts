@@ -1,4 +1,5 @@
 import type { EffectiveUserRule } from "../model/user-rules";
+import { USER_RULE_DEFAULTS } from "../protocol/user-rules";
 import { evaluateMarkdownClean, evaluateMaxLines } from "./files";
 import { evaluateLinkCheck } from "./links";
 import type { RuleEvalAdapter, RuleEvaluation } from "./types";
@@ -18,7 +19,7 @@ export function evaluateUserRuleCached(
     rule.kind === "maxLinesPerFile"
       ? evaluateMaxLines(adapter, scopePath, rule.params.maxLines)
       : rule.kind === "markdownClean"
-        ? evaluateMarkdownClean(adapter, scopePath, rule.params.maxConsecutiveBlanks ?? 2)
+        ? evaluateMarkdownClean(adapter, scopePath, rule.params.maxConsecutiveBlanks ?? USER_RULE_DEFAULTS.maxConsecutiveBlanks)
         : rule.kind === "linkCheck"
           ? evaluateLinkCheck(adapter, scopePath)
         : // lintClean nunca se auto-ejecuta: solo a demanda desde su fila (P208).

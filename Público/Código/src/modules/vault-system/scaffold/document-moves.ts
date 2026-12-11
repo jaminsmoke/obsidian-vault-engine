@@ -1,5 +1,6 @@
 import { posix, posixRelative } from "../../../core/data/paths/posix";
 import { isPathInside } from "../../../core/data/paths/inside";
+import { t } from "../../../core/i18n";
 
 export type DocumentMove = { source: string; destination: string; selected: boolean };
 export type MoveJournalEntry = {
@@ -41,7 +42,7 @@ async function sameContent(
 
 /** Un diario pendiente exige revisión manual: nunca adivinar qué archivo mover. */
 export async function applyDocumentMoves(moves: readonly DocumentMove[], journal: MoveJournalEntry[], host: MoveHost): Promise<void> {
-  if (journal.some((entry) => entry.pending)) throw new Error("pending journal");
+  if (journal.some((entry) => entry.pending)) throw new Error(t("vs.move.pendingJournal"));
   for (const move of moves) {
     if (!(await host.exists(move.source)) || await host.exists(move.destination)) throw new Error(move.source);
   }
@@ -99,7 +100,7 @@ export async function undoDocumentMovesDetailed(
   journal: MoveJournalEntry[],
   host: MoveHost,
 ): Promise<UndoResult> {
-  if (journal.some((entry) => entry.pending)) throw new Error("pending journal");
+  if (journal.some((entry) => entry.pending)) throw new Error(t("vs.move.pendingJournal"));
   const result: UndoResult = { undone: 0, alreadyHome: [], conflicts: [] };
   while (journal.length) {
     const entry = journal[journal.length - 1];

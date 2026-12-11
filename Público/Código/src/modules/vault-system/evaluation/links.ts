@@ -14,6 +14,9 @@ import { isPathInside } from "../../../core/data/paths/inside";
 
 const LINK_FILE_EXTENSIONS = new Set(["md", "workflow", "workpage", "canvas"]);
 
+/** Mínimo de archivos indexados para resolver enlaces (también en la puerta de commit). */
+export const LINK_INDEX_MIN_FILES = 5000;
+
 /** Cede el hilo. En Obsidian usa el window del popout; en tests sin DOM, el timer global. */
 function yieldToUi(): Promise<void> {
   return new Promise((resolve) => {
@@ -127,7 +130,7 @@ export async function evaluateLinkCheck(
   const cap = options.cap ?? DEFAULT_CAP;
   const { files: allFiles, partial: indexPartial } = await collectVaultFiles(
     adapter,
-    Math.max(5000, cap + 1000),
+    Math.max(LINK_INDEX_MIN_FILES, cap + 1000),
   );
 
   const inScope = (file: string): boolean =>

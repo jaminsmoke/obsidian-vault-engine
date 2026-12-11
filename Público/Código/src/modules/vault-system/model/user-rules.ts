@@ -1,5 +1,5 @@
 import { optionalLayersForTarget, type RuleLayer } from "../protocol/rules";
-import { USER_RULE_CATALOG } from "../protocol/user-rules";
+import { USER_RULE_DEFAULTS } from "../protocol/user-rules";
 import type { DashboardTarget } from "./dashboard";
 import type { VaultTreeRole } from "./tree";
 import type {
@@ -186,11 +186,10 @@ export function effectiveUserRules(
       ...(name ? { name } : {}),
       enabled,
       params: {
-        maxLines: maxLines ?? USER_RULE_CATALOG.maxLinesPerFile.defaultParams.maxLines ?? 1000,
-        script: scriptEntry?.rule?.params?.script ?? USER_RULE_CATALOG.lintClean.defaultParams.script ?? "lint",
-        maxWarnings: maxWarnings ?? 0,
-        maxConsecutiveBlanks:
-          maxBlanks ?? USER_RULE_CATALOG.markdownClean.defaultParams.maxConsecutiveBlanks ?? 2,
+        maxLines: maxLines ?? USER_RULE_DEFAULTS.maxLines,
+        script: scriptEntry?.rule?.params?.script ?? USER_RULE_DEFAULTS.script,
+        maxWarnings: maxWarnings ?? USER_RULE_DEFAULTS.maxWarnings,
+        maxConsecutiveBlanks: maxBlanks ?? USER_RULE_DEFAULTS.maxConsecutiveBlanks,
       },
       origin,
       ...(enabledEntry ? { enabledSource: enabledEntry.role } : {}),

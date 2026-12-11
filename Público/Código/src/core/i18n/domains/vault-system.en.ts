@@ -234,6 +234,7 @@ export const vaultSystemEn = {
   "vs.init.failed": "Failures: {files}.",
   "vs.init.missing": "Missing files: {files}.",
   "vs.init.incomplete": "Initialization incomplete. Review the summary and retry.",
+  "vs.init.notAFile": "Exists but is not a file",
   "vs.init.ignoreWarning": "The existing .gitignore was preserved without checking it. Private data may be published: review its rules and already tracked files before pushing.",
   "vs.init.customZones": "The existing protocol uses different zone names; it cannot safely be completed automatically. No files were changed.",
   "vs.hygiene.title": "Obsidian settings",
@@ -265,5 +266,6 @@ export const vaultSystemEn = {
   "vs.move.done": "Moved {count} documents. You can undo the last batch.",
   "vs.move.recovery": "Review the documentMoveJournal in data.json and recover files manually if necessary.",
   "vs.move.undone": "The last batch was undone.",
+  "vs.move.pendingJournal": "A move batch is still pending in the journal",
   "cmd.initProjectVault": "Initialize Project Vault",
 } as const;

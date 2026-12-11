@@ -8,6 +8,7 @@ import {
 import type { DashboardTarget } from "../model/dashboard";
 import type { ProjectVaultSnapshot, ScopeUserRule } from "../model/types";
 import { effectiveUserRules } from "../model/user-rules";
+import { USER_RULE_DEFAULTS } from "../protocol/user-rules";
 import {
   decideLintRun,
   executeResolvedLint,
@@ -116,7 +117,7 @@ export async function runPanelLintRule(
     `[data-rule-status="${CSS.escape(ruleId)}"]`,
   );
   if (!rule || !el) return;
-  const script = rule.params.script ?? "lint";
+  const script = rule.params.script ?? USER_RULE_DEFAULTS.script;
   const scopePath = userRuleScopePath(snapshot, target);
   const basePath = typeof adapter.getBasePath === "function" ? adapter.getBasePath() : "";
 
@@ -163,7 +164,7 @@ export async function runPanelLintRule(
   const result = await executeResolvedLint(
     defaultLintExec,
     resolved,
-    rule.params.maxWarnings ?? 0,
+    rule.params.maxWarnings ?? USER_RULE_DEFAULTS.maxWarnings,
   );
   if (!el.isConnected) return;
   el.dataset.status = result.status;

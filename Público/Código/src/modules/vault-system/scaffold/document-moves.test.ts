@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { t } from "../../../core/i18n";
 import { applyDocumentMoves, normalizeLinkTargets, undoDocumentMoves, undoDocumentMovesDetailed, planDocumentMoves, validDocumentDestination, validateDocumentMoves, type MoveHost, type MoveJournalEntry } from "./document-moves";
 
 describe("planDocumentMoves", () => {
@@ -167,7 +168,7 @@ describe("diario de movimientos", () => {
     expect(await applyDocumentMoves(moves, journal, f.host).then(() => "", (error: Error) => error.message)).toBe("fallo");
     expect(f.saved()[0].pending).toBe(true);
     expect(f.files.get("a.md")).toBe("A");
-    expect(await undoDocumentMoves(journal, f.host).then(() => "", (error: Error) => error.message)).toBe("pending journal");
+    expect(await undoDocumentMoves(journal, f.host).then(() => "", (error: Error) => error.message)).toBe(t("vs.move.pendingJournal"));
   });
 });
 

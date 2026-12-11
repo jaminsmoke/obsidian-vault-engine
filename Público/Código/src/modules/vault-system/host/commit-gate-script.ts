@@ -1,19 +1,31 @@
 /**
- * Script standalone de la puerta de commit (P214/P219): se escribe tal cual en
- * `<bóveda>/.vault-engine/commit-gate.mjs`. Sin dependencias de Obsidian ni
- * del plugin: solo lee los protocolos. El marcador de configDir se sustituye
- * al instalar. Ojo: dentro de la plantilla no puede haber backticks ni `${}`.
+ * Plantilla del script standalone de la puerta de commit (P214/P219): se
+ * escribe en `<bóveda>/.vault-engine/commit-gate.mjs`. Sin dependencias de
+ * Obsidian ni del plugin: solo lee los protocolos. Cada `__VAULT_ENGINE_X__`
+ * se sustituye al instalar por el JSON del valor TS correspondiente
+ * (`commitGateScript()`, P229), así que la plantilla sola no es JS válido.
+ * Ojo: dentro de la plantilla no puede haber backticks ni `${}`.
  */
-export const COMMIT_GATE_SCRIPT = String.raw`import { readFileSync, existsSync, statSync, readdirSync } from "node:fs";
+export const COMMIT_GATE_TEMPLATE = String.raw`import { readFileSync, existsSync, statSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 var ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-var TYPES = ["documental", "codigo", "logica"];
-var NOISE = new Set(["node_modules", ".git", "dist", "build", ".trash"]);
-var CONFIG_DIR = "__VAULT_ENGINE_CONFIG_DIR__";
-var BINARY_EXT = new Set(["png", "jpg", "jpeg", "gif", "webp", "avif", "ico", "pdf", "zip", "gz", "tar", "woff", "woff2", "ttf", "mp3", "mp4", "exe", "dll", "wasm", "bin"]);
+var CONFIG_DIR = __VAULT_ENGINE_CONFIG_DIR__;
+var GATE_DIR = __VAULT_ENGINE_GATE_DIR__;
+var PROJECT_PROTOCOL = __VAULT_ENGINE_PROJECT_PROTOCOL__;
+var SUBVAULT_PROTOCOL = __VAULT_ENGINE_SUBVAULT_PROTOCOL__;
+var DEFAULT_ZONES = __VAULT_ENGINE_DEFAULT_ZONES__;
+var TYPES = __VAULT_ENGINE_TYPE_FOLDERS__;
+var NOISE = new Set(__VAULT_ENGINE_NOISE_FOLDERS__);
+var BINARY_EXT = new Set(__VAULT_ENGINE_BINARY_EXTENSIONS__);
+var MAX_FILE_BYTES = __VAULT_ENGINE_MAX_FILE_BYTES__;
+var LINK_INDEX_CAP = __VAULT_ENGINE_LINK_INDEX_CAP__;
+var DEFAULTS = __VAULT_ENGINE_RULE_DEFAULTS__;
+var SCRIPT_NAME = new RegExp(__VAULT_ENGINE_SCRIPT_NAME_SOURCE__);
+var LINT_TIMEOUT_MS = __VAULT_ENGINE_LINT_TIMEOUT_MS__;
+var LINT_MAX_BUFFER = __VAULT_ENGINE_LINT_MAX_BUFFER__;
 
 function readJson(path) {
   try { return JSON.parse(readFileSync(path, "utf8")); } catch { return null; }
@@ -68,17 +80,17 @@ function resolveRules(layers) {
     }
     out.push({
       id: id, kind: kind, name: name, enabled: enabled,
-      maxLines: maxLines === null ? 1000 : maxLines,
-      script: script || "lint",
-      maxWarnings: maxWarnings === null ? 0 : maxWarnings,
-      maxConsecutiveBlanks: maxBlanks === null ? 2 : maxBlanks,
+      maxLines: maxLines === null ? DEFAULTS.maxLines : maxLines,
+      script: script || DEFAULTS.script,
+      maxWarnings: maxWarnings === null ? DEFAULTS.maxWarnings : maxWarnings,
+      maxConsecutiveBlanks: maxBlanks === null ? DEFAULTS.maxConsecutiveBlanks : maxBlanks,
     });
   }
   return out;
 }
 function isGateNoise(rel, name) {
   if (NOISE.has(name)) return true;
-  if (CONFIG_DIR && CONFIG_DIR !== "__VAULT_ENGINE_CONFIG_DIR__" && (rel === CONFIG_DIR || rel.indexOf(CONFIG_DIR + "/") === 0)) return true;
+  if (CONFIG_DIR && (rel === CONFIG_DIR || rel.indexOf(CONFIG_DIR + "/") === 0)) return true;
   return false;
 }
 function walkFiles(dir, prefix, out, cap) {
@@ -95,8 +107,8 @@ function walkFiles(dir, prefix, out, cap) {
   }
 }
 function main() {
-  var project = readJson(join(ROOT, "project-vault.json")) || {};
-  var zones = isRecord(project.zones) ? project.zones : { private: "Privado", public: "Público" };
+  var project = readJson(join(ROOT, PROJECT_PROTOCOL)) || {};
+  var zones = isRecord(project.zones) ? project.zones : DEFAULT_ZONES;
   var zoneKeys = Object.keys(zones);
   var nodes = [
     { scopePath: "", zoneKey: null, layers: [{ rules: project.rules }] },
@@ -112,7 +124,7 @@ function main() {
     });
     for (var type of TYPES) {
       var subPath = zones[zk] + "/" + type;
-      var sub = readJson(join(ROOT, zones[zk], type, "vault.json"));
+      var sub = readJson(join(ROOT, zones[zk], type, SUBVAULT_PROTOCOL));
       if (sub) {
         nodes.push({
           scopePath: subPath,
@@ -130,7 +142,7 @@ function main() {
   var staged = [];
   try {
     var out = execFileSync("git", ["diff", "--cached", "--name-only", "--diff-filter=ACM"], { cwd: ROOT, encoding: "utf8" });
-    staged = out.split("\n").map(function (s) { return s.trim(); }).filter(function (s) { return s !== "" && s.indexOf(".vault-engine/") !== 0; });
+    staged = out.split("\n").map(function (s) { return s.trim(); }).filter(function (s) { return s !== "" && s.indexOf(GATE_DIR + "/") !== 0; });
   } catch (e) {
     console.error("[vault-engine] commit gate: sin git no se comprueba (" + e.message + ")");
     return 0;
@@ -161,7 +173,7 @@ function main() {
           if (BINARY_EXT.has(extOf(file))) continue;
           try {
             var abs = join(ROOT, file);
-            if (statSync(abs).size > 1000000) continue;
+            if (statSync(abs).size > MAX_FILE_BYTES) continue;
             var content = readFileSync(abs, "utf8");
             if (content.includes("\0")) continue;
             var n = linesOf(content);
@@ -202,7 +214,7 @@ function main() {
       }
 
       if (rule.kind === "lintClean") {
-        if (!/^[a-zA-Z0-9][a-zA-Z0-9:_-]*$/.test(rule.script)) continue;
+        if (!SCRIPT_NAME.test(rule.script)) continue;
         var scopeAbs = node.scopePath ? join(ROOT, node.scopePath) : ROOT;
         var pkg = readJson(join(scopeAbs, "package.json"));
         if (!pkg || !isRecord(pkg.scripts) || typeof pkg.scripts[rule.script] !== "string") continue;
@@ -210,7 +222,7 @@ function main() {
         if (existsSync(join(scopeAbs, "pnpm-lock.yaml"))) runner = "pnpm run";
         else if (existsSync(join(scopeAbs, "yarn.lock"))) runner = "yarn";
         else if (existsSync(join(scopeAbs, "package-lock.json"))) runner = "npm run";
-        var res = spawnSync(runner + " " + rule.script, { cwd: scopeAbs, shell: true, encoding: "utf8", timeout: 120000, maxBuffer: 10485760 });
+        var res = spawnSync(runner + " " + rule.script, { cwd: scopeAbs, shell: true, encoding: "utf8", timeout: LINT_TIMEOUT_MS, maxBuffer: LINT_MAX_BUFFER });
         var output = String(res.stdout || "") + "\n" + String(res.stderr || "");
         var counts = parseCounts(output);
         if (res.status !== 0 || counts.errors > 0 || counts.warnings > rule.maxWarnings) {
@@ -224,7 +236,7 @@ function main() {
       if (rule.kind === "linkCheck") {
         if (!vaultFiles) {
           vaultFiles = new Set();
-          walkFiles(ROOT, "", vaultFiles, 5000);
+          walkFiles(ROOT, "", vaultFiles, LINK_INDEX_CAP);
         }
         for (var lf of inScopeFiles) {
           if (extOf(lf) !== "md") continue;
