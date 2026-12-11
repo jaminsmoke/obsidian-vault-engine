@@ -38,3 +38,21 @@ test("indexa workflows bajo Lógica sin manifiesto", async () => {
   const after = await registry.lookup(true);
   expect(() => after.locateWorkflow("lista")).toThrow();
 });
+
+test("listTriggerEvents filtra por tipo y campos de disparo (P244)", async () => {
+  const files = [
+    workflow(`${root}/Modifica.workflow`, "modifica", { event: "file-modify", match: "#diario" }),
+    workflow(`${root}/Cada.workflow`, "cada", { event: "interval", every: 5 }),
+    workflow(`${root}/Diario.workflow`, "diario", { event: "schedule", time: "08:30", days: ["mon"] }),
+    workflow(`${root}/Abre.workflow`, "abre", { event: "file-open", match: "Notas/**" }),
+  ];
+  const registry = new WorkflowRegistry({
+    getFiles: () => files,
+    cachedRead: (file) => Promise.resolve(file.raw),
+  }, (source) => JSON.parse(source) as unknown);
+  const lookup = await registry.lookup(true);
+  expect(lookup.listTriggerEvents("file-modify").map((e) => [e.workflow, e.debounce])).toEqual([["modifica", 3000]]);
+  expect(lookup.listTriggerEvents("interval").map((e) => [e.workflow, e.every])).toEqual([["cada", 300_000]]);
+  expect(lookup.listTriggerEvents("schedule").map((e) => [e.workflow, e.time, e.days])).toEqual([["diario", "08:30", ["mon"]]]);
+  expect(lookup.listTriggerEvents("file-open").map((e) => e.workflow)).toEqual(["abre"]);
+});

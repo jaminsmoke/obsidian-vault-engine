@@ -1,6 +1,7 @@
 import { t } from "../../../../../../core/i18n";
 import type { EventSubtypeDefinition, FamilyDefinition, NodeDefinition } from "../../definition";
 import { familyPalette, typePalette } from "../../node-palette";
+import { DEBOUNCE_DEFAULT_MS, formatDuration, INTERVAL_DEFAULT_MS } from "../../schedule";
 import type { EventKind } from "../../types";
 
 const accent = typePalette.event.accent;
@@ -25,6 +26,24 @@ export const eventSubtypes: Record<EventKind, EventSubtypeDefinition> = {
     get help() { return t("wf.event.fileOpenHelp"); },
     body: () => ['match: "Notas/**"'],
   },
+  "file-modify": {
+    kind: "file-modify", icon: "file-pen", glyph: "file-pen", accent,
+    get title() { return t("wf.event.fileModify"); },
+    get help() { return t("wf.event.fileModifyHelp"); },
+    body: () => ['match: "Notas/**"', `debounce: ${formatDuration(DEBOUNCE_DEFAULT_MS)}`],
+  },
+  interval: {
+    kind: "interval", icon: "timer", glyph: "timer", accent,
+    get title() { return t("wf.event.interval"); },
+    get help() { return t("wf.event.intervalHelp"); },
+    body: () => [`every: ${formatDuration(INTERVAL_DEFAULT_MS)}`],
+  },
+  schedule: {
+    kind: "schedule", icon: "calendar-clock", glyph: "calendar-clock", accent,
+    get title() { return t("wf.event.schedule"); },
+    get help() { return t("wf.event.scheduleHelp"); },
+    body: () => ['time: "09:00"'],
+  },
   custom: {
     kind: "custom", icon: "radio", glyph: "radio", accent,
     get title() { return t("wf.event.custom"); },
@@ -40,7 +59,8 @@ const event: NodeDefinition = {
   size: { width: 280, height: 190 },
   body: (creation) => {
     const kind = creation.eventKind ?? "manual";
-    return [`event: ${kind}`, ...eventSubtypes[kind].body(creation)];
+    const workflow = creation.workflow ? [`workflow: ${creation.workflow}`] : [];
+    return [`event: ${kind}`, ...eventSubtypes[kind].body(creation), ...workflow];
   },
 };
 

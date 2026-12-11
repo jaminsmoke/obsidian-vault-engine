@@ -46,7 +46,7 @@ import {
   INSPECTOR_VIEW_TYPE,
   isWorkflowGraphPath,
   isWorkflowSourceExtension,
-  registerFileOpenEvents,
+  registerWorkflowTriggers,
   registerLogicalWorkflowCommands,
   registerWorkflowCommands,
   registerWorkflowEditor,
@@ -178,7 +178,7 @@ export default class VaultEnginePlugin extends Plugin {
       ctx.addChild(new WorkflowCard(el, this, ctx, source));
     });
     registerWorkflowCommands(this);
-    registerFileOpenEvents(this);
+    registerWorkflowTriggers(this);
     registerLogicalWorkflowCommands(this);
     registerVaultSystemHost(this);
     registerPluginCommands(this);

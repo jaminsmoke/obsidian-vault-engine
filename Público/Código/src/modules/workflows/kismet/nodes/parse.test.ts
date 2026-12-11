@@ -162,9 +162,43 @@ describe("parseWorkflowNode", () => {
         .toThrow("El evento custom e necesita un name válido.");
       expect(() => parseWorkflowNode({ id: "e", type: "event", event: "file-open" }))
         .toThrow("El evento file-open e necesita un match");
-      expect(() => parseWorkflowNode({ id: "e", type: "event", event: "schedule" }))
-        .toThrow("El evento «schedule» no está soportado en e.");
+      expect(() => parseWorkflowNode({ id: "e", type: "event", event: "cron" }))
+        .toThrow("El evento «cron» no está soportado en e.");
     });
+  });
+
+  test("parsea file-modify con debounce por defecto y en segundos o con unidad (P244)", () => {
+    expect(parseWorkflowNode({ id: "e", type: "event", event: "file-modify", match: "#diario" }))
+      .toMatchObject({ event: "file-modify", match: "#diario", debounce: 3000 });
+    expect(parseWorkflowNode({ id: "e", type: "event", event: "file-modify", match: "#d", debounce: 10 }))
+      .toMatchObject({ debounce: 10000 });
+    expect(parseWorkflowNode({ id: "e", type: "event", event: "file-modify", match: "#d", debounce: "1500ms" }))
+      .toMatchObject({ debounce: 1500 });
+    withLocale("es", () => {
+      expect(() => parseWorkflowNode({ id: "e", type: "event", event: "file-modify" })).toThrow("match");
+      expect(() => parseWorkflowNode({ id: "e", type: "event", event: "file-modify", match: "#d", debounce: "0s" }))
+        .toThrow("debounce");
+    });
+  });
+
+  test("parsea interval con every en minutos y mínimo de 1 minuto (P244)", () => {
+    expect(parseWorkflowNode({ id: "e", type: "event", event: "interval", every: 15 }))
+      .toMatchObject({ event: "interval", every: 15 * 60_000 });
+    expect(parseWorkflowNode({ id: "e", type: "event", event: "interval", every: "2h" }))
+      .toMatchObject({ every: 2 * 3_600_000 });
+    expect(() => parseWorkflowNode({ id: "e", type: "event", event: "interval" })).toThrow();
+    expect(() => parseWorkflowNode({ id: "e", type: "event", event: "interval", every: "30s" })).toThrow();
+  });
+
+  test("parsea schedule con hora HH:MM y días opcionales (P244)", () => {
+    expect(parseWorkflowNode({ id: "e", type: "event", event: "schedule", time: "9:05" }))
+      .toMatchObject({ event: "schedule", time: "09:05" });
+    expect(parseWorkflowNode({ id: "e", type: "event", event: "schedule", time: "18:30", days: ["mon", "fri"] }))
+      .toMatchObject({ time: "18:30", days: ["mon", "fri"] });
+    expect(() => parseWorkflowNode({ id: "e", type: "event", event: "schedule" })).toThrow();
+    expect(() => parseWorkflowNode({ id: "e", type: "event", event: "schedule", time: "25:00" })).toThrow();
+    expect(() => parseWorkflowNode({ id: "e", type: "event", event: "schedule", time: "09:00", days: ["lunes"] }))
+      .toThrow();
   });
 
   test("parsea variables del evento y el nodo set", () => {

@@ -44,6 +44,10 @@ function openFirstStep(plugin: WorkflowHost, pick: (choice: NodeChoice) => void)
         openFamilyStep(plugin, choice.family, pick);
         return;
       }
+      if (choice.definition && choice.event) {
+        pick({ definition: choice.definition, event: choice.event });
+        return;
+      }
       if (choice.definition) {
         void pickSettings(plugin, choice.definition, pick, () => openFirstStep(plugin, pick))
           .catch((error: unknown) => new Notice(errorMessage(error)));
@@ -63,6 +67,10 @@ function openFamilyStep(
     buildFamilyTypeChoices(family).map(toPickerChoice),
     (choice) => {
       if (!choice.definition) return;
+      if (choice.event) {
+        pick({ definition: choice.definition, event: choice.event });
+        return;
+      }
       void pickSettings(plugin, choice.definition, pick, () => openFamilyStep(plugin, family, pick))
         .catch((error: unknown) => new Notice(errorMessage(error)));
     },

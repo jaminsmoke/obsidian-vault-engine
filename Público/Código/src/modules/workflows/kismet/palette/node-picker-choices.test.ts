@@ -37,4 +37,16 @@ describe("node-picker choices (P116)", () => {
       expect(types).toContain(type);
     }
   });
+
+  test("Evento se ofrece por subtipo, buscable y ya configurado (P244)", () => {
+    const events = buildFamilyTypeChoices("event");
+    expect(events.map((c) => c.event)).toEqual([
+      "manual", "page-open", "file-open", "file-modify", "interval", "schedule", "custom",
+    ]);
+    expect(events.every((c) => c.definition?.type === "event")).toBe(true);
+    const hits = filterFirstStepChoices(buildFirstStepChoices(), "schedule");
+    expect(hits.some((c) => c.event === "schedule")).toBe(true);
+    const interval = filterFirstStepChoices(buildFirstStepChoices(), "interval");
+    expect(interval.some((c) => c.event === "interval")).toBe(true);
+  });
 });

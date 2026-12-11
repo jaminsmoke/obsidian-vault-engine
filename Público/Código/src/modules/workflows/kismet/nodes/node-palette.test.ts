@@ -12,7 +12,9 @@ const allNodeKinds: Record<NodeKind, true> = {
   event: true, tool: true, dataview: true, templater: true, for: true,
   set: true, if: true, call: true, print: true, return: true,
 };
-const allEventKinds: Record<EventKind, true> = { manual: true, "page-open": true, "file-open": true, custom: true };
+const allEventKinds: Record<EventKind, true> = {
+  manual: true, "page-open": true, "file-open": true, "file-modify": true, interval: true, schedule: true, custom: true,
+};
 
 describe("paleta única y contrato NodeDefinition (P117, P242)", () => {
   test("cada familia usa el color de node-palette.ts", () => {
@@ -44,6 +46,11 @@ describe("paleta única y contrato NodeDefinition (P117, P242)", () => {
       expect(headerStyles[subtype.glyph]?.strokes.length).toBeGreaterThan(0);
       expect(headerStyleFor(subtype.glyph).accent).toBe(familyPalette.event.accent);
     }
+  });
+
+  test("hay 7 subtipos de Evento, todos con glyph propio", () => {
+    expect(eventKindList).toHaveLength(7);
+    expect(new Set(eventKindList.map((kind) => eventKinds[kind].glyph)).size).toBe(7);
   });
 
   test("file-open pinta su icono con el acento de Evento (no el gris de reserva)", () => {

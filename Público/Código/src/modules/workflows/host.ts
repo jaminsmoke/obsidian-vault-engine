@@ -14,7 +14,7 @@ export type NodeSelection = { path: string; nodeId?: string };
  * `import type VaultEnginePlugin from "main"`: el módulo no conoce la clase
  * del plugin, solo este contrato, y `main.ts` lo cumple de forma estructural.
  */
-export interface WorkflowHost extends Pick<Plugin, "app" | "addCommand" | "registerEvent" | "registerView" | "registerExtensions"> {
+export interface WorkflowHost extends Pick<Plugin, "app" | "addCommand" | "registerEvent" | "registerView" | "registerExtensions" | "register" | "registerInterval"> {
   settings: VaultEngineSettings;
   client: ComposioClient;
   executionLog: ExecutionLog;

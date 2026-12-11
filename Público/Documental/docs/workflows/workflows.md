@@ -59,7 +59,7 @@ guarda los cambios en el archivo y ofrece deshacer, rehacer y encuadrar.
 
 | Familia | Qué reúne |
 | --- | --- |
-| **Evento** | El arranque: manual, al abrir una work page, al abrir una nota (`file-open`) o personalizado. |
+| **Evento** | El arranque: manual, al abrir una work page, al abrir o modificar una nota, cada cierto tiempo, a una hora o personalizado. |
 | **Llamada** | Cuatro destinos: herramienta de Composio, otro workflow, consulta de Dataview y creación de nota con Templater. |
 | **Control** | Recorrer listas y decidir con condiciones. |
 | **Variable** | Asignar un valor reutilizable en la ejecución. |
@@ -102,7 +102,7 @@ un argumento toma el ID del elemento actual.
 
 ### Eventos: cuándo arranca el workflow
 
-El nodo `event` decide el arranque. Los cuatro subtipos:
+El nodo `event` decide el arranque. Los siete subtipos:
 
 - **Manual:** pulsas Ejecutar workflow. Si el archivo aún usa `type: start`,
   el plugin lo trata como manual y el inspector ofrece **Migrar a evento**.
@@ -117,6 +117,19 @@ El nodo `event` decide el arranque. Los cuatro subtipos:
   (`Diario/*.md`) o una etiqueta (`tag:#reunion`). Se dispara una vez por
   nota y pestaña. Con modo seguro, la nota y el workflow deben estar en
   carpetas de confianza.
+- **Al modificar una nota (`file-modify`):** se ejecuta cuando una nota
+  Markdown que encaja con `match` (mismo formato que `file-open`) deja de
+  cambiar durante `debounce`: por defecto `3s`; un número solo son segundos
+  y también vale `1500ms`, `30s` o `2m` (de 1 s a 10 min). Mientras sigues
+  escribiendo, la espera vuelve a empezar, así que se lanza una vez por
+  ráfaga de cambios. Con modo seguro, nota y workflow deben ser de confianza.
+- **Intervalo (`interval`):** se ejecuta cada `every`: un número
+  solo son minutos y también vale `30m` o `2h` (mínimo 1 minuto, máximo
+  24 h). La primera vez llega un periodo después de abrir Obsidian o de
+  guardar el cambio.
+- **Programado (`schedule`):** se ejecuta a la hora `time` (`HH:MM`, hora
+  local) y, si indicas `days` (`mon`, `tue`, `wed`, `thu`, `fri`, `sat`,
+  `sun`), solo esos días; sin `days`, todos. Una vez por minuto programado.
 - **Personalizado (`custom`):** se lanza por nombre con el comando
   **Lanzar evento…**, que muestra un selector y, si el evento
   declara parámetros, un formulario. Los nombres son únicos en la bóveda;
@@ -149,8 +162,50 @@ Y uno que arranca al abrir cualquier nota de una carpeta:
 type: event
 id: al-abrir-nota
 event: file-open
+workflow: reuniones
 match: "Reuniones/**"
 ```
+
+Los disparos por cambios y por tiempo:
+
+```yaml
+type: event
+id: al-guardar
+event: file-modify
+workflow: diario
+match: "tag:#diario"
+debounce: 3s
+```
+
+```yaml
+type: event
+id: cada-cuarto
+event: interval
+workflow: sincroniza
+every: 15m
+```
+
+```yaml
+type: event
+id: resumen
+event: schedule
+workflow: resumen
+time: "09:00"
+days: [mon, tue, wed, thu, fri]
+```
+
+**Seguridad de los eventos automáticos.** `page-open`, `file-open`,
+`file-modify`, `interval` y `schedule` se lanzan sin que pulses nada, así
+que nunca escriben (ni crean notas con Templater, ni herramientas de
+escritura) y respetan el modo seguro. Solo entran en el registro si el
+evento tiene `workflow`: el inspector avisa si falta y, al añadir un evento
+a un workflow que ya tiene uno, lo copia. Los relojes se revisan cada 20 s
+y se paran al cerrar Obsidian; lo que tocaba con Obsidian cerrado no se
+recupera.
+
+En el selector de nodos cada subtipo aparece por su nombre
+(**Evento · Intervalo**, **Evento · Programado**…): buscar «programado» o
+`schedule` lo encuentra y lo crea ya configurado.
 
 Como alternativa programática también puedes lanzar el evento desde la API
 del plugin; no es lo habitual para uso diario.
@@ -164,6 +219,11 @@ valor de una condición o en una consulta. Antes de la primera consulta el
 plugin comprueba nombres, tipos, rangos y opciones, y si algo falla te dice
 qué parámetro es. Sin parámetros declarados, el workflow se ejecuta igual
 que siempre.
+
+En el inspector del evento, **Parámetros** es una tabla editable: nombre,
+tipo, valor por defecto y una columna extra (opciones separadas por comas
+en texto, `min..max` en número). Al guardar, el plugin valida la tabla igual
+que el YAML.
 
 ### Condiciones
 

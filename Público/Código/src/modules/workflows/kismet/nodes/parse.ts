@@ -2,7 +2,12 @@ import { isRecord } from "../../../../core/data/guards";
 import type { VeColumn } from "../../../../core/data";
 import { t } from "../../../../core/i18n";
 import { MAX_WORKFLOW_ITEMS, DEFAULT_DATAVIEW_LIMIT } from "../../../../core/runtime/time/limits";
-import type { WorkflowNode } from "./types";
+import type { EventKind, EventNode, WorkflowNode } from "./types";
+import { isEventKind } from "./event-presentation";
+import {
+  DEBOUNCE_DEFAULT_MS, DEBOUNCE_MAX_MS, DEBOUNCE_MIN_MS, INTERVAL_MAX_MS, INTERVAL_MIN_MS,
+  parseClockTime, parseDuration, parseWeekdays,
+} from "./schedule";
 import { inputName, parseInputs } from "./inputs";
 import { parseReturn, workflowId } from "./outputs";
 
@@ -90,16 +95,17 @@ export function parseWorkflowNode(data: unknown): WorkflowNode {
     case "event": {
       const kind = string(data.event) ?? (data.type === "start" ? "manual" : undefined);
       if (!kind) throw new Error(t("wfe.eventMissing", { id }));
-      if (kind !== "manual" && kind !== "page-open" && kind !== "file-open" && kind !== "custom") {
+      if (!isEventKind(kind)) {
         throw new Error(t("wfe.eventUnsupported", { id, event: kind }));
       }
       const name = string(data.name);
       if (kind === "custom" && (!name || !/^[a-z][a-z0-9._-]*$/.test(name) || name.length > 64)) {
         throw new Error(t("wfe.eventName", { id }));
       }
+      const watchesNotes = kind === "file-open" || kind === "file-modify";
       const match = string(data.match);
-      if (kind === "file-open" && !match) {
-        throw new Error(t("wfe.fileOpenMatch", { id }));
+      if (watchesNotes && !match) {
+        throw new Error(t(kind === "file-open" ? "wfe.fileOpenMatch" : "wfe.fileModifyMatch", { id }));
       }
       return {
         id, label, type: "event", event: kind,
@@ -109,7 +115,8 @@ export function parseWorkflowNode(data: unknown): WorkflowNode {
         inputs: parseInputs(data.inputs, id),
         vars: parseInputs(data.vars, id),
         name: kind === "custom" ? name : undefined,
-        match: kind === "file-open" ? match : undefined,
+        match: watchesNotes ? match : undefined,
+        ...parseEventTiming(kind, data, id),
       };
     }
     case "return":
@@ -201,4 +208,32 @@ export function parseWorkflowNode(data: unknown): WorkflowNode {
     default:
       throw new Error(t("wfe.unknownNodeType", { id }));
   }
+}
+
+function parseEventTiming(
+  kind: EventKind, data: Record<string, unknown>, id: string,
+): Pick<EventNode, "debounce" | "every" | "time" | "days"> {
+  if (kind === "file-modify") {
+    if (data.debounce === undefined) return { debounce: DEBOUNCE_DEFAULT_MS };
+    const debounce = parseDuration(data.debounce, "s");
+    if (debounce === undefined || debounce < DEBOUNCE_MIN_MS || debounce > DEBOUNCE_MAX_MS) {
+      throw new Error(t("wfe.debounceInvalid", { id }));
+    }
+    return { debounce };
+  }
+  if (kind === "interval") {
+    const every = parseDuration(data.every, "m");
+    if (every === undefined || every < INTERVAL_MIN_MS || every > INTERVAL_MAX_MS) {
+      throw new Error(t("wfe.everyInvalid", { id }));
+    }
+    return { every };
+  }
+  if (kind === "schedule") {
+    const time = parseClockTime(data.time);
+    if (!time) throw new Error(t("wfe.timeInvalid", { id }));
+    const days = parseWeekdays(data.days);
+    if (days === null) throw new Error(t("wfe.daysInvalid", { id }));
+    return { time, days };
+  }
+  return {};
 }

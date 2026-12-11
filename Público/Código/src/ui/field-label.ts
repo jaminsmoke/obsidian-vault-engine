@@ -26,6 +26,10 @@ const FIELD_LABELS: Record<string, MessageKey> = {
   link: "wf.field.link",
   sort: "wf.field.sort",
   op: "wf.field.op",
+  debounce: "wf.field.debounce",
+  every: "wf.field.every",
+  time: "wf.field.time",
+  days: "wf.field.days",
 };
 
 export function inspectorFieldLabel(title: string): { text: string; title?: string } {

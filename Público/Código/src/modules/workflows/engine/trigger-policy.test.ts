@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { allowsFileOpen, allowsPageOpen, assertExplicitTemplateRun } from "./trigger-policy";
+import { allowsAutomaticTrigger, allowsFileOpen, allowsPageOpen, assertExplicitTemplateRun } from "./trigger-policy";
 
 const trusted = "Público/Lógica/Piloto";
 const target = `${trusted}/Flujo.workflow`;
@@ -28,6 +28,9 @@ describe("page-open policy", () => {
     expect(() => assertExplicitTemplateRun(undefined)).not.toThrow();
     expect(() => assertExplicitTemplateRun(undefined, "file-open")).toThrow();
     expect(() => assertExplicitTemplateRun(undefined, "manual")).not.toThrow();
+    for (const kind of ["file-modify", "interval", "schedule"] as const) {
+      expect(() => assertExplicitTemplateRun(undefined, kind)).toThrow();
+    }
   });
 });
 
@@ -36,5 +39,23 @@ describe("file-open policy (P155)", () => {
     expect(allowsFileOpen(`${trusted}/Nota.md`, target, settings)).toBe(true);
     expect(allowsFileOpen("Descargas/Nota.md", target, settings)).toBe(false);
     expect(allowsFileOpen(`${trusted}/Nota.md`, "Descargas/Flujo.workflow", settings)).toBe(false);
+  });
+});
+
+describe("disparos automáticos (P244)", () => {
+  test("el disparo debe coincidir con el tipo de evento", () => {
+    expect(allowsAutomaticTrigger("interval", "manual", undefined, target, settings)).toBe(false);
+    expect(allowsAutomaticTrigger("file-modify", "file-open", `${trusted}/Nota.md`, target, settings)).toBe(false);
+  });
+
+  test("file-modify exige nota y workflow confiables", () => {
+    expect(allowsAutomaticTrigger("file-modify", "file-modify", `${trusted}/Nota.md`, target, settings)).toBe(true);
+    expect(allowsAutomaticTrigger("file-modify", "file-modify", "Descargas/Nota.md", target, settings)).toBe(false);
+    expect(allowsAutomaticTrigger("file-modify", "file-modify", undefined, target, settings)).toBe(false);
+  });
+
+  test("interval y schedule exigen workflow confiable", () => {
+    expect(allowsAutomaticTrigger("interval", "interval", undefined, target, settings)).toBe(true);
+    expect(allowsAutomaticTrigger("schedule", "schedule", undefined, "Descargas/Flujo.workflow", settings)).toBe(false);
   });
 });

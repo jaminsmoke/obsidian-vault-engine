@@ -6,7 +6,9 @@ export type WorkflowInput =
   | { type: "text"; default?: string; options?: string[] }
   | { type: "number"; default?: number; min?: number; max?: number }
   | { type: "boolean"; default?: boolean };
-export type EventKind = "manual" | "page-open" | "file-open" | "custom";
+export type EventKind =
+  | "manual" | "page-open" | "file-open" | "file-modify" | "interval" | "schedule" | "custom";
+export type Weekday = "mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun";
 export type EventNode = NamedNode & {
   type: "event";
   event: EventKind;
@@ -18,10 +20,18 @@ export type EventNode = NamedNode & {
   /** Nombre global del evento custom. */
   name?: string;
   /**
-   * Filtro de notas para `file-open`: prefijo de ruta, glob simple (`Carpeta/**`)
-   * o etiqueta (`tag:#nombre`). Obligatorio en file-open.
+   * Filtro de notas para `file-open` y `file-modify`: prefijo de ruta, glob
+   * simple (`Carpeta/**`) o etiqueta (`tag:#nombre`). Obligatorio en ambos.
    */
   match?: string;
+  /** `file-modify`: espera tras la última edición antes de disparar, en ms. */
+  debounce?: number;
+  /** `interval`: periodo entre disparos, en ms. */
+  every?: number;
+  /** `schedule`: hora local `HH:MM`. */
+  time?: string;
+  /** `schedule`: días de la semana; sin `days`, todos los días. */
+  days?: Weekday[];
   /** El YAML venía de `type: start`; la tarjeta puede ofrecer migración. */
   legacyStart?: boolean;
 };

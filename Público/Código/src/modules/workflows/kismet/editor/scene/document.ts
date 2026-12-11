@@ -50,12 +50,23 @@ function identifier(draft: Draft, prefix: string) {
   return prefix + "-" + index;
 }
 
+/** Identificador de workflow que declaran los eventos del documento, si es único. */
+export function ownWorkflowId(draft: Draft): string | undefined {
+  const ids = new Set<string>();
+  for (const node of draft.graph.nodes.values()) {
+    if (node.type === "event" && node.workflow) ids.add(node.workflow);
+  }
+  return ids.size === 1 ? [...ids][0] : undefined;
+}
+
 export function addNode(draft: Draft, choice: NodeChoice, point: Point): { document: WorkflowDocument; id: string } {
   const { definition, tool, workflow, event } = choice;
   const taken = new Set(draft.cards.keys());
   for (const raw of draft.document.nodes) if (isRecord(raw) && typeof raw.id === "string") taken.add(raw.id);
   const id = nextNodeId(definition.type, taken);
-  const text = createNodeText(definition.type, id, tool, workflow, event);
+  // Un evento nuevo hereda el `workflow` de los eventos que ya hay: sin él no se registra (P244).
+  const target = definition.type === "event" ? ownWorkflowId(draft) : workflow;
+  const text = createNodeText(definition.type, id, tool, target, event);
   return {
     id,
     document: {

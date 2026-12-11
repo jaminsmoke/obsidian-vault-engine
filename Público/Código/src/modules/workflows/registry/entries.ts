@@ -2,10 +2,21 @@ import { isRecord } from "../../../core/data/guards";
 import { isInvalidWorkflowGraphError, parseWorkflowDocument } from "../kismet/document/format";
 import { workflowSource } from "../kismet/document/graph";
 import { parseWorkflowNode } from "../kismet/nodes/parse";
-import type { EventKind } from "../kismet/nodes/types";
+import type { EventKind, Weekday } from "../kismet/nodes/types";
 
 export type WorkflowTarget = { path: string; event: string; kind: EventKind };
-export type WorkflowEntry = WorkflowTarget & { workflow: string; name?: string; match?: string };
+export type WorkflowEntry = WorkflowTarget & {
+  workflow: string;
+  name?: string;
+  match?: string;
+  /** `file-modify`: espera en ms. */
+  debounce?: number;
+  /** `interval`: periodo en ms. */
+  every?: number;
+  /** `schedule`: hora `HH:MM` y días (sin días = todos). */
+  time?: string;
+  days?: Weekday[];
+};
 
 export function extractWorkflowEntries(path: string, raw: string, parseYaml: (source: string) => unknown): WorkflowEntry[] {
   let nodes: unknown[];
@@ -32,6 +43,10 @@ export function extractWorkflowEntries(path: string, raw: string, parseYaml: (so
           kind: node.event,
           name: node.name,
           match: node.match,
+          debounce: node.debounce,
+          every: node.every,
+          time: node.time,
+          days: node.days,
         });
       }
     } catch {

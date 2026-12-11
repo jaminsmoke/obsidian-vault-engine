@@ -37,11 +37,16 @@ export class WorkflowLookup {
     return { events, conflicts };
   }
 
-  /** Eventos `file-open` con `match` y `workflow` válidos. */
-  listFileOpenEvents(): WorkflowEntry[] {
+  /**
+   * Eventos automáticos de un tipo con `workflow` y los campos que necesita su
+   * disparo (`match` en notas, `every` en interval, `time` en schedule).
+   */
+  listTriggerEvents(kind: "file-open" | "file-modify" | "interval" | "schedule"): WorkflowEntry[] {
+    const ready = (entry: WorkflowEntry) => kind === "interval" ? Boolean(entry.every)
+      : kind === "schedule" ? Boolean(entry.time) : Boolean(entry.match);
     return [...this.workflows.values()]
       .flat()
-      .filter((entry) => entry.kind === "file-open" && Boolean(entry.match))
+      .filter((entry) => entry.kind === kind && ready(entry))
       .sort((a, b) => a.workflow.localeCompare(b.workflow) || a.event.localeCompare(b.event));
   }
 

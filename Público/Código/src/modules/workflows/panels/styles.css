@@ -383,11 +383,28 @@
   align-items: center;
 }
 
+.ve-workflow-var-row.has-extra {
+  grid-template-columns: minmax(0, 1fr) 6.5rem minmax(0, 1fr) minmax(0, 1fr) auto;
+}
+
 .ve-workflow-var-row input,
 .ve-workflow-var-row select { width: 100%; }
 
+.ve-workflow-days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-4-2);
+}
+
+.ve-workflow-day {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-2-1);
+}
+
 @container (max-width: 32rem) {
-  .ve-workflow-var-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .ve-workflow-var-row,
+  .ve-workflow-var-row.has-extra { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
 
 .ve-workflow-inspector-label {

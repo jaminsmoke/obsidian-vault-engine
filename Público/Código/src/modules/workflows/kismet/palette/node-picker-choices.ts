@@ -1,4 +1,6 @@
+import { eventKindList, eventKinds } from "../nodes/event-presentation";
 import { nodeFamilies, nodeLibrary, type NodeDefinition, type NodeFamily } from "../nodes/library";
+import type { EventKind } from "../nodes/types";
 
 export type FirstStepKind = "family" | "type";
 
@@ -6,6 +8,8 @@ export type FirstStepChoice = {
   kind: FirstStepKind;
   family: NodeFamily;
   definition?: NodeDefinition;
+  /** Subtipo de Evento ya elegido: el nodo se crea con `event: <kind>`. */
+  event?: EventKind;
   title: string;
   detail: string;
   icon: string;
@@ -41,38 +45,48 @@ export function buildFirstStepChoices(): FirstStepChoice[] {
     };
   });
 
-  const types: FirstStepChoice[] = Object.values(nodeLibrary).map((definition) => {
-    const familyLabel = nodeFamilies[definition.family].label;
-    return {
-      kind: "type",
-      family: definition.family,
-      definition,
-      title: definition.title,
-      detail: `${familyLabel} · ${definition.help}`,
-      icon: definition.icon,
-      searchText: `${definition.title} ${familyLabel} ${definition.family} ${definition.type} ${definition.help}`,
-    };
-  });
+  const types: FirstStepChoice[] = Object.values(nodeLibrary).flatMap((definition) => typeChoices(definition));
 
   return [...families, ...types];
 }
 
-/** Tipos de una familia (segundo paso). */
+/**
+ * Un tipo como opción del selector. Evento se abre en sus subtipos
+ * («Evento · Intervalo»…), cada uno ya configurado con su `event` (P244).
+ */
+function typeChoices(definition: NodeDefinition): FirstStepChoice[] {
+  const familyLabel = nodeFamilies[definition.family].label;
+  if (definition.type === "event") {
+    return eventKindList.map((event) => {
+      const subtype = eventKinds[event];
+      return {
+        kind: "type" as const,
+        family: definition.family,
+        definition,
+        event,
+        title: `${familyLabel} · ${subtype.title}`,
+        detail: subtype.help,
+        icon: subtype.icon,
+        searchText: `${subtype.title} ${familyLabel} ${definition.title} ${event} ${subtype.help}`,
+      };
+    });
+  }
+  return [{
+    kind: "type",
+    family: definition.family,
+    definition,
+    title: definition.title,
+    detail: `${familyLabel} · ${definition.help}`,
+    icon: definition.icon,
+    searchText: `${definition.title} ${familyLabel} ${definition.family} ${definition.type} ${definition.help}`,
+  }];
+}
+
+/** Tipos de una familia (segundo paso); en Evento, sus subtipos. */
 export function buildFamilyTypeChoices(family: NodeFamily): FirstStepChoice[] {
   return Object.values(nodeLibrary)
     .filter((definition) => definition.family === family)
-    .map((definition) => {
-      const familyLabel = nodeFamilies[family].label;
-      return {
-        kind: "type" as const,
-        family,
-        definition,
-        title: definition.title,
-        detail: `${familyLabel} · ${definition.help}`,
-        icon: definition.icon,
-        searchText: `${definition.title} ${familyLabel} ${definition.help}`,
-      };
-    });
+    .flatMap((definition) => typeChoices(definition));
 }
 
 /** Filtra por subcadena (case-insensitive) sobre searchText; para tests sin FuzzySuggestModal. */

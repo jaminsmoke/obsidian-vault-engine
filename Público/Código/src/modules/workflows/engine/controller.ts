@@ -29,7 +29,13 @@ import { FileOpenGuard } from "./file-open";
 import { noteMatchesFileOpen } from "./file-open-match";
 import { PageOpenGuard } from "./page-open";
 import { PendingRuns } from "./pending";
-import { allowsFileOpen, allowsPageOpen, assertExplicitTemplateRun } from "./trigger-policy";
+import {
+  allowsAutomaticTrigger, allowsFileOpen, allowsPageOpen, assertExplicitTemplateRun, type AutomaticTrigger,
+} from "./trigger-policy";
+import { Debouncer, TimedTriggers } from "./triggers";
+import { isTrustedNotePath } from "../../../core/security/policy/safe-mode";
+import { isAutomaticEventKind } from "../kismet/nodes/event-presentation";
+import { DEBOUNCE_DEFAULT_MS } from "../kismet/nodes/schedule";
 import type { WorkpageOpening } from "../../workpages/open-context";
 import { runKey, usesOnlyDefaults } from "./inputs";
 import { assertLogicalCallAllowed } from "./logical-access";
@@ -45,8 +51,8 @@ type RunOptions = {
   /** Nota desde la que se lanza; Dataview la usa como `this` y para rutas relativas. */
   origin?: string;
   opening?: WorkpageOpening;
-  /** Ejecución automática al abrir una nota (P155). */
-  fileOpen?: boolean;
+  /** Disparo automático: abrir o modificar nota (P155, P244), intervalo o programado (P244). */
+  trigger?: AutomaticTrigger;
   /** Confirmación explícita de esta ejecución para tools de escritura (P118). */
   confirmWrite?: boolean;
 };
@@ -87,10 +93,15 @@ export class WorkflowController {
   private readonly listeners = new Set<(path?: string) => void>();
   private readonly manualRuns = new PendingRuns<WorkflowSnapshot>();
   private readonly automaticRuns = new WeakMap<WorkpageOpening, PendingRuns<WorkflowSnapshot>>();
-  private readonly fileOpenRuns = new PendingRuns<WorkflowSnapshot>();
+  private readonly triggerRuns = new PendingRuns<WorkflowSnapshot>();
   private readonly customEvents = new PendingRuns<WorkflowSnapshot>();
   private readonly pageOpen = new PageOpenGuard();
   private readonly fileOpen = new FileOpenGuard();
+  private readonly fileModify = new Debouncer({
+    set: (callback, ms) => window.setTimeout(callback, ms),
+    clear: (handle) => window.clearTimeout(handle),
+  });
+  private readonly timed = new TimedTriggers();
 
   constructor(private readonly plugin: WorkflowHost) {}
 
@@ -144,14 +155,52 @@ export class WorkflowController {
     if (!leaf) return;
     const cache = this.plugin.app.metadataCache.getFileCache(file);
     const tags = (cache ? getAllTags(cache) : null) ?? [];
-    const events = (await this.workflowLookup()).listFileOpenEvents();
+    const events = (await this.workflowLookup()).listTriggerEvents("file-open");
     for (const entry of events) {
       if (!entry.match || !noteMatchesFileOpen(file.path, entry.match, tags)) continue;
       if (!allowsFileOpen(file.path, entry.path, settings)) continue;
       const key = runKey(entry.path, entry.event, undefined, file.path);
       if (!this.fileOpen.claim(leaf, key)) continue;
-      void this.run(entry.path, entry.event, { origin: file.path, fileOpen: true });
+      void this.run(entry.path, entry.event, { origin: file.path, trigger: "file-open" });
     }
+  }
+
+  /**
+   * Dispara eventos `file-modify` (P244) cuando una nota Markdown que encaja
+   * con `match` deja de editarse durante `debounce`. Sin escritura automática.
+   */
+  async onFileModify(file: TFile): Promise<void> {
+    if (file.extension !== "md" || !canUseLogicalWorkflows(this.plugin.settings)) return;
+    const settings = this.plugin.settings;
+    if (!allowsFileOpen(file.path, file.path, settings)) return;
+    const cache = this.plugin.app.metadataCache.getFileCache(file);
+    const tags = (cache ? getAllTags(cache) : null) ?? [];
+    const events = (await this.workflowLookup()).listTriggerEvents("file-modify");
+    for (const entry of events) {
+      if (!entry.match || !noteMatchesFileOpen(file.path, entry.match, tags)) continue;
+      if (!allowsFileOpen(file.path, entry.path, settings)) continue;
+      const key = runKey(entry.path, entry.event, undefined, file.path);
+      this.fileModify.touch(key, entry.debounce ?? DEBOUNCE_DEFAULT_MS, () => {
+        void this.run(entry.path, entry.event, { origin: file.path, trigger: "file-modify" });
+      });
+    }
+  }
+
+  /** Revisa los eventos `interval` y `schedule` (P244); lo llama un intervalo del plugin. */
+  async tick(now = new Date()): Promise<void> {
+    if (!canUseLogicalWorkflows(this.plugin.settings)) return;
+    const lookup = await this.workflowLookup();
+    const due = this.timed.due(lookup.listTriggerEvents("interval"), lookup.listTriggerEvents("schedule"), now);
+    for (const entry of due) {
+      if (!isTrustedNotePath(entry.path, this.plugin.settings)) continue;
+      if (entry.kind !== "interval" && entry.kind !== "schedule") continue;
+      void this.run(entry.path, entry.event, { trigger: entry.kind });
+    }
+  }
+
+  /** Cancela disparos pendientes (`file-modify`) al descargar el plugin. */
+  disposeTriggers(): void {
+    this.fileModify.clear();
   }
 
   async locate(workflow: string, event?: string): Promise<WorkflowTarget> {
@@ -269,8 +318,8 @@ export class WorkflowController {
     const key = runKey(path, eventId, options.params, options.opening?.path ?? options.origin);
     const scope = this.plugin.client.accountScope;
     let pending = this.manualRuns;
-    if (options.fileOpen) {
-      pending = this.fileOpenRuns;
+    if (options.trigger) {
+      pending = this.triggerRuns;
     } else if (options.opening) {
       pending = this.automaticRuns.get(options.opening) ?? new PendingRuns<WorkflowSnapshot>();
       this.automaticRuns.set(options.opening, pending);
@@ -329,9 +378,9 @@ export class WorkflowController {
         || !allowsPageOpen(options.opening, path, this.plugin.settings))) {
         throw new Error(t("wfe.pageOpenDenied"));
       }
-      if (options.fileOpen && (event.event !== "file-open"
-        || !allowsFileOpen(options.origin ?? "", path, this.plugin.settings))) {
-        throw new Error(t("wfe.fileOpenDenied"));
+      if (options.trigger
+        && !allowsAutomaticTrigger(options.trigger, event.event, options.origin, path, this.plugin.settings)) {
+        throw new Error(t(options.trigger === "file-open" ? "wfe.fileOpenDenied" : "wfe.triggerDenied"));
       }
       execution.stack = [{ key: `${path}#${eventId}`, name: event.workflow ?? path }];
       const results = await this.runGraph(graph, eventId, options.params, execution);
@@ -396,7 +445,7 @@ export class WorkflowController {
           if (!this.plugin.settings.allowWriteActions) {
             throw new Error(t("wfe.writeDisabled", { tool: node.tool }));
           }
-          if (execution.opening || execution.startKind === "page-open" || execution.startKind === "file-open") {
+          if (execution.opening || isAutomaticEventKind(execution.startKind)) {
             throw new Error(t("wfe.writeNoPageOpen", { tool: node.tool }));
           }
           if (execution.startKind !== "manual") {
