@@ -16,12 +16,30 @@ import { applyProjectVaultHygiene, pendingProjectVaultHygiene } from "./hygiene"
 import { ensureHygieneConsent } from "./hygiene-consent";
 import { privateIgnore } from "./init-project";
 
+export type HealthItemId = "gitignore" | "hygiene" | "structure" | "icons";
+
 type HealthItem = {
+  id: HealthItemId;
   label: string;
   ok: boolean | null;
   detail: string;
   actionLabel?: string;
   action?: () => Promise<void>;
+};
+
+export type HealthStats = {
+  total: number;
+  ok: number;
+  pending: number;
+};
+
+export type PanelHealthOptions = {
+  /** Subconjunto de comprobaciones que afectan al nodo abierto. */
+  items?: HealthItemId[];
+  /** Organizar documentos solo tiene sentido en el Project. */
+  organize?: boolean;
+  /** Resumen para la cabecera colapsable (P200). */
+  onSummary?: (stats: HealthStats) => void;
 };
 
 async function healthItems(
@@ -64,6 +82,7 @@ async function healthItems(
 
   return [
     {
+      id: "gitignore",
       label: t("vs.panel.healthGitignore"),
       ok: ignoreOk,
       detail: ignoreDetail,
@@ -76,6 +95,7 @@ async function healthItems(
           },
     },
     {
+      id: "hygiene",
       label: t("vs.panel.healthHygiene"),
       ok: hygieneOk,
       detail: hygieneOk
@@ -91,6 +111,7 @@ async function healthItems(
           },
     },
     {
+      id: "structure",
       label: t("vs.panel.healthStructure"),
       ok: structureError ? null : missing.length === 0,
       detail: structureError
@@ -111,6 +132,7 @@ async function healthItems(
             },
     },
     {
+      id: "icons",
       label: t("vs.panel.healthIcons"),
       ok: icons.applicable ? icons.pending === 0 : null,
       detail: !icons.applicable
@@ -130,6 +152,23 @@ async function healthItems(
   ];
 }
 
+function healthStats(items: HealthItem[]): HealthStats {
+  const ok = items.filter((item) => item.ok === true).length;
+  const pending = items.filter((item) => item.ok === false).length;
+  return { total: items.length, ok, pending };
+}
+
+/** Texto del resumen de la cabecera («3/4 correcto» o «1 pendiente»). */
+export function healthSummaryText(stats: HealthStats): string {
+  if (stats.pending > 0) {
+    return t("vs.panel.healthSummaryPending", { count: stats.pending });
+  }
+  return t("vs.panel.healthSummaryOk", {
+    ok: stats.ok,
+    total: stats.total,
+  });
+}
+
 async function runHealth(action: () => Promise<void>): Promise<void> {
   try {
     await action();
@@ -145,8 +184,8 @@ export function renderPanelHealth(
   plugin: VaultEnginePlugin,
   snapshot: ProjectVaultSnapshot,
   refresh: () => Promise<void>,
+  options: PanelHealthOptions = {},
 ): void {
-  contentEl.createEl("h3", { text: t("vs.panel.health") });
   const box = contentEl.createDiv({ cls: "ve-vault-health" });
   box.createEl("p", {
     text: t("vs.panel.healthChecking"),
@@ -155,8 +194,13 @@ export function renderPanelHealth(
 
   void (async () => {
     try {
-      const items = await healthItems(plugin, snapshot, refresh);
+      const all = await healthItems(plugin, snapshot, refresh);
+      const wanted = options.items;
+      const items = wanted
+        ? all.filter((item) => wanted.includes(item.id))
+        : all;
       if (!box.isConnected) return;
+      options.onSummary?.(healthStats(items));
       box.empty();
       for (const item of items) {
         const setting = new Setting(box).setName(item.label).setDesc(item.detail);
@@ -176,13 +220,15 @@ export function renderPanelHealth(
           );
         }
       }
-      new Setting(box)
-        .setName(t("vs.panel.healthOrganize"))
-        .addButton((button) =>
-          button.setButtonText(t("vs.panel.openNode")).onClick(() => {
-            openDocumentMoves(plugin);
-          }),
-        );
+      if (options.organize) {
+        new Setting(box)
+          .setName(t("vs.panel.healthOrganize"))
+          .addButton((button) =>
+            button.setButtonText(t("vs.panel.openNode")).onClick(() => {
+              openDocumentMoves(plugin);
+            }),
+          );
+      }
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       box.empty();

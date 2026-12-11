@@ -68,7 +68,7 @@ async function applyZoneFix(
   }
 }
 
-/** Problemas del nodo con abrir/copiar y la corrección segura de zone_mismatch. */
+/** Problemas del nodo con abrir/copiar y la corrección segura de zone_mismatch. La cabecera la pone la sección (P200). */
 export function renderPanelIssues(
   contentEl: HTMLElement,
   plugin: VaultEnginePlugin,
@@ -78,7 +78,6 @@ export function renderPanelIssues(
 ): void {
   const issues = issuesForTarget(snapshot, target);
   if (issues.length === 0) return;
-  contentEl.createEl("h3", { text: t("vs.panel.issues") });
   for (const issue of issues) {
     const item = contentEl.createDiv({ cls: "ve-vault-issue-item" });
     item.createEl("p", {

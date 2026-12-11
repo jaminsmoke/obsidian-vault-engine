@@ -81,6 +81,8 @@ export const vaultSystemEn = {
   "vs.panel.fixZoneBody": "zone will change to {zone} in {path}. No folder is moved.",
   "vs.panel.health": "Health",
   "vs.panel.healthChecking": "Checking…",
+  "vs.panel.healthSummaryOk": "{ok}/{total} OK",
+  "vs.panel.healthSummaryPending": "{count} pending",
   "vs.panel.healthOk": "OK.",
   "vs.panel.healthCheckError": "Could not check.",
   "vs.panel.healthGitignore": "Private zone exclusion in .gitignore",

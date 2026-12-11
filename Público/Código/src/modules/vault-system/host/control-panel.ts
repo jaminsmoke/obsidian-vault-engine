@@ -42,9 +42,21 @@ import type { ProjectVaultSnapshot, PublicAccess, VaultZone } from "../model/typ
 import { discoverProjectVaultFromAppAsync } from "./obsidian";
 import { refreshProjectVaultExplorer } from "./explorer-refresh";
 import { applyProjectVaultHygiene } from "./hygiene";
-import { renderPanelHealth } from "./panel-health";
+import { issuesForTarget } from "../model/issues";
+import {
+  healthSummaryText,
+  renderPanelHealth,
+  type HealthItemId,
+} from "./panel-health";
 import { renderPanelIssues } from "./panel-issues";
 import { renderCascadeTable } from "./panel-cascade";
+import {
+  defaultPanelSectionState,
+  panelSection,
+  renderPanelTitle,
+  type PanelSectionHandle,
+  type PanelSectionId,
+} from "./panel-sections";
 
 export type ControlPanelTarget = DashboardTarget;
 
@@ -82,6 +94,11 @@ class VaultControlPanelModal extends Modal {
   private rediscovering = false;
   private saveButton: ButtonComponent | null = null;
   private changesEl: HTMLElement | null = null;
+  /** Secciones colapsables: estado por sesión del modal (P200). */
+  private sectionState = defaultPanelSectionState();
+  private sectionEls: Partial<Record<PanelSectionId, HTMLDetailsElement>> = {};
+  private healthTouched = false;
+  private lastHealthOpen = true;
 
   constructor(
     private readonly plugin: VaultEnginePlugin,
@@ -232,39 +249,40 @@ class VaultControlPanelModal extends Modal {
     });
   }
 
-  private renderSummary(contentEl: HTMLElement, snapshot: ProjectVaultSnapshot): void {
-    contentEl.createEl("h3", { text: t("vs.panel.summary") });
-    const list = contentEl.createEl("dl", { cls: "ve-vault-summary" });
-    const row = (label: string, value: string): void => {
-      list.createEl("dt", { text: label });
-      list.createEl("dd", { text: value });
+  /** Datos del nodo bajo el título (antes sección Resumen; P201 los convierte en chips). */
+  private renderMeta(contentEl: HTMLElement, snapshot: ProjectVaultSnapshot): void {
+    const meta = contentEl.createDiv({ cls: "ve-vault-meta" });
+    const chip = (label: string, value: string): void => {
+      const item = meta.createSpan({ cls: "ve-vault-meta-item" });
+      item.createSpan({ cls: "ve-vault-meta-label", text: label });
+      item.createSpan({ cls: "ve-vault-meta-value", text: value });
     };
 
-    row(t("vs.panel.project"), snapshot.protocol.id);
+    chip(t("vs.panel.project"), snapshot.protocol.id);
 
     if (this.target.kind === "project") {
-      row(t("vs.panel.path"), snapshot.root || "/");
-      row(t("vs.panel.git"), this.gitDisplay(snapshot));
-      row(t("vs.panel.publication"), this.publicationDisplay(snapshot));
-      row(
+      chip(t("vs.panel.path"), snapshot.root || "/");
+      chip(t("vs.panel.git"), this.gitDisplay(snapshot));
+      chip(t("vs.panel.publication"), this.publicationDisplay(snapshot));
+      chip(
         t("vs.panel.subvaults"),
         `${snapshot.visible.length}/${snapshot.subvaults.length}`,
       );
     } else if (this.target.kind === "zone") {
-      row(t("vs.panel.zone"), this.zoneDisplay(this.target.zone));
-      row(t("vs.panel.path"), this.target.path);
+      chip(t("vs.panel.zone"), this.zoneDisplay(this.target.zone));
+      chip(t("vs.panel.path"), this.target.path);
       const counts = zoneSubvaultCounts(snapshot, this.target.zone);
-      row(t("vs.panel.subvaults"), `${counts.visible}/${counts.total}`);
+      chip(t("vs.panel.subvaults"), `${counts.visible}/${counts.total}`);
     } else {
       const sub = findSubvault(this.target.path, snapshot);
-      row(t("vs.panel.name"), sub?.protocol.title || this.target.path);
-      row(t("vs.panel.type"), sub ? subvaultTypeDisplay(sub.protocol.type) : "—");
-      row(t("vs.panel.zone"), sub ? this.zoneDisplay(sub.protocol.zone) : "—");
-      row(t("vs.panel.path"), this.target.path);
-      row(t("vs.panel.publication"), this.publicationDisplay(snapshot));
+      chip(t("vs.panel.name"), sub?.protocol.title || this.target.path);
+      chip(t("vs.panel.type"), sub ? subvaultTypeDisplay(sub.protocol.type) : "—");
+      chip(t("vs.panel.zone"), sub ? this.zoneDisplay(sub.protocol.zone) : "—");
+      chip(t("vs.panel.path"), this.target.path);
+      chip(t("vs.panel.publication"), this.publicationDisplay(snapshot));
     }
 
-    row(
+    chip(
       t("vs.panel.track"),
       vaultTrackDisplay(
         vaultTrackLabelForNode(
@@ -276,10 +294,11 @@ class VaultControlPanelModal extends Modal {
     );
   }
 
-  private renderChildren(contentEl: HTMLElement, snapshot: ProjectVaultSnapshot): void {
-    const children = dashboardChildren(snapshot, this.target);
-    if (children.length === 0) return;
-    contentEl.createEl("h3", { text: t("vs.panel.children") });
+  private renderChildren(
+    contentEl: HTMLElement,
+    snapshot: ProjectVaultSnapshot,
+    children: ControlPanelTarget[],
+  ): void {
     for (const child of children) {
       const setting = new Setting(contentEl)
         .setName(dashboardLabel(snapshot, child))
@@ -314,7 +333,6 @@ class VaultControlPanelModal extends Modal {
   }
 
   private renderProtocol(contentEl: HTMLElement, snapshot: ProjectVaultSnapshot): void {
-    contentEl.createEl("h3", { text: t("vs.panel.protocol") });
     const facts =
       this.target.kind === "project"
         ? protocolFactsFor({
@@ -354,7 +372,6 @@ class VaultControlPanelModal extends Modal {
   }
 
   private renderActions(contentEl: HTMLElement, snapshot: ProjectVaultSnapshot): void {
-    contentEl.createEl("h3", { text: t("vs.panel.actions") });
     const path = this.protocolPath(snapshot);
     const json = this.protocolJson(snapshot);
 
@@ -398,9 +415,7 @@ class VaultControlPanelModal extends Modal {
       );
   }
 
-  private renderRules(contentEl: HTMLElement): void {
-    contentEl.createEl("h3", { text: t("vs.panel.rules") });
-
+  private renderRules(contentEl: HTMLElement, snapshot: ProjectVaultSnapshot): void {
     let hasEditable = false;
     if (this.canEditTitle()) {
       hasEditable = true;
@@ -446,6 +461,15 @@ class VaultControlPanelModal extends Modal {
         cls: "ve-modal-hint",
       });
     }
+
+    renderCascadeTable(
+      contentEl,
+      snapshot,
+      this.target,
+      this.nodeRole(),
+      (value) => this.displayAccess(value),
+      (role) => this.scopeLabelFor(role),
+    );
 
     this.changesEl = contentEl.createEl("p", {
       text: this.isDirty()
@@ -502,36 +526,112 @@ class VaultControlPanelModal extends Modal {
       this.close();
       return;
     }
+    this.captureSectionState();
     contentEl.empty();
     contentEl.addClass("ve-vault-dashboard");
-    this.titleEl.setText(t("vs.panel.title"));
+
+    const sub =
+      this.target.kind === "subvault"
+        ? findSubvault(this.target.path, snapshot)
+        : undefined;
+    renderPanelTitle(
+      this.titleEl,
+      dashboardLabel(snapshot, this.target),
+      this.scopeLabel(),
+      this.target.kind,
+      sub?.protocol.type,
+    );
 
     this.renderBreadcrumb(contentEl);
     contentEl.createEl("p", {
       text: t("vs.panel.intro"),
       cls: "ve-modal-hint",
     });
+    this.renderMeta(contentEl, snapshot);
 
-    this.renderSummary(contentEl, snapshot);
-    this.renderChildren(contentEl, snapshot);
-    renderPanelIssues(contentEl, this.plugin, this.target, snapshot, {
-      openProtocol: (path) => void this.openProtocol(path),
-      copy: (text) => void this.copy(text),
-      refresh: () => this.rediscover(),
-      zoneDisplay: (zone) => this.zoneDisplay(zone),
-    });
-    renderPanelHealth(contentEl, this.plugin, snapshot, () => this.rediscover());
-    this.renderProtocol(contentEl, snapshot);
-    renderCascadeTable(
-      contentEl,
-      snapshot,
-      this.target,
-      this.nodeRole(),
-      (value) => this.displayAccess(value),
-      (role) => this.scopeLabelFor(role),
+    const issues = issuesForTarget(snapshot, this.target);
+    if (issues.length > 0) {
+      const section = this.section("issues", contentEl, t("vs.panel.issues"));
+      section.setSummary(String(issues.length));
+      renderPanelIssues(section.body, this.plugin, this.target, snapshot, {
+        openProtocol: (path) => void this.openProtocol(path),
+        copy: (text) => void this.copy(text),
+        refresh: () => this.rediscover(),
+        zoneDisplay: (zone) => this.zoneDisplay(zone),
+      });
+    }
+
+    if (this.showsHealth()) {
+      const section = this.section("health", contentEl, t("vs.panel.health"));
+      renderPanelHealth(
+        section.body,
+        this.plugin,
+        snapshot,
+        () => this.rediscover(),
+        {
+          items: this.healthItemIds(),
+          organize: this.target.kind === "project",
+          onSummary: (stats) => {
+            section.setSummary(healthSummaryText(stats));
+            if (!this.healthTouched) {
+              section.details.open = stats.pending > 0;
+              this.lastHealthOpen = section.details.open;
+            }
+          },
+        },
+      );
+    }
+
+    const protocol = this.section("protocol", contentEl, t("vs.panel.protocol"));
+    this.renderProtocol(protocol.body, snapshot);
+    this.renderActions(protocol.body, snapshot);
+
+    const rules = this.section("rules", contentEl, t("vs.panel.rules"));
+    this.renderRules(rules.body, snapshot);
+
+    const children = dashboardChildren(snapshot, this.target);
+    if (children.length > 0) {
+      const content = this.section("content", contentEl, t("vs.panel.children"));
+      content.setSummary(String(children.length));
+      this.renderChildren(content.body, snapshot, children);
+    }
+  }
+
+  private section(
+    id: PanelSectionId,
+    parent: HTMLElement,
+    title: string,
+  ): PanelSectionHandle {
+    const handle = panelSection(parent, title, this.sectionState[id]);
+    this.sectionEls[id] = handle.details;
+    return handle;
+  }
+
+  /** Guarda el estado abierto/cerrado antes de reconstruir el contenido. */
+  private captureSectionState(): void {
+    for (const id of Object.keys(this.sectionEls) as PanelSectionId[]) {
+      const details = this.sectionEls[id];
+      if (!details) continue;
+      this.sectionState[id] = details.open;
+      if (id === "health") {
+        if (details.open !== this.lastHealthOpen) this.healthTouched = true;
+        this.lastHealthOpen = details.open;
+      }
+    }
+    this.sectionEls = {};
+  }
+
+  /** Salud solo en Project y en la zona privada (su exclusión de Git). */
+  private showsHealth(): boolean {
+    return (
+      this.target.kind === "project" ||
+      (this.target.kind === "zone" && this.target.zone === "private")
     );
-    this.renderActions(contentEl, snapshot);
-    this.renderRules(contentEl);
+  }
+
+  private healthItemIds(): HealthItemId[] | undefined {
+    if (this.target.kind === "project") return undefined;
+    return ["gitignore"];
   }
 
   private canEditTitle(): boolean {

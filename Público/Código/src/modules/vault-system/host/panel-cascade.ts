@@ -4,7 +4,7 @@ import type { DashboardTarget } from "../model/dashboard";
 import type { VaultTreeRole } from "../model/tree";
 import type { ProjectVaultSnapshot, PublicAccess } from "../model/types";
 
-/** Tabla campo × Project / Zona / SubVault → efectivo con su fuente (P197). */
+/** Tabla campo × Project / Zona / SubVault → efectivo con su fuente (P197). No pinta cabecera: vive dentro de la sección Reglas (P200). */
 export function renderCascadeTable(
   contentEl: HTMLElement,
   snapshot: ProjectVaultSnapshot,
@@ -13,7 +13,6 @@ export function renderCascadeTable(
   displayAccess: (value: PublicAccess | undefined) => string,
   scopeLabel: (role: VaultTreeRole) => string,
 ): void {
-  contentEl.createEl("h3", { text: t("vs.panel.cascade") });
   const table = contentEl.createEl("table", { cls: "ve-vault-cascade" });
   const head = table.createEl("thead").createEl("tr");
   for (const label of [
