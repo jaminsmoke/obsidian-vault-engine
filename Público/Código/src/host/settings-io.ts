@@ -129,6 +129,7 @@ export async function setProjectApiKey(this: VaultEnginePlugin, value: string): 
     this.settings.projectApiKeySecretId = "";
     this.settings.projectApiKeyEncrypted = "";
     this.settings.projectApiKeyScope = undefined;
+    this.client.clearScopeProbe();
     if (previous) this.settings.keyRevision += 1;
     this.settings.sessionId = "";
     this.clearBlockCache();
@@ -158,6 +159,7 @@ export async function setProjectApiKey(this: VaultEnginePlugin, value: string): 
   if (previous !== trimmed) {
     this.settings.keyRevision += 1;
     this.settings.projectApiKeyScope = undefined;
+    this.client.clearScopeProbe();
   }
   this.settings.sessionId = "";
   this.clearBlockCache();

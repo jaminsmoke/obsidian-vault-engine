@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## Sin publicar
+
+- **Alcance de Composio ante fallos transitorios (P221).** La sonda degrada la clave a solo lectura solo ante un HTTP 403. Un error de red, un 429 o un 5xx deja el alcance sin determinar, no lo guarda como degradación y Conexión y Estado ofrecen reintentar sin pedir otra clave. El aviso de clave de solo lectura ya no promete el catálogo de apps, que sigue necesitando sesión.
+
 ## 0.8.92
 
 - **Lint con confirmación y modo seguro (P216).** Ejecutar una regla `lintClean` ya no lanza el script a ciegas: la orden se resuelve por nombre y se pasa como argv sin shell, y salvo carpeta confiable o recordada el panel muestra el comando exacto, la carpeta y el texto del script antes de correrlo. En modo seguro, una carpeta no confiable queda bloqueada con aviso en vez de ejecutarse.

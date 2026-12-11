@@ -11,6 +11,7 @@ import {
 import { validateBaseUrl } from "../../integrations/others/composio/settings/settings";
 import type { VaultEngineSettingTab } from "./tab";
 import { storeBadge } from "./helpers";
+import { scopeBadges } from "../../integrations/others/composio/scope-probe";
 import { keyScopeLabel } from "./connection";
 
 export function renderStatusCard(this: VaultEngineSettingTab, setting: Setting): void {
@@ -54,16 +55,26 @@ export function renderStatusCard(this: VaultEngineSettingTab, setting: Setting):
   if (configured && settings.sessionId) {
     head.createSpan({ cls: "ve-badge is-blue", text: t("settings.sessionActive") });
   }
-  if (configured && settings.projectApiKeyScope) {
-    head.createSpan({
-      cls:
-        settings.projectApiKeyScope === "readonly"
-          ? "ve-badge is-yellow"
-          : settings.projectApiKeyScope === "session"
-            ? "ve-badge is-blue"
-            : "ve-badge is-green",
-      text: keyScopeLabel(settings.projectApiKeyScope),
-    });
+  const probe = this.plugin.client.scopeProbe;
+  if (configured) {
+    for (const badge of scopeBadges(settings.projectApiKeyScope, probe)) {
+      if (badge.kind === "undetermined") {
+        head.createSpan({
+          cls: "ve-badge is-blue",
+          text: t("settings.keyScopeUndeterminedBadge"),
+        });
+        continue;
+      }
+      head.createSpan({
+        cls:
+          badge.scope === "readonly"
+            ? "ve-badge is-yellow"
+            : badge.scope === "session"
+              ? "ve-badge is-blue"
+              : "ve-badge is-green",
+        text: keyScopeLabel(badge.scope),
+      });
+    }
   }
 
   const summary: string[] = [];
@@ -86,6 +97,12 @@ export function renderStatusCard(this: VaultEngineSettingTab, setting: Setting):
         ? t("settings.statusHintOk", { summary: summary.join(" · ") })
         : t("settings.statusHintMissing"),
   });
+  if (configured && probe && !probe.determined) {
+    card.createDiv({
+      cls: "ve-status-feedback is-warn",
+      text: t("settings.keyScopeUndetermined", { reason: probe.reason ?? "" }),
+    });
+  }
 
   const security = card.createDiv({ cls: "ve-security-section" });
   security.createEl("strong", {
@@ -145,6 +162,12 @@ export async function testConnection(
   feedback.setText(t("settings.testing"));
   try {
     const probe = await this.plugin.client.probeKeyCapabilities();
+    if (!probe.determined) {
+      feedback.addClass("is-warn");
+      feedback.setText(t("settings.keyScopeUndetermined", { reason: probe.reason ?? "" }));
+      this.update();
+      return;
+    }
     feedback.addClass("is-ok");
     feedback.setText(
       t("settings.testOkScope", {
@@ -171,7 +194,11 @@ export async function copyDiagnostic(this: VaultEngineSettingTab): Promise<void>
     t("diag.header", { version: this.plugin.manifest.version }),
     t("diag.baseUrl", { url: settings.baseUrl }),
     t("diag.projectKey", { value: settings.projectApiKey ? yes : no }),
-    t("diag.keyScope", { value: keyScopeLabel(settings.projectApiKeyScope) }),
+    t("diag.keyScope", {
+      value: this.plugin.client.scopeProbe?.determined === false
+        ? `${t("settings.keyScopeUndeterminedBadge")} (${keyScopeLabel(settings.projectApiKeyScope)})`
+        : keyScopeLabel(settings.projectApiKeyScope),
+    }),
     t("diag.store", {
       value: secrets
         ? `${t("settings.secretStorage")} · ${encryptionBackendLabel(strength)}`

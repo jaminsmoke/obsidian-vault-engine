@@ -10,8 +10,28 @@ import {
 } from "../../core/security/keys/scoped-key";
 import { groupUserIds } from "../../integrations/others/composio/user-ids";
 import { ConfirmMessageModal, UserIdPickerModal } from "../modals";
+import type { KeyCapabilityProbe } from "../../integrations/others/composio/scope-probe";
 import type { VaultEngineSettingTab } from "./tab";
 import type { ApiKeyScope } from "../../core/plugin-settings";
+
+/** Un fallo transitorio no sustituye el alcance de la misma clave (P221). */
+async function noteUndeterminedScope(
+  tab: VaultEngineSettingTab,
+  probe: KeyCapabilityProbe,
+  previousKey: string,
+  previousScope: ApiKeyScope | undefined,
+): Promise<void> {
+  if (
+    previousKey === tab.plugin.settings.projectApiKey &&
+    tab.plugin.settings.projectApiKeyScope !== previousScope
+  ) {
+    tab.plugin.settings.projectApiKeyScope = previousScope;
+    await tab.plugin.saveSettings();
+  }
+  const text = t("settings.keyScopeUndetermined", { reason: probe.reason ?? "" });
+  tab.keyFeedback = { kind: "project", ok: false, tone: "warn", text };
+  new Notice(text);
+}
 
 function keyLast4(key: string): string {
   const trimmed = key.trim();
@@ -41,6 +61,11 @@ export function renderKeyRow(
   ): Promise<void> => {
     try {
       const probe = await this.plugin.client.probeKeyCapabilities();
+      if (!probe.determined) {
+        await noteUndeterminedScope(this, probe, previous, previousScope);
+        this.update();
+        return;
+      }
       const text =
         shapeAviso ??
         (probe.scope === "readonly"
@@ -180,6 +205,36 @@ export function renderKeyRow(
         );
       }),
   );
+
+  const uncertain = this.plugin.client.scopeProbe?.determined === false;
+  if (saved && uncertain) {
+    setting.addButton((button) =>
+      button.setButtonText(t("settings.retryScope")).onClick(() => {
+        void (async () => {
+          const previous = this.plugin.settings.projectApiKey;
+          const previousScope = this.plugin.settings.projectApiKeyScope;
+          try {
+            const probe = await this.plugin.client.probeKeyCapabilities();
+            if (!probe.determined) {
+              await noteUndeterminedScope(this, probe, previous, previousScope);
+            } else {
+              const text =
+                probe.scope === "readonly"
+                  ? t("settings.keyValidReadonly")
+                  : probe.scope === "session"
+                    ? t("settings.keyValidSession")
+                    : t("settings.keyValidFeedback");
+              this.keyFeedback = { kind: "project", ok: true, text };
+              new Notice(text);
+            }
+          } catch (error) {
+            noticeMessage(explainComposioError(error));
+          }
+          this.update();
+        })();
+      }),
+    );
+  }
 
   if (saved) {
     setting.addExtraButton((button) =>

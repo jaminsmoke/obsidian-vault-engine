@@ -21,12 +21,13 @@ import {
 } from "./accounts";
 import { commitUserId, renderKeyRow, renderUserRow } from "./connection";
 import { getSettingDefinitions } from "./definitions";
+import type { KeyFeedback } from "./helpers";
 import { copyDiagnostic, renderStatusCard, testConnection } from "./status";
 
 export class VaultEngineSettingTab extends PluginSettingTab {
   plugin: VaultEnginePlugin;
   /** Feedback de la última prueba/validación de Project API key. */
-  protected keyFeedback: { kind: "project"; text: string; ok: boolean } | null = null;
+  protected keyFeedback: ({ kind: "project" } & KeyFeedback) | null = null;
   accountsLoadState: AccountsLoadState = { kind: "idle" };
   accountsShowNames = false;
 

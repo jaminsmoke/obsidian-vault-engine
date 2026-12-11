@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, relative } from "node:path";
 import type { App, RequestUrlParam } from "obsidian";
 import type { ComposioTool } from "./client";
-import { withLocale } from "../../../core/i18n";
+import { t, withLocale } from "../../../core/i18n";
 import { DEFAULT_SETTINGS, type VaultEngineSettings } from "../../../core/plugin-settings";
 import { buildCatalogIndex, isVerified, lookupEntry } from "./catalog";
 import { buildBlockSnippet } from "./tools/snippet";
@@ -328,7 +328,7 @@ test("probeKeyCapabilities: la clave de solo lectura se acepta y queda marcada",
   });
 
   const probe = await client.probeKeyCapabilities();
-  expect(probe).toEqual({ toolCount: 7, scope: "readonly" });
+  expect(probe).toEqual({ toolCount: 7, scope: "readonly", determined: true });
   expect(settings.projectApiKeyScope).toBe("readonly");
   let caught: unknown;
   try {
@@ -352,5 +352,94 @@ test("probeKeyCapabilities: con sesión y ejecución el alcance es execute", asy
 
   const probe = await client.probeKeyCapabilities();
   expect(probe.scope).toBe("execute");
+  expect(probe.determined).toBe(true);
   expect(settings.projectApiKeyScope).toBe("execute");
+});
+
+test("probeKeyCapabilities: 429, 5xx y error de red no degradan ni persisten", async () => {
+  for (const failure of [429, 500, 503, "network"] as const) {
+    const settings = {
+      ...DEFAULT_SETTINGS,
+      projectApiKey: "ak_test1111",
+      keyRevision: 1,
+      projectApiKeyScope: "execute" as const,
+    };
+    let saves = 0;
+    const client = new ComposioClient(() => settings, async () => {
+      saves += 1;
+    });
+    requestUrl.mockImplementation(async ({ url }) => {
+      const path = new URL(url).pathname.replace("/api/v3.1", "");
+      if (path === "/tools") return { status: 200, json: { total_items: 4 } };
+      if (path === "/tool_router/session") {
+        if (failure === "network") throw new Error("network down");
+        return { status: failure, json: { message: "temporary" } };
+      }
+      throw new Error(`Petición inesperada: ${path}`);
+    });
+
+    const probe = await client.probeKeyCapabilities();
+    expect(probe.determined).toBe(false);
+    expect(probe.scope).toBe("execute");
+    expect(probe.reason).toBeTruthy();
+    expect(settings.projectApiKeyScope).toBe("execute");
+    expect(saves).toBe(0);
+    expect(client.scopeProbe?.determined).toBe(false);
+  }
+});
+
+test("probeKeyCapabilities: un 429 al probar ejecución no baja un alcance execute", async () => {
+  const settings = {
+    ...DEFAULT_SETTINGS,
+    projectApiKey: "ak_test2222",
+    keyRevision: 1,
+    projectApiKeyScope: "execute" as const,
+  };
+  let sessionPosts = 0;
+  const client = new ComposioClient(() => settings, async () => {});
+  requestUrl.mockImplementation(async ({ url }) => {
+    const path = new URL(url).pathname.replace("/api/v3.1", "");
+    if (path === "/tools") return { status: 200, json: { total_items: 2 } };
+    if (path === "/tool_router/session") {
+      sessionPosts += 1;
+      if (sessionPosts === 1) return { status: 200, json: { session_id: "s-conn" } };
+      return { status: 429, json: { message: "slow down" } };
+    }
+    throw new Error(`Petición inesperada: ${path}`);
+  });
+
+  const probe = await client.probeKeyCapabilities();
+  expect(probe.determined).toBe(false);
+  expect(settings.projectApiKeyScope).toBe("execute");
+
+  sessionPosts = 0;
+  requestUrl.mockImplementation(async ({ url }) => {
+    const path = new URL(url).pathname.replace("/api/v3.1", "");
+    if (path === "/tools") return { status: 200, json: { total_items: 2 } };
+    if (path === "/tool_router/session") return { status: 200, json: { session_id: "s-ok" } };
+    if (path.endsWith("/execute")) return { status: 200, json: { data: { ok: true } } };
+    throw new Error(`Petición inesperada: ${path}`);
+  });
+  const again = await client.probeKeyCapabilities();
+  expect(again).toMatchObject({ determined: true, scope: "execute" });
+  expect(await client.execute("GMAIL_GET_PROFILE", {})).toEqual({ data: { ok: true } });
+});
+
+test("listToolkits sigue exigiendo sesión y el aviso de solo lectura no promete ese catálogo", async () => {
+  const settings = {
+    ...DEFAULT_SETTINGS,
+    projectApiKey: "ak_test0000",
+    keyRevision: 1,
+    projectApiKeyScope: "readonly" as const,
+  };
+  const client = new ComposioClient(() => settings, async () => {});
+  const failure: unknown = await client.listToolkits().catch((error: unknown) => error);
+  expect(failure).toBeInstanceOf(Error);
+  expect((failure as Error).message).toMatch(/sesión|session/i);
+  const es = withLocale("es", () => t("settings.keyValidReadonly"));
+  const en = withLocale("en", () => t("settings.keyValidReadonly"));
+  expect(es).not.toMatch(/explorar el catálogo/);
+  expect(es).toMatch(/catálogo de apps/);
+  expect(en).toMatch(/app catalogue/i);
+  expect(en).not.toMatch(/browse the catalogue/i);
 });

@@ -135,6 +135,10 @@
   color: var(--text-success);
 }
 
+.ve-status-feedback.is-warn {
+  color: var(--text-warning);
+}
+
 .ve-status-feedback.is-error {
   color: var(--text-error);
 }
