@@ -14,11 +14,19 @@ describe("formatBytes", () => {
 });
 
 describe("storeBadge", () => {
-  test("SecretStorage gana y sale en verde", () => {
+  test("SecretStorage cifrado sale en verde; sin confirmar, amarillo (P220)", () => {
     withLocale("es", () => {
-      expect(storeBadge(true, "ninguno")).toEqual({
+      expect(storeBadge(true, "fuerte")).toEqual({
         cls: "ve-badge is-green",
         text: t("settings.secretStorage"),
+      });
+      expect(storeBadge(true, "ninguno")).toEqual({
+        cls: "ve-badge is-yellow",
+        text: t("settings.secretStorageUnknown"),
+      });
+      expect(storeBadge(true, "débil")).toEqual({
+        cls: "ve-badge is-yellow",
+        text: t("settings.secretStorageUnencrypted"),
       });
     });
   });
@@ -52,12 +60,21 @@ describe("storeHintText", () => {
     );
   });
 
-  test("con SecretStorage avisa del cifrado legado débil o desconocido", () => {
+  test("con SecretStorage avisa si no cifra o no se puede confirmar (P220)", () => {
     expect(storeHintText(true, "débil")).toBe(
-      t("settings.storeInSecrets", { legacy: t("settings.storeLegacyWeak") }),
+      t("settings.storeSecretsUnencrypted", {
+        backend: encryptionBackendLabel("débil"),
+      }),
     );
     expect(storeHintText(true, "desconocido")).toBe(
-      t("settings.storeInSecrets", { legacy: t("settings.storeLegacyUnknown") }),
+      t("settings.storeSecretsUnknown", {
+        backend: encryptionBackendLabel("desconocido"),
+      }),
+    );
+    expect(storeHintText(true, "ninguno")).toBe(
+      t("settings.storeSecretsUnknown", {
+        backend: encryptionBackendLabel("ninguno"),
+      }),
     );
   });
 

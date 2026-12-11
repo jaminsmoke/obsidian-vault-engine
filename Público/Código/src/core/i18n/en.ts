@@ -314,6 +314,8 @@ export const en = {
   "security.sectionTitle": "Security",
   "security.storeLabel": "Key store",
   "security.storeSecretsOk": "SecretStorage is available.",
+  "security.storeUnencrypted": "SecretStorage stores without encryption on this system ({backend}). Enable a keyring on Linux (gnome-keyring/kwallet) or use a read-only key.",
+  "security.storeUnknownEncryption": "Encryption by SecretStorage cannot be confirmed on this system ({backend}).",
   "security.storeSecretsLegacy": "SecretStorage is active; legacy backend: {backend}.",
   "security.storeLegacyStrong": "Legacy Electron encryption looks strong.",
   "security.storeLegacyWeak": "Legacy encryption is weak (basic_text). Prefer SecretStorage or a system secret manager.",

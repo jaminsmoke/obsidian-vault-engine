@@ -25,11 +25,11 @@ describe("security-card", () => {
         toolkits: "",
         urlCheck: okUrl,
       });
-      expect(rows.find((row) => row.id === "store")?.level).toBe("bad");
+      expect(rows.find((row) => row.id === "store")?.level).toBe("warn");
       expect(rows.find((row) => row.id === "write")?.level).toBe("warn");
       expect(rows.find((row) => row.id === "toolkits")?.level).toBe("warn");
       expect(rows.find((row) => row.id === "scope")?.level).toBe("warn");
-      expect(overallSecurityLevel(rows)).toBe("bad");
+      expect(overallSecurityLevel(rows)).toBe("warn");
     });
   });
 
@@ -50,6 +50,23 @@ describe("security-card", () => {
       expect(overallSecurityLevel(rows)).toBe("warn");
       expect(securityLevelClass("ok")).toBe("is-ok");
       expect(securityLevelClass("bad")).toBe("is-bad");
+    });
+  });
+
+  test("con SecretStorage sin cifrar la fila es warn, nunca ok (P220)", () => {
+    withLocale("es", () => {
+      const rows = buildSecurityRows({
+        hasKey: true,
+        secrets: true,
+        strength: "débil",
+        allowWriteActions: false,
+        toolkits: "github",
+        urlCheck: okUrl,
+      });
+      const store = rows.find((row) => row.id === "store");
+      expect(store?.level).toBe("warn");
+      expect(store?.detail).toContain("sin cifrar");
+      expect(overallSecurityLevel(rows)).toBe("warn");
     });
   });
 

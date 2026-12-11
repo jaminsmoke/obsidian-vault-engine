@@ -10,6 +10,33 @@ export type SafeStorageLike = {
 /** Fuerza del cifrado legado de Electron (`safeStorage`). */
 export type EncryptionStrength = "fuerte" | "débil" | "desconocido" | "ninguno";
 
+/** Estado efectivo del almacén de secretos a efectos de Estado (P220). */
+export type SecretStorageEncryptionState = "encrypted" | "unencrypted" | "unknown" | "unavailable";
+
+/**
+ * Combina la disponibilidad de SecretStorage de Obsidian con la fuerza del
+ * backend de Electron: sin backend conocido nunca se afirma cifrado.
+ */
+export function secretStorageEncryptionState(
+  secretsAvailable: boolean,
+  strength: EncryptionStrength,
+): SecretStorageEncryptionState {
+  switch (strength) {
+    case "fuerte":
+      return "encrypted";
+    case "débil":
+      return "unencrypted";
+    case "desconocido":
+      return "unknown";
+    case "ninguno":
+      return secretsAvailable ? "unknown" : "unavailable";
+    default: {
+      const _exhaustive: never = strength;
+      return _exhaustive;
+    }
+  }
+}
+
 function getSafeStorage(): SafeStorageLike | null {
   try {
     const nodeRequire = (window as unknown as { require?: (id: string) => unknown }).require;

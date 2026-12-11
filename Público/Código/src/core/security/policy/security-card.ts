@@ -1,6 +1,7 @@
 import { t } from "../../i18n";
 import {
   encryptionBackendLabel,
+  secretStorageEncryptionState,
   type EncryptionStrength,
 } from "../keys/secure";
 import type { BaseUrlCheck } from "../../../integrations/others/composio/settings/settings";
@@ -56,50 +57,43 @@ export function buildSecurityRows(input: SecurityCardInput): SecurityRow[] {
 }
 
 function storeRow(secrets: boolean, strength: EncryptionStrength): SecurityRow {
-  if (secrets) {
-    const legacyWeak = strength === "débil" || strength === "desconocido";
-    return {
-      id: "store",
-      level: legacyWeak ? "warn" : "ok",
-      label: t("security.storeLabel"),
-      detail: legacyWeak
-        ? t("security.storeSecretsLegacy", {
-            backend: encryptionBackendLabel(strength),
-          })
-        : t("security.storeSecretsOk"),
-      actionLabel: t("security.actionSettings"),
-      actionId: "open-settings",
-    };
-  }
-  switch (strength) {
-    case "fuerte":
+  const state = secretStorageEncryptionState(secrets, strength);
+  const backend = encryptionBackendLabel(strength);
+  switch (state) {
+    case "encrypted":
       return {
         id: "store",
         level: "ok",
         label: t("security.storeLabel"),
-        detail: t("security.storeLegacyStrong"),
+        detail: secrets
+          ? t("security.storeSecretsOk")
+          : t("security.storeLegacyStrong"),
         actionLabel: t("security.actionSettings"),
         actionId: "open-settings",
       };
-    case "débil":
-      return {
-        id: "store",
-        level: "bad",
-        label: t("security.storeLabel"),
-        detail: t("security.storeLegacyWeak"),
-        actionLabel: t("security.actionSettings"),
-        actionId: "open-settings",
-      };
-    case "desconocido":
+    case "unencrypted":
       return {
         id: "store",
         level: "warn",
         label: t("security.storeLabel"),
-        detail: t("security.storeLegacyUnknown"),
+        detail: secrets
+          ? t("security.storeUnencrypted", { backend })
+          : t("security.storeLegacyWeak"),
         actionLabel: t("security.actionSettings"),
         actionId: "open-settings",
       };
-    case "ninguno":
+    case "unknown":
+      return {
+        id: "store",
+        level: "warn",
+        label: t("security.storeLabel"),
+        detail: secrets
+          ? t("security.storeUnknownEncryption", { backend })
+          : t("security.storeLegacyUnknown"),
+        actionLabel: t("security.actionSettings"),
+        actionId: "open-settings",
+      };
+    case "unavailable":
       return {
         id: "store",
         level: "bad",
@@ -108,10 +102,6 @@ function storeRow(secrets: boolean, strength: EncryptionStrength): SecurityRow {
         actionLabel: t("security.actionSettings"),
         actionId: "open-settings",
       };
-    default: {
-      const _exhaustive: never = strength;
-      return _exhaustive;
-    }
   }
 }
 

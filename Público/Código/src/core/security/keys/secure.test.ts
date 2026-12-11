@@ -3,6 +3,7 @@ import { withLocale } from "../../i18n";
 import {
   encryptionBackend,
   encryptionBackendLabel,
+  secretStorageEncryptionState,
   type SafeStorageLike,
 } from "./secure";
 
@@ -41,5 +42,17 @@ describe("encryptionBackend", () => {
     expect(encryptionBackend("linux", fakeStorage())).toBe("desconocido");
     expect(encryptionBackend("linux", fakeStorage("otro"))).toBe("desconocido");
     expect(withLocale("es", () => encryptionBackendLabel("desconocido"))).toBe("Cifrado desconocido");
+  });
+});
+
+describe("secretStorageEncryptionState (P220)", () => {
+  test("combina disponibilidad y fuerza sin afirmar cifrado de más", () => {
+    expect(secretStorageEncryptionState(true, "fuerte")).toBe("encrypted");
+    expect(secretStorageEncryptionState(true, "débil")).toBe("unencrypted");
+    expect(secretStorageEncryptionState(true, "desconocido")).toBe("unknown");
+    expect(secretStorageEncryptionState(true, "ninguno")).toBe("unknown");
+    expect(secretStorageEncryptionState(false, "fuerte")).toBe("encrypted");
+    expect(secretStorageEncryptionState(false, "débil")).toBe("unencrypted");
+    expect(secretStorageEncryptionState(false, "ninguno")).toBe("unavailable");
   });
 });

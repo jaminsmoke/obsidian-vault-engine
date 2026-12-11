@@ -319,6 +319,8 @@ export const es: Record<MessageKey, string> = {
   "security.sectionTitle": "Seguridad",
   "security.storeLabel": "Almacén de claves",
   "security.storeSecretsOk": "SecretStorage está disponible.",
+  "security.storeUnencrypted": "SecretStorage guarda sin cifrar en este sistema ({backend}). Activa un keyring en Linux (gnome-keyring/kwallet) o usa una clave de solo lectura.",
+  "security.storeUnknownEncryption": "No se puede confirmar que SecretStorage cifre en este sistema ({backend}).",
   "security.storeSecretsLegacy": "SecretStorage activo; backend legado: {backend}.",
   "security.storeLegacyStrong": "El cifrado legado de Electron parece fuerte.",
   "security.storeLegacyWeak": "El cifrado legado es débil (basic_text). Prefiere SecretStorage o un gestor de secretos del sistema.",

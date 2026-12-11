@@ -1,6 +1,7 @@
 import { t } from "../../core/i18n";
 import {
   encryptionBackendLabel,
+  secretStorageEncryptionState,
   type EncryptionStrength,
 } from "../../core/security/keys/secure";
 
@@ -10,7 +11,16 @@ export function storeBadge(
   secrets: boolean,
   strength: EncryptionStrength,
 ): { cls: string; text: string } {
-  if (secrets) return { cls: "ve-badge is-green", text: t("settings.secretStorage") };
+  if (secrets) {
+    const state = secretStorageEncryptionState(true, strength);
+    if (state === "unencrypted") {
+      return { cls: "ve-badge is-yellow", text: t("settings.secretStorageUnencrypted") };
+    }
+    if (state === "unknown") {
+      return { cls: "ve-badge is-yellow", text: t("settings.secretStorageUnknown") };
+    }
+    return { cls: "ve-badge is-green", text: t("settings.secretStorage") };
+  }
   switch (strength) {
     case "fuerte":
       return { cls: "ve-badge is-green", text: encryptionBackendLabel(strength) };
@@ -29,13 +39,18 @@ export function storeBadge(
 
 export function storeHintText(secrets: boolean, strength: EncryptionStrength): string {
   if (secrets) {
-    const legacy =
-      strength === "débil"
-        ? t("settings.storeLegacyWeak")
-        : strength === "desconocido"
-          ? t("settings.storeLegacyUnknown")
-          : "";
-    return t("settings.storeInSecrets", { legacy });
+    const state = secretStorageEncryptionState(true, strength);
+    if (state === "unencrypted") {
+      return t("settings.storeSecretsUnencrypted", {
+        backend: encryptionBackendLabel(strength),
+      });
+    }
+    if (state === "unknown") {
+      return t("settings.storeSecretsUnknown", {
+        backend: encryptionBackendLabel(strength),
+      });
+    }
+    return t("settings.storeInSecrets", { legacy: "" });
   }
   switch (strength) {
     case "fuerte":

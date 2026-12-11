@@ -173,7 +173,9 @@ export async function copyDiagnostic(this: VaultEngineSettingTab): Promise<void>
     t("diag.projectKey", { value: settings.projectApiKey ? yes : no }),
     t("diag.keyScope", { value: keyScopeLabel(settings.projectApiKeyScope) }),
     t("diag.store", {
-      value: secrets ? t("settings.secretStorage") : encryptionBackendLabel(strength),
+      value: secrets
+        ? `${t("settings.secretStorage")} · ${encryptionBackendLabel(strength)}`
+        : encryptionBackendLabel(strength),
     }),
     t("diag.legacy", { value: strength }),
     t("diag.userId", { value: settings.userId }),

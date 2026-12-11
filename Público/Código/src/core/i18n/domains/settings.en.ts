@@ -1,6 +1,10 @@
 /** Mensajes Ajustes (en). */
 export const settingsEn = {
   "settings.secretStorage": "SecretStorage",
+  "settings.secretStorageUnencrypted": "SecretStorage unencrypted",
+  "settings.secretStorageUnknown": "Encryption unconfirmed",
+  "settings.storeSecretsUnencrypted": "SecretStorage stores without encryption ({backend}). Enable a keyring on Linux or use a read-only key.",
+  "settings.storeSecretsUnknown": "Encryption by SecretStorage cannot be confirmed ({backend}).",
   "settings.noStore": "No store",
   "settings.sessionActive": "Active session",
   "settings.scopeUnknown": "Unknown scope",
