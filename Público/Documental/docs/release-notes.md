@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.75
+
+- **Documentación sin el antiguo panel lateral.** La portada describe el panel donde vive ahora (Ajustes → Integraciones → Composio → Herramientas) y la sección «Conexiones (vista lateral)» pasa a «Conexiones y cuentas», con su ancla actualizada en Primeros pasos.
+
 ## 0.8.74
 
 - **Pestañas con el nombre del archivo.** Las vistas de workflow y work page refrescan su título al terminar de cargar el archivo y al restaurar el layout, en vez de quedarse con el identificador técnico `composio-*`. El texto de respaldo de work page ya está traducido (es/en).

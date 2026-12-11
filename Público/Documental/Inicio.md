@@ -104,7 +104,7 @@ args:
 
 ## Qué hace el plugin
 
-- Panel lateral con tools agrupadas por app, lectura/escritura y función.
+- Panel de herramientas en **Ajustes → Integraciones → Composio → Herramientas**, con tools agrupadas por app, lectura/escritura y función.
 - Pestaña **Conexiones** con estado de cada app y Connect Link.
 - Caché en disco del catálogo y de las tools para abrir sin esperar a la red.
 - Búsqueda y formulario generado desde el schema.

@@ -20,7 +20,7 @@ aviso con un botón para ir a Ajustes; no verás la lista de conexiones hasta
 completar ese paso.
 
 
-## Conexiones (vista lateral)
+## Conexiones y cuentas
 
 En **Conexiones** tienes la lista de apps de tu proyecto y de las cuentas
 vinculadas bajo el User ID activo.

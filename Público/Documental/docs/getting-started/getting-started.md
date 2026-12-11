@@ -109,7 +109,7 @@ entra en **Conexiones** (o usa el comando *Conectar una app con Composio*):
    propio bloque.
 
 El detalle de pestañas, búsqueda y cuentas está en
-[Panel y uso](../panel/usage.md#conexiones-vista-lateral).
+[Panel y uso](../panel/usage.md#conexiones-y-cuentas).
 
 ![Conexiones de Composio](../images/panel/conexiones.png)
 
