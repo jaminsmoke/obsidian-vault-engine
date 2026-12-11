@@ -412,10 +412,17 @@
   font-size: var(--font-ui-small);
 }
 
-.ve-workflow-inspector-row input,
+.ve-workflow-inspector-row input:not([type="checkbox"]),
 .ve-workflow-inspector-row select,
 .ve-workflow-inspector-row textarea {
   width: 100%;
+}
+
+/* Casillas: tamaño nativo, alineadas al inicio de su columna (P246). */
+.ve-workflow-inspector input[type="checkbox"] {
+  width: auto;
+  justify-self: start;
+  margin: 0;
 }
 
 .ve-workflow-inspector-row .ve-workflow-query {
@@ -424,7 +431,7 @@
   overflow-wrap: anywhere;
 }
 
-@container (max-width: 32rem) {
+@container (max-width: 220px) {
   .ve-workflow-inspector-row {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--size-4-1);

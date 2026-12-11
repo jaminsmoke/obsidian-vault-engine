@@ -6,7 +6,7 @@ import { inputRowsFromSpecs, specsFromInputRows, type InputRow } from "../../nod
 import { parseWorkflowNode } from "../../nodes/parse";
 import { formatDuration, weekdayDisplayOrder } from "../../nodes/schedule";
 import type { EventKind, EventNode, WorkflowInput } from "../../nodes/types";
-import { formActions, formRow, type SaveNode } from "./form";
+import { formActions, formGroup, formRow, type SaveNode } from "./form";
 
 type SpecLabels = { title: MessageKey; add: MessageKey; remove: MessageKey; help?: MessageKey; extra: boolean };
 
@@ -25,7 +25,7 @@ function renderSpecRows(
     name.value = initialRow.name;
     const type = row.createEl("select");
     for (const value of ["text", "number", "boolean"] as const) {
-      type.createEl("option", { value, text: value }).selected = value === initialRow.type;
+      type.createEl("option", { value, text: t(`wf.summary.type.${value}`) }).selected = value === initialRow.type;
     }
     const fallback = row.createEl("input", { type: "text", placeholder: t("wf.insp.varDefault") });
     fallback.value = initialRow.fallback;
@@ -62,7 +62,7 @@ export function renderEventForm(parent: HTMLElement, node: EventNode, save: Save
   const help = form.createEl("p", { cls: "ve-hint" });
   const risk = form.createEl("p", { text: t("wf.event.automaticRisk"), cls: "ve-hint" });
   const nameRow = formRow(form, "name").row;
-  const name = nameRow.createEl("input", { type: "text", placeholder: "mi-evento" });
+  const name = nameRow.createEl("input", { type: "text", placeholder: t("wf.insp.eventNamePlaceholder") });
   name.value = node.name ?? "";
   const matchRow = formRow(form, "match").row;
   const match = matchRow.createEl("input", { type: "text", placeholder: t("wf.event.matchPlaceholder") });
@@ -77,7 +77,7 @@ export function renderEventForm(parent: HTMLElement, node: EventNode, save: Save
   const timeRow = formRow(form, "time").row;
   const time = timeRow.createEl("input", { type: "text", placeholder: t("wf.event.timePlaceholder") });
   time.value = node.time ?? "";
-  const daysRow = formRow(form, "days").row;
+  const daysRow = formGroup(form, "days").row;
   const daysBox = daysRow.createDiv({ cls: "ve-workflow-days" });
   const dayChecks = weekdayDisplayOrder.map((day) => {
     const label = daysBox.createEl("label", { cls: "ve-workflow-day" });
@@ -87,7 +87,7 @@ export function renderEventForm(parent: HTMLElement, node: EventNode, save: Save
     return { day, check };
   });
   const timingHelp = form.createEl("p", { text: t("wf.event.timingHelp"), cls: "ve-hint" });
-  const workflow = formRow(form, "workflow").row.createEl("input", { type: "text", placeholder: "mi.workflow" });
+  const workflow = formRow(form, "workflow").row.createEl("input", { type: "text", placeholder: t("wf.insp.workflowIdPlaceholder") });
   workflow.value = node.workflow ?? "";
   const needsWorkflow = form.createEl("p", { text: t("wf.event.needsWorkflow"), cls: "ve-hint mod-warning" });
   const value = formRow(form, "value").row.createEl("textarea");

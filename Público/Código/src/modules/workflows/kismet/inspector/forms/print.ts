@@ -11,7 +11,7 @@ export function renderPrintForm(parent: HTMLElement, node: PrintNode, save: Save
   const form = parent.createDiv({ cls: "ve-workflow-inspector-form" });
   const format = formRow(form, "format").row.createEl("select");
   for (const value of formats) {
-    format.createEl("option", { value, text: value }).selected = value === node.format;
+    format.createEl("option", { value, text: t(`wf.summary.format.${value}`) }).selected = value === node.format;
   }
   const item = formRow(form, "item").row.createEl("input", {
     type: "text", placeholder: t("wf.insp.itemPlaceholder"),

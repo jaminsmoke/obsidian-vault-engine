@@ -444,7 +444,11 @@ export const es: Record<MessageKey, string> = {
   "wf.out.next": "Siguiente",
   "wf.insp.title": "Inspector de workflow",
   "wf.insp.notFound": "No se encontró el archivo del workflow.",
-  "wf.insp.empty": "Abre un workflow y pulsa «Inspeccionar» en una tarjeta para ver su última ejecución.",
+  "wf.insp.empty": "Abre un workflow (.workflow) para ver sus detalles; selecciona un nodo en el grafo para editarlo.",
+  "wf.insp.eventNamePlaceholder": "mi-evento",
+  "wf.insp.workflowIdPlaceholder": "mi.workflow",
+  "wf.insp.templatePlaceholder": "Plantillas/Nota.md",
+  "wf.insp.outputPlaceholder": "datos",
   "wf.insp.noRuns": "Sin ejecuciones en esta sesión",
   "wf.insp.lastDone": "Última ejecución completada",
   "wf.insp.errorPrefix": "Error: {message}",
@@ -743,7 +747,7 @@ export const es: Record<MessageKey, string> = {
   "wp.noWorkflows": "Esta página aún no referencia ningún workflow.",
 
   // workflows: canvas, controller, workspace errors
-  "wfe.canvasNotFound": "No se encontró el archivo del workflow.",
+  "wfe.workflowFileNotFound": "No se encontró el archivo del workflow.",
   "wfe.nodeNotFound": "No se encontró el nodo {id} en el workflow.",
   "wfe.workflowNotFound": "No se encontró el workflow {id}.",
   "wfe.workflowNotFoundStart": "No se encontró el workflow {id} con inicio {start}.",

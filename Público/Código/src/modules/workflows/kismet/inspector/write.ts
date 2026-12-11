@@ -19,7 +19,7 @@ export async function writeWorkflowNode(
   options?: { expected: string; beforeWrite: () => void },
 ): Promise<void> {
   const file = app.vault.getFileByPath(path);
-  if (!file) throw new Error(t("wfe.canvasNotFound"));
+  if (!file) throw new Error(t("wfe.workflowFileNotFound"));
   await app.vault.process(file, (source) => {
     options?.beforeWrite();
     return rewriteCardInJson(source, nodeId, patch, nativeYaml, options?.expected);

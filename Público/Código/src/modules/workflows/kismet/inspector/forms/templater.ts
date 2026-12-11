@@ -6,7 +6,7 @@ import { formActions, formCheck, formRow, type SaveNode } from "./form";
 export function renderTemplaterForm(parent: HTMLElement, node: TemplaterNode, save: SaveNode) {
   const form = parent.createDiv({ cls: "ve-workflow-inspector-form" });
   const template = formRow(form, "template").row.createEl("input", {
-    type: "text", placeholder: "Plantillas/Nota.md",
+    type: "text", placeholder: t("wf.insp.templatePlaceholder"),
   });
   template.value = node.template;
   const folder = formRow(form, "folder").row.createEl("input", { type: "text" });

@@ -439,7 +439,11 @@ export const en = {
   "wf.out.next": "Next",
   "wf.insp.title": "Workflow inspector",
   "wf.insp.notFound": "Workflow file not found.",
-  "wf.insp.empty": "Open a workflow and press “Inspect” on a card to see its last run.",
+  "wf.insp.empty": "Open a workflow (.workflow) to see its details; select a node in the graph to edit it.",
+  "wf.insp.eventNamePlaceholder": "my-event",
+  "wf.insp.workflowIdPlaceholder": "my.workflow",
+  "wf.insp.templatePlaceholder": "Templates/Note.md",
+  "wf.insp.outputPlaceholder": "data",
   "wf.insp.noRuns": "No runs in this session",
   "wf.insp.lastDone": "Last run completed",
   "wf.insp.errorPrefix": "Error: {message}",
@@ -738,7 +742,7 @@ export const en = {
   "wp.noWorkflows": "This page does not reference any workflow yet.",
 
   // workflows: canvas, controller, workspace errors
-  "wfe.canvasNotFound": "Workflow file not found.",
+  "wfe.workflowFileNotFound": "Workflow file not found.",
   "wfe.nodeNotFound": "Node {id} not found in the workflow.",
   "wfe.workflowNotFound": "Workflow {id} not found.",
   "wfe.workflowNotFoundStart": "Workflow {id} with start {start} not found.",

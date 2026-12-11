@@ -78,11 +78,11 @@ export function renderCallForm(
   const contractHost = form.createDiv();
 
   const workflow = formRow(form, t("wf.insp.workflow")).row.createEl("input", {
-    type: "text", placeholder: "familia.workflow",
+    type: "text", placeholder: t("wf.insp.workflowIdPlaceholder"),
   });
   workflow.value = node.workflow;
   const output = formRow(form, t("wf.insp.output")).row.createEl("input", {
-    type: "text", placeholder: "datos",
+    type: "text", placeholder: t("wf.insp.outputPlaceholder"),
   });
   output.value = node.output ?? "";
   const withValues = formRow(form, "with").row.createEl("textarea");

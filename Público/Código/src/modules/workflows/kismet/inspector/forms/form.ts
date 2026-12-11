@@ -3,6 +3,8 @@ import { errorMessage } from "../../../../../core/runtime/errors";
 import { inspectorFieldLabel } from "../../../../../ui/field-label";
 
 export type SaveNode = (patch: Record<string, unknown>, notice?: string) => Promise<void>;
+let groupCount = 0;
+
 export type RenderedEditor = { setRunning: (running: boolean) => void };
 
 export function formRow(form: HTMLElement, title: string) {
@@ -13,12 +15,28 @@ export function formRow(form: HTMLElement, title: string) {
   return { row, name };
 }
 
+/** Casilla con su etiqueta a la izquierda, igual que el resto de filas (P246). */
 export function formCheck(form: HTMLElement, title: string, checked: boolean) {
-  const row = form.createEl("label", { cls: "ve-workflow-inspector-row" });
+  const { row } = formRow(form, title);
+  row.addClass("is-check");
   const input = row.createEl("input", { type: "checkbox" });
   input.checked = checked;
-  row.createSpan({ cls: "ve-workflow-inspector-label", text: title });
   return { row, input };
+}
+
+/**
+ * Fila con varios controles propios (p. ej. casillas de días): un `div` con
+ * `role="group"` en vez de `<label>`, para no anidar etiquetas (P246).
+ */
+export function formGroup(form: HTMLElement, title: string) {
+  const label = inspectorFieldLabel(title);
+  const row = form.createDiv({ cls: "ve-workflow-inspector-row", attr: { role: "group" } });
+  const name = row.createSpan({ cls: "ve-workflow-inspector-label", text: label.text });
+  if (label.title) name.title = label.title;
+  const id = `ve-wf-group-${++groupCount}`;
+  name.id = id;
+  row.setAttr("aria-labelledby", id);
+  return { row, name };
 }
 
 export function formActions(form: HTMLElement, buildExtra?: (actions: HTMLElement, status: HTMLElement) => void) {

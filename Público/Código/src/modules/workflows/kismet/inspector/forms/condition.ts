@@ -2,6 +2,7 @@ import { asText } from "../../../../../core/data";
 import { t } from "../../../../../core/i18n";
 import { ifOperatorLabels, ifOperators, ifValueFromText, parseIfSettings, type IfOperator } from "../../nodes/parse";
 import type { WorkflowNode } from "../../nodes/types";
+import { inspectorFieldLabel } from "../../../../../ui/field-label";
 import { formActions, formRow, type SaveNode } from "./form";
 
 export function renderIfForm(parent: HTMLElement, node: Extract<WorkflowNode, { type: "if" }>, save: SaveNode) {
@@ -17,7 +18,7 @@ export function renderIfForm(parent: HTMLElement, node: Extract<WorkflowNode, { 
   const syncValue = () => {
     const current = op.value as IfOperator;
     value.disabled = current === "exists";
-    valueLine.name.setText(current === "older-than-days" ? t("wf.insp.days") : "value");
+    valueLine.name.setText(current === "older-than-days" ? t("wf.insp.days") : inspectorFieldLabel("value").text);
     if (current === "older-than-days") value.placeholder = t("wf.insp.daysPlaceholder");
     else if (current === "exists") value.placeholder = t("wf.insp.notNeeded");
     else value.placeholder = t("wf.insp.valuePlaceholder");

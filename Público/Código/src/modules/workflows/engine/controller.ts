@@ -393,7 +393,7 @@ export class WorkflowController {
           throw new Error(t("wfe.logicalOff"));
         }
         const file = this.plugin.app.vault.getFileByPath(path);
-        if (!file) throw new Error(t("wfe.canvasNotFound"));
+        if (!file) throw new Error(t("wfe.workflowFileNotFound"));
         if (!event.workflow) throw new Error(t("wfe.needWorkflowId"));
         const publishedAt = new Date().toISOString();
         await publishBaseRows(this.plugin.app, file, projectBaseRows(event.workflow, bases[0], publishedAt), assertScope);

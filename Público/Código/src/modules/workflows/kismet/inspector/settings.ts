@@ -57,7 +57,7 @@ export function renderSettings(parent: HTMLElement, node: WorkflowNode): HTMLEle
       break;
     case "event":
       if (node.inputs) rows.push(["inputs", Object.keys(node.inputs).join(", ")]);
-      if (node.legacyStart) rows.push(["formato", t("wf.event.legacy")]);
+      if (node.legacyStart) rows.push(["format", t("wf.event.legacy")]);
       break;
   }
   const table = box.createEl("table", { cls: "ve-workflow-inspector-table" });
