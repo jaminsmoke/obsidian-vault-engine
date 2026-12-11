@@ -31,6 +31,8 @@ export type ScopeUserRule = {
   name?: string;
   enabled?: boolean;
   params?: UserRuleParams;
+  /** Bloquea la regla para niveles inferiores (P210); solo este nivel la desbloquea. */
+  locked?: boolean;
 };
 
 /**

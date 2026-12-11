@@ -110,7 +110,7 @@ Ajustes → Vault Engine Tools se organiza por páginas:
   ámbito, y una cabecera con chips resume track, publicación, visibilidad,
   candado en privados y número de problemas; los datos secundarios (id, ruta,
   tipo y zona) quedan debajo. El orden es **Alertas → Salud → Detalles →
-  Reglas → Herencia → Reglas fijas → Contenido → Avanzado** (Detalles solo en
+  Reglas → Herencia → Contenido → Avanzado** (Detalles solo en
   Proyecto y SubVault), con cada sección plegable y su estado conservado al
   guardar o **Re-descubrir**; Salud colapsada enseña su resumen y usa icono y
   palabra, nunca solo color. Abrir el protocolo, copiar su ruta o su JSON,
@@ -120,11 +120,15 @@ Ajustes → Vault Engine Tools se organiza por páginas:
   (abrir, copiar y corregir `zone_mismatch` sin mover carpetas). El contenido
   son filas clicables con icono, tipo y zona.
 
-  **Reglas** son las tuyas, definidas por ámbito desde el catálogo cerrado
-  (hoy: máx. líneas por archivo). Se heredan hacia abajo y se ven en cada
-  panel con su origen; en un nivel inferior puedes apagarlas o estrechar sus
-  parámetros, nunca aflojar lo heredado. Se guardan con el pie fijo de cambios
-  junto al título y el acceso. Su estado se evalúa al abrir el panel (escaneo
+  **Reglas** reúne, en una sola sección, tus reglas personalizadas (grupo
+  «Tus reglas») y las del sistema (grupo «Del sistema», con candado). Las tuyas
+  se definen por ámbito desde el catálogo cerrado (hoy: máx. líneas por
+  archivo), se heredan hacia abajo y se ven en cada panel con su origen; en un
+  nivel inferior puedes apagarlas o estrechar sus parámetros, nunca aflojar lo
+  heredado, y puedes **bloquearlas** en un nivel para que no se puedan tocar
+  desde abajo (solo ese nivel las desbloquea; bloqueada ≠ apagada: se sigue
+  evaluando). Se guardan con el pie fijo de cambios junto al título y el
+  acceso. Su estado se evalúa al abrir el panel (escaneo
   acotado del subárbol: si queda parcial se dice «sin comprobar del todo») y se
   ve en Salud y en cada fila: Cumple, No cumple con los peores casos, o Apagada.
 

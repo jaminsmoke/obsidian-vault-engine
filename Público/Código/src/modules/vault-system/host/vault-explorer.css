@@ -852,7 +852,17 @@
   outline-offset: 1px;
 }
 
-/* Reglas fijas (P205): candado, nombre/porqué y valor a la derecha. */
+.ve-vault-rules-group {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.7rem 0 0.35rem;
+  color: var(--text-normal);
+  font-weight: var(--font-semibold);
+  font-size: var(--font-ui-small);
+}
+
+/* Reglas del sistema (P205/P210): candado, nombre/porqué y valor a la derecha. */
 .ve-vault-fixed-row {
   display: flex;
   align-items: flex-start;

@@ -21,6 +21,9 @@ export type EffectiveUserRule = {
   paramsSource?: VaultTreeRole;
   /** ¿Hay instancia propia en el nivel abierto (definición u override)? */
   ownDefined: boolean;
+  /** Bloqueada por algún nivel (primer `locked: true` de arriba abajo). */
+  locked: boolean;
+  lockedBy?: VaultTreeRole;
 };
 
 function cloneRules(rules: ScopeUserRule[] | undefined): ScopeUserRule[] {
@@ -129,6 +132,7 @@ export function effectiveUserRules(
     }
 
     const name = [...matching].reverse().find((entry) => entry.rule?.name)?.rule?.name;
+    const lockedEntry = matching.find((entry) => entry.rule?.locked === true);
 
     effective.push({
       id,
@@ -142,6 +146,8 @@ export function effectiveUserRules(
       ...(enabledEntry ? { enabledSource: enabledEntry.role } : {}),
       ...(paramsSource ? { paramsSource } : {}),
       ownDefined: instances.some((entry) => entry.role === targetRole),
+      locked: lockedEntry !== undefined,
+      ...(lockedEntry ? { lockedBy: lockedEntry.role } : {}),
     });
   }
   return effective;

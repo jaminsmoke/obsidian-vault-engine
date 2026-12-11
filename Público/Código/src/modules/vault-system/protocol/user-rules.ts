@@ -53,6 +53,7 @@ export function parseScopeUserRule(raw: unknown): ScopeUserRule | undefined {
     rule.name = raw.name.trim().slice(0, 80);
   }
   if (typeof raw.enabled === "boolean") rule.enabled = raw.enabled;
+  if (typeof raw.locked === "boolean") rule.locked = raw.locked;
   const params = parseUserRuleParams(raw.params);
   if (params) rule.params = params;
   return rule;

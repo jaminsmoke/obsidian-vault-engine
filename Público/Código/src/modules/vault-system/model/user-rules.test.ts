@@ -100,6 +100,25 @@ describe("effectiveUserRules", () => {
     expect(ownScopeUserRules(snap, { kind: "zone", zone: "public", path: "Público" })).toEqual([]);
   });
 
+  test("locked en un ancestro bloquea hacia abajo, no en su propio nivel", () => {
+    const snap = snapshot();
+    snap.protocol.zoneRules!.private!.customRules = [
+      { id: "lines", kind: "maxLinesPerFile", locked: true, params: { maxLines: 500 } },
+    ];
+
+    const zone = effectiveUserRules(snap, { kind: "zone", zone: "private", path: "Privado" });
+    expect(zone[0]?.locked).toBe(true);
+    expect(zone[0]?.lockedBy).toBe("zone");
+
+    const sub = effectiveUserRules(snap, { kind: "subvault", path: "Privado/Lógica" });
+    expect(sub[0]?.locked).toBe(true);
+    expect(sub[0]?.lockedBy).toBe("zone");
+
+    const project = effectiveUserRules(snap, { kind: "project" });
+    expect(project[0]?.locked).toBe(false);
+    expect(project[0]?.lockedBy).toBeUndefined();
+  });
+
   test("borrar el override de zona restaura el valor de proyecto en borrador", () => {
     const snap = snapshot();
     const preview = effectiveUserRules(

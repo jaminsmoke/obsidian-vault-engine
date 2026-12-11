@@ -120,12 +120,26 @@ export function renderPanelUserRules(
     });
     const status = meta.createSpan({ cls: "ve-vault-rule-status" });
     status.dataset.ruleStatus = rule.id;
+    if (rule.locked && rule.lockedBy) {
+      const lockHost = meta.createSpan({ cls: "ve-vault-rule-state" });
+      panelChip(
+        lockHost,
+        rule.lockedBy === target.kind
+          ? t("vs.panel.ruleLockedHere")
+          : t("vs.panel.ruleLockedAt", { level: options.scopeLabel(rule.lockedBy) }),
+        { kind: "neutral", icon: "lock" },
+      );
+    }
 
+    const blockedByAncestor =
+      rule.locked && rule.lockedBy !== undefined && rule.lockedBy !== target.kind;
     const own = ownRules.find((candidate) => candidate.id === rule.id);
     const ancestorMin = ancestorMaxLines(snapshot, target, rule.id);
     const actions = row.createDiv({ cls: "ve-vault-rule-actions" });
 
-    if (own) {
+    if (blockedByAncestor) {
+      // Sin acciones: solo el nivel que bloqueó puede desbloquear (P210).
+    } else if (own) {
       numberInput(
         actions,
         t("vs.panel.ruleMaxLinesLabel"),
@@ -163,6 +177,23 @@ export function renderPanelUserRules(
       actionButton(actions, "trash-2", t("vs.panel.ruleRemoveHere"), () => {
         options.onChange(ownRules.filter((candidate) => candidate.id !== rule.id));
       });
+      if (own.locked) {
+        actionButton(actions, "lock-open", t("vs.panel.ruleUnlockHere"), () => {
+          options.onChange(
+            ownRules.map((candidate) =>
+              candidate.id === rule.id ? { ...candidate, locked: false } : candidate,
+            ),
+          );
+        });
+      } else {
+        actionButton(actions, "lock", t("vs.panel.ruleLockHere"), () => {
+          options.onChange(
+            ownRules.map((candidate) =>
+              candidate.id === rule.id ? { ...candidate, locked: true } : candidate,
+            ),
+          );
+        });
+      }
     } else {
       const tightenInput = numberInput(
         actions,
@@ -195,6 +226,9 @@ export function renderPanelUserRules(
           options.onChange([...ownRules, { id: rule.id, kind: rule.kind, enabled: false }]);
         });
       }
+      actionButton(actions, "lock", t("vs.panel.ruleLockHere"), () => {
+        options.onChange([...ownRules, { id: rule.id, kind: rule.kind, locked: true }]);
+      });
     }
   }
 

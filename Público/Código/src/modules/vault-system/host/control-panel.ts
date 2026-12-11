@@ -355,7 +355,15 @@ class VaultControlPanelModal extends Modal {
       );
   }
 
+  private ruleGroupTitle(parent: HTMLElement, icon: string, label: string): void {
+    const group = parent.createDiv({ cls: "ve-vault-rules-group" });
+    const iconEl = group.createSpan({ cls: "ve-vault-rule-icon" });
+    setIcon(iconEl, icon);
+    group.createSpan({ text: label });
+  }
+
   private renderUserRules(contentEl: HTMLElement, snapshot: ProjectVaultSnapshot): void {
+    this.ruleGroupTitle(contentEl, "list-checks", t("vs.panel.userRulesGroup"));
     renderPanelUserRules(contentEl, {
       snapshot,
       target: this.target,
@@ -367,6 +375,8 @@ class VaultControlPanelModal extends Modal {
         this.render();
       },
     });
+    this.ruleGroupTitle(contentEl, "lock", t("vs.panel.systemRules"));
+    renderPanelFixedRules(contentEl, snapshot, this.target);
   }
 
   private renderRules(contentEl: HTMLElement, snapshot: ProjectVaultSnapshot): void {
@@ -552,14 +562,6 @@ class VaultControlPanelModal extends Modal {
       t("vs.panel.inheritance"),
     );
     this.renderRules(inheritance.body, snapshot);
-
-    const fixedRules = this.section(
-      "fixedRules",
-      contentEl,
-      t("vs.panel.fixedRules"),
-      "lock",
-    );
-    renderPanelFixedRules(fixedRules.body, snapshot, this.target);
 
     const children = dashboardChildren(snapshot, this.target);
     if (children.length > 0) {

@@ -8,7 +8,6 @@ export type PanelSectionId =
   | "details"
   | "userRules"
   | "inheritance"
-  | "fixedRules"
   | "content"
   | "advanced";
 
@@ -22,7 +21,6 @@ export function defaultPanelSectionState(): PanelSectionState {
     details: true,
     userRules: true,
     inheritance: true,
-    fixedRules: true,
     content: true,
     advanced: false,
   };
