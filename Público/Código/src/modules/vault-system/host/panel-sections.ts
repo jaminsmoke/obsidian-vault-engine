@@ -1,4 +1,6 @@
 import { setIcon } from "obsidian";
+import { t } from "../../../core/i18n";
+import type { VaultTreeRole } from "../model/tree";
 import type { VaultType } from "../model/types";
 
 /** Identificador estable de las secciones del visor (P200; sidebar en P213,sin Contenido ni fijas separadas). */
@@ -9,6 +11,22 @@ export type PanelSectionId =
   | "userRules"
   | "inheritance"
   | "advanced";
+
+/** Nombre del ámbito («Proyecto», «Zona», «SubVault») para títulos y herencia. */
+export function panelScopeLabel(role: VaultTreeRole): string {
+  switch (role) {
+    case "project":
+      return t("vs.panel.scope.project");
+    case "zone":
+      return t("vs.panel.scope.zone");
+    case "subvault":
+      return t("vs.panel.scope.subvault");
+    default: {
+      const _exhaustive: never = role;
+      return _exhaustive;
+    }
+  }
+}
 
 /** Icono Lucide del nodo abierto. */
 export function panelTargetIcon(

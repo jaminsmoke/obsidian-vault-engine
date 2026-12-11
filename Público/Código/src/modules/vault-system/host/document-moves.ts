@@ -3,6 +3,7 @@ import { t } from "../../../core/i18n";
 import { ensureFolderTree } from "../../../core/runtime/vault-path";
 import type VaultEnginePlugin from "../../../main";
 import { applyDocumentMoves, DOCUMENT_EXTENSIONS, normalizeLinkTargets, planDocumentMoves, undoDocumentMovesDetailed, validateDocumentMoves, type DocumentMove, type MoveHost } from "../scaffold/document-moves";
+import { errorText } from "./notices";
 
 class ReplaceJournalModal extends Modal {
   private confirmed = false;
@@ -210,7 +211,7 @@ class DocumentMovesModal extends Modal {
       await applyDocumentMoves(selected, journal, this.moveHost());
       this.moves = [];
       this.message = t("vs.move.done", { count: selected.length });
-    } catch (error) { this.message = `${t("common.error")}: ${error instanceof Error ? error.message : String(error)}. ${t("vs.move.recovery")}`; }
+    } catch (error) { this.message = `${errorText(error)}. ${t("vs.move.recovery")}`; }
     finally { movingDocuments = false; this.busy = false; this.render(); }
   }
 
@@ -231,7 +232,7 @@ class DocumentMovesModal extends Modal {
         }
         this.message = parts.join(" ");
       }
-    } catch (error) { this.message = `${t("common.error")}: ${error instanceof Error ? error.message : String(error)}. ${t("vs.move.recovery")}`; }
+    } catch (error) { this.message = `${errorText(error)}. ${t("vs.move.recovery")}`; }
     finally { movingDocuments = false; this.busy = false; this.render(); }
   }
 }

@@ -1,4 +1,4 @@
-import { Modal, Notice, TFile, setIcon } from "obsidian";
+import { Modal, Notice, TFile } from "obsidian";
 import { t } from "../../../core/i18n";
 import { ConfirmMessageModal } from "../../../ui/modals";
 import { syncProjectVaultIcons } from "../../../integrations/obsidian/iconic";
@@ -16,7 +16,7 @@ import {
   serializeProjectVaultProtocol,
   serializeSubVaultProtocol,
 } from "../protocol/format";
-import { findSubvault, type VaultTreeRole } from "../model/tree";
+import { findSubvault } from "../model/tree";
 import {
   dashboardLabel,
   zoneSubvaultCounts,
@@ -24,6 +24,8 @@ import {
 } from "../model/dashboard";
 import { cascadeRowsAfterDraft, effectiveAfterDraft } from "../model/cascade";
 import { persistControlDraft } from "./panel-persist";
+import { PANEL_CLASS } from "./panel-classes";
+import { ruleIcon } from "./panel-inputs";
 import { effectiveUserRules, ownScopeUserRules } from "../model/user-rules";
 import { clearUserRuleEvaluationCache } from "../evaluation/cached";
 import {
@@ -44,7 +46,7 @@ import { issuesForTarget } from "../model/issues";
 import { renderPanelHealth, type HealthItemId } from "./panel-health";
 import { renderPanelIssues } from "./panel-issues";
 import { renderRuleRows, type RuleRowsRefresh } from "./panel-rules";
-import { renderPanelTitle, type PanelSectionId } from "./panel-sections";
+import { panelScopeLabel, renderPanelTitle, type PanelSectionId } from "./panel-sections";
 import {
   panelSectionsForNode,
   renderPanelSectionMenu,
@@ -60,6 +62,7 @@ import {
   runPanelLintRule,
   userRuleScopePath,
 } from "./panel-user-rules";
+import { noticeError } from "./notices";
 
 export type ControlPanelTarget = DashboardTarget;
 
@@ -206,25 +209,6 @@ class VaultControlPanelModal extends Modal {
     this.render();
   }
 
-  private scopeLabel(): string {
-    switch (this.target.kind) {
-      case "project":
-        return t("vs.panel.scope.project");
-      case "zone":
-        return t("vs.panel.scope.zone");
-      case "subvault":
-        return t("vs.panel.scope.subvault");
-      default: {
-        const _exhaustive: never = this.target;
-        return _exhaustive;
-      }
-    }
-  }
-
-  private nodeRole(): VaultTreeRole {
-    return this.target.kind;
-  }
-
   private nodeZone(snapshot: ProjectVaultSnapshot): VaultZone | undefined {
     if (this.target.kind === "project") return undefined;
     if (this.target.kind === "zone") return this.target.zone;
@@ -283,8 +267,7 @@ class VaultControlPanelModal extends Modal {
 
   private ruleGroupTitle(parent: HTMLElement, icon: string, label: string): void {
     const group = parent.createDiv({ cls: "ve-vault-rules-group" });
-    const iconEl = group.createSpan({ cls: "ve-vault-rule-icon" });
-    setIcon(iconEl, icon);
+    ruleIcon(group, icon);
     group.createSpan({ text: label });
   }
 
@@ -294,7 +277,7 @@ class VaultControlPanelModal extends Modal {
       snapshot,
       target: this.target,
       ownRules: this.draftCustomRules,
-      scopeLabel: (role) => this.scopeLabelFor(role),
+      scopeLabel: panelScopeLabel,
       onChange: (rules) => {
         this.draftCustomRules = rules;
         this.syncDirty();
@@ -332,18 +315,18 @@ class VaultControlPanelModal extends Modal {
   private renderRules(contentEl: HTMLElement, snapshot: ProjectVaultSnapshot): void {
     contentEl.createEl("p", {
       text: t("vs.panel.intro"),
-      cls: "ve-modal-hint",
+      cls: PANEL_CLASS.hint,
     });
 
     this.rulesRefresh = renderRuleRows(contentEl, {
       targetKind: this.target.kind,
-      nodeRole: this.nodeRole(),
+      nodeRole: this.target.kind,
       accessApplicable: this.canEditPublicAccess(),
       draftAccess: this.draftPublicAccess,
       rows: this.cascadeRowsWithDraft(snapshot),
       allowRisk: this.allowRisk(),
       displayAccess: (value) => this.displayAccess(value),
-      scopeLabel: (role) => this.scopeLabelFor(role),
+      scopeLabel: panelScopeLabel,
       onAccessChange: (value) => {
         this.draftPublicAccess = value;
         this.refreshRuleRows();
@@ -441,7 +424,7 @@ class VaultControlPanelModal extends Modal {
     renderPanelTitle(
       this.titleEl,
       dashboardLabel(snapshot, this.target),
-      this.scopeLabel(),
+      panelScopeLabel(this.target.kind),
       this.target.kind,
       sub?.protocol.type,
     );
@@ -502,7 +485,7 @@ class VaultControlPanelModal extends Modal {
     switch (this.activeSection) {
       case "issues": {
         if (issues.length === 0) {
-          viewport.createEl("p", { text: t("vs.panel.noIssues"), cls: "ve-modal-hint" });
+          viewport.createEl("p", { text: t("vs.panel.noIssues"), cls: PANEL_CLASS.hint });
           break;
         }
         renderPanelIssues(viewport, this.plugin, this.target, snapshot, {
@@ -574,21 +557,6 @@ class VaultControlPanelModal extends Modal {
     return this.target.kind === "project"
       ? t("vs.panel.valueUnset")
       : t("vs.panel.valueInherit");
-  }
-
-  private scopeLabelFor(role: "project" | "zone" | "subvault"): string {
-    switch (role) {
-      case "project":
-        return t("vs.panel.scope.project");
-      case "zone":
-        return t("vs.panel.scope.zone");
-      case "subvault":
-        return t("vs.panel.scope.subvault");
-      default: {
-        const _exhaustive: never = role;
-        return _exhaustive;
-      }
-    }
   }
 
   private titleDirty(): boolean {
@@ -663,8 +631,7 @@ class VaultControlPanelModal extends Modal {
       await navigator.clipboard.writeText(text);
       new Notice(t("vs.panel.copied"));
     } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
-      new Notice(`${t("common.error")}: ${message}`);
+      noticeError(error);
     }
   }
 
@@ -688,8 +655,7 @@ class VaultControlPanelModal extends Modal {
       this.render();
       new Notice(t("vs.panel.rediscovered"));
     } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
-      new Notice(`${t("common.error")}: ${message}`);
+      noticeError(error);
     } finally {
       this.rediscovering = false;
     }
@@ -733,8 +699,7 @@ class VaultControlPanelModal extends Modal {
       new Notice(t("vs.panel.saved"));
       this.render();
     } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
-      new Notice(`${t("common.error")}: ${message}`);
+      noticeError(error);
     } finally {
       this.saving = false;
     }

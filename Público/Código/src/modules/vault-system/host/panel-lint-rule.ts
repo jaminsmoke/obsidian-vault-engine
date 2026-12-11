@@ -1,5 +1,6 @@
 import { Modal, Notice, type App } from "obsidian";
 import { t } from "../../../core/i18n";
+import { detailRow } from "./panel-inputs";
 import {
   isTrustedNotePath,
   type SafeModeSettings,
@@ -41,21 +42,14 @@ class LintConfirmModal extends Modal {
     const { contentEl } = this;
     this.titleEl.setText(t("vs.panel.ruleLintConfirmTitle"));
 
-    const row = (label: string, value: string, mono = false): void => {
-      const line = contentEl.createDiv({ cls: "ve-vault-detail-row" });
-      line.createSpan({ cls: "ve-vault-detail-label", text: label });
-      line.createSpan({
-        cls: mono ? "ve-vault-detail-value ve-vault-mono" : "ve-vault-detail-value",
-        text: value,
-      });
-    };
-    row(
+    detailRow(
+      contentEl,
       t("vs.panel.ruleLintConfirmFolder"),
       this.resolved.scopePath || "/",
       true,
     );
-    row(t("vs.panel.ruleLintConfirmCommand"), this.resolved.command, true);
-    row(t("vs.panel.ruleLintConfirmScript"), this.resolved.scriptText, true);
+    detailRow(contentEl, t("vs.panel.ruleLintConfirmCommand"), this.resolved.command, true);
+    detailRow(contentEl, t("vs.panel.ruleLintConfirmScript"), this.resolved.scriptText, true);
 
     if (this.resolved.scopePath) {
       const label = contentEl.createEl("label", { cls: "ve-vault-lint-remember" });

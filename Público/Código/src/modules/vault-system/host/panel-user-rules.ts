@@ -19,7 +19,9 @@ import {
   userRuleParamsSummary,
 } from "../protocol/user-rules";
 import { panelChip } from "./panel-chips";
-import { actionButton, numberInput, renderRuleCreateForm } from "./panel-rule-form";
+import { PANEL_CLASS } from "./panel-classes";
+import { actionButton, numberInput, ruleIcon, textInput } from "./panel-inputs";
+import { renderRuleCreateForm } from "./panel-rule-form";
 import { evaluateUserRuleCached } from "../evaluation/cached";
 import type { RuleEvalAdapter } from "../evaluation/types";
 import { runPanelLintRule, userRuleScopePath } from "./panel-lint-rule";
@@ -47,11 +49,11 @@ export function renderPanelUserRules(
   options: PanelUserRulesOptions,
 ): void {
   const { snapshot, target, ownRules } = options;
-  parent.createEl("p", { cls: "ve-modal-hint", text: t("vs.panel.userRulesIntro") });
+  parent.createEl("p", { cls: PANEL_CLASS.hint, text: t("vs.panel.userRulesIntro") });
 
   const effective = effectiveUserRules(snapshot, target, ownRules);
   if (effective.length === 0) {
-    parent.createEl("p", { cls: "ve-modal-hint", text: t("vs.panel.ruleEmpty") });
+    parent.createEl("p", { cls: PANEL_CLASS.hint, text: t("vs.panel.ruleEmpty") });
   }
 
   for (const rule of effective) {
@@ -59,8 +61,7 @@ export function renderPanelUserRules(
     row.dataset.ruleId = rule.id;
 
     const head = row.createDiv({ cls: "ve-vault-rule-head" });
-    const icon = head.createSpan({ cls: "ve-vault-rule-icon" });
-    setIcon(icon, "ruler");
+    ruleIcon(head, "ruler");
     head.createSpan({
       cls: "ve-vault-rule-name",
       text: rule.name ?? userRuleKindLabel(rule.kind),
@@ -136,28 +137,22 @@ export function renderPanelUserRules(
         );
       }
       if (rule.kind === "lintClean") {
-        const scriptWrap = config.createSpan({ cls: "ve-vault-rule-number" });
-        scriptWrap.createSpan({
-          cls: "ve-vault-rule-number-label",
-          text: t("vs.panel.ruleLintScriptLabel"),
-        });
-        const scriptInput = scriptWrap.createEl("input", {
-          cls: "ve-vault-rule-input ve-vault-rule-input-inline",
-          type: "text",
-        });
-        scriptInput.value = own.params?.script ?? rule.params.script ?? "lint";
-        scriptInput.setAttribute("aria-label", t("vs.panel.ruleLintScriptLabel"));
-        scriptInput.addEventListener("change", () => {
-          const script = scriptInput.value.trim();
-          if (!/^[a-zA-Z0-9][a-zA-Z0-9:_-]*$/.test(script)) return;
-          options.onChange(
-            ownRules.map((candidate) =>
-              candidate.id === rule.id
-                ? { ...candidate, params: { ...candidate.params, script } }
-                : candidate,
-            ),
-          );
-        });
+        textInput(
+          config,
+          t("vs.panel.ruleLintScriptLabel"),
+          own.params?.script ?? rule.params.script ?? "lint",
+          (value) => {
+            const script = value.trim();
+            if (!/^[a-zA-Z0-9][a-zA-Z0-9:_-]*$/.test(script)) return;
+            options.onChange(
+              ownRules.map((candidate) =>
+                candidate.id === rule.id
+                  ? { ...candidate, params: { ...candidate.params, script } }
+                  : candidate,
+              ),
+            );
+          },
+        );
         numberInput(
           config,
           t("vs.panel.ruleMaxWarningsLabel"),

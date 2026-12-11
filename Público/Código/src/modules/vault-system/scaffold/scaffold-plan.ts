@@ -13,6 +13,7 @@ import {
   serializeProjectVaultProtocol,
   serializeSubVaultProtocol,
 } from "../protocol/format";
+import { errorMessage } from "../../../core/runtime/errors";
 type ScaffoldFile = {
   path: string;
   content: string;
@@ -44,7 +45,7 @@ export async function applyScaffoldPlan(plan: ScaffoldPlan, host: ScaffoldHost):
     try {
       await host.ensureFolder(folder);
     } catch (error) {
-      report.failed.push({ path: folder, message: error instanceof Error ? error.message : String(error) });
+      report.failed.push({ path: folder, message: errorMessage(error) });
     }
   }
   for (const file of plan.files) {
@@ -57,7 +58,7 @@ export async function applyScaffoldPlan(plan: ScaffoldPlan, host: ScaffoldHost):
       await host.create(file);
       report.created.push(file.path);
     } catch (error) {
-      report.failed.push({ path: file.path, message: error instanceof Error ? error.message : String(error) });
+      report.failed.push({ path: file.path, message: errorMessage(error) });
     }
   }
   for (const file of plan.files) {
@@ -65,7 +66,7 @@ export async function applyScaffoldPlan(plan: ScaffoldPlan, host: ScaffoldHost):
       if (!(await host.isFile(file.path))) report.missing.push(file.path);
     } catch (error) {
       report.missing.push(file.path);
-      report.failed.push({ path: file.path, message: error instanceof Error ? error.message : String(error) });
+      report.failed.push({ path: file.path, message: errorMessage(error) });
     }
   }
   return report;

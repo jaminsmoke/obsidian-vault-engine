@@ -4,6 +4,7 @@ import type { CascadeField, CascadeRow } from "../model/cascade";
 import type { PublicAccess } from "../model/types";
 import type { VaultTreeRole } from "../model/tree";
 import { panelChip } from "./panel-chips";
+import { ruleIcon } from "./panel-inputs";
 
 type AccessDraft = PublicAccess | undefined;
 
@@ -224,8 +225,7 @@ export function renderRuleRows(
     rowEl.dataset.applicable = String(applicable);
 
     const head = rowEl.createDiv({ cls: "ve-vault-rule-head" });
-    const headIcon = head.createSpan({ cls: "ve-vault-rule-icon" });
-    setIcon(headIcon, icon);
+    ruleIcon(head, icon);
     head.createSpan({ cls: "ve-vault-rule-name", text: label });
     const effective = head.createSpan({ cls: "ve-vault-rule-effective" });
 

@@ -1,5 +1,6 @@
-import { Notice, Setting, setIcon } from "obsidian";
+import { Setting, setIcon } from "obsidian";
 import { t } from "../../../core/i18n";
+import { PANEL_CLASS } from "./panel-classes";
 import {
   projectVaultIconStatus,
   syncProjectVaultIcons,
@@ -23,6 +24,7 @@ import {
 import { evaluateUserRuleCached } from "../evaluation/cached";
 import { ruleEvalAdapterForApp } from "./obsidian";
 import { panelChip } from "./panel-chips";
+import { errorText, noticeError } from "./notices";
 
 export type HealthItemId = "gitignore" | "hygiene" | "structure" | "icons";
 
@@ -200,8 +202,7 @@ async function runHealth(action: () => Promise<void>): Promise<void> {
   try {
     await action();
   } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    new Notice(`${t("common.error")}: ${message}`);
+    noticeError(error);
   }
 }
 
@@ -216,7 +217,7 @@ export function renderPanelHealth(
   const box = contentEl.createDiv({ cls: "ve-vault-health" });
   box.createEl("p", {
     text: t("vs.panel.healthChecking"),
-    cls: "ve-modal-hint",
+    cls: PANEL_CLASS.hint,
   });
 
   void (async () => {
@@ -283,9 +284,8 @@ export function renderPanelHealth(
           );
       }
     } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
       box.empty();
-      box.createEl("p", { text: `${t("common.error")}: ${message}` });
+      box.createEl("p", { text: errorText(error) });
     }
   })();
 }

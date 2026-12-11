@@ -18,6 +18,8 @@ import { detectGitPresenceAsync } from "../git/presence";
 import { discoverProjectVaultFromAppAsync } from "./obsidian";
 import { refreshProjectVaultExplorer } from "./explorer-refresh";
 import { openDocumentMoves } from "./document-moves";
+import { noticeError } from "./notices";
+import { errorMessage } from "../../../core/runtime/errors";
 
 /** Lista nombres de primer nivel del vault (archivos y carpetas). */
 async function listRootEntryNames(plugin: VaultEnginePlugin): Promise<string[]> {
@@ -83,11 +85,11 @@ export async function offerPrivateIgnore(plugin: VaultEnginePlugin): Promise<voi
       void privateIgnore(plugin.app, project.protocol.zones.private, true).then((result) => {
         new Notice(t(result === "unchanged" ? "vs.ignore.unchanged" : "vs.ignore.changed"), 15000);
       }).catch((error: unknown) => {
-        new Notice(`${t("common.error")}: ${error instanceof Error ? error.message : String(error)}`, 10000);
+        noticeError(error, 10000);
       });
     }, { once: true });
   } catch (error) {
-    new Notice(`${t("vs.ignore.checkFailed")}: ${error instanceof Error ? error.message : String(error)}`, 15000);
+    new Notice(`${t("vs.ignore.checkFailed")}: ${errorMessage(error)}`, 15000);
   }
 }
 
@@ -214,7 +216,7 @@ class InitProjectVaultModal extends Modal {
       try {
         ignoreResult = await privateIgnore(this.app, ZONE_FOLDER.private, true);
       } catch (error) {
-        report.failed.push({ path: ".gitignore", message: error instanceof Error ? error.message : String(error) });
+        report.failed.push({ path: ".gitignore", message: errorMessage(error) });
       }
       try {
         if (hygieneAllowedNow) {
@@ -225,7 +227,7 @@ class InitProjectVaultModal extends Modal {
         if (this.plugin.projectVault) syncProjectVaultIcons(this.app, this.plugin.settings);
         else report.failed.push({ path: PROJECT_VAULT_PROTOCOL_NAME, message: t("vs.init.discoveryFailed") });
       } catch (error) {
-        report.failed.push({ path: PROJECT_VAULT_PROTOCOL_NAME, message: error instanceof Error ? error.message : String(error) });
+        report.failed.push({ path: PROJECT_VAULT_PROTOCOL_NAME, message: errorMessage(error) });
       }
       const summary = t("vs.init.summary", { created: report.created.length, existing: report.existing.length });
       let outside: string;
@@ -276,8 +278,7 @@ class InitProjectVaultModal extends Modal {
       this.render();
       new Notice(t(messageKey), messageKey === "vs.init.already" ? 8000 : undefined);
     } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
-      new Notice(`${t("common.error")}: ${message}`);
+      noticeError(error);
     } finally {
       this.busy = false;
     }

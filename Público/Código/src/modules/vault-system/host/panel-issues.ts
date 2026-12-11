@@ -1,4 +1,4 @@
-import { Notice, setIcon } from "obsidian";
+import { setIcon } from "obsidian";
 import { t } from "../../../core/i18n";
 import { ConfirmMessageModal } from "../../../ui/modals";
 import type VaultEnginePlugin from "../../../main";
@@ -14,6 +14,7 @@ import { serializeSubVaultProtocol } from "../protocol/format";
 import { issuesForTarget } from "../model/issues";
 import type { ContainmentIssue, ProjectVaultSnapshot, VaultZone } from "../model/types";
 import type { DashboardTarget } from "../model/dashboard";
+import { noticeError } from "./notices";
 
 /** Título humano por código; el `snake_case` queda en texto pequeño (P201). */
 function issueTitle(code: ContainmentIssue["code"]): string {
@@ -81,8 +82,7 @@ async function applyZoneFix(
     );
     await refresh();
   } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    new Notice(`${t("common.error")}: ${message}`);
+    noticeError(error);
   }
 }
 

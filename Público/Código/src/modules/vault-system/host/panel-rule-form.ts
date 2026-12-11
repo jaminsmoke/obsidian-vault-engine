@@ -10,47 +10,8 @@ import {
   USER_RULE_KINDS,
   userRuleKindLabel,
 } from "../protocol/user-rules";
-
-export function numberInput(
-  parent: HTMLElement,
-  label: string,
-  value: number | undefined,
-  max: number | undefined,
-  onCommit: (value: number) => void,
-): HTMLInputElement {
-  const wrap = parent.createSpan({ cls: "ve-vault-rule-number" });
-  wrap.createSpan({ cls: "ve-vault-rule-number-label", text: label });
-  const input = wrap.createEl("input", {
-    cls: "ve-vault-rule-input ve-vault-rule-input-inline",
-    type: "number",
-  });
-  input.value = value === undefined ? "" : String(value);
-  if (max !== undefined) input.max = String(max);
-  input.setAttribute("aria-label", label);
-  input.addEventListener("change", () => {
-    const parsed = Number.parseInt(input.value, 10);
-    if (Number.isFinite(parsed)) onCommit(parsed);
-  });
-  return input;
-}
-
-export function actionButton(
-  parent: HTMLElement,
-  icon: string,
-  label: string,
-  onClick: () => void,
-): HTMLButtonElement {
-  const button = parent.createEl("button", {
-    cls: "ve-vault-rule-action-btn",
-    type: "button",
-  });
-  const iconEl = button.createSpan({ cls: "ve-vault-rule-action-icon" });
-  setIcon(iconEl, icon);
-  button.createSpan({ text: label });
-  button.addEventListener("click", onClick);
-  return button;
-}
-
+import { PANEL_CLASS } from "./panel-classes";
+import { actionButton, numberInput, ruleIcon, textInput } from "./panel-inputs";
 
 export type RuleCreateFormOptions = {
   ownRules: ScopeUserRule[];
@@ -67,8 +28,7 @@ export function renderRuleCreateForm(parent: HTMLElement, options: RuleCreateFor
     cls: "ve-vault-rule-create-title ve-vault-rule-create-toggle",
     type: "button",
   });
-  const formIcon = formTitle.createSpan({ cls: "ve-vault-rule-icon" });
-  setIcon(formIcon, "plus");
+  ruleIcon(formTitle, "plus");
   formTitle.createSpan({ text: t("vs.panel.ruleAdd") });
   const chevron = formTitle.createSpan({ cls: "ve-vault-rule-create-chevron" });
   setIcon(chevron, "chevron-down");
@@ -91,7 +51,7 @@ export function renderRuleCreateForm(parent: HTMLElement, options: RuleCreateFor
   kindSelect.setAttribute("aria-label", t("vs.panel.ruleKindLabel"));
   kindSelect.setAttribute("aria-describedby", "ve-vault-rule-kind-desc");
   const nameInput = fields.createEl("input", {
-    cls: "ve-vault-rule-input",
+    cls: PANEL_CLASS.input,
     type: "text",
     placeholder: t("vs.panel.ruleNamePlaceholder"),
   });
@@ -109,17 +69,11 @@ export function renderRuleCreateForm(parent: HTMLElement, options: RuleCreateFor
   );
 
   const lintFields = fields.createDiv({ cls: "ve-vault-rule-lint-fields" });
-  const scriptWrap = lintFields.createSpan({ cls: "ve-vault-rule-number" });
-  scriptWrap.createSpan({
-    cls: "ve-vault-rule-number-label",
-    text: t("vs.panel.ruleLintScriptLabel"),
-  });
-  const scriptInput = scriptWrap.createEl("input", {
-    cls: "ve-vault-rule-input ve-vault-rule-input-inline",
-    type: "text",
-  });
-  scriptInput.value = USER_RULE_CATALOG.lintClean.defaultParams.script ?? "lint";
-  scriptInput.setAttribute("aria-label", t("vs.panel.ruleLintScriptLabel"));
+  const scriptInput = textInput(
+    lintFields,
+    t("vs.panel.ruleLintScriptLabel"),
+    USER_RULE_CATALOG.lintClean.defaultParams.script ?? "lint",
+  );
   let newMaxWarnings = 0;
   numberInput(
     lintFields,
