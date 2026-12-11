@@ -19,6 +19,9 @@ export function storeBadge(
     if (state === "unknown") {
       return { cls: "ve-badge is-yellow", text: t("settings.secretStorageUnknown") };
     }
+    if (state === "unverifiable") {
+      return { cls: "ve-badge is-gray", text: t("settings.secretStorageUnverifiable") };
+    }
     return { cls: "ve-badge is-green", text: t("settings.secretStorage") };
   }
   switch (strength) {
@@ -47,6 +50,11 @@ export function storeHintText(secrets: boolean, strength: EncryptionStrength): s
     }
     if (state === "unknown") {
       return t("settings.storeSecretsUnknown", {
+        backend: encryptionBackendLabel(strength),
+      });
+    }
+    if (state === "unverifiable") {
+      return t("settings.storeSecretsUnverifiable", {
         backend: encryptionBackendLabel(strength),
       });
     }

@@ -50,9 +50,32 @@ describe("secretStorageEncryptionState (P220)", () => {
     expect(secretStorageEncryptionState(true, "fuerte")).toBe("encrypted");
     expect(secretStorageEncryptionState(true, "débil")).toBe("unencrypted");
     expect(secretStorageEncryptionState(true, "desconocido")).toBe("unknown");
-    expect(secretStorageEncryptionState(true, "ninguno")).toBe("unknown");
+    expect(secretStorageEncryptionState(true, "ninguno")).toBe("unverifiable");
     expect(secretStorageEncryptionState(false, "fuerte")).toBe("encrypted");
     expect(secretStorageEncryptionState(false, "débil")).toBe("unencrypted");
     expect(secretStorageEncryptionState(false, "ninguno")).toBe("unavailable");
+  });
+
+  test("null, false y true de safeStorage no confunden Windows con Linux (P223)", () => {
+    expect(secretStorageEncryptionState(true, "ninguno", null, "win32")).toBe("encrypted");
+    expect(secretStorageEncryptionState(true, "ninguno", null, "darwin")).toBe("encrypted");
+    expect(secretStorageEncryptionState(true, "ninguno", null, "linux")).toBe("unverifiable");
+    expect(secretStorageEncryptionState(true, "débil", false, "linux")).toBe("unencrypted");
+    expect(secretStorageEncryptionState(true, "fuerte", false, "win32")).toBe("unencrypted");
+    expect(secretStorageEncryptionState(true, "fuerte", true, "darwin")).toBe("encrypted");
+    expect(secretStorageEncryptionState(false, "ninguno", null, "linux")).toBe("unavailable");
+  });
+});
+
+describe("encryptionBackend sin módulo (P223)", () => {
+  test("Windows y macOS se tratan como cifrado del sistema si el módulo no está", () => {
+    expect(encryptionBackend("win32", null, "unavailable")).toBe("fuerte");
+    expect(encryptionBackend("darwin", null, "unavailable")).toBe("fuerte");
+    expect(encryptionBackend("linux", null, "unavailable")).toBe("ninguno");
+  });
+
+  test("isEncryptionAvailable falso es sin cifrar, también en Windows", () => {
+    expect(encryptionBackend("win32", fakeStorage(), "disabled")).toBe("débil");
+    expect(encryptionBackend("linux", fakeStorage("basic_text"), "disabled")).toBe("débil");
   });
 });
