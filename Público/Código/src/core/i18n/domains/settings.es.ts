@@ -23,6 +23,8 @@ export const settingsEs = {
   "settings.keyScopeUndeterminedBadge": "Alcance sin determinar",
   "settings.keyScopeUndetermined": "No se pudo determinar el alcance ({reason}). No se ha cambiado el alcance guardado. Reintenta; no hace falta una clave nueva.",
   "settings.retryScope": "Reintentar",
+  "settings.secretChange": "Cambiar",
+  "settings.secretAdd": "Añadir",
   "settings.keepPreviousWithKey": "{message} Se conserva la clave anterior (…{last4}) —alcance: {scope}—.",
   "settings.testOkScope": "{count} herramientas · alcance: {scope}",
   "settings.keyUnlinked": "Project API key desvinculada.",
