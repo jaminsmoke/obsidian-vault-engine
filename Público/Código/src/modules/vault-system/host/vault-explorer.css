@@ -592,21 +592,9 @@
   height: 16px;
 }
 
-.ve-vault-cascade-effective {
-  white-space: nowrap;
-}
-
-.ve-vault-cascade-source {
-  color: var(--text-muted);
-  font-size: var(--font-ui-smaller);
-}
-
-.ve-vault-rules-control {
-  margin: 0 0 0.5rem;
-}
-
 .ve-vault-segmented {
-  display: inline-flex;
+  display: flex;
+  width: 100%;
   gap: 0.15rem;
   padding: 0.15rem;
   border: 1px solid var(--background-modifier-border);
@@ -615,8 +603,10 @@
 }
 
 .ve-vault-segment {
+  flex: 1;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.3rem;
   height: auto;
   padding: 0.25rem 0.55rem;
@@ -689,74 +679,177 @@
   height: 15px;
 }
 
-.ve-vault-live-heading {
-  margin: 0.6rem 0 0;
-  color: var(--text-muted);
-  font-size: var(--font-ui-smaller);
-  font-weight: var(--font-medium);
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-}
-
-.ve-vault-live-cascade {
-  display: flex;
-  flex-direction: column;
-  margin: 0.15rem 0 0.5rem;
-}
-
-.ve-vault-live-row {
-  display: grid;
-  grid-template-columns: minmax(4.5rem, max-content) 1fr;
-  gap: 0.2rem 0.75rem;
-  padding: 0.4rem 0;
-  border-top: 1px solid var(--background-modifier-border);
-}
-
-.ve-vault-live-field {
-  font-size: var(--font-ui-small);
-  font-weight: var(--font-medium);
-}
-
-.ve-vault-live-trail {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.25rem;
-  color: var(--text-muted);
-  font-size: var(--font-ui-smaller);
-}
-
-.ve-vault-live-level {
-  padding: 0 0.3rem;
+/* Filas de reglas (P204): nombre, línea de herencia, control y efectivo. */
+.ve-vault-rule-row {
+  padding: 0.7rem 0.6rem;
+  border-bottom: 1px solid var(--background-modifier-border);
   border-radius: var(--radius-s);
 }
 
-.ve-vault-live-level[data-current="true"] {
-  background: rgba(var(--color-accent-rgb), 0.15);
-  color: var(--text-normal);
-  font-weight: var(--font-medium);
+.ve-vault-rule-row:last-child {
+  border-bottom: none;
 }
 
-.ve-vault-live-sep {
-  color: var(--text-faint);
+.ve-vault-rule-row:hover {
+  background: var(--background-modifier-hover);
 }
 
-.ve-vault-live-result {
-  grid-column: 2;
+.ve-vault-rule-head {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.ve-vault-rule-icon {
+  display: inline-flex;
+  color: var(--text-muted);
+}
+
+.ve-vault-rule-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.ve-vault-rule-name {
+  color: var(--text-normal);
+  font-size: var(--font-ui-medium);
+  font-weight: var(--font-semibold);
+}
+
+.ve-vault-rule-row[data-applicable="false"] .ve-vault-rule-name {
+  color: var(--text-muted);
+}
+
+.ve-vault-rule-effective {
+  margin-inline-start: auto;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 0.4rem;
+}
+
+.ve-vault-rule-effective-text {
+  color: var(--text-normal);
+  font-weight: var(--font-semibold);
+}
+
+.ve-vault-rule-source {
+  color: var(--text-muted);
   font-size: var(--font-ui-smaller);
 }
 
-.ve-vault-live-value {
-  color: var(--text-normal);
-  font-weight: var(--font-medium);
+.ve-vault-rule-desc {
+  margin: 0.25rem 0 0.55rem;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  line-height: 1.45;
 }
 
-.ve-vault-live-source {
+.ve-vault-rule-row[data-applicable="false"] .ve-vault-rule-desc {
+  color: var(--text-faint);
+}
+
+.ve-vault-rule-line {
+  display: flex;
+  align-items: flex-start;
+  margin: 0 0.3rem 0.65rem;
+}
+
+.ve-vault-rule-track {
+  flex: 1;
+  height: 2px;
+  margin-top: 7px;
+  border-radius: 999px;
+  background: var(--background-modifier-border);
+}
+
+.ve-vault-rule-track[data-active="true"] {
+  background: var(--text-accent);
+}
+
+.ve-vault-rule-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  min-width: 4.2rem;
+  max-width: 9rem;
+  text-align: center;
+}
+
+.ve-vault-rule-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--text-faint);
+  background: var(--background-primary);
+  color: var(--text-on-accent, #fff);
+}
+
+.ve-vault-rule-dot svg {
+  width: 11px;
+  height: 11px;
+}
+
+.ve-vault-rule-node[data-defined="true"] .ve-vault-rule-dot {
+  border-color: var(--text-accent);
+  background: rgba(var(--color-accent-rgb), 0.2);
+}
+
+.ve-vault-rule-node[data-winner="true"] .ve-vault-rule-dot {
+  border-color: var(--text-accent);
+  background: var(--text-accent);
+}
+
+.ve-vault-rule-node[data-current="true"] .ve-vault-rule-dot {
+  outline: 2px solid rgba(var(--color-accent-rgb), 0.55);
+  outline-offset: 2px;
+}
+
+.ve-vault-rule-node-label {
   color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  letter-spacing: 0.02em;
+}
+
+.ve-vault-rule-node[data-current="true"] .ve-vault-rule-node-label {
+  color: var(--text-normal);
+  font-weight: var(--font-semibold);
+}
+
+.ve-vault-rule-node-value {
+  max-width: 8.5rem;
+  overflow: hidden;
+  color: var(--text-normal);
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ve-vault-rule-node-value.is-undefined {
+  color: var(--text-faint);
+  font-weight: var(--font-normal);
+}
+
+.ve-vault-rule-input {
+  width: 100%;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  background: var(--background-secondary);
+  color: var(--text-normal);
+  font-family: inherit;
+  font-size: var(--font-ui-small);
+}
+
+.ve-vault-rule-input:focus-visible {
+  outline: 2px solid var(--text-accent);
+  outline-offset: 1px;
 }
 
 .ve-vault-footer {
@@ -786,30 +879,6 @@
 .ve-vault-footer-actions {
   display: flex;
   gap: 0.4rem;
-}
-
-.ve-vault-cascade {
-  width: 100%;
-  margin: 0 0 1rem;
-  border-collapse: collapse;
-  font-size: var(--font-ui-small);
-}
-
-.ve-vault-cascade th,
-.ve-vault-cascade td {
-  padding: 0.3rem 0.4rem;
-  border: 1px solid var(--background-modifier-border);
-  text-align: left;
-  vertical-align: top;
-}
-
-.ve-vault-cascade thead th {
-  color: var(--text-muted);
-  font-weight: var(--font-medium);
-}
-
-.ve-vault-cascade tbody th {
-  font-weight: var(--font-medium);
 }
 
 .ve-vault-json-preview {

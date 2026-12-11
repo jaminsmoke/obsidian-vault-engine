@@ -1,4 +1,4 @@
-import { Modal, Notice, Setting, TFile, setIcon } from "obsidian";
+import { Modal, Notice, TFile, setIcon } from "obsidian";
 import { t } from "../../../core/i18n";
 import { ConfirmMessageModal } from "../../../ui/modals";
 import { syncProjectVaultIcons } from "../../../integrations/obsidian/iconic";
@@ -16,11 +16,7 @@ import {
   serializeProjectVaultProtocol,
   serializeSubVaultProtocol,
 } from "../protocol/format";
-import {
-  findSubvault,
-  subvaultTypeDisplay,
-  type VaultTreeRole,
-} from "../model/tree";
+import { findSubvault, type VaultTreeRole } from "../model/tree";
 import {
   dashboardChildren,
   dashboardLabel,
@@ -44,7 +40,7 @@ import {
   type HealthItemId,
 } from "./panel-health";
 import { renderPanelIssues } from "./panel-issues";
-import { renderAccessSegmented, renderLiveCascade } from "./panel-rules";
+import { renderRuleRows, type RuleRowsRefresh } from "./panel-rules";
 import {
   defaultPanelSectionState,
   panelSection,
@@ -91,8 +87,7 @@ class VaultControlPanelModal extends Modal {
   private rediscovering = false;
   private saveButton: HTMLButtonElement | null = null;
   private changesEl: HTMLElement | null = null;
-  private cascadeHost: HTMLElement | null = null;
-  private allowWarningEl: HTMLElement | null = null;
+  private rulesRefresh: RuleRowsRefresh | null = null;
   private confirmedClose = false;
   /** Secciones colapsables: estado por sesión del modal (P200). */
   private sectionState = defaultPanelSectionState();
@@ -321,84 +316,45 @@ class VaultControlPanelModal extends Modal {
       cls: "ve-modal-hint",
     });
 
-    let hasEditable = false;
-    if (this.canEditTitle()) {
-      hasEditable = true;
-      new Setting(contentEl)
-        .setName(t("vs.panel.titleField"))
-        .setDesc(t("vs.panel.titleFieldDesc"))
-        .addText((text) =>
-          text.setValue(this.draftTitle).onChange((value) => {
-            this.draftTitle = value;
-            this.refreshCascade();
-            this.syncDirty();
-          }),
-        );
-    }
-
-    if (this.canEditPublicAccess()) {
-      hasEditable = true;
-      new Setting(contentEl)
-        .setName(t("vs.panel.publicAccess"))
-        .setDesc(t("vs.panel.publicAccessDesc"));
-      const control = contentEl.createDiv({ cls: "ve-vault-rules-control" });
-      renderAccessSegmented(control, {
-        value: this.draftPublicAccess,
-        inheritLabel:
-          this.target.kind === "project"
-            ? t("vs.panel.valueUnset")
-            : t("vs.panel.valueInherit"),
-        label: t("vs.panel.publicAccess"),
-        onChange: (value) => {
-          this.draftPublicAccess = value;
-          this.refreshAllowWarning();
-          this.refreshCascade();
-          this.syncDirty();
-        },
-      });
-      this.allowWarningEl = control.createDiv({ cls: "ve-vault-allow-warning" });
-      const icon = this.allowWarningEl.createSpan({
-        cls: "ve-vault-allow-warning-icon",
-      });
-      setIcon(icon, "alert-triangle");
-      this.allowWarningEl.createSpan({ text: t("vs.panel.allowWarning") });
-      this.refreshAllowWarning();
-    }
-
-    if (!hasEditable) {
-      contentEl.createEl("p", {
-        text: t("vs.panel.noEditable"),
-        cls: "ve-modal-hint",
-      });
-    }
-
-    contentEl.createEl("p", {
-      text: t("vs.panel.cascadeLive"),
-      cls: "ve-vault-live-heading",
+    this.rulesRefresh = renderRuleRows(contentEl, {
+      targetKind: this.target.kind,
+      nodeRole: this.nodeRole(),
+      titleApplicable: this.canEditTitle(),
+      accessApplicable: this.canEditPublicAccess(),
+      draftTitle: this.draftTitle,
+      draftAccess: this.draftPublicAccess,
+      rows: this.cascadeRowsWithDraft(snapshot),
+      allowRisk: this.allowRisk(),
+      displayAccess: (value) => this.displayAccess(value),
+      scopeLabel: (role) => this.scopeLabelFor(role),
+      onTitleChange: (value) => {
+        this.draftTitle = value;
+        this.refreshRuleRows();
+        this.syncDirty();
+      },
+      onAccessChange: (value) => {
+        this.draftPublicAccess = value;
+        this.refreshRuleRows();
+        this.syncDirty();
+      },
     });
-    this.cascadeHost = contentEl.createDiv({ cls: "ve-vault-live-host" });
-    this.refreshCascade();
+    this.refreshRuleRows();
   }
 
-  private refreshCascade(): void {
-    const snapshot = this.plugin.projectVault;
-    if (!snapshot || !this.cascadeHost) return;
+  private cascadeRowsWithDraft(
+    snapshot: ProjectVaultSnapshot,
+  ): ReturnType<typeof cascadeRowsAfterDraft> {
     const draft: { title?: string; publicAccess?: PublicAccess } = {};
     if (this.canEditTitle()) draft.title = this.draftTitle;
     if (this.canEditPublicAccess()) draft.publicAccess = this.draftPublicAccess;
-    this.cascadeHost.empty();
-    renderLiveCascade(this.cascadeHost, {
-      rows: cascadeRowsAfterDraft(snapshot, this.target, draft),
-      nodeRole: this.nodeRole(),
-      displayAccess: (value) => this.displayAccess(value),
-      scopeLabel: (role) => this.scopeLabelFor(role),
-    });
+    return cascadeRowsAfterDraft(snapshot, this.target, draft);
   }
 
-  /** Aviso inline en ámbar cuando guardar dejaría el efectivo en Permitir. */
-  private refreshAllowWarning(): void {
-    if (!this.allowWarningEl) return;
-    this.allowWarningEl.toggleClass("is-visible", this.allowRisk());
+  /** Refresca línea y efectivo sin reconstruir los controles (foco intacto). */
+  private refreshRuleRows(): void {
+    const snapshot = this.plugin.projectVault;
+    if (!snapshot || !this.rulesRefresh) return;
+    this.rulesRefresh(this.cascadeRowsWithDraft(snapshot), this.allowRisk());
   }
 
   private allowRisk(): boolean {

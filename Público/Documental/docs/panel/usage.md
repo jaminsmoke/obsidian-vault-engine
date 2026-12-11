@@ -119,12 +119,16 @@ Ajustes → Vault Engine Tools se organiza por páginas:
   (abrir, copiar y corregir `zone_mismatch` sin mover carpetas). El contenido
   son filas clicables con icono, tipo y zona.
 
-  **Reglas** usa un control segmentado (Heredar o Sin definir · Denegar ·
-  Permitir) con aviso inline antes de dejar el acceso efectivo en Permitir y
-  confirmación al guardar. La **cascada en vivo** muestra, por campo, los tres
-  niveles con el abierto destacado, el valor efectivo del borrador y su fuente;
-  ese efectivo coincide con lo que se guardará y es el que aplica el motor
-  cuando una Lógica privada intenta llamar a una pública. Un pie fijo refleja
+  **Reglas** se presenta en filas, una por campo (Título y Acceso a público):
+  cada fila muestra la línea de herencia Proyecto → Zona → SubVault con el
+  valor de cada nivel, el nodo que gana marcado y el efectivo del borrador con
+  su fuente, todo en vivo mientras editas. La fila no aplicable (el título en
+  una zona, el acceso fuera de la Lógica privada) se muestra atenuada con su
+  motivo. El acceso se elige con un control segmentado (Heredar o Sin definir ·
+  Denegar · Permitir; en Proyecto y Zona es el valor *por defecto* para sus
+  Lógica privadas) con aviso inline antes de dejar el efectivo en Permitir y
+  confirmación al guardar. Ese efectivo coincide con lo que se guardará y es
+  el que aplica el motor cuando una Lógica privada intenta llamar a una pública. Un pie fijo refleja
   los cambios («● 2 cambios», con la lista al pasar el ratón), deshabilita
   Guardar sin cambios y pide confirmación antes de descartar el borrador al
   navegar o cerrar. También puedes

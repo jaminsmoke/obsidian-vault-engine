@@ -72,73 +72,240 @@ export function renderAccessSegmented(
   });
 }
 
-export type LiveCascadeOptions = {
-  rows: CascadeRow[];
+export type RuleRowsOptions = {
+  targetKind: "project" | "zone" | "subvault";
   nodeRole: VaultTreeRole;
+  titleApplicable: boolean;
+  accessApplicable: boolean;
+  draftTitle: string;
+  draftAccess: AccessDraft;
+  rows: CascadeRow[];
+  allowRisk: boolean;
   displayAccess: (value: PublicAccess | undefined) => string;
   scopeLabel: (role: VaultTreeRole) => string;
+  onTitleChange: (value: string) => void;
+  onAccessChange: (value: AccessDraft) => void;
 };
 
-function fieldLabel(field: CascadeField): string {
-  return field === "title"
-    ? t("vs.panel.titleField")
-    : t("vs.panel.publicAccess");
+export type RuleRowsRefresh = (rows: CascadeRow[], allowRisk: boolean) => void;
+
+const RULE_ROLES: VaultTreeRole[] = ["project", "zone", "subvault"];
+
+function accessLabel(kind: RuleRowsOptions["targetKind"]): string {
+  if (kind === "project") return t("vs.panel.publicAccessDefaultProject");
+  if (kind === "zone") return t("vs.panel.publicAccessDefaultZone");
+  return t("vs.panel.publicAccess");
 }
 
-/** Cascada en vivo: niveles, nivel abierto destacado y efectivo del borrador. */
-export function renderLiveCascade(
-  parent: HTMLElement,
-  options: LiveCascadeOptions,
+function accessDesc(kind: RuleRowsOptions["targetKind"]): string {
+  if (kind === "project") return t("vs.panel.publicAccessDefaultProjectDesc");
+  if (kind === "zone") return t("vs.panel.publicAccessDefaultZoneDesc");
+  return t("vs.panel.publicAccessDesc");
+}
+
+function accessIcon(value: string | undefined): string {
+  if (value === "allow") return "shield-check";
+  if (value === "deny") return "shield-x";
+  return "corner-up-left";
+}
+
+function renderRuleEffective(
+  host: HTMLElement,
+  row: CascadeRow,
+  options: RuleRowsOptions,
 ): void {
-  const wrap = parent.createDiv({ cls: "ve-vault-live-cascade" });
-  const roles: VaultTreeRole[] = ["project", "zone", "subvault"];
-
-  for (const row of options.rows) {
-    const rowEl = wrap.createDiv({ cls: "ve-vault-live-row" });
-    rowEl.dataset.field = row.field;
-    rowEl.createSpan({
-      cls: "ve-vault-live-field",
-      text: fieldLabel(row.field),
-    });
-
-    const trail = rowEl.createDiv({ cls: "ve-vault-live-trail" });
-    roles.forEach((role, index) => {
-      if (index > 0) {
-        trail.createSpan({ cls: "ve-vault-live-sep", text: "──" });
-      }
-      const raw = row.levels[role];
-      const text =
-        raw === undefined
-          ? "—"
-          : row.field === "publicAccess"
-            ? options.displayAccess(raw as PublicAccess)
-            : raw;
-      const level = trail.createSpan({ cls: "ve-vault-live-level", text });
-      level.dataset.role = role;
-      if (role === options.nodeRole) level.dataset.current = "true";
-    });
-
-    const result = rowEl.createDiv({ cls: "ve-vault-live-result" });
+  host.empty();
+  if (row.field === "publicAccess") {
     if (row.effective === undefined) {
-      result.createSpan({ cls: "ve-vault-live-value", text: "—" });
-    } else if (row.field === "publicAccess") {
-      panelChip(result, options.displayAccess(row.effective as PublicAccess), {
+      panelChip(host, t("vs.panel.valueUnset"), {
         kind: "access",
-        value: row.effective,
+        value: "unset",
+        icon: accessIcon(undefined),
       });
     } else {
-      result.createSpan({ cls: "ve-vault-live-value", text: row.effective });
-    }
-    if (row.source) {
-      result.createSpan({
-        cls: "ve-vault-live-source",
-        text:
-          row.source === options.nodeRole
-            ? t("vs.panel.sourceOwn")
-            : t("vs.panel.sourceInherited", {
-                level: options.scopeLabel(row.source),
-              }),
+      panelChip(host, options.displayAccess(row.effective as PublicAccess), {
+        kind: "access",
+        value: row.effective,
+        icon: accessIcon(row.effective),
       });
     }
+  } else {
+    host.createSpan({
+      cls: "ve-vault-rule-effective-text",
+      text: row.effective ?? "—",
+    });
   }
+  if (row.source) {
+    host.createSpan({
+      cls: "ve-vault-rule-source",
+      text:
+        row.source === options.nodeRole
+          ? t("vs.panel.sourceOwn")
+          : t("vs.panel.sourceInherited", {
+              level: options.scopeLabel(row.source),
+            }),
+    });
+  }
+}
+
+function renderRuleLine(
+  host: HTMLElement,
+  row: CascadeRow,
+  options: RuleRowsOptions,
+): void {
+  host.empty();
+  const winnerIndex = row.source ? RULE_ROLES.indexOf(row.source) : -1;
+
+  RULE_ROLES.forEach((role, index) => {
+    if (index > 0) {
+      const track = host.createSpan({ cls: "ve-vault-rule-track" });
+      if (index <= winnerIndex) track.dataset.active = "true";
+    }
+    const raw = row.levels[role];
+    const node = host.createDiv({ cls: "ve-vault-rule-node" });
+    node.dataset.role = role;
+    if (raw !== undefined) node.dataset.defined = "true";
+    if (role === options.nodeRole) node.dataset.current = "true";
+    if (row.source === role) node.dataset.winner = "true";
+
+    const dot = node.createSpan({ cls: "ve-vault-rule-dot" });
+    if (row.source === role) setIcon(dot, "check");
+    node.createSpan({
+      cls: "ve-vault-rule-node-label",
+      text: options.scopeLabel(role),
+    });
+
+    const valueHost = node.createSpan({ cls: "ve-vault-rule-node-value" });
+    if (raw === undefined) {
+      valueHost.setText(
+        row.field === "title" && role === "zone"
+          ? "—"
+          : role === "project"
+            ? t("vs.panel.valueUnset")
+            : t("vs.panel.valueInherit"),
+      );
+      valueHost.addClass("is-undefined");
+    } else if (row.field === "publicAccess") {
+      panelChip(valueHost, options.displayAccess(raw as PublicAccess), {
+        kind: "access",
+        value: raw,
+        icon: accessIcon(raw),
+      });
+    } else {
+      valueHost.setText(raw);
+      valueHost.setAttribute("title", raw);
+    }
+  });
+}
+
+type RuleRowHosts = {
+  effective: HTMLElement;
+  line: HTMLElement;
+  warning: HTMLElement | null;
+};
+
+/**
+ * Filas de reglas (P204): una por campo, siempre visibles; control,
+ * línea de herencia y efectivo comparten fila y se refrescan sin
+ * reconstruir los controles (el input no pierde el foco al teclear).
+ */
+export function renderRuleRows(
+  parent: HTMLElement,
+  options: RuleRowsOptions,
+): RuleRowsRefresh {
+  const hosts = new Map<CascadeField, RuleRowHosts>();
+
+  const buildRow = (
+    field: CascadeField,
+    label: string,
+    icon: string,
+    desc: string,
+    applicable: boolean,
+  ): void => {
+    const rowEl = parent.createDiv({ cls: "ve-vault-rule-row" });
+    rowEl.dataset.field = field;
+    rowEl.dataset.applicable = String(applicable);
+
+    const head = rowEl.createDiv({ cls: "ve-vault-rule-head" });
+    const headIcon = head.createSpan({ cls: "ve-vault-rule-icon" });
+    setIcon(headIcon, icon);
+    head.createSpan({ cls: "ve-vault-rule-name", text: label });
+    const effective = head.createSpan({ cls: "ve-vault-rule-effective" });
+
+    rowEl.createEl("p", { cls: "ve-vault-rule-desc", text: desc });
+
+    const line = rowEl.createDiv({ cls: "ve-vault-rule-line" });
+    hosts.set(field, { effective, line, warning: null });
+  };
+
+  buildRow(
+    "title",
+    t("vs.panel.titleField"),
+    "type",
+    options.titleApplicable
+      ? t("vs.panel.titleFieldDesc")
+      : t("vs.panel.titleZoneNa"),
+    options.titleApplicable,
+  );
+  buildRow(
+    "publicAccess",
+    accessLabel(options.targetKind),
+    "shield",
+    options.accessApplicable
+      ? accessDesc(options.targetKind)
+      : t("vs.panel.accessNotApplicable"),
+    options.accessApplicable,
+  );
+
+  const controls = new Map<CascadeField, HTMLElement>();
+  for (const rowEl of Array.from(parent.querySelectorAll<HTMLElement>(".ve-vault-rule-row"))) {
+    const host = rowEl.createDiv({ cls: "ve-vault-rule-control" });
+    controls.set(rowEl.dataset.field as CascadeField, host);
+  }
+
+  const titleControl = controls.get("title");
+  if (options.titleApplicable && titleControl) {
+    const input = titleControl.createEl("input", {
+      cls: "ve-vault-rule-input",
+      type: "text",
+    });
+    input.value = options.draftTitle;
+    input.setAttribute("aria-label", t("vs.panel.titleField"));
+    input.addEventListener("input", () => {
+      options.onTitleChange(input.value);
+    });
+  }
+
+  const accessControl = controls.get("publicAccess");
+  if (options.accessApplicable && accessControl) {
+    renderAccessSegmented(accessControl, {
+      value: options.draftAccess,
+      inheritLabel:
+        options.targetKind === "project"
+          ? t("vs.panel.valueUnset")
+          : t("vs.panel.valueInherit"),
+      label: accessLabel(options.targetKind),
+      onChange: (value) => {
+        options.onAccessChange(value);
+      },
+    });
+    const warning = accessControl.createDiv({ cls: "ve-vault-allow-warning" });
+    const warningIcon = warning.createSpan({
+      cls: "ve-vault-allow-warning-icon",
+    });
+    setIcon(warningIcon, "alert-triangle");
+    warning.createSpan({ text: t("vs.panel.allowWarning") });
+    const hostsForField = hosts.get("publicAccess");
+    if (hostsForField) hostsForField.warning = warning;
+  }
+
+  return (rows, allowRisk) => {
+    for (const row of rows) {
+      const fieldHosts = hosts.get(row.field);
+      if (!fieldHosts) continue;
+      renderRuleEffective(fieldHosts.effective, row, options);
+      renderRuleLine(fieldHosts.line, row, options);
+      fieldHosts.warning?.toggleClass("is-visible", allowRisk);
+    }
+  };
 }
