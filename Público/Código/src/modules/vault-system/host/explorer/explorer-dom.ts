@@ -132,7 +132,7 @@ export function paintFolderTitle(
 ): void {
   title.setAttribute(ROLE_ATTR, role);
   const trailing = ensureTrailing(title);
-  ensureTag(title, ROLE_TAG_CLASS, roleLabel);
+  ensureTag(title, ROLE_TAG_CLASS, roleLabel).setAttribute("title", roleLabel);
   ensureTag(title, TRACK_CLASS, vaultTrackDisplay(track), track);
   applyWarning(title, warning);
   ensureControlButton(title, plugin, target);

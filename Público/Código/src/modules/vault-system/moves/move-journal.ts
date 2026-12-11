@@ -3,6 +3,16 @@ import { isPathInside } from "../../../core/data/paths/inside";
 import { t } from "../../../core/i18n";
 
 export type DocumentMove = { source: string; destination: string; selected: boolean };
+
+/** Cuántas propuestas están marcadas (contador del modal, P238). */
+export function selectedMoveCount(moves: readonly DocumentMove[]): number {
+  return moves.filter((move) => move.selected).length;
+}
+
+/** Marca o desmarca todas las propuestas («Todo» / «Ninguno», P238). */
+export function setMovesSelected(moves: DocumentMove[], selected: boolean): void {
+  for (const move of moves) move.selected = selected;
+}
 export type MoveJournalEntry = {
   source: string;
   destination: string;

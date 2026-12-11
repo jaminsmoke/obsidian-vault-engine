@@ -1,8 +1,8 @@
-import { Modal, Notice, Setting, TFile, type App } from "obsidian";
+import { Modal, Notice, Setting, TFile, setIcon, type App } from "obsidian";
 import { t } from "../../../core/i18n";
 import { ensureFolderTree } from "../../../core/runtime/vault-path";
 import type VaultEnginePlugin from "../../../main";
-import { applyDocumentMoves, DOCUMENT_EXTENSIONS, normalizeLinkTargets, planDocumentMoves, undoDocumentMovesDetailed, validateDocumentMoves, type DocumentMove, type MoveHost } from "../moves/move-journal";
+import { applyDocumentMoves, DOCUMENT_EXTENSIONS, normalizeLinkTargets, planDocumentMoves, selectedMoveCount, setMovesSelected, undoDocumentMovesDetailed, validateDocumentMoves, type DocumentMove, type MoveHost } from "../moves/move-journal";
 import { errorText } from "./notices";
 
 class ReplaceJournalModal extends Modal {
@@ -104,6 +104,7 @@ class DocumentMovesModal extends Modal {
     this.roots = project.subvaults.filter((sub) => sub.protocol.type === "documental").map((sub) => sub.path);
     const privateRoot = project.subvaults.find((sub) => sub.protocol.type === "documental" && sub.protocol.zone === "private")?.path;
     if (!privateRoot) { new Notice(t("vs.move.noPrivate")); this.close(); return; }
+    this.modalEl.addClass("ve-moves-modal");
     this.excludedRoots = [
       ...Object.values(project.protocol.zones),
       ...project.subvaults.map((sub) => sub.path),
@@ -133,8 +134,8 @@ class DocumentMovesModal extends Modal {
     const el = this.contentEl;
     el.empty();
     this.titleEl.setText(t("vs.move.title"));
-    el.createEl("p", { text: t("vs.move.intro") });
-    if (this.message) el.createEl("p", { text: this.message });
+    el.createEl("p", { cls: "ve-moves-intro", text: t("vs.move.intro") });
+    if (this.message) el.createEl("p", { cls: "ve-moves-message", text: this.message });
     new Setting(el)
       .setName(t("vs.move.includeSubfolders"))
       .setDesc(t("vs.move.includeSubfoldersDesc"))
@@ -153,6 +154,14 @@ class DocumentMovesModal extends Modal {
         }),
       });
     }
+    const toolbar = el.createDiv({ cls: "ve-moves-toolbar" });
+    const counter = toolbar.createSpan({ cls: "ve-moves-counter" });
+    const selectAll = toolbar.createEl("button", { cls: "ve-ghost-button", text: t("vs.move.selectAll"), type: "button" });
+    const selectNone = toolbar.createEl("button", { cls: "ve-ghost-button", text: t("vs.move.selectNone"), type: "button" });
+    if (!this.moves.length) toolbar.hide();
+    selectAll.addEventListener("click", () => { setMovesSelected(this.moves, true); this.render(); });
+    selectNone.addEventListener("click", () => { setMovesSelected(this.moves, false); this.render(); });
+
     const groups = new Map<string, DocumentMove[]>();
     for (const move of this.moves) {
       const folder = move.source.includes("/")
@@ -162,20 +171,58 @@ class DocumentMovesModal extends Modal {
       list.push(move);
       groups.set(folder, list);
     }
+    const list = el.createDiv({ cls: "ve-moves-list" });
     for (const [folder, moves] of groups) {
       if (this.includeSubfolders) {
-        el.createEl("h3", { text: folder || t("vs.move.rootFolder") });
+        list.createEl("h3", { cls: "ve-moves-group", text: folder || t("vs.move.rootFolder") });
       }
       for (const move of moves) {
-        new Setting(el).setName(move.source).addToggle((toggle) => toggle.setValue(move.selected).onChange((value) => { move.selected = value; }))
-          .addText((text) => text.setValue(move.destination).onChange((value) => { move.destination = value; }));
+        const row = new Setting(list).setName(move.source.slice(move.source.lastIndexOf("/") + 1));
+        row.settingEl.addClass("ve-moves-row");
+        row.nameEl.setAttribute("title", move.source);
+        const arrow = row.controlEl.createSpan({ cls: "ve-moves-arrow" });
+        setIcon(arrow, "arrow-right");
+        row
+          .addText((text) => {
+            text.setValue(move.destination).onChange((value) => {
+              move.destination = value;
+              text.inputEl.setAttribute("title", value);
+            });
+            text.inputEl.setAttribute("title", move.destination);
+            text.inputEl.setAttribute("aria-label", t("vs.move.destinationOf", { file: move.source }));
+          })
+          .addToggle((toggle) => {
+            toggle.setValue(move.selected).onChange((value) => {
+              move.selected = value;
+              sync();
+            });
+            toggle.toggleEl.setAttribute("aria-label", t("vs.move.includeFile", { file: move.source }));
+          });
       }
     }
-    new Setting(el).addButton((button) => button.setButtonText(t("common.cancel")).onClick(() => this.close()))
-      .addButton((button) => button.setButtonText(t("vs.move.undo")).setDisabled(this.busy || !this.plugin.settings.documentMoveJournal?.length)
-        .onClick(() => { void this.undo(); }))
-      .addButton((button) => button.setButtonText(t("vs.move.apply")).setCta().setDisabled(this.busy || !this.moves.length)
-        .onClick(() => { void this.apply(); }));
+
+    const footer = el.createDiv({ cls: "ve-moves-footer" });
+    const journalCount = this.plugin.settings.documentMoveJournal?.length ?? 0;
+    const undo = footer.createEl("button", { cls: "ve-ghost-button ve-moves-undo", type: "button" });
+    setIcon(undo.createSpan({ cls: "ve-moves-undo-icon" }), "undo-2");
+    undo.createSpan({ text: t("vs.move.undo") });
+    undo.disabled = this.busy || !journalCount;
+    undo.setAttribute("title", journalCount ? t("vs.move.undoDesc", { count: journalCount }) : t("vs.move.undoNone"));
+    undo.addEventListener("click", () => { void this.undo(); });
+    const actions = footer.createDiv({ cls: "ve-moves-footer-actions" });
+    const cancel = actions.createEl("button", { text: t("common.cancel"), type: "button" });
+    cancel.addEventListener("click", () => this.close());
+    const apply = actions.createEl("button", { cls: "mod-cta", text: t("vs.move.apply"), type: "button" });
+    apply.addEventListener("click", () => { void this.apply(); });
+
+    const sync = (): void => {
+      const selected = selectedMoveCount(this.moves);
+      counter.setText(t("vs.move.selectedCount", { selected, total: this.moves.length }));
+      selectAll.disabled = selected === this.moves.length;
+      selectNone.disabled = selected === 0;
+      apply.disabled = this.busy || selected === 0;
+    };
+    sync();
   }
 
   private moveHost(): MoveHost {

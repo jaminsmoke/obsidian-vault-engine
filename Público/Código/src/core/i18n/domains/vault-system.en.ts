@@ -278,4 +278,11 @@ export const vaultSystemEn = {
   "vs.panel.commitGateStateChecking": "Checking…",
   "vs.panel.commitGateStateInstalled": "Installed",
   "vs.panel.commitGateStateMissing": "Not installed",
+  "vs.move.selectAll": "Select all",
+  "vs.move.selectNone": "None",
+  "vs.move.selectedCount": "{selected} of {total} selected",
+  "vs.move.destinationOf": "Destination for {file}",
+  "vs.move.includeFile": "Move {file}",
+  "vs.move.undoDesc": "Moves the {count} files of the last batch back.",
+  "vs.move.undoNone": "There is no batch to undo.",
 } as const;

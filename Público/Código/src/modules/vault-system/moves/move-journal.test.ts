@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { t } from "../../../core/i18n";
-import { applyDocumentMoves, normalizeLinkTargets, undoDocumentMoves, undoDocumentMovesDetailed, planDocumentMoves, validDocumentDestination, validateDocumentMoves, type MoveHost, type MoveJournalEntry } from "./move-journal";
+import { applyDocumentMoves, normalizeLinkTargets, undoDocumentMoves, undoDocumentMovesDetailed, planDocumentMoves, selectedMoveCount, setMovesSelected, validDocumentDestination, validateDocumentMoves, type MoveHost, type MoveJournalEntry } from "./move-journal";
 
 describe("planDocumentMoves", () => {
   test("por defecto propone solo documentos visibles de la raíz en privado", () => {
@@ -194,5 +194,19 @@ describe("validDocumentDestination", () => {
     ];
     expect(await validateDocumentMoves(moves, roots, async (path) => path.endsWith("c.md")))
       .toEqual(["Privado/Documental/A.md", "Privado/Documental/c.md"]);
+  });
+});
+
+describe("selección del modal Organizar documentos (P238)", () => {
+  test("cuenta las marcadas y marca o desmarca todas", () => {
+    const moves = [
+      { source: "a.md", destination: "Privado/Documental/a.md", selected: true },
+      { source: "b.md", destination: "Privado/Documental/b.md", selected: false },
+    ];
+    expect(selectedMoveCount(moves)).toBe(1);
+    setMovesSelected(moves, true);
+    expect(selectedMoveCount(moves)).toBe(2);
+    setMovesSelected(moves, false);
+    expect(selectedMoveCount(moves)).toBe(0);
   });
 });

@@ -278,4 +278,11 @@ export const vaultSystemEs = {
   "vs.panel.commitGateStateChecking": "Comprobando…",
   "vs.panel.commitGateStateInstalled": "Instalada",
   "vs.panel.commitGateStateMissing": "No instalada",
+  "vs.move.selectAll": "Seleccionar todo",
+  "vs.move.selectNone": "Ninguno",
+  "vs.move.selectedCount": "{selected} de {total} seleccionados",
+  "vs.move.destinationOf": "Destino de {file}",
+  "vs.move.includeFile": "Mover {file}",
+  "vs.move.undoDesc": "Devuelve a su sitio los {count} archivos del último lote.",
+  "vs.move.undoNone": "No hay ningún lote que deshacer.",
 } as const;
