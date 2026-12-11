@@ -13,6 +13,7 @@ import {
   zoomAt,
   HEADER_HEIGHT,
   NODE_WIDTH,
+  PIN_LABEL_GAP,
   type Camera,
   type HitRect,
   type Point,
@@ -290,7 +291,7 @@ export function createRenderer(canvas: HTMLCanvasElement, signal: AbortSignal, c
     ctx!.fillStyle = color;
     ctx!.lineWidth = 1.8;
     if (pin.kind === 0) {
-      // Chevron de flujo mirando a la derecha, como el antiguo grafo C++.
+      // Chevron de flujo mirando a la derecha (cabe en pinGlyphExtent(0)).
       ctx!.beginPath();
       ctx!.moveTo(center.x - 6, center.y - 5);
       ctx!.lineTo(center.x + 1, center.y - 5);
@@ -312,10 +313,10 @@ export function createRenderer(canvas: HTMLCanvasElement, signal: AbortSignal, c
     ctx!.textBaseline = "middle";
     if (pin.input) {
       ctx!.textAlign = "left";
-      ctx!.fillText(label, center.x + 11, center.y);
+      ctx!.fillText(label, center.x + PIN_LABEL_GAP, center.y);
     } else {
       ctx!.textAlign = "right";
-      ctx!.fillText(label, center.x - 11, center.y);
+      ctx!.fillText(label, center.x - PIN_LABEL_GAP, center.y);
     }
     ctx!.restore();
   }

@@ -1,7 +1,7 @@
 /**
  * Geometría pura del renderer TypeScript del editor (P218): cámara, layout
- * de nodos y hit-testing, sin DOM. Las mismas constantes que el antiguo
- * grafo C++ (ancho 250, filas de 24, banda de cabecera de 48).
+ * de nodos y hit-testing, sin DOM. Nodo de 250 de ancho, filas de 24 y
+ * banda de cabecera de 48; pines a 16 del borde interior.
  */
 
 export type Point = { x: number; y: number };
@@ -12,6 +12,12 @@ export const NODE_WIDTH = 250;
 export const HEADER_HEIGHT = 48;
 export const BODY_TOP_PAD = 6;
 export const ROW_HEIGHT = 24;
+/** Distancia del centro del pin al borde interior del nodo (P245). */
+export const PIN_INSET = 16;
+/** Hueco entre el centro del pin y su etiqueta. */
+export const PIN_LABEL_GAP = 13;
+/** Margen mínimo entre cualquier glifo de pin y el borde del nodo. */
+export const PIN_MIN_MARGIN = 8;
 export const MIN_ZOOM = 0.15;
 export const MAX_ZOOM = 3;
 
@@ -121,9 +127,21 @@ export function nodeBodyHeight(pins: readonly { row: number }[]): number {
   return HEADER_HEIGHT + BODY_TOP_PAD + ROW_HEIGHT * rows;
 }
 
+/**
+ * Extensión horizontal del glifo respecto a su centro: `0` flujo (chevron),
+ * resto datos (círculo de radio 5). Incluye el medio trazo.
+ */
+export function pinGlyphExtent(kind: number): { left: number; right: number } {
+  return kind === 0 ? { left: 7, right: 8 } : { left: 6, right: 6 };
+}
+
+/**
+ * Centro del pin, fuente única para dibujo, hit-test y extremos de cable.
+ * Entradas y salidas quedan dentro del cuerpo, a `PIN_INSET` del borde (P245).
+ */
 export function pinCenter(nodePosition: Point, pin: { input: boolean; row: number }): Point {
   return {
-    x: nodePosition.x + (pin.input ? 4 : NODE_WIDTH - 4),
+    x: nodePosition.x + (pin.input ? PIN_INSET : NODE_WIDTH - PIN_INSET),
     y: nodePosition.y + HEADER_HEIGHT + BODY_TOP_PAD + pin.row * ROW_HEIGHT + ROW_HEIGHT / 2,
   };
 }
@@ -159,7 +177,7 @@ export function distanceToLink(a: Point, b: Point, point: Point): number {
   return best;
 }
 
-/** Recorta por caracteres como el antiguo `shorten` de C++: `…` final con tres puntos. */
+/** Recorta por caracteres: `…` final con tres puntos. */
 export function shortenLabel(text: string, maxChars = 14): string {
   const chars = [...text];
   if (chars.length <= maxChars) return text;

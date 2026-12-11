@@ -7,7 +7,11 @@ import {
   hitNodeIn,
   indexPinsByNode,
   nodeBodyHeight,
+  NODE_WIDTH,
+  PIN_LABEL_GAP,
+  PIN_MIN_MARGIN,
   pinCenter,
+  pinGlyphExtent,
   screenToWorld,
   shortenLabel,
   worldToScreen,
@@ -54,8 +58,30 @@ describe("renderer-geometry (P218)", () => {
 
   test("pinCenter sitúa entradas a la izquierda y salidas a la derecha", () => {
     const origin = { x: 100, y: 200 };
-    expect(pinCenter(origin, { input: true, row: 0 })).toEqual({ x: 104, y: 266 });
-    expect(pinCenter(origin, { input: false, row: 2 })).toEqual({ x: 346, y: 314 });
+    expect(pinCenter(origin, { input: true, row: 0 })).toEqual({ x: 116, y: 266 });
+    expect(pinCenter(origin, { input: false, row: 2 })).toEqual({ x: 334, y: 314 });
+  });
+
+  test("todo pin (entrada/salida, flujo/datos) queda dentro del nodo con margen ≥ 8 (P245)", () => {
+    const origin = { x: 100, y: 200 };
+    for (const kind of [0, 1, 2]) {
+      for (const input of [true, false]) {
+        const center = pinCenter(origin, { input, row: 1 });
+        const extent = pinGlyphExtent(kind);
+        expect(center.x - extent.left - origin.x).toBeGreaterThanOrEqual(PIN_MIN_MARGIN);
+        expect(origin.x + NODE_WIDTH - (center.x + extent.right)).toBeGreaterThanOrEqual(PIN_MIN_MARGIN);
+      }
+    }
+    expect(PIN_MIN_MARGIN).toBeGreaterThanOrEqual(8);
+  });
+
+  test("las etiquetas de entrada y salida de una fila no se pisan (P245)", () => {
+    const origin = { x: 0, y: 0 };
+    const labelWidth = 85; // 14 caracteres + «...» a 12 px
+    const inputEnd = pinCenter(origin, { input: true, row: 0 }).x + PIN_LABEL_GAP + labelWidth;
+    const outputStart = pinCenter(origin, { input: false, row: 0 }).x - PIN_LABEL_GAP - labelWidth;
+    expect(inputEnd).toBeLessThanOrEqual(outputStart);
+    expect(PIN_LABEL_GAP).toBeGreaterThan(pinGlyphExtent(0).right);
   });
 
   test("distanceToLink es pequeña sobre la curva y grande lejos", () => {
