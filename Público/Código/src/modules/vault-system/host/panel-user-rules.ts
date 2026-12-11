@@ -16,6 +16,10 @@ import {
   userRuleParamsSummary,
 } from "../protocol/user-rules";
 import { panelChip } from "./panel-chips";
+import {
+  evaluateUserRuleCached,
+  type RuleEvalAdapter,
+} from "./user-rule-evaluation";
 
 export type PanelUserRulesOptions = {
   snapshot: ProjectVaultSnapshot;
@@ -230,4 +234,62 @@ export function renderPanelUserRules(
       },
     ]);
   });
+}
+
+/** Ruta del subárbol que evalúa las reglas del ámbito abierto. */
+export function userRuleScopePath(
+  snapshot: ProjectVaultSnapshot,
+  target: DashboardTarget,
+): string {
+  return target.kind === "project" ? snapshot.root : target.path;
+}
+
+/** Pinta el estado de evaluación de cada regla en su fila (P207), sin bloquear. */
+export async function refreshPanelRuleStatuses(
+  contentEl: HTMLElement,
+  adapter: RuleEvalAdapter,
+  snapshot: ProjectVaultSnapshot,
+  target: DashboardTarget,
+  ownRules: ScopeUserRule[],
+): Promise<void> {
+  const scopePath = userRuleScopePath(snapshot, target);
+  const rules = effectiveUserRules(snapshot, target, ownRules);
+  for (const rule of rules) {
+    const el = contentEl.querySelector<HTMLElement>(
+      `[data-rule-status="${CSS.escape(rule.id)}"]`,
+    );
+    if (!el) continue;
+    if (!rule.enabled) {
+      el.textContent = t("vs.panel.ruleEvalOff");
+      el.dataset.status = "off";
+      continue;
+    }
+    el.textContent = t("vs.panel.ruleEvalChecking");
+    delete el.dataset.status;
+    try {
+      const result = await evaluateUserRuleCached(adapter, rule, scopePath);
+      if (!el.isConnected) return;
+      el.dataset.status = result.status;
+      const worst = result.offenders[0];
+      el.textContent =
+        result.status === "ok"
+          ? t("vs.panel.ruleEvalOk", { count: result.scanned })
+          : result.status === "fail"
+            ? `${t("vs.panel.ruleEvalFail", { count: result.violationCount })}${worst ? ` — ${t("vs.panel.ruleEvalWorst", { path: worst.path, lines: worst.lines })}` : ""}`
+            : result.status === "unknown"
+              ? t("vs.panel.ruleEvalUnknown", { count: result.scanned })
+              : t("vs.panel.ruleEvalError");
+      if (result.offenders.length > 0) {
+        el.setAttribute(
+          "title",
+          result.offenders.map((o) => `${o.path}: ${o.lines}`).join("\n"),
+        );
+      }
+    } catch {
+      if (el.isConnected) {
+        el.dataset.status = "error";
+        el.textContent = t("vs.panel.ruleEvalError");
+      }
+    }
+  }
 }
