@@ -336,7 +336,7 @@ function withoutHookBlock(content: string): string {
 }
 
 async function gitConfigGet(exec: LintExec, cwd: string): Promise<string | null> {
-  const result = await exec("git config --get core.hooksPath", cwd, 15_000);
+  const result = await exec(["git", "config", "--get", "core.hooksPath"], cwd, 15_000);
   const value = result.output.trim();
   return result.code === 0 && value ? value : null;
 }
@@ -353,7 +353,7 @@ export async function installCommitGate(
 ): Promise<CommitGateResult> {
   if (await adapter.exists(COMMIT_GATE_SCRIPT_PATH)) return { status: "already" };
 
-  const inside = await exec("git rev-parse --is-inside-work-tree", basePath, 15_000);
+  const inside = await exec(["git", "rev-parse", "--is-inside-work-tree"], basePath, 15_000);
   if (inside.code !== 0) return { status: "refused", reason: "not-git" };
 
   const previousHooksPath = await gitConfigGet(exec, basePath);
@@ -383,7 +383,7 @@ export async function installCommitGate(
   );
 
   if (previousHooksPath !== ".githooks") {
-    const configured = await exec("git config core.hooksPath .githooks", basePath, 15_000);
+    const configured = await exec(["git", "config", "core.hooksPath", ".githooks"], basePath, 15_000);
     if (configured.code !== 0) {
       // Reversión best-effort de lo escrito.
       try {
@@ -400,7 +400,7 @@ export async function installCommitGate(
       return { status: "refused", reason: "git-config" };
     }
   }
-  await exec(`chmod +x ${COMMIT_GATE_HOOK_PATH} ${COMMIT_GATE_SCRIPT_PATH}`, basePath, 15_000);
+  await exec(["chmod", "+x", COMMIT_GATE_HOOK_PATH, COMMIT_GATE_SCRIPT_PATH], basePath, 15_000);
   return { status: "installed" };
 }
 
@@ -437,9 +437,9 @@ export async function uninstallCommitGate(
   const currentHooksPath = await gitConfigGet(exec, basePath);
   if (currentHooksPath === ".githooks") {
     if (previousHooksPath) {
-      await exec(`git config core.hooksPath ${previousHooksPath}`, basePath, 15_000);
+      await exec(["git", "config", "core.hooksPath", previousHooksPath], basePath, 15_000);
     } else {
-      await exec("git config --unset core.hooksPath", basePath, 15_000);
+      await exec(["git", "config", "--unset", "core.hooksPath"], basePath, 15_000);
     }
   }
 

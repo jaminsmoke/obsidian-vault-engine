@@ -8,6 +8,43 @@ export type PanelDetailsOptions = {
   onTitleChange: (value: string) => void;
 };
 
+/** Detalles de Zona (P213): solo lectura —nombre fijo, ruta y conteos—. */
+export function renderPanelZoneDetails(
+  contentEl: HTMLElement,
+  options: { zoneLabel: string; path: string; visible: number; total: number },
+): void {
+  const row = (label: string, value: string): void => {
+    const line = contentEl.createDiv({ cls: "ve-vault-detail-row" });
+    line.createSpan({ cls: "ve-vault-detail-label", text: label });
+    line.createSpan({ cls: "ve-vault-detail-value ve-vault-mono", text: value });
+  };
+  row(t("vs.panel.zone"), options.zoneLabel);
+  row(t("vs.panel.path"), options.path);
+  row(t("vs.panel.subvaults"), `${options.visible}/${options.total}`);
+}
+
+/** Despacha por ámbito (P213): Zona solo lectura; Proyecto/SubVault nombre editable. */
+export function renderPanelDetailsForNode(
+  contentEl: HTMLElement,
+  options: PanelDetailsOptions & { zoneLabel?: string; visible?: number; total?: number },
+): void {
+  if (
+    options.targetKind === "zone" &&
+    options.zoneLabel !== undefined &&
+    options.visible !== undefined &&
+    options.total !== undefined
+  ) {
+    renderPanelZoneDetails(contentEl, {
+      zoneLabel: options.zoneLabel,
+      path: options.path,
+      visible: options.visible,
+      total: options.total,
+    });
+    return;
+  }
+  renderPanelDetails(contentEl, options);
+}
+
 /** Detalles del ámbito (P209/P211): nombre editable + datos fijos en mono. */
 export function renderPanelDetails(
   contentEl: HTMLElement,
