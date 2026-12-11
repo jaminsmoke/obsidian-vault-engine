@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { applyDocumentMoves, undoDocumentMoves, planDocumentMoves, validDocumentDestination, validateDocumentMoves, type MoveHost, type MoveJournalEntry } from "./document-moves";
+import { applyDocumentMoves, undoDocumentMoves, undoDocumentMovesDetailed, planDocumentMoves, validDocumentDestination, validateDocumentMoves, type MoveHost, type MoveJournalEntry } from "./document-moves";
 
 describe("planDocumentMoves", () => {
   test("por defecto propone solo documentos visibles de la raíz en privado", () => {
@@ -73,7 +73,9 @@ describe("diario de movimientos", () => {
     await applyDocumentMoves(moves, journal, f.host);
     f.files.set("Privado/Documental/a.md", "modificado");
     expect(await undoDocumentMoves(journal, f.host).then(() => false, () => true)).toBe(true);
-    expect(f.files.has("b.md")).toBe(false);
+    // P193: el deshacer es parcial; b volvió y a queda en el diario por el conflicto.
+    expect(f.files.has("b.md")).toBe(true);
+    expect(journal.map((entry) => entry.source)).toEqual(["a.md"]);
     f.files.set("Privado/Documental/a.md", "A"); f.files.set("a.md", "nuevo");
     expect(await undoDocumentMoves(journal, f.host).then(() => false, () => true)).toBe(true);
     expect(f.files.get("a.md")).toBe("nuevo");
@@ -85,6 +87,35 @@ describe("diario de movimientos", () => {
     expect(await applyDocumentMoves(moves, journal, f.host).then(() => "", (error: Error) => error.message)).toBe("fallo de carpeta");
     expect(journal[0].source).toBe("prev.md");
   });
+  test("un lote nuevo sustituye el diario anterior si todo va bien", async () => {
+    const f = fixture();
+    const journal: MoveJournalEntry[] = [{ source: "prev.md", destination: "Privado/Documental/prev.md", hash: "prev", pending: false }];
+    await applyDocumentMoves(moves, journal, f.host);
+    expect(journal.map((entry) => entry.source)).toEqual(["a.md", "b.md"]);
+  });
+
+  test("deshacer parcial retira los que ya volvieron y sigue con el resto (P193)", async () => {
+    const f = fixture(); const journal: MoveJournalEntry[] = [];
+    await applyDocumentMoves(moves, journal, f.host);
+    f.files.set("a.md", "A");
+    f.files.delete("Privado/Documental/a.md");
+    const result = await undoDocumentMovesDetailed(journal, f.host);
+    expect(result.undone).toBe(1);
+    expect(result.alreadyHome).toEqual(["a.md"]);
+    expect(result.conflicts).toEqual([]);
+    expect(journal).toEqual([]);
+  });
+
+  test("un conflicto detiene el deshacer y conserva la entrada", async () => {
+    const f = fixture(); const journal: MoveJournalEntry[] = [];
+    await applyDocumentMoves(moves, journal, f.host);
+    f.files.set("Privado/Documental/a.md", "modificado");
+    const result = await undoDocumentMovesDetailed(journal, f.host);
+    expect(result.undone).toBe(1);
+    expect(result.conflicts).toEqual(["Privado/Documental/a.md"]);
+    expect(journal.map((entry) => entry.source)).toEqual(["a.md"]);
+  });
+
   test("registra antes de mover y detiene el deshacer si falla una operación", async () => {
     const f = fixture(); const journal: MoveJournalEntry[] = [];
     f.host.rename = async () => { throw new Error("fallo"); };

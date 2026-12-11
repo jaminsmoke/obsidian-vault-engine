@@ -35,21 +35,56 @@ export async function applyDocumentMoves(moves: readonly DocumentMove[], journal
   }
 }
 
-export async function undoDocumentMoves(journal: MoveJournalEntry[], host: MoveHost): Promise<void> {
+export type UndoResult = {
+  /** Entradas devueltas a su origen. */
+  undone: number;
+  /** Archivos que ya estaban en su sitio y se retiraron del diario. */
+  alreadyHome: string[];
+  /** Destinos que no se pudieron deshacer; el diario los conserva. */
+  conflicts: string[];
+};
+
+/**
+ * Deshace el lote de arriba abajo. Si un archivo ya volvió a su origen con el
+ * mismo hash, lo retira del diario y sigue; si hay un conflicto real, se detiene
+ * y lo deja en el diario para no perder la posibilidad de recuperarlo (P193).
+ */
+export async function undoDocumentMovesDetailed(
+  journal: MoveJournalEntry[],
+  host: MoveHost,
+): Promise<UndoResult> {
   if (journal.some((entry) => entry.pending)) throw new Error("pending journal");
-  for (const entry of journal) {
-    if (await host.exists(entry.source) || !(await host.exists(entry.destination)) || await host.hash(entry.destination) !== entry.hash) throw new Error(entry.destination);
-  }
+  const result: UndoResult = { undone: 0, alreadyHome: [], conflicts: [] };
   while (journal.length) {
     const entry = journal[journal.length - 1];
-    if (await host.exists(entry.source) || !(await host.exists(entry.destination)) || await host.hash(entry.destination) !== entry.hash) throw new Error(entry.destination);
+    const sourceExists = await host.exists(entry.source);
+    if (!(await host.exists(entry.destination))) {
+      if (sourceExists && await host.hash(entry.source) === entry.hash) {
+        result.alreadyHome.push(entry.source);
+        journal.pop();
+        await host.save(journal);
+        continue;
+      }
+      result.conflicts.push(entry.destination);
+      break;
+    }
+    if (sourceExists || await host.hash(entry.destination) !== entry.hash) {
+      result.conflicts.push(entry.destination);
+      break;
+    }
     entry.pending = true;
     await host.save(journal);
     await host.rename(entry.destination, entry.source);
     journal.pop();
-    for (const remaining of journal) remaining.hash = await host.hash(remaining.destination);
     await host.save(journal);
+    result.undone += 1;
   }
+  return result;
+}
+
+export async function undoDocumentMoves(journal: MoveJournalEntry[], host: MoveHost): Promise<void> {
+  const result = await undoDocumentMovesDetailed(journal, host);
+  if (result.conflicts.length) throw new Error(result.conflicts[0]);
 }
 
 /** Extensiones de documentación que el organizador puede mover (P192). */

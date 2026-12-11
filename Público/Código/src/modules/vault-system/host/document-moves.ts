@@ -1,8 +1,61 @@
-import { Modal, Notice, Setting, TFile } from "obsidian";
+import { Modal, Notice, Setting, TFile, type App } from "obsidian";
 import { t } from "../../../core/i18n";
 import { ensureFolderTree } from "../../../core/runtime/vault-path";
 import type VaultEnginePlugin from "../../../main";
-import { applyDocumentMoves, DOCUMENT_EXTENSIONS, planDocumentMoves, undoDocumentMoves, validateDocumentMoves, type DocumentMove, type MoveHost } from "../scaffold/document-moves";
+import { applyDocumentMoves, DOCUMENT_EXTENSIONS, planDocumentMoves, undoDocumentMovesDetailed, validateDocumentMoves, type DocumentMove, type MoveHost } from "../scaffold/document-moves";
+
+class ReplaceJournalModal extends Modal {
+  private confirmed = false;
+
+  constructor(
+    app: App,
+    private readonly count: number,
+    private readonly onConfirm: () => void,
+    private readonly onCancel: () => void,
+  ) {
+    super(app);
+  }
+
+  onOpen(): void {
+    const { contentEl } = this;
+    contentEl.createEl("h2", { text: t("vs.move.replaceTitle") });
+    contentEl.createEl("p", { text: t("vs.move.replaceBody", { count: this.count }) });
+    new Setting(contentEl)
+      .addButton((button) => button.setButtonText(t("common.cancel")).onClick(() => this.close()))
+      .addButton((button) =>
+        button
+          .setButtonText(t("vs.move.replaceConfirm"))
+          .setWarning()
+          .onClick(() => {
+            this.confirmed = true;
+            this.close();
+            this.onConfirm();
+          }),
+      );
+  }
+
+  onClose(): void {
+    this.contentEl.empty();
+    if (!this.confirmed) this.onCancel();
+  }
+}
+
+function confirmReplaceJournal(app: App, count: number): Promise<boolean> {
+  return new Promise((resolve) => {
+    let decided = false;
+    new ReplaceJournalModal(
+      app,
+      count,
+      () => {
+        decided = true;
+        resolve(true);
+      },
+      () => {
+        if (!decided) resolve(false);
+      },
+    ).open();
+  });
+}
 
 async function fingerprint(plugin: VaultEnginePlugin, path: string): Promise<string> {
   const bytes = await plugin.app.vault.adapter.readBinary(path);
@@ -123,6 +176,9 @@ class DocumentMovesModal extends Modal {
 
   private async apply(): Promise<void> {
     if (this.busy || movingDocuments) return;
+    // P193: sustituir un diario sin deshacer pierde el deshacer; se confirma.
+    const previous = this.plugin.settings.documentMoveJournal ?? [];
+    if (previous.length && !(await confirmReplaceJournal(this.app, previous.length))) return;
     this.busy = true;
     movingDocuments = true;
     try {
@@ -146,8 +202,17 @@ class DocumentMovesModal extends Modal {
     movingDocuments = true;
     try {
       const journal = this.plugin.settings.documentMoveJournal ?? [];
-      await undoDocumentMoves(journal, this.moveHost());
-      this.message = t("vs.move.undone");
+      const result = await undoDocumentMovesDetailed(journal, this.moveHost());
+      this.scan();
+      if (result.conflicts.length) {
+        this.message = t("vs.move.undoConflicts", { paths: result.conflicts.join(", ") });
+      } else {
+        const parts = [t("vs.move.undone")];
+        if (result.alreadyHome.length) {
+          parts.push(t("vs.move.undoAlreadyHome", { files: result.alreadyHome.join(", ") }));
+        }
+        this.message = parts.join(" ");
+      }
     } catch (error) { this.message = `${t("common.error")}: ${error instanceof Error ? error.message : String(error)}. ${t("vs.move.recovery")}`; }
     finally { movingDocuments = false; this.busy = false; this.render(); }
   }

@@ -2,6 +2,10 @@
 
 Cuerpo publicado en cada release de GitHub.
 
+## 0.8.73
+
+- **El organizador avisa antes de perder el deshacer.** Al mover un lote nuevo con otro sin deshacer, pide confirmación y dice cuántos archivos dejarán de poder volver. Deshacer ahora explica los archivos que ya estaban en su sitio, distingue conflictos reales y refresca el listado para no decir que no hay documentos cuando han vuelto a la raíz.
+
 ## 0.8.72
 
 - **El organizador de documentos mira dentro de las carpetas.** Un interruptor «Incluir subcarpetas» recorre la bóveda y conserva la ruta bajo Documental, agrupada por carpeta de origen. Añade `.docx`, `.csv`, `.xlsx` e imágenes de documentación; sigue excluyendo código, ocultos, `node_modules` y las zonas ya organizadas. El aviso de lista vacía explica el alcance y las extensiones.
