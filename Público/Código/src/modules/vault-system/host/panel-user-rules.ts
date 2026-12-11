@@ -5,11 +5,13 @@ import type { VaultTreeRole } from "../model/tree";
 import type { ProjectVaultSnapshot, ScopeUserRule } from "../model/types";
 import {
   ancestorDisabled,
+  ancestorMaxConsecutiveBlanks,
   ancestorMaxLines,
   ancestorMaxWarnings,
   effectiveUserRules,
 } from "../model/user-rules";
 import {
+  clampMaxConsecutiveBlanks,
   clampMaxLines,
   clampMaxWarnings,
   tightenMaxLines,
@@ -222,6 +224,34 @@ export function renderPanelUserRules(
           },
         );
       }
+      if (rule.kind === "markdownClean") {
+        const ancestorBlanks = ancestorMaxConsecutiveBlanks(snapshot, target, rule.id);
+        numberInput(
+          actions,
+          t("vs.panel.ruleMaxBlanksLabel"),
+          own.params?.maxConsecutiveBlanks ?? rule.params.maxConsecutiveBlanks,
+          ancestorBlanks,
+          (value) => {
+            const clamped = clampMaxConsecutiveBlanks(value);
+            options.onChange(
+              ownRules.map((candidate) =>
+                candidate.id === rule.id
+                  ? {
+                      ...candidate,
+                      params: {
+                        ...candidate.params,
+                        maxConsecutiveBlanks:
+                          ancestorBlanks === undefined
+                            ? clamped
+                            : Math.min(clamped, ancestorBlanks),
+                      },
+                    }
+                  : candidate,
+              ),
+            );
+          },
+        );
+      }
       if (own.enabled === false) {
         if (!ancestorDisabled(snapshot, target, rule.id)) {
           actionButton(actions, "power", t("vs.panel.ruleEnableHere"), () => {
@@ -318,6 +348,35 @@ export function renderPanelUserRules(
             (ancestorWarn !== undefined && parsed >= ancestorWarn);
         });
       }
+      if (rule.kind === "markdownClean") {
+        const ancestorBlanks = ancestorMaxConsecutiveBlanks(snapshot, target, rule.id);
+        const blanksInput = numberInput(
+          actions,
+          t("vs.panel.ruleMaxBlanksLabel"),
+          ancestorBlanks,
+          ancestorBlanks,
+          () => undefined,
+        );
+        const blanksButton = actionButton(actions, "arrow-down-wide-narrow", t("vs.panel.ruleTightenHere"), () => {
+          const parsed = Number.parseInt(blanksInput.value, 10);
+          if (!Number.isFinite(parsed) || parsed < 0) return;
+          if (ancestorBlanks !== undefined && parsed >= ancestorBlanks) return;
+          options.onChange([
+            ...ownRules,
+            { id: rule.id, kind: rule.kind, params: { maxConsecutiveBlanks: clampMaxConsecutiveBlanks(parsed) } },
+          ]);
+        });
+        blanksButton.disabled =
+          ancestorBlanks !== undefined &&
+          !(Number.parseInt(blanksInput.value, 10) >= 0 && Number.parseInt(blanksInput.value, 10) < ancestorBlanks);
+        blanksInput.addEventListener("input", () => {
+          const parsed = Number.parseInt(blanksInput.value, 10);
+          blanksButton.disabled =
+            !Number.isFinite(parsed) ||
+            parsed < 0 ||
+            (ancestorBlanks !== undefined && parsed >= ancestorBlanks);
+        });
+      }
       if (!ancestorDisabled(snapshot, target, rule.id)) {
         actionButton(actions, "power-off", t("vs.panel.ruleDisableHere"), () => {
           options.onChange([...ownRules, { id: rule.id, kind: rule.kind, enabled: false }]);
@@ -406,17 +465,32 @@ export function renderPanelUserRules(
   setIcon(kindDescIcon, "info");
   const kindDescText = kindDesc.createSpan();
 
+  const markdownFields = fields.createDiv({ cls: "ve-vault-rule-lint-fields" });
+  let newMaxBlanks = USER_RULE_CATALOG.markdownClean.defaultParams.maxConsecutiveBlanks ?? 2;
+  numberInput(
+    markdownFields,
+    t("vs.panel.ruleMaxBlanksLabel"),
+    newMaxBlanks,
+    undefined,
+    (value) => {
+      newMaxBlanks = clampMaxConsecutiveBlanks(value);
+    },
+  );
+
   const currentKind = (): UserRuleKind => kindSelect.value as UserRuleKind;
   const syncKindFields = (): void => {
     const kind = currentKind();
     maxLinesInput.closest(".ve-vault-rule-number")?.toggleAttribute("hidden", kind !== "maxLinesPerFile");
     lintFields.hidden = kind !== "lintClean";
+    markdownFields.hidden = kind !== "markdownClean";
     kindDescText.setText(
       kind === "lintClean"
         ? t("vs.panel.ruleKindDescLintClean")
         : kind === "linkCheck"
           ? t("vs.panel.ruleKindDescLinkCheck")
-          : t("vs.panel.ruleKindDescMaxLines"),
+          : kind === "markdownClean"
+            ? t("vs.panel.ruleKindDescMarkdownClean")
+            : t("vs.panel.ruleKindDescMaxLines"),
     );
   };
   kindSelect.addEventListener("change", syncKindFields);
@@ -425,7 +499,8 @@ export function renderPanelUserRules(
   actionButton(createBody, "plus", t("vs.panel.ruleAdd"), () => {
     const kind = currentKind();
     const taken = new Set([...ownRules.map((r) => r.id), ...effective.map((r) => r.id)]);
-    const prefix = kind === "lintClean" ? "lint" : kind === "linkCheck" ? "links" : "max-lines";
+    const prefix =
+      kind === "lintClean" ? "lint" : kind === "linkCheck" ? "links" : kind === "markdownClean" ? "markdown" : "max-lines";
     let id: string;
     do {
       id = `${prefix}-${Math.random().toString(36).slice(2, 8)}`;
@@ -445,7 +520,9 @@ export function renderPanelUserRules(
             ? { maxLines: newMaxLines }
             : kind === "lintClean"
               ? { script, maxWarnings: newMaxWarnings }
-              : {},
+              : kind === "markdownClean"
+                ? { maxConsecutiveBlanks: newMaxBlanks }
+                : {},
       },
     ]);
   });
@@ -498,14 +575,24 @@ export async function refreshPanelRuleStatuses(
           : result.status === "fail"
             ? worst?.target
               ? t("vs.panel.ruleLinkFail", { count: result.violationCount })
-              : t("vs.panel.ruleEvalFail", { count: result.violationCount })
+              : rule.kind === "markdownClean"
+                ? t("vs.panel.ruleMarkdownFail", { count: result.violationCount })
+                : t("vs.panel.ruleEvalFail", { count: result.violationCount })
             : result.status === "unknown"
               ? t("vs.panel.ruleEvalUnknown", { count: result.scanned })
               : t("vs.panel.ruleEvalError");
       if (result.offenders.length > 0) {
         el.setAttribute(
           "title",
-          result.offenders.map((o) => `${o.path}: ${o.lines}`).join("\n"),
+          result.offenders
+            .map((o) =>
+              o.detail
+                ? `${o.path} — ${o.detail}`
+                : o.target
+                  ? `${o.path} → ${o.target}`
+                  : `${o.path}: ${o.lines}`,
+            )
+            .join("\n"),
         );
       }
     } catch {

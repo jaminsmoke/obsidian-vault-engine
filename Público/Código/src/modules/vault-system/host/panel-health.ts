@@ -179,7 +179,7 @@ async function healthItems(
           result.status === "ok"
             ? t("vs.panel.ruleEvalOk", { count: result.scanned })
             : result.status === "fail"
-              ? `${worst?.target ? t("vs.panel.ruleLinkFail", { count: result.violationCount }) : t("vs.panel.ruleEvalFail", { count: result.violationCount })}${worst ? ` — ${worst.target ? t("vs.panel.ruleLinkWorst", { path: worst.path, target: worst.target }) : t("vs.panel.ruleEvalWorst", { path: worst.path, lines: worst.lines })}` : ""}`
+              ? `${worst?.target ? t("vs.panel.ruleLinkFail", { count: result.violationCount }) : rule.kind === "markdownClean" ? t("vs.panel.ruleMarkdownFail", { count: result.violationCount }) : t("vs.panel.ruleEvalFail", { count: result.violationCount })}${worst ? ` — ${worst.detail ?? (worst.target ? t("vs.panel.ruleLinkWorst", { path: worst.path, target: worst.target }) : t("vs.panel.ruleEvalWorst", { path: worst.path, lines: worst.lines }))}` : ""}`
               : t("vs.panel.ruleEvalUnknown", { count: result.scanned }),
       });
     } catch {

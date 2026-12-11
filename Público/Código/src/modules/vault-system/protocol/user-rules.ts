@@ -21,6 +21,10 @@ export const USER_RULE_CATALOG: Record<UserRuleKind, UserRuleCatalogEntry> = {
     kind: "linkCheck",
     defaultParams: {},
   },
+  markdownClean: {
+    kind: "markdownClean",
+    defaultParams: { maxConsecutiveBlanks: 2 },
+  },
 };
 
 export const USER_RULE_KINDS = Object.keys(USER_RULE_CATALOG) as UserRuleKind[];
@@ -45,6 +49,10 @@ export function clampMaxWarnings(value: number): number {
   return Math.min(100_000, Math.max(0, Math.floor(value)));
 }
 
+export function clampMaxConsecutiveBlanks(value: number): number {
+  return Math.min(20, Math.max(0, Math.floor(value)));
+}
+
 function parseUserRuleParams(raw: unknown): UserRuleParams | undefined {
   if (!isRecord(raw)) return undefined;
   const out: UserRuleParams = {};
@@ -56,6 +64,9 @@ function parseUserRuleParams(raw: unknown): UserRuleParams | undefined {
   }
   if (typeof raw.maxWarnings === "number" && Number.isFinite(raw.maxWarnings)) {
     out.maxWarnings = clampMaxWarnings(raw.maxWarnings);
+  }
+  if (typeof raw.maxConsecutiveBlanks === "number" && Number.isFinite(raw.maxConsecutiveBlanks)) {
+    out.maxConsecutiveBlanks = clampMaxConsecutiveBlanks(raw.maxConsecutiveBlanks);
   }
   return Object.keys(out).length > 0 ? out : undefined;
 }
@@ -104,6 +115,11 @@ export function userRuleParamsSummary(kind: UserRuleKind, params: UserRuleParams
       count: params.maxWarnings ?? 0,
     });
   }
+  if (kind === "markdownClean") {
+    return t("vs.panel.ruleMarkdownSummary", {
+      count: params.maxConsecutiveBlanks ?? USER_RULE_CATALOG.markdownClean.defaultParams.maxConsecutiveBlanks ?? 2,
+    });
+  }
   return t("vs.panel.ruleLinkSummary");
 }
 
@@ -111,5 +127,6 @@ export function userRuleParamsSummary(kind: UserRuleKind, params: UserRuleParams
 export function userRuleKindLabel(kind: UserRuleKind): string {
   if (kind === "lintClean") return t("vs.panel.ruleKindLintClean");
   if (kind === "linkCheck") return t("vs.panel.ruleKindLinkCheck");
+  if (kind === "markdownClean") return t("vs.panel.ruleKindMarkdownClean");
   return t("vs.panel.ruleKindMaxLines");
 }

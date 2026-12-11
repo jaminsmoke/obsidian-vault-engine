@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import {
   countLines,
+  evaluateMarkdownClean,
   evaluateMaxLines,
   type RuleEvalAdapter,
 } from "./user-rule-evaluation";
@@ -94,6 +95,31 @@ describe("evaluateMaxLines", () => {
       "Público/peque.md": lines(1),
     });
     const result = await evaluateMaxLines(adapter, "Público", 10);
+    expect(result.status).toBe("ok");
+    expect(result.scanned).toBe(1);
+  });
+});
+
+describe("evaluateMarkdownClean", () => {
+  test("detecta espacios finales, tabs de sangría, blancos de más y encabezados", async () => {
+    const adapter = fakeAdapter({
+      "nota.md": "# Título\ntexto con espacio final   \n\tindentado\n\n\n\n#SinEspacio\n",
+      "bien.md": "# Bien\n\ntexto\n",
+      "codigo.ts": "#no-es-markdown ",
+    });
+    const result = await evaluateMarkdownClean(adapter, "", 2);
+    expect(result.status).toBe("fail");
+    expect(result.scanned).toBe(2);
+    expect(result.violationCount).toBe(4);
+    expect(result.offenders.map((o) => o.lines)).toEqual([2, 3, 4, 7]);
+  });
+
+  test("sin hallazgos devuelve ok y respeta el ámbito", async () => {
+    const adapter = fakeAdapter({
+      "Privado/sucio.md": "#SinEspacio",
+      "Público/limpio.md": "# Bien\n\ntexto\n",
+    });
+    const result = await evaluateMarkdownClean(adapter, "Público", 2);
     expect(result.status).toBe("ok");
     expect(result.scanned).toBe(1);
   });

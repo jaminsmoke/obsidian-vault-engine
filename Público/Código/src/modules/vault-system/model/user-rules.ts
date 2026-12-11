@@ -73,6 +73,22 @@ export function ancestorMaxWarnings(
   return min;
 }
 
+/** Mínimo heredado de `maxConsecutiveBlanks` para `id` desde los niveles superiores. */
+export function ancestorMaxConsecutiveBlanks(
+  snapshot: ProjectVaultSnapshot,
+  target: DashboardTarget,
+  id: string,
+): number | undefined {
+  const layers = optionalLayersForTarget(snapshot, target);
+  let min: number | undefined;
+  for (const layer of layers.slice(0, -1)) {
+    const rule = layer.rules.customRules?.find((candidate) => candidate.id === id);
+    const value = rule?.params?.maxConsecutiveBlanks;
+    if (value !== undefined) min = min === undefined ? value : Math.min(min, value);
+  }
+  return min;
+}
+
 /** True si algún nivel superior apagó la regla `id` (abajo ya no se reactiva). */
 export function ancestorDisabled(
   snapshot: ProjectVaultSnapshot,
@@ -138,6 +154,7 @@ export function effectiveUserRules(
 
     let maxLines: number | undefined;
     let maxWarnings: number | undefined;
+    let maxBlanks: number | undefined;
     let paramsSource: VaultTreeRole | undefined;
     for (const entry of matching) {
       const candidate = entry.rule?.params?.maxLines;
@@ -148,6 +165,11 @@ export function effectiveUserRules(
       const candidateWarnings = entry.rule?.params?.maxWarnings;
       if (candidateWarnings !== undefined && (maxWarnings === undefined || candidateWarnings <= maxWarnings)) {
         maxWarnings = candidateWarnings;
+        paramsSource = entry.role;
+      }
+      const candidateBlanks = entry.rule?.params?.maxConsecutiveBlanks;
+      if (candidateBlanks !== undefined && (maxBlanks === undefined || candidateBlanks <= maxBlanks)) {
+        maxBlanks = candidateBlanks;
         paramsSource = entry.role;
       }
     }
@@ -167,6 +189,8 @@ export function effectiveUserRules(
         maxLines: maxLines ?? USER_RULE_CATALOG.maxLinesPerFile.defaultParams.maxLines ?? 1000,
         script: scriptEntry?.rule?.params?.script ?? USER_RULE_CATALOG.lintClean.defaultParams.script ?? "lint",
         maxWarnings: maxWarnings ?? 0,
+        maxConsecutiveBlanks:
+          maxBlanks ?? USER_RULE_CATALOG.markdownClean.defaultParams.maxConsecutiveBlanks ?? 2,
       },
       origin,
       ...(enabledEntry ? { enabledSource: enabledEntry.role } : {}),
