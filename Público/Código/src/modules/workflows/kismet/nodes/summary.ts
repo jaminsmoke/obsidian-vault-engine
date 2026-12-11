@@ -1,0 +1,46 @@
+import type { ComposioTool } from "../../../../integrations/others/composio/client";
+import { t } from "../../../../core/i18n";
+import { inputName } from "./inputs";
+import { ifOperatorLabels } from "./parse";
+import type { DataviewNode, EventNode, WorkflowInput, WorkflowNode } from "./types";
+
+type SummaryContext = {
+  tool?: Pick<ComposioTool, "name" | "toolkit">;
+  variableType?: WorkflowInput["type"];
+};
+
+function dataviewSummary(node: DataviewNode): string {
+  const kind = /^(LIST|TABLE|TASK|CALENDAR)\b/i.exec(node.query)?.[0].toUpperCase() ?? "DQL";
+  if (node.origin) return `${kind} · ${node.origin}`;
+  // Ignore quoted text so a column label cannot be mistaken for a grouping clause.
+  const unquoted = node.query.replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, '""');
+  const group = /\bGROUP\s+BY\s+([a-z_]\w*(?:\.[a-z_]\w*)*)(?=\s|$)/i.exec(unquoted)?.[1];
+  return group ? `${kind} · ${t("wf.summary.dataviewGroup", { field: group })}` : kind;
+}
+
+/** Configuración visible de la tarjeta. Los valores editables se consultan en el inspector. */
+export function nodeSummary(node: Exclude<WorkflowNode, EventNode>, { tool, variableType }: SummaryContext = {}): string {
+  switch (node.type) {
+    case "tool": {
+      const app = tool?.toolkit?.name?.trim() || tool?.toolkit?.slug;
+      const action = tool?.name?.trim() || node.tool;
+      return app && action === node.label ? app : [app, action].filter(Boolean).join(" · ");
+    }
+    case "call": return node.workflow;
+    case "dataview": return dataviewSummary(node);
+    case "templater": {
+      const template = node.template.split("/").at(-1) || node.template;
+      const folder = node.folder?.split("/").filter(Boolean).at(-1);
+      return [template, folder].filter(Boolean).join(" → ");
+    }
+    case "for": return node.path ? t("wf.forPath", { path: node.path }) : t("wf.forDefault");
+    case "set": return variableType ? `${node.name} · ${t(`wf.summary.type.${variableType}`)}` : node.name;
+    case "return": return `${t("wf.returnDetail", { name: node.name })}${node.base ? t("wf.returnBaseSuffix") : ""}`;
+    case "print": return t("wf.summary.printFormat", { format: t(`wf.summary.format.${node.format}`) });
+    case "if": {
+      const path = node.path ?? t(node.op === "older-than-days" ? "wf.ifDate" : "wf.editor.value");
+      const reference = node.op === "exists" ? undefined : inputName(node.value);
+      return [`${path} · ${ifOperatorLabels[node.op]}`, reference].filter(Boolean).join(" · ");
+    }
+  }
+}

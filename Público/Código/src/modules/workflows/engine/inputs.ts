@@ -1,5 +1,5 @@
 import { t } from "../../../core/i18n";
-import type { EventNode, WorkflowInput } from "../nodes/types";
+import type { EventNode, WorkflowInput } from "../kismet/nodes/types";
 
 export type WorkflowInputs = Record<string, string | number | boolean>;
 export type WorkflowVars = Record<string, unknown>;

@@ -5,4 +5,4 @@
  */
 export { isValidBaseRef } from "./shared/base-ref";
 export { WORKPAGE_FILE_EXTENSION, isFileExtension, pathHasExtension } from "./shared/extensions";
-export { isWorkflowSourceExtension } from "./document/format";
+export { isWorkflowSourceExtension } from "./kismet/document/format";

@@ -2,5 +2,5 @@
 @import "./ui/styles/settings.css";
 @import "./modules/documents/frames/styles.css";
 @import "./modules/vault-system/host/explorer/vault-explorer.css";
-@import "./modules/workflows/ui/styles.css";
-@import "./modules/workflows/editor/styles.css";
+@import "./modules/workflows/panels/styles.css";
+@import "./modules/workflows/kismet/editor/styles.css";

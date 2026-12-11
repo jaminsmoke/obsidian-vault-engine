@@ -1,7 +1,7 @@
 import { t } from "../../../core/i18n";
 import { openWorkflowFence } from "../shared/fence";
-import { WORKFLOW_FORMAT_VERSION, serializeWorkflowDocument } from "../document/format";
-import { nodeFamilies, nodeLibrary } from "../nodes/library";
+import { WORKFLOW_FORMAT_VERSION, serializeWorkflowDocument } from "../kismet/document/format";
+import { nodeFamilies, nodeLibrary } from "../kismet/nodes/library";
 
 export type WorkflowTemplateId = "blank" | "read-list" | "branch" | "event-return";
 

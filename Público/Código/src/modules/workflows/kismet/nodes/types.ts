@@ -1,0 +1,85 @@
+import type { VeColumn } from "../../../../core/data";
+
+type NamedNode = { id: string; label?: string };
+
+export type WorkflowInput =
+  | { type: "text"; default?: string; options?: string[] }
+  | { type: "number"; default?: number; min?: number; max?: number }
+  | { type: "boolean"; default?: boolean };
+export type EventKind = "manual" | "page-open" | "file-open" | "custom";
+export type EventNode = NamedNode & {
+  type: "event";
+  event: EventKind;
+  value?: unknown;
+  workflow?: string;
+  inputs?: Record<string, WorkflowInput>;
+  /** Variables declaradas del workflow, con tipo y valor predeterminado. */
+  vars?: Record<string, WorkflowInput>;
+  /** Nombre global del evento custom. */
+  name?: string;
+  /**
+   * Filtro de notas para `file-open`: prefijo de ruta, glob simple (`Carpeta/**`)
+   * o etiqueta (`tag:#nombre`). Obligatorio en file-open.
+   */
+  match?: string;
+  /** El YAML venía de `type: start`; la tarjeta puede ofrecer migración. */
+  legacyStart?: boolean;
+};
+export type ToolNode = NamedNode & {
+  type: "tool";
+  tool: string;
+  account?: string;
+  args: Record<string, unknown>;
+  paginate?: { path: string; pageSize: number; maxPages: number };
+};
+export type DataviewNode = NamedNode & {
+  type: "dataview";
+  query: string;
+  limit?: number;
+  origin?: string;
+};
+export type TemplaterNode = NamedNode & {
+  type: "templater";
+  template: string;
+  folder?: string;
+  name?: string;
+  open?: boolean;
+};
+export type ForNode = NamedNode & { type: "for"; path?: string };
+export type IfNode = NamedNode & {
+  type: "if";
+  path?: string;
+  op: "eq" | "neq" | "gt" | "gte" | "lt" | "lte" | "exists" | "older-than-days";
+  value?: unknown;
+};
+export type PrintNode = NamedNode & {
+  type: "print";
+  format: "auto" | "text" | "json" | "list" | "table";
+  item?: string;
+  link?: string;
+  columns: VeColumn[];
+  sort?: { path: string; direction: "asc" | "desc"; as: "text" | "number" | "date" };
+};
+export type ReturnNode = NamedNode & { type: "return"; name: string; base?: Record<string, string> };
+export type CallNode = NamedNode & {
+  type: "call";
+  workflow: string;
+  with?: Record<string, unknown>;
+  output?: string;
+};
+export type SetNode = NamedNode & {
+  type: "set";
+  name: string;
+  value: unknown;
+};
+export type WorkflowNode =
+  | EventNode
+  | ToolNode
+  | DataviewNode
+  | TemplaterNode
+  | ForNode
+  | IfNode
+  | CallNode
+  | PrintNode
+  | ReturnNode
+  | SetNode;

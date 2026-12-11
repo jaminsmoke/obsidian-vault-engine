@@ -3,10 +3,10 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { setLocaleOverride, withLocale } from "../../../core/i18n";
 import { openWorkflowFence } from "../shared/fence";
-import { readWorkflowGraph } from "../document/graph";
+import { readWorkflowGraph } from "../kismet/document/graph";
 import { resolveInputs, runKey, usesOnlyDefaults } from "./inputs";
 import { runWorkflow, type WorkflowNodeState } from "./run";
-import { parseWorkflowNode } from "../nodes/parse";
+import { parseWorkflowNode } from "../kismet/nodes/parse";
 
 type Edge = { fromNode: string; toNode: string; label?: string };
 

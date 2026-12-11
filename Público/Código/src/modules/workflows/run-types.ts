@@ -2,8 +2,8 @@
  * Tipos neutros de una ejecución (P240): los comparten el motor, los nodos,
  * la persistencia y la interfaz sin que ninguno dependa de `engine/`.
  */
-import type { WorkflowPort } from "./document/graph";
-import type { PrintNode, ReturnNode, WorkflowNode } from "./nodes/types";
+import type { WorkflowPort } from "./kismet/document/graph";
+import type { PrintNode, ReturnNode, WorkflowNode } from "./kismet/nodes/types";
 
 export type TraceOutput = { port: WorkflowPort; size?: number; preview: unknown };
 

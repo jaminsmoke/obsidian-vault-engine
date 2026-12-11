@@ -2,8 +2,8 @@ import { getByPath, resolveCollection } from "../../../core/data";
 import { t } from "../../../core/i18n";
 import { errorMessage } from "../../../core/runtime/errors";
 import { MAX_WORKFLOW_ITEMS, DEFAULT_DATAVIEW_LIMIT } from "../../../core/runtime/time/limits";
-import type { WorkflowEdge, WorkflowGraph, WorkflowPort } from "../document/graph";
-import type { CallNode, PrintNode, TemplaterNode, ToolNode } from "../nodes/types";
+import type { WorkflowEdge, WorkflowGraph, WorkflowPort } from "../kismet/document/graph";
+import type { CallNode, PrintNode, TemplaterNode, ToolNode } from "../kismet/nodes/types";
 import type { WorkflowNodeState, WorkflowResult } from "../run-types";
 import {
   resolveInputs, validateWorkflowInput, type WorkflowInputs, type WorkflowVars,

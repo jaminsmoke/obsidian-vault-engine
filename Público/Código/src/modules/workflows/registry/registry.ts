@@ -1,5 +1,5 @@
 import { isUnderLogical } from "../../vault-system";
-import { isWorkflowSourceExtension } from "../document/format";
+import { isWorkflowSourceExtension } from "../kismet/document/format";
 import { extractWorkflowEntries, type WorkflowEntry } from "./entries";
 import { WorkflowLookup } from "./lookup";
 import { isPathInside } from "../../../core/data/paths/inside";

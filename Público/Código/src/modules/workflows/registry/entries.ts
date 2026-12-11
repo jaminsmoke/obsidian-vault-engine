@@ -1,8 +1,8 @@
 import { isRecord } from "../../../core/data/guards";
-import { isInvalidWorkflowGraphError, parseWorkflowDocument } from "../document/format";
-import { workflowSource } from "../document/graph";
-import { parseWorkflowNode } from "../nodes/parse";
-import type { EventKind } from "../nodes/types";
+import { isInvalidWorkflowGraphError, parseWorkflowDocument } from "../kismet/document/format";
+import { workflowSource } from "../kismet/document/graph";
+import { parseWorkflowNode } from "../kismet/nodes/parse";
+import type { EventKind } from "../kismet/nodes/types";
 
 export type WorkflowTarget = { path: string; event: string; kind: EventKind };
 export type WorkflowEntry = WorkflowTarget & { workflow: string; name?: string; match?: string };

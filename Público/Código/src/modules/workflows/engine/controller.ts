@@ -7,12 +7,12 @@ import type { WorkflowHost } from "../host";
 import {
   isWorkflowSourceExtension,
   parseWorkflowDocument,
-} from "../document/format";
-import { readWorkflowGraph, type WorkflowEdge, type WorkflowGraph } from "../document/graph";
+} from "../kismet/document/format";
+import { readWorkflowGraph, type WorkflowEdge, type WorkflowGraph } from "../kismet/document/graph";
 import { createWorkflowRegistry } from "../registry/obsidian";
 import type { WorkflowTarget } from "../registry/entries";
-import { isWorkflowReadTool, isWorkflowWriteTool } from "../nodes/read-tools";
-import type { EventKind } from "../nodes/types";
+import { isWorkflowReadTool, isWorkflowWriteTool } from "../kismet/nodes/read-tools";
+import type { EventKind } from "../kismet/nodes/types";
 import { graphNeedsWriteConfirm } from "./write-confirm";
 import { projectBaseRows } from "../storage/rows";
 import { publishBaseRows } from "../storage/vault";
@@ -23,8 +23,8 @@ import { enterCall, type CallFrame } from "./calls";
 import {
   returnOutputsFromNodes,
   type CallContract,
-} from "../nodes/call-contract";
-import type { WorkflowInput } from "../nodes/types";
+} from "../kismet/nodes/call-contract";
+import type { WorkflowInput } from "../kismet/nodes/types";
 import { FileOpenGuard } from "./file-open";
 import { noteMatchesFileOpen } from "./file-open-match";
 import { PageOpenGuard } from "./page-open";

@@ -1,6 +1,6 @@
 import type { ComposioTool } from "../../../integrations/others/composio/client";
-import type { WorkflowGraph } from "../document/graph";
-import { isWorkflowWriteTool } from "../nodes/read-tools";
+import type { WorkflowGraph } from "../kismet/document/graph";
+import { isWorkflowWriteTool } from "../kismet/nodes/read-tools";
 
 /** True si el grafo incluye alguna tool de escritura conocida en el catálogo. */
 export function graphNeedsWriteConfirm(

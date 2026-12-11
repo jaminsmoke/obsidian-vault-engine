@@ -1,6 +1,6 @@
 import { isTrustedNotePath, type SafeModeSettings } from "../../../core/security/policy/safe-mode";
 import { t } from "../../../core/i18n";
-import type { EventKind } from "../nodes/types";
+import type { EventKind } from "../kismet/nodes/types";
 import type { WorkpageOpening } from "../../workpages/open-context";
 
 export function allowsPageOpen(

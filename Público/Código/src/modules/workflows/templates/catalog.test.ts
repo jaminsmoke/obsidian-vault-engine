@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { withLocale } from "../../../core/i18n";
-import { readWorkflowGraph } from "../document/graph";
-import { parseWorkflowDocument } from "../document/format";
+import { readWorkflowGraph } from "../kismet/document/graph";
+import { parseWorkflowDocument } from "../kismet/document/format";
 import {
   buildWorkflowTemplate,
   workflowTemplateChoices,

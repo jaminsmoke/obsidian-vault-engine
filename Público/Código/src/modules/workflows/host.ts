@@ -3,7 +3,7 @@ import type { VaultEngineSettings } from "../../core/plugin-settings";
 import type { ComposioClient, ComposioTool } from "../../integrations/others/composio/client";
 import type { ExecutionLog } from "../../integrations/others/composio/execution/execution-log";
 import type { ProjectVaultSnapshot } from "../vault-system";
-import type { WorkflowFileView } from "./editor/view";
+import type { WorkflowFileView } from "./kismet/editor/view";
 import type { WorkflowController } from "./engine/controller";
 
 /** Nodo elegido en un workflow abierto; sin `nodeId` vuelve a la vista del workflow. */

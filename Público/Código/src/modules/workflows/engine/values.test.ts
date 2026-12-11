@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { withLocale } from "../../../core/i18n";
-import type { IfNode, PrintNode } from "../nodes/types";
+import type { IfNode, PrintNode } from "../kismet/nodes/types";
 import { bindings, interpolateInputs, matches, printData } from "./values";
 
 const ifNode = (op: IfNode["op"], path = "value", value?: unknown): IfNode => ({

@@ -3,12 +3,12 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { setLocaleOverride, withLocale } from "../../../core/i18n";
 import { WORKFLOW_FENCE_LANG } from "../shared/fence";
-import { readWorkflowGraph } from "../document/graph";
+import { readWorkflowGraph } from "../kismet/document/graph";
 import { enterCall, type CallFrame } from "./calls";
 import {
   runWorkflow, type RequestBudget, type WorkflowNodeState, type WorkflowResult,
 } from "./run";
-import type { ToolNode } from "../nodes/types";
+import type { ToolNode } from "../kismet/nodes/types";
 import { createNoteFromTemplate } from "../../../integrations/obsidian/templater";
 import { setIntegrationConsent, TEMPLATER_PLUGIN_ID } from "../../../integrations/obsidian/plugins";
 
