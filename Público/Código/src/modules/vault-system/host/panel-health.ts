@@ -15,11 +15,17 @@ import { openDocumentMoves } from "./document-moves";
 import { applyProjectVaultHygiene, pendingProjectVaultHygiene } from "./hygiene";
 import { ensureHygieneConsent } from "./hygiene-consent";
 import { privateIgnore } from "./init-project";
+import type { EffectiveUserRule } from "../model/user-rules";
+import {
+  userRuleKindLabel,
+  userRuleParamsSummary,
+} from "../protocol/user-rules";
+import { evaluateUserRuleCached } from "./user-rule-evaluation";
 
 export type HealthItemId = "gitignore" | "hygiene" | "structure" | "icons";
 
 type HealthItem = {
-  id: HealthItemId;
+  id: string;
   label: string;
   ok: boolean | null;
   detail: string;
@@ -40,12 +46,17 @@ export type PanelHealthOptions = {
   organize?: boolean;
   /** Resumen para la cabecera colapsable (P200). */
   onSummary?: (stats: HealthStats) => void;
+  /** Reglas personalizadas efectivas del ámbito (evaluadas en Salud, P207). */
+  userRules?: EffectiveUserRule[];
+  /** Ruta del subárbol a evaluar para esas reglas. */
+  ruleScopePath?: string;
 };
 
 async function healthItems(
   plugin: VaultEnginePlugin,
   snapshot: ProjectVaultSnapshot,
   refresh: () => Promise<void>,
+  options: PanelHealthOptions = {},
 ): Promise<HealthItem[]> {
   const adapter = plugin.app.vault.adapter;
   const privateFolder = snapshot.protocol.zones.private;
@@ -80,7 +91,7 @@ async function healthItems(
 
   const icons = projectVaultIconStatus(plugin.app, plugin.settings);
 
-  return [
+  const fixed: HealthItem[] = [
     {
       id: "gitignore",
       label: t("vs.panel.healthGitignore"),
@@ -150,6 +161,36 @@ async function healthItems(
             },
     },
   ];
+
+  const ruleItems: HealthItem[] = [];
+  for (const rule of options.userRules ?? []) {
+    if (!rule.enabled) continue;
+    const label = `${rule.name ?? userRuleKindLabel(rule.kind)} · ${userRuleParamsSummary(rule.kind, rule.params)}`;
+    try {
+      const result = await evaluateUserRuleCached(adapter, rule, options.ruleScopePath ?? "");
+      const worst = result.offenders[0];
+      ruleItems.push({
+        id: `rule:${rule.id}`,
+        label,
+        ok: result.status === "ok" ? true : result.status === "fail" ? false : null,
+        detail:
+          result.status === "ok"
+            ? t("vs.panel.ruleEvalOk", { count: result.scanned })
+            : result.status === "fail"
+              ? `${t("vs.panel.ruleEvalFail", { count: result.violationCount })}${worst ? ` — ${t("vs.panel.ruleEvalWorst", { path: worst.path, lines: worst.lines })}` : ""}`
+              : t("vs.panel.ruleEvalUnknown", { count: result.scanned }),
+      });
+    } catch {
+      ruleItems.push({
+        id: `rule:${rule.id}`,
+        label,
+        ok: null,
+        detail: t("vs.panel.ruleEvalError"),
+      });
+    }
+  }
+
+  return [...fixed, ...ruleItems];
 }
 
 function healthStats(items: HealthItem[]): HealthStats {
@@ -201,10 +242,13 @@ export function renderPanelHealth(
 
   void (async () => {
     try {
-      const all = await healthItems(plugin, snapshot, refresh);
+      const all = await healthItems(plugin, snapshot, refresh, options);
       const wanted = options.items;
       const items = wanted
-        ? all.filter((item) => wanted.includes(item.id))
+        ? all.filter(
+            (item) =>
+              wanted.includes(item.id as HealthItemId) || item.id.startsWith("rule:"),
+          )
         : all;
       if (!box.isConnected) return;
       options.onSummary?.(healthStats(items));

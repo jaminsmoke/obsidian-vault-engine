@@ -32,7 +32,11 @@ import {
   mergeZoneCustomRules,
   mergeZonePublicAccess,
 } from "../model/rule-edits";
-import { ownScopeUserRules } from "../model/user-rules";
+import { effectiveUserRules, ownScopeUserRules } from "../model/user-rules";
+import {
+  clearUserRuleEvaluationCache,
+  evaluateUserRuleCached,
+} from "./user-rule-evaluation";
 import type {
   ProjectVaultSnapshot,
   PublicAccess,
@@ -341,6 +345,60 @@ class VaultControlPanelModal extends Modal {
     });
   }
 
+  private ruleScopePath(snapshot: ProjectVaultSnapshot): string {
+    return this.target.kind === "project" ? snapshot.root : this.target.path;
+  }
+
+  /** Estado de evaluación de cada regla en su fila (P207), sin bloquear el panel. */
+  private async refreshRuleStatuses(): Promise<void> {
+    const snapshot = this.plugin.projectVault;
+    if (!snapshot) return;
+    const scopePath = this.ruleScopePath(snapshot);
+    const rules = effectiveUserRules(snapshot, this.target, this.draftCustomRules);
+    for (const rule of rules) {
+      const el = this.contentEl.querySelector<HTMLElement>(
+        `[data-rule-status="${CSS.escape(rule.id)}"]`,
+      );
+      if (!el) continue;
+      if (!rule.enabled) {
+        el.textContent = t("vs.panel.ruleEvalOff");
+        el.dataset.status = "off";
+        continue;
+      }
+      el.textContent = t("vs.panel.ruleEvalChecking");
+      delete el.dataset.status;
+      try {
+        const result = await evaluateUserRuleCached(
+          this.plugin.app.vault.adapter,
+          rule,
+          scopePath,
+        );
+        if (!el.isConnected) return;
+        el.dataset.status = result.status;
+        const worst = result.offenders[0];
+        el.textContent =
+          result.status === "ok"
+            ? t("vs.panel.ruleEvalOk", { count: result.scanned })
+            : result.status === "fail"
+              ? `${t("vs.panel.ruleEvalFail", { count: result.violationCount })}${worst ? ` — ${t("vs.panel.ruleEvalWorst", { path: worst.path, lines: worst.lines })}` : ""}`
+              : result.status === "unknown"
+                ? t("vs.panel.ruleEvalUnknown", { count: result.scanned })
+                : t("vs.panel.ruleEvalError");
+        if (result.offenders.length > 0) {
+          el.setAttribute(
+            "title",
+            result.offenders.map((o) => `${o.path}: ${o.lines}`).join("\n"),
+          );
+        }
+      } catch {
+        if (el.isConnected) {
+          el.dataset.status = "error";
+          el.textContent = t("vs.panel.ruleEvalError");
+        }
+      }
+    }
+  }
+
   private renderRules(contentEl: HTMLElement, snapshot: ProjectVaultSnapshot): void {
     contentEl.createEl("p", {
       text: t("vs.panel.intro"),
@@ -498,6 +556,8 @@ class VaultControlPanelModal extends Modal {
         {
           items: this.healthItemIds(),
           organize: this.target.kind === "project",
+          userRules: effectiveUserRules(snapshot, this.target, this.draftCustomRules),
+          ruleScopePath: this.ruleScopePath(snapshot),
           onSummary: (stats) => {
             section.setSummary(healthSummaryText(stats));
             if (!this.healthTouched) {
@@ -511,6 +571,7 @@ class VaultControlPanelModal extends Modal {
 
     const userRules = this.section("userRules", contentEl, t("vs.panel.rules"));
     this.renderUserRules(userRules.body, snapshot);
+    void this.refreshRuleStatuses();
 
     const inheritance = this.section(
       "inheritance",
@@ -727,6 +788,7 @@ class VaultControlPanelModal extends Modal {
         return;
       }
       this.plugin.projectVault = next;
+      clearUserRuleEvaluationCache();
       refreshProjectVaultExplorer();
       const nodeExists =
         this.target.kind !== "subvault" ||
@@ -808,6 +870,7 @@ class VaultControlPanelModal extends Modal {
       const refreshed = await discoverProjectVaultFromAppAsync(this.plugin.app);
       if (refreshed) {
         this.plugin.projectVault = refreshed;
+        clearUserRuleEvaluationCache();
         this.trail = dashboardTrail(refreshed, this.target);
         this.resetDrafts(refreshed);
       }

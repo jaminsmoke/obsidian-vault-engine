@@ -944,6 +944,21 @@
   font-size: var(--font-ui-smaller);
 }
 
+.ve-vault-rule-status[data-status="ok"] {
+  color: var(--color-green);
+  font-weight: var(--font-medium);
+}
+
+.ve-vault-rule-status[data-status="fail"] {
+  color: var(--color-red);
+  font-weight: var(--font-medium);
+}
+
+.ve-vault-rule-status[data-status="unknown"],
+.ve-vault-rule-status[data-status="error"] {
+  color: var(--color-orange);
+}
+
 .ve-vault-rule-actions {
   display: flex;
   align-items: flex-end;

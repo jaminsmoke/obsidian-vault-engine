@@ -123,7 +123,9 @@ Ajustes → Vault Engine Tools se organiza por páginas:
   (hoy: máx. líneas por archivo). Se heredan hacia abajo y se ven en cada
   panel con su origen; en un nivel inferior puedes apagarlas o estrechar sus
   parámetros, nunca aflojar lo heredado. Se guardan con el pie fijo de cambios
-  junto al título y el acceso.
+  junto al título y el acceso. Su estado se evalúa al abrir el panel (escaneo
+  acotado del subárbol: si queda parcial se dice «sin comprobar del todo») y se
+  ve en Salud y en cada fila: Cumple, No cumple con los peores casos, o Apagada.
 
   **Herencia** se presenta en filas, una por campo (Título y Acceso a público):
   cada fila muestra la línea de herencia Proyecto → Zona → SubVault con el
