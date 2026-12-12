@@ -456,6 +456,8 @@ export const en = {
   "wf.details.run": "Run",
   "wf.details.deleteNode": "Delete node",
   "wf.details.back": "Back to workflow",
+  "wf.details.backShort": "Back",
+  "wf.details.deleteShort": "Delete",
   "wf.details.needsEditor": "Open the workflow in the editor to run it, delete the node or change its connections.",
   "wf.details.noEvent": "No event reaches this node: connect it to an event to run it.",
   "wf.details.idTaken": "There is already a node with id “{id}” in this workflow.",

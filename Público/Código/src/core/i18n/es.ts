@@ -461,6 +461,8 @@ export const es: Record<MessageKey, string> = {
   "wf.details.run": "Ejecutar",
   "wf.details.deleteNode": "Borrar nodo",
   "wf.details.back": "Volver al workflow",
+  "wf.details.backShort": "Volver",
+  "wf.details.deleteShort": "Borrar",
   "wf.details.needsEditor": "Abre el workflow en el editor para ejecutar, borrar el nodo o cambiar sus conexiones.",
   "wf.details.noEvent": "Ningún evento llega a este nodo: conéctalo a un evento para ejecutarlo.",
   "wf.details.idTaken": "Ya hay un nodo con el id «{id}» en este workflow.",

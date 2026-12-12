@@ -2,7 +2,10 @@ import { el } from "./dom";
 
 export type DetailAction = {
   id: string;
+  /** Nombre completo: `title` y `aria-label` del botón. */
   label: string;
+  /** Texto visible más corto si el nombre completo no cabe en un panel estrecho. */
+  text?: string;
   /** Carácter o símbolo corto delante del texto. */
   glyph?: string;
   onClick: () => void;
@@ -26,7 +29,9 @@ export function detailToolbar(parent: HTMLElement, actions: readonly DetailActio
       .filter(Boolean).join(" ");
     const button = el(root, "button", { cls, attr: { type: "button", "data-action": action.id } });
     if (action.glyph) el(button, "span", { cls: "ve-details-action-glyph", text: action.glyph, attr: { "aria-hidden": "true" } });
-    el(button, "span", { text: action.label });
+    el(button, "span", { cls: "ve-details-action-text", text: action.text ?? action.label });
+    button.title = action.label;
+    button.setAttribute("aria-label", action.label);
     button.addEventListener("click", () => action.onClick());
     buttons.set(action.id, button);
   }

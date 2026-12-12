@@ -131,9 +131,9 @@ export function renderNodeView(parent: HTMLElement, options: NodeViewOptions): N
   el(title, "span", { cls: "ve-details-band-pill", text: t(`wf.family.${definition.family}`) });
   el(title, "span", { cls: "ve-details-band-name", text: node.label ?? definition.title, attr: { title: node.label ?? definition.title } });
   const toolbar: DetailToolbar = detailToolbar(band, [
-    { id: "back", label: t("wf.details.back"), glyph: "←", onClick: options.onBack },
+    { id: "back", label: t("wf.details.back"), text: t("wf.details.backShort"), glyph: "←", onClick: options.onBack },
     { id: "run", label: t("wf.details.run"), glyph: "▶", primary: true, onClick: options.onRun },
-    { id: "delete", label: t("wf.details.deleteNode"), glyph: "🗑", warning: true, onClick: options.onDelete },
+    { id: "delete", label: t("wf.details.deleteNode"), text: t("wf.details.deleteShort"), glyph: "🗑", warning: true, onClick: options.onDelete },
   ]);
   if (!options.live) {
     toolbar.setDisabled("run", true);

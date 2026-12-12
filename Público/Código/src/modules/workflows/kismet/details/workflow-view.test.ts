@@ -67,6 +67,7 @@ describe("vista de workflow del panel Details (P250)", () => {
       .map((row: HTMLElement) => row.dataset.detailKey);
     expect(general).toEqual(["file", "path", "workflow"]);
     expect(new Set([...parent.querySelectorAll(".ve-details-row")].map((row: HTMLElement) => row.children.length))).toEqual(new Set([2]));
+    expect([...parent.querySelectorAll(".ve-details-note-row")].every((note: HTMLElement) => note.children.length === 1)).toBe(true);
     expect(parent.querySelector(".ve-details-hint:not(.ve-details-row *)")).toBeNull();
     const lastRun: HTMLElement | null = parent.querySelector('[data-detail-section="workflow:last-run"] .ve-details-group-body');
     expect(lastRun?.hidden).toBe(true);

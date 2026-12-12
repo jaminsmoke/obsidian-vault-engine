@@ -125,7 +125,7 @@ describe("kit Details (P248)", () => {
     expect(host.querySelector(".ve-details-array-index").textContent).toBe("n");
   }));
 
-  test("todas las filas tienen exactamente dos columnas, también las notas y las de solo lectura", () => {
+  test("las filas tienen exactamente dos columnas y las notas una celda a todo el ancho", () => {
     const host: HTMLElement = root();
     detailRow(host, { key: "limit" });
     detailInfo(host, { key: "type", label: "Tipo", text: "Llamada · Herramienta" });
@@ -133,7 +133,11 @@ describe("kit Details (P248)", () => {
     const lanes = [...host.querySelectorAll(".ve-details-row")]
       .map((row: HTMLElement) => [...row.children].map((cell: HTMLElement) => cell.className).join(" | "));
     const lane = "ve-details-prop-label | ve-details-prop-value";
-    expect(lanes).toEqual([lane, lane, lane]);
+    expect(lanes).toEqual([lane, lane]);
+    // Las notas ocupan todo el ancho: una sola celda, sin carril de nombre vacío.
+    const note = host.querySelector(".ve-details-note-row");
+    expect(note.classList.contains("ve-details-row")).toBe(false);
+    expect([...note.children].map((cell: HTMLElement) => cell.className)).toEqual(["ve-details-hint"]);
     expect(host.querySelector(".is-readonly .ve-details-readonly").textContent).toBe("Llamada · Herramienta");
     expect(host.querySelector(".ve-details-prop-label").title).toContain("limit");
   });
@@ -177,10 +181,14 @@ describe("kit Details (P248)", () => {
     let runs = 0;
     const toolbar = detailToolbar(root(), [
       { id: "run", label: "Ejecutar", glyph: "▶", primary: true, onClick: () => { runs += 1; } },
-      { id: "delete", label: "Borrar nodo", glyph: "🗑", warning: true, onClick: () => undefined },
+      { id: "delete", label: "Borrar nodo", text: "Borrar", glyph: "🗑", warning: true, onClick: () => undefined },
     ]);
     const buttons = toolbar.root.querySelectorAll("button");
     expect(buttons).toHaveLength(2);
+    // Texto corto visible; el nombre completo, en `title` y `aria-label`.
+    expect(buttons[1].textContent).toBe("🗑Borrar");
+    expect(buttons[1].title).toBe("Borrar nodo");
+    expect(buttons[1].getAttribute("aria-label")).toBe("Borrar nodo");
     click(buttons[0]);
     expect(runs).toBe(1);
     toolbar.setDisabled("run", true);

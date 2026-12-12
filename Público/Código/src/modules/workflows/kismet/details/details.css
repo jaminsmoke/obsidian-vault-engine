@@ -24,6 +24,10 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   container-type: inline-size;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: hidden;
   padding-bottom: 24px;
   font-size: 12px;
 }
@@ -41,9 +45,25 @@
 /* ── Banda superior ──────────────────────────────────────────────── */
 
 .ve-details-node-view,
-.ve-details-workflow-view { display: grid; min-width: 0; }
+.ve-details-workflow-view,
+.ve-details-node-body,
+.ve-details .ve-details-group,
+.ve-details .ve-details-group-body,
+.ve-details .ve-details-block,
+.ve-details .ve-details-children,
+.ve-details .ve-details-array-item {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ve-details-node-view,
+.ve-details-workflow-view { display: grid; }
 
 .ve-details .ve-details-band {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
   display: grid;
   gap: 6px;
   padding: 8px var(--ve-details-pad);
@@ -81,7 +101,7 @@
   white-space: nowrap;
 }
 
-.ve-details .ve-details-toolbar { display: flex; gap: 6px; width: 100%; }
+.ve-details .ve-details-toolbar { display: flex; gap: 4px; width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; }
 
 .ve-details .ve-details-toolbar .ve-details-action {
   display: inline-flex;
@@ -93,11 +113,12 @@
   height: 24px;
   min-height: 24px;
   margin: 0;
-  padding: 0 8px;
+  padding: 0 5px;
   overflow: hidden;
   color: var(--text-normal);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 400;
+  text-overflow: ellipsis;
   white-space: nowrap;
   background: var(--background-primary);
   border: 1px solid var(--ve-details-line);
@@ -109,7 +130,8 @@
 .ve-details .ve-details-toolbar .ve-details-action.is-primary .ve-details-action-glyph { color: var(--text-accent); }
 .ve-details .ve-details-toolbar .ve-details-action.is-warning { color: var(--text-error); }
 .ve-details .ve-details-toolbar .ve-details-action:disabled { opacity: 0.5; cursor: default; }
-.ve-details-action > span:last-child { overflow: hidden; text-overflow: ellipsis; }
+.ve-details .ve-details-action-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ve-details .ve-details-action-glyph { flex: 0 0 auto; }
 
 .ve-details .ve-details-filter { display: flex; width: 100%; }
 
@@ -247,6 +269,8 @@
 }
 
 .ve-details .ve-details-prop-value {
+  box-sizing: border-box;
+  max-width: 100%;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -297,6 +321,7 @@
   box-sizing: border-box;
   width: auto;
   min-width: 0;
+  max-width: 100%;
   height: var(--ve-details-control);
   min-height: var(--ve-details-control);
   margin: 0;
@@ -347,6 +372,7 @@
   box-sizing: border-box;
   width: auto;
   min-width: 0;
+  max-width: 100%;
   height: var(--ve-details-control);
   min-height: var(--ve-details-control);
   margin: 0;
@@ -458,7 +484,21 @@
 .ve-details .ve-details-row.has-error select,
 .ve-details .ve-details-row.has-error textarea { border-color: var(--text-error); }
 
-.ve-details .ve-details-note-row { min-height: 24px; }
+/* Notas y avisos: una sola celda a todo el ancho, sin carril de nombre vacío. */
+.ve-details .ve-details-note-row {
+  grid-column: 1 / -1;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 5px 10px;
+  color: var(--text-muted);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  border-bottom: 1px solid var(--ve-details-line);
+}
+
+.ve-details .ve-details-note-row > .ve-details-hint { display: block; padding: 0; white-space: normal; }
+.ve-details .ve-details-group-body > .ve-details-note-row:last-child { border-bottom: 0; }
 
 /* ── Bloques: arrays y structs ───────────────────────────────────── */
 
@@ -549,6 +589,12 @@
 }
 
 .ve-details .ve-details-node-name { font-weight: 600; overflow-wrap: anywhere; }
+
+/* Panel estrecho (≤ 240 px): la barra de acciones deja solo el texto para que quepa entero. */
+@container (max-width: 240px) {
+  .ve-details .ve-details-toolbar .ve-details-action { gap: 0; padding: 0 3px; }
+  .ve-details .ve-details-toolbar .ve-details-action-glyph { display: none; }
+}
 
 /* ── Solo en paneles muy estrechos: una columna ──────────────────── */
 

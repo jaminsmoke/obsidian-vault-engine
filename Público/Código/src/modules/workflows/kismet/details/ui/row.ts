@@ -98,11 +98,11 @@ export function detailInfo(parent: HTMLElement, options: { key: string; label: s
 }
 
 /**
- * Nota o aviso dentro de la rejilla: carril de nombre vacío y texto en el de
- * valor (no es una propiedad: el filtro la oculta mientras busca).
+ * Nota o aviso (P255): una sola celda a todo el ancho de la fila, sin carril
+ * de nombre vacío (no es una propiedad: el filtro la oculta mientras busca).
  */
 export function detailNote(parent: HTMLElement, text: string, warning = false): HTMLElement {
-  const cells = detailCells(parent, "ve-details-note-row");
-  el(cells.value, "span", { cls: warning ? "ve-details-hint is-warning" : "ve-details-hint", text });
-  return cells.root;
+  const root = el(parent, "div", { cls: "ve-details-note-row" });
+  el(root, "span", { cls: warning ? "ve-details-hint is-warning" : "ve-details-hint", text });
+  return root;
 }
