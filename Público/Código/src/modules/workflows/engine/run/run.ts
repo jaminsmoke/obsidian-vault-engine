@@ -17,6 +17,7 @@ import {
 } from "./trace";
 
 export type { WorkflowNodeState, WorkflowResult } from "../../run-types";
+import { evaluateDataNode } from "./data/evaluate";
 import { createPureEvaluator, type PureOutputs } from "./pure";
 import { bindings, interpolateInputs, matches, printData } from "./values";
 
@@ -96,8 +97,10 @@ export async function runWorkflow(
     },
   });
 
-  function pureOutputs(node: WorkflowNode): PureOutputs {
+  async function pureOutputs(node: WorkflowNode, read: (pin: string) => Promise<unknown>): Promise<PureOutputs> {
     switch (node.type) {
+      case "data":
+        return evaluateDataNode(node, read, { now, clock });
       case "get": {
         if (!declaredVars[node.name]) throw new Error(t("wfe.varUndeclared", { name: node.name }));
         if (!(node.name in vars)) throw new Error(t("wfe.varNotAssigned", { name: node.name }));

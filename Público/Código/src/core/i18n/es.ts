@@ -3,6 +3,7 @@ import type { MessageKey } from "./en";
 import { vaultSystemEs } from "./domains/vault-system.es";
 import { settingsEs } from "./domains/settings.es";
 import { workflowVariablesEs } from "./domains/workflow-variables.es";
+import { workflowDataEs } from "./domains/workflow-data.es";
 import { workflowPinsEs } from "./domains/workflow-pins.es";
 
 /** Spanish UI copy (complete catalog). */
@@ -1035,5 +1036,6 @@ export const es: Record<MessageKey, string> = {
   ...vaultSystemEs,
   ...workflowPinsEs,
   ...workflowVariablesEs,
+  ...workflowDataEs,
 };
 /* eslint-enable max-lines -- fin del catálogo */

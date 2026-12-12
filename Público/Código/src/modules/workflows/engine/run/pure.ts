@@ -1,7 +1,7 @@
 import { t } from "../../../../core/i18n";
 import { errorMessage } from "../../../../core/runtime/errors";
 import type { WorkflowGraph } from "../../kismet/document/graph";
-import { nodeLibrary } from "../../kismet/nodes/library";
+import { isCacheablePure } from "../../kismet/nodes/node-pins";
 import type { WorkflowNode } from "../../kismet/nodes/types";
 
 /** Error ya atribuido a un nodo puro: no se vuelve a envolver al subir. */
@@ -44,7 +44,7 @@ type PureOptions = {
 export function createPureEvaluator(options: PureOptions): PureEvaluator {
   const cache = new Map<string, PureOutputs>();
   const active = new Set<string>();
-  const cacheable = options.cacheable ?? ((node: WorkflowNode) => Boolean(nodeLibrary[node.type].pure?.cacheable));
+  const cacheable = options.cacheable ?? isCacheablePure;
 
   async function outputs(id: string, consumer: string): Promise<PureOutputs> {
     const cached = cache.get(id);

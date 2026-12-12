@@ -5,17 +5,20 @@ import { controlFamily } from "./families/control";
 import { eventFamily, eventSubtypes } from "./families/event";
 import { outputFamily } from "./families/output";
 import { variableFamily } from "./families/variable";
+import { dataFamily } from "./families/data";
+import { dataGroups } from "./families/data/ops";
+import type { DataOp } from "./families/data/ops";
 import type { EventKind } from "./types";
 
 export type { NodeDefinition, NodeFamily, NodeKind } from "./definition";
 
 /** Familias en el orden de la paleta. */
-export const familyList: FamilyDefinition[] = [eventFamily, callFamily, controlFamily, variableFamily, outputFamily];
+export const familyList: FamilyDefinition[] = [eventFamily, callFamily, controlFamily, variableFamily, dataFamily, outputFamily];
 
 export const nodeFamilies = Object.fromEntries(familyList.map((family) => [family.id, family])) as
   Record<NodeFamily, FamilyDefinition>;
 
-const nodeOrder: NodeKind[] = ["event", "tool", "dataview", "templater", "for", "set", "get", "if", "call", "print", "return"];
+const nodeOrder: NodeKind[] = ["event", "tool", "dataview", "templater", "for", "set", "get", "data", "if", "call", "print", "return"];
 const allNodes = familyList.flatMap((family) => family.nodes);
 
 /** Registro central: un `NodeDefinition` por `NodeKind`, declarado en `families/*`. */
@@ -27,6 +30,7 @@ export const nodeLibrary = Object.fromEntries(
 export const glyphAccents: Record<string, number> = Object.fromEntries([
   ...allNodes.map((definition) => [definition.glyph, definition.accent] as const),
   ...Object.values(eventSubtypes).map((subtype) => [subtype.glyph, subtype.accent] as const),
+  ...dataGroups.map((group) => [`data-${group}`, dataFamily.accent] as const),
 ]);
 
 export function nextNodeId(type: NodeKind, taken: ReadonlySet<string>): string {
@@ -39,8 +43,8 @@ export function nextNodeId(type: NodeKind, taken: ReadonlySet<string>): string {
 
 export function createNodeText(
   type: NodeKind, id: string, tool?: { slug: string; name: string }, workflow?: string,
-  eventKind: EventKind = "manual",
+  eventKind: EventKind = "manual", dataOp?: DataOp,
 ): string {
-  const body = nodeLibrary[type].body({ id, tool, workflow, eventKind });
+  const body = nodeLibrary[type].body({ id, tool, workflow, eventKind, dataOp });
   return openWorkflowFence(`type: ${type}`, `id: ${id}`, ...body);
 }

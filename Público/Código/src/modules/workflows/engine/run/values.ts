@@ -60,7 +60,7 @@ export function interpolateInputs(
   });
 }
 
-function comparable(a: unknown, b: unknown): number | undefined {
+export function comparable(a: unknown, b: unknown): number | undefined {
   if (typeof a === "number" && typeof b === "number" && Number.isFinite(a) && Number.isFinite(b)) return a - b;
   if (typeof a === "string" && typeof b === "string") return a < b ? -1 : a > b ? 1 : 0;
   return undefined;

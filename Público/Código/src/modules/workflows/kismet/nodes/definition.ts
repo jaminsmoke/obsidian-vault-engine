@@ -1,3 +1,4 @@
+import type { DataOp } from "./families/data/ops";
 import type { EventKind, WorkflowNode } from "./types";
 import type { PaletteFamily } from "./node-palette";
 
@@ -10,6 +11,8 @@ type NodeCreation = {
   tool?: { slug: string; name: string };
   workflow?: string;
   eventKind?: EventKind;
+  /** Operación de Datos ya elegida en la paleta (P258). */
+  dataOp?: DataOp;
 };
 
 /**

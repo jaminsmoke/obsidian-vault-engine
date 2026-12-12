@@ -2,7 +2,8 @@ import type { ComposioTool } from "../../../../integrations/others/composio/clie
 import { t } from "../../../../core/i18n";
 import { inputName } from "./families/event/inputs";
 import { ifOperatorLabels } from "./families/control/parse";
-import type { DataviewNode, EventNode, WorkflowInput, WorkflowNode } from "./types";
+import { dataOpTitle } from "./families/data";
+import type { DataNode, DataviewNode, EventNode, WorkflowInput, WorkflowNode } from "./types";
 
 type SummaryContext = {
   tool?: Pick<ComposioTool, "name" | "toolkit">;
@@ -16,6 +17,14 @@ function dataviewSummary(node: DataviewNode): string {
   const unquoted = node.query.replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, '""');
   const group = /\bGROUP\s+BY\s+([a-z_]\w*(?:\.[a-z_]\w*)*)(?=\s|$)/i.exec(unquoted)?.[1];
   return group ? `${kind} · ${t("wf.summary.dataviewGroup", { field: group })}` : kind;
+}
+
+function dataSummary(node: DataNode): string {
+  const title = dataOpTitle(node.op);
+  if (node.cmp) return `${title} · ${ifOperatorLabels[node.cmp]}`;
+  if (node.path) return `${title} · ${node.path}`;
+  if (node.fields?.length) return `${title} · ${node.fields.map((field) => field.name).join(", ")}`;
+  return title;
 }
 
 /** Configuración visible de la tarjeta. Los valores editables se consultan en el panel Details. */
@@ -34,6 +43,7 @@ export function nodeSummary(node: Exclude<WorkflowNode, EventNode>, { tool, vari
       return [template, folder].filter(Boolean).join(" → ");
     }
     case "for": return node.path ? t("wf.forPath", { path: node.path }) : t("wf.forDefault");
+    case "data": return dataSummary(node);
     case "get": return variableType ? `${node.name} · ${t(`wf.summary.type.${variableType}`)}` : node.name;
     case "set": return variableType ? `${node.name} · ${t(`wf.summary.type.${variableType}`)}` : node.name;
     case "return": return `${t("wf.returnDetail", { name: node.name })}${node.base ? t("wf.returnBaseSuffix") : ""}`;

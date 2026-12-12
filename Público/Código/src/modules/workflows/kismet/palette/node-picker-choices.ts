@@ -1,5 +1,7 @@
 import { eventKindList, eventKinds } from "../nodes/families/event/presentation";
 import { nodeFamilies, nodeLibrary, type NodeDefinition, type NodeFamily } from "../nodes/library";
+import { dataGroupIcons, dataGroupLabel, dataOpHelp, dataOpTitle } from "../nodes/families/data";
+import { dataOpList, dataSpec, type DataOp } from "../nodes/families/data/ops";
 import type { EventKind } from "../nodes/types";
 
 type FirstStepKind = "family" | "type";
@@ -10,6 +12,8 @@ export type FirstStepChoice = {
   definition?: NodeDefinition;
   /** Subtipo de Evento ya elegido: el nodo se crea con `event: <kind>`. */
   event?: EventKind;
+  /** Operación de Datos ya elegida: el nodo se crea con `op: <op>` (P258). */
+  data?: DataOp;
   title: string;
   detail: string;
   icon: string;
@@ -22,6 +26,7 @@ const familyIcons: Record<NodeFamily, string> = {
   call: "workflow",
   control: "git-branch",
   variable: "variable",
+  data: "binary",
   output: "list-tree",
 };
 
@@ -68,6 +73,23 @@ function typeChoices(definition: NodeDefinition): FirstStepChoice[] {
         detail: subtype.help,
         icon: subtype.icon,
         searchText: `${subtype.title} ${familyLabel} ${definition.title} ${event} ${subtype.help}`,
+      };
+    });
+  }
+  if (definition.type === "data") {
+    return dataOpList.map((op) => {
+      const group = dataGroupLabel(dataSpec(op).group);
+      const title = dataOpTitle(op);
+      const help = dataOpHelp(op);
+      return {
+        kind: "type" as const,
+        family: definition.family,
+        definition,
+        data: op,
+        title: `${familyLabel} · ${title}`,
+        detail: `${group} · ${help}`,
+        icon: dataGroupIcons[dataSpec(op).group],
+        searchText: `${title} ${group} ${familyLabel} ${op} ${help}`,
       };
     });
   }

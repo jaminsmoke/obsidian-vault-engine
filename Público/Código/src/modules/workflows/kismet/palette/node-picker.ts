@@ -5,6 +5,7 @@ import type { WorkflowHost } from "../../host";
 import { eventKindList, eventKinds } from "../nodes/families/event/presentation";
 import type { NodeDefinition } from "../nodes/library";
 import { isWorkflowWriteTool, workflowSelectableTools } from "../nodes/families/call/read-tools";
+import type { DataOp } from "../nodes/families/data/ops";
 import type { EventKind } from "../nodes/types";
 import {
   buildFamilyTypeChoices,
@@ -18,6 +19,7 @@ export type NodeChoice = {
   tool?: { slug: string; name: string };
   workflow?: string;
   event?: EventKind;
+  data?: DataOp;
 };
 
 function toPickerChoice(choice: FirstStepChoice) {
@@ -48,6 +50,10 @@ function openFirstStep(plugin: WorkflowHost, pick: (choice: NodeChoice) => void)
         pick({ definition: choice.definition, event: choice.event });
         return;
       }
+      if (choice.definition && choice.data) {
+        pick({ definition: choice.definition, data: choice.data });
+        return;
+      }
       if (choice.definition) {
         void pickSettings(plugin, choice.definition, pick, () => openFirstStep(plugin, pick))
           .catch((error: unknown) => new Notice(errorMessage(error)));
@@ -69,6 +75,10 @@ function openFamilyStep(
       if (!choice.definition) return;
       if (choice.event) {
         pick({ definition: choice.definition, event: choice.event });
+        return;
+      }
+      if (choice.data) {
+        pick({ definition: choice.definition, data: choice.data });
         return;
       }
       void pickSettings(plugin, choice.definition, pick, () => openFamilyStep(plugin, family, pick))

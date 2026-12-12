@@ -3,9 +3,10 @@ import { withLocale } from "../../../../core/i18n";
 import { existingNodeIds, readWorkflowGraph } from "../document/graph";
 import { createNodeText, nextNodeId, nodeFamilies, nodeLibrary } from "./library";
 import { isWorkflowReadTool } from "./families/call/read-tools";
+import { dataOpList } from "./families/data/ops";
 
-test("las cinco familias reparten los once tipos", () => {
-  expect(Object.keys(nodeFamilies)).toEqual(["event", "call", "control", "variable", "output"]);
+test("las seis familias reparten los doce tipos", () => {
+  expect(Object.keys(nodeFamilies)).toEqual(["event", "call", "control", "variable", "data", "output"]);
   expect(Object.fromEntries(Object.values(nodeLibrary).map((definition) => [definition.type, definition.family])))
     .toEqual({
       event: "event",
@@ -15,6 +16,7 @@ test("las cinco familias reparten los once tipos", () => {
       for: "control",
       set: "variable",
       get: "variable",
+      data: "data",
       if: "control",
       call: "call",
       print: "output",
@@ -33,7 +35,7 @@ test("cada opción del catálogo crea una tarjeta que el motor reconoce", () => 
   });
   const graph = readWorkflowGraph({ nodes, edges: [] }, Bun.YAML.parse);
   expect([...graph.nodes.values()].map((node) => node.type))
-    .toEqual(["event", "tool", "dataview", "templater", "for", "set", "get", "if", "call", "print", "return"]);
+    .toEqual(["event", "tool", "dataview", "templater", "for", "set", "get", "data", "if", "call", "print", "return"]);
   expect(graph.nodes.get("evento")).toMatchObject({ event: "manual" });
   expect(graph.nodes.get("herramienta")).toMatchObject({ label: "Leer: perfil", tool: "GITHUB_GET_PROFILE", args: {} });
   expect(graph.nodes.get("consulta")).toMatchObject({ query: "LIST" });
@@ -52,6 +54,15 @@ test("cada opción del catálogo crea una tarjeta que el motor reconoce", () => 
   const fileOpen = createNodeText("event", "al-abrir", undefined, undefined, "file-open");
   expect(fileOpen).toContain("event: file-open");
   expect(fileOpen).toContain('match: "Notas/**"');
+});
+
+test("cada operación de Datos crea una tarjeta pura que el motor reconoce (P258)", () => {
+  const nodes = dataOpList.map((op, index) => ({
+    id: `canvas-${index}`, type: "text", text: createNodeText("data", `dato-${index}`, undefined, undefined, "manual", op),
+  }));
+  const graph = readWorkflowGraph({ nodes, edges: [] }, Bun.YAML.parse);
+  expect([...graph.nodes.values()].map((node) => node.type === "data" ? node.op : node.type)).toEqual(dataOpList);
+  expect(createNodeText("data", "dato")).toContain("op: compare");
 });
 
 test("añadir nodos evita IDs existentes incluso cuando el Canvas tiene borradores", () => {

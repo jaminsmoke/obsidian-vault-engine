@@ -1,4 +1,5 @@
 import { t } from "../../../../core/i18n";
+import { dataSpec, type DataPinDecl, type DataPinKey } from "./families/data/ops";
 import { nodeLibrary } from "./library";
 import { pinType, type PinType } from "./pin-types";
 import type { WorkflowNode } from "./types";
@@ -36,6 +37,17 @@ export function isPureNode(node: WorkflowNode): boolean {
   return Boolean(nodeLibrary[node.type].pure);
 }
 
+/** ¿Se reutiliza su resultado en la misma ejecución? `Now` y `Get` se recalculan. */
+export function isCacheablePure(node: WorkflowNode): boolean {
+  if (node.type === "data") return dataSpec(node.op).cacheable !== false;
+  return Boolean(nodeLibrary[node.type].pure?.cacheable);
+}
+
+/** Etiqueta de un pin de Datos: el nombre del campo o `wf.data.pin.<key>`. */
+export function dataPinLabel(pin: DataPinDecl): string {
+  return pin.label ?? t(`wf.data.pin.${pin.key as DataPinKey}`);
+}
+
 const any = pinType("Any");
 const list = pinType("Array");
 
@@ -54,6 +66,12 @@ export function dataPins(node: WorkflowNode, context: DataPinContext = {}): Data
   if (isPureNode(node)) {
     if (node.type === "get") {
       pins.push({ key: "value", label: node.name, direction: "output", type: variable(node.name), row: 0 });
+    }
+    if (node.type === "data") {
+      // Puros de Datos (P258): entradas a la izquierda y salidas a la derecha, desde la fila 0.
+      const spec = dataSpec(node.op);
+      spec.inputs(node).forEach((pin, row) => pins.push({ key: pin.key, label: dataPinLabel(pin), direction: "input", type: pin.type, row }));
+      spec.outputs(node).forEach((pin, row) => pins.push({ key: pin.key, label: dataPinLabel(pin), direction: "output", type: pin.type, row }));
     }
     return pins;
   }

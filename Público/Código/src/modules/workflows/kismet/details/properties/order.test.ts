@@ -7,6 +7,7 @@ import { SectionMemory } from "../ui/state";
 import { scalarText, scalarValue } from "./collections";
 import type { PropertyContext } from "./context";
 import { controlProperties } from "./control";
+import { dataProperties } from "./data";
 import { eventProperties } from "./event";
 import { outputProperties } from "./output";
 import { variableProperties } from "./variable";
@@ -69,6 +70,32 @@ describe("orden canónico de las propiedades (P254)", () => {
     expect(loop.sections).toEqual(["for:control"]);
     expect(loop.rows("for:control")).toEqual(["path"]);
   }));
+
+  test("Datos: Operación, ajustes y Valores de entrada por pin (P258)", async () => {
+    const view = withLocale("es", () => render({ id: "d", type: "data", op: "compare", cmp: "gt", values: { b: 3 } }, dataProperties));
+    expect(view.sections).toEqual(["data:data", "data:data-values"]);
+    expect(view.rows("data:data")).toEqual(["op", "cmp"]);
+    expect(view.labels("data:data-values")).toEqual(["A (Any)", "B (Any)"]);
+    expect(view.parent.textContent).toContain("Comparar");
+    const inputs = [...view.parent.querySelectorAll('[data-detail-section="data:data-values"] textarea')] as HTMLTextAreaElement[];
+    inputs[0].value = "[1, 2]";
+    inputs[0].dispatchEvent(new happy.Event("change"));
+    inputs[1].value = "";
+    inputs[1].dispatchEvent(new happy.Event("change"));
+    await tick();
+    expect(view.saved).toEqual([{ values: { b: 3, a: [1, 2] } }, { values: {} }]);
+  });
+
+  test("Datos: los campos se editan como texto y se guardan como mapa con tipo (P258)", async () => {
+    const view = withLocale("es", () => render({ id: "d", type: "data", op: "break-object", fields: { titulo: "String" } }, dataProperties));
+    expect(view.rows("data:data")).toEqual(["op", "fields"]);
+    const input = view.parent.querySelector('[data-detail-key="fields"] input') as HTMLInputElement;
+    expect(input.value).toBe("titulo: String");
+    input.value = "titulo: String, n: Number, x";
+    input.dispatchEvent(new happy.Event("change"));
+    await tick();
+    expect(view.saved.at(-1)).toEqual({ fields: { titulo: "String", n: "Number", x: "Any" } });
+  });
 
   test("Variable: Asignación con Variable y Valor", () => withLocale("es", () => {
     const view = render({ id: "a", type: "set", name: "total", value: 1 }, variableProperties);

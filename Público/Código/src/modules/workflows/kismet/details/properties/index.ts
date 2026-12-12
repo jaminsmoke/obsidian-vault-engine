@@ -2,6 +2,7 @@ import { nodeLibrary } from "../../nodes/library";
 import { callProperties } from "./call";
 import type { PropertyContext } from "./context";
 import { controlProperties } from "./control";
+import { dataProperties } from "./data";
 import { eventProperties } from "./event";
 import { outputProperties } from "./output";
 import { variableProperties } from "./variable";
@@ -16,6 +17,7 @@ export function familyProperties(parent: HTMLElement, context: PropertyContext):
     case "call": return callProperties(parent, context);
     case "control": return controlProperties(parent, context);
     case "variable": return variableProperties(parent, context);
+    case "data": return dataProperties(parent, context);
     case "output": return outputProperties(parent, context);
   }
 }

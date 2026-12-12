@@ -1,4 +1,6 @@
 import type { VeColumn } from "../../../../core/data";
+import type { DataOp } from "./families/data/ops";
+import type { PinType } from "./pin-types";
 
 type NamedNode = { id: string; label?: string };
 
@@ -83,6 +85,29 @@ type SetNode = NamedNode & {
   /** Valor escrito; si falta, llega por el cable del pin `value` (P257). */
   value?: unknown;
 };
+/** Campo con nombre y tipo de los nodos de Datos (Make/Break Object, Format Text). */
+export type DataField = { name: string; type: PinType };
+export type CompareOp = "eq" | "neq" | "gt" | "gte" | "lt" | "lte";
+
+/**
+ * Nodo puro de la familia Datos (P258/P259): `op` elige la operación; las
+ * entradas sin cable toman su valor de `values`; el resto son ajustes.
+ */
+export type DataNode = NamedNode & {
+  type: "data";
+  op: DataOp;
+  values?: Record<string, unknown>;
+  cmp?: CompareOp;
+  path?: string;
+  fields?: DataField[];
+  count?: number;
+  element?: PinType;
+  template?: string;
+  pattern?: string;
+  direction?: "asc" | "desc";
+  sortAs?: "text" | "number" | "date";
+  pretty?: boolean;
+};
 /** Nodo puro `get` (P257): lee `vars.<name>` con el tipo de la variable. */
 type GetNode = NamedNode & {
   type: "get";
@@ -99,4 +124,5 @@ export type WorkflowNode =
   | PrintNode
   | ReturnNode
   | SetNode
-  | GetNode;
+  | GetNode
+  | DataNode;

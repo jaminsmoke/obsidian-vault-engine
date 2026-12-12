@@ -6,7 +6,9 @@ import { nodeFamilies, nodeLibrary } from "../../nodes/library";
 import { DATA_INPUT, dataOutputKey, dataPins, isPureNode } from "../../nodes/node-pins";
 import { pinKind, pinType, type PinSpec } from "../../nodes/pin-types";
 import { declaredVariables, variableTypes } from "../../document/variables";
-import type { EventNode, WorkflowNode } from "../../nodes/types";
+import { dataGlyph, dataGroupLabel, dataOpTitle } from "../../nodes/families/data";
+import { dataSpec } from "../../nodes/families/data/ops";
+import type { DataNode, EventNode, WorkflowNode } from "../../nodes/types";
 
 import type { Draft, Point } from "./document";
 import { eventHeader } from "./events";
@@ -35,6 +37,7 @@ const pinKey = (pin: Pin) => pin.node + ":" + pin.key;
 
 function nodeHeader(node: WorkflowNode) {
   if (node.type === "event") return eventHeader(node);
+  if (node.type === "data") return dataHeader(node);
   const definition = nodeLibrary[node.type];
   const { title } = definition;
   const label = node.label?.replace(/\s+/g, " ").trim();
@@ -42,6 +45,13 @@ function nodeHeader(node: WorkflowNode) {
   // Cabecera = título + subtítulo Familia · Contexto. nodeSummary queda fuera del nodo.
   const annotation = `${nodeFamilies[definition.family].label} · ${destination}`;
   return { title: label || title, detail: "", annotation, appearance: definition.glyph };
+}
+
+/** Cabecera de un nodo de Datos (P258): la operación y su grupo. */
+function dataHeader(node: DataNode) {
+  const label = node.label?.replace(/\s+/g, " ").trim();
+  const group = dataGroupLabel(dataSpec(node.op).group);
+  return { title: label || dataOpTitle(node.op), detail: "", annotation: `${nodeFamilies.data.label} · ${group}`, appearance: dataGlyph(node) };
 }
 
 function describe(draft: Draft) {
@@ -97,7 +107,9 @@ function describe(draft: Draft) {
     }
   }
 
-  const findPin = (node: string, key: string) => pins.find((candidate) => candidate.node === node && candidate.key === key);
+  // Un nodo puro puede usar la misma clave en una entrada y una salida: se busca por sentido.
+  const findPin = (node: string, key: string, direction?: Pin["direction"]) => pins.find((candidate) =>
+    candidate.node === node && candidate.key === key && (!direction || candidate.direction === direction));
   for (const edge of flow) {
     const source = findPin(edge.from, edge.port);
     const target = findPin(edge.to, "in");
@@ -109,8 +121,8 @@ function describe(draft: Draft) {
     if (output && input) wires.push({ key: flowKey(edge) + ":list", source: output, target: input, flow: edge, list: true });
   }
   for (const edge of draft.graph.data) {
-    const source = findPin(edge.from, edge.fromPin);
-    const target = findPin(edge.to, edge.toPin);
+    const source = findPin(edge.from, edge.fromPin, "output");
+    const target = findPin(edge.to, edge.toPin, "input");
     if (source && target) wires.push({ key: dataKey(edge), source, target, data: edge });
   }
   for (const [id, { node }] of draft.cards) {

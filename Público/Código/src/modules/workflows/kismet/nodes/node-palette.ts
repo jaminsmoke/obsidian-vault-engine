@@ -7,7 +7,7 @@
  * y la tarjeta de panel (`--workflow-color`) leen de aquí; no hay colores
  * de familia en CSS.
  */
-export type PaletteFamily = "event" | "call" | "control" | "variable" | "output";
+export type PaletteFamily = "event" | "call" | "control" | "variable" | "data" | "output";
 export type PaletteKind =
   | "event"
   | "tool"
@@ -16,6 +16,7 @@ export type PaletteKind =
   | "for"
   | "set"
   | "get"
+  | "data"
   | "if"
   | "call"
   | "print"
@@ -37,6 +38,7 @@ export const familyPalette: Record<PaletteFamily, FamilySwatch> = {
   call: { canvas: "5", accent: 0x4ab3d2 },
   control: { canvas: "2", accent: 0xeeb15f },
   variable: { canvas: "6", accent: 0xd18cab },
+  data: { canvas: "3", accent: 0xc9c04e },
   output: { canvas: "4", accent: 0x86c26f },
 };
 
@@ -49,6 +51,7 @@ export const typePalette: Record<PaletteKind, TypeSwatch> = {
   for: { family: "control", accent: 0xd8905d },
   set: { family: "variable", accent: 0xd18cab },
   get: { family: "variable", accent: 0xb87aa0 },
+  data: { family: "data", accent: 0xc9c04e },
   call: { family: "call", accent: 0x719fcd },
   print: { family: "output", accent: 0x86c26f },
   return: { family: "output", accent: 0x56bda8 },

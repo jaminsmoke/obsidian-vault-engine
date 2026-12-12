@@ -2,6 +2,7 @@
 import { vaultSystemEn } from "./domains/vault-system.en";
 import { settingsEn } from "./domains/settings.en";
 import { workflowVariablesEn } from "./domains/workflow-variables.en";
+import { workflowDataEn } from "./domains/workflow-data.en";
 import { workflowPinsEn } from "./domains/workflow-pins.en";
 
 export const en = {
@@ -1030,6 +1031,7 @@ export const en = {
   ...vaultSystemEn,
   ...workflowPinsEn,
   ...workflowVariablesEn,
+  ...workflowDataEn,
 } as const;
 
 export type MessageKey = keyof typeof en;

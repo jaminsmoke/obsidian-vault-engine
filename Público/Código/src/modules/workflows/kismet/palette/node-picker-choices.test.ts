@@ -4,13 +4,14 @@ import {
   buildFirstStepChoices,
   filterFirstStepChoices,
 } from "./node-picker-choices";
+import { dataOpList } from "../nodes/families/data/ops";
 
 describe("node-picker choices (P116)", () => {
   test("el primer paso incluye las cinco familias y todos los tipos", () => {
     const choices = buildFirstStepChoices();
     const families = choices.filter((c) => c.kind === "family").map((c) => c.family);
     const types = choices.filter((c) => c.kind === "type");
-    for (const family of ["call", "control", "event", "output", "variable"] as const) {
+    for (const family of ["call", "control", "event", "output", "variable", "data"] as const) {
       expect(families).toContain(family);
     }
     expect(types.length).toBeGreaterThanOrEqual(8);
@@ -48,5 +49,15 @@ describe("node-picker choices (P116)", () => {
     expect(hits.some((c) => c.event === "schedule")).toBe(true);
     const interval = filterFirstStepChoices(buildFirstStepChoices(), "interval");
     expect(interval.some((c) => c.event === "interval")).toBe(true);
+  });
+
+  test("Datos se ofrece por operación, buscable y con su grupo (P258)", () => {
+    const data = buildFamilyTypeChoices("data");
+    expect(data.map((c) => c.data)).toEqual(dataOpList);
+    expect(data.every((c) => c.definition?.type === "data" && c.kind === "type")).toBe(true);
+    expect(new Set(data.map((c) => c.title)).size).toBe(data.length);
+    const hits = filterFirstStepChoices(buildFirstStepChoices(), "json");
+    expect(hits.some((c) => c.data === "parse-json")).toBe(true);
+    expect(hits.some((c) => c.data === "to-json")).toBe(true);
   });
 });
