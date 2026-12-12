@@ -4,6 +4,10 @@ Cuerpo publicado en cada release de GitHub.
 
 ## Sin publicar
 
+## 0.8.101
+
+- **Details: grid real de dos columnas (P255).** Cada fila es exactamente `Nombre | Valor`, sin la tercera columna fija de `↩`: el botón `↩` aparece dentro de la celda de valor, a la derecha, solo cuando el valor difiere del de por defecto. Se anulan los estilos nativos de botón de Obsidian que centraban los títulos de sección y convertían los valores clicables (Eventos, Salidas, Nodos) en botones grises centrados; títulos y nombres arrancan a la izquierda y todos los valores en la misma vertical. En paneles estrechos la vista de nodo ya no se desborda por la derecha (acciones `Volver` · `Ejecutar` · `Borrar` en una fila), y las notas y avisos ocupan todo el ancho en lugar de quedar encajonados en la columna de valor.
+
 ## 0.8.100
 
 - **Details en rejilla estricta de dos columnas (P254).** Todo el panel pasa a una tabla `Nombre | Valor | ↩` como en Unreal: nombre a la izquierda, valor a la derecha con una divisoria continua y una columna propia para **↩** (que solo se ve cuando el valor difiere del de por defecto). Las filas «anchas» desaparecen, las secciones son barras planas y los controles tienen todos la misma altura. Las listas (`inputs`, `vars`, columnas) se despliegan como `Index [ 0 ]`, `Index [ 1 ]`… con sus campos en subfilas `Nombre | Valor`, y `args`, `with` y `base` pasan de YAML libre a pares `Clave | Valor` (el YAML sigue en Avanzado). **Orden canónico fijo:** en un nodo, banda superior (tipo, nombre, Volver · Ejecutar · Borrar y buscador) → General (Tipo, Etiqueta, Identificador) → configuración de la familia → Datos → Conexiones → Última ejecución (abierta solo si hay resultado o error) → Avanzado; en el workflow, General → Eventos → Salidas → Nodos → Última ejecución → Conectar por nombre, con un botón **Ejecutar workflow** arriba.
