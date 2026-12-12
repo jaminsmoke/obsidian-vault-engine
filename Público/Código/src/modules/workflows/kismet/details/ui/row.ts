@@ -22,69 +22,73 @@ export type DetailRowOptions = {
 export type DetailRow = {
   root: HTMLElement;
   label: HTMLElement;
-  /** Carril central: aquí va el control. */
+  /** Columna de valor: aquí va el control (y, a su derecha, `↩` cuando aplica). */
   value: HTMLElement;
-  /** Carril derecho (siempre presente): `↩`. */
-  reset: HTMLElement;
-  /** Recalcula si se ve `↩` (tras guardar o cambiar el valor). */
+  /** Recalcula si se monta `↩` (tras guardar o cambiar el valor). */
   refresh(): void;
   /** Error de validación en línea bajo el control; sin texto, lo quita. */
   setError(message?: string): void;
 };
 
 /**
- * Esqueleto de fila de la rejilla Details (P254): tres carriles fijos
- * `Nombre | Valor | ↩`. Todas las filas del panel lo usan, también las de
- * solo lectura, notas, cabeceras de array y subfilas.
+ * Esqueleto de fila de la rejilla Details (P255): exactamente dos columnas,
+ * `Nombre | Valor`. Todas las filas del panel lo usan, también las de solo
+ * lectura, notas, cabeceras de array y subfilas. No hay tercera columna:
+ * `↩` vive dentro del valor.
  */
-export function detailCells(parent: HTMLElement, cls: string): { root: HTMLElement; label: HTMLElement; value: HTMLElement; reset: HTMLElement } {
+export function detailCells(parent: HTMLElement, cls: string): { root: HTMLElement; label: HTMLElement; value: HTMLElement } {
   const root = el(parent, "div", { cls: `ve-details-row ${cls}` });
   const label = el(root, "div", { cls: "ve-details-prop-label" });
   const value = el(root, "div", { cls: "ve-details-prop-value" });
-  const reset = el(root, "div", { cls: "ve-details-prop-reset" });
-  return { root, label, value, reset };
+  return { root, label, value };
 }
 
 /**
- * Fila de propiedad tipo Unreal: `etiqueta | control | ↩` en la rejilla,
- * con divisoria continua y `↩` solo si el valor difiere del defecto.
+ * Fila de propiedad tipo Unreal: `etiqueta | control`, con divisoria
+ * continua. `↩` solo se monta, al final de la celda de valor, cuando el
+ * valor difiere del defecto; en reposo la fila son dos columnas puras.
  */
 export function detailRow(parent: HTMLElement, options: DetailRowOptions): DetailRow {
   const field = detailsFieldLabel(options.key);
   const text = options.label ?? field.text;
-  const cells = detailCells(parent, options.tall ? "ve-details-prop is-tall" : "ve-details-prop");
-  const { root, label, value } = cells;
+  const { root, label, value } = detailCells(parent, options.tall ? "ve-details-prop is-tall" : "ve-details-prop");
   root.setAttribute("data-detail-key", options.key);
   root.setAttribute("data-detail-label", text);
   label.textContent = text;
-  const tip = [text, options.help, field.title ?? (options.label ? options.key : undefined)].filter(Boolean).join(" · ");
-  label.title = tip;
-  const reset = el(cells.reset, "button", {
-    cls: "ve-details-reset", text: "↩",
-    attr: { type: "button", "aria-label": t("wf.details.reset", { field: text }), title: t("wf.details.reset", { field: text }) },
-  });
-  const error = el(value, "div", { cls: "ve-details-prop-error", attr: { role: "alert" } });
-  error.hidden = true;
+  label.title = [text, options.help, field.title ?? (options.label ? options.key : undefined)].filter(Boolean).join(" · ");
+  const reset = parent.ownerDocument.createElement("button");
+  reset.className = "ve-details-reset";
+  reset.textContent = "↩";
+  reset.type = "button";
+  reset.setAttribute("aria-label", t("wf.details.reset", { field: text }));
+  reset.title = t("wf.details.reset", { field: text });
+  reset.addEventListener("click", () => options.onReset?.());
+  const error = parent.ownerDocument.createElement("div");
+  error.className = "ve-details-prop-error";
+  error.setAttribute("role", "alert");
 
   const refresh = () => {
-    reset.hidden = !options.onReset || !options.read || !differsFromDefault(options.read(), options.fallback);
+    const dirty = Boolean(options.onReset && options.read && differsFromDefault(options.read(), options.fallback));
+    if (!dirty) {
+      reset.remove();
+      return;
+    }
+    // Siempre a la derecha del control y antes del error.
+    if (error.parentElement === value) value.insertBefore(reset, error);
+    else value.appendChild(reset);
   };
-  reset.addEventListener("click", () => options.onReset?.());
   refresh();
 
   return {
-    root, label, reset: cells.reset, refresh,
-    value,
+    root, label, value, refresh,
     setError: (message?: string) => {
       error.textContent = message ?? "";
-      error.hidden = !message;
-      // El error va siempre detrás del control, debajo en el carril de valor.
-      if (error !== value.lastElementChild) value.appendChild(error);
+      if (message) value.appendChild(error);
+      else error.remove();
       root.classList.toggle("has-error", Boolean(message));
     },
   };
 }
-
 /** Fila de solo lectura: `Nombre | texto`. */
 export function detailInfo(parent: HTMLElement, options: { key: string; label: string; text?: string; help?: string }): DetailRow {
   const row = detailRow(parent, { key: options.key, label: options.label, help: options.help });
@@ -99,6 +103,6 @@ export function detailInfo(parent: HTMLElement, options: { key: string; label: s
  */
 export function detailNote(parent: HTMLElement, text: string, warning = false): HTMLElement {
   const cells = detailCells(parent, "ve-details-note-row");
-  el(cells.value, "span", { cls: warning ? "ve-details-hint mod-warning" : "ve-details-hint", text });
+  el(cells.value, "span", { cls: warning ? "ve-details-hint is-warning" : "ve-details-hint", text });
   return cells.root;
 }

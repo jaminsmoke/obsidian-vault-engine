@@ -1,45 +1,61 @@
 /* Panel Details de workflows (P247: antes «inspector»; separado de las tarjetas, que viven en cards/card.css). */
-/* P254: rejilla estricta de tres carriles `Nombre | Valor | ↩`, como el Details de Unreal. */
+/*
+ * P255: grid real de DOS columnas `Nombre | Valor` (sin tercera columna; `↩`
+ * va dentro del valor) y anulación de los estilos nativos de Obsidian
+ * (`app.css`) para botones, inputs y selects. Todos los selectores van bajo
+ * `.ve-details` para ganar en especificidad a `button:not(.clickable-icon)`,
+ * `input[type="text"]`, `.dropdown`, `.mod-cta`…
+ *
+ * Alineación al píxel: los nombres empiezan en `--ve-details-pad` (+ sangría
+ * por nivel); en la columna de valor, las cajas (inputs, selects, enlaces)
+ * empiezan en el borde de la celda + `--ve-details-cell` y su texto en
+ * + 1 px de borde + `--ve-details-text`; el texto plano usa el mismo
+ * desplazamiento, así que todo valor arranca en la misma X.
+ */
 
 .ve-details {
-  --ve-details-name: minmax(110px, 42%);
-  --ve-details-reset: 26px;
+  --ve-details-col-name: 40%;
   --ve-details-line: var(--background-modifier-border);
-  --ve-details-indent: 12px;
+  --ve-details-pad: 10px;
+  --ve-details-cell: 8px;
+  --ve-details-text: 6px;
+  --ve-details-indent: 14px;
+  --ve-details-control: 22px;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   container-type: inline-size;
-  padding-bottom: var(--size-4-6);
+  padding-bottom: 24px;
   font-size: 12px;
 }
 
 .ve-details h6 { margin: 0; overflow-wrap: anywhere; }
-.ve-details [hidden] { display: none; }
+/* Por encima de cualquier `display` del panel (secciones y filas plegadas). */
+.ve-details [hidden] { display: none !important; }
 
 .ve-details-error {
   color: var(--text-error);
-  font-size: var(--font-ui-smaller);
+  font-size: 11px;
   overflow-wrap: anywhere;
 }
 
-/* ── Banda superior: tipo, nombre, acciones y filtro ─────────────── */
+/* ── Banda superior ──────────────────────────────────────────────── */
 
 .ve-details-node-view,
 .ve-details-workflow-view { display: grid; min-width: 0; }
 
-.ve-details-band {
+.ve-details .ve-details-band {
   display: grid;
-  gap: var(--size-2-2);
-  padding: var(--size-2-3) var(--size-4-2);
+  gap: 6px;
+  padding: 8px var(--ve-details-pad);
   border-top: 2px solid var(--ve-details-accent, var(--interactive-accent));
   border-bottom: 1px solid var(--ve-details-line);
   background-color: var(--background-secondary);
 }
 
-.ve-details-band-title { display: flex; align-items: center; gap: var(--size-4-2); min-width: 0; }
+.ve-details-band-title { display: flex; align-items: center; justify-content: flex-start; gap: 8px; min-width: 0; }
 
 .ve-details-node-icon {
-  flex: none;
+  flex: 0 0 8px;
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -47,8 +63,8 @@
 }
 
 .ve-details-band-pill {
-  flex: none;
-  padding: 0 var(--size-2-3);
+  flex: 0 0 auto;
+  padding: 0 6px;
   color: var(--text-muted);
   font-size: 11px;
   line-height: 16px;
@@ -60,212 +76,311 @@
   min-width: 0;
   overflow: hidden;
   font-weight: 600;
+  text-align: left;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.ve-details-toolbar { display: flex; flex-wrap: wrap; gap: 2px; }
+.ve-details .ve-details-toolbar { display: flex; gap: 6px; width: 100%; }
 
-.ve-details-action {
+.ve-details .ve-details-toolbar .ve-details-action {
   display: inline-flex;
+  flex: 1 1 0;
   align-items: center;
-  gap: var(--size-2-2);
-  height: 22px;
-  padding: 0 var(--size-2-3);
-  color: var(--text-muted);
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  height: 24px;
+  min-height: 24px;
+  margin: 0;
+  padding: 0 8px;
+  overflow: hidden;
+  color: var(--text-normal);
   font-size: 12px;
-  background: transparent;
-  border: 1px solid transparent;
+  font-weight: 400;
+  white-space: nowrap;
+  background: var(--background-primary);
+  border: 1px solid var(--ve-details-line);
   border-radius: 3px;
   box-shadow: none;
 }
 
-.ve-details-action:hover:not(:disabled) { color: var(--text-normal); background-color: var(--background-modifier-hover); }
-.ve-details-action.mod-cta { color: var(--text-accent); }
-.ve-details-action.mod-warning { color: var(--text-error); }
-.ve-details-action:disabled { opacity: 0.5; }
+.ve-details .ve-details-toolbar .ve-details-action:hover:not(:disabled) { background: var(--background-modifier-hover); }
+.ve-details .ve-details-toolbar .ve-details-action.is-primary .ve-details-action-glyph { color: var(--text-accent); }
+.ve-details .ve-details-toolbar .ve-details-action.is-warning { color: var(--text-error); }
+.ve-details .ve-details-toolbar .ve-details-action:disabled { opacity: 0.5; cursor: default; }
+.ve-details-action > span:last-child { overflow: hidden; text-overflow: ellipsis; }
 
-.ve-details-filter input {
+.ve-details .ve-details-filter { display: flex; width: 100%; }
+
+.ve-details .ve-details-filter input {
+  flex: 1 1 auto;
   width: 100%;
   height: 24px;
+  min-height: 24px;
+  margin: 0;
+  padding: 0 8px;
   font-size: 12px;
+  background: var(--background-primary);
+  border: 1px solid var(--ve-details-line);
+  border-radius: 3px;
+  box-shadow: none;
 }
 
-/* ── Secciones: barra plana y cuerpo como tabla continua ─────────── */
+/* ── Secciones: barra plana, título a la izquierda, contador a la derecha ── */
 
 .ve-details-node-body { display: grid; min-width: 0; }
 
-.ve-details-group { border-bottom: 1px solid var(--ve-details-line); }
+.ve-details .ve-details-group { margin: 0; border: 0; border-radius: 0; }
 
-.ve-details-group-header {
+.ve-details .ve-details-group-header {
   display: flex;
   align-items: center;
-  gap: var(--size-2-2);
+  justify-content: flex-start;
+  gap: 6px;
+  height: 26px;
   min-height: 26px;
-  padding-inline-end: var(--size-2-3);
-  background-color: var(--background-modifier-hover);
+  margin: 0;
+  padding: 0 10px 0 0;
+  background: var(--background-secondary-alt, var(--background-modifier-hover));
+  border-top: 1px solid var(--ve-details-line);
   border-bottom: 1px solid var(--ve-details-line);
 }
 
-.ve-details-group + .ve-details-group .ve-details-group-header { border-top: 0; }
-.ve-details-group.is-collapsed .ve-details-group-header { border-bottom: 0; }
+.ve-details .ve-details-group + .ve-details-group > .ve-details-group-header { border-top: 0; }
 
-.ve-details-group-toggle,
-.ve-details-block-toggle {
+.ve-details .ve-details-group-header > .ve-details-group-toggle {
   display: flex;
   flex: 1 1 auto;
   align-items: center;
-  gap: var(--size-2-2);
+  justify-content: flex-start;
+  gap: 6px;
+  width: 100%;
   min-width: 0;
   height: 26px;
-  padding: 0 var(--size-4-2);
+  min-height: 26px;
+  margin: 0;
+  padding: 0 0 0 var(--ve-details-pad);
   color: var(--text-normal);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
-  text-align: start;
+  text-align: left;
   background: transparent;
   border: 0;
   border-radius: 0;
   box-shadow: none;
+  cursor: pointer;
 }
 
-.ve-details-block-toggle { height: auto; padding: 0; font-weight: 500; }
-
-.ve-details-group-title,
-.ve-details-block-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
-.ve-details-caret {
-  flex: none;
-  width: 1em;
+.ve-details .ve-details-caret {
+  flex: 0 0 10px;
+  width: 10px;
   color: var(--text-muted);
-  font-size: 0.75em;
+  font-size: 9px;
+  text-align: left;
 }
 
-.ve-details-group-count,
-.ve-details-array-count {
-  color: var(--text-faint);
-  font-size: 11px;
-  white-space: nowrap;
-}
-
-.ve-details-group-actions { display: flex; gap: 2px; }
-.ve-details-group-body { display: grid; }
-
-/* ── Fila: tres carriles fijos ───────────────────────────────────── */
-
-.ve-details-row {
-  display: grid;
-  grid-template-columns: var(--ve-details-name) minmax(0, 1fr) var(--ve-details-reset);
-  align-items: stretch;
-  min-height: 28px;
-  border-bottom: 1px solid var(--ve-details-line);
-}
-
-.ve-details-group-body > .ve-details-row:last-child,
-.ve-details-group-body > .ve-details-block:last-child > .ve-details-children > :last-child { border-bottom: 0; }
-
-.ve-details-prop-label {
-  position: relative;
-  display: flex;
-  align-items: center;
+.ve-details .ve-details-group-title,
+.ve-details .ve-details-block-title {
   min-width: 0;
-  padding: 0 var(--size-2-3) 0 calc(var(--size-4-2) + var(--ve-depth, 0) * var(--ve-details-indent));
   overflow: hidden;
-  color: var(--text-muted);
-  font-size: 12px;
+  text-align: left;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.ve-details-row.is-tall .ve-details-prop-label { align-items: flex-start; padding-top: 6px; }
+.ve-details .ve-details-group-count {
+  flex: 0 0 auto;
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 400;
+  white-space: nowrap;
+}
 
-/* Línea guía de los hijos (arrays, structs). */
-.ve-details-children > .ve-details-row > .ve-details-prop-label::before,
-.ve-details-children > .ve-details-block > .ve-details-row > .ve-details-prop-label::before,
-.ve-details-children > .ve-details-array-item > .ve-details-row > .ve-details-prop-label::before {
+.ve-details .ve-details-group-actions { display: flex; flex: 0 0 auto; gap: 2px; }
+.ve-details .ve-details-group-actions:empty { display: none; }
+.ve-details .ve-details-group-body { display: grid; margin: 0; padding: 0; }
+
+/* ── Fila: exactamente dos columnas ──────────────────────────────── */
+
+.ve-details .ve-details-row {
+  display: grid;
+  grid-template-columns: var(--ve-details-col-name, 40%) minmax(0, 1fr);
+  align-items: stretch;
+  min-height: 28px;
+  margin: 0;
+  border-bottom: 1px solid var(--ve-details-line);
+}
+
+.ve-details .ve-details-group-body > :last-child,
+.ve-details .ve-details-group-body > .ve-details-block:last-child > .ve-details-children > :last-child,
+.ve-details .ve-details-group-body > .ve-details-block:last-child.is-collapsed > .ve-details-row { border-bottom: 0; }
+
+.ve-details .ve-details-prop-label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 0;
+  padding: 4px 8px 4px calc(var(--ve-details-pad) + var(--ve-details-depth, 0) * var(--ve-details-indent));
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 12px;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ve-details .ve-details-row.is-tall > .ve-details-prop-label { align-items: flex-start; padding-top: 7px; }
+
+/* Línea guía de los hijos (arrays, structs), a la izquierda de su sangría. */
+.ve-details .ve-details-children > .ve-details-row > .ve-details-prop-label::before,
+.ve-details .ve-details-children > .ve-details-block > .ve-details-row > .ve-details-prop-label::before,
+.ve-details .ve-details-children > .ve-details-array-item > .ve-details-row > .ve-details-prop-label::before {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: calc(var(--size-4-2) + (var(--ve-depth, 1) - 1) * var(--ve-details-indent) + 4px);
+  left: calc(var(--ve-details-pad) + (var(--ve-details-depth, 1) - 1) * var(--ve-details-indent) + 4px);
   border-left: 1px solid var(--ve-details-line);
   content: "";
 }
 
-.ve-details-prop-value {
+.ve-details .ve-details-prop-value {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--size-2-2);
+  justify-content: flex-start;
+  gap: 4px;
   min-width: 0;
-  padding: 2px var(--size-2-3);
+  padding: 3px var(--ve-details-cell);
+  text-align: left;
   border-left: 1px solid var(--ve-details-line);
 }
 
-.ve-details-prop-reset {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-left: 1px solid var(--background-modifier-border-hover, var(--ve-details-line));
-}
+/* ── Valores: misma X para texto, inputs, selects y enlaces ─────── */
 
-.ve-details-row.is-tall .ve-details-prop-reset { align-items: flex-start; padding-top: 3px; }
-
-.ve-details-readonly {
+.ve-details .ve-details-readonly,
+.ve-details .ve-details-hint,
+.ve-details .ve-details-note,
+.ve-details .ve-details-array-count,
+.ve-details .ve-details-link-text,
+.ve-details .ve-details-prop-value > .ve-workflow-status {
+  flex: 1 1 auto;
   min-width: 0;
+  margin: 0;
+  padding: 0 calc(1px + var(--ve-details-text));
   overflow: hidden;
-  color: var(--text-normal);
+  text-align: left;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-/* ── Controles ───────────────────────────────────────────────────── */
+.ve-details .ve-details-readonly,
+.ve-details .ve-details-link-text { color: var(--text-normal); }
+.ve-details .ve-details-hint,
+.ve-details .ve-details-note { color: var(--text-muted); font-size: 11px; white-space: normal; overflow-wrap: anywhere; }
+.ve-details .ve-details-hint.is-warning { color: var(--text-warning); }
+.ve-details .ve-details-array-count { flex: 0 1 auto; color: var(--text-muted); font-size: 11px; }
+.ve-details .ve-details-row.is-readonly.has-error .ve-details-readonly { color: var(--text-error); white-space: normal; }
 
-.ve-details-prop-value > input:not([type="checkbox"]),
-.ve-details-prop-value > select,
-.ve-details-prop-value > textarea,
-.ve-details-array-content > input,
-.ve-details-array-content > select {
+.ve-details .ve-details-prop-value > input:not([type="checkbox"]),
+.ve-details .ve-details-prop-value > select,
+.ve-details .ve-details-prop-value > textarea,
+.ve-details .ve-details-array-content > input:not([type="checkbox"]),
+.ve-details .ve-details-array-content > select,
+.ve-details .ve-details-input,
+.ve-details .ve-details-select,
+.ve-details .ve-details-code {
+  /* Base 0 + crecer: ocupa el hueco y deja sitio a `↩` en la misma línea. */
   flex: 1 1 0;
+  box-sizing: border-box;
+  width: auto;
   min-width: 0;
-  width: 100%;
-}
-
-.ve-details-input,
-.ve-details-select,
-.ve-details-code,
-.ve-details-band .ve-details-filter input {
-  height: 22px;
-  padding: 0 var(--size-2-3);
+  height: var(--ve-details-control);
+  min-height: var(--ve-details-control);
+  margin: 0;
+  padding: 0 var(--ve-details-text);
+  color: var(--text-normal);
   font-size: 12px;
-  background-color: var(--background-primary);
-  border: 1px solid var(--background-modifier-border);
+  line-height: calc(var(--ve-details-control) - 2px);
+  text-align: left;
+  background: var(--background-primary);
+  border: 1px solid var(--ve-details-line);
   border-radius: 3px;
+  box-shadow: none;
 }
 
-.ve-details-select { padding-inline-end: 20px; }
+.ve-details .ve-details-select,
+.ve-details .ve-details-prop-value > select { padding-right: 22px; background-position: right 6px center; }
 
-.ve-details-code {
+.ve-details .ve-details-code {
   height: auto;
   min-height: 3.5em;
-  padding: 2px var(--size-2-3);
+  padding: 3px var(--ve-details-text);
   font-family: var(--font-monospace);
   font-size: 11px;
+  line-height: 1.4;
   resize: vertical;
 }
 
+.ve-details .ve-details-input:focus,
+.ve-details .ve-details-select:focus,
+.ve-details .ve-details-code:focus,
+.ve-details .ve-details-filter input:focus { border-color: var(--interactive-accent); box-shadow: none; }
+
 .ve-details input[type="checkbox"],
-.ve-details-toggle {
-  flex: none;
+.ve-details .ve-details-toggle {
+  flex: 0 0 16px;
   width: 16px;
   height: 16px;
   margin: 0;
 }
 
-.ve-details-reset,
-.ve-details-icon-button {
-  flex: none;
-  width: 22px;
-  height: 22px;
+/* Valores clicables de Eventos, Salidas y Nodos: texto limpio, nunca botón. */
+.ve-details .ve-details-prop-value > button.ve-details-row-link {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  box-sizing: border-box;
+  width: auto;
+  min-width: 0;
+  height: var(--ve-details-control);
+  min-height: var(--ve-details-control);
+  margin: 0;
+  padding: 0 var(--ve-details-text);
+  overflow: hidden;
+  color: var(--text-normal);
+  font-size: 12px;
+  font-weight: 400;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.ve-details .ve-details-prop-value > button.ve-details-row-link:hover { background: var(--background-modifier-hover); }
+.ve-details .ve-details-node-state { color: var(--text-muted); font-size: 11px; }
+.ve-details .ve-details-node-row[data-state="error"] .ve-details-node-state { color: var(--text-error); }
+.ve-details .ve-details-node-row[data-state="running"] .ve-details-node-state { color: var(--text-accent); }
+
+/* Botones de icono compactos: `+`, `🗑`, `↩`. */
+.ve-details button.ve-details-reset,
+.ve-details button.ve-details-icon-button {
+  display: inline-flex;
+  flex: 0 0 20px;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  min-height: 20px;
+  margin: 0;
   padding: 0;
   color: var(--text-muted);
   font-size: 12px;
@@ -273,113 +388,134 @@
   border: 0;
   border-radius: 3px;
   box-shadow: none;
+  cursor: pointer;
 }
 
-.ve-details-reset:hover,
-.ve-details-icon-button:hover { color: var(--text-normal); background-color: var(--background-modifier-hover); }
+.ve-details button.ve-details-reset:hover,
+.ve-details button.ve-details-icon-button:hover { color: var(--text-normal); background: var(--background-modifier-hover); }
+.ve-details button.ve-details-icon-button:disabled { opacity: 0.4; cursor: default; }
 
-.ve-details-inline-action {
-  height: 22px;
-  padding: 0 var(--size-4-2);
+/* Acción dentro de una fila (Probar consulta, Migrar, Conectar, Quitar enlace). */
+.ve-details button.ve-details-inline-action {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: flex-start;
+  height: var(--ve-details-control);
+  min-height: var(--ve-details-control);
+  margin: 0;
+  padding: 0 var(--ve-details-text);
+  color: var(--text-normal);
   font-size: 12px;
+  font-weight: 400;
+  text-align: left;
+  background: var(--background-primary);
+  border: 1px solid var(--ve-details-line);
+  border-radius: 3px;
+  box-shadow: none;
+  cursor: pointer;
 }
 
-.ve-details-prop-error {
+.ve-details button.ve-details-inline-action:hover:not(:disabled) { background: var(--background-modifier-hover); }
+.ve-details button.ve-details-inline-action:disabled { opacity: 0.5; cursor: default; }
+
+/* Días de la semana. */
+.ve-details .ve-details-chips { display: flex; flex: 1 1 0; flex-wrap: wrap; justify-content: flex-start; gap: 2px; }
+
+.ve-details button.ve-details-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: var(--ve-details-control);
+  min-height: var(--ve-details-control);
+  margin: 0;
+  padding: 0 4px;
+  color: var(--text-muted);
+  font-size: 11px;
+  background: var(--background-primary);
+  border: 1px solid var(--ve-details-line);
+  border-radius: 3px;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.ve-details button.ve-details-chip[aria-pressed="true"] {
+  color: var(--text-on-accent);
+  background: var(--interactive-accent);
+  border-color: var(--interactive-accent);
+}
+
+.ve-details .ve-details-prop-error {
   flex: 1 0 100%;
+  padding: 0 calc(1px + var(--ve-details-text));
   color: var(--text-error);
   font-size: 11px;
   overflow-wrap: anywhere;
 }
 
-.ve-details-row.has-error input,
-.ve-details-row.has-error select,
-.ve-details-row.has-error textarea { border-color: var(--text-error); }
-.ve-details-row.is-readonly.has-error .ve-details-readonly { color: var(--text-error); white-space: normal; }
+.ve-details .ve-details-row.has-error input,
+.ve-details .ve-details-row.has-error select,
+.ve-details .ve-details-row.has-error textarea { border-color: var(--text-error); }
 
-.ve-details-chips { display: flex; flex-wrap: wrap; gap: 2px; }
-
-.ve-details-chip {
-  min-width: 24px;
-  height: 22px;
-  padding: 0 var(--size-2-2);
-  font-size: 11px;
-}
-
-.ve-details-chip[aria-pressed="true"] {
-  color: var(--text-on-accent);
-  background-color: var(--interactive-accent);
-}
-
-/* ── Notas dentro de la rejilla ──────────────────────────────────── */
-
-.ve-details-hint,
-.ve-details-note {
-  margin: 0;
-  color: var(--text-muted);
-  font-size: 11px;
-  overflow-wrap: anywhere;
-}
-
-.ve-details-hint.mod-warning { color: var(--text-warning); }
-.ve-details-note-row { min-height: 24px; }
+.ve-details .ve-details-note-row { min-height: 24px; }
 
 /* ── Bloques: arrays y structs ───────────────────────────────────── */
 
-.ve-details-block-header .ve-details-prop-label { color: var(--text-normal); }
-.ve-details-children { display: grid; }
+.ve-details .ve-details-block-header > .ve-details-prop-label { color: var(--text-normal); }
 
-.ve-details-array-summary {
+.ve-details .ve-details-prop-label > button.ve-details-block-toggle {
   display: flex;
   flex: 1 1 auto;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--size-2-2);
+  justify-content: flex-start;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.ve-details .ve-details-children { display: grid; }
+
+.ve-details .ve-details-array-summary {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
   min-width: 0;
 }
 
-.ve-details-array-actions { display: flex; gap: 2px; }
+.ve-details .ve-details-array-actions { display: flex; gap: 2px; margin-left: auto; }
 
-.ve-details-array-index {
+.ve-details .ve-details-array-index {
   color: var(--text-faint);
   font-family: var(--font-monospace);
   font-size: 11px;
 }
 
-.ve-details-array-content {
+.ve-details .ve-details-array-content {
   display: flex;
   flex: 1 1 auto;
   align-items: center;
-  gap: var(--size-2-2);
+  justify-content: flex-start;
+  gap: 4px;
   min-width: 0;
 }
 
-/* ── Conexiones, saltos y estados ────────────────────────────────── */
-
-.ve-details-link-text,
-.ve-details-jump {
-  flex: 1 1 auto;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.ve-details-jump {
-  height: 22px;
-  padding: 0 var(--size-2-2);
-  color: var(--text-normal);
-  font-size: 12px;
-  text-align: start;
-  background-color: transparent;
-  border-radius: 3px;
-  box-shadow: none;
-}
-
-.ve-details-jump:hover { background-color: var(--background-modifier-hover); }
-
-.ve-details-node-state { color: var(--text-muted); font-size: 11px; }
-.ve-details-node-row[data-state="error"] .ve-details-node-state { color: var(--text-error); }
-.ve-details-node-row[data-state="running"] .ve-details-node-state { color: var(--text-accent); }
+.ve-details .ve-details-array-content:empty { padding: 0 calc(1px + var(--ve-details-text)); }
 
 /* ── Última ejecución ────────────────────────────────────────────── */
 
@@ -391,33 +527,32 @@
   font-size: 11px;
 }
 
-.ve-workflow-editor-result,
-.ve-workflow-dataview-preview { flex: 1 1 100%; min-width: 0; overflow-x: auto; }
-.ve-workflow-dataview-preview:empty { display: none; }
+.ve-details .ve-workflow-editor-result,
+.ve-details .ve-workflow-dataview-preview { flex: 1 1 100%; min-width: 0; overflow-x: auto; }
+.ve-details .ve-workflow-dataview-preview:empty { display: none; }
 
-.ve-details-nested {
+.ve-details .ve-details-nested {
   display: grid;
   flex: 1 1 100%;
-  gap: var(--size-2-2);
-  padding: var(--size-2-3);
+  gap: 4px;
+  padding: 6px;
   border-left: 1px solid var(--ve-details-line);
 }
 
-.ve-details-nested-group { display: grid; gap: var(--size-2-2); }
+.ve-details .ve-details-nested-group { display: grid; gap: 4px; }
 
-.ve-details-nested-node {
+.ve-details .ve-details-nested-node {
   display: grid;
   gap: 2px;
-  padding-top: var(--size-2-2);
+  padding-top: 4px;
   border-top: 1px solid var(--ve-details-line);
 }
 
-.ve-details-node-name { font-weight: 600; overflow-wrap: anywhere; }
+.ve-details .ve-details-node-name { font-weight: 600; overflow-wrap: anywhere; }
 
 /* ── Solo en paneles muy estrechos: una columna ──────────────────── */
 
 @container (max-width: 199px) {
-  .ve-details-row { grid-template-columns: minmax(0, 1fr) var(--ve-details-reset); }
-  .ve-details-prop-label { grid-column: 1 / -1; min-height: 22px; }
-  .ve-details-prop-value { border-left: 0; }
+  .ve-details .ve-details-row { grid-template-columns: minmax(0, 1fr); }
+  .ve-details .ve-details-prop-value { border-left: 0; }
 }

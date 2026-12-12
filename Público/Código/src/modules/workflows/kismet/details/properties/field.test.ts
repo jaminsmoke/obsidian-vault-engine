@@ -65,7 +65,9 @@ describe("property: guardado por campo (P249)", () => {
       key: "paginate.pageSize", control: (cell, commit) => numberControl(cell, { value: 10, onCommit: commit }),
     });
     const reset: HTMLButtonElement | null = row.root.querySelector(".ve-details-reset");
-    expect(reset?.hidden).toBe(false);
+    // Montado tras el control, dentro de la celda de valor.
+    expect(reset?.previousElementSibling?.tagName).toBe("INPUT");
+    expect(reset?.parentElement).toBe(row.value);
     reset?.click();
     await tick();
     expect(saved).toEqual([{ paginate: { path: "items", pageSize: 100, maxPages: 3 } }]);
@@ -76,7 +78,7 @@ describe("property: guardado por campo (P249)", () => {
     const { row } = property(host(), value, {
       key: "query", noReset: true, control: (cell, commit) => textControl(cell, { value: "LIST", onCommit: commit }),
     });
-    expect(row.root.querySelector(".ve-details-reset").hidden).toBe(true);
+    expect(row.root.querySelector(".ve-details-reset")).toBeNull();
     expect(value.lockable).toHaveLength(1);
   });
 });

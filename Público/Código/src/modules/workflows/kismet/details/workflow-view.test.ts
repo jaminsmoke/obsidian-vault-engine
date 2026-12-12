@@ -66,7 +66,7 @@ describe("vista de workflow del panel Details (P250)", () => {
     const general = [...parent.querySelectorAll('[data-detail-section="workflow:general"] .ve-details-prop')]
       .map((row: HTMLElement) => row.dataset.detailKey);
     expect(general).toEqual(["file", "path", "workflow"]);
-    expect(new Set([...parent.querySelectorAll(".ve-details-row")].map((row: HTMLElement) => row.children.length))).toEqual(new Set([3]));
+    expect(new Set([...parent.querySelectorAll(".ve-details-row")].map((row: HTMLElement) => row.children.length))).toEqual(new Set([2]));
     expect(parent.querySelector(".ve-details-hint:not(.ve-details-row *)")).toBeNull();
     const lastRun: HTMLElement | null = parent.querySelector('[data-detail-section="workflow:last-run"] .ve-details-group-body');
     expect(lastRun?.hidden).toBe(true);
@@ -78,7 +78,7 @@ describe("vista de workflow del panel Details (P250)", () => {
     expect(view.rows.size).toBe(2);
     const warning: HTMLElement | null = parent.querySelector('[data-detail-key="event:inicio"] .ve-details-prop-error');
     expect(warning?.hidden).toBe(false);
-    const jump: HTMLButtonElement | null = parent.querySelector('[data-detail-key="return:fin"] button.ve-details-jump');
+    const jump: HTMLButtonElement | null = parent.querySelector('[data-detail-key="return:fin"] button.ve-details-row-link');
     jump?.click();
     expect(selected).toEqual(["fin"]);
 

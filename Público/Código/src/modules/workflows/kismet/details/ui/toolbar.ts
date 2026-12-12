@@ -22,7 +22,7 @@ export function detailToolbar(parent: HTMLElement, actions: readonly DetailActio
   const root = el(parent, "div", { cls: "ve-details-toolbar", attr: { role: "toolbar" } });
   const buttons = new Map<string, HTMLButtonElement>();
   for (const action of actions) {
-    const cls = ["ve-details-action", action.warning ? "mod-warning" : "", action.primary ? "mod-cta" : ""]
+    const cls = ["ve-details-action", action.warning ? "is-warning" : "", action.primary ? "is-primary" : ""]
       .filter(Boolean).join(" ");
     const button = el(root, "button", { cls, attr: { type: "button", "data-action": action.id } });
     if (action.glyph) el(button, "span", { cls: "ve-details-action-glyph", text: action.glyph, attr: { "aria-hidden": "true" } });

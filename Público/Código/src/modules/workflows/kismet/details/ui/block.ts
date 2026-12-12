@@ -29,7 +29,7 @@ export function detailChildren(parent: HTMLElement): HTMLElement {
   const children = el(parent, "div", {
     cls: "ve-details-children", attr: { role: "group", "data-depth": String(depth) },
   });
-  children.style.setProperty("--ve-depth", String(depth));
+  children.style.setProperty("--ve-details-depth", String(depth));
   return children;
 }
 

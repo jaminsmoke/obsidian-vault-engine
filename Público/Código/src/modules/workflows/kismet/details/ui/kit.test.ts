@@ -36,14 +36,17 @@ describe("kit Details (P248)", () => {
   test("DetailRow enseña ↩ solo si difiere del defecto", () => {
     let value: unknown = 100;
     const row = detailRow(root(), { key: "limit", fallback: 100, read: () => value, onReset: () => { value = 100; } });
-    const reset = row.root.querySelector(".ve-details-reset");
-    expect(reset.hidden).toBe(true);
+    expect(row.root.querySelector(".ve-details-reset")).toBeNull();
     value = 20;
     row.refresh();
-    expect(reset.hidden).toBe(false);
+    const reset = row.root.querySelector(".ve-details-reset");
+    // `↩` dentro de la celda de valor, al final; nunca como tercera columna.
+    expect(reset.parentElement).toBe(row.value);
+    expect(row.value.lastElementChild).toBe(reset);
+    expect(row.root.children).toHaveLength(2);
     click(reset);
     row.refresh();
-    expect(reset.hidden).toBe(true);
+    expect(row.root.querySelector(".ve-details-reset")).toBeNull();
     row.setError("mal");
     expect(row.root.classList.contains("has-error")).toBe(true);
   });
@@ -86,7 +89,7 @@ describe("kit Details (P248)", () => {
     const header = list.block.header.root;
     expect(header.classList.contains("ve-details-row")).toBe(true);
     expect([...header.children].map((cell: HTMLElement) => cell.className)).toEqual([
-      "ve-details-prop-label", "ve-details-prop-value", "ve-details-prop-reset",
+      "ve-details-prop-label", "ve-details-prop-value",
     ]);
     expect(header.querySelector(".ve-details-array-count").textContent).toBe("2 elementos");
     expect([...host.querySelectorAll(".ve-details-array-index")].map((cell: HTMLElement) => cell.textContent)).toEqual(["Index [ 0 ]", "Index [ 1 ]"]);
@@ -118,18 +121,18 @@ describe("kit Details (P248)", () => {
     expect(list.block.children.dataset.depth).toBe("1");
     const fields = [...host.querySelectorAll(".ve-details-array-field")]
       .map((row: HTMLElement) => `${row.dataset.detailLabel}@${row.parentElement?.dataset.depth}:${row.children.length}`);
-    expect(fields).toEqual(["Nombre@2:3", "Tipo@2:3"]);
+    expect(fields).toEqual(["Nombre@2:2", "Tipo@2:2"]);
     expect(host.querySelector(".ve-details-array-index").textContent).toBe("n");
   }));
 
-  test("todas las filas tienen los tres carriles, también las notas y las de solo lectura", () => {
+  test("todas las filas tienen exactamente dos columnas, también las notas y las de solo lectura", () => {
     const host: HTMLElement = root();
     detailRow(host, { key: "limit" });
     detailInfo(host, { key: "type", label: "Tipo", text: "Llamada · Herramienta" });
     detailNote(host, "Ayuda");
     const lanes = [...host.querySelectorAll(".ve-details-row")]
       .map((row: HTMLElement) => [...row.children].map((cell: HTMLElement) => cell.className).join(" | "));
-    const lane = "ve-details-prop-label | ve-details-prop-value | ve-details-prop-reset";
+    const lane = "ve-details-prop-label | ve-details-prop-value";
     expect(lanes).toEqual([lane, lane, lane]);
     expect(host.querySelector(".is-readonly .ve-details-readonly").textContent).toBe("Llamada · Herramienta");
     expect(host.querySelector(".ve-details-prop-label").title).toContain("limit");

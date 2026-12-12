@@ -82,7 +82,7 @@ export function renderWorkflowView(parent: HTMLElement, options: WorkflowViewOpt
   if (!events.length) detailNote(general.body, t("wf.details.noEvents"));
 
   const jump = (cell: HTMLElement, id: string, text: string) => {
-    const button = el(cell, "button", { cls: "ve-details-jump", text, attr: { type: "button", title: text } });
+    const button = el(cell, "button", { cls: "ve-details-row-link", text, attr: { type: "button", title: text } });
     button.addEventListener("click", () => options.onSelect(id));
     return button;
   };
