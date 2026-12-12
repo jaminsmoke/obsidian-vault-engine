@@ -5,7 +5,8 @@ import { withLocale } from "../../../../../core/i18n";
 import { detailArray } from "./array";
 import { numberControl, textControl, weekdaysControl } from "./controls";
 import { applyDetailFilter } from "./filter";
-import { detailRow } from "./row";
+import { detailBlock } from "./block";
+import { detailInfo, detailNote, detailRow } from "./row";
 import { detailSection } from "./section";
 import { SectionMemory } from "./state";
 import { detailToolbar } from "./toolbar";
@@ -74,27 +75,88 @@ describe("kit Details (P248)", () => {
     expect(commits).toBe(1);
   }));
 
-  test("DetailArray cuenta, añade, quita y vacía", () => withLocale("es", () => {
+  test("DetailArray: cabecera en la rejilla, Index [ n ], añade, quita y vacía", () => withLocale("es", () => {
     const changes: string[][] = [];
-    const list = detailArray(root(), {
+    const host: HTMLElement = root();
+    const list = detailArray(host, {
       key: "print:columns", title: "Columnas", items: ["a", "b"], create: () => "", memory: new SectionMemory(),
-      render: (row, item) => { const input = textControl(row, { value: item }); return () => input.get(); },
+      render: (item, value) => { const input = textControl(item.value, { value }); return () => input.get(); },
       onChange: (items) => changes.push(items),
     });
-    expect(list.section.root.querySelector(".ve-details-group-count").textContent).toBe("2 elementos");
-    click(list.section.actions.querySelector("button"));
+    const header = list.block.header.root;
+    expect(header.classList.contains("ve-details-row")).toBe(true);
+    expect([...header.children].map((cell: HTMLElement) => cell.className)).toEqual([
+      "ve-details-prop-label", "ve-details-prop-value", "ve-details-prop-reset",
+    ]);
+    expect(header.querySelector(".ve-details-array-count").textContent).toBe("2 elementos");
+    expect([...host.querySelectorAll(".ve-details-array-index")].map((cell: HTMLElement) => cell.textContent)).toEqual(["Index [ 0 ]", "Index [ 1 ]"]);
+    click(header.querySelector('[data-array-action="add"]'));
     expect(list.size()).toBe(3);
     expect(changes).toEqual([]);
-    click(list.section.body.querySelector(".ve-details-array-item .ve-details-icon-button"));
+    click(host.querySelector(".ve-details-array-item .ve-details-icon-button"));
     expect(changes.at(-1)).toEqual(["b", ""]);
-    click(list.section.actions.querySelectorAll("button")[1]);
+    expect(host.querySelector(".ve-details-array-index").textContent).toBe("Index [ 0 ]");
+    click(header.querySelector('[data-array-action="clear"]'));
     expect(changes.at(-1)).toEqual([]);
-    expect(list.section.root.querySelector(".ve-details-group-count").textContent).toBe("0 elementos");
+    expect(header.querySelector(".ve-details-array-count").textContent).toBe("0 elementos");
+    list.setError("mal");
+    expect(header.classList.contains("has-error")).toBe(true);
   }));
+
+  test("DetailArray de structs: subfilas Nombre | Valor sangradas un nivel", () => withLocale("es", () => {
+    const host: HTMLElement = root();
+    const list = detailArray(host, {
+      key: "event:inputs", title: "Parámetros", items: [{ name: "n", type: "number" }], create: () => ({ name: "", type: "text" }),
+      memory: new SectionMemory(), indexLabel: (item, index) => item.name || `[${index}]`,
+      render: (item, value) => {
+        const name = textControl(item.field("Nombre", "name"), { value: value.name });
+        const type = textControl(item.field("Tipo", "type"), { value: value.type });
+        return () => ({ name: name.get(), type: type.get() });
+      },
+      onChange: () => undefined,
+    });
+    expect(list.block.children.dataset.depth).toBe("1");
+    const fields = [...host.querySelectorAll(".ve-details-array-field")]
+      .map((row: HTMLElement) => `${row.dataset.detailLabel}@${row.parentElement?.dataset.depth}:${row.children.length}`);
+    expect(fields).toEqual(["Nombre@2:3", "Tipo@2:3"]);
+    expect(host.querySelector(".ve-details-array-index").textContent).toBe("n");
+  }));
+
+  test("todas las filas tienen los tres carriles, también las notas y las de solo lectura", () => {
+    const host: HTMLElement = root();
+    detailRow(host, { key: "limit" });
+    detailInfo(host, { key: "type", label: "Tipo", text: "Llamada · Herramienta" });
+    detailNote(host, "Ayuda");
+    const lanes = [...host.querySelectorAll(".ve-details-row")]
+      .map((row: HTMLElement) => [...row.children].map((cell: HTMLElement) => cell.className).join(" | "));
+    const lane = "ve-details-prop-label | ve-details-prop-value | ve-details-prop-reset";
+    expect(lanes).toEqual([lane, lane, lane]);
+    expect(host.querySelector(".is-readonly .ve-details-readonly").textContent).toBe("Llamada · Herramienta");
+    expect(host.querySelector(".ve-details-prop-label").title).toContain("limit");
+  });
+
+  test("DetailBlock pliega y el filtro abre el bloque con coincidencias sin recordarlo", () => {
+    const memory = new SectionMemory();
+    const host: HTMLElement = root();
+    const section = detailSection(host, { key: "s", title: "Datos", memory });
+    const block = detailBlock(section.body, { key: "tool:paginate", label: "Paginación", open: false, memory });
+    detailRow(block.children, { key: "paginate.pageSize", label: "Tamaño de página" });
+    detailRow(section.body, { key: "limit", label: "Límite" });
+    detailNote(section.body, "nota");
+    expect(block.children.hidden).toBe(true);
+    expect(applyDetailFilter(host, "tamano")).toBe(1);
+    expect(block.isOpen()).toBe(true);
+    expect(host.querySelector(".ve-details-note-row").hidden).toBe(true);
+    expect(memory.isOpen("tool:paginate", false)).toBe(false);
+    expect(applyDetailFilter(host, "paginacion")).toBe(1);
+    applyDetailFilter(host, "");
+    expect(block.isOpen()).toBe(false);
+    expect(host.querySelector(".ve-details-note-row").hidden).toBe(false);
+  });
 
   test("el filtro oculta propiedades, despliega secciones con coincidencias y restaura", () => {
     const memory = new SectionMemory();
-    const host = root();
+    const host: HTMLElement = root();
     const general = detailSection(host, { key: "g", title: "General", memory });
     detailRow(general.body, { key: "label", label: "Etiqueta" });
     const paging = detailSection(host, { key: "p", title: "Paginación", open: false, memory });

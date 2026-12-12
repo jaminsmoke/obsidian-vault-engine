@@ -26,15 +26,28 @@ export type DetailSection = {
   setCount(count?: number): void;
 };
 
-const registered = new WeakMap<HTMLElement, DetailSection>();
+/** Lo que el filtro necesita de una sección o de un bloque plegable. */
+export type Collapsible = {
+  /** Título con el que también se busca. */
+  title: string;
+  setOpen(open: boolean, remember?: boolean): void;
+  restore(): void;
+};
 
-/** Sección pintada en ese elemento (el filtro la abre y la restaura). */
-export function sectionOf(root: HTMLElement): DetailSection | undefined {
+const registered = new WeakMap<HTMLElement, Collapsible>();
+
+/** Registra un plegable (sección o bloque de array/struct) para el filtro. */
+export function registerCollapsible(root: HTMLElement, collapsible: Collapsible): void {
+  registered.set(root, collapsible);
+}
+
+/** Plegable pintado en ese elemento (el filtro lo abre y lo restaura). */
+export function collapsibleOf(root: HTMLElement): Collapsible | undefined {
   return registered.get(root);
 }
 
 /** Texto del contador: «1 elemento» / «3 elementos». */
-function countLabel(count: number): string {
+export function countLabel(count: number): string {
   return t(count === 1 ? "wf.details.itemsOne" : "wf.details.itemsMany", { count });
 }
 
@@ -82,11 +95,11 @@ export function detailSection(parent: HTMLElement, options: DetailSectionOptions
   };
   setCount(options.count);
 
+  const restore = () => apply(memory.isOpen(options.key, options.open ?? true));
   const section: DetailSection = {
-    root, toggle, actions, body, setCount, setOpen,
+    root, toggle, actions, body, setCount, setOpen, restore,
     isOpen: () => open,
-    restore: () => apply(memory.isOpen(options.key, options.open ?? true)),
   };
-  registered.set(root, section);
+  registerCollapsible(root, { title: options.title, setOpen, restore });
   return section;
 }

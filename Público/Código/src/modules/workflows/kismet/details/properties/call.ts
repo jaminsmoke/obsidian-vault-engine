@@ -12,16 +12,17 @@ import {
   codeControl, numberControl, pathControl, selectControl, textControl, toggleControl,
 } from "../ui/controls";
 import { el } from "../ui/dom";
+import { detailBlock } from "../ui/block";
+import { detailInfo } from "../ui/row";
 import { detailSection } from "../ui/section";
 import { callDestinationProperty } from "./call-destination";
 import { sectionKey, type PropertyContext } from "./context";
-import { hint, property, sectionButton } from "./field";
-import { yamlObject } from "./patch";
+import { mapArray } from "./collections";
+import { actionRow, hint, property } from "./field";
 import { patchForKey } from "../../nodes/defaults";
 
-function yamlText(context: PropertyContext, value: unknown): string {
-  return value === undefined || (typeof value === "object" && value !== null && !Object.keys(value).length)
-    ? "" : context.stringifyYaml(value).trimEnd();
+function dataSection(parent: HTMLElement, context: PropertyContext): HTMLElement {
+  return detailSection(parent, { key: sectionKey(context, "data"), title: t("wf.details.section.data"), memory: context.memory }).body;
 }
 
 function toolProperties(body: HTMLElement, parent: HTMLElement, context: PropertyContext & { node: ToolNode }): void {
@@ -33,60 +34,61 @@ function toolProperties(body: HTMLElement, parent: HTMLElement, context: Propert
   }
   if (!tools.has(node.tool)) tools.set(node.tool, node.tool);
   property<string>(body, context, {
-    key: "tool", noReset: true,
+    key: "tool", label: t("wf.details.tool"), noReset: true,
     control: (cell, commit) => selectControl(cell, {
       value: node.tool, onCommit: commit, choices: [...tools].sort((a, b) => a[1].localeCompare(b[1])),
     }),
   });
-  if (plugin.tools.length === 0) hint(body, t("wf.details.toolsHint"));
   property(body, context, {
     key: "account", label: t("wf.details.account"),
     control: (cell, commit) => textControl(cell, { value: node.account, onCommit: commit }),
   });
-  property(body, context, {
-    key: "args", wide: true, noReset: true,
-    control: (cell, commit) => codeControl(cell, { value: yamlText(context, node.args), rows: 4, onCommit: commit }),
-    toYaml: (text) => yamlObject(text, context.parseYaml, t("wfe.argsObject", { id: node.id })) ?? {},
-  });
+  if (plugin.tools.length === 0) hint(body, t("wf.details.toolsHint"));
 
-  const paging = detailSection(parent, {
-    key: sectionKey(context, "paginate"), title: t("wf.details.section.paginate"), open: Boolean(node.paginate), memory: context.memory,
+  const data = dataSection(parent, context);
+  mapArray(data, context, {
+    key: sectionKey(context, "args"), title: t("wf.details.args"), value: node.args,
+    save: (args) => context.commit({ args }),
+  });
+  const paging = detailBlock(data, {
+    key: sectionKey(context, "paginate"), label: t("wf.details.section.paginate"), open: false, memory: context.memory,
   });
   // Sin `path` no hay paginación: vaciarlo quita el bloque entero.
-  property<string>(paging.body, context, {
-    key: "paginate.path", label: t("wf.details.paginate"), help: t("wf.details.paginateHelp"),
+  property<string>(paging.children, context, {
+    key: "paginate.path", label: t("wf.field.path"), help: t("wf.details.paginateHelp"),
     control: (cell, commit) => textControl(cell, { value: node.paginate?.path, placeholder: t("wf.details.paginatePath"), onCommit: commit }),
     patch: (text) => text.trim()
       ? patchForKey(context.raw, "paginate.path", text.trim())
       : { paginate: undefined },
   });
   if (!node.paginate) return;
-  property(paging.body, context, {
+  property(paging.children, context, {
     key: "paginate.pageSize", label: t("wf.field.pageSize"),
     control: (cell, commit) => numberControl(cell, { value: node.paginate?.pageSize, min: 1, max: 100, onCommit: commit }),
   });
-  property(paging.body, context, {
+  property(paging.children, context, {
     key: "paginate.maxPages", label: t("wf.field.maxPages"),
     control: (cell, commit) => numberControl(cell, { value: node.paginate?.maxPages, min: 1, max: 20, onCommit: commit }),
   });
 }
 
-function contractPanel(parent: HTMLElement, contract: CallContract): void {
+/** Contrato del workflow destino como filas de solo lectura `Nombre | valor`. */
+function contractRows(parent: HTMLElement, contract: CallContract): void {
   parent.replaceChildren();
-  const line = (text: string) => el(parent, "div", { cls: "ve-details-note", text });
+  const row = (key: string, label: string, text: string) => detailInfo(parent, { key: `contract.${key}`, label, text });
   if (contract.status !== "ok") {
-    line(contract.message ?? t("wf.details.contractMissing"));
-    line(t("wf.details.contractKeepRef"));
+    row("status", t("wf.details.contractStatus"), contract.message ?? t("wf.details.contractMissing"));
+    hint(parent, t("wf.details.contractKeepRef"));
     return;
   }
-  if (contract.path) line(`${contract.path}${contract.event ? ` · ${contract.event}` : ""}`);
+  if (contract.path) row("file", t("wf.details.file"), `${contract.path}${contract.event ? ` · ${contract.event}` : ""}`);
   const inputs = Object.keys(contract.inputs);
-  line(`${t("wf.details.contractInputs")}: ${inputs.length
+  row("inputs", t("wf.details.contractInputs"), inputs.length
     ? inputs.map((name) => `${name}: ${formatInputSpec(contract.inputs[name])}`).join(" · ")
-    : t("wf.details.contractNoInputs")}`);
-  line(`${t("wf.details.contractOutputs")}: ${contract.outputs.length ? contract.outputs.join(" · ") : t("wf.details.contractNoOutputs")}`);
-  if (contract.unnamedReturns > 0) line(t("wf.details.contractUnnamed", { count: String(contract.unnamedReturns) }));
-  line(t("wf.details.contractEmptyOutput"));
+    : t("wf.details.contractNoInputs"));
+  row("outputs", t("wf.details.contractOutputs"), contract.outputs.length ? contract.outputs.join(" · ") : t("wf.details.contractNoOutputs"));
+  if (contract.unnamedReturns > 0) hint(parent, t("wf.details.contractUnnamed", { count: String(contract.unnamedReturns) }));
+  hint(parent, t("wf.details.contractEmptyOutput"));
 }
 
 function workflowCallProperties(body: HTMLElement, parent: HTMLElement, context: PropertyContext & { node: CallNode }): void {
@@ -120,23 +122,26 @@ function workflowCallProperties(body: HTMLElement, parent: HTMLElement, context:
       return output;
     },
   });
-  property(body, context, {
-    key: "with", wide: true,
-    control: (cell, commit) => codeControl(cell, { value: yamlText(context, node.with), rows: 3, onCommit: commit }),
-    toYaml: async (text) => {
-      const values = yamlObject(text, context.parseYaml, t("wfe.withObject", { id: node.id }));
-      await checked(node.workflow, values, node.output);
-      return values;
+
+  const data = dataSection(parent, context);
+  mapArray(data, context, {
+    key: sectionKey(context, "with"), title: t("wf.details.with"), value: node.with,
+    save: async (values) => {
+      const next = Object.keys(values).length ? values : undefined;
+      await checked(node.workflow, next, node.output);
+      await context.commit({ with: next });
     },
   });
-  const contract = detailSection(parent, { key: sectionKey(context, "contract"), title: t("wf.details.contract"), memory: context.memory });
-  void plugin.workflows.resolveCallContract(node.workflow).then((found) => contractPanel(contract.body, found));
+  const contract = detailBlock(data, {
+    key: sectionKey(context, "contract"), label: t("wf.details.contract"), open: false, memory: context.memory,
+  });
+  void plugin.workflows.resolveCallContract(node.workflow).then((found) => contractRows(contract.children, found));
 }
 
 function dataviewProperties(body: HTMLElement, context: PropertyContext & { node: DataviewNode }): void {
   const { node, plugin } = context;
   property(body, context, {
-    key: "query", label: t("wf.details.query"), wide: true, noReset: true,
+    key: "query", label: t("wf.details.query"), tall: true, noReset: true,
     control: (cell, commit) => codeControl(cell, { value: node.query, placeholder: t("wf.details.queryPlaceholder"), rows: 4, onCommit: commit }),
   });
   property(body, context, {
@@ -147,30 +152,32 @@ function dataviewProperties(body: HTMLElement, context: PropertyContext & { node
     key: "origin", label: t("wf.details.origin"),
     control: (cell, commit) => textControl(cell, { value: node.origin, placeholder: t("wf.details.originPlaceholder"), onCommit: commit }),
   });
-  const status = el(body, "div", { cls: "ve-details-note", attr: { role: "status" } });
-  const preview = el(body, "div", { cls: "ve-workflow-dataview-preview" });
-  const test = sectionButton(body, context, t("wf.details.testQuery"), () => {
-    void (async () => {
-      test.disabled = true;
-      status.textContent = t("wf.details.testing");
-      preview.replaceChildren();
-      try {
-        const settings = parseDataviewSettings({ query: node.query, limit: node.limit, origin: node.origin }, node.id);
-        const inputs = context.start ? resolveInputs(context.start, {}) : {};
-        const rows = await runDataviewQuery(plugin.app, plugin.settings, interpolateInputs(settings.query, inputs), {
-          limit: settings.limit,
-          origin: settings.origin ? interpolateInputs(settings.origin, inputs) : context.path,
-        });
-        new WorkflowOutput().renderValue(preview, rows);
-        status.textContent = t("wf.details.testOk", { count: rows.length });
-      } catch (error) {
-        status.textContent = errorMessage(error);
-      } finally {
-        test.disabled = false;
-      }
-    })();
+  const { row, button: test } = actionRow(body, context, {
+    key: "test", label: t("wf.details.testLabel"), button: t("wf.details.testQuery"),
+    onClick: () => {
+      void (async () => {
+        test.disabled = true;
+        status.textContent = t("wf.details.testing");
+        preview.replaceChildren();
+        try {
+          const settings = parseDataviewSettings({ query: node.query, limit: node.limit, origin: node.origin }, node.id);
+          const inputs = context.start ? resolveInputs(context.start, {}) : {};
+          const rows = await runDataviewQuery(plugin.app, plugin.settings, interpolateInputs(settings.query, inputs), {
+            limit: settings.limit,
+            origin: settings.origin ? interpolateInputs(settings.origin, inputs) : context.path,
+          });
+          new WorkflowOutput().renderValue(preview, rows);
+          status.textContent = t("wf.details.testOk", { count: rows.length });
+        } catch (error) {
+          status.textContent = errorMessage(error);
+        } finally {
+          test.disabled = false;
+        }
+      })();
+    },
   });
-  body.insertBefore(test, status);
+  const status = el(row.value, "span", { cls: "ve-details-note", attr: { role: "status" } });
+  const preview = el(detailInfo(body, { key: "preview", label: t("wf.details.preview") }).value, "div", { cls: "ve-workflow-dataview-preview" });
 }
 
 function templaterProperties(body: HTMLElement, context: PropertyContext & { node: TemplaterNode }): void {
@@ -196,7 +203,11 @@ function templaterProperties(body: HTMLElement, context: PropertyContext & { nod
   });
 }
 
-/** Familia Llamada (P249): destino común y los campos de cada destino. */
+/**
+ * Familia Llamada (P254, orden canónico): «Llamada» con el destino y el
+ * recurso de cada destino; después «Datos» con argumentos, paginación,
+ * entradas y contrato.
+ */
 export function callProperties(parent: HTMLElement, context: PropertyContext): void {
   const { node } = context;
   const section = detailSection(parent, { key: "call:target", title: t("wf.details.section.call"), memory: context.memory });

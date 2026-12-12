@@ -7,9 +7,10 @@ import { renderGraphControls } from "./graph-controls";
 import { textControl } from "./ui/controls";
 import { el } from "./ui/dom";
 import { applyDetailFilter, detailFilter } from "./ui/filter";
-import { detailRow } from "./ui/row";
+import { detailInfo, detailNote, detailRow } from "./ui/row";
 import { detailSection } from "./ui/section";
 import type { SectionMemory } from "./ui/state";
+import { detailToolbar } from "./ui/toolbar";
 import { eventNeedsWorkflow, eventsOf, eventTrigger, outputsOf, sharedWorkflowId } from "./workflow-summary";
 
 export type WorkflowViewOptions = {
@@ -22,6 +23,10 @@ export type WorkflowViewOptions = {
   onSelect: (id: string) => void;
   /** Valida y guarda el id en todos los eventos; lanza con el mensaje. */
   setWorkflowId: (workflow: string) => Promise<void>;
+  /** Ejecuta el workflow desde ese evento (necesita el editor abierto). */
+  onRun?: (event: string) => void;
+  /** Hay resultado o error de la última ejecución: «Última ejecución» abierta. */
+  hasRun?: boolean;
 };
 
 export type WorkflowView = {
@@ -34,26 +39,34 @@ export type WorkflowView = {
 };
 
 /**
- * Vista de workflow sin nodo elegido (P250): General (archivo e id del
- * workflow), Eventos, Salidas, Nodos, Última ejecución y Conexiones.
+ * Vista de workflow sin nodo elegido (P254, orden canónico): banda (archivo,
+ * Ejecutar workflow, filtro) → General → Eventos → Salidas → Nodos →
+ * Última ejecución → Conectar por nombre. Todo en la rejilla `Nombre | Valor | ↩`.
  */
 export function renderWorkflowView(parent: HTMLElement, options: WorkflowViewOptions): WorkflowView {
   const { path, draft, memory } = options;
   const { graph } = draft;
+  const file = path.split("/").pop() ?? path;
+  const events = eventsOf(graph);
+  const runnable = events.find((node) => node.event === "manual") ?? events[0];
   const root = el(parent, "div", { cls: "ve-details-workflow-view" });
-  const header = el(root, "div", { cls: "ve-details-node-header" });
-  const title = el(header, "div", { cls: "ve-details-node-title" });
+  const band = el(root, "div", { cls: "ve-details-band" });
+  const title = el(band, "div", { cls: "ve-details-band-title" });
   el(title, "span", { cls: "ve-details-node-icon", attr: { "aria-hidden": "true" } });
-  el(title, "span", { cls: "ve-details-node-type", text: path.split("/").pop() ?? path });
-  const filterInput = detailFilter(root, () => body);
+  el(title, "span", { cls: "ve-details-band-name", text: file, attr: { title: path } });
+  const toolbar = detailToolbar(band, [{
+    id: "run", label: t("wf.details.runWorkflow"), glyph: "▶", primary: true,
+    onClick: () => { if (runnable) options.onRun?.(runnable.id); },
+  }]);
+  const canRun = Boolean(options.live && options.onRun && runnable);
+  toolbar.setDisabled("run", !canRun);
+  const filterInput = detailFilter(band, () => body);
   const body = el(root, "div", { cls: "ve-details-node-body" });
 
-  // General
+  // 1. General
   const general = detailSection(body, { key: "workflow:general", title: t("wf.details.section.general"), memory });
-  detailRow(general.body, { key: "file", label: t("wf.details.file") }).value.textContent = path.split("/").pop() ?? path;
-  const location = detailRow(general.body, { key: "path", label: t("wf.details.location") });
-  el(location.value, "span", { cls: "ve-details-note", text: path });
-  const events = eventsOf(graph);
+  detailInfo(general.body, { key: "file", label: t("wf.details.file"), text: file });
+  detailInfo(general.body, { key: "path", label: t("wf.details.location"), text: path });
   const shared = sharedWorkflowId(graph);
   const mixed = new Set(events.map((node) => node.workflow).filter(Boolean)).size > 1;
   const idRow = detailRow(general.body, { key: "workflow", help: t("wf.details.workflowIdHelp") });
@@ -65,37 +78,38 @@ export function renderWorkflowView(parent: HTMLElement, options: WorkflowViewOpt
     },
   });
   if (!events.length) idControl.setDisabled(true);
-  if (mixed) el(general.body, "p", { cls: "ve-details-hint mod-warning", text: t("wf.details.workflowIdMixed") });
-  if (!events.length) el(general.body, "p", { cls: "ve-details-hint", text: t("wf.details.noEvents") });
+  if (mixed) detailNote(general.body, t("wf.details.workflowIdMixed"), true);
+  if (!events.length) detailNote(general.body, t("wf.details.noEvents"));
 
-  // Eventos
-  const eventSection = detailSection(body, {
-    key: "workflow:events", title: t("wf.details.section.events"), count: events.length, memory,
-  });
   const jump = (cell: HTMLElement, id: string, text: string) => {
-    const button = el(cell, "button", { cls: "ve-details-jump", text, attr: { type: "button" } });
+    const button = el(cell, "button", { cls: "ve-details-jump", text, attr: { type: "button", title: text } });
     button.addEventListener("click", () => options.onSelect(id));
     return button;
   };
+
+  // 2. Eventos: `Etiqueta | Subtipo · detalle`
+  const eventSection = detailSection(body, {
+    key: "workflow:events", title: t("wf.details.section.events"), count: events.length, memory,
+  });
   for (const node of events) {
-    const row = detailRow(eventSection.body, { key: `event:${node.id}`, label: node.label ?? node.id });
+    const row = detailRow(eventSection.body, { key: `event:${node.id}`, label: node.label ?? node.id, help: node.id });
     jump(row.value, node.id, eventTrigger(node));
     if (eventNeedsWorkflow(node)) row.setError(t("wf.event.needsWorkflow"));
   }
 
-  // Salidas
+  // 3. Salidas: `Nombre | Nodo`
   const outputs = outputsOf(graph);
   const outputSection = detailSection(body, {
-    key: "workflow:outputs", title: t("wf.details.section.outputs"), count: outputs.length, memory,
+    key: "workflow:outputs", title: t("wf.details.section.outputs"), count: outputs.length, open: outputs.length > 0, memory,
   });
   for (const node of outputs) {
     const row = detailRow(outputSection.body, { key: `return:${node.id}`, label: node.name });
     const columns = Object.keys(node.base ?? {});
     jump(row.value, node.id, [node.label ?? node.id, columns.length ? columns.join(", ") : ""].filter(Boolean).join(" · "));
   }
-  if (!outputs.length) el(outputSection.body, "p", { cls: "ve-details-hint", text: t("wf.details.contractNoOutputs") });
+  if (!outputs.length) detailNote(outputSection.body, t("wf.details.contractNoOutputs"));
 
-  // Nodos
+  // 4. Nodos (plegada): `Etiqueta | Estado`
   const nodes = detailSection(body, {
     key: "workflow:nodes", title: t("wf.details.section.nodes"), count: graph.nodes.size, open: false, memory,
   });
@@ -104,21 +118,23 @@ export function renderWorkflowView(parent: HTMLElement, options: WorkflowViewOpt
     const name = node.label ?? nodeLibrary[node.type].title;
     const row = detailRow(nodes.body, { key: `node:${id}`, label: name, help: `${nodeLibrary[node.type].title} · ${id}` });
     row.root.classList.add("ve-details-node-row");
-    const button = jump(row.value, id, nodeLibrary[node.type].title);
-    rows.set(id, { button, status: el(row.value, "span", { cls: "ve-details-node-state" }) });
+    const button = jump(row.value, id, "");
+    const status = el(button, "span", { cls: "ve-details-node-state", text: nodeLibrary[node.type].title });
+    rows.set(id, { button, status });
   }
 
-  // Última ejecución
-  const run = detailSection(body, { key: "workflow:last-run", title: t("wf.details.lastRun"), memory });
-  const status = el(run.body, "div", { cls: "ve-workflow-status", attr: { role: "status" } });
-  const results = el(run.body, "div", { cls: "ve-workflow-editor-result" });
+  // 5. Última ejecución: `Estado | …` y `Resultado | …`
+  const run = detailSection(body, { key: "workflow:last-run", title: t("wf.details.lastRun"), open: Boolean(options.hasRun), memory });
+  const status = el(detailInfo(run.body, { key: "run.status", label: t("wf.details.runStatus") }).value, "span", {
+    cls: "ve-workflow-status", attr: { role: "status" },
+  });
+  const resultRow = detailInfo(run.body, { key: "run.result", label: t("wf.details.runResult") });
+  resultRow.root.classList.add("is-tall");
+  const results = el(resultRow.value, "div", { cls: "ve-workflow-editor-result" });
 
-  // Conexiones: enlace elegido en el grafo y, plegado, «Conectar por nombre»
+  // 6. Conectar por nombre (plegada): `Desde | select`, `Hasta | select`, `Conectar`.
   let connections: WorkflowView["connections"];
-  if (options.live) {
-    const links = detailSection(body, { key: "workflow:connections", title: t("wf.editor.connections"), memory });
-    connections = renderGraphControls(links.body, options.live, options.live.detailsState());
-  }
+  if (options.live) connections = renderGraphControls(body, options.live, options.live.detailsState(), memory);
 
   filterInput.value = options.filter.query;
   filterInput.addEventListener("input", () => { options.filter.query = filterInput.value; });
@@ -126,6 +142,9 @@ export function renderWorkflowView(parent: HTMLElement, options: WorkflowViewOpt
 
   return {
     status, rows, results, connections,
-    setLocked: (locked) => { idControl.setDisabled(locked || !events.length); },
+    setLocked: (locked) => {
+      idControl.setDisabled(locked || !events.length);
+      toolbar.setDisabled("run", locked || !canRun);
+    },
   };
 }

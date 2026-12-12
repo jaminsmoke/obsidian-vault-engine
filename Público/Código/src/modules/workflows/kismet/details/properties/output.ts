@@ -1,16 +1,23 @@
 import type { VeColumn } from "../../../../../core/data";
 import { t } from "../../../../../core/i18n";
 import { errorMessage } from "../../../../../core/runtime/errors";
+import { patchForKey } from "../../nodes/defaults";
 import type { PrintNode, ReturnNode } from "../../nodes/types";
-import { detailArray } from "../ui/array";
-import { codeControl, selectControl, textControl } from "../ui/controls";
-import { el } from "../ui/dom";
+import { detailArray, indexLabel } from "../ui/array";
+import { detailBlock } from "../ui/block";
+import { selectControl, textControl } from "../ui/controls";
 import { detailSection } from "../ui/section";
+import { mapArray } from "./collections";
 import { sectionKey, type PropertyContext } from "./context";
 import { property } from "./field";
-import { yamlObject } from "./patch";
 
 const formats = ["auto", "text", "json", "list", "table"] as const;
+const directions = ["asc", "desc"] as const;
+const sortTypes = ["text", "number", "date"] as const;
+
+function dataSection(parent: HTMLElement, context: PropertyContext): HTMLElement {
+  return detailSection(parent, { key: sectionKey(context, "data"), title: t("wf.details.section.data"), memory: context.memory }).body;
+}
 
 function printProperties(parent: HTMLElement, body: HTMLElement, context: PropertyContext & { node: PrintNode }): void {
   const { node } = context;
@@ -26,24 +33,18 @@ function printProperties(parent: HTMLElement, body: HTMLElement, context: Proper
   property(body, context, {
     key: "link", control: (cell, commit) => textControl(cell, { value: node.link, placeholder: t("wf.details.linkPlaceholder"), onCommit: commit }),
   });
-  property(body, context, {
-    key: "sort", wide: true,
-    control: (cell, commit) => codeControl(cell, {
-      value: node.sort ? context.stringifyYaml(node.sort).trimEnd() : "", placeholder: t("wf.details.sortPlaceholder"), rows: 2, onCommit: commit,
-    }),
-    toYaml: (text) => yamlObject(text, context.parseYaml, t("wfe.sortPath", { id: node.id })),
-  });
 
-  const error = (box: HTMLElement) => box.querySelector<HTMLElement>(".ve-details-array-error")
-    ?? el(box, "div", { cls: "ve-details-prop-error ve-details-array-error", attr: { role: "alert" } });
-  // Columnas como array tipo Unreal: ruta y título por fila; se conservan `format` y `link`.
-  const columns = detailArray<VeColumn>(parent, {
+  const data = dataSection(parent, context);
+  // Columnas como array tipo Unreal: Ruta y Título por elemento; se conservan `format` y `link`.
+  const columns = detailArray<VeColumn>(data, {
     key: sectionKey(context, "columns"), title: t("wf.field.columns"), items: node.columns, memory: context.memory,
     create: () => ({ path: "" }),
-    render: (row, column, _index, changed) => {
-      row.classList.add("ve-details-column");
-      const path = textControl(row, { value: column.path, placeholder: "path", onCommit: changed });
-      const label = textControl(row, { value: column.label, placeholder: t("wf.field.label"), onCommit: changed });
+    indexLabel: (column, index) => column.label?.trim() || column.path.trim() || indexLabel(index),
+    render: (item, column, _index, changed) => {
+      const path = textControl(item.field(t("wf.field.path"), "path"), { value: column.path, placeholder: "path", onCommit: changed });
+      const label = textControl(item.field(t("wf.details.columnTitle"), "label"), {
+        value: column.label, placeholder: t("wf.field.label"), onCommit: changed,
+      });
       context.lockable.push(path, label);
       return () => {
         const next: VeColumn = { ...column, path: path.get().trim() };
@@ -54,38 +55,60 @@ function printProperties(parent: HTMLElement, body: HTMLElement, context: Proper
       };
     },
     onChange: (items) => {
-      const box = error(columns.section.body);
-      box.hidden = true;
+      columns.setError();
       const kept = items.filter((column) => column.path);
-      void context.commit({ columns: kept.length ? kept : undefined }).catch((failure: unknown) => {
-        box.textContent = errorMessage(failure);
-        box.hidden = false;
-      });
+      void context.commit({ columns: kept.length ? kept : undefined })
+        .catch((failure: unknown) => columns.setError(errorMessage(failure)));
     },
+  });
+
+  // Orden como struct: Ruta (vacía = sin orden), Dirección y Tipo.
+  const sort = detailBlock(data, { key: sectionKey(context, "sort"), label: t("wf.field.sort"), open: Boolean(node.sort), memory: context.memory });
+  property<string>(sort.children, context, {
+    key: "sort.path", label: t("wf.field.path"),
+    control: (cell, commit) => textControl(cell, { value: node.sort?.path, placeholder: "path", onCommit: commit }),
+    patch: (text) => text.trim() ? patchForKey(context.raw, "sort.path", text.trim()) : { sort: undefined },
+  });
+  if (!node.sort) return;
+  property<(typeof directions)[number]>(sort.children, context, {
+    key: "sort.direction", label: t("wf.details.sortDirection"), noReset: true,
+    control: (cell, commit) => selectControl(cell, {
+      value: node.sort?.direction, onCommit: commit, choices: directions.map((value) => [value, t(`wf.details.sort.${value}`)] as const),
+    }),
+  });
+  property<(typeof sortTypes)[number]>(sort.children, context, {
+    key: "sort.as", label: t("wf.details.sortAs"), noReset: true,
+    control: (cell, commit) => selectControl(cell, {
+      value: node.sort?.as, onCommit: commit, choices: sortTypes.map((value) => [value, t(`wf.details.sort.${value}`)] as const),
+    }),
   });
 }
 
-function returnProperties(body: HTMLElement, context: PropertyContext & { node: ReturnNode }): void {
+function returnProperties(parent: HTMLElement, body: HTMLElement, context: PropertyContext & { node: ReturnNode }): void {
   const { node } = context;
   property(body, context, {
     key: "name", noReset: true,
     control: (cell, commit) => textControl(cell, { value: node.name, onCommit: commit }),
     toYaml: (text) => text.trim(),
   });
-  property(body, context, {
-    key: "base", label: t("wf.details.base"), wide: true,
-    control: (cell, commit) => codeControl(cell, {
-      value: node.base ? context.stringifyYaml(node.base).trimEnd() : "", placeholder: t("wf.details.basePlaceholder"), rows: 3, onCommit: commit,
-    }),
-    toYaml: (text) => yamlObject(text, context.parseYaml, t("wfe.baseColumns", { id: node.id })),
+  mapArray(dataSection(parent, context), context, {
+    key: sectionKey(context, "base"), title: t("wf.details.base"), value: node.base, plain: true,
+    save: (base) => context.commit({ base: Object.keys(base).length ? base : undefined }),
   });
 }
 
-/** Familia Salida (P249): mostrar resultados y devolver una salida con nombre. */
+/**
+ * Familia Salida (P254, orden canónico): «Presentación» (mostrar: Formato,
+ * Elemento, Enlace) o «Publicación» (devolver: Nombre); después «Datos» con
+ * columnas y orden, o los campos de `base`.
+ */
 export function outputProperties(parent: HTMLElement, context: PropertyContext): void {
   const { node } = context;
   if (node.type !== "print" && node.type !== "return") return;
-  const section = detailSection(parent, { key: sectionKey(context, "output"), title: t("wf.details.section.output"), memory: context.memory });
+  const section = detailSection(parent, {
+    key: sectionKey(context, "output"), memory: context.memory,
+    title: t(node.type === "print" ? "wf.details.section.present" : "wf.details.section.publish"),
+  });
   if (node.type === "print") printProperties(parent, section.body, { ...context, node });
-  else returnProperties(section.body, { ...context, node });
+  else returnProperties(parent, section.body, { ...context, node });
 }

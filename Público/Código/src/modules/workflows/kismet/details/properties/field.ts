@@ -2,7 +2,7 @@ import { errorMessage } from "../../../../../core/runtime/errors";
 import { defaultValue, patchForKey } from "../../nodes/defaults";
 import type { Control } from "../ui/controls";
 import { el } from "../ui/dom";
-import { detailRow, type DetailRow } from "../ui/row";
+import { detailNote, detailRow, type DetailRow } from "../ui/row";
 import type { PropertyContext } from "./context";
 
 export type PropertySpec<T> = {
@@ -10,7 +10,8 @@ export type PropertySpec<T> = {
   key: string;
   label?: string;
   help?: string;
-  wide?: boolean;
+  /** Control alto (código, chips): la fila se alinea arriba. */
+  tall?: boolean;
   /** Pinta el control en la celda; `commit` guarda el valor actual. */
   control: (cell: HTMLElement, commit: () => void) => Control<T>;
   /**
@@ -49,7 +50,7 @@ export function property<T>(parent: HTMLElement, context: PropertyContext, spec:
     }
   };
   const row = detailRow(parent, {
-    key: spec.key, label: spec.label, help: spec.help, wide: spec.wide, fallback,
+    key: spec.key, label: spec.label, help: spec.help, tall: spec.tall, fallback,
     read: () => holder.control?.get(),
     onReset: spec.noReset ? undefined : () => void save(() => patchForKey(context.raw, spec.key, fallback)),
   });
@@ -66,15 +67,18 @@ export function property<T>(parent: HTMLElement, context: PropertyContext, spec:
   return { row, control };
 }
 
-/** Texto de ayuda bajo una sección (no es una propiedad: el filtro no lo cuenta). */
+/** Nota de ayuda o aviso en la rejilla (no es una propiedad: el filtro la oculta al buscar). */
 export function hint(parent: HTMLElement, text: string, warning = false): HTMLElement {
-  return el(parent, "p", { cls: warning ? "ve-details-hint mod-warning" : "ve-details-hint", text });
+  return detailNote(parent, text, warning);
 }
 
-/** Botón de acción dentro de una sección (probar consulta, migrar…). */
-export function sectionButton(parent: HTMLElement, context: PropertyContext, label: string, onClick: () => void): HTMLButtonElement {
-  const button = el(parent, "button", { cls: "ve-details-inline-action", text: label, attr: { type: "button" } });
-  button.addEventListener("click", onClick);
+/** Fila de acción en la rejilla: `Nombre | [botón]` (probar consulta, migrar…). */
+export function actionRow(
+  parent: HTMLElement, context: PropertyContext, options: { key: string; label: string; button: string; onClick: () => void },
+): { row: DetailRow; button: HTMLButtonElement } {
+  const row = detailRow(parent, { key: options.key, label: options.label });
+  const button = el(row.value, "button", { cls: "ve-details-inline-action", text: options.button, attr: { type: "button" } });
+  button.addEventListener("click", options.onClick);
   context.lockable.push({ setDisabled: (disabled) => { button.disabled = disabled; } });
-  return button;
+  return { row, button };
 }

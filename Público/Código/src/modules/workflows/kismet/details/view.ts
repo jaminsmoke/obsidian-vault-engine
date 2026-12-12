@@ -11,7 +11,8 @@ import { isRecord } from "../../../../core/data/guards";
 import { renderNodeView, type NodeView } from "./node-view";
 import { eventReaching, nodeIdProblem, patchProblem } from "./properties/patch";
 import { paintResults } from "./results";
-import { renderTrace, stateTrace } from "./trace";
+import { stateTrace, traceRows } from "./trace";
+import { detailInfo, detailNote } from "./ui/row";
 import { sectionMemory } from "./ui/state";
 import { renderWorkflowView, type WorkflowView } from "./workflow-view";
 import { writeWorkflowId, writeWorkflowNode } from "./write";
@@ -177,6 +178,8 @@ export class WorkflowDetailsView extends ItemView {
           this.render();
         },
         setWorkflowId: (workflow) => this.saveWorkflowId(path, draft, workflow),
+        onRun: (event) => this.live?.runEvent(event),
+        hasRun: this.hasRun(path),
       });
       this.runParts = { workflow: view };
     }
@@ -222,7 +225,7 @@ export class WorkflowDetailsView extends ItemView {
     const notify = (message: string) => { new Notice(message); };
     return renderNodeView(parent, {
       card, draft, path, plugin: this.plugin, live: this.live, start: start?.type === "event" ? start : undefined,
-      memory: sectionMemory, filter: this.filter, raw,
+      memory: sectionMemory, filter: this.filter, raw, hasRun: this.hasRun(path, card.node.id),
       parseYaml: (source) => parseYaml(source) as unknown,
       stringifyYaml: (value) => stringifyYaml(value),
       commit: (patch, notice) => this.commit(path, draft, card, raw, patch, notice),
@@ -278,6 +281,15 @@ export class WorkflowDetailsView extends ItemView {
     if (notice) new Notice(notice);
   }
 
+  /** ¿Hay resultado o error que enseñar? (abre «Última ejecución»). */
+  private hasRun(path: string, node?: string): boolean {
+    const snapshot = this.plugin.workflows.snapshot(path);
+    if (!snapshot || snapshot.status === "running") return false;
+    if (!node) return true;
+    const state = snapshot.nodes.get(node);
+    return state?.status === "done" || state?.status === "error";
+  }
+
   private renderRun(): void {
     const { runParts: parts, draft, path } = this;
     if (!parts || !draft || !path) return;
@@ -306,19 +318,22 @@ export class WorkflowDetailsView extends ItemView {
         else view.results.empty();
         parts.shown = completed;
       }
-      view.results.hidden = !completed || view.results.childElementCount === 0;
+      const resultRow = view.results.closest<HTMLElement>(".ve-details-row") ?? view.results;
+      resultRow.hidden = !completed || view.results.childElementCount === 0;
       return;
     }
     if (!this.selected || !parts.node) return;
     const run = parts.node.lastRun;
     run.empty();
-    run.createDiv({ cls: "ve-workflow-status", text: label });
     const state = snapshot?.nodes.get(this.selected);
     const current = draft.graph.nodes.get(this.selected);
-    if (state && current) run.createDiv({ cls: "ve-workflow-detail", text: describeNodeState(current, state) });
-    if (state?.status === "error") run.createDiv({ cls: "ve-details-error", text: state.message });
+    detailInfo(run, { key: "run.status", label: t("wf.details.runStatus"), text: state && current ? describeNodeState(current, state) : label });
+    if (state?.status === "error") {
+      const error = detailInfo(run, { key: "run.error", label: t("wf.details.runError"), text: state.message });
+      error.root.classList.add("has-error");
+    }
     const trace = stateTrace(state);
-    if (trace) renderTrace(run, trace, 0);
-    else run.createDiv({ cls: "ve-workflow-status", text: t("wf.details.noTrace") });
+    if (trace) traceRows(run, trace);
+    else detailNote(run, t("wf.details.noTrace"));
   }
 }

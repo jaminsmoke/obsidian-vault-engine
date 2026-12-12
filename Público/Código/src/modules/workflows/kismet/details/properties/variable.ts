@@ -4,7 +4,7 @@ import { detailSection } from "../ui/section";
 import { sectionKey, type PropertyContext } from "./context";
 import { hint, property } from "./field";
 
-/** Familia Variable (P249): qué variable declarada se asigna y con qué valor. */
+/** Familia Variable (P254, orden canónico): «Asignación» con Variable y Valor; las notas, al final. */
 export function variableProperties(parent: HTMLElement, context: PropertyContext): void {
   const { node, start } = context;
   if (node.type !== "set") return;
@@ -21,9 +21,8 @@ export function variableProperties(parent: HTMLElement, context: PropertyContext
       return name;
     },
   });
-  if (!declared.length) hint(section.body, t("wf.details.varsHint"));
   property(section.body, context, {
-    key: "value", label: t("wf.details.setValue"), wide: true, noReset: true,
+    key: "value", label: t("wf.details.setValue"), tall: true, noReset: true,
     control: (cell, commit) => codeControl(cell, {
       value: node.value === undefined ? "" : context.stringifyYaml(node.value).trimEnd(), rows: 3, onCommit: commit,
     }),
@@ -33,5 +32,6 @@ export function variableProperties(parent: HTMLElement, context: PropertyContext
       return value;
     },
   });
+  if (!declared.length) hint(section.body, t("wf.details.varsHint"));
   hint(section.body, t("wf.summary.setNext"));
 }

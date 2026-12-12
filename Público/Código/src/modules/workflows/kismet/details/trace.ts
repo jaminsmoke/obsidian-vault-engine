@@ -1,6 +1,7 @@
 import { prettyJson } from "../../../../core/data/json";
 import { t } from "../../../../core/i18n";
 import type { NestedTrace, WorkflowNodeState, WorkflowTrace } from "../../run-types";
+import { detailInfo } from "./ui/row";
 
 function renderPreview(parent: HTMLElement, data: unknown): void {
   const text = typeof data === "string" ? data : prettyJson(data);
@@ -12,7 +13,36 @@ export function stateTrace(state: WorkflowNodeState | undefined): WorkflowTrace 
   return undefined;
 }
 
-export function renderTrace(parent: HTMLElement, trace: WorkflowTrace, depth: number): void {
+/**
+ * Traza del nodo en la rejilla (P254): `Duración`, `Entrada`, `Argumentos`,
+ * `Variables`, `Resultado · puerto` y los flujos llamados, cada uno como fila
+ * `Nombre | valor`.
+ */
+export function traceRows(parent: HTMLElement, trace: WorkflowTrace): void {
+  const row = (key: string, label: string) => {
+    const info = detailInfo(parent, { key: `run.${key}`, label });
+    info.root.classList.add("is-tall");
+    return info.value;
+  };
+  detailInfo(parent, {
+    key: "run.duration", label: t("wf.details.runDuration"),
+    text: trace.truncated ? `${trace.ms} ms · ${t("wf.details.truncated")}` : `${trace.ms} ms`,
+  });
+  renderPreview(row("input", t("wf.details.input")), trace.input);
+  if (trace.args !== undefined) renderPreview(row("args", t("wf.details.args")), trace.args);
+  if (trace.vars !== undefined) renderPreview(row("vars", t("wf.details.vars")), trace.vars);
+  for (const output of trace.outputs) {
+    const label = output.size !== undefined
+      ? t("wf.details.resultSized", { port: output.port, size: output.size })
+      : t("wf.details.resultPort", { port: output.port });
+    renderPreview(row(`output.${output.port}`, label), output.preview);
+  }
+  if (!trace.nested?.length) return;
+  const nested = row("nested", t("wf.details.nested", { count: trace.nested.length }));
+  for (const call of trace.nested) renderNested(nested, call, 1);
+}
+
+function renderTrace(parent: HTMLElement, trace: WorkflowTrace, depth: number): void {
   const meta = parent.createDiv({ cls: "ve-workflow-footer" });
   meta.createSpan({ text: `${trace.ms} ms` });
   if (trace.truncated) meta.createSpan({ text: t("wf.details.truncated") });

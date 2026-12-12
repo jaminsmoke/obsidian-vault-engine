@@ -13,7 +13,7 @@ function conditionProperties(body: HTMLElement, context: PropertyContext & { nod
     key: "path", control: (cell, commit) => textControl(cell, { value: node.path, placeholder: t("wf.details.pathPlaceholder"), onCommit: commit }),
   });
   property<IfOperator>(body, context, {
-    key: "op", noReset: true,
+    key: "op", label: t("wf.details.operator"), noReset: true,
     control: (cell, commit) => selectControl(cell, {
       value: node.op, onCommit: commit, choices: ifOperators.map((value) => [value, ifOperatorLabels[value]] as const),
     }),
@@ -32,7 +32,7 @@ function conditionProperties(body: HTMLElement, context: PropertyContext & { nod
   });
 }
 
-/** Familia Control (P249): condición y bucle. */
+/** Familia Control (P254, orden canónico): Ruta, Operador y Valor (condición) o Ruta (recorrido). */
 export function controlProperties(parent: HTMLElement, context: PropertyContext): void {
   const { node } = context;
   if (node.type !== "if" && node.type !== "for") return;

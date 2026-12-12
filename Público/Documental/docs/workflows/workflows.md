@@ -223,9 +223,10 @@ plugin comprueba nombres, tipos, rangos y opciones, y si algo falla te dice
 qué parámetro es. Sin parámetros declarados, el workflow se ejecuta igual
 que siempre.
 
-En el panel Details del evento, **Parámetros de entrada** es una lista
-editable (botones **+** y papelera): nombre, tipo, valor por defecto y una
-columna extra (opciones separadas por comas en texto, `min..max` en número).
+En el panel Details del evento, **Parámetros (inputs)** es una lista
+editable (botones **+** y papelera): cada elemento muestra, en filas
+`Nombre | Valor`, el nombre, el tipo, el valor por defecto y las opciones
+(separadas por comas en texto, `min..max` en número).
 Cada cambio se valida igual que el YAML antes de guardarse.
 
 ### Condiciones
@@ -262,26 +263,34 @@ con identificador declarado bajo `Público/Lógica/` o `Privado/Lógica/`.
 Al abrir un workflow, su panel **Details** (Detalles) aparece en una pestaña del sidebar
 derecho, sin abrir ventana nueva ni quitarte el foco. El panel sigue tu selección en los dos sentidos: al elegir un nodo en
 el lienzo cambia a ese nodo, y al pulsarlo en la lista se marca la tarjeta.
-Sin nodo elegido muestra la vista del workflow, en secciones plegables:
+Todo el panel es una tabla de dos columnas, como en Unreal: el nombre a la
+izquierda, el valor a la derecha y **↩** en un carril propio; las listas
+(`inputs`, `vars`, `args`, `with`, `base`, columnas) despliegan sus elementos
+`Index [ 0 ]`, `Index [ 1 ]`… sangrados debajo. Sin nodo elegido muestra la
+vista del workflow, con **Ejecutar workflow** arriba y, por este orden:
 **General** (archivo, ruta y el identificador del workflow, que se guarda en
 todos sus eventos y debe ser único en la bóveda), **Eventos** (qué dispara
 cada uno, con aviso si le falta el identificador), **Salidas** (los `return`),
 **Nodos** (plegada; cada nodo con su estado), **Última ejecución** y
-**Conexiones**, con **Conectar por nombre** plegado. Al pasar a una
+**Conectar por nombre** (plegada). Al pasar a una
 nota, la pestaña se pospone o se cierra; el ajuste **Mostrar los detalles con
 el workflow** (Ajustes → General) lo desactiva, y si cierras la pestaña no
 vuelve sola para ese workflow hasta que abras otro. También se abre con el
 comando **Mostrar detalles del workflow**.
 
-Con un nodo elegido, el panel imita el panel Details de Unreal: una cabecera
-con el color de la familia, la etiqueta y el id editables; la barra
-**Ejecutar** (desde el evento que llega al nodo), **Borrar nodo**, **Volver
-al workflow** y **Ver YAML**; un buscador de propiedades; y secciones
-plegables por familia (el estado plegado se recuerda por tipo de nodo). Cada
-fila muestra **↩** cuando el valor difiere del valor por defecto, y los
-errores aparecen bajo el campo sin guardar nada. Debajo están las
-**Conexiones** (cada una con su papelera), la **Última ejecución** —entrada,
-salidas por puerto y tiempo— y el error si lo hubo. En un nodo `call` verás además lo
+Con un nodo elegido, el orden es siempre el mismo: arriba, el tipo y el
+nombre del nodo con **Volver al workflow**, **Ejecutar** (desde el evento
+que llega al nodo) y **Borrar**, y el buscador de propiedades; después
+**General** (Tipo, Etiqueta e Identificador), la configuración de la familia
+(**Disparo**, **Llamada**, **Condición**, **Recorrido**, **Asignación**,
+**Presentación** o **Publicación**), **Datos** (parámetros, variables,
+argumentos, paginación, entradas, columnas, orden o campos de `base`, según
+el nodo), **Conexiones** (cada una con su papelera), **Última ejecución**
+—estado, duración, error, entrada y resultado por puerto; abierta solo si hay
+algo que ver— y **Avanzado** (el YAML, plegado). El estado plegado se
+recuerda por tipo de nodo. Cada fila muestra **↩** cuando el valor difiere
+del valor por defecto, y los errores aparecen bajo el campo sin guardar nada.
+En un nodo `call` verás además lo
 que hizo cada workflow llamado, nodo a nodo. La traza vive en memoria: se
 descarta al cerrar Obsidian o al cambiar de cuenta, y los valores sensibles
 (token, contraseña, clave…) se muestran ocultos.

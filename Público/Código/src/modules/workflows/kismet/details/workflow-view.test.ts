@@ -58,6 +58,21 @@ describe("vista de workflow del panel Details (P250)", () => {
     });
     const sections = [...parent.querySelectorAll("[data-detail-section]")].map((section: HTMLElement) => section.dataset.detailSection);
     expect(sections).toEqual(["workflow:general", "workflow:events", "workflow:outputs", "workflow:nodes", "workflow:last-run"]);
+    // Banda: archivo, Ejecutar workflow (sin editor, desactivado) y filtro.
+    expect(parent.querySelector(".ve-details-band-name")?.textContent).toBe("Flujo.workflow");
+    expect(parent.querySelector('.ve-details-band [data-action="run"]')?.disabled).toBe(true);
+    expect(parent.querySelector(".ve-details-band .ve-details-filter")).not.toBeNull();
+    // General en orden canónico y todo en la rejilla de tres carriles.
+    const general = [...parent.querySelectorAll('[data-detail-section="workflow:general"] .ve-details-prop')]
+      .map((row: HTMLElement) => row.dataset.detailKey);
+    expect(general).toEqual(["file", "path", "workflow"]);
+    expect(new Set([...parent.querySelectorAll(".ve-details-row")].map((row: HTMLElement) => row.children.length))).toEqual(new Set([3]));
+    expect(parent.querySelector(".ve-details-hint:not(.ve-details-row *)")).toBeNull();
+    const lastRun: HTMLElement | null = parent.querySelector('[data-detail-section="workflow:last-run"] .ve-details-group-body');
+    expect(lastRun?.hidden).toBe(true);
+    const runRows = [...parent.querySelectorAll('[data-detail-section="workflow:last-run"] .ve-details-prop')]
+      .map((row: HTMLElement) => row.dataset.detailKey);
+    expect(runRows).toEqual(["run.status", "run.result"]);
     const nodes: HTMLElement | null = parent.querySelector('[data-detail-section="workflow:nodes"] .ve-details-group-body');
     expect(nodes?.hidden).toBe(true);
     expect(view.rows.size).toBe(2);

@@ -1,58 +1,77 @@
 import { t } from "../../../../core/i18n";
 import { errorMessage } from "../../../../core/runtime/errors";
-import { controls } from "../editor/scene/controls";
 import type { WorkflowDetailsSession } from "../editor/surface";
 import type { Pin } from "../editor/scene/scene";
+import { el } from "./ui/dom";
+import { detailInfo, detailRow } from "./ui/row";
 import { detailSection } from "./ui/section";
+import type { SectionMemory } from "./ui/state";
 
 type GraphState = ReturnType<WorkflowDetailsSession["detailsState"]>;
 
-/** Vista de workflow sin nodo: enlace elegido en el grafo y «Conectar por nombre». */
-export function renderGraphControls(root: HTMLElement, session: WorkflowDetailsSession, state: GraphState) {
+/**
+ * «Conectar por nombre» de la vista de workflow (P254): plegada por defecto
+ * (es la vía por teclado; con ratón se conecta en el grafo) y abierta si hay
+ * un enlace elegido en el grafo. Filas `Enlace | … [Quitar]`,
+ * `Desde | select`, `Hasta | select` y `Conectar`.
+ */
+export function renderGraphControls(parent: HTMLElement, session: WorkflowDetailsSession, state: GraphState, memory?: SectionMemory) {
   const { draft, pins, selection } = state;
-  const ui = controls(root.ownerDocument);
-  const fieldset = root.createEl("fieldset", { cls: "ve-workflow-graph-controls" });
-  const status = root.createDiv({ cls: "ve-workflow-status", attr: { role: "status" } });
   const display = (id: string) => draft.cards.get(id)?.node.label ?? id;
   const wire = selection && "wire" in selection ? selection.wire : undefined;
-
-  function button(label: string, action: () => void) {
-    return ui.button(label, () => {
+  const section = detailSection(parent, {
+    key: "workflow:connect-by-name", title: t("wf.editor.connectByName"), open: Boolean(wire), memory,
+  });
+  section.root.classList.add("ve-workflow-graph-controls");
+  const controls: Array<HTMLButtonElement | HTMLSelectElement> = [];
+  let status: HTMLElement | undefined;
+  const button = (cell: HTMLElement, label: string, action: () => void) => {
+    const element = el(cell, "button", { cls: "ve-details-inline-action", text: label, attr: { type: "button" } });
+    element.addEventListener("click", () => {
       try {
-        status.empty();
+        if (status) status.textContent = "";
         action();
       } catch (error) {
-        status.setText(errorMessage(error));
+        if (status) status.textContent = errorMessage(error);
       }
     });
-  }
-
-  const unbindLabel = (source: string, target: string) =>
-    t("wf.editor.unbindNumber", { source: display(source), target: display(target) });
+    controls.push(element);
+    return element;
+  };
 
   if (wire) {
     const { source, target } = wire;
     const label = `${display(source.node)} → ${display(target.node)}`;
-    fieldset.createDiv({ text: wire.list ? label + " · " + t("wf.editor.listWire") : label });
+    const row = detailInfo(section.body, { key: "link.selected", label: t("wf.details.selectedLink"), text: wire.list ? `${label} · ${t("wf.editor.listWire")}` : label });
     const removeLabel = wire.flow ? t(wire.list ? "wf.editor.deleteFlowLink" : "wf.editor.deleteLink")
-      : unbindLabel(source.node, target.node);
-    fieldset.append(button(removeLabel, () => session.remove({ wire })));
+      : t("wf.editor.unbindNumber", { source: display(source.node), target: display(target.node) });
+    button(row.value, removeLabel, () => session.remove({ wire }));
   }
 
-  // Plegado por defecto (P250): es la vía por teclado; con ratón se conecta en el grafo.
-  const connection = detailSection(fieldset, { key: "workflow:connect-by-name", title: t("wf.editor.connectByName"), open: false }).body;
-  const from = ui.element("select");
-  const to = ui.element("select");
-  const options = (direction: Pin["direction"]): Array<[string, string]> =>
-    [...pins].filter(([, pin]) => pin.direction === direction && pin.kind !== 1)
-      .map(([id, pin]) => [String(id), `${display(pin.node)} · ${pin.label}`]);
-  ui.options(from, options("output"), t("wf.editor.chooseOutput"));
-  ui.options(to, options("input"), t("wf.editor.chooseInput"));
-  const connect = button(t("wf.editor.connect"), () => session.connect(Number(from.value), Number(to.value)));
+  const select = (key: string, label: string, direction: Pin["direction"], placeholder: string) => {
+    const row = detailRow(section.body, { key, label });
+    const element = el(row.value, "select", { cls: "ve-details-select dropdown" });
+    el(element, "option", { text: placeholder, attr: { value: "" } });
+    for (const [id, pin] of pins) {
+      if (pin.direction !== direction || pin.kind === 1) continue;
+      el(element, "option", { text: `${display(pin.node)} · ${pin.label}`, attr: { value: String(id) } });
+    }
+    controls.push(element);
+    return element;
+  };
+  const from = select("connect.from", t("wf.details.connectFrom"), "output", t("wf.editor.chooseOutput"));
+  const to = select("connect.into", t("wf.details.connectInto"), "input", t("wf.editor.chooseInput"));
+  const action = detailRow(section.body, { key: "connect.action", label: t("wf.editor.connect") });
+  const connect = button(action.value, t("wf.editor.connect"), () => session.connect(Number(from.value), Number(to.value)));
+  status = el(action.value, "span", { cls: "ve-workflow-status", attr: { role: "status" } });
   const updateConnect = () => { connect.disabled = !from.value || !to.value; };
   from.onchange = to.onchange = updateConnect;
   updateConnect();
-  connection.append(ui.field(t("wf.editor.from"), from), ui.field(t("wf.editor.into"), to), connect);
 
-  return { setRunning: (running: boolean) => { fieldset.disabled = running; } };
+  return {
+    setRunning: (running: boolean) => {
+      for (const control of controls) control.disabled = running;
+      if (!running) updateConnect();
+    },
+  };
 }
