@@ -57,7 +57,22 @@ export type TemplaterNode = NamedNode & {
   name?: string;
   open?: boolean;
 };
-type ForNode = NamedNode & { type: "for"; path?: string };
+/**
+ * `for`: sin `mode`, modo lote de siempre (los nodos siguientes se ejecutan
+ * una vez por elemento). Con `mode: each` (P260) es el `ForEach` explícito:
+ * salida `body` por elemento con pines `item`/`index`, y `completed` al final.
+ */
+export type ForNode = NamedNode & { type: "for"; path?: string; mode?: "each"; element?: PinType };
+/** `Switch` (P260): un flujo por caso y `default`. */
+export type SwitchNode = NamedNode & { type: "switch"; path?: string; cases: Array<string | number> };
+/** `Sequence` (P260): `count` salidas de flujo en orden. */
+type SequenceNode = NamedNode & { type: "sequence"; count: number };
+/** `Delay` (P260): espera en milisegundos, con tope. */
+type DelayNode = NamedNode & { type: "delay"; ms?: number };
+/** `Break` / `Continue` (P260): solo dentro del cuerpo de un `ForEach`. */
+type LoopControlNode = NamedNode & { type: "break" | "continue" };
+/** `Try / Catch` (P260): ramas `try`, `catch` (con el mensaje) y `completed`. */
+type TryNode = NamedNode & { type: "try" };
 export type IfNode = NamedNode & {
   type: "if";
   path?: string;
@@ -120,6 +135,11 @@ export type WorkflowNode =
   | TemplaterNode
   | ForNode
   | IfNode
+  | SwitchNode
+  | SequenceNode
+  | DelayNode
+  | LoopControlNode
+  | TryNode
   | CallNode
   | PrintNode
   | ReturnNode

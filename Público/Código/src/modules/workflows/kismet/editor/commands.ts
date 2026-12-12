@@ -17,4 +17,16 @@ export function registerWorkflowCommands(plugin: WorkflowHost): void {
       return checking || view.chooseNode();
     },
   });
+  // P260: detiene la ejecución en curso del workflow abierto (corta `Delay` y los pasos siguientes).
+  plugin.addCommand({
+    id: "stop-workflow-run",
+    name: t("wf.cmdStopRun"),
+    checkCallback: (checking) => {
+      const view = plugin.app.workspace.getMostRecentLeaf()?.view;
+      const path = view instanceof WorkflowFileView ? view.file?.path : undefined;
+      if (!path || !plugin.workflows.isRunning(path)) return false;
+      if (!checking) plugin.workflows.stop(path);
+      return true;
+    },
+  });
 }

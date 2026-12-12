@@ -3,6 +3,8 @@ import { t } from "../../../../../../core/i18n";
 import { inputName } from "../event/inputs";
 import { option, string } from "../../fields";
 import type { WorkflowNode } from "../../types";
+import { MAX_FLOW_BRANCHES } from "../../flow-ports";
+import { parsePinType } from "../../pin-types";
 
 export const ifOperators = ["eq", "neq", "gt", "gte", "lt", "lte", "exists", "older-than-days"] as const;
 export type IfOperator = (typeof ifOperators)[number];
@@ -45,10 +47,61 @@ export function ifValueFromText(op: IfOperator, text: string): unknown {
   return trimmed;
 }
 
-/** Nodos de control de flujo: `if` y `for`. */
+/** Tope de `Delay` (P260): un minuto. */
+export const MAX_DELAY_MS = 60_000;
+export const DEFAULT_DELAY_MS = 1000;
+/** Tipos de la familia Control. */
+export type ControlKind = "if" | "for" | "switch" | "sequence" | "delay" | "break" | "continue" | "try";
+
+function parseFor(data: Record<string, unknown>, id: string, label: string | undefined): WorkflowNode {
+  if (data.mode !== undefined && data.mode !== "each" && data.mode !== "batch") throw new Error(t("wfe.forMode", { id }));
+  const node: WorkflowNode = { id, label, type: "for", path: string(data.path) };
+  if (data.mode !== "each") return node;
+  const element = data.element === undefined ? undefined : parsePinType(data.element);
+  if (data.element !== undefined && !element) throw new Error(t("wfe.forElement", { id }));
+  return { ...node, mode: "each", ...(element && element.name !== "Any" ? { element } : {}) };
+}
+
+function parseCases(value: unknown, id: string): Array<string | number> {
+  const list = Array.isArray(value) ? value as unknown[] : undefined;
+  if (!list?.length || list.length > MAX_FLOW_BRANCHES) throw new Error(t("wfe.switchCases", { id, max: MAX_FLOW_BRANCHES }));
+  const seen = new Set<string>();
+  return list.map((entry) => {
+    const ok = typeof entry === "string" ? entry.trim() !== "" : typeof entry === "number" && Number.isFinite(entry);
+    const key = String(entry);
+    if (!ok || seen.has(key)) throw new Error(t("wfe.switchCase", { id, value: key }));
+    seen.add(key);
+    return entry as string | number;
+  });
+}
+
+/** Milisegundos de `Delay`: entero entre 0 y el tope. */
+export function delayMs(value: unknown, where: string): number {
+  if (typeof value !== "number" || !Number.isInteger(value) || value < 0 || value > MAX_DELAY_MS) {
+    throw new Error(t("wfe.delayMs", { id: where, max: MAX_DELAY_MS }));
+  }
+  return value;
+}
+
+/** Nodos de control de flujo: `if`, `for`/`ForEach`, `Switch`, `Sequence`, `Delay`, `Break`/`Continue` y `Try`. */
 export function parseControlNode(
-  type: "if" | "for", data: Record<string, unknown>, id: string, label: string | undefined,
+  type: ControlKind, data: Record<string, unknown>, id: string, label: string | undefined,
 ): WorkflowNode {
-  if (type === "for") return { id, label, type, path: string(data.path) };
-  return { id, label, type, ...parseIfSettings(data, id) };
+  switch (type) {
+    case "for": return parseFor(data, id, label);
+    case "if": return { id, label, type, ...parseIfSettings(data, id) };
+    case "switch": return { id, label, type, path: string(data.path), cases: parseCases(data.cases, id) };
+    case "sequence": {
+      const count = data.count ?? 2;
+      if (typeof count !== "number" || !Number.isInteger(count) || count < 2 || count > MAX_FLOW_BRANCHES) {
+        throw new Error(t("wfe.sequenceCount", { id, max: MAX_FLOW_BRANCHES }));
+      }
+      return { id, label, type, count };
+    }
+    case "delay": return { id, label, type, ms: data.ms === undefined ? undefined : delayMs(data.ms, id) };
+    case "break":
+    case "continue":
+    case "try":
+      return { id, label, type };
+  }
 }

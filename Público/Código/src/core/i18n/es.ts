@@ -4,6 +4,7 @@ import { vaultSystemEs } from "./domains/vault-system.es";
 import { settingsEs } from "./domains/settings.es";
 import { workflowVariablesEs } from "./domains/workflow-variables.es";
 import { workflowDataEs } from "./domains/workflow-data.es";
+import { workflowControlEs } from "./domains/workflow-control.es";
 import { workflowPinsEs } from "./domains/workflow-pins.es";
 
 /** Spanish UI copy (complete catalog). */
@@ -641,8 +642,8 @@ export const es: Record<MessageKey, string> = {
   "wf.node.dataview.help": "Consulta la bóveda con DQL y pasa las filas al siguiente nodo.",
   "wf.node.templater.title": "Crear nota con Templater",
   "wf.node.templater.help": "Crea notas desde una plantilla y devuelve sus rutas.",
-  "wf.node.for.title": "Recorrer lista",
-  "wf.node.for.help": "Extrae una lista del dato recibido para procesar sus elementos.",
+  "wf.node.for.title": "ForEach",
+  "wf.node.for.help": "Recorre una lista: Cuerpo se ejecuta una vez por elemento (con Elemento e Índice) y después Completado.",
   "wf.node.set.title": "Asignar variable",
   "wf.node.set.help": "Asigna un valor (escrito o por cable) a una variable del workflow y lo pasa al siguiente nodo.",
   "wf.node.if.title": "Condición",
@@ -1037,5 +1038,6 @@ export const es: Record<MessageKey, string> = {
   ...workflowPinsEs,
   ...workflowVariablesEs,
   ...workflowDataEs,
+  ...workflowControlEs,
 };
 /* eslint-enable max-lines -- fin del catálogo */

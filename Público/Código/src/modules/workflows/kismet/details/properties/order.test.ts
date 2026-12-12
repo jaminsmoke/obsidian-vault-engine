@@ -68,8 +68,43 @@ describe("orden canónico de las propiedades (P254)", () => {
     expect(condition.labels("if:control")).toEqual(["Ruta", "Operador", "Valor"]);
     const loop = render({ id: "r", type: "for" }, controlProperties);
     expect(loop.sections).toEqual(["for:control"]);
-    expect(loop.rows("for:control")).toEqual(["path"]);
+    expect(loop.rows("for:control")).toEqual(["mode", "path"]);
+    const each = render({ id: "r", type: "for", mode: "each" }, controlProperties);
+    expect(each.rows("for:control")).toEqual(["mode", "path", "element"]);
+    expect(each.labels("for:control")).toEqual(["Modo", "Ruta", "Tipo de elemento"]);
   }));
+
+  test("Switch, Sequence, Delay, Try y Break en Details (P260)", async () => {
+    const choice = withLocale("es", () => render({ id: "s", type: "switch", path: "estado", cases: ["a", 2] }, controlProperties));
+    expect(choice.sections).toEqual(["switch:control"]);
+    expect(choice.rows("switch:control")).toEqual(["path", "cases"]);
+    const cases = choice.parent.querySelector('[data-detail-key="cases"] input') as HTMLInputElement;
+    expect(cases.value).toBe("a, 2");
+    cases.value = "abierto, 3, cerrado";
+    cases.dispatchEvent(new happy.Event("change"));
+    await tick();
+    expect(choice.saved.at(-1)).toEqual({ cases: ["abierto", 3, "cerrado"] });
+
+    const steps = withLocale("es", () => render({ id: "q", type: "sequence", count: 3 }, controlProperties));
+    expect(steps.rows("sequence:control")).toEqual(["count"]);
+    expect(steps.labels("sequence:control")).toEqual(["Salidas"]);
+    const wait = withLocale("en", () => render({ id: "d", type: "delay", ms: 500 }, controlProperties));
+    expect(wait.labels("delay:control")).toEqual(["Milliseconds"]);
+    const guard = withLocale("es", () => render({ id: "t", type: "try" }, controlProperties));
+    expect(guard.sections).toEqual(["try:control"]);
+    expect(guard.parent.textContent).toContain("Intentar");
+    const stop = withLocale("es", () => render({ id: "b", type: "break" }, controlProperties));
+    expect(stop.parent.textContent).toContain("Sale del ForEach");
+  });
+
+  test("ForEach: volver a lote quita el tipo de elemento (P260)", async () => {
+    const view = withLocale("es", () => render({ id: "r", type: "for", mode: "each", element: "String" }, controlProperties));
+    const select = view.parent.querySelector('[data-detail-key="mode"] select') as HTMLSelectElement;
+    select.value = "batch";
+    select.dispatchEvent(new happy.Event("change"));
+    await tick();
+    expect(view.saved.at(-1)).toEqual({ mode: undefined, element: undefined });
+  });
 
   test("Datos: Operación, ajustes y Valores de entrada por pin (P258)", async () => {
     const view = withLocale("es", () => render({ id: "d", type: "data", op: "compare", cmp: "gt", values: { b: 3 } }, dataProperties));

@@ -57,7 +57,18 @@ export class WorkflowController {
     readGraph: (path) => this.readGraph(path),
   };
 
+  /** Ejecuciones en curso por archivo, para detenerlas (P260). */
+  private readonly running = new Map<string, Set<AbortController>>();
+
   constructor(private readonly plugin: WorkflowHost) {}
+
+  /** Detiene las ejecuciones en curso de un workflow (o todas): corta `Delay` y los pasos siguientes. */
+  stop(path?: string): void {
+    for (const [key, controllers] of this.running) {
+      if (path !== undefined && key !== path) continue;
+      for (const controller of controllers) controller.abort();
+    }
+  }
 
   snapshot(
     path: string | undefined,
@@ -100,6 +111,8 @@ export class WorkflowController {
   /** Cancela disparos pendientes (`file-modify`) al descargar el plugin. */
   disposeTriggers(): void {
     this.triggers.dispose();
+    // Al cerrar, nada sigue esperando en un `Delay`.
+    this.stop();
   }
 
   async locate(workflow: string, event?: string): Promise<WorkflowTarget> {
@@ -187,6 +200,10 @@ export class WorkflowController {
       return snapshot;
     }
     const finish = this.store.begin(path, eventId, key, snapshot);
+    const abort = new AbortController();
+    const active = this.running.get(path) ?? new Set<AbortController>();
+    active.add(abort);
+    this.running.set(path, active);
     const assertScope = () => {
       if (snapshot.scope !== client.accountScope) throw new Error(t("wfe.accountChanged"));
     };
@@ -197,6 +214,7 @@ export class WorkflowController {
       startKind: "manual",
       confirmWrite: options.confirmWrite === true,
       assertScope,
+      signal: abort.signal,
       budget: { used: 0, max: requestLimit },
       stack: [],
       tools: new Map(),
@@ -236,6 +254,8 @@ export class WorkflowController {
       snapshot.status = "error";
       snapshot.message = errorMessage(error);
     } finally {
+      active.delete(abort);
+      if (!active.size) this.running.delete(path);
       finish();
       this.store.notify(path);
     }

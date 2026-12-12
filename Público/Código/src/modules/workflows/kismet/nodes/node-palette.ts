@@ -14,6 +14,12 @@ export type PaletteKind =
   | "dataview"
   | "templater"
   | "for"
+  | "switch"
+  | "sequence"
+  | "delay"
+  | "break"
+  | "continue"
+  | "try"
   | "set"
   | "get"
   | "data"
@@ -49,6 +55,12 @@ export const typePalette: Record<PaletteKind, TypeSwatch> = {
   templater: { family: "call", accent: 0xbe8ee1 },
   if: { family: "control", accent: 0xeeb15f },
   for: { family: "control", accent: 0xd8905d },
+  switch: { family: "control", accent: 0xe8a04a },
+  sequence: { family: "control", accent: 0xd9b56e },
+  delay: { family: "control", accent: 0xc99a6a },
+  break: { family: "control", accent: 0xd97a5d },
+  continue: { family: "control", accent: 0xcfa065 },
+  try: { family: "control", accent: 0xe0864f },
   set: { family: "variable", accent: 0xd18cab },
   get: { family: "variable", accent: 0xb87aa0 },
   data: { family: "data", accent: 0xc9c04e },

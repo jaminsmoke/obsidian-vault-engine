@@ -31,6 +31,12 @@ export function parseWorkflowNode(data: unknown): WorkflowNode {
       return parseCallNode(data.type, data, id, label);
     case "if":
     case "for":
+    case "switch":
+    case "sequence":
+    case "delay":
+    case "break":
+    case "continue":
+    case "try":
       return parseControlNode(data.type, data, id, label);
     case "data":
       return parseDataNode(data, id, label);

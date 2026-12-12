@@ -21,6 +21,8 @@ export type PureCompute = (node: WorkflowNode, read: (pin: string) => Promise<un
 export type PureEvaluator = {
   /** Valor del pin `pin` del nodo puro `id`, pedido por el nodo `consumer`. */
   read: (id: string, pin: string, consumer: string) => Promise<unknown>;
+  /** Vacía la caché: cada pasada de un ForEach recalcula lo que depende del elemento (P260). */
+  reset: () => void;
 };
 
 type PureOptions = {
@@ -69,6 +71,9 @@ export function createPureEvaluator(options: PureOptions): PureEvaluator {
   return {
     async read(id, pin, consumer) {
       return (await outputs(id, consumer))[pin];
+    },
+    reset() {
+      cache.clear();
     },
   };
 }

@@ -1,4 +1,5 @@
 import { setIcon } from "obsidian";
+import { flowOutputs, hasFlowInput } from "../../kismet/nodes/flow-ports";
 import { t } from "../../../../core/i18n";
 import { callDestinations, isCallNode } from "../../kismet/nodes/families/call/presentation";
 import { describeEvent } from "../../kismet/nodes/families/event/presentation";
@@ -52,7 +53,7 @@ export function renderNodePorts(root: HTMLElement, node: WorkflowNode): void {
   });
 
   const flow = ports.createDiv({ cls: "ve-workflow-pin-row" });
-  if (node.type !== "event") appendPin(flow, "in", t("wf.portIn"), "exec");
+  if (hasFlowInput(node)) appendPin(flow, "in", t("wf.portIn"), "exec");
   if (node.type === "if") {
     appendPin(flow, "out", t("block.yes"), "exec", "is-yes");
     const noRow = ports.createDiv({ cls: "ve-workflow-pin-row" });
@@ -61,8 +62,12 @@ export function renderNodePorts(root: HTMLElement, node: WorkflowNode): void {
       const valueRow = ports.createDiv({ cls: "ve-workflow-pin-row" });
       appendPin(valueRow, "in", t("wf.editor.value"), "value");
     }
-  } else if (node.type !== "print") {
-    appendPin(flow, "out", t("wf.portOut"), "exec");
+  } else {
+    // P260: ForEach, Switch, Sequence y Try tienen varias salidas; Print, Break y Continue, ninguna.
+    flowOutputs(node).forEach((output, index) => {
+      const row = index === 0 ? flow : ports.createDiv({ cls: "ve-workflow-pin-row" });
+      appendPin(row, "out", output.port === "next" ? t("wf.portOut") : output.label, "exec");
+    });
   }
 
   if (node.type === "event" && node.inputs) {

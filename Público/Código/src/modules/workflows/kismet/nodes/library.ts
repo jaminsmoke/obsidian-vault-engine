@@ -18,7 +18,10 @@ export const familyList: FamilyDefinition[] = [eventFamily, callFamily, controlF
 export const nodeFamilies = Object.fromEntries(familyList.map((family) => [family.id, family])) as
   Record<NodeFamily, FamilyDefinition>;
 
-const nodeOrder: NodeKind[] = ["event", "tool", "dataview", "templater", "for", "set", "get", "data", "if", "call", "print", "return"];
+const nodeOrder: NodeKind[] = [
+  "event", "tool", "dataview", "templater", "for", "set", "get", "data", "if",
+  "switch", "sequence", "delay", "break", "continue", "try", "call", "print", "return",
+];
 const allNodes = familyList.flatMap((family) => family.nodes);
 
 /** Registro central: un `NodeDefinition` por `NodeKind`, declarado en `families/*`. */

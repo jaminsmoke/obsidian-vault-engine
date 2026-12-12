@@ -3,6 +3,7 @@ import { vaultSystemEn } from "./domains/vault-system.en";
 import { settingsEn } from "./domains/settings.en";
 import { workflowVariablesEn } from "./domains/workflow-variables.en";
 import { workflowDataEn } from "./domains/workflow-data.en";
+import { workflowControlEn } from "./domains/workflow-control.en";
 import { workflowPinsEn } from "./domains/workflow-pins.en";
 
 export const en = {
@@ -636,8 +637,8 @@ export const en = {
   "wf.node.dataview.help": "Queries the vault with DQL and passes its rows to the next node.",
   "wf.node.templater.title": "Create note with Templater",
   "wf.node.templater.help": "Creates notes from a template and returns their paths.",
-  "wf.node.for.title": "Iterate list",
-  "wf.node.for.help": "Extracts a list from the input so its items can be processed.",
+  "wf.node.for.title": "ForEach",
+  "wf.node.for.help": "Loops over a list: Body runs once per item (with Item and Index), then Completed.",
   "wf.node.set.title": "Set variable",
   "wf.node.set.help": "Assigns a value (written or wired) to a workflow variable and passes it to the next node.",
   "wf.node.if.title": "Condition",
@@ -1032,6 +1033,7 @@ export const en = {
   ...workflowPinsEn,
   ...workflowVariablesEn,
   ...workflowDataEn,
+  ...workflowControlEn,
 } as const;
 
 export type MessageKey = keyof typeof en;

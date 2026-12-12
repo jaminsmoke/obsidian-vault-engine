@@ -5,6 +5,7 @@ import {
   type WorkflowDataEdge, type WorkflowEdge, type WorkflowGraph, type WorkflowPort,
 } from "../../document/graph";
 import { isPureNode } from "../../nodes/node-pins";
+import { flowOutputs, hasFlowInput, labelForPort, portForLabel } from "../../nodes/flow-ports";
 import { patchCardText, replaceCardSource } from "../../document/rewrite";
 import { parseWorkflowDocument, serializeWorkflowDocument, type WorkflowDocument } from "../../document/format";
 import type { WorkflowNode } from "../../nodes/types";
@@ -147,13 +148,12 @@ export function connectFlow(draft: Draft, from: string, port: WorkflowPort, to: 
   const source = draft.cards.get(from);
   const target = draft.cards.get(to);
   if (!source || !target || from === to) throw new Error(t("wf.editor.differentNodes"));
-  const conditional = source.node.type === "if";
-  if (source.node.type === "print" || target.node.type === "event" || conditional === (port === "next")) {
-    throw new Error(t("wf.editor.invalidFlow"));
-  }
+  const ports = flowOutputs(source.node).map((output) => output.port);
+  if (!ports.includes(port) || !hasFlowInput(target.node)) throw new Error(t("wf.editor.invalidFlow"));
   const duplicates = (draft.graph.outgoing.get(from) ?? []).some((link) => link.to === to && link.port === port);
   if (duplicates) throw new Error(t("wf.editor.duplicate"));
-  const label = conditional ? { label: port === "true" ? "Sí" : "No" } : {};
+  const text = labelForPort(source.node, port);
+  const label = text ? { label: text } : {};
   const edge = {
     id: identifier(draft, "conexion"), fromNode: source.fileId, fromSide: "right",
     toNode: target.fileId, toSide: "left", toEnd: "arrow", ...label,
@@ -201,14 +201,10 @@ export function disconnectFlow(draft: Draft, edge: WorkflowEdge): WorkflowDocume
   const from = draft.cards.get(edge.from)?.fileId;
   const to = draft.cards.get(edge.to)?.fileId;
   if (!from || !to) return draft.document;
-  const labels = edge.port === "next"
-    ? undefined
-    : edge.port === "true" ? new Set(["true", "sí", "si"]) : new Set(["false", "no"]);
+  const source = draft.cards.get(edge.from)?.node;
   const edges = draft.document.edges?.filter((raw) => {
     if (!isRecord(raw) || raw.fromNode !== from || raw.toNode !== to || isDataEdgeRecord(raw)) return true;
-    if (!labels) return false;
-    const label = typeof raw.label === "string" ? raw.label.trim().toLowerCase() : "";
-    return !labels.has(label);
+    return Boolean(source) && portForLabel(source as WorkflowNode, raw.label) !== edge.port;
   });
   return { ...draft.document, edges };
 }

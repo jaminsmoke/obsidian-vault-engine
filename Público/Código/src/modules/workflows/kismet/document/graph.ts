@@ -4,9 +4,10 @@ import { dataPins, isPureNode } from "../nodes/node-pins";
 import { parseWorkflowNode } from "../nodes/parse";
 import { parseWorkflowVariables, type WorkflowVariables } from "./variables";
 import type { WorkflowNode } from "../nodes/types";
+import { flowOutputs, isForEach, portForLabel, type WorkflowPort } from "../nodes/flow-ports";
 import { WORKFLOW_FENCE_BODY_RE } from "../../shared/fence";
 
-export type WorkflowPort = "next" | "true" | "false";
+export type { WorkflowPort } from "../nodes/flow-ports";
 export type WorkflowEdge = { from: string; to: string; port: WorkflowPort };
 
 /**
@@ -63,11 +64,27 @@ export function existingNodeIds(data: unknown, parse: (source: string) => unknow
 }
 
 function edgePort(node: WorkflowNode, edge: Record<string, unknown>): WorkflowPort {
-  if (node.type !== "if") return "next";
-  const label = typeof edge.label === "string" ? edge.label.trim().toLowerCase() : undefined;
-  if (label === "true" || label === "sí" || label === "si" || label === "yes") return "true";
-  if (label === "false" || label === "no") return "false";
-  throw new Error(t("wfe.ifArrowLabel", { node: node.label ?? node.id }));
+  const port = portForLabel(node, edge.label);
+  if (port) return port;
+  if (node.type === "if") throw new Error(t("wfe.ifArrowLabel", { node: node.label ?? node.id }));
+  const ports = flowOutputs(node).map((output) => output.port).join(", ");
+  throw new Error(t("wfe.portLabel", { node: node.label ?? node.id, ports }));
+}
+
+/**
+ * `Break` y `Continue` solo valen dentro del cuerpo de un `ForEach` (P260):
+ * subiendo por su única entrada de flujo hay que pasar por un `body`.
+ */
+function assertInsideLoop(node: WorkflowNode, parents: Map<string, WorkflowEdge>, nodes: Map<string, WorkflowNode>): void {
+  let edge = parents.get(node.id);
+  // Suelto (sin flujo de entrada) no se ejecuta nunca: el editor lo admite mientras se conecta.
+  if (!edge) return;
+  while (edge) {
+    const from = nodes.get(edge.from);
+    if (from && isForEach(from) && edge.port === "body") return;
+    edge = parents.get(edge.from);
+  }
+  throw new Error(t("wfe.loopOnly", { id: node.label ?? node.id }));
 }
 
 export function readWorkflowGraph(canvas: unknown, parseYaml: (source: string) => unknown): WorkflowGraph {
@@ -113,7 +130,7 @@ export function readWorkflowGraph(canvas: unknown, parseYaml: (source: string) =
     if (isPureNode(from) || isPureNode(to)) {
       throw new Error(t("wfe.pureNoFlow", { id: isPureNode(from) ? from.id : to.id }));
     }
-    if (from.type === "print" || to.type === "event") {
+    if (!flowOutputs(from).length || to.type === "event") {
       throw new Error(t("wfe.invalidConnection", { from: from.id, to: to.id }));
     }
     if (incoming.has(to.id)) throw new Error(t("wfe.nodeHasInput", { id: to.id }));
@@ -134,6 +151,10 @@ export function readWorkflowGraph(canvas: unknown, parseYaml: (source: string) =
     visited.add(id);
   }
   for (const id of nodes.keys()) visit(id);
+  const parents = new Map([...outgoing.values()].flat().map((edge) => [edge.to, edge]));
+  for (const node of nodes.values()) {
+    if (node.type === "break" || node.type === "continue") assertInsideLoop(node, parents, nodes);
+  }
   // `set` sin `value` escrito necesita un cable a su pin `value` (P257).
   for (const node of nodes.values()) {
     if (node.type === "set" && node.value === undefined && !wired.has(`${node.id}:value`)) {

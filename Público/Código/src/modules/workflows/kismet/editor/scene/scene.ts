@@ -3,7 +3,8 @@ import type { WorkflowDataEdge, WorkflowEdge, WorkflowPort } from "../../documen
 import { callDestinations, isCallNode } from "../../nodes/families/call/presentation";
 import { inputName } from "../../nodes/families/event/inputs";
 import { nodeFamilies, nodeLibrary } from "../../nodes/library";
-import { DATA_INPUT, dataOutputKey, dataPins, isPureNode } from "../../nodes/node-pins";
+import { DATA_INPUT, dataOutputKey, dataPins } from "../../nodes/node-pins";
+import { flowOutputs, hasFlowInput, isForEach } from "../../nodes/flow-ports";
 import { pinKind, pinType, type PinSpec } from "../../nodes/pin-types";
 import { declaredVariables, variableTypes } from "../../document/variables";
 import { dataGlyph, dataGroupLabel, dataOpTitle } from "../../nodes/families/data";
@@ -39,7 +40,8 @@ function nodeHeader(node: WorkflowNode) {
   if (node.type === "event") return eventHeader(node);
   if (node.type === "data") return dataHeader(node);
   const definition = nodeLibrary[node.type];
-  const { title } = definition;
+  // El `for` antiguo (sin `mode: each`) se ve como ForEach en modo lote (P260).
+  const title = node.type === "for" && !isForEach(node) ? t("wf.node.for.batchTitle") : definition.title;
   const label = node.label?.replace(/\s+/g, " ").trim();
   const destination = isCallNode(node) ? callDestinations[node.type].short : title;
   // Cabecera = título + subtítulo Familia · Contexto. nodeSummary queda fuera del nodo.
@@ -84,14 +86,9 @@ function describe(draft: Draft) {
   const exec = (id: string, key: string, label: string, direction: Pin["direction"], row: number, port?: WorkflowPort) =>
     pin({ node: id, key, label, direction, spec: "exec", row, ...(port ? { port } : {}) });
   for (const [id, { node }] of draft.cards) {
-    const pure = isPureNode(node);
-    if (!pure && node.type !== "event") exec(id, "in", t("wf.editor.input"), "input", 0);
-    if (!pure && node.type === "if") {
-      exec(id, "true", t("wf.editor.yes"), "output", 0, "true");
-      exec(id, "false", t("wf.editor.no"), "output", 2, "false");
-    } else if (!pure && node.type !== "print") {
-      exec(id, "next", t("wf.editor.output"), "output", 0, "next");
-    }
+    if (hasFlowInput(node)) exec(id, "in", t("wf.editor.input"), "input", 0);
+    // Salidas de flujo por tipo (P260): `next`, `true`/`false`, `body`/`completed`, casos, pasos…
+    for (const output of flowOutputs(node)) exec(id, output.port, output.label, "output", output.row, output.port);
     const upstream = incoming.get(id);
     for (const data of dataPins(node, { variables, listInput: Boolean(upstream && listOutput(upstream)), listOutput: listOutput(id) })) {
       pin({ node: id, key: data.key, label: data.label, direction: data.direction, spec: data.type, row: data.row,

@@ -1,7 +1,7 @@
 import type { ComposioTool } from "../../../../integrations/others/composio/client";
 import { t } from "../../../../core/i18n";
 import { inputName } from "./families/event/inputs";
-import { ifOperatorLabels } from "./families/control/parse";
+import { DEFAULT_DELAY_MS, ifOperatorLabels } from "./families/control/parse";
 import { dataOpTitle } from "./families/data";
 import type { DataNode, DataviewNode, EventNode, WorkflowInput, WorkflowNode } from "./types";
 
@@ -43,6 +43,13 @@ export function nodeSummary(node: Exclude<WorkflowNode, EventNode>, { tool, vari
       return [template, folder].filter(Boolean).join(" → ");
     }
     case "for": return node.path ? t("wf.forPath", { path: node.path }) : t("wf.forDefault");
+    case "switch": return [node.path, node.cases.map(String).join(" | ")].filter(Boolean).join(" · ");
+    case "sequence": return t("wf.summary.sequence", { count: node.count });
+    case "delay": return t("wf.summary.delay", { ms: node.ms ?? DEFAULT_DELAY_MS });
+    case "break":
+    case "continue":
+    case "try":
+      return "";
     case "data": return dataSummary(node);
     case "get": return variableType ? `${node.name} · ${t(`wf.summary.type.${variableType}`)}` : node.name;
     case "set": return variableType ? `${node.name} · ${t(`wf.summary.type.${variableType}`)}` : node.name;

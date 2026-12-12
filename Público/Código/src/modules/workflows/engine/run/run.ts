@@ -7,7 +7,7 @@ import { DATA_INPUT, dataPins, isPureNode } from "../../kismet/nodes/node-pins";
 import { formatPinType, pinType, type PinType } from "../../kismet/nodes/pin-types";
 import { coercePinValue, pinValueMatches } from "../../kismet/nodes/pin-values";
 import { declaredVariables, variableTypes } from "../../kismet/document/variables";
-import type { CallNode, PrintNode, TemplaterNode, ToolNode, WorkflowNode } from "../../kismet/nodes/types";
+import type { CallNode, PrintNode, SwitchNode, TemplaterNode, ToolNode, WorkflowNode } from "../../kismet/nodes/types";
 import type { WorkflowNodeState, WorkflowResult } from "../../run-types";
 import {
   resolveInputs, validateWorkflowInput, type WorkflowInputs, type WorkflowVars,
@@ -18,11 +18,25 @@ import {
 
 export type { WorkflowNodeState, WorkflowResult } from "../../run-types";
 import { evaluateDataNode } from "./data/evaluate";
+import { cancelled, FatalRunError, isFatal, wait } from "./wait";
+import { flowOutputs } from "../../kismet/nodes/flow-ports";
+import { DEFAULT_DELAY_MS, delayMs } from "../../kismet/nodes/families/control/parse";
 import { createPureEvaluator, type PureOutputs } from "./pure";
 import { bindings, interpolateInputs, matches, printData } from "./values";
 
 type Value = { kind: "value"; data: unknown } | { kind: "items"; data: unknown[] };
 type Outputs = Partial<Record<WorkflowPort, Value>>;
+
+/** Pasos (visitas a nodos) de una ejecución: corta bucles demasiado grandes (P260). */
+export const MAX_WORKFLOW_STEPS = 10_000;
+
+/** `Break` / `Continue` (P260): sube hasta el `ForEach` más cercano. */
+class LoopSignal extends Error {
+  constructor(readonly kind: "break" | "continue") {
+    super(kind);
+    this.name = "LoopSignal";
+  }
+}
 
 /** Consultas de una ejecución completa, contando también las de los workflows llamados. */
 export const requestLimit = 50;
@@ -33,7 +47,7 @@ export type CallOutcome = { results: Map<string, WorkflowResult>; trace?: Nested
 
 /** Error de un nodo concreto: guarda qué nodo falló para poder anidar el camino. */
 class WorkflowNodeError extends Error {
-  constructor(message: string, readonly node: string) {
+  constructor(message: string, readonly node: string, readonly fatal = false) {
     super(message);
     this.name = "WorkflowNodeError";
   }
@@ -49,6 +63,10 @@ export type WorkflowRuntime = {
   templater?: (node: TemplaterNode, item: unknown, inputs: WorkflowInputs) => Promise<unknown>;
   budget?: RequestBudget;
   now?: () => number;
+  /** Detener la ejecución (P260): corta `Delay` y los pasos siguientes. */
+  signal?: AbortSignal;
+  /** Espera de `Delay`; por defecto `setTimeout` cancelable. */
+  wait?: (ms: number, signal?: AbortSignal) => Promise<void>;
 };
 
 function value(data: unknown): Value {
@@ -81,6 +99,10 @@ export async function runWorkflow(
   const budget = runtime.budget ?? { used: 0, max: requestLimit };
   // Cables de datos explícitos (P256): salidas producidas y cable de cada entrada.
   const produced = new Map<string, Outputs>();
+  // Pines de datos de ramas (P260): `item`/`index` del ForEach y `error` del Try.
+  const branchData = new Map<string, Record<string, Value>>();
+  let loops = 0;
+  let steps = 0;
   const wiredInputs = new Map<string, WorkflowDataEdge>(graph.data.map((edge) => [`${edge.to}:${edge.toPin}`, edge]));
   const pure = createPureEvaluator({
     graph,
@@ -125,7 +147,7 @@ export async function runWorkflow(
       read = value(await pure.read(edge.from, edge.fromPin, edge.to));
     } else {
       const port = edge.fromPin.replace(/^data-/, "") as WorkflowPort;
-      read = produced.get(edge.from)?.[port];
+      read = branchData.get(edge.from)?.[edge.fromPin] ?? produced.get(edge.from)?.[port];
     }
     if (!read) throw new Error(t("wfe.dataNotReady", { id: edge.to, pin: edge.toPin, source: source?.label ?? edge.from }));
     if (read.kind === "items") return read;
@@ -136,7 +158,7 @@ export async function runWorkflow(
 
   async function request(node: ToolNode, args: Record<string, unknown>): Promise<unknown> {
     if (++budget.used > budget.max) {
-      throw new Error(t("wfe.maxRequests", { max: budget.max }));
+      throw new FatalRunError(t("wfe.maxRequests", { max: budget.max }));
     }
     return runtime.execute(node, args);
   }
@@ -188,6 +210,61 @@ export async function runWorkflow(
     return chosen.data;
   }
 
+  /** Visita los nodos conectados a un puerto de flujo, en el orden del archivo. */
+  async function visitPort(id: string, port: WorkflowPort, input: Value): Promise<void> {
+    for (const edge of graph.outgoing.get(id) ?? []) {
+      if (edge.port !== port) continue;
+      runtime.transition?.(edge);
+      await visit(edge.to, input);
+    }
+  }
+
+  /** Cuerpo del ForEach explícito (P260): una pasada por elemento; `Break`/`Continue` paran o saltan. */
+  async function runLoop(id: string, list: readonly unknown[]): Promise<void> {
+    loops++;
+    try {
+      for (const [index, item] of list.entries()) {
+        // Lo que dependa del elemento se recalcula en cada pasada.
+        pure.reset();
+        branchData.set(id, { item: value(item), index: value(index) });
+        try {
+          await visitPort(id, "body", value(item));
+        } catch (error) {
+          if (!(error instanceof LoopSignal)) throw error;
+          if (error.kind === "break") break;
+        }
+      }
+    } finally {
+      loops--;
+    }
+  }
+
+  /** Try / Catch (P260): un fallo de `try` sigue por `catch` con el mensaje; los límites no se capturan. */
+  async function runTry(id: string, input: Value): Promise<void> {
+    try {
+      await visitPort(id, "try", input);
+    } catch (error) {
+      if (error instanceof LoopSignal || isFatal(error) || runtime.signal?.aborted) throw error;
+      const message = error instanceof WorkflowNodeError ? `${error.node}: ${error.message}` : errorMessage(error);
+      branchData.set(id, { error: value(message) });
+      await visitPort(id, "catch", input);
+    }
+  }
+
+  function loopList(node: WorkflowNode, data: unknown): unknown[] {
+    if (!Array.isArray(data)) throw new Error(t("wfe.forNoList", { node: node.label ?? node.id }));
+    if (data.length > MAX_WORKFLOW_ITEMS) throw new Error(t("wfe.maxItems", { max: MAX_WORKFLOW_ITEMS }));
+    return data as unknown[];
+  }
+
+  /** Puerto de `Switch` para un valor: el caso igual (como texto) o `default`. */
+  function switchPort(node: SwitchNode, data: unknown): WorkflowPort {
+    if (data === undefined || data === null) return "default";
+    if (typeof data !== "string" && typeof data !== "number") throw new Error(t("wfe.switchValue", { node: node.label ?? node.id }));
+    const index = node.cases.findIndex((entry) => String(entry) === String(data));
+    return index < 0 ? "default" : `case-${index}`;
+  }
+
   async function visit(id: string, flowInput: Value): Promise<void> {
     const node = graph.nodes.get(id);
     if (!node) throw new Error(t("wfe.nodeMissing", { id }));
@@ -201,6 +278,9 @@ export async function runWorkflow(
     const toolArgs: Record<string, unknown>[] = [];
     let count: number | undefined;
     let result: { node: PrintNode; data: unknown } | undefined;
+    // Ramas que se recorren tras marcar el nodo como hecho (ForEach, Try).
+    let control: (() => Promise<void>) | undefined;
+    let signal: LoopSignal | undefined;
     const trace = (): WorkflowTrace => {
       const list: TraceOutput[] = [];
       let truncated = shownInput.truncated;
@@ -227,6 +307,8 @@ export async function runWorkflow(
       };
     };
     try {
+      if (runtime.signal?.aborted) throw cancelled();
+      if (++steps > MAX_WORKFLOW_STEPS) throw new FatalRunError(t("wfe.maxSteps", { max: MAX_WORKFLOW_STEPS }));
       // Un cable explícito a `data-in` sustituye al dato implícito del flujo.
       const wiredInput = wiredInputs.get(`${id}:${DATA_INPUT}`);
       if (wiredInput) {
@@ -286,6 +368,24 @@ export async function runWorkflow(
           break;
         }
         case "for": {
+          if (node.mode === "each") {
+            // ForEach explícito (P260): pin `list`, el lote que llega o la ruta sobre el dato.
+            const wiredList = wiredInputs.get(`${id}:list`);
+            let list: unknown[];
+            if (wiredList) list = loopList(node, (await wiredValue(wiredList)).data);
+            else if (input.kind === "items") list = loopList(node, input.data);
+            else {
+              const found = resolveCollection(input.data, node.path);
+              if (!found) throw new Error(t("wfe.forNoList", { node: node.label ?? id }));
+              list = loopList(node, found.items);
+            }
+            count = list.length;
+            control = async () => {
+              await runLoop(id, list);
+              outputs.completed = value(list);
+            };
+            break;
+          }
           const sources = input.kind === "items" ? input.data : [input.data];
           const batch: unknown[] = [];
           for (const source of sources) {
@@ -313,6 +413,16 @@ export async function runWorkflow(
           break;
         }
         case "if": {
+          // P260: un `Boolean` conectado al pin `condition` decide la rama.
+          const wiredCondition = wiredInputs.get(`${id}:condition`);
+          if (wiredCondition) {
+            const decided = (await wiredValue(wiredCondition)).data;
+            if (typeof decided !== "boolean") throw new Error(t("wfe.ifCondition", { node: node.label ?? id }));
+            outputs[decided ? "true" : "false"] = input;
+            const size = input.kind === "items" ? input.data.length : 1;
+            count = decided ? size : 0;
+            break;
+          }
           const wiredThreshold = wiredInputs.get(`${id}:threshold`);
           const condition = wiredThreshold ? { ...node, value: (await wiredValue(wiredThreshold)).data } : node;
           if (input.kind === "items") {
@@ -329,6 +439,44 @@ export async function runWorkflow(
           }
           break;
         }
+        case "switch": {
+          const wiredSwitch = wiredInputs.get(`${id}:value`);
+          if (wiredSwitch) {
+            outputs[switchPort(node, (await wiredValue(wiredSwitch)).data)] = input;
+          } else if (input.kind === "items") {
+            // Lote: cada elemento va a su caso, como el `if` reparte entre Sí y No.
+            const groups = new Map<WorkflowPort, unknown[]>(flowOutputs(node).map((output) => [output.port, []]));
+            for (const entry of input.data) groups.get(switchPort(node, getByPath(entry, node.path)))?.push(entry);
+            for (const [port, group] of groups) outputs[port] = items(group);
+          } else {
+            outputs[switchPort(node, getByPath(input.data, node.path))] = input;
+          }
+          count = 1;
+          break;
+        }
+        case "sequence":
+          for (const output of flowOutputs(node)) outputs[output.port] = input;
+          count = node.count;
+          break;
+        case "delay": {
+          const wiredMs = wiredInputs.get(`${id}:ms`);
+          const ms = wiredMs ? delayMs((await wiredValue(wiredMs)).data, node.label ?? id) : node.ms ?? DEFAULT_DELAY_MS;
+          await (runtime.wait ?? wait)(ms, runtime.signal);
+          outputs.next = input;
+          count = 1;
+          break;
+        }
+        case "break":
+        case "continue":
+          if (!loops) throw new Error(t("wfe.loopOnly", { id: node.label ?? id }));
+          signal = new LoopSignal(node.type);
+          break;
+        case "try":
+          control = async () => {
+            await runTry(id, input);
+            outputs.completed = input;
+          };
+          break;
         case "print":
           result = { node, data: printData(node, input.data) };
           if (Array.isArray(result.data)) count = result.data.length;
@@ -341,11 +489,16 @@ export async function runWorkflow(
       }
     } catch (error) {
       runtime.update(id, { status: "error", message: errorMessage(error), trace: trace() });
-      throw new WorkflowNodeError(errorMessage(error), node.label ?? node.id);
+      throw new WorkflowNodeError(errorMessage(error), node.label ?? node.id, isFatal(error));
     }
     runtime.update(id, { status: "done", count, result, trace: trace() });
     produced.set(id, outputs);
-    for (const edge of graph.outgoing.get(id) ?? []) {
+    if (signal) throw signal;
+    if (control) await control();
+    // Salidas en el orden del nodo (Sequence: paso 1, 2…); dentro de cada una, el del archivo.
+    const order = flowOutputs(node).map((output) => output.port);
+    const edges = [...graph.outgoing.get(id) ?? []].sort((a, b) => order.indexOf(a.port) - order.indexOf(b.port));
+    for (const edge of edges) {
       const output = outputs[edge.port];
       if (!output) continue;
       runtime.transition?.(edge);

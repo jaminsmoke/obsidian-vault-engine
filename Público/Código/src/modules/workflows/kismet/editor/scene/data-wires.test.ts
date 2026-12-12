@@ -71,7 +71,7 @@ describe("pines y cables de datos en la escena (P256)", () => {
     const pins = [...scene.pins().values()];
     const of = (node: string) => pins.filter((pin) => pin.node === node).map((pin) => `${pin.key}@${pin.row}:${pin.kind}`);
     expect(of("inicio")).toEqual(["next@0:0", "data-next@1:3", "arg-minimo@2:2"]);
-    expect(of("filtro")).toEqual(["in@0:0", "true@0:0", "false@2:0", "data-in@1:3", "data-true@1:3", "data-false@3:3", "threshold@3:2"]);
+    expect(of("filtro")).toEqual(["in@0:0", "true@0:0", "false@2:0", "data-in@1:3", "data-true@1:3", "data-false@3:3", "condition@2:5", "threshold@3:2"]);
     expect(of("fin")).toEqual(["in@0:0", "data-in@1:3"]);
     expect(pins.find((pin) => pin.key === "threshold")?.spec).toEqual({ name: "Number" });
   });

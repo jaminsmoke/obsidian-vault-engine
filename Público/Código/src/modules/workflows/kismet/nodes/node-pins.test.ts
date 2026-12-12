@@ -16,7 +16,7 @@ describe("pines de datos de cada nodo (P256)", () => {
 
   test("if separa sus dos salidas y expone el umbral salvo con exists", () => {
     expect(keys(dataPins({ type: "if", id: "i", op: "gt", value: 2 }))).toEqual([
-      "input:data-in@1:Any", "output:data-true@1:Any", "output:data-false@3:Any", "input:threshold@3:Number",
+      "input:data-in@1:Any", "output:data-true@1:Any", "output:data-false@3:Any", "input:condition@2:Boolean", "input:threshold@3:Number",
     ]);
     expect(keys(dataPins({ type: "if", id: "i", op: "exists" }))).not.toContain("input:threshold@3:Number");
   });

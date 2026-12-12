@@ -33,6 +33,8 @@ export type Execution = {
   graphs: Map<string, WorkflowGraph>;
   update: (id: string, state: WorkflowNodeState) => void;
   transition?: (edge: WorkflowEdge) => void;
+  /** Se aborta al detener la ejecución o descargar el plugin (P260). */
+  signal?: AbortSignal;
 };
 
 /** Lo que la ejecución necesita del controlador: plugin, registro y lectura de grafos. */
@@ -56,6 +58,7 @@ export function runGraph(
     update: execution.update,
     transition: execution.transition,
     budget: execution.budget,
+    signal: execution.signal,
     execute: async (node, args) => {
       execution.assertScope();
       let tool = execution.tools.get(node.tool);

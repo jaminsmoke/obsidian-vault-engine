@@ -5,7 +5,7 @@ import { createNodeText, nextNodeId, nodeFamilies, nodeLibrary } from "./library
 import { isWorkflowReadTool } from "./families/call/read-tools";
 import { dataOpList } from "./families/data/ops";
 
-test("las seis familias reparten los doce tipos", () => {
+test("las seis familias reparten los dieciocho tipos", () => {
   expect(Object.keys(nodeFamilies)).toEqual(["event", "call", "control", "variable", "data", "output"]);
   expect(Object.fromEntries(Object.values(nodeLibrary).map((definition) => [definition.type, definition.family])))
     .toEqual({
@@ -18,6 +18,12 @@ test("las seis familias reparten los doce tipos", () => {
       get: "variable",
       data: "data",
       if: "control",
+      switch: "control",
+      sequence: "control",
+      delay: "control",
+      break: "control",
+      continue: "control",
+      try: "control",
       call: "call",
       print: "output",
       return: "output",
@@ -35,7 +41,14 @@ test("cada opción del catálogo crea una tarjeta que el motor reconoce", () => 
   });
   const graph = readWorkflowGraph({ nodes, edges: [] }, Bun.YAML.parse);
   expect([...graph.nodes.values()].map((node) => node.type))
-    .toEqual(["event", "tool", "dataview", "templater", "for", "set", "get", "data", "if", "call", "print", "return"]);
+    .toEqual([
+      "event", "tool", "dataview", "templater", "for", "set", "get", "data", "if",
+      "switch", "sequence", "delay", "break", "continue", "try", "call", "print", "return",
+    ]);
+  expect(graph.nodes.get("recorrer")).toMatchObject({ mode: "each" });
+  expect(graph.nodes.get("segun")).toMatchObject({ cases: ["a", "b"] });
+  expect(graph.nodes.get("secuencia")).toMatchObject({ count: 2 });
+  expect(graph.nodes.get("esperar")).toMatchObject({ ms: 1000 });
   expect(graph.nodes.get("evento")).toMatchObject({ event: "manual" });
   expect(graph.nodes.get("herramienta")).toMatchObject({ label: "Leer: perfil", tool: "GITHUB_GET_PROFILE", args: {} });
   expect(graph.nodes.get("consulta")).toMatchObject({ query: "LIST" });

@@ -3,9 +3,10 @@ import { dataSpec, type DataPinDecl, type DataPinKey } from "./families/data/ops
 import { nodeLibrary } from "./library";
 import { pinType, type PinType } from "./pin-types";
 import type { WorkflowNode } from "./types";
+import { isForEach, type WorkflowPort } from "./flow-ports";
 
 /** Puerto de flujo al que pertenece un pin de salida de datos. */
-export type DataPort = "next" | "true" | "false";
+export type DataPort = WorkflowPort;
 
 /** Pin de datos de un nodo (P256): clave estable, fila del cuerpo y tipo. */
 export type DataPin = {
@@ -75,6 +76,16 @@ export function dataPins(node: WorkflowNode, context: DataPinContext = {}): Data
     }
     return pins;
   }
+  if (node.type === "break" || node.type === "continue") return pins;
+  if (node.type === "for" && isForEach(node)) {
+    // ForEach explícito (P260): entra `Array<T>`; el cuerpo da `T` elemento y `Number` índice.
+    const element = node.element ?? any;
+    const array = element.name === "Any" ? list : pinType("Array", element.name === "Array" ? undefined : element.name);
+    pins.push({ key: "list", label: t("wf.pin.list"), direction: "input", type: array, row: 1 });
+    pins.push({ key: "item", label: t("wf.pin.item"), direction: "output", type: element, row: 1, port: "body" });
+    pins.push({ key: "index", label: t("wf.pin.index"), direction: "output", type: pinType("Number"), row: 2, port: "body" });
+    return pins;
+  }
   if (node.type !== "event") {
     const input = flowData(context.listInput);
     pins.push({ key: DATA_INPUT, label: input.label, direction: "input", type: input.type, row: 1 });
@@ -82,6 +93,17 @@ export function dataPins(node: WorkflowNode, context: DataPinContext = {}): Data
   const output = flowData(context.listOutput);
   switch (node.type) {
     case "print":
+    case "sequence":
+      break;
+    case "switch":
+      pins.push({ key: "value", label: t("wf.pin.switchValue"), direction: "input", type: pinType("String"), row: 2 });
+      break;
+    case "try":
+      pins.push({ key: "error", label: t("wf.pin.errorMessage"), direction: "output", type: pinType("String"), row: 2, port: "catch" });
+      break;
+    case "delay":
+      pins.push({ key: "ms", label: t("wf.pin.delayMs"), direction: "input", type: pinType("Number"), row: 2 });
+      pins.push({ key: dataOutputKey("next"), label: output.label, direction: "output", type: output.type, row: 1, port: "next" });
       break;
     case "set": {
       // Entrada `value` con el tipo de la variable (P257); la salida sigue siendo el valor guardado.
@@ -93,6 +115,8 @@ export function dataPins(node: WorkflowNode, context: DataPinContext = {}): Data
     case "if":
       pins.push({ key: dataOutputKey("true"), label: output.label, direction: "output", type: output.type, row: 1, port: "true" });
       pins.push({ key: dataOutputKey("false"), label: output.label, direction: "output", type: output.type, row: 3, port: "false" });
+      // P260: con un `Boolean` conectado, el pin decide la rama.
+      pins.push({ key: "condition", label: t("wf.pin.condition"), direction: "input", type: pinType("Boolean"), row: 2 });
       if (node.op !== "exists") {
         pins.push({ key: "threshold", label: t("wf.editor.value"), direction: "input", type: pinType("Number"), row: 3 });
       }

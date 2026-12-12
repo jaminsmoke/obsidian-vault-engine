@@ -12,7 +12,7 @@ export function nodeProducesList(
 ): boolean {
   if (!node) return false;
   if (node.type === "event") return Array.isArray(node.value);
-  if (node.type === "for" || node.type === "dataview") return true;
+  if ((node.type === "for" && node.mode !== "each") || node.type === "dataview") return true;
   if (node.type === "tool" && node.paginate) return true;
   if (node.type === "call" && node.output) return true;
   if ((node.type === "if" || node.type === "return" || node.type === "set") && upstreamProducesList) {
