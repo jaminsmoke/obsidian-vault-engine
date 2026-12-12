@@ -74,6 +74,7 @@ describe("guardado por campo del panel Details (P249)", () => {
         ["inicio", [{ from: "inicio", to: "paso", port: "next" as const }]],
         ["paso", [{ from: "paso", to: "fin", port: "next" as const }]],
       ]),
+      data: [],
     };
     expect(eventReaching(graph, "inicio")).toBe("inicio");
     expect(eventReaching(graph, "fin")).toBe("inicio");

@@ -10,13 +10,14 @@ import type { WorkflowInputs } from "../../engine/run/inputs";
 import { pickWorkflowNode } from "../palette/node-picker";
 import { WorkflowParamsModal } from "../../engine/run/params-modal";
 import { controls } from "./scene/controls";
-import { addNode, bindNumber, setWorkflowId as workflowIdDocument, connectFlow, deleteNode, disconnectFlow, editNode, inspect, move, patchNode,
-  read, serialize, unbindNumber, type Draft, type Point } from "./scene/document";
+import { addNode, bindNumber, setWorkflowId as workflowIdDocument, connectData, connectFlow, deleteNode, disconnectData, disconnectFlow,
+  editNode, inspect, move, patchNode, read, serialize, unbindNumber, type Draft, type Point } from "./scene/document";
+import { canConnectPins } from "../nodes/pin-compat";
 import { eventRunOptions } from "./scene/events";
 import { history } from "./scene/history";
 import { createRenderer } from "./renderer/renderer";
 import { describePinMismatch } from "./scene/pin-rules";
-import { createScene, type Selection } from "./scene/scene";
+import { createScene, type Selection, type Wire } from "./scene/scene";
 
 type Host = {
   plugin: WorkflowHost;
@@ -198,6 +199,7 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
     const draft = log.value;
     let document;
     if ("node" in selection) document = deleteNode(draft, selection.node);
+    else if (selection.wire.data) document = disconnectData(draft, selection.wire.data);
     else if (selection.wire.flow) document = disconnectFlow(draft, selection.wire.flow);
     else {
       const { source, target } = selection.wire;
@@ -210,6 +212,14 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
 
   function display(id: string) {
     return log.value.cards.get(id)?.node.label ?? id;
+  }
+
+  function wireRemovalTitle(wire: Wire) {
+    const source = display(wire.source.node);
+    const target = display(wire.target.node);
+    return wire.data
+      ? t("wf.editor.deleteDataLink", { source: `${source} · ${wire.source.label}`, target: `${target} · ${wire.target.label}` })
+      : t("wf.editor.unbindNumber", { source, target });
   }
 
   function removeEdge(edge: WorkflowEdge) {
@@ -233,7 +243,7 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
       const edges = [...log.value.graph.outgoing.values()].flat();
       const outgoing = edges.filter((edge) => edge.from === id);
       const incoming = edges.filter((edge) => edge.to === id);
-      const numbers = scene.wires().filter((wire) => wire.source.parameter
+      const numbers = scene.wires().filter((wire) => (wire.source.parameter || wire.data)
         && (wire.source.node === id || wire.target.node === id));
       if (outgoing.length || incoming.length || numbers.length) menu.addSeparator();
       for (const edge of outgoing) {
@@ -250,7 +260,7 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
       }
       for (const wire of numbers) {
         menu.addItem((item) => item
-          .setTitle(t("wf.editor.unbindNumber", { source: display(wire.source.node), target: display(wire.target.node) }))
+          .setTitle(wireRemovalTitle(wire))
           .setIcon("unlink").setDisabled(busy).onClick(() => { act(() => removeSelection({ wire })); }));
       }
       menu.addSeparator();
@@ -259,13 +269,13 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
     }
     if (selection && "wire" in selection) {
       const wire = selection.wire;
-      if (wire.flow) {
+      if (wire.flow && !wire.data) {
         menu.addItem((item) => item
           .setTitle(wire.list ? t("wf.editor.deleteFlowLink") : t("wf.editor.deleteLink"))
           .setIcon("unlink").setDisabled(busy).onClick(() => { act(() => removeSelection(selection)); }));
-      } else if (wire.source.parameter) {
+      } else if (wire.source.parameter || wire.data) {
         menu.addItem((item) => item
-          .setTitle(t("wf.editor.unbindNumber", { source: display(wire.source.node), target: display(wire.target.node) }))
+          .setTitle(wireRemovalTitle(wire))
           .setIcon("unlink").setDisabled(busy).onClick(() => { act(() => removeSelection(selection)); }));
       }
     }
@@ -310,21 +320,26 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
     if (!source || !target || source.direction !== "output" || target.direction !== "input") {
       throw new Error(t("wf.editor.mismatch"));
     }
-    if (source.kind !== target.kind) {
-      throw new Error(describePinMismatch({
-        sourceNode: source.node,
-        targetNode: target.node,
-        sourceKind: source.kind,
-        targetKind: target.kind,
-        sourceLabel: source.label,
-        targetLabel: target.label,
-      }));
+    const mismatch = () => new Error(describePinMismatch({
+      sourceNode: source.node,
+      targetNode: target.node,
+      source: source.spec,
+      target: target.spec,
+      sourceLabel: source.label,
+      targetLabel: target.label,
+    }));
+    if (source.spec === "exec" || target.spec === "exec") {
+      if (source.spec !== target.spec) throw mismatch();
+      if (source.port) return connectFlow(log.value, source.node, source.port, target.node);
+      throw new Error(t("wf.editor.followFlow"));
     }
-    if (source.kind === 0 && source.port) return connectFlow(log.value, source.node, source.port, target.node);
-    if (source.kind === 2 && source.parameter) {
+    if (!canConnectPins(source.spec, target.spec)) throw mismatch();
+    // Parámetro numérico del evento → umbral del `if`: se guarda como `{{inputs.x}}` (compatibilidad).
+    if (source.parameter && target.key === "threshold") {
       return bindNumber(log.value, source.node, source.parameter, target.node, parse, stringify);
     }
-    throw new Error(t("wf.editor.followFlow"));
+    if (source.parameter) throw new Error(t("wf.editor.followFlow"));
+    return connectData(log.value, source, target);
   }
 
   function connectPins(from: number, to: number) {

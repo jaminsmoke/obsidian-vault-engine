@@ -8,7 +8,7 @@ function graphWithTools(...slugs: string[]): WorkflowGraph {
   for (const [index, slug] of slugs.entries()) {
     nodes.set(`t${index}`, { type: "tool", id: `t${index}`, tool: slug, args: {} });
   }
-  return { nodes, outgoing: new Map() };
+  return { nodes, outgoing: new Map(), data: [] };
 }
 
 describe("write-confirm (P118)", () => {

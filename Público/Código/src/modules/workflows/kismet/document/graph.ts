@@ -1,5 +1,6 @@
 import { isRecord } from "../../../../core/data/guards";
 import { t } from "../../../../core/i18n";
+import { dataPins, isPureNode } from "../nodes/node-pins";
 import { parseWorkflowNode } from "../nodes/parse";
 import type { WorkflowNode } from "../nodes/types";
 import { WORKFLOW_FENCE_BODY_RE } from "../../shared/fence";
@@ -7,10 +8,33 @@ import { WORKFLOW_FENCE_BODY_RE } from "../../shared/fence";
 export type WorkflowPort = "next" | "true" | "false";
 export type WorkflowEdge = { from: string; to: string; port: WorkflowPort };
 
+/**
+ * Cable de datos explícito (P256): de un pin de salida a un pin de entrada.
+ * En el archivo es una arista con `fromPin` y `toPin`; no cuenta como flujo.
+ */
+export type WorkflowDataEdge = { from: string; fromPin: string; to: string; toPin: string };
+
 export type WorkflowGraph = {
   nodes: Map<string, WorkflowNode>;
   outgoing: Map<string, WorkflowEdge[]>;
+  /** Cables de datos explícitos, aditivos al dato implícito del flujo. */
+  data: WorkflowDataEdge[];
 };
+
+/** La arista del documento es un cable de datos (lleva `fromPin` y `toPin`). */
+export function isDataEdgeRecord(edge: unknown): edge is Record<string, unknown> & { fromPin: string; toPin: string } {
+  return isRecord(edge) && typeof edge.fromPin === "string" && typeof edge.toPin === "string";
+}
+
+function readDataEdge(from: WorkflowNode, to: WorkflowNode, edge: { fromPin: string; toPin: string }): WorkflowDataEdge {
+  // Los tipos (lista o no) no cambian qué claves existen; basta con el contexto vacío.
+  const output = dataPins(from, { listOutput: true }).find((pin) => pin.direction === "output" && pin.key === edge.fromPin);
+  const input = dataPins(to, { listInput: true }).find((pin) => pin.direction === "input" && pin.key === edge.toPin);
+  if (!output || !input) {
+    throw new Error(t("wfe.dataPinMissing", { from: from.id, fromPin: edge.fromPin, to: to.id, toPin: edge.toPin }));
+  }
+  return { from: from.id, fromPin: edge.fromPin, to: to.id, toPin: edge.toPin };
+}
 
 export function workflowSource(text: string): string | undefined {
   const found = [...text.matchAll(WORKFLOW_FENCE_BODY_RE)];
@@ -65,12 +89,26 @@ export function readWorkflowGraph(canvas: unknown, parseYaml: (source: string) =
 
   const outgoing = new Map<string, WorkflowEdge[]>();
   const incoming = new Set<string>();
+  const data: WorkflowDataEdge[] = [];
+  const wired = new Set<string>();
   for (const edge of Array.isArray(canvas.edges) ? canvas.edges as unknown[] : []) {
     if (!isRecord(edge) || typeof edge.fromNode !== "string" || typeof edge.toNode !== "string") continue;
     const from = byCard.get(edge.fromNode);
     const to = byCard.get(edge.toNode);
     if (!from && !to) continue;
     if (!from || !to) throw new Error(t("wfe.edgeNoNode"));
+    if (isDataEdgeRecord(edge)) {
+      if (from.id === to.id) throw new Error(t("wfe.invalidConnection", { from: from.id, to: to.id }));
+      const link = readDataEdge(from, to, edge);
+      const target = `${link.to}:${link.toPin}`;
+      if (wired.has(target)) throw new Error(t("wfe.dataPinWired", { id: link.to, pin: link.toPin }));
+      wired.add(target);
+      data.push(link);
+      continue;
+    }
+    if (isPureNode(from) || isPureNode(to)) {
+      throw new Error(t("wfe.pureNoFlow", { id: isPureNode(from) ? from.id : to.id }));
+    }
     if (from.type === "print" || to.type === "event") {
       throw new Error(t("wfe.invalidConnection", { from: from.id, to: to.id }));
     }
@@ -92,5 +130,5 @@ export function readWorkflowGraph(canvas: unknown, parseYaml: (source: string) =
     visited.add(id);
   }
   for (const id of nodes.keys()) visit(id);
-  return { nodes, outgoing };
+  return { nodes, outgoing, data };
 }

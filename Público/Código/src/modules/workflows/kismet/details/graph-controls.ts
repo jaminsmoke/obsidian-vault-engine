@@ -2,6 +2,7 @@ import { t } from "../../../../core/i18n";
 import { errorMessage } from "../../../../core/runtime/errors";
 import type { WorkflowDetailsSession } from "../editor/surface";
 import type { Pin } from "../editor/scene/scene";
+import { pinTypeLabel } from "../nodes/pin-types";
 import { el } from "./ui/dom";
 import { detailInfo, detailRow } from "./ui/row";
 import { detailSection } from "./ui/section";
@@ -43,8 +44,10 @@ export function renderGraphControls(parent: HTMLElement, session: WorkflowDetail
     const { source, target } = wire;
     const label = `${display(source.node)} → ${display(target.node)}`;
     const row = detailInfo(section.body, { key: "link.selected", label: t("wf.details.selectedLink"), text: wire.list ? `${label} · ${t("wf.editor.listWire")}` : label });
-    const removeLabel = wire.flow ? t(wire.list ? "wf.editor.deleteFlowLink" : "wf.editor.deleteLink")
-      : t("wf.editor.unbindNumber", { source: display(source.node), target: display(target.node) });
+    const removeLabel = wire.data
+      ? t("wf.editor.deleteDataLink", { source: `${display(source.node)} · ${source.label}`, target: `${display(target.node)} · ${target.label}` })
+      : wire.flow ? t(wire.list ? "wf.editor.deleteFlowLink" : "wf.editor.deleteLink")
+        : t("wf.editor.unbindNumber", { source: display(source.node), target: display(target.node) });
     button(row.value, removeLabel, () => session.remove({ wire }));
   }
 
@@ -53,8 +56,10 @@ export function renderGraphControls(parent: HTMLElement, session: WorkflowDetail
     const element = el(row.value, "select", { cls: "ve-details-select dropdown" });
     el(element, "option", { text: placeholder, attr: { value: "" } });
     for (const [id, pin] of pins) {
-      if (pin.direction !== direction || pin.kind === 1) continue;
-      el(element, "option", { text: `${display(pin.node)} · ${pin.label}`, attr: { value: String(id) } });
+      if (pin.direction !== direction) continue;
+      // Los pines de datos (P256) muestran su tipo para elegir un cable compatible.
+      const type = pin.spec === "exec" ? "" : ` (${pinTypeLabel(pin.spec)})`;
+      el(element, "option", { text: `${display(pin.node)} · ${pin.label}${type}`, attr: { value: String(id) } });
     }
     controls.push(element);
     return element;

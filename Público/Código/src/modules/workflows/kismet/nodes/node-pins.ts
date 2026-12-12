@@ -1,0 +1,72 @@
+import { t } from "../../../../core/i18n";
+import { nodeLibrary } from "./library";
+import { pinType, type PinType } from "./pin-types";
+import type { WorkflowNode } from "./types";
+
+/** Puerto de flujo al que pertenece un pin de salida de datos. */
+export type DataPort = "next" | "true" | "false";
+
+/** Pin de datos de un nodo (P256): clave estable, fila del cuerpo y tipo. */
+export type DataPin = {
+  key: string;
+  label: string;
+  direction: "input" | "output";
+  type: PinType;
+  row: number;
+  /** Salida de datos de un puerto de flujo (`data-next`, `data-true`, `data-false`). */
+  port?: DataPort;
+};
+
+/** Lo que el nodo no sabe por sí mismo: si recibe o produce lista. */
+export type DataPinContext = {
+  listInput?: boolean;
+  listOutput?: boolean;
+};
+
+/** Entrada de datos genérica: si tiene cable, sustituye al dato implícito del flujo. */
+export const DATA_INPUT = "data-in";
+
+/** Clave de la salida de datos de un puerto de flujo. */
+export function dataOutputKey(port: DataPort): string {
+  return `data-${port}`;
+}
+
+export function isPureNode(node: WorkflowNode): boolean {
+  return Boolean(nodeLibrary[node.type].pure);
+}
+
+const any = pinType("Any");
+const list = pinType("Array");
+
+function flowData(listy: boolean | undefined): { label: string; type: PinType } {
+  return listy ? { label: t("wf.editor.list"), type: list } : { label: t("wf.pin.data"), type: any };
+}
+
+/**
+ * Pines de datos de un nodo, en la fila que ocupan en el cuerpo. La fila 0
+ * es la del flujo (`in` / `next`); las salidas `true`/`false` del `if` van en
+ * las filas 0 y 2. Los nodos puros no tienen flujo y empiezan en la fila 0.
+ */
+export function dataPins(node: WorkflowNode, context: DataPinContext = {}): DataPin[] {
+  const pins: DataPin[] = [];
+  if (isPureNode(node)) return pins;
+  if (node.type !== "event") {
+    const input = flowData(context.listInput);
+    pins.push({ key: DATA_INPUT, label: input.label, direction: "input", type: input.type, row: 1 });
+  }
+  const output = flowData(context.listOutput);
+  switch (node.type) {
+    case "print":
+      break;
+    case "if":
+      pins.push({ key: dataOutputKey("true"), label: output.label, direction: "output", type: output.type, row: 1, port: "true" });
+      pins.push({ key: dataOutputKey("false"), label: output.label, direction: "output", type: output.type, row: 3, port: "false" });
+      if (node.op !== "exists") {
+        pins.push({ key: "threshold", label: t("wf.editor.value"), direction: "input", type: pinType("Number"), row: 3 });
+      }
+      break;
+    default:
+      pins.push({ key: dataOutputKey("next"), label: output.label, direction: "output", type: output.type, row: 1, port: "next" });
+  }
+  return pins;
+}

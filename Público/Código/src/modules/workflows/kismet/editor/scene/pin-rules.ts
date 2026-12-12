@@ -1,22 +1,6 @@
 import { t } from "../../../../../core/i18n";
+import { pinTypeLabel, type PinSpec } from "../../nodes/pin-types";
 import type { WorkflowNode } from "../../nodes/types";
-
-export type PinKind = 0 | 1 | 2;
-
-export function pinKindLabel(kind: PinKind): string {
-  switch (kind) {
-    case 0:
-      return t("wf.editor.kindExec");
-    case 1:
-      return t("wf.editor.kindList");
-    case 2:
-      return t("wf.editor.kindNumber");
-    default: {
-      const _exhaustive: never = kind;
-      return _exhaustive;
-    }
-  }
-}
 
 /**
  * ¿Este nodo emite una lista por el flujo de datos?
@@ -40,8 +24,8 @@ export function nodeProducesList(
 export function describePinMismatch(args: {
   sourceNode: string;
   targetNode: string;
-  sourceKind: PinKind;
-  targetKind: PinKind;
+  source: PinSpec;
+  target: PinSpec;
   sourceLabel?: string;
   targetLabel?: string;
 }): string {
@@ -50,8 +34,8 @@ export function describePinMismatch(args: {
   return t("wf.editor.mismatchDetail", {
     from: args.sourceNode,
     to: args.targetNode,
-    fromKind: pinKindLabel(args.sourceKind),
-    toKind: pinKindLabel(args.targetKind),
+    fromKind: pinTypeLabel(args.source),
+    toKind: pinTypeLabel(args.target),
     fromPin,
     toPin,
   });

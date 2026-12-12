@@ -95,7 +95,14 @@ function connections(parent: HTMLElement, options: NodeViewOptions, memory: Sect
     link(edge.to, `${label} →`, display(edge.to), t("wf.editor.disconnectOut", { port, target: display(edge.to) }), () => live.disconnect(edge));
   }
   for (const wire of live.detailsState().wires) {
-    if (!wire.source.parameter || (wire.source.node !== node && wire.target.node !== node)) continue;
+    if (!(wire.source.parameter || wire.data) || (wire.source.node !== node && wire.target.node !== node)) continue;
+    if (wire.data) {
+      const source = `${display(wire.source.node)} · ${wire.source.label}`;
+      const target = `${display(wire.target.node)} · ${wire.target.label}`;
+      link(wire.key, `${t("wf.details.linkData")} ⇢`, `${source} → ${target}`,
+        t("wf.editor.deleteDataLink", { source, target }), () => live.remove({ wire }));
+      continue;
+    }
     const text = `${display(wire.source.node)} → ${display(wire.target.node)}`;
     link(`${wire.source.node}-${wire.target.node}`, `${t("wf.details.linkData")} ⇢`, text,
       t("wf.editor.unbindNumber", { source: display(wire.source.node), target: display(wire.target.node) }),

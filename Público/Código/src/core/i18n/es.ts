@@ -2,6 +2,7 @@
 import type { MessageKey } from "./en";
 import { vaultSystemEs } from "./domains/vault-system.es";
 import { settingsEs } from "./domains/settings.es";
+import { workflowPinsEs } from "./domains/workflow-pins.es";
 
 /** Spanish UI copy (complete catalog). */
 export const es: Record<MessageKey, string> = {
@@ -732,9 +733,6 @@ export const es: Record<MessageKey, string> = {
   "wf.editor.updated": "Configuración aplicada",
   "wf.editor.mismatch": "Conecta una salida con una entrada del mismo tipo.",
   "wf.editor.mismatchDetail": "No se puede conectar {from} ({fromKind}{fromPin}) con {to} ({toKind}{toPin}).",
-  "wf.editor.kindExec": "ejecución",
-  "wf.editor.kindList": "lista",
-  "wf.editor.kindNumber": "número",
   "wf.editor.followFlow": "Este enlace de datos sigue su conexión de ejecución.",
   "wf.editor.legacyEdge": "Arista inválida entre {from} y {to}: {reason}. Ábrelo en el editor para repararla.",
   "wf.editor.stats": "{nodes} nodos · {edges} conexiones de ejecución",
@@ -1034,5 +1032,6 @@ export const es: Record<MessageKey, string> = {
   "onboarding.stepInsert": "Primer bloque",
   ...settingsEs,
   ...vaultSystemEs,
+  ...workflowPinsEs,
 };
 /* eslint-enable max-lines -- fin del catálogo */

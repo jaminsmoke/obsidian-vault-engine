@@ -32,6 +32,16 @@ export function isInvalidWorkflowGraphError(error: unknown): boolean {
 export const WORKFLOW_FORMAT_VERSION = 1;
 
 /**
+ * Versión mínima de un documento que usa cables de datos (P256). Solo sube
+ * cuando el archivo los usa; los documentos sin ellos siguen en la 1.
+ */
+export const WORKFLOW_DATA_FORMAT_VERSION = 2;
+
+function usesDataFormat(data: WorkflowDocument): boolean {
+  return (data.edges ?? []).some((edge) => isRecord(edge) && typeof edge.fromPin === "string" && typeof edge.toPin === "string");
+}
+
+/**
  * Documento de grafo compatible con Canvas: mismas tarjetas (`nodes`) y flechas
  * (`edges`). El motor usa `readWorkflowGraph` sobre este objeto.
  */
@@ -93,13 +103,13 @@ export function serializeWorkflowDocument(data: WorkflowDocument): string {
   if (!Array.isArray(data.nodes)) {
     throw new Error(t("wfe.serializeNoNodes"));
   }
+  const declared = typeof data.composioWorkflowVersion === "number"
+    ? data.composioWorkflowVersion
+    : WORKFLOW_FORMAT_VERSION;
   const document: WorkflowDocument = {
     ...data,
     nodes: data.nodes,
-    composioWorkflowVersion:
-      typeof data.composioWorkflowVersion === "number"
-        ? data.composioWorkflowVersion
-        : WORKFLOW_FORMAT_VERSION,
+    composioWorkflowVersion: usesDataFormat(data) ? Math.max(declared, WORKFLOW_DATA_FORMAT_VERSION) : declared,
   };
   // Mismo estilo de indentación que usa Obsidian en muchos Canvas (`\t`).
   return `${JSON.stringify(document, null, "\t")}\n`;

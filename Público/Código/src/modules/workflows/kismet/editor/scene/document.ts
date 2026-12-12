@@ -1,6 +1,10 @@
 import { t } from "../../../../../core/i18n";
 import { isRecord } from "../../../../../core/data/guards";
-import { readWorkflowGraph, workflowSource, type WorkflowEdge, type WorkflowGraph, type WorkflowPort } from "../../document/graph";
+import {
+  isDataEdgeRecord, readWorkflowGraph, workflowSource,
+  type WorkflowDataEdge, type WorkflowEdge, type WorkflowGraph, type WorkflowPort,
+} from "../../document/graph";
+import { isPureNode } from "../../nodes/node-pins";
 import { patchCardText, replaceCardSource } from "../../document/rewrite";
 import { parseWorkflowDocument, serializeWorkflowDocument, type WorkflowDocument } from "../../document/format";
 import type { WorkflowNode } from "../../nodes/types";
@@ -201,11 +205,42 @@ export function disconnectFlow(draft: Draft, edge: WorkflowEdge): WorkflowDocume
     ? undefined
     : edge.port === "true" ? new Set(["true", "sí", "si"]) : new Set(["false", "no"]);
   const edges = draft.document.edges?.filter((raw) => {
-    if (!isRecord(raw) || raw.fromNode !== from || raw.toNode !== to) return true;
+    if (!isRecord(raw) || raw.fromNode !== from || raw.toNode !== to || isDataEdgeRecord(raw)) return true;
     if (!labels) return false;
     const label = typeof raw.label === "string" ? raw.label.trim().toLowerCase() : "";
     return !labels.has(label);
   });
+  return { ...draft.document, edges };
+}
+
+/**
+ * Cable de datos explícito (P256) de un pin de salida a un pin de entrada.
+ * Una entrada solo admite un cable. Si el origen es un nodo de ejecución,
+ * tiene que llegar antes por el flujo al destino (su valor ya existe).
+ */
+export function connectData(
+  draft: Draft, source: { node: string; key: string }, target: { node: string; key: string },
+): WorkflowDocument {
+  const from = draft.cards.get(source.node);
+  const to = draft.cards.get(target.node);
+  if (!from || !to || source.node === target.node) throw new Error(t("wf.editor.differentNodes"));
+  if (draft.graph.data.some((edge) => edge.to === target.node && edge.toPin === target.key)) {
+    throw new Error(t("wfe.dataPinWired", { id: target.node, pin: target.key }));
+  }
+  if (!isPureNode(from.node) && !connected(draft, source.node, target.node)) throw new Error(t("wf.editor.needRoute"));
+  const edge = {
+    id: identifier(draft, "dato"), fromNode: from.fileId, fromSide: "right", fromPin: source.key,
+    toNode: to.fileId, toSide: "left", toPin: target.key,
+  };
+  return { ...draft.document, edges: [...(draft.document.edges ?? []), edge] };
+}
+
+export function disconnectData(draft: Draft, edge: WorkflowDataEdge): WorkflowDocument {
+  const from = draft.cards.get(edge.from)?.fileId;
+  const to = draft.cards.get(edge.to)?.fileId;
+  if (!from || !to) return draft.document;
+  const edges = draft.document.edges?.filter((raw) => !isDataEdgeRecord(raw)
+    || raw.fromNode !== from || raw.toNode !== to || raw.fromPin !== edge.fromPin || raw.toPin !== edge.toPin);
   return { ...draft.document, edges };
 }
 

@@ -3,8 +3,8 @@ import { withLocale } from "../../../../../core/i18n";
 import {
   describePinMismatch,
   nodeProducesList,
-  pinKindLabel,
 } from "./pin-rules";
+import { pinType } from "../../nodes/pin-types";
 
 describe("pin-rules (P105)", () => {
   test("call con output produce lista; sin output no", () => {
@@ -36,20 +36,28 @@ describe("pin-rules (P105)", () => {
     expect(nodeProducesList({ type: "return", id: "r", name: "x" }, false)).toBe(false);
   });
 
+  test("flujo frente a dato usa la etiqueta de ejecución", () => {
+    withLocale("en", () => {
+      const message = describePinMismatch({ sourceNode: "a", targetNode: "b", source: "exec", target: pinType("File") });
+      expect(message).toContain("execution");
+      expect(message).toContain("file");
+    });
+  });
+
   test("el rechazo nombra nodos y tipos de puerto", () => {
     withLocale("es", () => {
       const message = describePinMismatch({
         sourceNode: "consulta",
         targetNode: "condicion",
-        sourceKind: 1,
-        targetKind: 2,
+        source: pinType("Array"),
+        target: pinType("Number"),
         sourceLabel: "lista",
         targetLabel: "valor",
       });
       expect(message).toContain("consulta");
       expect(message).toContain("condicion");
-      expect(pinKindLabel(1).length).toBeGreaterThan(0);
-      expect(pinKindLabel(2).length).toBeGreaterThan(0);
+      expect(message).toContain("lista");
+      expect(message).toContain("número");
     });
   });
 });

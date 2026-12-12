@@ -52,6 +52,28 @@ export const typePalette: Record<PaletteKind, TypeSwatch> = {
   return: { family: "output", accent: 0x56bda8 },
 };
 
+/**
+ * Color de cada tipo de pin de datos (P256). `Array` y `Number` conservan el
+ * cyan y el naranja de los pines de lista y número anteriores; el flujo no
+ * lleva color propio (lo pinta el renderer según el tema).
+ */
+export const pinPalette = {
+  Any: 0x9aa0a6,
+  String: 0xe06cc4,
+  Number: 0xedb06b,
+  Boolean: 0xd94a4a,
+  Array: 0x66bfe0,
+  Object: 0x4f6fe0,
+  Project: 0xe8e4d8,
+  Zone: 0xe6c84f,
+  Subvault: 0xc9a24a,
+  Folder: 0xa8b56a,
+  File: 0x7bd88f,
+  Workflow: 0x2fb5a0,
+  Account: 0xbe8ee1,
+  Date: 0xb7c24a,
+} as const;
+
 export function accentCss(accent: number): string {
   return `#${accent.toString(16).padStart(6, "0")}`;
 }

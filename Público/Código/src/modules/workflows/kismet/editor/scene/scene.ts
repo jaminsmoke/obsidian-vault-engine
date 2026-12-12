@@ -1,8 +1,10 @@
 import { t } from "../../../../../core/i18n";
-import type { WorkflowEdge, WorkflowPort } from "../../document/graph";
+import type { WorkflowDataEdge, WorkflowEdge, WorkflowPort } from "../../document/graph";
 import { callDestinations, isCallNode } from "../../nodes/families/call/presentation";
 import { inputName } from "../../nodes/families/event/inputs";
 import { nodeFamilies, nodeLibrary } from "../../nodes/library";
+import { DATA_INPUT, dataOutputKey, dataPins, isPureNode } from "../../nodes/node-pins";
+import { pinKind, pinType, type PinSpec } from "../../nodes/pin-types";
 import type { EventNode, WorkflowNode } from "../../nodes/types";
 
 import type { Draft, Point } from "./document";
@@ -11,13 +13,23 @@ import type { Renderer } from "../renderer/renderer";
 import { nodeProducesList } from "./pin-rules";
 
 type Pin = {
-  node: string; key: string; label: string; direction: "input" | "output"; kind: 0 | 1 | 2; row: number;
+  node: string; key: string; label: string; direction: "input" | "output";
+  /** Número de pin del renderer (`pinKind`): `0` flujo, `1` lista, `2` número… */
+  kind: number;
+  /** Flujo o tipo de dato del pin (P256). */
+  spec: PinSpec;
+  row: number;
   port?: WorkflowPort; parameter?: string;
 };
-type Wire = { key: string; source: Pin; target: Pin; flow?: WorkflowEdge; list?: boolean };
+type Wire = {
+  key: string; source: Pin; target: Pin; flow?: WorkflowEdge; list?: boolean;
+  /** Cable de datos explícito guardado en el documento (P256). */
+  data?: WorkflowDataEdge;
+};
 type Selection = { node: string } | { wire: Wire };
 
 function flowKey(edge: WorkflowEdge) { return edge.from + ":" + edge.port + ":" + edge.to; }
+function dataKey(edge: WorkflowDataEdge) { return `data:${edge.from}:${edge.fromPin}:${edge.to}:${edge.toPin}`; }
 const pinKey = (pin: Pin) => pin.node + ":" + pin.key;
 
 function nodeHeader(node: WorkflowNode) {
@@ -36,6 +48,7 @@ function describe(draft: Draft) {
   const wires: Wire[] = [];
   const flow = [...draft.graph.outgoing.values()].flat();
   const incoming = new Map(flow.map((edge) => [edge.to, edge.from]));
+  const explicit = new Set(draft.graph.data.map((edge) => `${edge.to}:${edge.toPin}`));
 
   function sourceEvent(id: string): EventNode | undefined {
     let parent = incoming.get(id);
@@ -50,23 +63,33 @@ function describe(draft: Draft) {
     return nodeProducesList(node, Boolean(upstream && listOutput(upstream)));
   }
 
-  function pin(config: Pin) {
-    pins.push(config);
-    return config;
+  function pin(config: Omit<Pin, "kind">) {
+    const full = { ...config, kind: pinKind(config.spec) };
+    pins.push(full);
+    return full;
   }
+  const exec = (id: string, key: string, label: string, direction: Pin["direction"], row: number, port?: WorkflowPort) =>
+    pin({ node: id, key, label, direction, spec: "exec", row, ...(port ? { port } : {}) });
   for (const [id, { node }] of draft.cards) {
-    if (node.type !== "event") pin({ node: id, key: "in", label: t("wf.editor.input"), direction: "input", kind: 0, row: 0 });
-    if (node.type === "if") {
-      pin({ node: id, key: "true", label: t("wf.editor.yes"), direction: "output", kind: 0, row: 0, port: "true" });
-      pin({ node: id, key: "false", label: t("wf.editor.no"), direction: "output", kind: 0, row: 2, port: "false" });
-      if (node.op !== "exists") pin({ node: id, key: "threshold", label: t("wf.editor.value"), direction: "input", kind: 2, row: 3 });
-    } else if (node.type !== "print") {
-      pin({ node: id, key: "next", label: t("wf.editor.output"), direction: "output", kind: 0, row: 0, port: "next" });
+    const pure = isPureNode(node);
+    if (!pure && node.type !== "event") exec(id, "in", t("wf.editor.input"), "input", 0);
+    if (!pure && node.type === "if") {
+      exec(id, "true", t("wf.editor.yes"), "output", 0, "true");
+      exec(id, "false", t("wf.editor.no"), "output", 2, "false");
+    } else if (!pure && node.type !== "print") {
+      exec(id, "next", t("wf.editor.output"), "output", 0, "next");
+    }
+    const upstream = incoming.get(id);
+    for (const data of dataPins(node, { listInput: Boolean(upstream && listOutput(upstream)), listOutput: listOutput(id) })) {
+      pin({ node: id, key: data.key, label: data.label, direction: data.direction, spec: data.type, row: data.row,
+        ...(data.port ? { port: data.port } : {}) });
     }
     if (node.type === "event") {
-      let row = 1;
+      let row = 2;
       for (const [key, input] of Object.entries(node.inputs ?? {})) {
-        if (input.type === "number") pin({ node: id, key: "arg-" + key, label: key, direction: "output", kind: 2, row: row++, parameter: key });
+        if (input.type === "number") {
+          pin({ node: id, key: "arg-" + key, label: key, direction: "output", spec: pinType("Number"), row: row++, parameter: key });
+        }
       }
     }
   }
@@ -76,15 +99,19 @@ function describe(draft: Draft) {
     const source = findPin(edge.from, edge.port);
     const target = findPin(edge.to, "in");
     if (source && target) wires.push({ key: flowKey(edge), source, target, flow: edge });
-    if (!listOutput(edge.from)) continue;
-    const listKey = "list-" + edge.port;
-    const output = findPin(edge.from, listKey) ?? pin({ node: edge.from, key: listKey,
-      label: t("wf.editor.list"), direction: "output", kind: 1, row: edge.port === "false" ? 3 : 1 });
-    const input = pin({ node: edge.to, key: "list-in", label: t("wf.editor.list"), direction: "input", kind: 1, row: 1 });
-    wires.push({ key: flowKey(edge) + ":list", source: output, target: input, flow: edge, list: true });
+    // El dato implícito del flujo solo se dibuja cuando es una lista y no hay cable explícito.
+    if (!listOutput(edge.from) || explicit.has(`${edge.to}:${DATA_INPUT}`)) continue;
+    const output = findPin(edge.from, dataOutputKey(edge.port));
+    const input = findPin(edge.to, DATA_INPUT);
+    if (output && input) wires.push({ key: flowKey(edge) + ":list", source: output, target: input, flow: edge, list: true });
+  }
+  for (const edge of draft.graph.data) {
+    const source = findPin(edge.from, edge.fromPin);
+    const target = findPin(edge.to, edge.toPin);
+    if (source && target) wires.push({ key: dataKey(edge), source, target, data: edge });
   }
   for (const [id, { node }] of draft.cards) {
-    if (node.type !== "if") continue;
+    if (node.type !== "if" || explicit.has(`${id}:threshold`)) continue;
     const parameter = inputName(node.value);
     const target = findPin(id, "threshold");
     if (!parameter || !target) continue;
@@ -168,4 +195,4 @@ export function createScene(renderer: Renderer) {
     linkState: (edge: WorkflowEdge, state: number) => renderer.send("link_state", linkId(flowKey(edge)), state),
   };
 }
-export type { Pin, Selection };
+export type { Pin, Selection, Wire };

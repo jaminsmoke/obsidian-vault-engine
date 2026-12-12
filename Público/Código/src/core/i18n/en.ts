@@ -1,6 +1,7 @@
 /* eslint-disable max-lines -- catálogo de mensajes; crece con cada texto nuevo */
 import { vaultSystemEn } from "./domains/vault-system.en";
 import { settingsEn } from "./domains/settings.en";
+import { workflowPinsEn } from "./domains/workflow-pins.en";
 
 export const en = {
   "common.cancel": "Cancel",
@@ -727,9 +728,6 @@ export const en = {
   "wf.editor.updated": "Configuration applied",
   "wf.editor.mismatch": "Connect an output to an input of the same type.",
   "wf.editor.mismatchDetail": "Cannot connect {from} ({fromKind}{fromPin}) to {to} ({toKind}{toPin}).",
-  "wf.editor.kindExec": "execution",
-  "wf.editor.kindList": "list",
-  "wf.editor.kindNumber": "number",
   "wf.editor.followFlow": "This data link follows its execution connection.",
   "wf.editor.legacyEdge": "Invalid edge between {from} and {to}: {reason}. Open it in the editor to repair it.",
   "wf.editor.stats": "{nodes} nodes · {edges} execution connections",
@@ -1029,6 +1027,7 @@ export const en = {
   "onboarding.stepInsert": "First block",
   ...settingsEn,
   ...vaultSystemEn,
+  ...workflowPinsEn,
 } as const;
 
 export type MessageKey = keyof typeof en;

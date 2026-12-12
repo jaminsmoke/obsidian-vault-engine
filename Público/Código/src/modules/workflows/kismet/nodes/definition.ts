@@ -40,6 +40,12 @@ export type NodeDefinition = {
    * punto para campos anidados (`paginate.pageSize`). Duraciones como texto.
    */
   defaults?: Readonly<Record<string, unknown>>;
+  /**
+   * Nodo puro (P256): sin pines de flujo; se evalúa bajo demanda cuando un
+   * nodo de ejecución lee uno de sus pines. `cacheable: false` lo vuelve a
+   * evaluar en cada lectura (valores que cambian durante la ejecución).
+   */
+  pure?: { cacheable: boolean };
 };
 
 /** Subtipo de la familia Evento (`event: <kind>`). */

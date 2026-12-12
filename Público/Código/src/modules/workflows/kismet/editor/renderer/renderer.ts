@@ -1,4 +1,5 @@
 import { t } from "../../../../../core/i18n";
+import { pinColor, pinSpecOfKind } from "../../nodes/pin-types";
 import {
   centerOn,
   createCamera,
@@ -189,23 +190,11 @@ export function createRenderer(canvas: HTMLCanvasElement, signal: AbortSignal, c
   }
 
   function pinColorRgb(kind: number): Rgb {
-    let rgb: Rgb;
-    switch (kind) {
-      case 1:
-        rgb = [0.4, 0.75, 0.88];
-        break;
-      case 2:
-        rgb = [0.93, 0.69, 0.42];
-        break;
-      case 3:
-        rgb = [0.75, 0.62, 0.94];
-        break;
-      case 4:
-        rgb = [0.55, 0.81, 0.62];
-        break;
-      default:
-        rgb = [0.95, 0.95, 0.95];
-    }
+    // Un solo origen de color por tipo de pin (P256): `node-palette.ts`.
+    const color = pinColor(pinSpecOfKind(kind));
+    const rgb: Rgb = color === undefined
+      ? [0.95, 0.95, 0.95]
+      : [((color >> 16) & 255) / 255, ((color >> 8) & 255) / 255, (color & 255) / 255];
     return palette.light ? ([rgb[0] * 0.68, rgb[1] * 0.68, rgb[2] * 0.68] as Rgb) : rgb;
   }
 

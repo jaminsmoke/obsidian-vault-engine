@@ -2,8 +2,11 @@ import { getByPath, resolveCollection } from "../../../../core/data";
 import { t } from "../../../../core/i18n";
 import { errorMessage } from "../../../../core/runtime/errors";
 import { MAX_WORKFLOW_ITEMS, DEFAULT_DATAVIEW_LIMIT } from "../../../../core/runtime/time/limits";
-import type { WorkflowEdge, WorkflowGraph, WorkflowPort } from "../../kismet/document/graph";
-import type { CallNode, PrintNode, TemplaterNode, ToolNode } from "../../kismet/nodes/types";
+import type { WorkflowDataEdge, WorkflowEdge, WorkflowGraph, WorkflowPort } from "../../kismet/document/graph";
+import { DATA_INPUT, dataPins, isPureNode } from "../../kismet/nodes/node-pins";
+import { pinType, type PinType } from "../../kismet/nodes/pin-types";
+import { coercePinValue } from "../../kismet/nodes/pin-values";
+import type { CallNode, PrintNode, TemplaterNode, ToolNode, WorkflowNode } from "../../kismet/nodes/types";
 import type { WorkflowNodeState, WorkflowResult } from "../../run-types";
 import {
   resolveInputs, validateWorkflowInput, type WorkflowInputs, type WorkflowVars,
@@ -13,6 +16,7 @@ import {
 } from "./trace";
 
 export type { WorkflowNodeState, WorkflowResult } from "../../run-types";
+import { createPureEvaluator, type PureOutputs } from "./pure";
 import { bindings, interpolateInputs, matches, printData } from "./values";
 
 type Value = { kind: "value"; data: unknown } | { kind: "items"; data: unknown[] };
@@ -71,6 +75,51 @@ export async function runWorkflow(
   const clock = runtime.now ?? Date.now;
   const now = clock();
   const budget = runtime.budget ?? { used: 0, max: requestLimit };
+  // Cables de datos explícitos (P256): salidas producidas y cable de cada entrada.
+  const produced = new Map<string, Outputs>();
+  const wiredInputs = new Map<string, WorkflowDataEdge>(graph.data.map((edge) => [`${edge.to}:${edge.toPin}`, edge]));
+  const pure = createPureEvaluator({
+    graph,
+    compute: pureOutputs,
+    input: async (id, pin) => {
+      const edge = wiredInputs.get(`${id}:${pin}`);
+      return edge ? (await wiredValue(edge)).data : undefined;
+    },
+    evaluated: (id, outputs) => {
+      ran.add(id);
+      runtime.update(id, { status: "done", count: 1, trace: {
+        input: undefined, outputs: [{ port: "next", preview: preview(outputs).value }], ms: 0, truncated: false,
+      } });
+    },
+  });
+
+  function pureOutputs(node: WorkflowNode): PureOutputs {
+    // Las familias con nodos puros (P257+) añaden aquí su cálculo.
+    throw new Error(t("wfe.pureNoFlow", { id: node.id }));
+  }
+
+  function pinTypeOf(node: WorkflowNode | undefined, key: string, direction: "input" | "output"): PinType {
+    if (!node || key === DATA_INPUT) return pinType("Any");
+    return dataPins(node).find((pin) => pin.key === key && pin.direction === direction)?.type ?? pinType("Any");
+  }
+
+  /** Valor que llega por un cable de datos, ya convertido al tipo del pin de destino. */
+  async function wiredValue(edge: WorkflowDataEdge): Promise<Value> {
+    const source = graph.nodes.get(edge.from);
+    const target = graph.nodes.get(edge.to);
+    let read: Value | undefined;
+    if (source && isPureNode(source)) {
+      read = value(await pure.read(edge.from, edge.fromPin, edge.to));
+    } else {
+      const port = edge.fromPin.replace(/^data-/, "") as WorkflowPort;
+      read = produced.get(edge.from)?.[port];
+    }
+    if (!read) throw new Error(t("wfe.dataNotReady", { id: edge.to, pin: edge.toPin, source: source?.label ?? edge.from }));
+    if (read.kind === "items") return read;
+    const from = pinTypeOf(source, edge.fromPin, "output");
+    const to = pinTypeOf(target, edge.toPin, "input");
+    return value(coercePinValue(read.data, from, to, edge.toPin));
+  }
 
   async function request(node: ToolNode, args: Record<string, unknown>): Promise<unknown> {
     if (++budget.used > budget.max) {
@@ -126,13 +175,14 @@ export async function runWorkflow(
     return chosen.data;
   }
 
-  async function visit(id: string, input: Value): Promise<void> {
+  async function visit(id: string, flowInput: Value): Promise<void> {
     const node = graph.nodes.get(id);
     if (!node) throw new Error(t("wfe.nodeMissing", { id }));
     ran.add(id);
     runtime.update(id, { status: "running" });
     const started = clock();
-    const shownInput = preview(input.data);
+    let input = flowInput;
+    let shownInput = preview(input.data);
     const nested: NestedTrace[] = [];
     const outputs: Outputs = {};
     const toolArgs: Record<string, unknown>[] = [];
@@ -164,6 +214,12 @@ export async function runWorkflow(
       };
     };
     try {
+      // Un cable explícito a `data-in` sustituye al dato implícito del flujo.
+      const wiredInput = wiredInputs.get(`${id}:${DATA_INPUT}`);
+      if (wiredInput) {
+        input = await wiredValue(wiredInput);
+        shownInput = preview(input.data);
+      }
       switch (node.type) {
         case "event":
           outputs.next = value(node.value);
@@ -238,15 +294,17 @@ export async function runWorkflow(
           break;
         }
         case "if": {
+          const wiredThreshold = wiredInputs.get(`${id}:threshold`);
+          const condition = wiredThreshold ? { ...node, value: (await wiredValue(wiredThreshold)).data } : node;
           if (input.kind === "items") {
             const yes: unknown[] = [];
             const no: unknown[] = [];
-            for (const entry of input.data) (matches(node, entry, now, inputs, vars) ? yes : no).push(entry);
+            for (const entry of input.data) (matches(condition, entry, now, inputs, vars) ? yes : no).push(entry);
             outputs.true = items(yes);
             outputs.false = items(no);
             count = yes.length;
           } else {
-            const yes = matches(node, input.data, now, inputs, vars);
+            const yes = matches(condition, input.data, now, inputs, vars);
             outputs[yes ? "true" : "false"] = input;
             count = yes ? 1 : 0;
           }
@@ -267,6 +325,7 @@ export async function runWorkflow(
       throw new WorkflowNodeError(errorMessage(error), node.label ?? node.id);
     }
     runtime.update(id, { status: "done", count, result, trace: trace() });
+    produced.set(id, outputs);
     for (const edge of graph.outgoing.get(id) ?? []) {
       const output = outputs[edge.port];
       if (!output) continue;
