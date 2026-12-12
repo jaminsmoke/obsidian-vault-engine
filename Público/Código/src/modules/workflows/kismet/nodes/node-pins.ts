@@ -17,8 +17,9 @@ export type DataPin = {
   port?: DataPort;
 };
 
-/** Lo que el nodo no sabe por sí mismo: si recibe o produce lista. */
+/** Lo que el nodo no sabe por sí mismo: tipos de variables y si recibe o produce lista. */
 export type DataPinContext = {
+  variables?: Readonly<Record<string, PinType>>;
   listInput?: boolean;
   listOutput?: boolean;
 };
@@ -49,7 +50,13 @@ function flowData(listy: boolean | undefined): { label: string; type: PinType } 
  */
 export function dataPins(node: WorkflowNode, context: DataPinContext = {}): DataPin[] {
   const pins: DataPin[] = [];
-  if (isPureNode(node)) return pins;
+  const variable = (name: string) => context.variables?.[name] ?? any;
+  if (isPureNode(node)) {
+    if (node.type === "get") {
+      pins.push({ key: "value", label: node.name, direction: "output", type: variable(node.name), row: 0 });
+    }
+    return pins;
+  }
   if (node.type !== "event") {
     const input = flowData(context.listInput);
     pins.push({ key: DATA_INPUT, label: input.label, direction: "input", type: input.type, row: 1 });
@@ -58,6 +65,13 @@ export function dataPins(node: WorkflowNode, context: DataPinContext = {}): Data
   switch (node.type) {
     case "print":
       break;
+    case "set": {
+      // Entrada `value` con el tipo de la variable (P257); la salida sigue siendo el valor guardado.
+      const type = variable(node.name);
+      pins.push({ key: "value", label: t("wf.pin.setValue"), direction: "input", type, row: 2 });
+      pins.push({ key: dataOutputKey("next"), label: node.name, direction: "output", type, row: 1, port: "next" });
+      break;
+    }
     case "if":
       pins.push({ key: dataOutputKey("true"), label: output.label, direction: "output", type: output.type, row: 1, port: "true" });
       pins.push({ key: dataOutputKey("false"), label: output.label, direction: "output", type: output.type, row: 3, port: "false" });

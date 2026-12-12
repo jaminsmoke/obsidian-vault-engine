@@ -15,7 +15,7 @@ import { stateTrace, traceRows } from "./trace";
 import { detailInfo, detailNote } from "./ui/row";
 import { sectionMemory } from "./ui/state";
 import { renderWorkflowView, type WorkflowView } from "./workflow-view";
-import { writeWorkflowId, writeWorkflowNode } from "./write";
+import { writeWorkflowId, writeWorkflowNode, writeWorkflowVariables } from "./write";
 import { workflowId } from "../nodes/outputs";
 
 /** Id de la vista Obsidian del panel Details (P247). */
@@ -178,6 +178,7 @@ export class WorkflowDetailsView extends ItemView {
           this.render();
         },
         setWorkflowId: (workflow) => this.saveWorkflowId(path, draft, workflow),
+        setVariables: (variables) => this.saveVariables(path, variables),
         onRun: (event) => this.live?.runEvent(event),
         hasRun: this.hasRun(path),
       });
@@ -214,6 +215,25 @@ export class WorkflowDetailsView extends ItemView {
       if (opened) throw new Error(t("wf.editor.loading"));
       const events = [...draft.graph.nodes.values()].filter((node) => node.type === "event").map((node) => node.id);
       await writeWorkflowId(this.app, path, events, workflow, ensureIdle);
+    }
+    if (path === this.path && !this.syncLive(true)) await this.loadGraph(path);
+  }
+
+  /**
+   * Variables del workflow (P257): en el editor abierto (un paso de deshacer)
+   * o, con el editor cerrado, reescribiendo `variables` en el archivo.
+   */
+  private async saveVariables(path: string, variables: Record<string, unknown>): Promise<void> {
+    const ensureIdle = () => {
+      if (this.plugin.workflows.isRunning(path)) throw new Error(t("wf.details.waitRun"));
+    };
+    ensureIdle();
+    const opened = this.plugin.workflowEditor(path);
+    const live = opened?.detailsSession();
+    if (live) live.setVariables(variables);
+    else {
+      if (opened) throw new Error(t("wf.editor.loading"));
+      await writeWorkflowVariables(this.app, path, variables, ensureIdle);
     }
     if (path === this.path && !this.syncLive(true)) await this.loadGraph(path);
   }

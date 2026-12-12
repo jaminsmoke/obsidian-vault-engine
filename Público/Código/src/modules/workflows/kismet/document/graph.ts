@@ -2,6 +2,7 @@ import { isRecord } from "../../../../core/data/guards";
 import { t } from "../../../../core/i18n";
 import { dataPins, isPureNode } from "../nodes/node-pins";
 import { parseWorkflowNode } from "../nodes/parse";
+import { parseWorkflowVariables, type WorkflowVariables } from "./variables";
 import type { WorkflowNode } from "../nodes/types";
 import { WORKFLOW_FENCE_BODY_RE } from "../../shared/fence";
 
@@ -19,6 +20,8 @@ export type WorkflowGraph = {
   outgoing: Map<string, WorkflowEdge[]>;
   /** Cables de datos explícitos, aditivos al dato implícito del flujo. */
   data: WorkflowDataEdge[];
+  /** Variables declaradas en el documento (P257); las `vars` de los eventos siguen en cada evento. */
+  variables: WorkflowVariables;
 };
 
 /** La arista del documento es un cable de datos (lleva `fromPin` y `toPin`). */
@@ -69,6 +72,7 @@ function edgePort(node: WorkflowNode, edge: Record<string, unknown>): WorkflowPo
 
 export function readWorkflowGraph(canvas: unknown, parseYaml: (source: string) => unknown): WorkflowGraph {
   if (!isRecord(canvas) || !Array.isArray(canvas.nodes)) throw new Error(t("wfe.canvasEmpty"));
+  const variables = parseWorkflowVariables(canvas.variables);
   const nodes = new Map<string, WorkflowNode>();
   const byCard = new Map<string, WorkflowNode>();
   const outputNames = new Set<string>();
@@ -130,5 +134,11 @@ export function readWorkflowGraph(canvas: unknown, parseYaml: (source: string) =
     visited.add(id);
   }
   for (const id of nodes.keys()) visit(id);
-  return { nodes, outgoing, data };
+  // `set` sin `value` escrito necesita un cable a su pin `value` (P257).
+  for (const node of nodes.values()) {
+    if (node.type === "set" && node.value === undefined && !wired.has(`${node.id}:value`)) {
+      throw new Error(t("wfe.setValue", { id: node.id }));
+    }
+  }
+  return { nodes, outgoing, data, variables };
 }

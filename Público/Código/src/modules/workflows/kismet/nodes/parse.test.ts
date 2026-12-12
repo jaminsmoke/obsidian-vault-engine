@@ -209,9 +209,14 @@ describe("parseWorkflowNode", () => {
     withLocale("es", () => {
       expect(() => parseWorkflowNode({ id: "v", type: "set", name: "-x", value: 1 }))
         .toThrow("El nodo v necesita un nombre de variable válido.");
-      expect(() => parseWorkflowNode({ id: "v", type: "set", name: "total" }))
-        .toThrow("El nodo v necesita un valor.");
+      expect(() => parseWorkflowNode({ id: "g", type: "get", name: "Mal" }))
+        .toThrow("El nodo g necesita un nombre de variable válido.");
     });
+    // P257: `set` sin `value` es válido si llega por cable (lo comprueba el grafo).
+    expect(parseWorkflowNode({ id: "v", type: "set", name: "total" }))
+      .toEqual({ id: "v", label: undefined, type: "set", name: "total" });
+    expect(parseWorkflowNode({ id: "g", type: "get", name: "total", label: "Total" }))
+      .toEqual({ id: "g", label: "Total", type: "get", name: "total" });
   });
 
   test("parsea el nodo de salida", () => {

@@ -4,6 +4,7 @@ import type { Draft } from "../editor/scene/document";
 import type { WorkflowDetailsSession } from "../editor/surface";
 import { nodeLibrary } from "../nodes/library";
 import { renderGraphControls } from "./graph-controls";
+import { renderVariables } from "./variables-view";
 import { textControl } from "./ui/controls";
 import { el } from "./ui/dom";
 import { applyDetailFilter, detailFilter } from "./ui/filter";
@@ -23,6 +24,8 @@ export type WorkflowViewOptions = {
   onSelect: (id: string) => void;
   /** Valida y guarda el id en todos los eventos; lanza con el mensaje. */
   setWorkflowId: (workflow: string) => Promise<void>;
+  /** Guarda las variables del documento (P257); lanza con el mensaje. */
+  setVariables: (variables: Record<string, unknown>) => Promise<void>;
   /** Ejecuta el workflow desde ese evento (necesita el editor abierto). */
   onRun?: (event: string) => void;
   /** Hay resultado o error de la última ejecución: «Última ejecución» abierta. */
@@ -40,7 +43,7 @@ export type WorkflowView = {
 
 /**
  * Vista de workflow sin nodo elegido (P254, orden canónico): banda (archivo,
- * Ejecutar workflow, filtro) → General → Eventos → Salidas → Nodos →
+ * Ejecutar workflow, filtro) → General → Variables → Eventos → Salidas → Nodos →
  * Última ejecución → Conectar por nombre. Todo en la rejilla `Nombre | Valor | ↩`.
  */
 export function renderWorkflowView(parent: HTMLElement, options: WorkflowViewOptions): WorkflowView {
@@ -80,6 +83,9 @@ export function renderWorkflowView(parent: HTMLElement, options: WorkflowViewOpt
   if (!events.length) idControl.setDisabled(true);
   if (mixed) detailNote(general.body, t("wf.details.workflowIdMixed"), true);
   if (!events.length) detailNote(general.body, t("wf.details.noEvents"));
+
+  // 2. Variables del workflow (P257): array `Nombre | Tipo | Predeterminado`.
+  const variables = renderVariables(body, graph, memory, options.setVariables);
 
   const jump = (cell: HTMLElement, id: string, text: string) => {
     const button = el(cell, "button", { cls: "ve-details-row-link", text, attr: { type: "button", title: text } });
@@ -144,6 +150,7 @@ export function renderWorkflowView(parent: HTMLElement, options: WorkflowViewOpt
     status, rows, results, connections,
     setLocked: (locked) => {
       idControl.setDisabled(locked || !events.length);
+      for (const control of variables) control.setDisabled(locked);
       toolbar.setDisabled("run", locked || !canRun);
     },
   };

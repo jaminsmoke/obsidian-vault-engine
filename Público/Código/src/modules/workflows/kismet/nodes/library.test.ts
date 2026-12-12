@@ -4,7 +4,7 @@ import { existingNodeIds, readWorkflowGraph } from "../document/graph";
 import { createNodeText, nextNodeId, nodeFamilies, nodeLibrary } from "./library";
 import { isWorkflowReadTool } from "./families/call/read-tools";
 
-test("las cinco familias reparten los diez tipos", () => {
+test("las cinco familias reparten los once tipos", () => {
   expect(Object.keys(nodeFamilies)).toEqual(["event", "call", "control", "variable", "output"]);
   expect(Object.fromEntries(Object.values(nodeLibrary).map((definition) => [definition.type, definition.family])))
     .toEqual({
@@ -14,6 +14,7 @@ test("las cinco familias reparten los diez tipos", () => {
       templater: "call",
       for: "control",
       set: "variable",
+      get: "variable",
       if: "control",
       call: "call",
       print: "output",
@@ -32,7 +33,7 @@ test("cada opción del catálogo crea una tarjeta que el motor reconoce", () => 
   });
   const graph = readWorkflowGraph({ nodes, edges: [] }, Bun.YAML.parse);
   expect([...graph.nodes.values()].map((node) => node.type))
-    .toEqual(["event", "tool", "dataview", "templater", "for", "set", "if", "call", "print", "return"]);
+    .toEqual(["event", "tool", "dataview", "templater", "for", "set", "get", "if", "call", "print", "return"]);
   expect(graph.nodes.get("evento")).toMatchObject({ event: "manual" });
   expect(graph.nodes.get("herramienta")).toMatchObject({ label: "Leer: perfil", tool: "GITHUB_GET_PROFILE", args: {} });
   expect(graph.nodes.get("consulta")).toMatchObject({ query: "LIST" });

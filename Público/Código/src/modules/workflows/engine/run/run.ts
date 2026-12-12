@@ -4,8 +4,9 @@ import { errorMessage } from "../../../../core/runtime/errors";
 import { MAX_WORKFLOW_ITEMS, DEFAULT_DATAVIEW_LIMIT } from "../../../../core/runtime/time/limits";
 import type { WorkflowDataEdge, WorkflowEdge, WorkflowGraph, WorkflowPort } from "../../kismet/document/graph";
 import { DATA_INPUT, dataPins, isPureNode } from "../../kismet/nodes/node-pins";
-import { pinType, type PinType } from "../../kismet/nodes/pin-types";
-import { coercePinValue } from "../../kismet/nodes/pin-values";
+import { formatPinType, pinType, type PinType } from "../../kismet/nodes/pin-types";
+import { coercePinValue, pinValueMatches } from "../../kismet/nodes/pin-values";
+import { declaredVariables, variableTypes } from "../../kismet/document/variables";
 import type { CallNode, PrintNode, TemplaterNode, ToolNode, WorkflowNode } from "../../kismet/nodes/types";
 import type { WorkflowNodeState, WorkflowResult } from "../../run-types";
 import {
@@ -65,7 +66,9 @@ export async function runWorkflow(
   const event = graph.nodes.get(eventId);
   if (event?.type !== "event") throw new Error(t("wfe.noEventNode", { id: eventId }));
   const inputs = resolveInputs(event, params);
-  const declaredVars = event.vars ?? {};
+  // Variables del documento (P257) y `vars` del evento; si coinciden, manda el evento.
+  const declaredVars = declaredVariables(graph, event);
+  const variableContext = { variables: variableTypes(declaredVars) };
   const vars: WorkflowVars = {};
   for (const [name, spec] of Object.entries(declaredVars)) {
     if (spec.default !== undefined) vars[name] = spec.default;
@@ -94,13 +97,20 @@ export async function runWorkflow(
   });
 
   function pureOutputs(node: WorkflowNode): PureOutputs {
-    // Las familias con nodos puros (P257+) añaden aquí su cálculo.
-    throw new Error(t("wfe.pureNoFlow", { id: node.id }));
+    switch (node.type) {
+      case "get": {
+        if (!declaredVars[node.name]) throw new Error(t("wfe.varUndeclared", { name: node.name }));
+        if (!(node.name in vars)) throw new Error(t("wfe.varNotAssigned", { name: node.name }));
+        return { value: vars[node.name] };
+      }
+      default:
+        throw new Error(t("wfe.pureNoFlow", { id: node.id }));
+    }
   }
 
   function pinTypeOf(node: WorkflowNode | undefined, key: string, direction: "input" | "output"): PinType {
     if (!node || key === DATA_INPUT) return pinType("Any");
-    return dataPins(node).find((pin) => pin.key === key && pin.direction === direction)?.type ?? pinType("Any");
+    return dataPins(node, variableContext).find((pin) => pin.key === key && pin.direction === direction)?.type ?? pinType("Any");
   }
 
   /** Valor que llega por un cable de datos, ya convertido al tipo del pin de destino. */
@@ -287,8 +297,14 @@ export async function runWorkflow(
         case "set": {
           const spec = declaredVars[node.name];
           if (!spec) throw new Error(t("wfe.varUndeclared", { name: node.name }));
-          const assigned = bindings(node.value, input.data, inputs, vars);
-          vars[node.name] = validateWorkflowInput(node.name, spec, assigned);
+          // Valor por cable (P257) o escrito en `value` (con `{{item}}`, `{{vars.x}}`…).
+          const wiredSet = wiredInputs.get(`${id}:value`);
+          const assigned = wiredSet
+            ? (await wiredValue(wiredSet)).data
+            : bindings(node.value, input.data, inputs, vars);
+          if (spec.legacy) vars[node.name] = validateWorkflowInput(node.name, spec.legacy, assigned);
+          else if (pinValueMatches(spec.type, assigned)) vars[node.name] = assigned;
+          else throw new Error(t("wfe.varType", { name: node.name, type: formatPinType(spec.type) }));
           outputs.next = value(vars[node.name]);
           count = 1;
           break;

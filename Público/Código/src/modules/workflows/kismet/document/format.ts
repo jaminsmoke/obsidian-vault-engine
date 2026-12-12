@@ -37,7 +37,17 @@ export const WORKFLOW_FORMAT_VERSION = 1;
  */
 export const WORKFLOW_DATA_FORMAT_VERSION = 2;
 
+/** Variables del workflow en el documento (P257); vacías se quitan del archivo. */
+export function withWorkflowVariables(document: WorkflowDocument, variables: Record<string, unknown>): WorkflowDocument {
+  const next: WorkflowDocument = { ...document };
+  if (Object.keys(variables).length) next.variables = variables;
+  else delete next.variables;
+  return next;
+}
+
 function usesDataFormat(data: WorkflowDocument): boolean {
+  // Cables de datos (P256) o variables declaradas en el documento (P257).
+  if (isRecord(data.variables) && Object.keys(data.variables).length > 0) return true;
   return (data.edges ?? []).some((edge) => isRecord(edge) && typeof edge.fromPin === "string" && typeof edge.toPin === "string");
 }
 

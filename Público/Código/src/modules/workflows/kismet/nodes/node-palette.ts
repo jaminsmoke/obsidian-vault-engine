@@ -15,6 +15,7 @@ export type PaletteKind =
   | "templater"
   | "for"
   | "set"
+  | "get"
   | "if"
   | "call"
   | "print"
@@ -47,6 +48,7 @@ export const typePalette: Record<PaletteKind, TypeSwatch> = {
   if: { family: "control", accent: 0xeeb15f },
   for: { family: "control", accent: 0xd8905d },
   set: { family: "variable", accent: 0xd18cab },
+  get: { family: "variable", accent: 0xb87aa0 },
   call: { family: "call", accent: 0x719fcd },
   print: { family: "output", accent: 0x86c26f },
   return: { family: "output", accent: 0x56bda8 },

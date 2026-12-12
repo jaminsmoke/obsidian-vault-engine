@@ -1,0 +1,21 @@
+/** Variables del workflow en Details y nodos Get/Set tipados (P257) (es). */
+export const workflowVariablesEs = {
+  "wf.node.get.title": "Leer variable",
+  "wf.node.get.help": "Nodo puro: lee el valor actual de una variable del workflow, con el tipo de su declaración.",
+  "wf.pin.setValue": "Valor",
+  "wf.details.section.variables": "Variables",
+  "wf.details.variablesHelp": "Se guardan en el archivo .workflow. Léelas con Leer variable o {{vars.nombre}} y cámbialas con Asignar variable.",
+  "wf.details.variableName": "Nombre",
+  "wf.details.variableType": "Tipo",
+  "wf.details.variableDefault": "Predeterminado",
+  "wf.details.variableDefaultPlaceholder": "Sin valor predeterminado",
+  "wf.details.addVariable": "Añadir variable",
+  "wf.details.removeVariable": "Eliminar la variable {name}",
+  "wf.details.newVariableName": "nueva_variable",
+  "wf.details.legacyVariable": "Declarada en el evento {event} (vars): edítala allí.",
+  "wfe.varName": "El nombre de variable {name} debe usar minúsculas, números o guiones bajos (máx. 64).",
+  "wfe.varsNotObject": "Las variables del workflow deben ser un objeto.",
+  "wfe.varBadType": "La variable {name} necesita un tipo válido distinto de Any.",
+  "wfe.varBadDefault": "El valor predeterminado de {name} debe ser de tipo {type}.",
+  "wfe.varType": "La variable {name} esperaba un valor de tipo {type}.",
+} as const;

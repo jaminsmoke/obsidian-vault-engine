@@ -18,10 +18,12 @@ function render(raw: Record<string, unknown>, paint: (parent: HTMLElement, conte
   const parent: HTMLElement = happy.document.body.appendChild(happy.document.createElement("div"));
   const saved: Array<Record<string, unknown>> = [];
   const node = parseWorkflowNode(raw);
+  const start = { id: "inicio", type: "event", event: "manual", vars: { total: { type: "number" } } } as const;
+  const graph = { nodes: new Map([["inicio", start]]), outgoing: new Map(), data: [], variables: {} };
   const context: PropertyContext = {
-    node, raw, draft: undefined, path: "a.workflow", memory: new SectionMemory(), lockable: [],
+    node, raw, draft: { graph }, path: "a.workflow", memory: new SectionMemory(), lockable: [],
     plugin: { app: { vault: { getAllFolders: () => [], getMarkdownFiles: () => [] } } },
-    start: { id: "inicio", type: "event", event: "manual", vars: { total: { type: "number" } } },
+    start,
     parseYaml: (source) => Bun.YAML.parse(source), stringifyYaml: (value) => JSON.stringify(value),
     commit: (patch) => { saved.push(patch); return Promise.resolve(); },
   };
@@ -71,7 +73,13 @@ describe("orden canónico de las propiedades (P254)", () => {
   test("Variable: Asignación con Variable y Valor", () => withLocale("es", () => {
     const view = render({ id: "a", type: "set", name: "total", value: 1 }, variableProperties);
     expect(view.parent.querySelector(".ve-details-group-title").textContent).toBe("Asignación");
-    expect(view.rows("set:variable")).toEqual(["name", "value"]);
+    expect(view.rows("set:variable")).toEqual(["name", "variable.type", "value"]);
+  }));
+
+  test("Variable: Leer variable con Variable y su tipo, sin Valor (P257)", () => withLocale("es", () => {
+    const view = render({ id: "g", type: "get", name: "total" }, variableProperties);
+    expect(view.rows("get:variable")).toEqual(["name", "variable.type"]);
+    expect(view.parent.textContent).toContain("Number");
   }));
 
   test("Mostrar: Presentación (Formato, Elemento, Enlace) y Datos (Columnas, Orden)", () => withLocale("es", () => {

@@ -34,6 +34,7 @@ export function nodeSummary(node: Exclude<WorkflowNode, EventNode>, { tool, vari
       return [template, folder].filter(Boolean).join(" → ");
     }
     case "for": return node.path ? t("wf.forPath", { path: node.path }) : t("wf.forDefault");
+    case "get": return variableType ? `${node.name} · ${t(`wf.summary.type.${variableType}`)}` : node.name;
     case "set": return variableType ? `${node.name} · ${t(`wf.summary.type.${variableType}`)}` : node.name;
     case "return": return `${t("wf.returnDetail", { name: node.name })}${node.base ? t("wf.returnBaseSuffix") : ""}`;
     case "print": return t("wf.summary.printFormat", { format: t(`wf.summary.format.${node.format}`) });

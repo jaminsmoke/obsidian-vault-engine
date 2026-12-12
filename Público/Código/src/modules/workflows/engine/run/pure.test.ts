@@ -17,7 +17,7 @@ async function failure(promise: Promise<unknown>): Promise<string> {
 const node = (id: string): WorkflowNode => ({ type: "return", id, name: id, label: id.toUpperCase() });
 
 function graphOf(...ids: string[]): WorkflowGraph {
-  return { nodes: new Map(ids.map((id) => [id, node(id)])), outgoing: new Map(), data: [] };
+  return { nodes: new Map(ids.map((id) => [id, node(id)])), outgoing: new Map(), data: [], variables: {} };
 }
 
 describe("evaluación a demanda de nodos puros (P256)", () => {

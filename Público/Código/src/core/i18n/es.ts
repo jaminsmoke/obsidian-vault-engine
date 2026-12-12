@@ -2,6 +2,7 @@
 import type { MessageKey } from "./en";
 import { vaultSystemEs } from "./domains/vault-system.es";
 import { settingsEs } from "./domains/settings.es";
+import { workflowVariablesEs } from "./domains/workflow-variables.es";
 import { workflowPinsEs } from "./domains/workflow-pins.es";
 
 /** Spanish UI copy (complete catalog). */
@@ -530,7 +531,7 @@ export const es: Record<MessageKey, string> = {
   "wf.details.inputExtra": "Opciones a,b,c · rango 1..10",
   "wf.details.inputsHelp": "Se piden al ejecutar y se usan como {{input.nombre}}. Texto: opciones separadas por comas; número: rango min..max.",
   "wf.details.setValue": "Valor",
-  "wf.details.varsHint": "Declara variables en el nodo de inicio para poder asignarlas.",
+  "wf.details.varsHint": "Declara las variables en Details del workflow (Variables) para poder usarlas.",
   "wf.details.toolsHint": "El catálogo no está cargado; se conserva la herramienta actual.",
   "wf.details.paginatePath": "p. ej. repositories",
   "wf.details.base": "Campos (base)",
@@ -642,7 +643,7 @@ export const es: Record<MessageKey, string> = {
   "wf.node.for.title": "Recorrer lista",
   "wf.node.for.help": "Extrae una lista del dato recibido para procesar sus elementos.",
   "wf.node.set.title": "Asignar variable",
-  "wf.node.set.help": "Asigna un valor a una variable del evento y lo pasa al siguiente nodo.",
+  "wf.node.set.help": "Asigna un valor (escrito o por cable) a una variable del workflow y lo pasa al siguiente nodo.",
   "wf.node.if.title": "Condición",
   "wf.node.if.help": "Reparte los datos entre las ramas Sí y No.",
   "wf.node.call.title": "Llamar workflow",
@@ -1033,5 +1034,6 @@ export const es: Record<MessageKey, string> = {
   ...settingsEs,
   ...vaultSystemEs,
   ...workflowPinsEs,
+  ...workflowVariablesEs,
 };
 /* eslint-enable max-lines -- fin del catálogo */

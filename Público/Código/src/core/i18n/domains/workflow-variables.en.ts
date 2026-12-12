@@ -1,0 +1,21 @@
+/** Workflow variables in Details and typed Get/Set nodes (P257) (en). */
+export const workflowVariablesEn = {
+  "wf.node.get.title": "Get variable",
+  "wf.node.get.help": "Pure node: reads the current value of a workflow variable, typed by its declaration.",
+  "wf.pin.setValue": "Value",
+  "wf.details.section.variables": "Variables",
+  "wf.details.variablesHelp": "Saved in the .workflow file. Read them with Get variable or {{vars.name}} and change them with Set variable.",
+  "wf.details.variableName": "Name",
+  "wf.details.variableType": "Type",
+  "wf.details.variableDefault": "Default",
+  "wf.details.variableDefaultPlaceholder": "No default value",
+  "wf.details.addVariable": "Add variable",
+  "wf.details.removeVariable": "Delete variable {name}",
+  "wf.details.newVariableName": "new_variable",
+  "wf.details.legacyVariable": "Declared in event {event} (vars): edit it there.",
+  "wfe.varName": "Variable name {name} must use lowercase letters, numbers or underscores (max. 64).",
+  "wfe.varsNotObject": "The workflow variables must be an object.",
+  "wfe.varBadType": "Variable {name} needs a valid type other than Any.",
+  "wfe.varBadDefault": "The default value of {name} must be of type {type}.",
+  "wfe.varType": "Variable {name} expected a value of type {type}.",
+} as const;

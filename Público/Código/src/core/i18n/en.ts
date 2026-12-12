@@ -1,6 +1,7 @@
 /* eslint-disable max-lines -- catálogo de mensajes; crece con cada texto nuevo */
 import { vaultSystemEn } from "./domains/vault-system.en";
 import { settingsEn } from "./domains/settings.en";
+import { workflowVariablesEn } from "./domains/workflow-variables.en";
 import { workflowPinsEn } from "./domains/workflow-pins.en";
 
 export const en = {
@@ -525,7 +526,7 @@ export const en = {
   "wf.details.inputExtra": "Options a,b,c · range 1..10",
   "wf.details.inputsHelp": "Asked for on each run and used as {{input.name}}. Text: comma-separated options; number: min..max range.",
   "wf.details.setValue": "Value",
-  "wf.details.varsHint": "Declare variables on the start node before assigning them.",
+  "wf.details.varsHint": "Declare variables in the workflow Details (Variables) before using them.",
   "wf.details.toolsHint": "The catalog is not loaded; the current tool is kept.",
   "wf.details.paginatePath": "e.g. repositories",
   "wf.details.base": "Fields (base)",
@@ -637,7 +638,7 @@ export const en = {
   "wf.node.for.title": "Iterate list",
   "wf.node.for.help": "Extracts a list from the input so its items can be processed.",
   "wf.node.set.title": "Set variable",
-  "wf.node.set.help": "Assigns a value to an event variable and passes it to the next node.",
+  "wf.node.set.help": "Assigns a value (written or wired) to a workflow variable and passes it to the next node.",
   "wf.node.if.title": "Condition",
   "wf.node.if.help": "Splits the data between the Yes and No branches.",
   "wf.node.call.title": "Call workflow",
@@ -1028,6 +1029,7 @@ export const en = {
   ...settingsEn,
   ...vaultSystemEn,
   ...workflowPinsEn,
+  ...workflowVariablesEn,
 } as const;
 
 export type MessageKey = keyof typeof en;

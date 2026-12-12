@@ -32,7 +32,8 @@ export function parseWorkflowNode(data: unknown): WorkflowNode {
     case "for":
       return parseControlNode(data.type, data, id, label);
     case "set":
-      return parseVariableNode(data, id, label);
+    case "get":
+      return parseVariableNode(data.type, data, id, label);
     case "print":
     case "return":
       return parseOutputNode(data.type, data, id, label);

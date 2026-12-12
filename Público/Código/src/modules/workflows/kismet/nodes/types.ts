@@ -80,7 +80,13 @@ export type CallNode = NamedNode & {
 type SetNode = NamedNode & {
   type: "set";
   name: string;
-  value: unknown;
+  /** Valor escrito; si falta, llega por el cable del pin `value` (P257). */
+  value?: unknown;
+};
+/** Nodo puro `get` (P257): lee `vars.<name>` con el tipo de la variable. */
+type GetNode = NamedNode & {
+  type: "get";
+  name: string;
 };
 export type WorkflowNode =
   | EventNode
@@ -92,4 +98,5 @@ export type WorkflowNode =
   | CallNode
   | PrintNode
   | ReturnNode
-  | SetNode;
+  | SetNode
+  | GetNode;

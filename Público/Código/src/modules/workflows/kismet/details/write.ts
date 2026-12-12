@@ -1,5 +1,6 @@
 import { parseYaml, stringifyYaml, type App } from "obsidian";
 import { t } from "../../../../core/i18n";
+import { rewriteVariablesInJson } from "../document/variables-write";
 import { rewriteCardInJson, type Yaml } from "../document/rewrite";
 
 const nativeYaml: Yaml = {
@@ -38,5 +39,20 @@ export async function writeWorkflowId(
   await app.vault.process(file, (source) => {
     beforeWrite();
     return eventIds.reduce((json, id) => rewriteCardInJson(json, id, { workflow }, nativeYaml), source);
+  });
+}
+
+/**
+ * Variables del workflow con el editor cerrado (P257): una escritura atómica
+ * del campo `variables` del documento, validando el grafo resultante.
+ */
+export async function writeWorkflowVariables(
+  app: App, path: string, variables: Record<string, unknown>, beforeWrite: () => void,
+): Promise<void> {
+  const file = app.vault.getFileByPath(path);
+  if (!file) throw new Error(t("wfe.workflowFileNotFound"));
+  await app.vault.process(file, (source) => {
+    beforeWrite();
+    return rewriteVariablesInJson(source, variables, nativeYaml.parse);
   });
 }

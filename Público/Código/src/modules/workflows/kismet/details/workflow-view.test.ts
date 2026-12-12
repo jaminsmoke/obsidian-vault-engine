@@ -55,9 +55,10 @@ describe("vista de workflow del panel Details (P250)", () => {
         saved.push(workflow);
         return Promise.resolve();
       },
+      setVariables: () => Promise.resolve(),
     });
     const sections = [...parent.querySelectorAll("[data-detail-section]")].map((section: HTMLElement) => section.dataset.detailSection);
-    expect(sections).toEqual(["workflow:general", "workflow:events", "workflow:outputs", "workflow:nodes", "workflow:last-run"]);
+    expect(sections).toEqual(["workflow:general", "workflow:variables", "workflow:events", "workflow:outputs", "workflow:nodes", "workflow:last-run"]);
     // Banda: archivo, Ejecutar workflow (sin editor, desactivado) y filtro.
     expect(parent.querySelector(".ve-details-band-name")?.textContent).toBe("Flujo.workflow");
     expect(parent.querySelector('.ve-details-band [data-action="run"]')?.disabled).toBe(true);

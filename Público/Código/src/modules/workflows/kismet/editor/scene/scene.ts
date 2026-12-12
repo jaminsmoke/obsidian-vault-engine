@@ -5,6 +5,7 @@ import { inputName } from "../../nodes/families/event/inputs";
 import { nodeFamilies, nodeLibrary } from "../../nodes/library";
 import { DATA_INPUT, dataOutputKey, dataPins, isPureNode } from "../../nodes/node-pins";
 import { pinKind, pinType, type PinSpec } from "../../nodes/pin-types";
+import { declaredVariables, variableTypes } from "../../document/variables";
 import type { EventNode, WorkflowNode } from "../../nodes/types";
 
 import type { Draft, Point } from "./document";
@@ -49,6 +50,8 @@ function describe(draft: Draft) {
   const flow = [...draft.graph.outgoing.values()].flat();
   const incoming = new Map(flow.map((edge) => [edge.to, edge.from]));
   const explicit = new Set(draft.graph.data.map((edge) => `${edge.to}:${edge.toPin}`));
+  // Tipos de las variables (documento + `vars` de los eventos) para los pines de Get/Set (P257).
+  const variables = variableTypes(declaredVariables(draft.graph));
 
   function sourceEvent(id: string): EventNode | undefined {
     let parent = incoming.get(id);
@@ -80,7 +83,7 @@ function describe(draft: Draft) {
       exec(id, "next", t("wf.editor.output"), "output", 0, "next");
     }
     const upstream = incoming.get(id);
-    for (const data of dataPins(node, { listInput: Boolean(upstream && listOutput(upstream)), listOutput: listOutput(id) })) {
+    for (const data of dataPins(node, { variables, listInput: Boolean(upstream && listOutput(upstream)), listOutput: listOutput(id) })) {
       pin({ node: id, key: data.key, label: data.label, direction: data.direction, spec: data.type, row: data.row,
         ...(data.port ? { port: data.port } : {}) });
     }
