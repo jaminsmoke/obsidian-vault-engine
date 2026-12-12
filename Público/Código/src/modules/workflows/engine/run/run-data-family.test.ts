@@ -4,7 +4,7 @@ import { readWorkflowGraph } from "../../kismet/document/graph";
 import { dataPins, isCacheablePure, isPureNode } from "../../kismet/nodes/node-pins";
 import { canConnectPins } from "../../kismet/nodes/pin-compat";
 import { parseDataNode } from "../../kismet/nodes/families/data/parse";
-import { dataOpList, dataSpec } from "../../kismet/nodes/families/data/ops";
+import { dataOpList, dataSpec, type DataOp } from "../../kismet/nodes/families/data/ops";
 import { openWorkflowFence } from "../../shared/fence";
 import { runWorkflow, type WorkflowNodeState } from "./run";
 
@@ -45,15 +45,23 @@ function harness(responses: Record<string, unknown> = {}) {
   };
 }
 
+/** YAML mínimo válido de una operación (sus ajustes obligatorios). */
+function minimal(op: DataOp): Record<string, unknown> {
+  const yaml: Record<string, unknown> = { op };
+  const required = dataSpec(op).required ?? [];
+  if (required.includes("fields")) yaml.fields = "a, b";
+  if (required.includes("path")) yaml.path = "a";
+  if (required.includes("template")) yaml.template = "{a}";
+  return yaml;
+}
+
 describe("familia Datos en el motor (P258)", () => {
   beforeEach(() => { setLocaleOverride("es"); });
   afterEach(() => { setLocaleOverride(null); });
 
   test("todas las operaciones son puras: sin pines de flujo y con pines de datos", () => {
     for (const op of dataOpList) {
-      const yaml: Record<string, unknown> = { op };
-      if (dataSpec(op).required?.includes("fields")) yaml.fields = "a, b";
-      if (dataSpec(op).required?.includes("path")) yaml.path = "a";
+      const yaml = minimal(op);
       const node = parseDataNode(yaml, "n", undefined);
       expect(isPureNode(node)).toBe(true);
       const pins = dataPins(node);
@@ -138,10 +146,53 @@ describe("familia Datos en el motor (P258)", () => {
 
   test("solo Now no se cachea", () => {
     for (const op of dataOpList) {
-      const yaml: Record<string, unknown> = { op };
-      if (dataSpec(op).required?.includes("fields")) yaml.fields = "a";
-      if (dataSpec(op).required?.includes("path")) yaml.path = "a";
-      expect(isCacheablePure(parseDataNode(yaml, "n", undefined))).toBe(String(op) !== "now");
+      const yaml = minimal(op);
+      expect(isCacheablePure(parseDataNode(yaml, "n", undefined))).toBe(op !== "now");
     }
+  });
+});
+
+describe("familia Datos en el motor (P259)", () => {
+  beforeEach(() => { setLocaleOverride("es"); });
+  afterEach(() => { setLocaleOverride(null); });
+
+  test("Now se recalcula en cada lectura; el resto se cachea", async () => {
+    let clock = Date.parse("2026-06-15T12:00:00Z");
+    const graph = readWorkflowGraph({ nodes: [
+      card("inicio", ["type: event", "event: manual"]),
+      card("d-ahora", ["type: data", "op: now"]),
+      card("a", ["type: tool", "tool: A", "args: { v: '{{item}}' }"]),
+      card("b", ["type: tool", "tool: B", "args: { v: '{{item}}' }"]),
+    ], edges: [flow("inicio", "a"), flow("a", "b"), data("d-ahora", "result", "a", "data-in"), data("d-ahora", "result", "b", "data-in")] }, Bun.YAML.parse);
+    const run = harness();
+    await runWorkflow(graph, "inicio", { ...run.runtime, now: () => (clock += 60_000) });
+    const [first, second] = run.calls.map((call) => call.args.v as string);
+    expect(first).toMatch(/^2026-06-15T12:\d\d:00\.000Z$/);
+    expect(second).toMatch(/^2026-06-15T12:\d\d:00\.000Z$/);
+    expect(first).not.toBe(second);
+  });
+
+  test("Divide entre cero falla con un error claro", async () => {
+    const graph = readWorkflowGraph({ nodes: [
+      card("inicio", ["type: event", "event: manual"]),
+      card("d-div", ["type: data", "op: divide", "values: { a: 1, b: 0 }"]),
+      card("a", ["type: tool", "tool: A", "args: { v: '{{item}}' }"]),
+    ], edges: [flow("inicio", "a"), data("d-div", "result", "a", "data-in")] }, Bun.YAML.parse);
+    expect(await failure(runWorkflow(graph, "inicio", harness().runtime))).toContain("No se puede dividir entre cero.");
+  });
+
+  test("Print y Return con datos circulares no rompen la ejecución y Return conserva el dato", async () => {
+    const loop: Record<string, unknown> = { name: "a" };
+    loop.self = loop;
+    const graph = readWorkflowGraph({ nodes: [
+      card("inicio", ["type: event", "event: manual"]),
+      card("t", ["type: tool", "tool: T"]),
+      card("ver", ["type: print"]),
+      card("fin", ["type: return", "name: salida"]),
+    ], edges: [flow("inicio", "t"), flow("t", "ver"), flow("t", "fin")] }, Bun.YAML.parse);
+    const run = harness({ T: loop });
+    const results = await runWorkflow(graph, "inicio", run.runtime);
+    expect(results.get("salida")?.data).toBe(loop);
+    expect(run.states.get("ver")).toMatchObject({ status: "done" });
   });
 });

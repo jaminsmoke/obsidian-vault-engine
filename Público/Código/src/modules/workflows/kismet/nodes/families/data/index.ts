@@ -34,7 +34,10 @@ function body(op: DataOp): string[] {
     case "make-object":
     case "break-object": return [...lines, "fields:", "  valor: Any"];
     case "get-field":
-    case "set-field": return [...lines, "path: campo"];
+    case "set-field":
+    case "map-field": return [...lines, "path: campo"];
+    case "format-text": return [...lines, 'template: "Hola, {nombre}"', "fields:", "  nombre: String"];
+    case "format-date": return [...lines, "pattern: YYYY-MM-DD"];
     default: return lines;
   }
 }

@@ -102,6 +102,63 @@ const dataOps = {
   "to-string": { group: "convert", settings: [], inputs: fixed(pin("value", any, { optional: true })), outputs: result(text) },
   "to-number": { group: "convert", settings: [], inputs: fixed(pin("value", any)), outputs: result(number) },
   "to-boolean": { group: "convert", settings: [], inputs: fixed(pin("value", any)), outputs: result(boolean) },
+  // ── Texto (P259)
+  join: { group: "text", settings: [], inputs: fixed(pin("list", list), pin("separator", text, { fallback: ", " })), outputs: result(text) },
+  split: { group: "text", settings: [], inputs: fixed(pin("text", text), pin("separator", text, { fallback: "," })), outputs: result(pinType("Array", "String")) },
+  replace: {
+    group: "text", settings: [],
+    inputs: fixed(pin("text", text), pin("search", text), pin("replacement", text, { fallback: "" })), outputs: result(text),
+  },
+  "text-contains": { group: "text", settings: [], inputs: fixed(pin("text", text), pin("search", text)), outputs: result(boolean) },
+  "format-text": {
+    group: "text", settings: ["template", "fields"], required: ["template"],
+    inputs: (node) => (node.fields ?? []).map((field) => pin(field.name, field.type, { label: field.name, optional: true })),
+    outputs: result(text),
+  },
+  "to-lower": { group: "text", settings: [], inputs: fixed(pin("text", text)), outputs: result(text) },
+  "to-upper": { group: "text", settings: [], inputs: fixed(pin("text", text)), outputs: result(text) },
+  trim: { group: "text", settings: [], inputs: fixed(pin("text", text)), outputs: result(text) },
+  "text-length": { group: "text", settings: [], inputs: fixed(pin("text", text)), outputs: result(number) },
+  // ── Listas (P259)
+  "get-item": {
+    group: "array", settings: ["element"],
+    inputs: fixed(pin("list", list), pin("index", number, { fallback: 0 })), outputs: (node) => [pin("value", elementOf(node))],
+  },
+  first: { group: "array", settings: ["element"], inputs: fixed(pin("list", list)), outputs: (node) => [pin("value", elementOf(node))] },
+  last: { group: "array", settings: ["element"], inputs: fixed(pin("list", list)), outputs: (node) => [pin("value", elementOf(node))] },
+  "array-length": { group: "array", settings: [], inputs: fixed(pin("list", list)), outputs: result(number) },
+  "array-contains": {
+    group: "array", settings: [], inputs: fixed(pin("list", list), pin("value", any, { optional: true })), outputs: result(boolean),
+  },
+  filter: {
+    group: "array", settings: ["path", "cmp"],
+    inputs: fixed(pin("list", list), pin("value", any, { optional: true })), outputs: result(list),
+  },
+  "map-field": { group: "array", settings: ["path"], required: ["path"], inputs: fixed(pin("list", list)), outputs: result(list) },
+  sort: { group: "array", settings: ["path", "direction", "sortAs"], inputs: fixed(pin("list", list)), outputs: result(list) },
+  slice: {
+    group: "array", settings: [],
+    inputs: fixed(pin("list", list), pin("start", number, { fallback: 0 }), pin("end", number, { optional: true })), outputs: result(list),
+  },
+  concat: { group: "array", settings: [], inputs: fixed(pin("a", list), pin("b", list)), outputs: result(list) },
+  unique: { group: "array", settings: [], inputs: fixed(pin("list", list)), outputs: result(list) },
+  // ── Matemáticas (P259)
+  add: { group: "math", settings: [], inputs: fixed(pin("a", number), pin("b", number)), outputs: result(number) },
+  subtract: { group: "math", settings: [], inputs: fixed(pin("a", number), pin("b", number)), outputs: result(number) },
+  multiply: { group: "math", settings: [], inputs: fixed(pin("a", number), pin("b", number)), outputs: result(number) },
+  divide: { group: "math", settings: [], inputs: fixed(pin("a", number), pin("b", number)), outputs: result(number) },
+  min: { group: "math", settings: [], inputs: fixed(pin("a", number), pin("b", number)), outputs: result(number) },
+  max: { group: "math", settings: [], inputs: fixed(pin("a", number), pin("b", number)), outputs: result(number) },
+  round: { group: "math", settings: [], inputs: fixed(pin("value", number), pin("decimals", number, { fallback: 0 })), outputs: result(number) },
+  clamp: {
+    group: "math", settings: [], inputs: fixed(pin("value", number), pin("min", number), pin("max", number)), outputs: result(number),
+  },
+  // ── Fechas (P259): texto ISO 8601
+  now: { group: "date", settings: [], cacheable: false, inputs: fixed(), outputs: result(date) },
+  "parse-date": { group: "date", settings: [], inputs: fixed(pin("text", text)), outputs: result(date) },
+  "format-date": { group: "date", settings: ["pattern"], inputs: fixed(pin("date", date)), outputs: result(text) },
+  "add-days": { group: "date", settings: [], inputs: fixed(pin("date", date), pin("days", number)), outputs: result(date) },
+  "days-between": { group: "date", settings: [], inputs: fixed(pin("from", date), pin("to", date)), outputs: result(number) },
 } as const satisfies Record<string, Spec>;
 
 export type DataOp = keyof typeof dataOps;
@@ -109,7 +166,8 @@ export type DataOp = keyof typeof dataOps;
 /** Claves de pin fijas con etiqueta traducida (`wf.data.pin.<key>`). */
 export type DataPinKey =
   | "a" | "b" | "value" | "result" | "date" | "days" | "condition" | "whenTrue" | "whenFalse"
-  | "object" | "list" | "length" | "text";
+  | "object" | "list" | "length" | "text"
+  | "separator" | "search" | "replacement" | "index" | "start" | "end" | "decimals" | "min" | "max" | "from" | "to";
 
 export const dataOpList = Object.keys(dataOps) as DataOp[];
 

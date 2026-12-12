@@ -102,8 +102,12 @@ function sortValue(value: unknown, type: "date" | "number" | "text"): string | n
 export function printData(node: PrintNode, data: unknown): unknown {
   const sort = node.sort;
   if (!Array.isArray(data) || !sort) return data;
-  const rows: unknown[] = data;
-  return rows.map((row) => ({ row, key: sortValue(getByPath(row, sort.path), sort.as) }))
+  return sortRows(data, sort);
+}
+
+/** Orden estable por `path` (vacío = el propio elemento); los valores sin clave van al final. */
+export function sortRows(rows: readonly unknown[], sort: { path: string; as: "date" | "number" | "text"; direction: "asc" | "desc" }): unknown[] {
+  return rows.map((row) => ({ row, key: sortValue(sort.path ? getByPath(row, sort.path) : row, sort.as) }))
     .sort((a, b) => {
       if (a.key === undefined) return b.key === undefined ? 0 : 1;
       if (b.key === undefined) return -1;

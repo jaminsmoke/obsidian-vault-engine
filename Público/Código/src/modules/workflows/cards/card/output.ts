@@ -7,6 +7,8 @@ import {
 import { t } from "../../../../core/i18n";
 import { isRecord } from "../../../../core/data/guards";
 import { prettyJson } from "../../../../core/data/json";
+import { errorMessage } from "../../../../core/runtime/errors";
+import { safeOutput } from "../../shared/safe-output";
 import type { WorkflowNodeState } from "../../run-types";
 import type { PrintNode } from "../../kismet/nodes/types";
 
@@ -49,7 +51,15 @@ export class WorkflowOutput {
       this.shown = result;
       this.page = 0;
     }
-    const { data, node } = result;
+    // P259: un fallo al pintar un valor raro deja un aviso, no rompe la vista.
+    try {
+      this.paintResult(root, result.node, safeOutput(result.data));
+    } catch (error) {
+      root.createDiv({ cls: "ve-block-error", attr: { role: "alert" }, text: t("wf.out.renderFailed", { message: errorMessage(error) }) });
+    }
+  }
+
+  private paintResult(root: HTMLElement, node: PrintNode, data: unknown): void {
     const format = node.format === "auto" ? automaticFormat(data) : node.format;
     if (format === "text" || format === "json") {
       root.createEl("pre", {

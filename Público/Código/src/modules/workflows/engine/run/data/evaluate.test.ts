@@ -2,7 +2,8 @@ import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { setLocaleOverride } from "../../../../../core/i18n";
 import { parseDataNode } from "../../../kismet/nodes/families/data/parse";
 import type { DataNode } from "../../../kismet/nodes/types";
-import { compareValues, evaluateDataNode, textOf } from "./evaluate";
+import { evaluateDataNode } from "./evaluate";
+import { compareValues, textOf } from "./shared";
 
 const NOW = Date.parse("2026-06-15T12:00:00Z");
 const context = { now: NOW, clock: () => NOW };
