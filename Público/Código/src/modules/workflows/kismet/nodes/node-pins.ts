@@ -100,6 +100,10 @@ export function dataPins(node: WorkflowNode, context: DataPinContext = {}): Data
     pins.push({ key: DATA_INPUT, label: input.label, direction: "input", type: input.type, row: 1 });
   }
   const output = flowData(context.listOutput);
+  // Run Workflow (P262): el pin opcional sustituye al id escrito cuando hay cable.
+  if (node.type === "call") {
+    pins.push({ key: "workflow", label: t("wf.vault.pin.workflow"), direction: "input", type: pinType("Workflow"), row: 2 });
+  }
   switch (node.type) {
     case "print":
     case "sequence":

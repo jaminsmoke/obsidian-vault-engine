@@ -67,7 +67,7 @@ export const typePalette: Record<PaletteKind, TypeSwatch> = {
   get: { family: "variable", accent: 0xb87aa0 },
   data: { family: "data", accent: 0xc9c04e },
   vault: { family: "vault", accent: 0x3f8f6b },
-  call: { family: "call", accent: 0x719fcd },
+  call: { family: "vault", accent: 0x719fcd },
   print: { family: "output", accent: 0x86c26f },
   return: { family: "output", accent: 0x56bda8 },
 };

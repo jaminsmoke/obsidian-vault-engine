@@ -1,5 +1,6 @@
-import type { App } from "obsidian";
+import { parseYaml, type App } from "obsidian";
 import { posix } from "../../../../../core/data/paths/posix";
+import { t } from "../../../../../core/i18n";
 import {
   ALL_VAULT_TYPES, ALL_VAULT_ZONES, effectivePublicAccessForPath, type ProjectVaultSnapshot,
 } from "../../../../vault-system";
@@ -32,5 +33,11 @@ export function vaultBrowseFor(app: App, actorPath: string, snapshot: ProjectVau
     zones,
     subvaults: [...declared],
     entries,
+    read: async (path) => {
+      const file = app.vault.getFileByPath(path);
+      if (!file) throw new Error(t("wfe.vault.notFile", { path }));
+      return app.vault.cachedRead(file);
+    },
+    parseYaml: (source) => parseYaml(source) as unknown,
   };
 }

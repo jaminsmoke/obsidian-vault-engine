@@ -10,6 +10,7 @@ import {
   matchesExtension, matchesPattern, normalizeProjectPath, resolveZoneName, subvaultOfFile, subvaultPath,
   visibleZones, type VaultBrowse,
 } from "./model";
+import { fileText, frontmatterOf, workflowIdByName, workflowIdOfFile, workflowIdsUnder, workflowScope } from "./read";
 
 function literal(decl: VaultPinDecl, value: unknown): unknown {
   if (value === undefined) return decl.fallback;
@@ -140,6 +141,22 @@ export async function evaluateVaultNode(
     case "find-folder": {
       const path = requireFolder(view, asPath(args.path, t("wf.vault.pin.path")));
       return { folder: path };
+    }
+    case "read-file":
+      return { content: await fileText(view, asPath(args.file, t("wf.vault.pin.file"))) };
+    case "get-frontmatter": {
+      const content = await fileText(view, asPath(args.file, t("wf.vault.pin.file")));
+      if (!view.parseYaml) throw new Error(t("wfe.vault.unavailable"));
+      const frontmatter = frontmatterOf(content, view.parseYaml);
+      const key = typeof args.key === "string" ? args.key : undefined;
+      return { value: key ? frontmatter[key] : undefined, frontmatter };
+    }
+    case "get-workflows":
+      return { workflows: await workflowIdsUnder(view, workflowScope(view, args)) };
+    case "get-workflow": {
+      if (typeof args.file === "string" && args.file.trim()) return { workflow: await workflowIdOfFile(view, args.file) };
+      if (typeof args.id === "string" && args.id.trim()) return { workflow: await workflowIdByName(view, args.id) };
+      throw new Error(t("wfe.vault.missingInput", { pin: t("wf.vault.pin.file") }));
     }
     default: {
       const _exhaustive: never = node.op;

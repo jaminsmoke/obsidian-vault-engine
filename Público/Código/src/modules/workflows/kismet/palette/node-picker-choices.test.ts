@@ -35,9 +35,10 @@ describe("node-picker choices (P116)", () => {
     const callTypes = buildFamilyTypeChoices("call");
     expect(callTypes.every((c) => c.family === "call" && c.kind === "type")).toBe(true);
     const types = callTypes.map((c) => c.definition?.type);
-    for (const type of ["call", "dataview", "templater", "tool"] as const) {
+    for (const type of ["dataview", "templater", "tool"] as const) {
       expect(types).toContain(type);
     }
+    expect(types).not.toContain("call");
   });
 
   test("Evento se ofrece por subtipo, buscable y ya configurado (P244)", () => {
@@ -68,8 +69,8 @@ describe("node-picker choices (P116)", () => {
     expect(families.indexOf("vault")).toBeGreaterThan(families.indexOf("data"));
     expect(families.indexOf("vault")).toBeLessThan(families.indexOf("output"));
     const vault = buildFamilyTypeChoices("vault");
-    expect(vault.map((choice) => choice.vault)).toEqual(vaultOpList);
-    expect(vault.every((choice) => choice.definition?.type === "vault")).toBe(true);
+    expect(vault.filter((choice) => choice.vault).map((choice) => choice.vault)).toEqual(vaultOpList);
+    expect(vault.some((choice) => choice.definition?.type === "call")).toBe(true);
     const hits = filterFirstStepChoices(choices, "file");
     expect(hits.some((choice) => choice.vault === "find-file")).toBe(true);
     expect(hits.some((choice) => choice.vault === "get-files")).toBe(true);

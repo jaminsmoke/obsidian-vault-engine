@@ -36,7 +36,7 @@ const templater: NodeDefinition = {
 };
 
 const call: NodeDefinition = {
-  type: "call", family: "call", icon: "workflow", glyph: "call", accent: typePalette.call.accent, prefix: "llamar",
+  type: "call", family: "vault", icon: "workflow", glyph: "call", accent: typePalette.call.accent, prefix: "llamar",
   get title() { return t("wf.node.call.title"); },
   get help() { return t("wf.node.call.help"); },
   size: { width: 340, height: 200 },
