@@ -10,7 +10,7 @@ import type { EventKind } from "./types";
 // Records exhaustivos: si se añade un NodeKind o un EventKind, TypeScript obliga a listarlo aquí.
 const allNodeKinds: Record<NodeKind, true> = {
   event: true, tool: true, dataview: true, templater: true, for: true,
-  set: true, get: true, data: true, switch: true, sequence: true, delay: true, break: true, continue: true, try: true, if: true, call: true, print: true, return: true,
+  set: true, get: true, data: true, vault: true, switch: true, sequence: true, delay: true, break: true, continue: true, try: true, if: true, call: true, print: true, return: true,
 };
 const allEventKinds: Record<EventKind, true> = {
   manual: true, "page-open": true, "file-open": true, "file-modify": true, interval: true, schedule: true, custom: true,

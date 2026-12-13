@@ -1,5 +1,7 @@
 import type { VeColumn } from "../../../../core/data";
+import type { VaultType } from "../../../vault-system";
 import type { DataOp } from "./families/data/ops";
+import type { VaultOp } from "./families/vault/ops";
 import type { PinType } from "./pin-types";
 
 type NamedNode = { id: string; label?: string };
@@ -128,6 +130,25 @@ type GetNode = NamedNode & {
   type: "get";
   name: string;
 };
+/**
+ * Nodo de la familia Vault (P261). La navegación es pura: `op` elige el
+ * escalón y `values` cubre los pines sin cable.
+ */
+export type VaultNode = NamedNode & {
+  type: "vault";
+  op: VaultOp;
+  values?: Record<string, unknown>;
+  /** `get-zone`: nombre de carpeta (`Privado` / `Público`). */
+  name?: string;
+  /** `get-subvault`: tipo de subbóveda. */
+  subvault?: VaultType;
+  /** `get-files`: glob contra el nombre (o la ruta si lleva `/`). */
+  pattern?: string;
+  /** `get-files`: extensión, con o sin punto. */
+  extension?: string;
+  /** `get-files`: incluir archivos de subcarpetas. */
+  recursive?: boolean;
+};
 export type WorkflowNode =
   | EventNode
   | ToolNode
@@ -145,4 +166,5 @@ export type WorkflowNode =
   | ReturnNode
   | SetNode
   | GetNode
-  | DataNode;
+  | DataNode
+  | VaultNode;

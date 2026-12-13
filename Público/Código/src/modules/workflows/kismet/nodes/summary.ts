@@ -3,7 +3,9 @@ import { t } from "../../../../core/i18n";
 import { inputName } from "./families/event/inputs";
 import { DEFAULT_DELAY_MS, ifOperatorLabels } from "./families/control/parse";
 import { dataOpTitle } from "./families/data";
-import type { DataNode, DataviewNode, EventNode, WorkflowInput, WorkflowNode } from "./types";
+import { vaultOpTitle } from "./families/vault";
+import { subvaultTypeDisplay } from "../../../vault-system";
+import type { DataNode, DataviewNode, EventNode, VaultNode, WorkflowInput, WorkflowNode } from "./types";
 
 type SummaryContext = {
   tool?: Pick<ComposioTool, "name" | "toolkit">;
@@ -17,6 +19,16 @@ function dataviewSummary(node: DataviewNode): string {
   const unquoted = node.query.replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, '""');
   const group = /\bGROUP\s+BY\s+([a-z_]\w*(?:\.[a-z_]\w*)*)(?=\s|$)/i.exec(unquoted)?.[1];
   return group ? `${kind} · ${t("wf.summary.dataviewGroup", { field: group })}` : kind;
+}
+
+function vaultSummary(node: VaultNode): string {
+  const title = vaultOpTitle(node.op);
+  if (node.name) return `${title} · ${node.name}`;
+  if (node.subvault) return `${title} · ${subvaultTypeDisplay(node.subvault)}`;
+  if (node.pattern) return `${title} · ${node.pattern}`;
+  if (node.extension) return `${title} · ${node.extension}`;
+  if (node.recursive) return `${title} · ${t("wf.vault.setting.recursive")}`;
+  return title;
 }
 
 function dataSummary(node: DataNode): string {
@@ -51,6 +63,7 @@ export function nodeSummary(node: Exclude<WorkflowNode, EventNode>, { tool, vari
     case "try":
       return "";
     case "data": return dataSummary(node);
+    case "vault": return vaultSummary(node);
     case "get": return variableType ? `${node.name} · ${t(`wf.summary.type.${variableType}`)}` : node.name;
     case "set": return variableType ? `${node.name} · ${t(`wf.summary.type.${variableType}`)}` : node.name;
     case "return": return `${t("wf.returnDetail", { name: node.name })}${node.base ? t("wf.returnBaseSuffix") : ""}`;

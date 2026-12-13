@@ -18,6 +18,7 @@ import {
   runWorkflow, type CallOutcome, type RequestBudget, type WorkflowNodeState, type WorkflowResult,
 } from "./run";
 import { NestedCallError, preview, trimNestedNodes, type NestedTrace } from "./trace";
+import { vaultBrowseFor } from "./vault/catalog";
 
 /** Estado compartido por una ejecución y sus llamadas anidadas. */
 export type Execution = {
@@ -91,6 +92,7 @@ export function runGraph(
         throw error;
       }
     },
+    vault: vaultBrowseFor(plugin.app, execution.path, plugin.projectVault),
     templater: async (node, item, inputs) => {
       execution.assertScope();
       assertExplicitTemplateRun(execution.opening, execution.startKind);

@@ -2,6 +2,8 @@ import { eventKindList, eventKinds } from "../nodes/families/event/presentation"
 import { nodeFamilies, nodeLibrary, type NodeDefinition, type NodeFamily } from "../nodes/library";
 import { dataGroupIcons, dataGroupLabel, dataOpHelp, dataOpTitle } from "../nodes/families/data";
 import { dataOpList, dataSpec, type DataOp } from "../nodes/families/data/ops";
+import { vaultGroupIcons, vaultGroupLabel, vaultOpHelp, vaultOpTitle } from "../nodes/families/vault";
+import { vaultOpList, vaultSpec, type VaultOp } from "../nodes/families/vault/ops";
 import type { EventKind } from "../nodes/types";
 
 type FirstStepKind = "family" | "type";
@@ -14,6 +16,8 @@ export type FirstStepChoice = {
   event?: EventKind;
   /** Operación de Datos ya elegida: el nodo se crea con `op: <op>` (P258). */
   data?: DataOp;
+  /** Operación de Vault ya elegida: el nodo se crea con `op: <op>` (P261). */
+  vault?: VaultOp;
   title: string;
   detail: string;
   icon: string;
@@ -27,6 +31,7 @@ const familyIcons: Record<NodeFamily, string> = {
   control: "git-branch",
   variable: "variable",
   data: "binary",
+  vault: "folder-tree",
   output: "list-tree",
 };
 
@@ -89,6 +94,23 @@ function typeChoices(definition: NodeDefinition): FirstStepChoice[] {
         title: `${familyLabel} · ${title}`,
         detail: `${group} · ${help}`,
         icon: dataGroupIcons[dataSpec(op).group],
+        searchText: `${title} ${group} ${familyLabel} ${op} ${help}`,
+      };
+    });
+  }
+  if (definition.type === "vault") {
+    return vaultOpList.map((op) => {
+      const group = vaultGroupLabel(vaultSpec(op).group);
+      const title = vaultOpTitle(op);
+      const help = vaultOpHelp(op);
+      return {
+        kind: "type" as const,
+        family: definition.family,
+        definition,
+        vault: op,
+        title: `${familyLabel} · ${title}`,
+        detail: `${group} · ${help}`,
+        icon: vaultGroupIcons[vaultSpec(op).group],
         searchText: `${title} ${group} ${familyLabel} ${op} ${help}`,
       };
     });

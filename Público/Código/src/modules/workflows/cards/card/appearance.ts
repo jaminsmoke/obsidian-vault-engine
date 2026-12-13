@@ -2,6 +2,7 @@ import { setIcon } from "obsidian";
 import { flowOutputs, hasFlowInput } from "../../kismet/nodes/flow-ports";
 import { t } from "../../../../core/i18n";
 import { callDestinations, isCallNode } from "../../kismet/nodes/families/call/presentation";
+import { vaultOpTitle } from "../../kismet/nodes/families/vault";
 import { describeEvent } from "../../kismet/nodes/families/event/presentation";
 import { nodeFamilies, nodeLibrary } from "../../kismet/nodes/library";
 import type { WorkflowNode } from "../../kismet/nodes/types";
@@ -17,7 +18,8 @@ export function renderNodeHeading(root: HTMLElement, node: WorkflowNode): void {
   const trigger = presentation?.subtype;
   const heading = node.label ?? event?.name ?? trigger ?? definition.title;
   const destination = isCallNode(node) ? callDestinations[node.type].short : undefined;
-  const context = trigger ?? destination ?? definition.title;
+  const vault = node.type === "vault" ? vaultOpTitle(node.op) : undefined;
+  const context = trigger ?? destination ?? vault ?? definition.title;
   const subtitle = `${nodeFamilies[definition.family].label} · ${context}`;
   const titles = band.createDiv({ cls: "ve-workflow-node-titles" });
   titles.createEl("h3", { cls: "ve-workflow-node-title", text: heading });
