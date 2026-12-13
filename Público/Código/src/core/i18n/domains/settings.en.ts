@@ -153,6 +153,8 @@ export const settingsEn = {
   "settings.toolkitsName": "Allowed toolkits",
   "settings.toolkitsDesc": "Comma-separated list that limits the catalog and, on the server, the tools the plugin can run (gmail, github…). Empty = all. Connections still shows all apps.",
   "settings.writeName": "Allow write actions",
+  "settings.vaultWriteName": "Allow Vault write nodes",
+  "settings.vaultWriteDesc": "Lets workflow nodes create, edit, move and delete notes inside this project. Separate from Composio write actions. Off by default.",
   "settings.writeDesc": "With writing disabled, Composio blocks tools that create, edit or delete in the session, not just the interface. When enabled, the view and blocks ask for confirmation.",
   "settings.safeModeName": "Safe mode",
   "settings.safeModeDesc": "Outside trusted folders, read blocks, action blocks (button, actions and form) and inline code do not call Composio until you press “Load”. It also blocks images from hosts that are not allowed.",

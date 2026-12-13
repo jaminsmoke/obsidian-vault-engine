@@ -40,6 +40,12 @@ export function buildCatalogSettingsPage(
             control: { type: "toggle", key: "allowWriteActions" },
           },
           {
+            id: "vault-write",
+            name: t("settings.vaultWriteName"),
+            desc: t("settings.vaultWriteDesc"),
+            control: { type: "toggle", key: "allowVaultWrite" },
+          },
+          {
             id: "confirm-false",
             name: t("settings.confirmFalseName"),
             desc: richDesc(t("settings.confirmFalseDesc")),

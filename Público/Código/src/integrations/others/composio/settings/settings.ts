@@ -10,6 +10,7 @@ export type SettingsLike = {
   projectName: string;
   sessionId: string;
   allowWriteActions: boolean;
+  allowVaultWrite?: boolean;
   blockCacheTtl: number;
   projectApiKey: string;
   modoSeguro: boolean;
@@ -148,6 +149,9 @@ export function applyControlValue(
       return { persist: true };
     case "allowWriteActions":
       settings.allowWriteActions = Boolean(value);
+      return { persist: true };
+    case "allowVaultWrite":
+      settings.allowVaultWrite = Boolean(value);
       return { persist: true };
     case "assistedInstall":
       settings.assistedInstall = Boolean(value);

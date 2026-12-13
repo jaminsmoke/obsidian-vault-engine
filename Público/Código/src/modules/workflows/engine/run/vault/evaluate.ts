@@ -158,6 +158,13 @@ export async function evaluateVaultNode(
       if (typeof args.id === "string" && args.id.trim()) return { workflow: await workflowIdByName(view, args.id) };
       throw new Error(t("wfe.vault.missingInput", { pin: t("wf.vault.pin.file") }));
     }
+    case "create-file":
+    case "set-file":
+    case "append-file":
+    case "set-frontmatter":
+    case "move-file":
+    case "delete-file":
+      throw new Error(t("wfe.pureNoFlow", { id: node.id }));
     default: {
       const _exhaustive: never = node.op;
       throw new Error(t("wfe.vault.op", { id: _exhaustive }));

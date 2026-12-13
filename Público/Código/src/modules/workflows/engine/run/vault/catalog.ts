@@ -1,4 +1,4 @@
-import { parseYaml, type App } from "obsidian";
+import { parseYaml, stringifyYaml, type App } from "obsidian";
 import { posix } from "../../../../../core/data/paths/posix";
 import { t } from "../../../../../core/i18n";
 import {
@@ -39,5 +39,24 @@ export function vaultBrowseFor(app: App, actorPath: string, snapshot: ProjectVau
       return app.vault.cachedRead(file);
     },
     parseYaml: (source) => parseYaml(source) as unknown,
+    stringifyYaml: (value) => stringifyYaml(value),
+    mutate: {
+      create: (path, content) => app.vault.create(path, content).then(() => undefined),
+      modify: async (path, content) => {
+        const file = app.vault.getFileByPath(path);
+        if (!file) throw new Error(t("wfe.vault.notFile", { path }));
+        await app.vault.modify(file, content);
+      },
+      rename: async (path, to) => {
+        const file = app.vault.getFileByPath(path);
+        if (!file) throw new Error(t("wfe.vault.notFile", { path }));
+        await app.vault.rename(file, to);
+      },
+      trash: async (path) => {
+        const file = app.vault.getFileByPath(path);
+        if (!file) throw new Error(t("wfe.vault.notFile", { path }));
+        await app.fileManager.trashFile(file);
+      },
+    },
   };
 }

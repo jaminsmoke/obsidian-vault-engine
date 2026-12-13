@@ -65,7 +65,8 @@ function dataHeader(node: DataNode) {
 function vaultHeader(node: VaultNode) {
   const label = node.label?.replace(/\s+/g, " ").trim();
   const group = vaultGroupLabel(vaultSpec(node.op).group);
-  return { title: label || vaultOpTitle(node.op), detail: "", annotation: `${nodeFamilies.vault.label} · ${group}`, appearance: vaultGlyph(node) };
+  const bypass = node.op === "delete-file" && node.confirm === false ? t("wf.vault.deleteBypass") : "";
+  return { title: label || vaultOpTitle(node.op), detail: bypass, annotation: `${nodeFamilies.vault.label} · ${group}`, appearance: vaultGlyph(node) };
 }
 
 function describe(draft: Draft, catalog?: readonly Pick<ComposioTool, "slug" | "tags" | "input_parameters">[]) {

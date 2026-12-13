@@ -115,6 +115,17 @@ export function dataPins(node: WorkflowNode, context: DataPinContext = {}): Data
     pins.push({ key: "workflow", label: t("wf.vault.pin.workflow"), direction: "input", type: pinType("Workflow"), row: 2 });
   }
   switch (node.type) {
+    case "vault": {
+      let row = 2;
+      for (const pin of vaultSpec(node.op).inputs(node)) {
+        pins.push({ key: pin.key, label: vaultPinLabel(pin), direction: "input", type: pin.type, row: row++ });
+      }
+      for (const pin of vaultSpec(node.op).outputs(node)) {
+        pins.push({ key: pin.key, label: vaultPinLabel(pin), direction: "output", type: pin.type, row: row++ });
+      }
+      pins.push({ key: dataOutputKey("next"), label: output.label, direction: "output", type: output.type, row: 1, port: "next" });
+      break;
+    }
     case "tool": {
       let row = 2;
       pins.push({ key: "account", label: t("wf.composio.pin.account"), direction: "input", type: pinType("Account"), row: row++ });

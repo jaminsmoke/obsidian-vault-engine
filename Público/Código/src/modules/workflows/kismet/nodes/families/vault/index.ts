@@ -13,6 +13,7 @@ export const vaultGroupIcons: Record<VaultGroup, string> = {
   find: "search",
   read: "file-text",
   workflow: "workflow",
+  write: "file-pen",
 };
 
 export function vaultGroupLabel(group: VaultGroup): string {

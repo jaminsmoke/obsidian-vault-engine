@@ -55,6 +55,21 @@ function settingRow(parent: HTMLElement, context: PropertyContext, node: VaultNo
         toYaml: (value) => value ? true : undefined,
       });
       return;
+    case "overwrite":
+      property(parent, context, {
+        key: "overwrite", label: label("overwrite"),
+        control: (cell, commit) => toggleControl(cell, { value: node.overwrite === true, onCommit: commit }),
+        toYaml: (value) => value ? true : undefined,
+      });
+      return;
+    case "confirm":
+      property(parent, context, {
+        key: "confirm", label: label("confirm"), help: t("wf.vault.setting.confirmHelp"),
+        control: (cell, commit) => toggleControl(cell, { value: node.confirm !== false, onCommit: commit }),
+        toYaml: (value) => value ? undefined : false,
+      });
+      if (node.confirm === false) hint(parent, t("wf.vault.deleteBypass"));
+      return;
     default: {
       const _exhaustive: never = setting;
       throw new Error(_exhaustive);
