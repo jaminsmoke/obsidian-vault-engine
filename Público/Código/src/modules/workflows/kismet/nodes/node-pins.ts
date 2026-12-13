@@ -1,5 +1,7 @@
 import { t } from "../../../../core/i18n";
 import { dataSpec, type DataPinDecl, type DataPinKey } from "./families/data/ops";
+import { vaultPinLabel } from "./families/vault";
+import { vaultSpec } from "./families/vault/ops";
 import { nodeLibrary } from "./library";
 import { pinType, type PinType } from "./pin-types";
 import type { WorkflowNode } from "./types";
@@ -35,12 +37,14 @@ export function dataOutputKey(port: DataPort): string {
 }
 
 export function isPureNode(node: WorkflowNode): boolean {
+  if (node.type === "vault") return vaultSpec(node.op).pure;
   return Boolean(nodeLibrary[node.type].pure);
 }
 
 /** ¿Se reutiliza su resultado en la misma ejecución? `Now` y `Get` se recalculan. */
 export function isCacheablePure(node: WorkflowNode): boolean {
   if (node.type === "data") return dataSpec(node.op).cacheable !== false;
+  if (node.type === "vault") return vaultSpec(node.op).pure;
   return Boolean(nodeLibrary[node.type].pure?.cacheable);
 }
 
@@ -73,6 +77,11 @@ export function dataPins(node: WorkflowNode, context: DataPinContext = {}): Data
       const spec = dataSpec(node.op);
       spec.inputs(node).forEach((pin, row) => pins.push({ key: pin.key, label: dataPinLabel(pin), direction: "input", type: pin.type, row }));
       spec.outputs(node).forEach((pin, row) => pins.push({ key: pin.key, label: dataPinLabel(pin), direction: "output", type: pin.type, row }));
+    }
+    if (node.type === "vault") {
+      const spec = vaultSpec(node.op);
+      spec.inputs(node).forEach((pin, row) => pins.push({ key: pin.key, label: vaultPinLabel(pin), direction: "input", type: pin.type, row }));
+      spec.outputs(node).forEach((pin, row) => pins.push({ key: pin.key, label: vaultPinLabel(pin), direction: "output", type: pin.type, row }));
     }
     return pins;
   }

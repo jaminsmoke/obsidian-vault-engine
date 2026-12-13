@@ -5,6 +5,7 @@ import { parseControlNode } from "./families/control/parse";
 import { parseEventNode } from "./families/event/parse";
 import { parseOutputNode } from "./families/output/parse";
 import { parseDataNode } from "./families/data/parse";
+import { parseVaultNode } from "./families/vault/parse";
 import { parseVariableNode } from "./families/variable/parse";
 import { string } from "./fields";
 import type { WorkflowNode } from "./types";
@@ -40,6 +41,8 @@ export function parseWorkflowNode(data: unknown): WorkflowNode {
       return parseControlNode(data.type, data, id, label);
     case "data":
       return parseDataNode(data, id, label);
+    case "vault":
+      return parseVaultNode(data, id, label);
     case "set":
     case "get":
       return parseVariableNode(data.type, data, id, label);

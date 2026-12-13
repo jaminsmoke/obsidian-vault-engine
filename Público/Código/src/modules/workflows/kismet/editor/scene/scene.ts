@@ -9,7 +9,9 @@ import { pinKind, pinType, type PinSpec } from "../../nodes/pin-types";
 import { declaredVariables, variableTypes } from "../../document/variables";
 import { dataGlyph, dataGroupLabel, dataOpTitle } from "../../nodes/families/data";
 import { dataSpec } from "../../nodes/families/data/ops";
-import type { DataNode, EventNode, WorkflowNode } from "../../nodes/types";
+import { vaultGlyph, vaultGroupLabel, vaultOpTitle } from "../../nodes/families/vault";
+import { vaultSpec } from "../../nodes/families/vault/ops";
+import type { DataNode, EventNode, VaultNode, WorkflowNode } from "../../nodes/types";
 
 import type { Draft, Point } from "./document";
 import { eventHeader } from "./events";
@@ -39,6 +41,7 @@ const pinKey = (pin: Pin) => pin.node + ":" + pin.key;
 function nodeHeader(node: WorkflowNode) {
   if (node.type === "event") return eventHeader(node);
   if (node.type === "data") return dataHeader(node);
+  if (node.type === "vault") return vaultHeader(node);
   const definition = nodeLibrary[node.type];
   // El `for` antiguo (sin `mode: each`) se ve como ForEach en modo lote (P260).
   const title = node.type === "for" && !isForEach(node) ? t("wf.node.for.batchTitle") : definition.title;
@@ -54,6 +57,13 @@ function dataHeader(node: DataNode) {
   const label = node.label?.replace(/\s+/g, " ").trim();
   const group = dataGroupLabel(dataSpec(node.op).group);
   return { title: label || dataOpTitle(node.op), detail: "", annotation: `${nodeFamilies.data.label} · ${group}`, appearance: dataGlyph(node) };
+}
+
+/** Cabecera de un nodo de Vault (P261): la operación y su grupo. */
+function vaultHeader(node: VaultNode) {
+  const label = node.label?.replace(/\s+/g, " ").trim();
+  const group = vaultGroupLabel(vaultSpec(node.op).group);
+  return { title: label || vaultOpTitle(node.op), detail: "", annotation: `${nodeFamilies.vault.label} · ${group}`, appearance: vaultGlyph(node) };
 }
 
 function describe(draft: Draft) {

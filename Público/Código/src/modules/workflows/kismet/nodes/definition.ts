@@ -1,4 +1,5 @@
 import type { DataOp } from "./families/data/ops";
+import type { VaultOp } from "./families/vault/ops";
 import type { EventKind, WorkflowNode } from "./types";
 import type { PaletteFamily } from "./node-palette";
 
@@ -13,6 +14,8 @@ type NodeCreation = {
   eventKind?: EventKind;
   /** Operación de Datos ya elegida en la paleta (P258). */
   dataOp?: DataOp;
+  /** Operación de Vault ya elegida en la paleta (P261). */
+  vaultOp?: VaultOp;
 };
 
 /**

@@ -57,14 +57,16 @@ al confirmarlo (salir del campo o pulsar Enter), sin botón de guardar. El
 editor valida los enlaces, guarda los cambios en el archivo y ofrece
 deshacer, rehacer y encuadrar.
 
-## Las cinco familias de nodos
+## Familias de nodos
 
 | Familia | Qué reúne |
 | --- | --- |
 | **Evento** | El arranque: manual, al abrir una work page, al abrir o modificar una nota, cada cierto tiempo, a una hora o personalizado. |
 | **Llamada** | Cuatro destinos: herramienta de Composio, otro workflow, consulta de Dataview y creación de nota con Templater. |
 | **Control** | Recorrer listas y decidir con condiciones. |
-| **Variable** | Asignar un valor reutilizable en la ejecución. |
+| **Variable** | Leer y asignar un valor reutilizable en la ejecución. |
+| **Datos** | Nodos puros de texto, listas, objetos, matemáticas, fechas y lógica. |
+| **Vault** | Recorrer el proyecto en cascada (`Proyecto → Zona → Subbóveda → Carpeta → Archivo`) y resolver una ruta con Buscar archivo o Buscar carpeta. Devuelven referencias, no el contenido. Un workflow de Público no ve Privado; uno de Privado solo ve Público si su `publicAccess` es `allow`. |
 | **Salida** | Mostrar dentro del workflow o publicar con nombre para otros. |
 
 Cada familia tiene un color fijo en la cabecera del nodo y en las tarjetas:

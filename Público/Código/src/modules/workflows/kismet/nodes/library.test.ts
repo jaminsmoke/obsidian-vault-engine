@@ -2,11 +2,13 @@ import { expect, test } from "bun:test";
 import { withLocale } from "../../../../core/i18n";
 import { existingNodeIds, readWorkflowGraph } from "../document/graph";
 import { createNodeText, nextNodeId, nodeFamilies, nodeLibrary } from "./library";
+import { isPureNode } from "./node-pins";
 import { isWorkflowReadTool } from "./families/call/read-tools";
 import { dataOpList } from "./families/data/ops";
+import { vaultOpList } from "./families/vault/ops";
 
-test("las seis familias reparten los dieciocho tipos", () => {
-  expect(Object.keys(nodeFamilies)).toEqual(["event", "call", "control", "variable", "data", "output"]);
+test("las siete familias reparten los diecinueve tipos", () => {
+  expect(Object.keys(nodeFamilies)).toEqual(["event", "call", "control", "variable", "data", "vault", "output"]);
   expect(Object.fromEntries(Object.values(nodeLibrary).map((definition) => [definition.type, definition.family])))
     .toEqual({
       event: "event",
@@ -17,6 +19,7 @@ test("las seis familias reparten los dieciocho tipos", () => {
       set: "variable",
       get: "variable",
       data: "data",
+      vault: "vault",
       if: "control",
       switch: "control",
       sequence: "control",
@@ -42,7 +45,7 @@ test("cada opción del catálogo crea una tarjeta que el motor reconoce", () => 
   const graph = readWorkflowGraph({ nodes, edges: [] }, Bun.YAML.parse);
   expect([...graph.nodes.values()].map((node) => node.type))
     .toEqual([
-      "event", "tool", "dataview", "templater", "for", "set", "get", "data", "if",
+      "event", "tool", "dataview", "templater", "for", "set", "get", "data", "vault", "if",
       "switch", "sequence", "delay", "break", "continue", "try", "call", "print", "return",
     ]);
   expect(graph.nodes.get("recorrer")).toMatchObject({ mode: "each" });
@@ -76,6 +79,19 @@ test("cada operación de Datos crea una tarjeta pura que el motor reconoce (P258
   const graph = readWorkflowGraph({ nodes, edges: [] }, Bun.YAML.parse);
   expect([...graph.nodes.values()].map((node) => node.type === "data" ? node.op : node.type)).toEqual(dataOpList);
   expect(createNodeText("data", "dato")).toContain("op: compare");
+});
+
+test("cada operación de Vault crea una tarjeta pura que el motor reconoce (P261)", () => {
+  const nodes = vaultOpList.map((op, index) => ({
+    id: `canvas-${index}`, type: "text",
+    text: createNodeText("vault", `boveda-${index}`, undefined, undefined, "manual", undefined, op),
+  }));
+  const graph = readWorkflowGraph({ nodes, edges: [] }, Bun.YAML.parse);
+  expect([...graph.nodes.values()].map((node) => node.type === "vault" ? node.op : node.type)).toEqual(vaultOpList);
+  const first = graph.nodes.get("boveda-0");
+  expect(first && isPureNode(first)).toBe(true);
+  expect(createNodeText("vault", "boveda")).toContain("op: get-project");
+  expect(createNodeText("vault", "zona", undefined, undefined, "manual", undefined, "get-zone")).toContain("name: Público");
 });
 
 test("añadir nodos evita IDs existentes incluso cuando el Canvas tiene borradores", () => {

@@ -5,13 +5,14 @@ import {
   filterFirstStepChoices,
 } from "./node-picker-choices";
 import { dataOpList } from "../nodes/families/data/ops";
+import { vaultOpList } from "../nodes/families/vault/ops";
 
 describe("node-picker choices (P116)", () => {
   test("el primer paso incluye las cinco familias y todos los tipos", () => {
     const choices = buildFirstStepChoices();
     const families = choices.filter((c) => c.kind === "family").map((c) => c.family);
     const types = choices.filter((c) => c.kind === "type");
-    for (const family of ["call", "control", "event", "output", "variable", "data"] as const) {
+    for (const family of ["call", "control", "event", "output", "variable", "data", "vault"] as const) {
       expect(families).toContain(family);
     }
     expect(types.length).toBeGreaterThanOrEqual(8);
@@ -59,5 +60,18 @@ describe("node-picker choices (P116)", () => {
     const hits = filterFirstStepChoices(buildFirstStepChoices(), "json");
     expect(hits.some((c) => c.data === "parse-json")).toBe(true);
     expect(hits.some((c) => c.data === "to-json")).toBe(true);
+  });
+
+  test("Vault se ofrece por operación, después del núcleo de datos (P261)", () => {
+    const choices = buildFirstStepChoices();
+    const families = choices.filter((choice) => choice.kind === "family").map((choice) => choice.family);
+    expect(families.indexOf("vault")).toBeGreaterThan(families.indexOf("data"));
+    expect(families.indexOf("vault")).toBeLessThan(families.indexOf("output"));
+    const vault = buildFamilyTypeChoices("vault");
+    expect(vault.map((choice) => choice.vault)).toEqual(vaultOpList);
+    expect(vault.every((choice) => choice.definition?.type === "vault")).toBe(true);
+    const hits = filterFirstStepChoices(choices, "file");
+    expect(hits.some((choice) => choice.vault === "find-file")).toBe(true);
+    expect(hits.some((choice) => choice.vault === "get-files")).toBe(true);
   });
 });

@@ -6,6 +6,7 @@ import { workflowVariablesEs } from "./domains/workflow-variables.es";
 import { workflowDataEs } from "./domains/workflow-data.es";
 import { workflowControlEs } from "./domains/workflow-control.es";
 import { workflowPinsEs } from "./domains/workflow-pins.es";
+import { workflowVaultEs } from "./domains/workflow-vault.es";
 
 /** Spanish UI copy (complete catalog). */
 export const es: Record<MessageKey, string> = {
@@ -1039,5 +1040,6 @@ export const es: Record<MessageKey, string> = {
   ...workflowVariablesEs,
   ...workflowDataEs,
   ...workflowControlEs,
+  ...workflowVaultEs,
 };
 /* eslint-enable max-lines -- fin del catálogo */

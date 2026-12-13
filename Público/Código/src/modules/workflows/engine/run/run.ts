@@ -18,6 +18,8 @@ import {
 
 export type { WorkflowNodeState, WorkflowResult } from "../../run-types";
 import { evaluateDataNode } from "./data/evaluate";
+import { evaluateVaultNode } from "./vault/evaluate";
+import type { VaultBrowse } from "./vault/model";
 import { cancelled, FatalRunError, isFatal, wait } from "./wait";
 import { flowOutputs } from "../../kismet/nodes/flow-ports";
 import { DEFAULT_DELAY_MS, delayMs } from "../../kismet/nodes/families/control/parse";
@@ -67,6 +69,8 @@ export type WorkflowRuntime = {
   signal?: AbortSignal;
   /** Espera de `Delay`; por defecto `setTimeout` cancelable. */
   wait?: (ms: number, signal?: AbortSignal) => Promise<void>;
+  /** Instantánea del Project Vault para los nodos de navegación (P261). */
+  vault?: VaultBrowse;
 };
 
 function value(data: unknown): Value {
@@ -127,6 +131,10 @@ export async function runWorkflow(
         if (!declaredVars[node.name]) throw new Error(t("wfe.varUndeclared", { name: node.name }));
         if (!(node.name in vars)) throw new Error(t("wfe.varNotAssigned", { name: node.name }));
         return { value: vars[node.name] };
+      }
+      case "vault": {
+        if (!runtime.vault) throw new Error(t("wfe.vault.unavailable"));
+        return evaluateVaultNode(node, read, runtime.vault);
       }
       default:
         throw new Error(t("wfe.pureNoFlow", { id: node.id }));

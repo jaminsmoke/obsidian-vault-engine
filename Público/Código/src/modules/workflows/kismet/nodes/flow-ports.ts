@@ -1,4 +1,5 @@
 import { t } from "../../../../core/i18n";
+import { vaultSpec } from "./families/vault/ops";
 import type { WorkflowNode } from "./types";
 
 /**
@@ -29,6 +30,9 @@ export function flowOutputs(node: WorkflowNode): FlowOutput[] {
     case "data":
     case "get":
       return [];
+    case "vault":
+      if (vaultSpec(node.op).pure) return [];
+      break;
     case "if":
       return [{ port: "true", label: t("wf.editor.yes"), row: 0 }, { port: "false", label: t("wf.editor.no"), row: 2 }];
     case "for":
@@ -57,7 +61,9 @@ export function flowOutputs(node: WorkflowNode): FlowOutput[] {
 
 /** ¿Recibe flujo? Los puros y el evento no. */
 export function hasFlowInput(node: WorkflowNode): boolean {
-  return node.type !== "event" && node.type !== "data" && node.type !== "get";
+  if (node.type === "event" || node.type === "data" || node.type === "get") return false;
+  if (node.type === "vault") return !vaultSpec(node.op).pure;
+  return true;
 }
 
 const yes = new Set(["true", "sí", "si", "yes"]);

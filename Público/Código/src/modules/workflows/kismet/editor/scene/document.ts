@@ -65,13 +65,13 @@ function ownWorkflowId(draft: Draft): string | undefined {
 }
 
 export function addNode(draft: Draft, choice: NodeChoice, point: Point): { document: WorkflowDocument; id: string } {
-  const { definition, tool, workflow, event, data } = choice;
+  const { definition, tool, workflow, event, data, vault } = choice;
   const taken = new Set(draft.cards.keys());
   for (const raw of draft.document.nodes) if (isRecord(raw) && typeof raw.id === "string") taken.add(raw.id);
   const id = nextNodeId(definition.type, taken);
   // Un evento nuevo hereda el `workflow` de los eventos que ya hay: sin él no se registra (P244).
   const target = definition.type === "event" ? ownWorkflowId(draft) : workflow;
-  const text = createNodeText(definition.type, id, tool, target, event, data);
+  const text = createNodeText(definition.type, id, tool, target, event, data, vault);
   return {
     id,
     document: {
