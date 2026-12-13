@@ -4,6 +4,14 @@ Cuerpo publicado en cada release de GitHub.
 
 ## Sin publicar
 
+## 0.8.102
+
+- **Sistema de tipos de pin y cables de datos explícitos (P256).** Cada pin de dato tiene uno de 14 tipos más `Array<T>`, un color propio y una matriz de compatibilidad (con conversión implícita cuando el valor lo permite). Los cables de datos son aristas propias del `.workflow`, independientes del flujo, y cada nodo puede mostrar sus salidas y entradas de dato; el motor evalúa los nodos puros con caché.
+- **Variables del workflow y nodos Get/Set tipados (P257).** Las variables se declaran en la sección **Variables** de **Details** y se guardan en el propio `.workflow` (compatibles con `event.vars`). El nodo puro `Get` lee una variable y `Set` la asigna con su tipo; un valor que no corresponde al tipo da un error claro.
+- **Familia Datos, núcleo (P258).** Nueva familia `Datos` (`type: data`) con 19 nodos puros: comparar y lógica, `Make` / `Break` (incluido `Break Object`), objeto/JSON y conversión de tipos.
+- **Resto de la familia Datos y salida defensiva (P259).** 33 nodos puros más de texto, listas, matemáticas y fechas. `Print` y `Return` aceptan cualquier tipo (`Any`) y lo muestran de forma segura: las referencias circulares salen como `[circular]`, los valores enormes o muy profundos se recortan y los no serializables se pasan a texto; nada se interpreta como HTML o Markdown, y un fallo al pintar muestra un aviso en lugar de romper la vista.
+- **Familia Control (P260).** `If` acepta un pin `Boolean`. Nuevo `ForEach` explícito sobre una lista, con `Cuerpo` (una pasada por elemento, con `Elemento` e `Índice`) y `Completado`; el `for` anterior conserva su modo lote y los workflows existentes dan el mismo resultado. `Break` / `Continue` solo funcionan dentro de un `ForEach`. Se añaden `Switch` (un flujo por caso y `Otro`), `Sequence` (salidas en orden), `Delay` (hasta 60 000 ms, cancelable con el comando **Detener ejecución del workflow** o al cerrar el plugin) y `Try / Catch` (`Intentar`, `Error` con el mensaje y `Completado`). Los límites de ejecución siguen aplicándose dentro de bucles, con un tope de 10 000 pasos por ejecución. Textos en español e inglés.
+
 ## 0.8.101
 
 - **Details: grid real de dos columnas (P255).** Cada fila es exactamente `Nombre | Valor`, sin la tercera columna fija de `↩`: el botón `↩` aparece dentro de la celda de valor, a la derecha, solo cuando el valor difiere del de por defecto. Se anulan los estilos nativos de botón de Obsidian que centraban los títulos de sección y convertían los valores clicables (Eventos, Salidas, Nodos) en botones grises centrados; títulos y nombres arrancan a la izquierda y todos los valores en la misma vertical. En paneles estrechos la vista de nodo ya no se desborda por la derecha (acciones `Volver` · `Ejecutar` · `Borrar` en una fila), y las notas y avisos ocupan todo el ancho en lugar de quedar encajonados en la columna de valor.
