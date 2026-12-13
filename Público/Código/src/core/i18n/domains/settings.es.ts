@@ -152,6 +152,8 @@ export const settingsEs = {
   "settings.toolkitsName": "Toolkits permitidos",
   "settings.toolkitsDesc": "Lista separada por comas que limita el catálogo y, en el servidor, las tools que puede ejecutar el plugin (gmail, github…). Vacío = todas. Conexiones sigue mostrando todas las apps.",
   "settings.writeName": "Permitir acciones de escritura",
+  "settings.vaultWriteName": "Permitir nodos de escritura del Vault",
+  "settings.vaultWriteDesc": "Permite que los nodos del workflow creen, editen, muevan y borren notas dentro de este proyecto. Es independiente de las acciones de escritura de Composio. Desactivado por defecto.",
   "settings.writeDesc": "Con la escritura desactivada, Composio bloquea en la sesión las tools que crean, editan o borran; no solo la interfaz. Al activarla, la vista y los bloques piden confirmación.",
   "settings.safeModeName": "Modo seguro",
   "settings.safeModeDesc": "Fuera de las carpetas de confianza, los bloques de lectura, los bloques de acción (botón, acciones y formulario) y el código inline no llaman a Composio hasta pulsar «Cargar». También bloquea imágenes de hosts no permitidos.",

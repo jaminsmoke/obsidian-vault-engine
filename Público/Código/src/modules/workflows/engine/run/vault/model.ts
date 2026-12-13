@@ -26,6 +26,18 @@ export type VaultBrowse = {
   read?: (path: string) => Promise<string>;
   /** YAML del fence y del frontmatter. */
   parseYaml?: (source: string) => unknown;
+  /** Vuelca un objeto de frontmatter a YAML. */
+  stringifyYaml?: (value: unknown) => string;
+  /** Permiso propio de escritura del Vault, independiente de Composio (P265). */
+  allowWrite?: boolean;
+  /** Confirmación de `Delete File` cuando hay interfaz. Sin ella, no se borra. */
+  confirm?: (message: string) => Promise<boolean>;
+  mutate?: {
+    create(path: string, content: string): Promise<void>;
+    modify(path: string, content: string): Promise<void>;
+    rename(path: string, to: string): Promise<void>;
+    trash(path: string): Promise<void>;
+  };
 };
 
 export function defaultZoneFolders(): VaultBrowse["zones"] {

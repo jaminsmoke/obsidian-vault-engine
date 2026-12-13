@@ -41,8 +41,13 @@ function setting(node: VaultNode, data: Record<string, unknown>, key: VaultSetti
       return;
     }
     case "recursive":
+    case "overwrite":
       if (typeof value !== "boolean") throw bad();
-      node.recursive = value;
+      node[key] = value;
+      return;
+    case "confirm":
+      if (typeof value !== "boolean") throw bad();
+      node.confirm = value;
       return;
     default: {
       const _exhaustive: never = key;

@@ -25,6 +25,8 @@ export interface VaultEngineSettings {
   executionPolicyHash: string;
   sessionVersion: number;
   allowWriteActions: boolean;
+  /** Escritura nativa del Vault en workflows. Independiente de Composio (P265). */
+  allowVaultWrite?: boolean;
   /**
    * Alias de cuenta de Composio → id de cuenta conectada (P264).
    * Nunca el secreto: el `.workflow` solo guarda el alias.

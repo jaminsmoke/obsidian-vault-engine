@@ -2,10 +2,10 @@ import { pinType, type PinType } from "../../pin-types";
 import type { VaultNode } from "../../types";
 
 /** Subgrupos de la familia Vault (paleta, icono de cabecera y Details). */
-export type VaultGroup = "cascade" | "browse" | "climb" | "find" | "read" | "workflow";
+export type VaultGroup = "cascade" | "browse" | "climb" | "find" | "read" | "workflow" | "write";
 
 /** Ajustes del YAML además de los valores de pin (`values`). */
-export type VaultSetting = "name" | "subvault" | "pattern" | "extension" | "recursive";
+export type VaultSetting = "name" | "subvault" | "pattern" | "extension" | "recursive" | "overwrite" | "confirm";
 
 /** Pin declarado por una operación. `fallback` se usa si no hay cable ni valor escrito. */
 export type VaultPinDecl = {
@@ -93,6 +93,36 @@ const vaultOps = {
     inputs: fixed(pin("file", file, { optional: true }), pin("id", text, { optional: true })),
     outputs: fixed(pin("workflow", workflow)),
   },
+  "create-file": {
+    group: "write", pure: false, settings: ["overwrite"],
+    inputs: fixed(pin("folder", folder), pin("name", text), pin("content", text, { optional: true, fallback: "" })),
+    outputs: fixed(pin("file", file)),
+  },
+  "set-file": {
+    group: "write", pure: false, settings: [],
+    inputs: fixed(pin("file", file), pin("content", text)),
+    outputs: fixed(),
+  },
+  "append-file": {
+    group: "write", pure: false, settings: [],
+    inputs: fixed(pin("file", file), pin("content", text)),
+    outputs: fixed(),
+  },
+  "set-frontmatter": {
+    group: "write", pure: false, settings: [],
+    inputs: fixed(pin("file", file), pin("key", text), pin("value", any)),
+    outputs: fixed(),
+  },
+  "move-file": {
+    group: "write", pure: false, settings: [],
+    inputs: fixed(pin("file", file), pin("folder", folder)),
+    outputs: fixed(pin("file", file)),
+  },
+  "delete-file": {
+    group: "write", pure: false, settings: ["confirm"],
+    inputs: fixed(pin("file", file)),
+    outputs: fixed(),
+  },
 } as const satisfies Record<string, Spec>;
 
 export type VaultOp = keyof typeof vaultOps;
@@ -105,7 +135,7 @@ export type VaultPinKey =
 
 export const vaultOpList = Object.keys(vaultOps) as VaultOp[];
 
-export const vaultGroups: readonly VaultGroup[] = ["cascade", "browse", "climb", "find", "read", "workflow"];
+export const vaultGroups: readonly VaultGroup[] = ["cascade", "browse", "climb", "find", "read", "workflow", "write"];
 
 const specs: Record<VaultOp, Spec> = vaultOps;
 

@@ -63,7 +63,7 @@ deshacer, rehacer y encuadrar.
 | --- | --- |
 | **Evento** | El arranque: manual, al abrir una work page, al abrir o modificar una nota, cada cierto tiempo, a una hora o personalizado. |
 | **Variable** | Leer y asignar un valor reutilizable en la ejecución. |
-| **Vault** | Recorrer el proyecto en cascada (`Proyecto → Zona → Subbóveda → Carpeta → Archivo`), leer el texto y el frontmatter de un archivo, y resolver workflows. **Ejecutar workflow** es el nodo `call` de siempre, con un pin Workflow opcional. Un workflow de Público no ve Privado; uno de Privado solo ve Público si su `publicAccess` es `allow`. |
+| **Vault** | Recorre el proyecto, lee notas y, si Ajustes lo permite, crea, edita, mueve y borra dentro del proyecto. Borrar pide confirmación salvo un `confirm: false` explícito. **Ejecutar workflow** es el nodo `call` de siempre. Un workflow de Público no ve Privado. |
 | **Datos** | Nodos puros de texto, listas, objetos, matemáticas, fechas y lógica. |
 | **Control** | Recorrer listas y decidir con condiciones. |
 | **Salida** | Mostrar dentro del workflow o publicar con nombre para otros. |

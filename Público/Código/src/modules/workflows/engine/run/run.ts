@@ -21,6 +21,9 @@ import { evaluateDataNode } from "./data/evaluate";
 import { evaluateVaultNode } from "./vault/evaluate";
 import type { VaultBrowse } from "./vault/model";
 import { composioInputPins, resolveComposioAccount, type ConnectedAccountRef } from "../../kismet/nodes/families/call/composio-pins";
+import { vaultPinLabel } from "../../kismet/nodes/families/vault";
+import { vaultSpec } from "../../kismet/nodes/families/vault/ops";
+import { performVaultWrite } from "./vault/write";
 import type { JsonSchema } from "../../../../integrations/others/composio/client";
 import { cancelled, FatalRunError, isFatal, wait } from "./wait";
 import { flowOutputs } from "../../kismet/nodes/flow-ports";
@@ -356,6 +359,27 @@ export async function runWorkflow(
         case "event":
           outputs.next = value(node.value);
           break;
+        case "vault": {
+          if (vaultSpec(node.op).pure || !runtime.vault) {
+            if (!runtime.vault) throw new Error(t("wfe.vault.unavailable"));
+            break;
+          }
+          const args: Record<string, unknown> = {};
+          for (const pin of vaultSpec(node.op).inputs(node)) {
+            const edge = wiredInputs.get(`${id}:${pin.key}`);
+            const wired = edge ? (await wiredValue(edge)).data : undefined;
+            const literal = wired !== undefined ? wired : node.values?.[pin.key] ?? pin.fallback;
+            if (literal === undefined && !pin.optional) {
+              throw new Error(t("wfe.vault.missingInput", { pin: vaultPinLabel(pin) }));
+            }
+            args[pin.key] = literal;
+          }
+          const written = await performVaultWrite(node, args, runtime.vault);
+          outputs.next = value(written.flow ?? input.data);
+          if (written.file) branchData.set(id, { file: value(written.file) });
+          count = 1;
+          break;
+        }
         case "tool": {
           const record = (args: Record<string, unknown>): void => { toolArgs.push(args); };
           const wiredAccount = wiredInputs.get(`${id}:account`);

@@ -1,3 +1,4 @@
+import type { App } from "obsidian";
 import type { ComposioTool } from "../../../../integrations/others/composio/client";
 import { executionErrorMessage, isExecutionFailed } from "../../../../integrations/others/composio/execution/execution";
 import { runDataviewQuery } from "../../../../integrations/obsidian/dataview";
@@ -19,7 +20,9 @@ import {
   runWorkflow, type CallOutcome, type RequestBudget, type WorkflowNodeState, type WorkflowResult,
 } from "./run";
 import { NestedCallError, preview, trimNestedNodes, type NestedTrace } from "./trace";
+import { ConfirmMessageModal } from "../../../../ui/modals";
 import { vaultBrowseFor } from "./vault/catalog";
+import type { VaultBrowse } from "./vault/model";
 
 /** Estado compartido por una ejecución y sus llamadas anidadas. */
 export type Execution = {
@@ -45,6 +48,34 @@ export type ExecutionHost = {
   locate: (workflow: string) => Promise<WorkflowTarget>;
   readGraph: (path: string) => Promise<WorkflowGraph>;
 };
+
+class DeleteConfirm extends ConfirmMessageModal {
+  private settled = false;
+
+  constructor(app: App, message: string, private readonly done: (accepted: boolean) => void) {
+    super(app, t("wf.vault.deleteTitle"), message, t("wf.vault.deleteConfirm"), () => {
+      this.settled = true;
+      done(true);
+    }, true);
+  }
+
+  override onClose(): void {
+    super.onClose();
+    if (!this.settled) this.done(false);
+  }
+}
+
+function vaultForRun(plugin: ExecutionHost["plugin"], execution: Execution): VaultBrowse {
+  const browse = vaultBrowseFor(plugin.app, execution.path, plugin.projectVault);
+  browse.allowWrite = plugin.settings.allowVaultWrite === true;
+  // Los eventos automáticos no tienen diálogo: sin `confirm: false` el borrado se niega.
+  if (execution.startKind === "manual" && !execution.opening) {
+    browse.confirm = (message) => new Promise((resolve) => {
+      new DeleteConfirm(plugin.app, message, resolve).open();
+    });
+  }
+  return browse;
+}
 
 /** Ejecuta un grafo conectando tools, Dataview, Templater y llamadas a otros workflows. */
 export function runGraph(
@@ -109,7 +140,7 @@ export function runGraph(
         throw error;
       }
     },
-    vault: vaultBrowseFor(plugin.app, execution.path, plugin.projectVault),
+    vault: vaultForRun(plugin, execution),
     toolSchema: (slug) => plugin.tools.find((tool) => tool.slug === slug)?.input_parameters,
     loadComposioAccounts: loadAccounts,
     composioAliases: plugin.settings.composioAccountAliases,

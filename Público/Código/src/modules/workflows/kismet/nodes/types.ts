@@ -159,6 +159,10 @@ export type VaultNode = NamedNode & {
   extension?: string;
   /** `get-files`: incluir archivos de subcarpetas. */
   recursive?: boolean;
+  /** `create-file`: sustituir si ya existe. */
+  overwrite?: boolean;
+  /** `delete-file`: `false` es el bypass explícito de la confirmación. */
+  confirm?: boolean;
 };
 export type WorkflowNode =
   | EventNode
