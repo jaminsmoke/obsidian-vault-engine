@@ -59,7 +59,7 @@ test("la cabecera muestra título y subtítulo Familia · Contexto sin nodeSumma
     ["node", expect.any(Number), "Actualizar", "", `${t("wf.family.event")} · ${t("wf.event.pageOpen")}`, "file-clock", 0, 0],
     ["node", expect.any(Number), "Actualizar", "", `${t("wf.family.event")} · ${t("wf.event.custom")} · repos.refresh`, "radio", 0, 0],
     ["node", expect.any(Number), "Actualizar", "", `${t("wf.family.event")} · ${t("wf.event.manual")} · ${t("wf.event.legacy")}`, "zap", 0, 0],
-    ["node", expect.any(Number), "Repositorios", "", `${t("wf.family.call")} · ${t("wf.destination.tool.short")}`, "tool", 0, 0],
+    ["node", expect.any(Number), "Repositorios", "", `${t("wf.family.composio")} · ${t("wf.destination.tool.short")}`, "tool", 0, 0],
   ]);
 });
 
@@ -97,7 +97,7 @@ test("la cabecera de una herramienta solo lleva Familia · Destino", () => {
   })], edges: [] }, parse);
   const { sends } = withLocale("es", () => surface(draft));
   expect(sends.find(([command]) => command === "node")?.slice(2, 6))
-    .toEqual(["Repositorios", "", "Llamada · Herramienta", "tool"]);
+    .toEqual(["Repositorios", "", "Composio · Herramienta", "tool"]);
 });
 
 test("una llamada muestra solo Familia · Workflow en la cabecera", () => {

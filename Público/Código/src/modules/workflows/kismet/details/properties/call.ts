@@ -204,19 +204,42 @@ function templaterProperties(body: HTMLElement, context: PropertyContext & { nod
 }
 
 /**
- * Familia Llamada (P254, orden canónico): «Llamada» con el destino y el
- * recurso de cada destino; después «Datos» con argumentos, paginación,
- * entradas y contrato.
+ * Propiedades del proveedor (P263): el recurso del nodo y, después, «Datos»
+ * con argumentos, paginación, entradas y contrato. Cambiar de destino queda
+ * en una sección plegada de migración.
  */
+function providerSection(type: PropertyContext["node"]["type"]): string {
+  switch (type) {
+    case "tool": return t("wf.family.composio");
+    case "dataview": return t("wf.family.dataview");
+    case "templater": return t("wf.family.templater");
+    case "call": return t("wf.family.vault");
+    default: return t("wf.details.section.call");
+  }
+}
+
 export function callProperties(parent: HTMLElement, context: PropertyContext): void {
   const { node } = context;
-  const section = detailSection(parent, { key: "call:target", title: t("wf.details.section.call"), memory: context.memory });
-  callDestinationProperty(section.body, context);
+  const section = detailSection(parent, { key: "call:target", title: providerSection(node.type), memory: context.memory });
   switch (node.type) {
-    case "tool": return toolProperties(section.body, parent, { ...context, node });
-    case "call": return workflowCallProperties(section.body, parent, { ...context, node });
-    case "dataview": return dataviewProperties(section.body, { ...context, node });
-    case "templater": return templaterProperties(section.body, { ...context, node });
-    default: return undefined;
+    case "tool":
+      toolProperties(section.body, parent, { ...context, node });
+      break;
+    case "call":
+      workflowCallProperties(section.body, parent, { ...context, node });
+      break;
+    case "dataview":
+      dataviewProperties(section.body, { ...context, node });
+      break;
+    case "templater":
+      templaterProperties(section.body, { ...context, node });
+      break;
+    default:
+      break;
   }
+  // Plegado: no es el flujo principal. Conserva id, etiqueta y posición al migrar (P263).
+  const migration = detailSection(parent, {
+    key: "call:migration", title: t("wf.details.section.migration"), open: false, memory: context.memory,
+  });
+  callDestinationProperty(migration.body, context);
 }

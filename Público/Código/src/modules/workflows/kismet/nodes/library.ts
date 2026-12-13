@@ -1,6 +1,6 @@
 import { openWorkflowFence } from "../../shared/fence";
 import type { FamilyDefinition, NodeDefinition, NodeFamily, NodeKind } from "./definition";
-import { callFamily } from "./families/call";
+import { composioFamily, dataviewFamily, templaterFamily } from "./families/call";
 import { controlFamily } from "./families/control";
 import { eventFamily, eventSubtypes } from "./families/event";
 import { outputFamily } from "./families/output";
@@ -15,7 +15,8 @@ export type { NodeDefinition, NodeFamily, NodeKind } from "./definition";
 
 /** Familias en el orden de la paleta. */
 export const familyList: FamilyDefinition[] = [
-  eventFamily, callFamily, controlFamily, variableFamily, dataFamily, vaultFamily, outputFamily,
+  eventFamily, variableFamily, vaultFamily, dataFamily, controlFamily, outputFamily,
+  composioFamily, dataviewFamily, templaterFamily,
 ];
 
 export const nodeFamilies = Object.fromEntries(familyList.map((family) => [family.id, family])) as

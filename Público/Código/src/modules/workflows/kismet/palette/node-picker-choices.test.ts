@@ -12,7 +12,7 @@ describe("node-picker choices (P116)", () => {
     const choices = buildFirstStepChoices();
     const families = choices.filter((c) => c.kind === "family").map((c) => c.family);
     const types = choices.filter((c) => c.kind === "type");
-    for (const family of ["call", "control", "event", "output", "variable", "data", "vault"] as const) {
+    for (const family of ["composio", "dataview", "templater", "control", "event", "output", "variable", "data", "vault"] as const) {
       expect(families).toContain(family);
     }
     expect(types.length).toBeGreaterThanOrEqual(8);
@@ -32,13 +32,11 @@ describe("node-picker choices (P116)", () => {
   });
 
   test("el segundo paso solo lista tipos de esa familia", () => {
-    const callTypes = buildFamilyTypeChoices("call");
-    expect(callTypes.every((c) => c.family === "call" && c.kind === "type")).toBe(true);
-    const types = callTypes.map((c) => c.definition?.type);
-    for (const type of ["dataview", "templater", "tool"] as const) {
-      expect(types).toContain(type);
-    }
-    expect(types).not.toContain("call");
+    const composio = buildFamilyTypeChoices("composio");
+    expect(composio.every((c) => c.family === "composio" && c.kind === "type")).toBe(true);
+    expect(composio.map((c) => c.definition?.type)).toEqual(["tool"]);
+    expect(buildFamilyTypeChoices("dataview").map((c) => c.definition?.type)).toEqual(["dataview"]);
+    expect(buildFamilyTypeChoices("templater").map((c) => c.definition?.type)).toEqual(["templater"]);
   });
 
   test("Evento se ofrece por subtipo, buscable y ya configurado (P244)", () => {
@@ -66,8 +64,10 @@ describe("node-picker choices (P116)", () => {
   test("Vault se ofrece por operación, después del núcleo de datos (P261)", () => {
     const choices = buildFirstStepChoices();
     const families = choices.filter((choice) => choice.kind === "family").map((choice) => choice.family);
-    expect(families.indexOf("vault")).toBeGreaterThan(families.indexOf("data"));
-    expect(families.indexOf("vault")).toBeLessThan(families.indexOf("output"));
+    const output = families.indexOf("output");
+    expect(families.indexOf("composio")).toBeGreaterThan(output);
+    expect(families.indexOf("dataview")).toBeGreaterThan(families.indexOf("composio"));
+    expect(families.indexOf("templater")).toBeGreaterThan(families.indexOf("dataview"));
     const vault = buildFamilyTypeChoices("vault");
     expect(vault.filter((choice) => choice.vault).map((choice) => choice.vault)).toEqual(vaultOpList);
     expect(vault.some((choice) => choice.definition?.type === "call")).toBe(true);

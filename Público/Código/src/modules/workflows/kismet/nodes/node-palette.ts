@@ -7,7 +7,7 @@
  * y la tarjeta de panel (`--workflow-color`) leen de aquí; no hay colores
  * de familia en CSS.
  */
-export type PaletteFamily = "event" | "call" | "control" | "variable" | "data" | "vault" | "output";
+export type PaletteFamily = "event" | "variable" | "vault" | "data" | "control" | "output" | "composio" | "dataview" | "templater";
 export type PaletteKind =
   | "event"
   | "tool"
@@ -42,19 +42,21 @@ export type TypeSwatch = {
 
 export const familyPalette: Record<PaletteFamily, FamilySwatch> = {
   event: { canvas: "1", accent: 0xc03a47 },
-  call: { canvas: "5", accent: 0x4ab3d2 },
-  control: { canvas: "2", accent: 0xeeb15f },
   variable: { canvas: "6", accent: 0xd18cab },
-  data: { canvas: "3", accent: 0xc9c04e },
   vault: { canvas: "4", accent: 0x3f8f6b },
+  data: { canvas: "3", accent: 0xc9c04e },
+  control: { canvas: "2", accent: 0xeeb15f },
   output: { canvas: "4", accent: 0x86c26f },
+  composio: { canvas: "5", accent: 0x4ab3d2 },
+  dataview: { canvas: "5", accent: 0x8497e8 },
+  templater: { canvas: "6", accent: 0xbe8ee1 },
 };
 
 export const typePalette: Record<PaletteKind, TypeSwatch> = {
   event: { family: "event", accent: 0xc03a47 },
-  tool: { family: "call", accent: 0x4ab3d2 },
-  dataview: { family: "call", accent: 0x8497e8 },
-  templater: { family: "call", accent: 0xbe8ee1 },
+  tool: { family: "composio", accent: 0x4ab3d2 },
+  dataview: { family: "dataview", accent: 0x8497e8 },
+  templater: { family: "templater", accent: 0xbe8ee1 },
   if: { family: "control", accent: 0xeeb15f },
   for: { family: "control", accent: 0xd8905d },
   switch: { family: "control", accent: 0xe8a04a },

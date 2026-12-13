@@ -81,7 +81,7 @@ export function buildWorkflowTemplate(
   workflowId: string,
 ): string {
   const eventColor = nodeFamilies.event.canvas;
-  const callColor = nodeFamilies.call.canvas;
+  const callColor = nodeFamilies.dataview.canvas;
   const controlColor = nodeFamilies.control.canvas;
   const outputColor = nodeFamilies.output.canvas;
 
