@@ -1,6 +1,7 @@
 import { isRecord } from "../../../../../../core/data/guards";
 import { t } from "../../../../../../core/i18n";
 import { MAX_WORKFLOW_ITEMS, DEFAULT_DATAVIEW_LIMIT } from "../../../../../../core/runtime/time/limits";
+import { assertAccountAlias } from "./composio-pins";
 import { positiveInt, string } from "../../fields";
 import { workflowId } from "../../outputs";
 import type { WorkflowNode } from "../../types";
@@ -21,7 +22,7 @@ export function parseDataviewSettings(data: unknown, id: string): DataviewSettin
 
 /** Nodos de llamada: otro workflow (`call`), tool de Composio, Dataview y Templater. */
 export function parseCallNode(
-  type: "call" | "tool" | "dataview" | "templater",
+  type: "call" | "tool" | "dataview" | "templater" | "account",
   data: Record<string, unknown>, id: string, label: string | undefined,
 ): WorkflowNode {
   switch (type) {
@@ -41,6 +42,8 @@ export function parseCallNode(
     case "tool": {
       const tool = string(data.tool);
       if (!tool || !/^[A-Z][A-Z0-9_]*$/.test(tool)) throw new Error(t("wfe.toolInvalid", { id }));
+      const account = string(data.account);
+      assertAccountAlias(account);
       if (data.args !== undefined && !isRecord(data.args)) throw new Error(t("wfe.argsObject", { id }));
       if (data.paginate !== undefined && !isRecord(data.paginate)) {
         throw new Error(t("wfe.paginateObject", { id }));
@@ -49,14 +52,24 @@ export function parseCallNode(
       const path = string(pagination?.path);
       if (pagination && !path) throw new Error(t("wfe.paginatePath", { id }));
       return {
-        id, label, type, tool, account: string(data.account),
+        id, label, type, tool, toolkit: string(data.toolkit), account,
         args: isRecord(data.args) ? data.args : {},
+        promoted: Array.isArray(data.promoted)
+          ? data.promoted.filter((key): key is string => typeof key === "string" && key.trim().length > 0)
+          : undefined,
         paginate: path && pagination ? {
           path,
           pageSize: positiveInt(pagination.pageSize, 100, 100, "pageSize"),
           maxPages: positiveInt(pagination.maxPages, 20, 20, "maxPages"),
         } : undefined,
       };
+    }
+    case "account": {
+      const toolkit = string(data.toolkit);
+      if (!toolkit) throw new Error(t("wfe.composio.accountToolkit"));
+      const alias = string(data.alias);
+      assertAccountAlias(alias);
+      return { id, label, type, toolkit, alias };
     }
     case "dataview":
       return { id, label, type, ...parseDataviewSettings(data, id) };

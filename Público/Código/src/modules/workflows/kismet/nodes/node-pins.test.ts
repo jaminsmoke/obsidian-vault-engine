@@ -6,7 +6,9 @@ const keys = (pins: ReturnType<typeof dataPins>) => pins.map((pin) => `${pin.dir
 describe("pines de datos de cada nodo (P256)", () => {
   test("el evento solo tiene salida; el resto, entrada y salida de dato", () => {
     expect(keys(dataPins({ type: "event", event: "manual", id: "e" }))).toEqual(["output:data-next@1:Any"]);
-    expect(keys(dataPins({ type: "tool", id: "t", tool: "X", args: {} }))).toEqual(["input:data-in@1:Any", "output:data-next@1:Any"]);
+    expect(keys(dataPins({ type: "tool", id: "t", tool: "X", args: {} }))).toEqual([
+      "input:data-in@1:Any", "input:account@2:Account", "output:success@2:Boolean", "output:result@3:Object", "output:data-next@1:Any",
+    ]);
   });
 
   test("print no tiene salida y las listas se tipan como Array", () => {

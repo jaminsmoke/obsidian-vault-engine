@@ -11,6 +11,7 @@ export type PaletteFamily = "event" | "variable" | "vault" | "data" | "control" 
 export type PaletteKind =
   | "event"
   | "tool"
+  | "account"
   | "dataview"
   | "templater"
   | "for"
@@ -55,6 +56,7 @@ export const familyPalette: Record<PaletteFamily, FamilySwatch> = {
 export const typePalette: Record<PaletteKind, TypeSwatch> = {
   event: { family: "event", accent: 0xc03a47 },
   tool: { family: "composio", accent: 0x4ab3d2 },
+  account: { family: "composio", accent: 0x9a78c4 },
   dataview: { family: "dataview", accent: 0x8497e8 },
   templater: { family: "templater", accent: 0xbe8ee1 },
   if: { family: "control", accent: 0xeeb15f },

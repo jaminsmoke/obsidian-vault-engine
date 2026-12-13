@@ -27,6 +27,7 @@ export function parseWorkflowNode(data: unknown): WorkflowNode {
       return parseEventNode(data, id, label, data.type === "start");
     case "call":
     case "tool":
+    case "account":
     case "dataview":
     case "templater":
       return parseCallNode(data.type, data, id, label);

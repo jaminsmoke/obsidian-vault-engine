@@ -139,7 +139,7 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
 
   function sync() {
     if (picked && "node" in picked && !log.value.cards.has(picked.node)) picked = undefined;
-    scene.sync(log.value);
+    scene.sync(log.value, actions.plugin.tools);
     if (picked && "wire" in picked) {
       const { key } = picked.wire;
       const wire = scene.wires().find((candidate) => candidate.key === key);

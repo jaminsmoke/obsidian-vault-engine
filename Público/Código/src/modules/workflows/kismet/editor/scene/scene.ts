@@ -1,6 +1,8 @@
 import { t } from "../../../../../core/i18n";
 import type { WorkflowDataEdge, WorkflowEdge, WorkflowPort } from "../../document/graph";
 import { callDestinations, isCallNode } from "../../nodes/families/call/presentation";
+import { isWorkflowWriteTool } from "../../nodes/families/call/read-tools";
+import type { ComposioTool } from "../../../../../integrations/others/composio/client";
 import { inputName } from "../../nodes/families/event/inputs";
 import { nodeFamilies, nodeLibrary } from "../../nodes/library";
 import { DATA_INPUT, dataOutputKey, dataPins } from "../../nodes/node-pins";
@@ -66,7 +68,7 @@ function vaultHeader(node: VaultNode) {
   return { title: label || vaultOpTitle(node.op), detail: "", annotation: `${nodeFamilies.vault.label} · ${group}`, appearance: vaultGlyph(node) };
 }
 
-function describe(draft: Draft) {
+function describe(draft: Draft, catalog?: readonly Pick<ComposioTool, "slug" | "tags" | "input_parameters">[]) {
   const pins: Pin[] = [];
   const wires: Wire[] = [];
   const flow = [...draft.graph.outgoing.values()].flat();
@@ -100,7 +102,12 @@ function describe(draft: Draft) {
     // Salidas de flujo por tipo (P260): `next`, `true`/`false`, `body`/`completed`, casos, pasos…
     for (const output of flowOutputs(node)) exec(id, output.port, output.label, "output", output.row, output.port);
     const upstream = incoming.get(id);
-    for (const data of dataPins(node, { variables, listInput: Boolean(upstream && listOutput(upstream)), listOutput: listOutput(id) })) {
+    const toolSchema = node.type === "tool"
+      ? catalog?.find((tool) => tool.slug === node.tool)?.input_parameters
+      : undefined;
+    for (const data of dataPins(node, {
+      variables, listInput: Boolean(upstream && listOutput(upstream)), listOutput: listOutput(id), toolSchema,
+    })) {
       pin({ node: id, key: data.key, label: data.label, direction: data.direction, spec: data.type, row: data.row,
         ...(data.port ? { port: data.port } : {}) });
     }
@@ -141,7 +148,13 @@ function describe(draft: Draft) {
     const source = event ? findPin(event.id, "arg-" + parameter) : undefined;
     if (source) wires.push({ key: source.node + ":parameter:" + id, source, target });
   }
-  return { pins, wires, sourceEvent };
+  const writes = new Set<string>();
+  for (const [id, { node }] of draft.cards) {
+    if (node.type !== "tool") continue;
+    const tool = catalog?.find((item) => item.slug === node.tool);
+    if (tool && isWorkflowWriteTool(tool)) writes.add(id);
+  }
+  return { pins, wires, sourceEvent, writes };
 }
 
 export function createScene(renderer: Renderer) {
@@ -162,8 +175,8 @@ export function createScene(renderer: Renderer) {
   const linkId = (wire: string) => id("wire:" + wire);
 
   return {
-    sync(draft: Draft) {
-      const current = describe(draft);
+    sync(draft: Draft, catalog?: readonly Pick<ComposioTool, "slug" | "tags" | "input_parameters">[]) {
+      const current = describe(draft, catalog);
       const nextNodes = new Map([...draft.cards.keys()].map((key) => [nodeId(key), key]));
       const nextWires = new Map(current.wires.map((wire) => [linkId(wire.key), wire]));
       for (const key of wires.keys()) renderer.send("delete_link", key);
@@ -175,7 +188,10 @@ export function createScene(renderer: Renderer) {
       for (const [key, card] of draft.cards) {
         const { node } = card;
         const { title, detail, annotation, appearance } = nodeHeader(node);
-        renderer.send("node", nodeId(key), title, detail, annotation, appearance, card.position.x, card.position.y);
+        const warn = current.writes.has(key);
+        const note = warn ? t("wf.composio.writes") : detail;
+        if (warn) renderer.send("node", nodeId(key), title, note, annotation, appearance, card.position.x, card.position.y, 1);
+        else renderer.send("node", nodeId(key), title, note, annotation, appearance, card.position.x, card.position.y);
       }
       for (const [key, pin] of pins) {
         renderer.send("pin", nodeId(pin.node), key, pin.kind, Number(pin.direction === "input"), pin.row, pin.label);

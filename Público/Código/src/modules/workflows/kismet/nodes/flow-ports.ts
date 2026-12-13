@@ -29,6 +29,7 @@ export function flowOutputs(node: WorkflowNode): FlowOutput[] {
     case "continue":
     case "data":
     case "get":
+    case "account":
       return [];
     case "vault":
       if (vaultSpec(node.op).pure) return [];
@@ -61,7 +62,7 @@ export function flowOutputs(node: WorkflowNode): FlowOutput[] {
 
 /** ¿Recibe flujo? Los puros y el evento no. */
 export function hasFlowInput(node: WorkflowNode): boolean {
-  if (node.type === "event" || node.type === "data" || node.type === "get") return false;
+  if (node.type === "event" || node.type === "data" || node.type === "get" || node.type === "account") return false;
   if (node.type === "vault") return !vaultSpec(node.op).pure;
   return true;
 }

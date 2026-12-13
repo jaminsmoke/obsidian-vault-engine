@@ -42,9 +42,20 @@ export type EventNode = NamedNode & {
 export type ToolNode = NamedNode & {
   type: "tool";
   tool: string;
+  /** Toolkit guardado junto al slug (P264). Los nodos antiguos pueden no traerlo. */
+  toolkit?: string;
+  /** Alias o id de cuenta. Nunca una API key. */
   account?: string;
   args: Record<string, unknown>;
+  /** Parámetros opcionales promovidos a pin. */
+  promoted?: string[];
   paginate?: { path: string; pageSize: number; maxPages: number };
+};
+/** Nodo puro: referencia `Account` de un toolkit y un alias (P264). */
+type AccountNode = NamedNode & {
+  type: "account";
+  toolkit: string;
+  alias?: string;
 };
 export type DataviewNode = NamedNode & {
   type: "dataview";
@@ -152,6 +163,7 @@ export type VaultNode = NamedNode & {
 export type WorkflowNode =
   | EventNode
   | ToolNode
+  | AccountNode
   | DataviewNode
   | TemplaterNode
   | ForNode

@@ -69,6 +69,8 @@ type NodeData = {
   y: number;
   state: number;
   status: string;
+  /** Borde de aviso: la acción de Composio escribe (P264). */
+  warn?: boolean;
 };
 type PinData = { id: number; nodeId: number; kind: number; input: boolean; row: number; label: string };
 type LinkData = { id: number; source: number; target: number; kind: number; active: boolean };
@@ -324,9 +326,11 @@ export function createRenderer(canvas: HTMLCanvasElement, signal: AbortSignal, c
     const border =
       node.state !== 0
         ? stateColorRgb(node.state)
-        : isSelected || isHovered
-          ? palette.accent
-          : palette.border;
+        : node.warn
+          ? [0.85, 0.35, 0.22] as Rgb
+          : isSelected || isHovered
+            ? palette.accent
+            : palette.border;
     ctx!.strokeStyle = rgbCss(border);
     ctx!.lineWidth = isSelected || isHovered ? 2.2 : 1.4;
     ctx!.stroke();
@@ -540,6 +544,7 @@ export function createRenderer(canvas: HTMLCanvasElement, signal: AbortSignal, c
           y: Number(y),
           state: 0,
           status: "",
+          warn: args[7] === 1,
         });
         break;
       }

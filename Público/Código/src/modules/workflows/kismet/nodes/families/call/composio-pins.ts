@@ -1,0 +1,111 @@
+import { isRecord } from "../../../../../../core/data/guards";
+import { t } from "../../../../../../core/i18n";
+import type { JsonSchema, JsonSchemaProperty } from "../../../../../../integrations/others/composio/client";
+import { pinType, type PinType, type PinTypeName } from "../../pin-types";
+
+/** Pin de entrada generado desde `input_parameters` (P264). */
+export type ComposioInputPin = {
+  key: string;
+  type: PinType;
+  required: boolean;
+};
+
+const SECRET = /^(ak_|sk_|sk-|api_key_|composio_key_)/i;
+
+/** Una API key no puede guardarse en el `.workflow`. Solo un alias o un id de cuenta. */
+export function isPlainSecret(value: string): boolean {
+  return SECRET.test(value.trim());
+}
+
+export function assertAccountAlias(value: string | undefined): void {
+  if (value && isPlainSecret(value)) throw new Error(t("wfe.composio.secret"));
+}
+
+function elementName(type: string | undefined): PinTypeName | undefined {
+  switch (type) {
+    case "string": return "String";
+    case "integer":
+    case "number": return "Number";
+    case "boolean": return "Boolean";
+    case "object": return "Object";
+    default: return undefined;
+  }
+}
+
+/** JSON Schema → tipo de pin. Lo que no encaja queda en `Any`. */
+export function schemaPinType(property: JsonSchemaProperty | undefined): PinType {
+  switch (property?.type) {
+    case "string": return pinType("String");
+    case "integer":
+    case "number": return pinType("Number");
+    case "boolean": return pinType("Boolean");
+    case "object": return pinType("Object");
+    case "array": {
+      const items = property.items;
+      const nested = isRecord(items) && typeof items.type === "string" ? elementName(items.type) : undefined;
+      return pinType("Array", nested);
+    }
+    default: return pinType("Any");
+  }
+}
+
+/**
+ * Pines de entrada: los obligatorios siempre; los opcionales solo si el nodo
+ * los promovió desde Details. El orden es el del esquema.
+ */
+export function composioInputPins(schema: JsonSchema | undefined, promoted: readonly string[] = []): ComposioInputPin[] {
+  const properties = schema?.properties ?? {};
+  const required = new Set(schema?.required ?? []);
+  const shown = new Set(promoted);
+  const pins: ComposioInputPin[] = [];
+  for (const [key, property] of Object.entries(properties)) {
+    if (!required.has(key) && !shown.has(key)) continue;
+    pins.push({ key, type: schemaPinType(property), required: required.has(key) });
+  }
+  return pins;
+}
+
+/** Parámetros opcionales que siguen en Details hasta que se promueven. */
+export function composioOptionalKeys(schema: JsonSchema | undefined): string[] {
+  const required = new Set(schema?.required ?? []);
+  return Object.keys(schema?.properties ?? {}).filter((key) => !required.has(key));
+}
+
+export type ConnectedAccountRef = { id: string; toolkit?: string; alias?: string };
+
+/**
+ * Cuenta que usa una acción. Vacío: la única cuenta del toolkit, o ninguna
+ * (la sesión) si no hay cuentas. Varias sin elegir es ambiguo. Un alias de
+ * Ajustes se traduce a id y el secreto no sale del mapa.
+ */
+export function resolveComposioAccount(input: {
+  account?: string;
+  toolkit?: string;
+  accounts: readonly ConnectedAccountRef[];
+  aliases?: Readonly<Record<string, string>>;
+}): { accountId?: string } {
+  const written = input.account?.trim() ?? "";
+  assertAccountAlias(written || undefined);
+  const aliases = input.aliases ?? {};
+  if (written) {
+    if (aliases[written]) return { accountId: aliases[written] };
+    const match = input.accounts.find((account) => account.id === written || account.alias === written);
+    if (match) return { accountId: match.id };
+    return { accountId: written };
+  }
+  // Sin toolkit ni cuenta, el nodo antiguo deja que la sesión elija (0.8.102).
+  if (!input.toolkit) return {};
+  const scoped = input.toolkit
+    ? input.accounts.filter((account) => !account.toolkit || account.toolkit === input.toolkit)
+    : input.accounts;
+  if (scoped.length > 1) throw new Error(t("wfe.composio.chooseAccount", { toolkit: input.toolkit ?? "" }));
+  if (scoped.length === 1) return { accountId: scoped[0]?.id };
+  return {};
+}
+
+/** Claves de `args` que el esquema ya no declara. El nodo las conserva. */
+export function staleArgKeys(args: Readonly<Record<string, unknown>>, schema: JsonSchema | undefined): string[] {
+  if (!schema?.properties) return [];
+  const known = new Set(Object.keys(schema.properties));
+  return Object.keys(args).filter((key) => !known.has(key));
+}
