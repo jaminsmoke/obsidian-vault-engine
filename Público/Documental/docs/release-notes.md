@@ -4,6 +4,14 @@ Cuerpo publicado en cada release de GitHub.
 
 ## Sin publicar
 
+## 0.8.103
+
+- **Familia Vault de solo lectura: navegación en cascada (P261).** Nueva familia `Vault` con nodos puros para recorrer `Project → Zone → Subvault → Folder → File`: `Get Project`, `Get Zones`, `Get Zone`, `Get Subvaults`, `Get Subvault`, `Get Root Folder`, `Get Files` (con filtro), `Get Folders`, `Get Parent Folder`, `Get Subvault`/`Get Zone` de un archivo y `Find File` / `Find Folder` por ruta. Respetan la regla de zona y solo resuelven rutas dentro del proyecto.
+- **Lectura de archivos, Get Workflow y Run Workflow (P262).** `Read File` y `Get Frontmatter` leen el contenido y el frontmatter de una nota; `Get Workflows` y `Get Workflow` dan referencias `Workflow`. `call` pasa a **Ejecutar workflow** (`Run Workflow`) con un pin `Workflow` opcional, conservando el `type`, los campos y los límites de siempre.
+- **Integraciones por proveedor (P263).** La paleta separa `Composio`, `Dataview` y `Templater` en categorías propias después del núcleo. Se conservan `type` y campos, así que los workflows existentes se leen y ejecutan igual; `Dataview Query` queda declarado como puro sin quitarle el flujo a los workflows existentes.
+- **Nodo Composio dinámico (P264).** Selección de Toolkit y Tool, pines de entrada generados desde `input_parameters` (los opcionales se pueden promover desde Details), `Account` opcional por alias sin guardar secretos en el `.workflow`, nodo puro `Get Composio Account`, salida temporal `Object` con `Boolean` de éxito y aviso visual en las tools de escritura. Incluye una corrección posterior: leer archivos sin exigir el parser YAML y simplificar la selección de cuenta.
+- **Familia Vault de escritura (P265).** `Create File`, `Set File`, `Append File`, `Set Frontmatter`, `Move File` y `Delete File`, con un **permiso propio** distinto del `allowWriteActions` de Composio, **sandbox estricto** a la raíz del proyecto y regla de zona. Los eventos automáticos pueden escribir dentro del sandbox. `Delete File` pide confirmación por defecto, con un bypass explícito.
+
 ## 0.8.102
 
 - **Sistema de tipos de pin y cables de datos explícitos (P256).** Cada pin de dato tiene uno de 14 tipos más `Array<T>`, un color propio y una matriz de compatibilidad (con conversión implícita cuando el valor lo permite). Los cables de datos son aristas propias del `.workflow`, independientes del flujo, y cada nodo puede mostrar sus salidas y entradas de dato; el motor evalúa los nodos puros con caché.
