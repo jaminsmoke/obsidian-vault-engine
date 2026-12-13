@@ -16,7 +16,10 @@ export function familyProperties(parent: HTMLElement, context: PropertyContext):
     case "event":
       if (node.type === "event") eventProperties(parent, { ...context, node });
       return;
-    case "call": return callProperties(parent, context);
+    case "composio":
+    case "dataview":
+    case "templater":
+      return callProperties(parent, context);
     case "control": return controlProperties(parent, context);
     case "variable": return variableProperties(parent, context);
     case "data": return dataProperties(parent, context);

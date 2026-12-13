@@ -7,14 +7,16 @@ import { isWorkflowReadTool } from "./families/call/read-tools";
 import { dataOpList } from "./families/data/ops";
 import { vaultOpList } from "./families/vault/ops";
 
-test("las siete familias reparten los diecinueve tipos", () => {
-  expect(Object.keys(nodeFamilies)).toEqual(["event", "call", "control", "variable", "data", "vault", "output"]);
+test("el núcleo va antes que las integraciones y reparte los diecinueve tipos (P263)", () => {
+  expect(Object.keys(nodeFamilies)).toEqual([
+    "event", "variable", "vault", "data", "control", "output", "composio", "dataview", "templater",
+  ]);
   expect(Object.fromEntries(Object.values(nodeLibrary).map((definition) => [definition.type, definition.family])))
     .toEqual({
       event: "event",
-      tool: "call",
-      dataview: "call",
-      templater: "call",
+      tool: "composio",
+      dataview: "dataview",
+      templater: "templater",
       for: "control",
       set: "variable",
       get: "variable",
@@ -79,6 +81,23 @@ test("cada operación de Datos crea una tarjeta pura que el motor reconoce (P258
   const graph = readWorkflowGraph({ nodes, edges: [] }, Bun.YAML.parse);
   expect([...graph.nodes.values()].map((node) => node.type === "data" ? node.op : node.type)).toEqual(dataOpList);
   expect(createNodeText("data", "dato")).toContain("op: compare");
+});
+
+test("Dataview se declara puro y sigue encadenándose por flujo (P263)", () => {
+  expect(nodeLibrary.dataview.pure).toEqual({ cacheable: true });
+  expect(isPureNode({ type: "dataview", id: "consulta", query: "LIST" })).toBe(false);
+  const graph = readWorkflowGraph({
+    nodes: [
+      { id: "c1", type: "text", text: createNodeText("event", "inicio") },
+      { id: "c2", type: "text", text: createNodeText("dataview", "consulta") },
+      { id: "c3", type: "text", text: createNodeText("tool", "herramienta", { slug: "GITHUB_GET_PROFILE", name: "Leer" }) },
+      { id: "c4", type: "text", text: createNodeText("templater", "plantilla") },
+      { id: "c5", type: "text", text: createNodeText("call", "llamar", undefined, "github.repos") },
+    ],
+    edges: [{ fromNode: "c1", toNode: "c2" }],
+  }, Bun.YAML.parse);
+  expect([...graph.nodes.values()].map((node) => node.type)).toEqual(["event", "dataview", "tool", "templater", "call"]);
+  expect(graph.outgoing.get("inicio")?.[0]?.to).toBe("consulta");
 });
 
 test("cada operación de Vault crea una tarjeta pura que el motor reconoce (P261)", () => {

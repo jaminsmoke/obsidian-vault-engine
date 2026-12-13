@@ -27,12 +27,14 @@ export type FirstStepChoice = {
 
 const familyIcons: Record<NodeFamily, string> = {
   event: "zap",
-  call: "workflow",
-  control: "git-branch",
   variable: "variable",
-  data: "binary",
   vault: "folder-tree",
+  data: "binary",
+  control: "git-branch",
   output: "list-tree",
+  composio: "plug",
+  dataview: "database",
+  templater: "file-plus",
 };
 
 function familyOrder(): NodeFamily[] {

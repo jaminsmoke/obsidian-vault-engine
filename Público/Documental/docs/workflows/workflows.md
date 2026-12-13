@@ -62,24 +62,26 @@ deshacer, rehacer y encuadrar.
 | Familia | Qué reúne |
 | --- | --- |
 | **Evento** | El arranque: manual, al abrir una work page, al abrir o modificar una nota, cada cierto tiempo, a una hora o personalizado. |
-| **Llamada** | Cuatro destinos: herramienta de Composio, otro workflow, consulta de Dataview y creación de nota con Templater. |
-| **Control** | Recorrer listas y decidir con condiciones. |
 | **Variable** | Leer y asignar un valor reutilizable en la ejecución. |
-| **Datos** | Nodos puros de texto, listas, objetos, matemáticas, fechas y lógica. |
 | **Vault** | Recorrer el proyecto en cascada (`Proyecto → Zona → Subbóveda → Carpeta → Archivo`), leer el texto y el frontmatter de un archivo, y resolver workflows. **Ejecutar workflow** es el nodo `call` de siempre, con un pin Workflow opcional. Un workflow de Público no ve Privado; uno de Privado solo ve Público si su `publicAccess` es `allow`. |
+| **Datos** | Nodos puros de texto, listas, objetos, matemáticas, fechas y lógica. |
+| **Control** | Recorrer listas y decidir con condiciones. |
 | **Salida** | Mostrar dentro del workflow o publicar con nombre para otros. |
+| **Composio** | Acción de Composio (`tool`). Mismos campos que antes. |
+| **Dataview** | Consulta de solo lectura (`dataview`). Sigue pudiendo ir en la cadena de flujo. |
+| **Templater** | Crear una nota desde una plantilla (`templater`), con su permiso propio. |
 
-Cada familia tiene un color fijo en la cabecera del nodo y en las tarjetas:
-Evento rojo, Llamada cian, Control ámbar, Variable rosa y Salida verde. Dentro
-de una familia, cada tipo y cada subtipo de evento lleva su propio icono.
+Cada familia tiene un color fijo en la cabecera del nodo. Dentro de una
+familia, cada tipo y cada subtipo de evento lleva su propio icono. El núcleo
+(Evento, Variable, Vault, Datos, Control y Salida) va antes que las
+integraciones (Composio, Dataview y Templater).
 
-En el panel Details, el selector **Destino de la llamada** cambia entre los
-cuatro tipos de la familia Llamada. El cambio reescribe la tarjeta, borra
-los campos del destino anterior y conserva `id`, etiqueta y posición. Las
-tarjetas muestran Entrada y Salida según su función, un resumen de su
+Las tarjetas muestran Entrada y Salida según su función, un resumen de su
 configuración y el estado de su última ejecución (En curso, Completado, Sin
 resultados o Error). En un `if`, usa las conexiones nativas y etiqueta las
-flechas `sí` y `no` para indicar qué rama debe seguir cada elemento.
+flechas `sí` y `no` para indicar qué rama debe seguir cada elemento. Un
+workflow ya guardado conserva su `type` (`tool`, `dataview`, `templater`,
+`call`) aunque cambie el nombre visible.
 
 | Nodo | Qué hace | Dato que continúa |
 | --- | --- | --- |

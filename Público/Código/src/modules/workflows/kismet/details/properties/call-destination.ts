@@ -13,9 +13,9 @@ import type { PropertyContext } from "./context";
 import { property } from "./field";
 
 /**
- * Selector común de la familia Llamada. Al cambiar de destino reescribe el tipo
- * de la tarjeta con los valores mínimos del destino nuevo; conserva id, etiqueta
- * y posición (P249: fila de propiedad, se guarda tras confirmar y elegir).
+ * Utilidad de migración (P263): ya no sale en el panel principal. Al cambiar de
+ * destino reescribe el tipo con los valores mínimos del destino nuevo y conserva
+ * id, etiqueta y posición.
  */
 export function callDestinationProperty(parent: HTMLElement, context: PropertyContext): void {
   const { node, plugin } = context;

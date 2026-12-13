@@ -2,6 +2,7 @@ import { t } from "../../../../../../core/i18n";
 import type { FamilyDefinition, NodeDefinition } from "../../definition";
 import { familyPalette, typePalette } from "../../node-palette";
 import type { VaultNode } from "../../types";
+import { callNode } from "../call";
 import { vaultSpec, type VaultGroup, type VaultOp, type VaultPinDecl, type VaultPinKey } from "./ops";
 
 /** Icono Lucide de cada subgrupo de Vault (paleta y Details). */
@@ -60,5 +61,5 @@ export const vaultFamily: FamilyDefinition = {
   id: "vault",
   get label() { return t("wf.family.vault"); },
   ...familyPalette.vault,
-  nodes: [vault],
+  nodes: [vault, callNode],
 };

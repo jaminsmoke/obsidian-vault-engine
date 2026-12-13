@@ -37,6 +37,9 @@ export function dataOutputKey(port: DataPort): string {
 }
 
 export function isPureNode(node: WorkflowNode): boolean {
+  // Dataview se declara puro (solo lee) pero los grafos existentes lo encadenan
+  // por flujo. Quitar el flujo rompería esos workflows (P263).
+  if (node.type === "dataview") return false;
   if (node.type === "vault") return vaultSpec(node.op).pure;
   return Boolean(nodeLibrary[node.type].pure);
 }
