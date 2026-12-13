@@ -22,6 +22,10 @@ export type VaultBrowse = {
   /** Carpetas de subbóveda que existen (`Público/Lógica`). */
   subvaults: readonly string[];
   entries: readonly VaultEntry[];
+  /** Texto del archivo (P262). Lo aporta el vault de Obsidian o el test. */
+  read?: (path: string) => Promise<string>;
+  /** YAML del fence y del frontmatter. */
+  parseYaml?: (source: string) => unknown;
 };
 
 export function defaultZoneFolders(): VaultBrowse["zones"] {

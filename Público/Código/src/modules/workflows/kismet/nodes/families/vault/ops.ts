@@ -2,7 +2,7 @@ import { pinType, type PinType } from "../../pin-types";
 import type { VaultNode } from "../../types";
 
 /** Subgrupos de la familia Vault (paleta, icono de cabecera y Details). */
-export type VaultGroup = "cascade" | "browse" | "climb" | "find";
+export type VaultGroup = "cascade" | "browse" | "climb" | "find" | "read" | "workflow";
 
 /** Ajustes del YAML además de los valores de pin (`values`). */
 export type VaultSetting = "name" | "subvault" | "pattern" | "extension" | "recursive";
@@ -36,6 +36,10 @@ const zoneList = pinType("Array", "Zone");
 const subvaultList = pinType("Array", "Subvault");
 const folderList = pinType("Array", "Folder");
 const fileList = pinType("Array", "File");
+const workflow = pinType("Workflow");
+const workflowList = pinType("Array", "Workflow");
+const any = pinType("Any");
+const object = pinType("Object");
 
 const pin = (key: string, type: PinType, extra: Partial<VaultPinDecl> = {}): VaultPinDecl => ({ key, type, ...extra });
 const fixed = (...pins: VaultPinDecl[]) => () => pins;
@@ -68,6 +72,27 @@ const vaultOps = {
   "get-file-zone": { group: "climb", pure: true, settings: [], inputs: fixed(pin("file", file)), outputs: fixed(pin("zone", zone)) },
   "find-file": { group: "find", pure: true, settings: [], inputs: fixed(pin("path", text)), outputs: fixed(pin("file", file)) },
   "find-folder": { group: "find", pure: true, settings: [], inputs: fixed(pin("path", text)), outputs: fixed(pin("folder", folder)) },
+  // Lectura y workflows (P262). El contenido y el id no se infieren de la ruta.
+  "read-file": { group: "read", pure: true, settings: [], inputs: fixed(pin("file", file)), outputs: fixed(pin("content", text)) },
+  "get-frontmatter": {
+    group: "read", pure: true, settings: [],
+    inputs: fixed(pin("file", file), pin("key", text, { optional: true })),
+    outputs: fixed(pin("value", any), pin("frontmatter", object)),
+  },
+  "get-workflows": {
+    group: "workflow", pure: true, settings: [],
+    inputs: fixed(
+      pin("folder", folder, { optional: true }),
+      pin("subvault", subvault, { optional: true }),
+      pin("zone", zone, { optional: true }),
+    ),
+    outputs: fixed(pin("workflows", workflowList)),
+  },
+  "get-workflow": {
+    group: "workflow", pure: true, settings: [],
+    inputs: fixed(pin("file", file, { optional: true }), pin("id", text, { optional: true })),
+    outputs: fixed(pin("workflow", workflow)),
+  },
 } as const satisfies Record<string, Spec>;
 
 export type VaultOp = keyof typeof vaultOps;
@@ -75,11 +100,12 @@ export type VaultOp = keyof typeof vaultOps;
 /** Claves de pin con etiqueta traducida (`wf.vault.pin.<key>`). */
 export type VaultPinKey =
   | "project" | "zones" | "zone" | "subvaults" | "subvault"
-  | "folder" | "files" | "folders" | "file" | "path";
+  | "folder" | "files" | "folders" | "file" | "path"
+  | "content" | "key" | "value" | "frontmatter" | "workflows" | "workflow" | "id";
 
 export const vaultOpList = Object.keys(vaultOps) as VaultOp[];
 
-export const vaultGroups: readonly VaultGroup[] = ["cascade", "browse", "climb", "find"];
+export const vaultGroups: readonly VaultGroup[] = ["cascade", "browse", "climb", "find", "read", "workflow"];
 
 const specs: Record<VaultOp, Spec> = vaultOps;
 

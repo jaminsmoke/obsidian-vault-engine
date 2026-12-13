@@ -10,6 +10,8 @@ export const vaultGroupIcons: Record<VaultGroup, string> = {
   browse: "files",
   climb: "arrow-up",
   find: "search",
+  read: "file-text",
+  workflow: "workflow",
 };
 
 export function vaultGroupLabel(group: VaultGroup): string {

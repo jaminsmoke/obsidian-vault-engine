@@ -109,8 +109,8 @@ test("una llamada muestra solo Familia · Workflow en la cabecera", () => {
   ], edges: [] }, parse);
   const { sends } = withLocale("es", () => surface(draft));
   expect(sends.filter(([command]) => command === "node").map((header) => header.slice(2, 5))).toEqual([
-    ["Consultar", "", "Llamada · Workflow"],
-    ["Llamar workflow", "", "Llamada · Workflow"],
+    ["Consultar", "", "Vault · Workflow"],
+    ["Ejecutar workflow", "", "Vault · Workflow"],
   ]);
 });
 

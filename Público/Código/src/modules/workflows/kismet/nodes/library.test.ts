@@ -27,7 +27,7 @@ test("las siete familias reparten los diecinueve tipos", () => {
       break: "control",
       continue: "control",
       try: "control",
-      call: "call",
+      call: "vault",
       print: "output",
       return: "output",
     });

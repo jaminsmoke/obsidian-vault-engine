@@ -66,7 +66,7 @@ deshacer, rehacer y encuadrar.
 | **Control** | Recorrer listas y decidir con condiciones. |
 | **Variable** | Leer y asignar un valor reutilizable en la ejecución. |
 | **Datos** | Nodos puros de texto, listas, objetos, matemáticas, fechas y lógica. |
-| **Vault** | Recorrer el proyecto en cascada (`Proyecto → Zona → Subbóveda → Carpeta → Archivo`) y resolver una ruta con Buscar archivo o Buscar carpeta. Devuelven referencias, no el contenido. Un workflow de Público no ve Privado; uno de Privado solo ve Público si su `publicAccess` es `allow`. |
+| **Vault** | Recorrer el proyecto en cascada (`Proyecto → Zona → Subbóveda → Carpeta → Archivo`), leer el texto y el frontmatter de un archivo, y resolver workflows. **Ejecutar workflow** es el nodo `call` de siempre, con un pin Workflow opcional. Un workflow de Público no ve Privado; uno de Privado solo ve Público si su `publicAccess` es `allow`. |
 | **Salida** | Mostrar dentro del workflow o publicar con nombre para otros. |
 
 Cada familia tiene un color fijo en la cabecera del nodo y en las tarjetas:

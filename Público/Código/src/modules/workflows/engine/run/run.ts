@@ -193,12 +193,12 @@ export async function runWorkflow(
     throw new Error(t("wfe.maxPages", { node: node.label ?? node.id }));
   }
 
-  async function callValue(node: CallNode, item: unknown, nested: NestedTrace[]): Promise<unknown> {
+  async function callValue(node: CallNode, item: unknown, nested: NestedTrace[], workflowId: string): Promise<unknown> {
     if (!runtime.call) throw new Error(t("wfe.noCalls"));
     const args = bindings(node.with ?? {}, item, inputs, vars) as Record<string, unknown>;
     let called: CallOutcome;
     try {
-      called = await runtime.call(node.workflow, args);
+      called = await runtime.call(workflowId, args);
     } catch (error) {
       if (error instanceof NestedCallError) nested.push(error.trace);
       const inner = error instanceof WorkflowNodeError ? `${error.node}: ${error.message}` : errorMessage(error);
@@ -212,8 +212,8 @@ export async function runWorkflow(
     if (!chosen) {
       const names = [...called.results.keys()];
       throw new Error(names.length
-        ? t("wfe.outputMissing", { workflow: node.workflow, output: node.output, names: names.join(", ") })
-        : t("wfe.outputNone", { workflow: node.workflow }));
+        ? t("wfe.outputMissing", { workflow: workflowId, output: node.output, names: names.join(", ") })
+        : t("wfe.outputNone", { workflow: workflowId }));
     }
     return chosen.data;
   }
@@ -365,12 +365,17 @@ export async function runWorkflow(
           break;
         }
         case "call": {
+          // El pin Workflow manda si está cableado; si no, el id escrito (P262).
+          const wiredWorkflow = wiredInputs.get(`${id}:workflow`);
+          const chosen = wiredWorkflow ? (await wiredValue(wiredWorkflow)).data : node.workflow;
+          if (typeof chosen !== "string" || !chosen.trim()) throw new Error(t("wfe.vault.workflowMissing", { id: node.label ?? id }));
+          const workflowId = chosen.trim();
           if (input.kind === "items") {
             const batch: unknown[] = [];
-            for (const entry of input.data) batch.push(await callValue(node, entry, nested));
+            for (const entry of input.data) batch.push(await callValue(node, entry, nested, workflowId));
             outputs.next = items(batch);
           } else {
-            outputs.next = value(await callValue(node, input.data, nested));
+            outputs.next = value(await callValue(node, input.data, nested, workflowId));
           }
           if (Array.isArray(outputs.next.data)) count = outputs.next.data.length;
           break;

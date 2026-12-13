@@ -20,7 +20,9 @@ export function familyProperties(parent: HTMLElement, context: PropertyContext):
     case "control": return controlProperties(parent, context);
     case "variable": return variableProperties(parent, context);
     case "data": return dataProperties(parent, context);
-    case "vault": return vaultProperties(parent, context);
+    case "vault":
+      if (node.type === "call") return callProperties(parent, context);
+      return vaultProperties(parent, context);
     case "output": return outputProperties(parent, context);
     default: {
       const _exhaustive: never = family;
