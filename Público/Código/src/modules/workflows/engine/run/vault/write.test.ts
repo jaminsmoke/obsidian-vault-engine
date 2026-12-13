@@ -110,6 +110,9 @@ describe("escritura del Vault (P265)", () => {
         file: "Privado/Lógica/secreto.md", content: "x",
       }, allowed.view))).toMatch(/no puede ver/);
       expect(allowed.calls).toEqual([]);
+      const withoutYaml = { ...allowed.view, parseYaml: undefined };
+      await performVaultWrite(node("append-file"), { file: "Público/Lógica/nota.md", content: "+" }, withoutYaml);
+      expect(allowed.files.get("Público/Lógica/nota.md")).toContain("+");
     } finally {
       setLocaleOverride(null);
     }

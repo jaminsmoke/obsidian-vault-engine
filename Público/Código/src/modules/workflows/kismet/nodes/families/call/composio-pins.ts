@@ -95,10 +95,8 @@ export function resolveComposioAccount(input: {
   }
   // Sin toolkit ni cuenta, el nodo antiguo deja que la sesión elija (0.8.102).
   if (!input.toolkit) return {};
-  const scoped = input.toolkit
-    ? input.accounts.filter((account) => !account.toolkit || account.toolkit === input.toolkit)
-    : input.accounts;
-  if (scoped.length > 1) throw new Error(t("wfe.composio.chooseAccount", { toolkit: input.toolkit ?? "" }));
+  const scoped = input.accounts.filter((account) => !account.toolkit || account.toolkit === input.toolkit);
+  if (scoped.length > 1) throw new Error(t("wfe.composio.chooseAccount", { toolkit: input.toolkit }));
   if (scoped.length === 1) return { accountId: scoped[0]?.id };
   return {};
 }
