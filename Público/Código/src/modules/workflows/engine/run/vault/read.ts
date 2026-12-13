@@ -9,7 +9,7 @@ import {
 } from "./model";
 
 async function textOf(view: VaultBrowse, path: string): Promise<string> {
-  if (!view.read || !view.parseYaml) throw new Error(t("wfe.vault.unavailable"));
+  if (!view.read) throw new Error(t("wfe.vault.unavailable"));
   return view.read(path);
 }
 
