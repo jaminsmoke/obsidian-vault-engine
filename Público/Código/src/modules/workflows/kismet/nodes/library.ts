@@ -23,7 +23,7 @@ export const nodeFamilies = Object.fromEntries(familyList.map((family) => [famil
   Record<NodeFamily, FamilyDefinition>;
 
 const nodeOrder: NodeKind[] = [
-  "event", "tool", "dataview", "templater", "for", "set", "get", "data", "vault", "if",
+  "event", "tool", "account", "dataview", "templater", "for", "set", "get", "data", "vault", "if",
   "switch", "sequence", "delay", "break", "continue", "try", "call", "print", "return",
 ];
 const allNodes = familyList.flatMap((family) => family.nodes);

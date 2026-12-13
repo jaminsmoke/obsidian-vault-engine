@@ -34,7 +34,7 @@ describe("node-picker choices (P116)", () => {
   test("el segundo paso solo lista tipos de esa familia", () => {
     const composio = buildFamilyTypeChoices("composio");
     expect(composio.every((c) => c.family === "composio" && c.kind === "type")).toBe(true);
-    expect(composio.map((c) => c.definition?.type)).toEqual(["tool"]);
+    expect(composio.map((c) => c.definition?.type)).toEqual(["tool", "account"]);
     expect(buildFamilyTypeChoices("dataview").map((c) => c.definition?.type)).toEqual(["dataview"]);
     expect(buildFamilyTypeChoices("templater").map((c) => c.definition?.type)).toEqual(["templater"]);
   });

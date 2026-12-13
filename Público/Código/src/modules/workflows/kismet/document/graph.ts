@@ -30,11 +30,18 @@ export function isDataEdgeRecord(edge: unknown): edge is Record<string, unknown>
   return isRecord(edge) && typeof edge.fromPin === "string" && typeof edge.toPin === "string";
 }
 
+function toolKeepsPin(node: WorkflowNode, pin: string): boolean {
+  if (node.type !== "tool") return false;
+  return pin === "account" || node.promoted?.includes(pin) === true || pin in node.args;
+}
+
 function readDataEdge(from: WorkflowNode, to: WorkflowNode, edge: { fromPin: string; toPin: string }): WorkflowDataEdge {
   // Los tipos (lista o no) no cambian qué claves existen; basta con el contexto vacío.
   const output = dataPins(from, { listOutput: true }).find((pin) => pin.direction === "output" && pin.key === edge.fromPin);
   const input = dataPins(to, { listInput: true }).find((pin) => pin.direction === "input" && pin.key === edge.toPin);
-  if (!output || !input) {
+  // Sin catálogo, un cable a un parámetro se conserva si el nodo ya guardó ese argumento o lo promovió (P264).
+  const dynamicToolPin = !input && toolKeepsPin(to, edge.toPin);
+  if (!output || (!input && !dynamicToolPin)) {
     throw new Error(t("wfe.dataPinMissing", { from: from.id, fromPin: edge.fromPin, to: to.id, toPin: edge.toPin }));
   }
   return { from: from.id, fromPin: edge.fromPin, to: to.id, toPin: edge.toPin };

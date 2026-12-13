@@ -67,7 +67,7 @@ deshacer, rehacer y encuadrar.
 | **Datos** | Nodos puros de texto, listas, objetos, matemáticas, fechas y lógica. |
 | **Control** | Recorrer listas y decidir con condiciones. |
 | **Salida** | Mostrar dentro del workflow o publicar con nombre para otros. |
-| **Composio** | Acción de Composio (`tool`). Mismos campos que antes. |
+| **Composio** | Acción de Composio (`tool`), con pines según el esquema, cuenta por alias y salida objeto. Los nodos antiguos siguen usando `args`. |
 | **Dataview** | Consulta de solo lectura (`dataview`). Sigue pudiendo ir en la cadena de flujo. |
 | **Templater** | Crear una nota desde una plantilla (`templater`), con su permiso propio. |
 

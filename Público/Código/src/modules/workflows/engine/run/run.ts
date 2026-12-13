@@ -20,6 +20,8 @@ export type { WorkflowNodeState, WorkflowResult } from "../../run-types";
 import { evaluateDataNode } from "./data/evaluate";
 import { evaluateVaultNode } from "./vault/evaluate";
 import type { VaultBrowse } from "./vault/model";
+import { composioInputPins, resolveComposioAccount, type ConnectedAccountRef } from "../../kismet/nodes/families/call/composio-pins";
+import type { JsonSchema } from "../../../../integrations/others/composio/client";
 import { cancelled, FatalRunError, isFatal, wait } from "./wait";
 import { flowOutputs } from "../../kismet/nodes/flow-ports";
 import { DEFAULT_DELAY_MS, delayMs } from "../../kismet/nodes/families/control/parse";
@@ -71,6 +73,12 @@ export type WorkflowRuntime = {
   wait?: (ms: number, signal?: AbortSignal) => Promise<void>;
   /** Instantánea del Project Vault para los nodos de navegación (P261). */
   vault?: VaultBrowse;
+  /** Esquema de una acción de Composio, si el catálogo lo tiene (P264). */
+  toolSchema?: (slug: string) => JsonSchema | undefined;
+  /** Cuentas y alias para resolver `Account` sin guardar secretos. */
+  composioAccounts?: readonly ConnectedAccountRef[];
+  loadComposioAccounts?: () => Promise<readonly ConnectedAccountRef[]>;
+  composioAliases?: Readonly<Record<string, string>>;
 };
 
 function value(data: unknown): Value {
@@ -136,6 +144,18 @@ export async function runWorkflow(
         if (!runtime.vault) throw new Error(t("wfe.vault.unavailable"));
         return evaluateVaultNode(node, read, runtime.vault);
       }
+      case "account": {
+        const accounts = runtime.loadComposioAccounts
+          ? await runtime.loadComposioAccounts()
+          : runtime.composioAccounts ?? [];
+        const resolved = resolveComposioAccount({
+          account: node.alias, toolkit: node.toolkit,
+          accounts, aliases: runtime.composioAliases,
+        });
+        const accountId = resolved.accountId ?? node.alias ?? "";
+        if (!accountId) throw new Error(t("wfe.composio.chooseAccount", { toolkit: node.toolkit }));
+        return { account: accountId };
+      }
       default:
         throw new Error(t("wfe.pureNoFlow", { id: node.id }));
     }
@@ -171,10 +191,19 @@ export async function runWorkflow(
     return runtime.execute(node, args);
   }
 
-  async function toolValue(
-    node: ToolNode, input: unknown, record: (args: Record<string, unknown>) => void,
-  ): Promise<unknown> {
+  async function toolArgsFor(node: ToolNode, id: string, input: unknown): Promise<Record<string, unknown>> {
     const args = bindings(node.args, input, inputs, vars) as Record<string, unknown>;
+    for (const pin of composioInputPins(runtime.toolSchema?.(node.tool), node.promoted)) {
+      const edge = wiredInputs.get(`${id}:${pin.key}`);
+      if (edge) args[pin.key] = (await wiredValue(edge)).data;
+    }
+    return args;
+  }
+
+  async function toolValue(
+    node: ToolNode, id: string, input: unknown, record: (args: Record<string, unknown>) => void,
+  ): Promise<unknown> {
+    const args = await toolArgsFor(node, id, input);
     if (!node.paginate) {
       record(args);
       return request(node, args);
@@ -329,13 +358,18 @@ export async function runWorkflow(
           break;
         case "tool": {
           const record = (args: Record<string, unknown>): void => { toolArgs.push(args); };
+          const wiredAccount = wiredInputs.get(`${id}:account`);
+          const accountValue = wiredAccount ? (await wiredValue(wiredAccount)).data : node.account;
+          const account = typeof accountValue === "string" ? accountValue : node.account;
+          const running = account === node.account ? node : { ...node, account };
           if (input.kind === "items") {
             const batch: unknown[] = [];
-            for (const entry of input.data) batch.push(await toolValue(node, entry, record));
+            for (const entry of input.data) batch.push(await toolValue(running, id, entry, record));
             outputs.next = items(batch);
           } else {
-            outputs.next = value(await toolValue(node, input.data, record));
+            outputs.next = value(await toolValue(running, id, input.data, record));
           }
+          branchData.set(id, { success: value(true), result: outputs.next ?? value(undefined) });
           if (Array.isArray(outputs.next.data)) count = outputs.next.data.length;
           break;
         }

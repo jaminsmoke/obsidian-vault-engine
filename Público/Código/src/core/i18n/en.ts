@@ -6,6 +6,7 @@ import { workflowDataEn } from "./domains/workflow-data.en";
 import { workflowControlEn } from "./domains/workflow-control.en";
 import { workflowPinsEn } from "./domains/workflow-pins.en";
 import { workflowVaultEn } from "./domains/workflow-vault.en";
+import { workflowComposioEn } from "./domains/workflow-composio.en";
 
 export const en = {
   "common.cancel": "Cancel",
@@ -1039,6 +1040,7 @@ export const en = {
   ...workflowDataEn,
   ...workflowControlEn,
   ...workflowVaultEn,
+  ...workflowComposioEn,
 } as const;
 
 export type MessageKey = keyof typeof en;

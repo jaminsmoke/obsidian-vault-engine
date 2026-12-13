@@ -42,6 +42,7 @@ function dataSummary(node: DataNode): string {
 /** Configuración visible de la tarjeta. Los valores editables se consultan en el panel Details. */
 export function nodeSummary(node: Exclude<WorkflowNode, EventNode>, { tool, variableType }: SummaryContext = {}): string {
   switch (node.type) {
+    case "account": return [node.toolkit, node.alias].filter(Boolean).join(" · ");
     case "tool": {
       const app = tool?.toolkit?.name?.trim() || tool?.toolkit?.slug;
       const action = tool?.name?.trim() || node.tool;

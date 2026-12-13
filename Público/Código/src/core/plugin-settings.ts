@@ -25,6 +25,11 @@ export interface VaultEngineSettings {
   executionPolicyHash: string;
   sessionVersion: number;
   allowWriteActions: boolean;
+  /**
+   * Alias de cuenta de Composio → id de cuenta conectada (P264).
+   * Nunca el secreto: el `.workflow` solo guarda el alias.
+   */
+  composioAccountAliases?: Record<string, string>;
   blockCacheTtl: number;
   /**
    * Si está activo, los bloques de lectura fuera de `carpetasConfiables`

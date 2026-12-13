@@ -51,11 +51,21 @@ const call: NodeDefinition = {
 /** Ejecutar workflow vive en Vault; se declara aquí porque comparte el parser de Llamada. */
 export const callNode = call;
 
+const account: NodeDefinition = {
+  type: "account", family: "composio", icon: "user-round", glyph: "account", accent: typePalette.account.accent,
+  prefix: "cuenta",
+  get title() { return t("wf.node.account.title"); },
+  get help() { return t("wf.node.account.help"); },
+  size: { width: 280, height: 120 },
+  body: () => ["toolkit: github"],
+  pure: { cacheable: true },
+};
+
 export const composioFamily: FamilyDefinition = {
   id: "composio",
   get label() { return t("wf.family.composio"); },
   ...familyPalette.composio,
-  nodes: [tool],
+  nodes: [tool, account],
 };
 
 export const dataviewFamily: FamilyDefinition = {

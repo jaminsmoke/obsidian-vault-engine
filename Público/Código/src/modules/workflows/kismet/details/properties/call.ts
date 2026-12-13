@@ -6,6 +6,7 @@ import { interpolateInputs } from "../../../engine/run/values";
 import { WorkflowOutput } from "../../../cards/card/output";
 import { formatInputSpec, validateCallContract, type CallContract } from "../../nodes/families/call/contract";
 import { parseDataviewSettings } from "../../nodes/families/call/parse";
+import { composioOptionalKeys, staleArgKeys } from "../../nodes/families/call/composio-pins";
 import { isWorkflowWriteTool, workflowSelectableTools } from "../../nodes/families/call/read-tools";
 import type { CallNode, DataviewNode, TemplaterNode, ToolNode } from "../../nodes/types";
 import {
@@ -44,6 +45,28 @@ function toolProperties(body: HTMLElement, parent: HTMLElement, context: Propert
     control: (cell, commit) => textControl(cell, { value: node.account, onCommit: commit }),
   });
   if (plugin.tools.length === 0) hint(body, t("wf.details.toolsHint"));
+  const catalog = plugin.tools.find((tool) => tool.slug === node.tool);
+  if (!catalog) hint(body, t("wf.composio.schemaMissing"));
+  else if (isWorkflowWriteTool(catalog)) hint(body, t("wf.composio.writes"));
+  const stale = staleArgKeys(node.args, catalog?.input_parameters);
+  if (stale.length) hint(body, t("wf.composio.schemaStale", { keys: stale.join(", ") }));
+  property(body, context, {
+    key: "toolkit", label: t("wf.details.toolkit"),
+    control: (cell, commit) => textControl(cell, { value: node.toolkit ?? catalog?.toolkit?.slug ?? "", onCommit: commit }),
+    toYaml: (value) => value.trim() || undefined,
+  });
+  for (const key of composioOptionalKeys(catalog?.input_parameters)) {
+    property<boolean>(body, context, {
+      key: `promoted.${key}`, label: `${key} · ${t("wf.composio.promote")}`,
+      control: (cell, commit) => toggleControl(cell, { value: node.promoted?.includes(key) === true, onCommit: commit }),
+      patch: (on) => {
+        const next = new Set(node.promoted ?? []);
+        if (on) next.add(key);
+        else next.delete(key);
+        return { promoted: next.size ? [...next] : undefined };
+      },
+    });
+  }
 
   const data = dataSection(parent, context);
   mapArray(data, context, {
@@ -210,7 +233,8 @@ function templaterProperties(body: HTMLElement, context: PropertyContext & { nod
  */
 function providerSection(type: PropertyContext["node"]["type"]): string {
   switch (type) {
-    case "tool": return t("wf.family.composio");
+    case "tool":
+    case "account": return t("wf.family.composio");
     case "dataview": return t("wf.family.dataview");
     case "templater": return t("wf.family.templater");
     case "call": return t("wf.family.vault");
@@ -224,6 +248,17 @@ export function callProperties(parent: HTMLElement, context: PropertyContext): v
   switch (node.type) {
     case "tool":
       toolProperties(section.body, parent, { ...context, node });
+      break;
+    case "account":
+      property(section.body, context, {
+        key: "toolkit", label: t("wf.details.toolkit"), noReset: true,
+        control: (cell, commit) => textControl(cell, { value: node.type === "account" ? node.toolkit : "", onCommit: commit }),
+      });
+      property(section.body, context, {
+        key: "alias", label: t("wf.composio.pin.account"),
+        control: (cell, commit) => textControl(cell, { value: node.type === "account" ? node.alias ?? "" : "", onCommit: commit }),
+        toYaml: (value) => value.trim() || undefined,
+      });
       break;
     case "call":
       workflowCallProperties(section.body, parent, { ...context, node });

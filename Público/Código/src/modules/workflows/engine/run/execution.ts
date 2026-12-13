@@ -9,6 +9,7 @@ import type { WorkflowHost } from "../../host";
 import type { WorkflowEdge, WorkflowGraph } from "../../kismet/document/graph";
 import { isAutomaticEventKind } from "../../kismet/nodes/families/event/presentation";
 import { isWorkflowReadTool, isWorkflowWriteTool } from "../../kismet/nodes/families/call/read-tools";
+import { resolveComposioAccount, type ConnectedAccountRef } from "../../kismet/nodes/families/call/composio-pins";
 import type { EventKind } from "../../kismet/nodes/types";
 import type { WorkflowTarget } from "../../registry/entries";
 import { allowsPageOpen, assertExplicitTemplateRun } from "../triggers/trigger-policy";
@@ -55,6 +56,15 @@ export function runGraph(
 ): Promise<Map<string, WorkflowResult>> {
   const { plugin } = host;
   const client = plugin.client;
+  let accounts: Promise<ConnectedAccountRef[]> | undefined;
+  const loadAccounts = (): Promise<ConnectedAccountRef[]> => {
+    accounts ??= client.listConnectedAccounts()
+      .then((items) => items.map((item) => ({
+        id: item.id, toolkit: item.toolkit?.slug, alias: item.alias ?? undefined,
+      })))
+      .catch(() => []);
+    return accounts;
+  };
   return runWorkflow(graph, startId, {
     update: execution.update,
     transition: execution.transition,
@@ -69,7 +79,14 @@ export function runGraph(
       }
       assertToolAllowed(plugin, tool, node.tool, execution);
       execution.assertScope();
-      const response = await client.execute(node.tool, args, node.account, {
+      const known = await loadAccounts();
+      const account = known.length || node.account
+        ? resolveComposioAccount({
+          account: node.account, toolkit: node.toolkit ?? tool.toolkit?.slug, accounts: known,
+          aliases: plugin.settings.composioAccountAliases,
+        }).accountId
+        : node.account;
+      const response = await client.execute(node.tool, args, account, {
         origin: "workflow",
         notePath: execution.path,
       });
@@ -93,6 +110,9 @@ export function runGraph(
       }
     },
     vault: vaultBrowseFor(plugin.app, execution.path, plugin.projectVault),
+    toolSchema: (slug) => plugin.tools.find((tool) => tool.slug === slug)?.input_parameters,
+    loadComposioAccounts: loadAccounts,
+    composioAliases: plugin.settings.composioAccountAliases,
     templater: async (node, item, inputs) => {
       execution.assertScope();
       assertExplicitTemplateRun(execution.opening, execution.startKind);

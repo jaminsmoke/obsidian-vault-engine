@@ -15,6 +15,7 @@ test("el núcleo va antes que las integraciones y reparte los diecinueve tipos (
     .toEqual({
       event: "event",
       tool: "composio",
+      account: "composio",
       dataview: "dataview",
       templater: "templater",
       for: "control",
@@ -47,7 +48,7 @@ test("cada opción del catálogo crea una tarjeta que el motor reconoce", () => 
   const graph = readWorkflowGraph({ nodes, edges: [] }, Bun.YAML.parse);
   expect([...graph.nodes.values()].map((node) => node.type))
     .toEqual([
-      "event", "tool", "dataview", "templater", "for", "set", "get", "data", "vault", "if",
+      "event", "tool", "account", "dataview", "templater", "for", "set", "get", "data", "vault", "if",
       "switch", "sequence", "delay", "break", "continue", "try", "call", "print", "return",
     ]);
   expect(graph.nodes.get("recorrer")).toMatchObject({ mode: "each" });
