@@ -1,12 +1,17 @@
-import type { NodeFamily } from "../definition";
+import type { FamilyDefinition, NodeFamily } from "../definition";
 import type { WorkflowNode } from "../types";
-import { composioProvider, dataviewProvider, templaterProvider } from "./installed";
+import { composioProvider } from "./composio";
+import { dataviewProvider } from "./dataview";
+import { templaterProvider } from "./templater";
 import type { ProviderAvailability, ProviderDefinition, ProviderHost } from "./types";
 
 /** Proveedores en el orden de la paleta. Un proveedor nuevo se añade aquí. */
 export const providerList: readonly ProviderDefinition[] = [
   composioProvider, dataviewProvider, templaterProvider,
 ];
+
+/** Familias que aportan los proveedores, en el orden de la paleta. */
+export const providerFamilies: FamilyDefinition[] = providerList.map((provider) => provider.family);
 
 /** Proveedor de una familia de la paleta, si la ocupa alguno. */
 export function providerFor(
@@ -19,7 +24,7 @@ export function providerFor(
 export function providerForNode(
   type: WorkflowNode["type"], providers: readonly ProviderDefinition[] = providerList,
 ): ProviderDefinition | undefined {
-  return providers.find((provider) => provider.nodes.includes(type));
+  return providers.find((provider) => provider.family.nodes.some((node) => node.type === type));
 }
 
 /** Disponibilidad de cada proveedor con el host actual, por familia. */

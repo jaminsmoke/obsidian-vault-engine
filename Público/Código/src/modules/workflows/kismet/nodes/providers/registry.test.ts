@@ -7,15 +7,17 @@ const ready: ProviderHost = { composioReady: true, dataview: true, templater: tr
 const bare: ProviderHost = { composioReady: false, dataview: false, templater: false };
 
 const demo: ProviderDefinition = {
-  id: "composio",
+  id: "dataview",
   title: "Demo",
-  nodes: ["vault"],
+  family: { id: "dataview", label: "Demo", canvas: "4", accent: 0, nodes: [{ type: "vault" } as never] },
   availability: () => ({ available: true }),
 };
 
 describe("registro de proveedores (P269)", () => {
   test("los tres proveedores actuales aportan sus nodos", () => {
     expect(providerList.map((provider) => provider.id)).toEqual(["composio", "dataview", "templater"]);
+    expect(providerList.map((provider) => provider.family.nodes.map((node) => node.type)))
+      .toEqual([["tool", "account"], ["dataview"], ["templater"]]);
     expect(providerForNode("tool")?.id).toBe("composio");
     expect(providerForNode("account")?.id).toBe("composio");
     expect(providerForNode("dataview")?.id).toBe("dataview");

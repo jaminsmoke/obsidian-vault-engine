@@ -1,5 +1,4 @@
-import type { NodeFamily } from "../definition";
-import type { WorkflowNode } from "../types";
+import type { FamilyDefinition, NodeFamily } from "../definition";
 
 /**
  * Registro de proveedores de integración (P269). Un proveedor agrupa sus
@@ -23,7 +22,7 @@ export type ProviderDefinition = {
   id: NodeFamily;
   /** Nombre traducido del proveedor. */
   title: string;
-  /** Tipos de nodo que aporta. */
-  nodes: readonly WorkflowNode["type"][];
+  /** Familia que el proveedor aporta a la paleta, con sus nodos. */
+  family: FamilyDefinition;
   availability: (host: ProviderHost) => ProviderAvailability;
 };

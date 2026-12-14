@@ -1,6 +1,6 @@
 import { openWorkflowFence } from "../../shared/fence";
 import type { FamilyDefinition, NodeDefinition, NodeFamily, NodeKind } from "./definition";
-import { composioFamily, dataviewFamily, templaterFamily } from "./families/call";
+import { providerFamilies } from "./providers/registry";
 import { controlFamily } from "./families/control";
 import { eventFamily, eventSubtypes } from "./families/event";
 import { outputFamily } from "./families/output";
@@ -13,10 +13,14 @@ import type { EventKind } from "./types";
 
 export type { NodeDefinition, NodeFamily, NodeKind } from "./definition";
 
-/** Familias en el orden de la paleta. */
+/**
+ * Familias en el orden de la paleta: el núcleo y después los proveedores
+ * (Composio, Dataview y Templater). Un proveedor nuevo entra por su registro
+ * sin tocar esta lista (P269).
+ */
 export const familyList: FamilyDefinition[] = [
   eventFamily, variableFamily, vaultFamily, dataFamily, controlFamily, outputFamily,
-  composioFamily, dataviewFamily, templaterFamily,
+  ...providerFamilies,
 ];
 
 export const nodeFamilies = Object.fromEntries(familyList.map((family) => [family.id, family])) as
