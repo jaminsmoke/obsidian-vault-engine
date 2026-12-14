@@ -20,14 +20,20 @@ export function registerWorkflowTriggers(plugin: WorkflowHost): void {
     if (file instanceof TFile) void plugin.workflows.onFileModify(file);
   }));
   plugin.registerEvent(vault.on("create", (file) => {
+    plugin.workflows.scheduleCommands();
     if (file instanceof TFile) void plugin.workflows.onFileCreate(file);
   }));
   plugin.registerEvent(vault.on("delete", (file) => {
+    plugin.workflows.scheduleCommands();
     void plugin.workflows.onFileDelete(file.path);
   }));
   plugin.registerEvent(vault.on("rename", (file, previous) => {
+    plugin.workflows.scheduleCommands();
     if (file instanceof TFile) void plugin.workflows.onFileRename(file, previous);
   }));
+  // P267: los comandos de los eventos `command` siguen a los cambios de la bóveda.
+  plugin.registerEvent(vault.on("modify", () => { plugin.workflows.scheduleCommands(); }));
+  void plugin.workflows.syncCommands();
   plugin.registerInterval(window.setInterval(() => {
     void plugin.workflows.tick();
   }, TRIGGER_TICK_MS));

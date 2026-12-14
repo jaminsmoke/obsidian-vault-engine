@@ -7,11 +7,13 @@ import type { WorkflowNode } from "../../types";
 
 const formats = ["auto", "text", "json", "list", "table"] as const;
 
-/** Nodos de salida: `print` (tabla/lista/JSON en el panel) y `return`. */
+/** Nodos de salida: `print` (tabla/lista/JSON en el panel), `return` y `notice`. */
 export function parseOutputNode(
-  type: "print" | "return", data: Record<string, unknown>, id: string, label: string | undefined,
+  type: "print" | "return" | "notice", data: Record<string, unknown>, id: string, label: string | undefined,
 ): WorkflowNode {
   if (type === "return") return parseReturn(data, id, label);
+  // `Notice` (P267): el mensaje puede venir escrito o por cable en su pin.
+  if (type === "notice") return { id, label, type, message: string(data.message) };
   const format = option(data.format ?? "auto", formats);
   if (!format) throw new Error(t("wfe.printFormat", { id }));
   const columns: VeColumn[] = [];

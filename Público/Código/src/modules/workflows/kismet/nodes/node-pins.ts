@@ -142,6 +142,10 @@ export function dataPins(node: WorkflowNode, context: DataPinContext = {}): Data
     case "print":
     case "sequence":
       break;
+    case "notice":
+      pins.push({ key: "message", label: t("wf.pin.noticeMessage"), direction: "input", type: pinType("String"), row: 2 });
+      pins.push({ key: dataOutputKey("next"), label: output.label, direction: "output", type: output.type, row: 1, port: "next" });
+      break;
     case "switch":
       pins.push({ key: "value", label: t("wf.pin.switchValue"), direction: "input", type: pinType("String"), row: 2 });
       break;

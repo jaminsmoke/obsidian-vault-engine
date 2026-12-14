@@ -155,7 +155,7 @@ describe("parseWorkflowNode", () => {
         "Falta event en e.",
       );
       expect(() => parseWorkflowNode({ id: "e", type: "event", event: "custom" }))
-        .toThrow("El evento custom e necesita un name válido.");
+        .toThrow("El evento e necesita un nombre (name) válido.");
       expect(() => parseWorkflowNode({ id: "e", type: "event", event: "file-open" }))
         .toThrow("El evento file-open e necesita un match");
       expect(() => parseWorkflowNode({ id: "e", type: "event", event: "cron" }))

@@ -7,7 +7,7 @@ import type { WorkflowGraph } from "../document/graph";
 /** Resumen de una fila de «Eventos» (P250): subtipo y lo que lo dispara. */
 export function eventTrigger(node: EventNode): string {
   const parts = [eventKinds[node.event].title];
-  if (node.event === "custom" && node.name) parts.push(node.name);
+  if ((node.event === "custom" || node.event === "command") && node.name) parts.push(node.name);
   if ((node.event === "file-open" || node.event === "file-modify") && node.match) parts.push(node.match);
   if (node.event === "file-modify" && node.debounce !== undefined) parts.push(formatDuration(node.debounce));
   if (node.event === "interval" && node.every !== undefined) parts.push(t("wf.details.every", { every: formatDuration(node.every) }));
@@ -19,9 +19,9 @@ export function eventTrigger(node: EventNode): string {
   return parts.filter(Boolean).join(" · ");
 }
 
-/** Un evento automático o custom sin `workflow` no se registra (P244). */
+/** Un evento automático, custom o command sin `workflow` no se registra (P244, P267). */
 export function eventNeedsWorkflow(node: EventNode): boolean {
-  return (isAutomaticEventKind(node.event) || node.event === "custom") && !node.workflow;
+  return (isAutomaticEventKind(node.event) || node.event === "custom" || node.event === "command") && !node.workflow;
 }
 
 export function eventsOf(graph: WorkflowGraph): EventNode[] {

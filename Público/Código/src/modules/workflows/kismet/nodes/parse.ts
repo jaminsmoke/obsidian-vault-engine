@@ -49,6 +49,7 @@ export function parseWorkflowNode(data: unknown): WorkflowNode {
       return parseVariableNode(data.type, data, id, label);
     case "print":
     case "return":
+    case "notice":
       return parseOutputNode(data.type, data, id, label);
     default:
       throw new Error(t("wfe.unknownNodeType", { id }));

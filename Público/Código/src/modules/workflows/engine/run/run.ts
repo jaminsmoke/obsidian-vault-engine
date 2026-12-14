@@ -7,7 +7,7 @@ import { DATA_INPUT, dataPins, isPureNode } from "../../kismet/nodes/node-pins";
 import { formatPinType, pinType, type PinType } from "../../kismet/nodes/pin-types";
 import { coercePinValue, pinValueMatches } from "../../kismet/nodes/pin-values";
 import { declaredVariables, variableTypes } from "../../kismet/document/variables";
-import type { CallNode, PrintNode, SwitchNode, TemplaterNode, ToolNode, WorkflowNode } from "../../kismet/nodes/types";
+import type { CallNode, SwitchNode, TemplaterNode, ToolNode, WorkflowNode } from "../../kismet/nodes/types";
 import type { WorkflowNodeState, WorkflowResult } from "../../run-types";
 import {
   resolveInputs, validateWorkflowInput, type WorkflowInputs, type WorkflowVars,
@@ -76,6 +76,11 @@ export type WorkflowRuntime = {
   wait?: (ms: number, signal?: AbortSignal) => Promise<void>;
   /** Instantánea del Project Vault para los nodos de navegación (P261). */
   vault?: VaultBrowse;
+  /**
+   * Aviso de Obsidian del nodo `Notice` (P267). Sin él, o en disparos
+   * automáticos, el texto solo queda en el resultado del nodo.
+   */
+  notice?: (text: string) => void;
   /** Esquema de una acción de Composio, si el catálogo lo tiene (P264). */
   toolSchema?: (slug: string) => JsonSchema | undefined;
   /** Cuentas y alias para resolver `Account` sin guardar secretos. */
@@ -317,7 +322,7 @@ export async function runWorkflow(
     const outputs: Outputs = {};
     const toolArgs: Record<string, unknown>[] = [];
     let count: number | undefined;
-    let result: { node: PrintNode; data: unknown } | undefined;
+    let result: { node: WorkflowNode; data: unknown } | undefined;
     // Ramas que se recorren tras marcar el nodo como hecho (ForEach, Try).
     let control: (() => Promise<void>) | undefined;
     let signal: LoopSignal | undefined;
@@ -552,6 +557,17 @@ export async function runWorkflow(
           result = { node, data: printData(node, input.data) };
           if (Array.isArray(result.data)) count = result.data.length;
           break;
+        case "notice": {
+          const wiredMessage = wiredInputs.get(`${id}:message`);
+          const text = wiredMessage ? (await wiredValue(wiredMessage)).data : node.message;
+          const message = typeof text === "string" ? text
+            : text === undefined || text === null ? "" : JSON.stringify(text) ?? "";
+          runtime.notice?.(message);
+          result = { node, data: message };
+          outputs.next = input;
+          count = 1;
+          break;
+        }
         case "return":
           results.set(node.name, { node, data: input.data });
           outputs.next = input;

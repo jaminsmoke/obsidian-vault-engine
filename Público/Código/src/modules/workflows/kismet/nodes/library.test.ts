@@ -7,7 +7,7 @@ import { isWorkflowReadTool } from "./families/call/read-tools";
 import { dataOpList } from "./families/data/ops";
 import { vaultOpList } from "./families/vault/ops";
 
-test("el núcleo va antes que las integraciones y reparte los diecinueve tipos (P263)", () => {
+test("el núcleo va antes que las integraciones y reparte los veinte tipos (P263)", () => {
   expect(Object.keys(nodeFamilies)).toEqual([
     "event", "variable", "vault", "data", "control", "output", "composio", "dataview", "templater",
   ]);
@@ -33,6 +33,7 @@ test("el núcleo va antes que las integraciones y reparte los diecinueve tipos (
       call: "vault",
       print: "output",
       return: "output",
+      notice: "output",
     });
 });
 
@@ -49,7 +50,7 @@ test("cada opción del catálogo crea una tarjeta que el motor reconoce", () => 
   expect([...graph.nodes.values()].map((node) => node.type))
     .toEqual([
       "event", "tool", "account", "dataview", "templater", "for", "set", "get", "data", "vault", "if",
-      "switch", "sequence", "delay", "break", "continue", "try", "call", "print", "return",
+      "switch", "sequence", "delay", "break", "continue", "try", "call", "print", "return", "notice",
     ]);
   expect(graph.nodes.get("recorrer")).toMatchObject({ mode: "each" });
   expect(graph.nodes.get("segun")).toMatchObject({ cases: ["a", "b"] });

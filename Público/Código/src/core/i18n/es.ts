@@ -8,6 +8,7 @@ import { workflowControlEs } from "./domains/workflow-control.es";
 import { workflowPinsEs } from "./domains/workflow-pins.es";
 import { workflowVaultEs } from "./domains/workflow-vault.es";
 import { workflowComposioEs } from "./domains/workflow-composio.es";
+import { workflowOutputEs } from "./domains/workflow-output.es";
 import { workflowSubscriptionsEs } from "./domains/workflow-subscriptions.es";
 
 /** Spanish UI copy (complete catalog). */
@@ -621,6 +622,8 @@ export const es: Record<MessageKey, string> = {
   "wf.event.matchHelp": "Para «Al abrir/Al modificar una nota»: prefijo, carpeta/** o tag:#nombre.",
   "wf.event.custom": "Personalizado",
   "wf.event.customHelp": "Se lanza por nombre desde comando o API.",
+  "wf.event.command": "Comando",
+  "wf.event.commandHelp": "Registra un comando de Obsidian con este nombre; ejecuta el workflow al lanzarlo.",
   "wf.event.fileModify": "Al modificar una nota",
   "wf.event.fileModifyHelp": "Se ejecuta cuando dejas de editar una nota que cumpla ruta, glob o etiqueta.",
   "wf.event.interval": "Intervalo",
@@ -793,6 +796,7 @@ export const es: Record<MessageKey, string> = {
   "wf.day.sat": "S",
   "wf.day.sun": "D",
   "wf.cmdAddNode": "Añadir nodo de workflow",
+  "wf.cmdRunWorkflow": "Ejecutar workflow: {name}",
   "wf.pickFamily": "Elige una familia de nodos",
   "wf.pickNode": "Busca un nodo por nombre o categoría…",
   "wf.noReadTools": "No hay herramientas de lectura en el catálogo actual. Revisa Conexiones y los toolkits de Ajustes.",
@@ -817,7 +821,7 @@ export const es: Record<MessageKey, string> = {
   "wfe.workflowNotFoundEvent": "No se encontró el workflow {id} con evento {event}.",
   "wfe.eventMissing": "Falta event en {id}.",
   "wfe.eventUnsupported": "El evento «{event}» no está soportado en {id}.",
-  "wfe.eventName": "El evento custom {id} necesita un name válido.",
+  "wfe.eventName": "El evento {id} necesita un nombre (name) válido.",
   "wfe.fileOpenMatch": "El evento file-open {id} necesita un match (ruta, glob o tag:#).",
   "wfe.fileOpenDenied": "Este workflow no puede ejecutarse automáticamente al abrir esta nota.",
   "wfe.fileModifyMatch": "El evento file-modify {id} necesita un match (ruta, glob o tag:#).",
@@ -1048,5 +1052,6 @@ export const es: Record<MessageKey, string> = {
   ...workflowVaultEs,
   ...workflowComposioEs,
   ...workflowSubscriptionsEs,
+  ...workflowOutputEs,
 };
 /* eslint-enable max-lines -- fin del catálogo */

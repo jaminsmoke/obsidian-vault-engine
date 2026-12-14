@@ -11,7 +11,8 @@ export type WorkflowInput =
   | { type: "number"; default?: number; min?: number; max?: number }
   | { type: "boolean"; default?: boolean };
 export type EventKind =
-  | "manual" | "page-open" | "file-open" | "file-modify" | "interval" | "schedule" | "custom";
+  | "manual" | "page-open" | "file-open" | "file-modify" | "interval" | "schedule" | "custom"
+  | "command";
 export type Weekday = "mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun";
 export type EventNode = NamedNode & {
   type: "event";
@@ -21,7 +22,7 @@ export type EventNode = NamedNode & {
   inputs?: Record<string, WorkflowInput>;
   /** Variables declaradas del workflow, con tipo y valor predeterminado. */
   vars?: Record<string, WorkflowInput>;
-  /** Nombre global del evento custom. */
+  /** Nombre global del evento custom, o del comando registrado (`command`). */
   name?: string;
   /**
    * Filtro de notas para `file-open` y `file-modify`: prefijo de ruta, glob
@@ -101,6 +102,11 @@ export type PrintNode = NamedNode & {
   sort?: { path: string; direction: "asc" | "desc"; as: "text" | "number" | "date" };
 };
 export type ReturnNode = NamedNode & { type: "return"; name: string; base?: Record<string, string> };
+/**
+ * `Notice` (P267): muestra un aviso de Obsidian. En disparos automáticos no
+ * muestra nada; el texto queda en el resultado del nodo.
+ */
+export type NoticeNode = NamedNode & { type: "notice"; message?: string };
 export type CallNode = NamedNode & {
   type: "call";
   workflow: string;
@@ -180,6 +186,7 @@ export type WorkflowNode =
   | CallNode
   | PrintNode
   | ReturnNode
+  | NoticeNode
   | SetNode
   | GetNode
   | DataNode

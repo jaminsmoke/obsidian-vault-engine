@@ -3,7 +3,7 @@
  * la persistencia y la interfaz sin que ninguno dependa de `engine/`.
  */
 import type { WorkflowPort } from "./kismet/document/graph";
-import type { PrintNode, ReturnNode, WorkflowNode } from "./kismet/nodes/types";
+import type { ReturnNode, WorkflowNode } from "./kismet/nodes/types";
 
 export type TraceOutput = { port: WorkflowPort; size?: number; preview: unknown };
 
@@ -41,4 +41,4 @@ export type WorkflowResult = { node: ReturnNode; data: unknown };
 export type WorkflowNodeState =
   | { status: "running" | "skipped" }
   | { status: "error"; message: string; trace?: WorkflowTrace }
-  | { status: "done"; count?: number; result?: { node: PrintNode; data: unknown }; trace?: WorkflowTrace };
+  | { status: "done"; count?: number; result?: { node: WorkflowNode; data: unknown }; trace?: WorkflowTrace };

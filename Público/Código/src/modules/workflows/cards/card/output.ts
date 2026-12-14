@@ -39,7 +39,9 @@ export class WorkflowOutput {
 
   render(root: HTMLElement, state: WorkflowNodeState | undefined): void {
     if (state?.status !== "done" || !state.result) return;
-    this.renderResult(root, state.result);
+    // Solo `print` pinta datos; `Notice` (P267) deja el texto en la traza.
+    if (state.result.node.type !== "print") return;
+    this.renderResult(root, { node: state.result.node, data: state.result.data });
   }
 
   renderValue(root: HTMLElement, data: unknown): void {

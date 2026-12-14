@@ -53,6 +53,12 @@ export const eventSubtypes: Record<EventKind, EventSubtypeDefinition> = {
     get help() { return t("wf.event.customHelp"); },
     body: ({ id }) => [`name: ${id.toLowerCase()}`],
   },
+  command: {
+    kind: "command", icon: "terminal", glyph: "terminal", accent,
+    get title() { return t("wf.event.command"); },
+    get help() { return t("wf.event.commandHelp"); },
+    body: ({ id }) => [`name: ${id.toLowerCase()}`],
+  },
 };
 
 const event: NodeDefinition = {

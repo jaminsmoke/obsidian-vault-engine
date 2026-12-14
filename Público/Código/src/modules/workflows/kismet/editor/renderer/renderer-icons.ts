@@ -161,6 +161,18 @@ const STROKES: Record<string, ReadonlyArray<ReadonlyArray<readonly [number, numb
     [[6, 8], [14, 8]],
     [[11, 5], [14, 8], [11, 11]],
   ],
+  // Evento `command` (P267): una ventana de terminal con su prompt.
+  terminal: [
+    [[2, 2], [14, 2], [14, 14], [2, 14], [2, 2]],
+    [[4, 6], [7, 9], [4, 12]],
+    [[9, 12], [12, 12]],
+  ],
+  // `Notice` (P267): una campana.
+  notice: [
+    [[4, 12], [5, 11], [5, 6], [6, 3.5], [8, 2.5], [10, 3.5], [11, 6], [11, 11], [12, 12], [4, 12]],
+    [[8, 2.5], [8, 1]],
+    [[7, 13], [8, 15], [9, 13]],
+  ],
 };
 
 const FALLBACK_STROKES: ReadonlyArray<ReadonlyArray<readonly [number, number]>> = [

@@ -95,6 +95,7 @@ workflow ya guardado conserva su `type` (`tool`, `dataview`, `templater`,
 | Llamar workflow (`call`) | Ejecuta otro workflow por su identificador. | La salida elegida, o todas por nombre. |
 | Mostrar (`print`) | Presenta el dato **dentro** del workflow. | Nada: es el final del flujo. |
 | Publicar salida (`return`) | Registra el dato **con nombre** para work pages y paneles. | El mismo dato, ya publicado. |
+| Aviso (`notice`) | Muestra un aviso de Obsidian con el texto indicado. | El mismo texto, para seguir el flujo. |
 
 > **No confundas `print` con `return`.** `print` solo sirve para inspeccionar
 > dentro del workflow; no llega a ninguna work page ni panel. La work page
@@ -108,7 +109,7 @@ un argumento toma el ID del elemento actual.
 
 ### Eventos: cuándo arranca el workflow
 
-El nodo `event` decide el arranque. Los siete subtipos:
+El nodo `event` decide el arranque. Los ocho subtipos:
 
 - **Manual:** pulsas Ejecutar workflow. Si el archivo aún usa `type: start`,
   el plugin lo trata como manual y el panel Details ofrece **Migrar a evento**.
@@ -141,6 +142,11 @@ El nodo `event` decide el arranque. Los siete subtipos:
   declara parámetros, un formulario. Los nombres son únicos en la bóveda;
   si uno se repite, el selector indica las rutas afectadas y permite seguir
   con los demás. Un evento custom sin workflow no entra en el registro.
+- **Comando (`command`):** registra un comando en la paleta de Obsidian con
+  el `name` indicado, en el grupo **Vault Engine**, y ejecuta el workflow al
+  lanzarlo. El comando se retira al borrar o renombrar el workflow, y los
+  nombres son únicos: si dos workflows piden el mismo, el segundo no se
+  registra y el panel Details lo avisa. Cuenta como ejecución manual.
 
 Un evento manual se declara así:
 
@@ -198,6 +204,16 @@ event: schedule
 workflow: resumen
 time: "09:00"
 days: [mon, tue, wed, thu, fri]
+```
+
+Uno que se lanza desde la paleta de comandos:
+
+```yaml
+type: event
+id: desde-paleta
+event: command
+workflow: resumen-diario
+name: resumen-diario
 ```
 
 **Seguridad de los eventos automáticos.** `page-open`, `file-open`,
@@ -288,7 +304,7 @@ Bases y comparte el presupuesto de consultas con quien lo llama.
 Para organizar: en la paleta, **Llamar workflow** ofrece solo los workflows
 con identificador declarado bajo `Público/Lógica/` o `Privado/Lógica/`.
 
-### Mostrar y publicar
+### Mostrar, publicar y avisar
 
 - `print` presenta el dato dentro del workflow. Con `format: auto` elige
   texto, JSON, lista o tabla según el dato. Una tabla puede usar las mismas
@@ -297,6 +313,12 @@ con identificador declarado bajo `Público/Lógica/` o `Privado/Lógica/`.
   `sort.as` (`text`/`number`/`date`).
 - `return` registra el dato con `name` para otros workflows y paneles. Con
   `base`, asigna los campos de la lista a las columnas de la Base.
+- `notice` muestra un aviso de Obsidian con `message`, o con el texto que
+  llega por el pin **Mensaje**. El texto se pinta tal cual: el HTML y el
+  Markdown no se interpretan. Solo aparece en ejecuciones manuales (botón,
+  comando de la paleta, evento custom); en los eventos automáticos el texto
+  queda en la traza del nodo y no interrumpe. El aviso no corta el flujo:
+  sigue por la salida con el mismo texto.
 
 ## Panel Details y traza
 

@@ -18,8 +18,10 @@ export function parseEventNode(
   if (!isEventKind(kind)) {
     throw new Error(t("wfe.eventUnsupported", { id, event: kind }));
   }
+  // `custom` y `command` se lanzan por nombre: mismo formato en los dos.
+  const named = kind === "custom" || kind === "command";
   const name = string(data.name);
-  if (kind === "custom" && (!name || !/^[a-z][a-z0-9._-]*$/.test(name) || name.length > 64)) {
+  if (named && (!name || !/^[a-z][a-z0-9._-]*$/.test(name) || name.length > 64)) {
     throw new Error(t("wfe.eventName", { id }));
   }
   const watchesNotes = kind === "file-open" || kind === "file-modify";
@@ -34,7 +36,7 @@ export function parseEventNode(
     workflow: workflowId(data.workflow),
     inputs: parseInputs(data.inputs, id),
     vars: parseInputs(data.vars, id),
-    name: kind === "custom" ? name : undefined,
+    name: named ? name : undefined,
     match: watchesNotes ? match : undefined,
     ...parseEventTiming(kind, data, id),
   };

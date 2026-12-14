@@ -21,9 +21,19 @@ const output: NodeDefinition = {
   body: ({ id }) => [`name: ${id}`],
 };
 
+/** `Notice` (P267): aviso de Obsidian; en disparos automáticos no muestra nada. */
+const notice: NodeDefinition = {
+  type: "notice", family: "output", icon: "bell", glyph: "notice", accent: typePalette.notice.accent,
+  prefix: "aviso",
+  get title() { return t("wf.node.notice.title"); },
+  get help() { return t("wf.node.notice.help"); },
+  size: { width: 320, height: 170 },
+  body: () => [],
+};
+
 export const outputFamily: FamilyDefinition = {
   id: "output",
   get label() { return t("wf.family.output"); },
   ...familyPalette.output,
-  nodes: [print, output],
+  nodes: [print, output, notice],
 };

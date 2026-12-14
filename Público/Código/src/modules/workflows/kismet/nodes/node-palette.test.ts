@@ -10,10 +10,11 @@ import type { EventKind } from "./types";
 // Records exhaustivos: si se añade un NodeKind o un EventKind, TypeScript obliga a listarlo aquí.
 const allNodeKinds: Record<NodeKind, true> = {
   event: true, tool: true, account: true, dataview: true, templater: true, for: true,
-  set: true, get: true, data: true, vault: true, switch: true, sequence: true, delay: true, break: true, continue: true, try: true, if: true, call: true, print: true, return: true,
+  set: true, get: true, data: true, vault: true, switch: true, sequence: true, delay: true, break: true, continue: true, try: true, if: true, call: true, print: true, return: true, notice: true,
 };
 const allEventKinds: Record<EventKind, true> = {
   manual: true, "page-open": true, "file-open": true, "file-modify": true, interval: true, schedule: true, custom: true,
+  command: true,
 };
 
 describe("paleta única y contrato NodeDefinition (P117, P242)", () => {
@@ -48,9 +49,9 @@ describe("paleta única y contrato NodeDefinition (P117, P242)", () => {
     }
   });
 
-  test("hay 7 subtipos de Evento, todos con glyph propio", () => {
-    expect(eventKindList).toHaveLength(7);
-    expect(new Set(eventKindList.map((kind) => eventKinds[kind].glyph)).size).toBe(7);
+  test("hay 8 subtipos de Evento, todos con glyph propio", () => {
+    expect(eventKindList).toHaveLength(8);
+    expect(new Set(eventKindList.map((kind) => eventKinds[kind].glyph)).size).toBe(8);
   });
 
   test("file-open pinta su icono con el acento de Evento (no el gris de reserva)", () => {

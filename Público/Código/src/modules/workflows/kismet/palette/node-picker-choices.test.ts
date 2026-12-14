@@ -42,7 +42,7 @@ describe("node-picker choices (P116)", () => {
   test("Evento se ofrece por subtipo, buscable y ya configurado (P244)", () => {
     const events = buildFamilyTypeChoices("event");
     expect(events.map((c) => c.event)).toEqual([
-      "manual", "page-open", "file-open", "file-modify", "interval", "schedule", "custom",
+      "manual", "page-open", "file-open", "file-modify", "interval", "schedule", "custom", "command",
     ]);
     expect(events.every((c) => c.definition?.type === "event")).toBe(true);
     const hits = filterFirstStepChoices(buildFirstStepChoices(), "schedule");

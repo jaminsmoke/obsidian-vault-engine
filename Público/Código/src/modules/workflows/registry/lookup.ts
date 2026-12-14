@@ -64,6 +64,14 @@ export class WorkflowLookup {
     return [...this.subscriptions].sort((a, b) => a.path.localeCompare(b.path) || a.index - b.index);
   }
 
+  /** Eventos `command` con nombre, para un comando de Obsidian por evento (P267). */
+  listCommandEvents(): WorkflowEntry[] {
+    return [...this.workflows.values()]
+      .flat()
+      .filter((entry) => entry.kind === "command" && Boolean(entry.name))
+      .sort((a, b) => (a.name ?? "").localeCompare(b.name ?? "") || a.path.localeCompare(b.path));
+  }
+
   locateCustomEvent(name: string): WorkflowEntry {
     const matches = this.custom.get(name) ?? [];
     if (!matches.length) throw new Error(t("wfe.customNotFound", { name }));

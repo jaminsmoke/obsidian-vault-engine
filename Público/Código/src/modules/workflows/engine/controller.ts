@@ -1,4 +1,4 @@
-import type { TFile, TextFileView } from "obsidian";
+import { Notice, type TFile, type TextFileView } from "obsidian";
 import { t } from "../../../core/i18n";
 import { errorMessage } from "../../../core/runtime/errors";
 import type { WorkpageOpening } from "../../workpages/open-context";
@@ -7,6 +7,7 @@ import type { WorkflowHost } from "../host";
 import type { WorkflowGraph } from "../kismet/document/graph";
 import type { CallContract } from "../kismet/nodes/families/call/contract";
 import type { WorkflowInput } from "../kismet/nodes/types";
+import { isAutomaticEventKind } from "../kismet/nodes/families/event/presentation";
 import type { WorkflowTarget } from "../registry/entries";
 import { createWorkflowRegistry } from "../registry/obsidian";
 import { resolveCallContract } from "./run/contract";
@@ -17,6 +18,7 @@ import { requestLimit } from "./run/run";
 import { runKey } from "./run/run-key";
 import { graphNeedsWriteConfirm } from "./run/write-confirm";
 import { SnapshotStore, type WorkflowSnapshot } from "./snapshots";
+import { CommandTriggers } from "./triggers/commands";
 import { TriggerDispatcher } from "./triggers/dispatcher";
 import { PendingRuns } from "./triggers/pending";
 import { allowsAutomaticTrigger, allowsPageOpen, type AutomaticTrigger } from "./triggers/trigger-policy";
@@ -53,6 +55,12 @@ export class WorkflowController {
     lookup: () => this.workflowLookup(),
     run: (path, event, options) => this.run(path, event, options),
     custom: (name, params) => this.triggerEvent(name, params),
+  });
+  /** Un comando de Obsidian por evento `command` (P267). */
+  private readonly commands = new CommandTriggers({
+    plugin: this.plugin,
+    lookup: () => this.workflowLookup(),
+    run: (path, event) => this.run(path, event),
   });
   private readonly host: ExecutionHost = {
     plugin: this.plugin,
@@ -126,9 +134,20 @@ export class WorkflowController {
     return this.triggers.tick(now);
   }
 
+  /** Registra o retira los comandos de los eventos `command` (P267). */
+  syncCommands(): Promise<void> {
+    return this.commands.sync();
+  }
+
+  /** Reindexa comandos tras un cambio de la bóveda, agrupando ráfagas (P267). */
+  scheduleCommands(): void {
+    this.commands.schedule();
+  }
+
   /** Cancela disparos pendientes (`file-modify`) al descargar el plugin. */
   disposeTriggers(): void {
     this.triggers.dispose();
+    this.commands.dispose();
     // Al cerrar, nada sigue esperando en un `Delay`.
     this.stop();
   }
@@ -225,11 +244,16 @@ export class WorkflowController {
     const assertScope = () => {
       if (snapshot.scope !== client.accountScope) throw new Error(t("wfe.accountChanged"));
     };
+    // `Notice` (P267) solo avisa en ejecuciones que lanza el usuario.
+    let suppressNotice = options.trigger !== undefined;
     const execution: Execution = {
       path,
       origin: options.opening?.path ?? options.origin ?? path,
       opening: options.opening,
       startKind: "manual",
+      notice: (text) => {
+        if (!suppressNotice) new Notice(text);
+      },
       confirmWrite: options.confirmWrite === true,
       assertScope,
       signal: abort.signal,
@@ -251,6 +275,7 @@ export class WorkflowController {
       const event = graph.nodes.get(eventId);
       if (event?.type !== "event") throw new Error(t("wfe.noEventNode", { id: eventId }));
       execution.startKind = event.event;
+      if (isAutomaticEventKind(event.event)) suppressNotice = true;
       if (options.opening && (event.event !== "page-open"
         || !allowsPageOpen(options.opening, path, this.plugin.settings))) {
         throw new Error(t("wfe.pageOpenDenied"));

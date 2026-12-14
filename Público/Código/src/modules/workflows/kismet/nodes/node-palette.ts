@@ -28,7 +28,8 @@ export type PaletteKind =
   | "if"
   | "call"
   | "print"
-  | "return";
+  | "return"
+  | "notice";
 
 export type FamilySwatch = {
   canvas: "1" | "2" | "3" | "4" | "5" | "6";
@@ -74,6 +75,7 @@ export const typePalette: Record<PaletteKind, TypeSwatch> = {
   call: { family: "vault", accent: 0x719fcd },
   print: { family: "output", accent: 0x86c26f },
   return: { family: "output", accent: 0x56bda8 },
+  notice: { family: "output", accent: 0x6fbf8f },
 };
 
 /**

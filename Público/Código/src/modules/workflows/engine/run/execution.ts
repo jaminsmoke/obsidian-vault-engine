@@ -30,6 +30,8 @@ export type Execution = {
   origin: string;
   opening?: WorkpageOpening;
   startKind: EventKind;
+  /** Aviso de Obsidian del nodo `Notice`; el controlador decide si se muestra (P267). */
+  notice?: (text: string) => void;
   confirmWrite: boolean;
   assertScope: () => void;
   budget: RequestBudget;
@@ -101,6 +103,7 @@ export function runGraph(
     transition: execution.transition,
     budget: execution.budget,
     signal: execution.signal,
+    notice: execution.notice,
     execute: async (node, args) => {
       execution.assertScope();
       let tool = execution.tools.get(node.tool);

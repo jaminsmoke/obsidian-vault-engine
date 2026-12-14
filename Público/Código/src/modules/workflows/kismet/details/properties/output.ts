@@ -2,7 +2,7 @@ import type { VeColumn } from "../../../../../core/data";
 import { t } from "../../../../../core/i18n";
 import { errorMessage } from "../../../../../core/runtime/errors";
 import { patchForKey } from "../../nodes/defaults";
-import type { PrintNode, ReturnNode } from "../../nodes/types";
+import type { NoticeNode, PrintNode, ReturnNode } from "../../nodes/types";
 import { detailArray, indexLabel } from "../ui/array";
 import { detailBlock } from "../ui/block";
 import { selectControl, textControl } from "../ui/controls";
@@ -97,13 +97,31 @@ function returnProperties(parent: HTMLElement, body: HTMLElement, context: Prope
   });
 }
 
+/** `Notice` (P267): el mensaje del aviso; sin texto, llega por el pin. */
+function noticeProperties(parent: HTMLElement, context: PropertyContext & { node: NoticeNode }): void {
+  const { node } = context;
+  const section = detailSection(parent, {
+    key: sectionKey(context, "notice"), title: t("wf.details.section.notice"), memory: context.memory,
+  });
+  property(section.body, context, {
+    key: "message",
+    control: (cell, commit) => textControl(cell, {
+      value: node.message, placeholder: t("wf.details.noticePlaceholder"), onCommit: commit,
+    }),
+  });
+}
+
 /**
  * Familia Salida (P254, orden canónico): «Presentación» (mostrar: Formato,
- * Elemento, Enlace) o «Publicación» (devolver: Nombre); después «Datos» con
- * columnas y orden, o los campos de `base`.
+ * Elemento, Enlace), «Publicación» (devolver: Nombre) o «Aviso» (Notice).
+ * Después «Datos» con columnas y orden, o los campos de `base`.
  */
 export function outputProperties(parent: HTMLElement, context: PropertyContext): void {
   const { node } = context;
+  if (node.type === "notice") {
+    noticeProperties(parent, { ...context, node });
+    return;
+  }
   if (node.type !== "print" && node.type !== "return") return;
   const section = detailSection(parent, {
     key: sectionKey(context, "output"), memory: context.memory,

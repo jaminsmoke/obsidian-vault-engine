@@ -6,6 +6,7 @@ import { workflowDataEn } from "./domains/workflow-data.en";
 import { workflowControlEn } from "./domains/workflow-control.en";
 import { workflowPinsEn } from "./domains/workflow-pins.en";
 import { workflowVaultEn } from "./domains/workflow-vault.en";
+import { workflowOutputEn } from "./domains/workflow-output.en";
 import { workflowSubscriptionsEn } from "./domains/workflow-subscriptions.en";
 import { workflowComposioEn } from "./domains/workflow-composio.en";
 
@@ -616,6 +617,8 @@ export const en = {
   "wf.event.matchHelp": "For “On note open/change”: folder prefix, folder/**, or tag:#name.",
   "wf.event.custom": "Custom",
   "wf.event.customHelp": "Launched by name from a command or API.",
+  "wf.event.command": "Command",
+  "wf.event.commandHelp": "Registers an Obsidian command with this name; runs the workflow when you launch it.",
   "wf.event.fileModify": "On note change",
   "wf.event.fileModifyHelp": "Runs when you stop editing a note that matches a path, glob, or tag.",
   "wf.event.interval": "Interval",
@@ -788,6 +791,7 @@ export const en = {
   "wf.day.sat": "Sa",
   "wf.day.sun": "Su",
   "wf.cmdAddNode": "Add workflow node",
+  "wf.cmdRunWorkflow": "Run workflow: {name}",
   "wf.pickFamily": "Choose a node family",
   "wf.pickNode": "Search for a node by name or category…",
   "wf.noReadTools": "There are no read tools in the current catalog. Check Connections and the toolkits in Settings.",
@@ -812,7 +816,7 @@ export const en = {
   "wfe.workflowNotFoundEvent": "Workflow {id} with event {event} not found.",
   "wfe.eventMissing": "Missing event in {id}.",
   "wfe.eventUnsupported": "Event “{event}” is not supported in {id}.",
-  "wfe.eventName": "Custom event {id} needs a valid name.",
+  "wfe.eventName": "Event {id} needs a valid name.",
   "wfe.fileOpenMatch": "file-open event {id} needs a match (path, glob, or tag:#).",
   "wfe.fileOpenDenied": "This workflow cannot run automatically when opening this note.",
   "wfe.fileModifyMatch": "The file-modify event {id} needs a match (path, glob, or tag:#).",
@@ -1043,6 +1047,7 @@ export const en = {
   ...workflowVaultEn,
   ...workflowComposioEn,
   ...workflowSubscriptionsEn,
+  ...workflowOutputEn,
 } as const;
 
 export type MessageKey = keyof typeof en;
