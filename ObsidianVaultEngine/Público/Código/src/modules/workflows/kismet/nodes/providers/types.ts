@@ -27,10 +27,29 @@ type ProviderPin = {
   type: PinType;
 };
 
+/** Petición HTTP que pide un nodo de proveedor (P277). */
+export type ProviderRequest = {
+  url: string;
+  method: string;
+  headers?: Record<string, string>;
+  body?: string;
+};
+
+/** Respuesta HTTP ya leída a texto. */
+export type ProviderResponse = {
+  status: number;
+  headers: Record<string, string>;
+  text: string;
+};
+
 /** Lo que recibe `run`: los valores de sus pines (cable o escrito) y el dato de flujo. */
 export type ProviderRunContext = {
   values: Record<string, unknown>;
   item: unknown;
+  /** Transporte HTTP del host. Sin permiso en Ajustes llega vacío. */
+  request?: (request: ProviderRequest) => Promise<ProviderResponse>;
+  /** Permiso para peticiones que modifican. */
+  allowWrites?: boolean;
 };
 
 /**

@@ -46,6 +46,18 @@ export function buildCatalogSettingsPage(
             control: { type: "toggle", key: "allowVaultWrite" },
           },
           {
+            id: "http",
+            name: t("settings.httpName"),
+            desc: t("settings.httpDesc"),
+            control: { type: "toggle", key: "allowHttp" },
+          },
+          {
+            id: "http-write",
+            name: t("settings.httpWriteName"),
+            desc: t("settings.httpWriteDesc"),
+            control: { type: "toggle", key: "allowHttpWrite" },
+          },
+          {
             id: "confirm-false",
             name: t("settings.confirmFalseName"),
             desc: richDesc(t("settings.confirmFalseDesc")),

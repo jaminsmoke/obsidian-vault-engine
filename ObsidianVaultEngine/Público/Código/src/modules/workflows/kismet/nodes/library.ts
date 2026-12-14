@@ -37,8 +37,9 @@ const allNodes = familyList.flatMap((family) => family.nodes);
 export const nodeLibrary = Object.fromEntries(
   nodeOrder.map((type) => [
     type,
-    allNodes.find((definition) => definition.type === type)
-      ?? (type === "provider" ? providerNode : undefined),
+    type === "provider"
+      ? providerNode
+      : allNodes.find((definition) => definition.type === type),
   ]),
 ) as Record<NodeKind, NodeDefinition>;
 
@@ -62,6 +63,17 @@ export function createNodeText(
   type: NodeKind, id: string, tool?: { slug: string; name: string }, workflow?: string,
   eventKind: EventKind = "manual", dataOp?: DataOp, vaultOp?: VaultOp,
 ): string {
-  const body = nodeLibrary[type].body({ id, tool, workflow, eventKind, dataOp, vaultOp });
-  return openWorkflowFence(`type: ${type}`, `id: ${id}`, ...body);
+  return createNodeTextFor(nodeLibrary[type], id, tool, workflow, eventKind, dataOp, vaultOp);
+}
+
+/**
+ * Texto de una tarjeta a partir de la definición elegida (P277): dos tarjetas
+ * del mismo tipo `provider` escriben cuerpos distintos.
+ */
+export function createNodeTextFor(
+  definition: NodeDefinition, id: string, tool?: { slug: string; name: string }, workflow?: string,
+  eventKind: EventKind = "manual", dataOp?: DataOp, vaultOp?: VaultOp,
+): string {
+  const body = definition.body({ id, tool, workflow, eventKind, dataOp, vaultOp });
+  return openWorkflowFence(`type: ${definition.type}`, `id: ${id}`, ...body);
 }

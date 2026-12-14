@@ -1,4 +1,4 @@
-import type { App } from "obsidian";
+import { requestUrl, type App } from "obsidian";
 import type { ComposioTool } from "../../../../integrations/others/composio/client";
 import { executionErrorMessage, isExecutionFailed } from "../../../../integrations/others/composio/execution/execution";
 import { runDataviewQuery } from "../../../../integrations/obsidian/dataview";
@@ -15,6 +15,7 @@ import type { EventKind } from "../../kismet/nodes/types";
 import type { WorkflowTarget } from "../../registry/entries";
 import { allowsPageOpen, assertExplicitTemplateRun } from "../triggers/trigger-policy";
 import { sharedAccess, sharedZoneOf, type SharedAccess } from "../shared-variables";
+import { HTTP_MAX_TEXT } from "../../kismet/nodes/providers/http";
 import { enterCall, type CallFrame } from "./calls";
 import { assertLogicalCallAllowed } from "./logical-access";
 import {
@@ -151,6 +152,22 @@ export function runGraph(
         throw error;
       }
     },
+    http: plugin.settings.allowHttp === true
+      ? async (request) => {
+        const response = await requestUrl({
+          url: request.url,
+          method: request.method,
+          headers: request.headers,
+          body: request.body,
+          throw: false,
+        });
+        const text = response.text.length > HTTP_MAX_TEXT
+          ? response.text.slice(0, HTTP_MAX_TEXT)
+          : response.text;
+        return { status: response.status, headers: response.headers, text };
+      }
+      : undefined,
+    httpWrites: plugin.settings.allowHttpWrite === true,
     vault: vaultForRun(plugin, execution),
     shared: sharedForRun(plugin, execution),
     toolSchema: (slug) => plugin.tools.find((tool) => tool.slug === slug)?.input_parameters,

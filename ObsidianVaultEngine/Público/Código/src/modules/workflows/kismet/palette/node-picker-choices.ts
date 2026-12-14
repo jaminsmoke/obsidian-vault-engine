@@ -50,6 +50,7 @@ const familyIcons: Record<NodeFamily, string> = {
   data: "binary",
   control: "git-branch",
   output: "list-tree",
+  http: "globe",
   composio: "plug",
   dataview: "database",
   templater: "file-plus",

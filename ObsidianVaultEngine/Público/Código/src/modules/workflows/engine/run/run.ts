@@ -26,6 +26,7 @@ import {
   type ConnectedAccountRef,
 } from "../../kismet/nodes/families/call/composio-pins";
 import { vaultPinLabel } from "../../kismet/nodes/families/vault";
+import type { ProviderRequest, ProviderResponse } from "../../kismet/nodes/providers/types";
 import { providerNodeFor } from "../../kismet/nodes/providers/registry";
 import { vaultSpec } from "../../kismet/nodes/families/vault/ops";
 import { performVaultWrite } from "./vault/write";
@@ -72,6 +73,10 @@ export type WorkflowRuntime = {
   transition?: (edge: WorkflowEdge) => void;
   call?: (workflow: string, params: Record<string, unknown>) => Promise<CallOutcome>;
   dataview?: (query: string, limit: number, origin?: string) => Promise<unknown[]>;
+  /** Transporte HTTP de los nodos de proveedor (P277). */
+  http?: (request: ProviderRequest) => Promise<ProviderResponse>;
+  /** Permiso de las peticiones HTTP que modifican (P277). */
+  httpWrites?: boolean;
   templater?: (node: TemplaterNode, item: unknown, inputs: WorkflowInputs) => Promise<unknown>;
   budget?: RequestBudget;
   now?: () => number;
@@ -443,7 +448,9 @@ export async function runWorkflow(
             const edge = wiredInputs.get(`${id}:${pin.key}`);
             if (edge) values[pin.key] = (await wiredValue(edge)).data;
           }
-          outputs.next = value(await spec.run(node, { values, item: input.data }));
+          outputs.next = value(await spec.run(node, {
+            values, item: input.data, request: runtime.http, allowWrites: runtime.httpWrites === true,
+          }));
           break;
         }
         case "dataview": {

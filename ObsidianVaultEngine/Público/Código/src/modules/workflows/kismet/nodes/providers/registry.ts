@@ -2,6 +2,7 @@ import type { FamilyDefinition, NodeFamily } from "../definition";
 import type { WorkflowNode } from "../types";
 import { composioProvider } from "./composio";
 import { dataviewProvider } from "./dataview";
+import { httpProvider } from "./http";
 import { templaterProvider } from "./templater";
 import type {
   ProviderAvailability, ProviderDefinition, ProviderHost, ProviderNodeDefinition,
@@ -9,7 +10,7 @@ import type {
 
 /** Proveedores en el orden de la paleta. Un proveedor nuevo se añade aquí. */
 export const providerList: readonly ProviderDefinition[] = [
-  composioProvider, dataviewProvider, templaterProvider,
+  composioProvider, dataviewProvider, templaterProvider, httpProvider,
 ];
 
 /** Familias que aportan los proveedores, en el orden de la paleta. */
@@ -26,6 +27,7 @@ export function providerFor(
 export function providerForNode(
   type: WorkflowNode["type"], providers: readonly ProviderDefinition[] = providerList,
 ): ProviderDefinition | undefined {
+  if (type === "provider") return undefined;
   return providers.find((provider) => provider.family.nodes.some((node) => node.type === type));
 }
 

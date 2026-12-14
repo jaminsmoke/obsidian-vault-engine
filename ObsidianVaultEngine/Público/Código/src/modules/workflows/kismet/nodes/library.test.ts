@@ -10,6 +10,7 @@ import { vaultOpList } from "./families/vault/ops";
 test("el núcleo va antes que las integraciones y reparte los veinte tipos (P263)", () => {
   expect(Object.keys(nodeFamilies)).toEqual([
     "event", "variable", "vault", "data", "control", "output", "composio", "dataview", "templater",
+    "http",
   ]);
   expect(Object.fromEntries(Object.values(nodeLibrary).map((definition) => [definition.type, definition.family])))
     .toEqual({

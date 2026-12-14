@@ -7,7 +7,8 @@
  * y la tarjeta de panel (`--workflow-color`) leen de aquí; no hay colores
  * de familia en CSS.
  */
-export type PaletteFamily = "event" | "variable" | "vault" | "data" | "control" | "output" | "composio" | "dataview" | "templater";
+export type PaletteFamily = "event" | "variable" | "vault" | "data" | "control" | "output" | "composio" | "dataview" | "templater"
+  | "http";
 export type PaletteKind =
   | "event"
   | "tool"
@@ -53,6 +54,7 @@ export const familyPalette: Record<PaletteFamily, FamilySwatch> = {
   composio: { canvas: "5", accent: 0x4ab3d2 },
   dataview: { canvas: "5", accent: 0x8497e8 },
   templater: { canvas: "6", accent: 0xbe8ee1 },
+  http: { canvas: "5", accent: 0x5aa9c9 },
 };
 
 export const typePalette: Record<PaletteKind, TypeSwatch> = {

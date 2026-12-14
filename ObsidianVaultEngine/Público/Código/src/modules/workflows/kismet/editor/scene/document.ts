@@ -10,7 +10,7 @@ import { patchCardText, replaceCardSource } from "../../document/rewrite";
 import { parseWorkflowDocument, serializeWorkflowDocument, type WorkflowDocument } from "../../document/format";
 import type { WorkflowNode } from "../../nodes/types";
 import { callDestinationList } from "../../nodes/families/call/presentation";
-import { createNodeText, nextNodeId, nodeFamilies } from "../../nodes/library";
+import { createNodeTextFor, nextNodeId, nodeFamilies } from "../../nodes/library";
 import type { NodeChoice } from "../../palette/node-picker";
 
 export type Parse = (source: string) => unknown;
@@ -71,7 +71,7 @@ export function addNode(draft: Draft, choice: NodeChoice, point: Point): { docum
   const id = nextNodeId(definition.type, taken);
   // Un evento nuevo hereda el `workflow` de los eventos que ya hay: sin él no se registra (P244).
   const target = definition.type === "event" ? ownWorkflowId(draft) : workflow;
-  const text = createNodeText(definition.type, id, tool, target, event, data, vault);
+  const text = createNodeTextFor(definition, id, tool, target, event, data, vault);
   return {
     id,
     document: {

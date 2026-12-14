@@ -27,6 +27,10 @@ export interface VaultEngineSettings {
   allowWriteActions: boolean;
   /** Escritura nativa del Vault en workflows. Independiente de Composio (P265). */
   allowVaultWrite?: boolean;
+  /** Permiso del nodo HTTP (P277), desactivado por defecto. */
+  allowHttp?: boolean;
+  /** Permiso de las peticiones HTTP que modifican (P277). */
+  allowHttpWrite?: boolean;
   /**
    * Alias de cuenta de Composio → id de cuenta conectada (P264).
    * Nunca el secreto: el `.workflow` solo guarda el alias.
@@ -105,6 +109,8 @@ export const DEFAULT_SETTINGS: VaultEngineSettings = {
   executionPolicyHash: "",
   sessionVersion: 1,
   allowWriteActions: false,
+  allowHttp: false,
+  allowHttpWrite: false,
   blockCacheTtl: 60,
   modoSeguro: false,
   carpetasConfiables: [],
