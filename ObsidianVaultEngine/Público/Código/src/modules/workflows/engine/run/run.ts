@@ -26,6 +26,7 @@ import {
   type ConnectedAccountRef,
 } from "../../kismet/nodes/families/call/composio-pins";
 import { vaultPinLabel } from "../../kismet/nodes/families/vault";
+import { providerNodeFor } from "../../kismet/nodes/providers/registry";
 import { vaultSpec } from "../../kismet/nodes/families/vault/ops";
 import { performVaultWrite } from "./vault/write";
 import type { JsonSchema } from "../../../../integrations/others/composio/client";
@@ -428,6 +429,21 @@ export async function runWorkflow(
               warning = t("wfe.outputTypeMismatch", { id: node.label ?? node.id, type: formatPinType(expected) });
             }
           }
+          break;
+        }
+        case "provider": {
+          // P272: el proveedor ejecuta; el núcleo solo resuelve sus pines.
+          const spec = providerNodeFor(node.provider, node.op);
+          if (!spec?.run) {
+            throw new Error(t("wfe.providerNodeUnavailable", { provider: node.provider, op: node.op }));
+          }
+          const values: Record<string, unknown> = { ...node.values };
+          for (const pin of spec.pins?.(node) ?? []) {
+            if (pin.direction !== "input") continue;
+            const edge = wiredInputs.get(`${id}:${pin.key}`);
+            if (edge) values[pin.key] = (await wiredValue(edge)).data;
+          }
+          outputs.next = value(await spec.run(node, { values, item: input.data }));
           break;
         }
         case "dataview": {

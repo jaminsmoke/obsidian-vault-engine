@@ -176,6 +176,16 @@ export type VaultNode = NamedNode & {
   /** `delete-file`: `false` es el bypass explícito de la confirmación. */
   confirm?: boolean;
 };
+/**
+ * Nodo de un proveedor (P272): el núcleo no conoce el tipo. `provider` elige el
+ * proveedor, `op` el nodo dentro de él y `values` guarda sus campos.
+ */
+export type ProviderNode = NamedNode & {
+  type: "provider";
+  provider: string;
+  op: string;
+  values?: Record<string, unknown>;
+};
 export type WorkflowNode =
   | EventNode
   | ToolNode
@@ -196,4 +206,5 @@ export type WorkflowNode =
   | SetNode
   | GetNode
   | DataNode
-  | VaultNode;
+  | VaultNode
+  | ProviderNode;

@@ -5,6 +5,7 @@ import { dataSpec, type DataPinDecl, type DataPinKey } from "./families/data/ops
 import { vaultPinLabel } from "./families/vault";
 import { vaultSpec } from "./families/vault/ops";
 import { nodeLibrary } from "./library";
+import { providerNodeFor } from "./providers/registry";
 import { pinType, type PinType } from "./pin-types";
 import type { WorkflowNode } from "./types";
 import { isForEach, type WorkflowPort } from "./flow-ports";
@@ -147,6 +148,15 @@ export function dataPins(node: WorkflowNode, context: DataPinContext = {}): Data
         }
       }
       // `data-next` sigue siendo el dato de flujo (Any/Array) para no romper cables antiguos.
+      pins.push({ key: dataOutputKey("next"), label: output.label, direction: "output", type: output.type, row: 1, port: "next" });
+      break;
+    }
+    case "provider": {
+      // P272: pines que declara el proveedor, con la salida de flujo al final.
+      let row = 2;
+      for (const pin of providerNodeFor(node.provider, node.op)?.pins?.(node) ?? []) {
+        pins.push({ key: pin.key, label: pin.label, direction: pin.direction, type: pin.type, row: row++ });
+      }
       pins.push({ key: dataOutputKey("next"), label: output.label, direction: "output", type: output.type, row: 1, port: "next" });
       break;
     }

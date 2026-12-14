@@ -34,11 +34,12 @@ test("el núcleo va antes que las integraciones y reparte los veinte tipos (P263
       print: "output",
       return: "output",
       notice: "output",
+      provider: "output",
     });
 });
 
 test("cada opción del catálogo crea una tarjeta que el motor reconoce", () => {
-  const nodes = Object.values(nodeLibrary).map((definition, index) => {
+  const nodes = Object.values(nodeLibrary).filter((definition) => !definition.hidden).map((definition, index) => {
     const tool = definition.type === "tool" ? { slug: "GITHUB_GET_PROFILE", name: "Leer: perfil" } : undefined;
     const workflow = definition.type === "call" ? "github.repositorios-sin-actividad" : undefined;
     return {

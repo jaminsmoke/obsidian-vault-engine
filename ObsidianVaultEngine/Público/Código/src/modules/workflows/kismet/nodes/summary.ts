@@ -70,6 +70,7 @@ export function nodeSummary(node: Exclude<WorkflowNode, EventNode>, { tool, vari
     case "return": return `${t("wf.returnDetail", { name: node.name })}${node.base ? t("wf.returnBaseSuffix") : ""}`;
     case "print": return t("wf.summary.printFormat", { format: t(`wf.summary.format.${node.format}`) });
     case "notice": return node.message?.trim() || t("wf.summary.noticeEmpty");
+    case "provider": return [node.provider, node.op].filter(Boolean).join(" · ");
     case "if": {
       const path = node.path ?? t(node.op === "older-than-days" ? "wf.ifDate" : "wf.editor.value");
       const reference = node.op === "exists" ? undefined : inputName(node.value);

@@ -5,6 +5,7 @@ import { callDestinations, isCallNode } from "../../kismet/nodes/families/call/p
 import { vaultOpTitle } from "../../kismet/nodes/families/vault";
 import { describeEvent } from "../../kismet/nodes/families/event/presentation";
 import { nodeFamilies, nodeLibrary } from "../../kismet/nodes/library";
+import { providerPresentation } from "../../kismet/nodes/providers/presentation";
 import type { WorkflowNode } from "../../kismet/nodes/types";
 
 export function renderNodeHeading(root: HTMLElement, node: WorkflowNode): void {
@@ -14,12 +15,13 @@ export function renderNodeHeading(root: HTMLElement, node: WorkflowNode): void {
   const icon = band.createSpan({ cls: "ve-workflow-icon", attr: { "aria-hidden": "true" } });
   const event = node.type === "event" ? node : undefined;
   const presentation = event && describeEvent(event);
-  setIcon(icon, presentation?.icon ?? definition.icon);
+  const provider = node.type === "provider" ? providerPresentation(node) : undefined;
+  setIcon(icon, presentation?.icon ?? provider?.icon ?? definition.icon);
   const trigger = presentation?.subtype;
   const heading = node.label ?? event?.name ?? trigger ?? definition.title;
   const destination = isCallNode(node) ? callDestinations[node.type].short : undefined;
   const vault = node.type === "vault" ? vaultOpTitle(node.op) : undefined;
-  const context = trigger ?? destination ?? vault ?? definition.title;
+  const context = trigger ?? destination ?? vault ?? provider?.title ?? definition.title;
   const subtitle = `${nodeFamilies[definition.family].label} · ${context}`;
   const titles = band.createDiv({ cls: "ve-workflow-node-titles" });
   titles.createEl("h3", { cls: "ve-workflow-node-title", text: heading });

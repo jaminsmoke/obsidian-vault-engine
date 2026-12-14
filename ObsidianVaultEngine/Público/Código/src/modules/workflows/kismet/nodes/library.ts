@@ -3,7 +3,7 @@ import type { FamilyDefinition, NodeDefinition, NodeFamily, NodeKind } from "./d
 import { providerFamilies } from "./providers/registry";
 import { controlFamily } from "./families/control";
 import { eventFamily, eventSubtypes } from "./families/event";
-import { outputFamily } from "./families/output";
+import { outputFamily, providerNode } from "./families/output";
 import { variableFamily } from "./families/variable";
 import { dataFamily } from "./families/data";
 import { dataGroups, type DataOp } from "./families/data/ops";
@@ -29,12 +29,17 @@ export const nodeFamilies = Object.fromEntries(familyList.map((family) => [famil
 const nodeOrder: NodeKind[] = [
   "event", "tool", "account", "dataview", "templater", "for", "set", "get", "data", "vault", "if",
   "switch", "sequence", "delay", "break", "continue", "try", "call", "print", "return", "notice",
+  "provider",
 ];
 const allNodes = familyList.flatMap((family) => family.nodes);
 
 /** Registro central: un `NodeDefinition` por `NodeKind`, declarado en `families/*`. */
 export const nodeLibrary = Object.fromEntries(
-  nodeOrder.map((type) => [type, allNodes.find((definition) => definition.type === type)]),
+  nodeOrder.map((type) => [
+    type,
+    allNodes.find((definition) => definition.type === type)
+      ?? (type === "provider" ? providerNode : undefined),
+  ]),
 ) as Record<NodeKind, NodeDefinition>;
 
 /** Acento de cada icono de cabecera (`glyph`) de tipos y subtipos de Evento. */

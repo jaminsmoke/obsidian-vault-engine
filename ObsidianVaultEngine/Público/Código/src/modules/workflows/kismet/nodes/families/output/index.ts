@@ -31,6 +31,16 @@ const notice: NodeDefinition = {
   body: () => [],
 };
 
+/** Nodo genérico de un proveedor (P272): el tipo y los campos los pone el proveedor. */
+export const providerNode: NodeDefinition = {
+  type: "provider", family: "output", icon: "plug", glyph: "notice", accent: typePalette.notice.accent,
+  prefix: "proveedor", hidden: true,
+  get title() { return t("wf.node.provider.title"); },
+  get help() { return t("wf.node.provider.help"); },
+  size: { width: 340, height: 190 },
+  body: ({ id }) => [`provider: ${id}`, "op: "],
+};
+
 export const outputFamily: FamilyDefinition = {
   id: "output",
   get label() { return t("wf.family.output"); },

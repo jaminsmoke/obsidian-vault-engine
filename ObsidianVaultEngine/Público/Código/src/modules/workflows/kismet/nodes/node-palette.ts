@@ -27,6 +27,7 @@ export type PaletteKind =
   | "vault"
   | "if"
   | "call"
+  | "provider"
   | "print"
   | "return"
   | "notice";
@@ -76,6 +77,7 @@ export const typePalette: Record<PaletteKind, TypeSwatch> = {
   print: { family: "output", accent: 0x86c26f },
   return: { family: "output", accent: 0x56bda8 },
   notice: { family: "output", accent: 0x6fbf8f },
+  provider: { family: "output", accent: 0x6fbf8f },
 };
 
 /**

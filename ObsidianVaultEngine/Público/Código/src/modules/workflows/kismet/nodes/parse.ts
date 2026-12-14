@@ -7,6 +7,7 @@ import { parseOutputNode } from "./families/output/parse";
 import { parseDataNode } from "./families/data/parse";
 import { parseVaultNode } from "./families/vault/parse";
 import { parseVariableNode } from "./families/variable/parse";
+import { parseProviderNode } from "./providers/parse";
 import { string } from "./fields";
 import type { WorkflowNode } from "./types";
 
@@ -21,16 +22,17 @@ export function parseWorkflowNode(data: unknown): WorkflowNode {
     throw new Error(t("wfe.nodeIdInvalid"));
   }
   const label = string(data.label);
-  switch (data.type) {
+  const type = data.type;
+  switch (type) {
     case "start":
     case "event":
-      return parseEventNode(data, id, label, data.type === "start");
+      return parseEventNode(data, id, label, type === "start");
     case "call":
     case "tool":
     case "account":
     case "dataview":
     case "templater":
-      return parseCallNode(data.type, data, id, label);
+      return parseCallNode(type, data, id, label);
     case "if":
     case "for":
     case "switch":
@@ -39,18 +41,20 @@ export function parseWorkflowNode(data: unknown): WorkflowNode {
     case "break":
     case "continue":
     case "try":
-      return parseControlNode(data.type, data, id, label);
+      return parseControlNode(type, data, id, label);
     case "data":
       return parseDataNode(data, id, label);
     case "vault":
       return parseVaultNode(data, id, label);
     case "set":
     case "get":
-      return parseVariableNode(data.type, data, id, label);
+      return parseVariableNode(type, data, id, label);
+    case "provider":
+      return parseProviderNode(data, id, label);
     case "print":
     case "return":
     case "notice":
-      return parseOutputNode(data.type, data, id, label);
+      return parseOutputNode(type, data, id, label);
     default:
       throw new Error(t("wfe.unknownNodeType", { id }));
   }

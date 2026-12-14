@@ -52,6 +52,11 @@ export type NodeDefinition = {
    * evaluar en cada lectura (valores que cambian durante la ejecución).
    */
   pure?: { cacheable: boolean };
+  /**
+   * No sale en la paleta (P272): solo existe para que el registro central
+   * tenga una entrada del tipo y las tarjetas de proveedor se dibujen.
+   */
+  hidden?: boolean;
 };
 
 /** Subtipo de la familia Evento (`event: <kind>`). */

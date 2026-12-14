@@ -5,6 +5,7 @@ import { controlProperties } from "./control";
 import { dataProperties } from "./data";
 import { eventProperties } from "./event";
 import { outputProperties } from "./output";
+import { providerProperties } from "./provider";
 import { variableProperties } from "./variable";
 import { vaultProperties } from "./vault";
 
@@ -26,7 +27,9 @@ export function familyProperties(parent: HTMLElement, context: PropertyContext):
     case "vault":
       if (node.type === "call") return callProperties(parent, context);
       return vaultProperties(parent, context);
-    case "output": return outputProperties(parent, context);
+    case "output":
+      if (node.type === "provider") return providerProperties(parent, node);
+      return outputProperties(parent, context);
     default: {
       const _exhaustive: never = family;
       return _exhaustive;

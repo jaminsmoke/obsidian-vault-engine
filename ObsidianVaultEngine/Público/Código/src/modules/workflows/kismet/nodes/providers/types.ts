@@ -1,4 +1,6 @@
 import type { FamilyDefinition, NodeFamily } from "../definition";
+import type { PinType } from "../pin-types";
+import type { ProviderNode } from "../types";
 
 /**
  * Registro de proveedores de integración (P269). Un proveedor agrupa sus
@@ -17,6 +19,38 @@ export type ProviderHost = {
 /** `reason` es una clave de i18n: el llamador decide cuándo traducirla. */
 export type ProviderAvailability = { available: boolean; reason?: string };
 
+/** Pin declarado por un nodo de proveedor, en orden de fila. */
+type ProviderPin = {
+  key: string;
+  label: string;
+  direction: "input" | "output";
+  type: PinType;
+};
+
+/** Lo que recibe `run`: los valores de sus pines (cable o escrito) y el dato de flujo. */
+export type ProviderRunContext = {
+  values: Record<string, unknown>;
+  item: unknown;
+};
+
+/**
+ * Nodo que aporta un proveedor (P272). Las tres piezas son opcionales: sin
+ * `run` el nodo solo se lee y se dibuja.
+ */
+export type ProviderNodeDefinition = {
+  op: string;
+  title: string;
+  /** Icono Lucide de la tarjeta y del panel. */
+  icon?: string;
+  /** Acento de la cabecera (RGB). */
+  accent?: number;
+  /** Campos que pinta el panel Details, en orden. */
+  fields?: readonly { key: string; label: string }[];
+  parse?: (data: Record<string, unknown>, id: string, label: string | undefined) => ProviderNode;
+  pins?: (node: ProviderNode) => ProviderPin[];
+  run?: (node: ProviderNode, context: ProviderRunContext) => unknown;
+};
+
 export type ProviderDefinition = {
   /** Familia de la paleta que ocupa el proveedor. */
   id: NodeFamily;
@@ -25,4 +59,6 @@ export type ProviderDefinition = {
   /** Familia que el proveedor aporta a la paleta, con sus nodos. */
   family: FamilyDefinition;
   availability: (host: ProviderHost) => ProviderAvailability;
+  /** Nodos propios del proveedor, por `op` (P272). */
+  nodes?: readonly ProviderNodeDefinition[];
 };
