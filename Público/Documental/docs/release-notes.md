@@ -4,6 +4,14 @@ Cuerpo publicado en cada release de GitHub.
 
 ## Sin publicar
 
+## 0.8.104
+
+- **Suscripciones a archivo y página (P266).** Un workflow se puede suscribir a una nota concreta desde el propio archivo, además de las suscripciones de carpeta y de zona. Los eventos automáticos mantienen su regla: no escriben ni ejecutan Templater.
+- **Evento `command` y nodo `Notice` (P267).** Un workflow se dispara con un comando propio, y el nodo `Notice` deja un texto en pantalla. El controlador decide si muestra el aviso: en disparos automáticos no muestra nada y el texto queda en el nodo.
+- **Salida tipada de las herramientas (P268).** Cada acción guarda su contrato de salida en la caché, y el nodo pinta un pin por campo (`result.campo`) con su tipo. Details muestra una fila «Salida» con botón **Última salida** para elegir el tipo, avisa si el contrato no cuadra con la salida declarada y respeta el `output:` escrito a mano. Los campos del sobre de Composio (`data`, `success`, `successful`) no se repiten como pines.
+- **Proveedores de integración (P269).** Cada proveedor declara su familia, sus nodos y su disponibilidad. La paleta arma las categorías con el núcleo y las familias del registro; si falta la conexión o el plugin, el selector explica el motivo y no crea el nodo, y el nodo ya guardado conserva su YAML con un aviso.
+- **Variables compartidas por zona (P271).** Los nodos **Set** y **Get** aceptan la marca **Compartida**: el valor vive en `variables.json` de la zona (`Público/Lógica/` o `Privado/Lógica/`) y no en el workflow. Leer funciona siempre; escribir pide el ajuste de escritura. El nombre admite punto para agrupar.
+
 ## 0.8.103
 
 - **Familia Vault de solo lectura: navegación en cascada (P261).** Nueva familia `Vault` con nodos puros para recorrer `Project → Zone → Subvault → Folder → File`: `Get Project`, `Get Zones`, `Get Zone`, `Get Subvaults`, `Get Subvault`, `Get Root Folder`, `Get Files` (con filtro), `Get Folders`, `Get Parent Folder`, `Get Subvault`/`Get Zone` de un archivo y `Find File` / `Find Folder` por ruta. Respetan la regla de zona y solo resuelven rutas dentro del proyecto.
