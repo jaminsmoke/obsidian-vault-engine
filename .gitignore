@@ -30,3 +30,5 @@ Privado/**
 # Configuración local de agentes
 .agents/
 skills-lock.json
+# Zona privada del Project Vault
+/Privado/
