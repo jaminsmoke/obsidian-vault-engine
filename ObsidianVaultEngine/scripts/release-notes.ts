@@ -16,7 +16,9 @@ if (!version) {
   process.exit(1);
 }
 
-const notesPath = "Público/Documental/docs/release-notes.md";
+// Las notas viven dentro de la carpeta del proyecto (P275). Se busca desde la
+// raíz del repo, que es desde donde corren CI y los scripts.
+const notesPath = "ObsidianVaultEngine/Público/Documental/docs/release-notes.md";
 const markdown = readFileSync(notesPath, "utf8");
 const notes = extractReleaseNotes(markdown, version);
 if (!notes) {
