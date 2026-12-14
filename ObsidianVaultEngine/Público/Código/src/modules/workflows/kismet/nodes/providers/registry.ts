@@ -3,6 +3,7 @@ import type { WorkflowNode } from "../types";
 import { composioProvider } from "./composio";
 import { dataviewProvider } from "./dataview";
 import { httpProvider } from "./http";
+import { mcpProvider } from "./mcp";
 import { templaterProvider } from "./templater";
 import type {
   ProviderAvailability, ProviderDefinition, ProviderHost, ProviderNodeDefinition,
@@ -10,7 +11,7 @@ import type {
 
 /** Proveedores en el orden de la paleta. Un proveedor nuevo se añade aquí. */
 export const providerList: readonly ProviderDefinition[] = [
-  composioProvider, dataviewProvider, templaterProvider, httpProvider,
+  composioProvider, dataviewProvider, templaterProvider, httpProvider, mcpProvider,
 ];
 
 /** Familias que aportan los proveedores, en el orden de la paleta. */

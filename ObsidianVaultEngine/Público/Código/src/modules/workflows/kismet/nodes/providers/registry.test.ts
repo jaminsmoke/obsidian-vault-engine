@@ -15,9 +15,9 @@ const demo: ProviderDefinition = {
 
 describe("registro de proveedores (P269)", () => {
   test("los proveedores actuales aportan sus nodos", () => {
-    expect(providerList.map((provider) => provider.id)).toEqual(["composio", "dataview", "templater", "http"]);
+    expect(providerList.map((provider) => provider.id)).toEqual(["composio", "dataview", "templater", "http", "mcp"]);
     expect(providerList.map((provider) => provider.family.nodes.map((node) => node.type)))
-      .toEqual([["tool", "account"], ["dataview"], ["templater"], ["provider"]]);
+      .toEqual([["tool", "account"], ["dataview"], ["templater"], ["provider"], ["provider"]]);
     expect(providerForNode("tool")?.id).toBe("composio");
     expect(providerForNode("account")?.id).toBe("composio");
     expect(providerForNode("dataview")?.id).toBe("dataview");

@@ -58,6 +58,24 @@ export function buildCatalogSettingsPage(
             control: { type: "toggle", key: "allowHttpWrite" },
           },
           {
+            id: "mcp",
+            name: t("settings.mcpName"),
+            desc: t("settings.mcpDesc"),
+            control: { type: "toggle", key: "allowMcp" },
+          },
+          {
+            id: "mcp-servers",
+            name: t("settings.mcpServersName"),
+            desc: t("settings.mcpServersDesc"),
+            control: { type: "text", key: "mcpServers", placeholder: "demo=https://host/rpc" },
+          },
+          {
+            id: "mcp-tokens",
+            name: t("settings.mcpTokensName"),
+            desc: t("settings.mcpTokensDesc"),
+            control: { type: "text", key: "mcpTokens", placeholder: "demo=token" },
+          },
+          {
             id: "confirm-false",
             name: t("settings.confirmFalseName"),
             desc: richDesc(t("settings.confirmFalseDesc")),

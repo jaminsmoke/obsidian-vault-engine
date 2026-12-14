@@ -16,6 +16,7 @@ import type { WorkflowTarget } from "../../registry/entries";
 import { allowsPageOpen, assertExplicitTemplateRun } from "../triggers/trigger-policy";
 import { sharedAccess, sharedZoneOf, type SharedAccess } from "../shared-variables";
 import { HTTP_MAX_TEXT } from "../../kismet/nodes/providers/http";
+import { readMcpServers } from "../../kismet/nodes/providers/mcp";
 import { enterCall, type CallFrame } from "./calls";
 import { assertLogicalCallAllowed } from "./logical-access";
 import {
@@ -168,6 +169,9 @@ export function runGraph(
       }
       : undefined,
     httpWrites: plugin.settings.allowHttpWrite === true,
+    mcpServers: () => (plugin.settings.allowMcp === true
+      ? readMcpServers(plugin.settings.mcpServers, plugin.settings.mcpTokens)
+      : []),
     vault: vaultForRun(plugin, execution),
     shared: sharedForRun(plugin, execution),
     toolSchema: (slug) => plugin.tools.find((tool) => tool.slug === slug)?.input_parameters,

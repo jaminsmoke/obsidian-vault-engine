@@ -51,6 +51,7 @@ const familyIcons: Record<NodeFamily, string> = {
   control: "git-branch",
   output: "list-tree",
   http: "globe",
+  mcp: "server",
   composio: "plug",
   dataview: "database",
   templater: "file-plus",

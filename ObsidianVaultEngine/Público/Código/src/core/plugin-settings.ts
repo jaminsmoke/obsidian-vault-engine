@@ -31,6 +31,12 @@ export interface VaultEngineSettings {
   allowHttp?: boolean;
   /** Permiso de las peticiones HTTP que modifican (P277). */
   allowHttpWrite?: boolean;
+  /** Permiso del nodo MCP (P278). */
+  allowMcp?: boolean;
+  /** Servidores MCP: `nombre=url`, separados por comas (P278). */
+  mcpServers?: string;
+  /** Tokens de los servidores MCP: `nombre=token` (P278). */
+  mcpTokens?: string;
   /**
    * Alias de cuenta de Composio → id de cuenta conectada (P264).
    * Nunca el secreto: el `.workflow` solo guarda el alias.
@@ -111,6 +117,9 @@ export const DEFAULT_SETTINGS: VaultEngineSettings = {
   allowWriteActions: false,
   allowHttp: false,
   allowHttpWrite: false,
+  allowMcp: false,
+  mcpServers: "",
+  mcpTokens: "",
   blockCacheTtl: 60,
   modoSeguro: false,
   carpetasConfiables: [],

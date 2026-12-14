@@ -8,7 +8,8 @@
  * de familia en CSS.
  */
 export type PaletteFamily = "event" | "variable" | "vault" | "data" | "control" | "output" | "composio" | "dataview" | "templater"
-  | "http";
+  | "http"
+  | "mcp";
 export type PaletteKind =
   | "event"
   | "tool"
@@ -55,6 +56,7 @@ export const familyPalette: Record<PaletteFamily, FamilySwatch> = {
   dataview: { canvas: "5", accent: 0x8497e8 },
   templater: { canvas: "6", accent: 0xbe8ee1 },
   http: { canvas: "5", accent: 0x5aa9c9 },
+  mcp: { canvas: "6", accent: 0x9a8cd0 },
 };
 
 export const typePalette: Record<PaletteKind, TypeSwatch> = {

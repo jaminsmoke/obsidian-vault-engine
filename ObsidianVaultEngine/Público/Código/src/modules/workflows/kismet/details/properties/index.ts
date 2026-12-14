@@ -31,6 +31,7 @@ export function familyProperties(parent: HTMLElement, context: PropertyContext):
       if (node.type === "provider") return providerProperties(parent, node);
       return outputProperties(parent, context);
     case "http":
+    case "mcp":
       return;
     default: {
       const _exhaustive: never = family;

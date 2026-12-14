@@ -42,6 +42,14 @@ export type ProviderResponse = {
   text: string;
 };
 
+/** Servidor MCP configurado en Ajustes (P278). */
+export type ProviderServer = {
+  name: string;
+  url: string;
+  /** Token de la cabecera de autorización; nunca va en el workflow. */
+  token?: string;
+};
+
 /** Lo que recibe `run`: los valores de sus pines (cable o escrito) y el dato de flujo. */
 export type ProviderRunContext = {
   values: Record<string, unknown>;
@@ -50,6 +58,8 @@ export type ProviderRunContext = {
   request?: (request: ProviderRequest) => Promise<ProviderResponse>;
   /** Permiso para peticiones que modifican. */
   allowWrites?: boolean;
+  /** Servidores MCP de Ajustes; vacío si el permiso está apagado. */
+  mcpServers?: () => ProviderServer[];
 };
 
 /**

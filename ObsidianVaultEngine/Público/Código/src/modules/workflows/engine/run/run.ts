@@ -26,7 +26,9 @@ import {
   type ConnectedAccountRef,
 } from "../../kismet/nodes/families/call/composio-pins";
 import { vaultPinLabel } from "../../kismet/nodes/families/vault";
-import type { ProviderRequest, ProviderResponse } from "../../kismet/nodes/providers/types";
+import type {
+  ProviderRequest, ProviderResponse, ProviderServer,
+} from "../../kismet/nodes/providers/types";
 import { providerNodeFor } from "../../kismet/nodes/providers/registry";
 import { vaultSpec } from "../../kismet/nodes/families/vault/ops";
 import { performVaultWrite } from "./vault/write";
@@ -77,6 +79,8 @@ export type WorkflowRuntime = {
   http?: (request: ProviderRequest) => Promise<ProviderResponse>;
   /** Permiso de las peticiones HTTP que modifican (P277). */
   httpWrites?: boolean;
+  /** Servidores MCP de Ajustes (P278). */
+  mcpServers?: () => ProviderServer[];
   templater?: (node: TemplaterNode, item: unknown, inputs: WorkflowInputs) => Promise<unknown>;
   budget?: RequestBudget;
   now?: () => number;
@@ -450,6 +454,7 @@ export async function runWorkflow(
           }
           outputs.next = value(await spec.run(node, {
             values, item: input.data, request: runtime.http, allowWrites: runtime.httpWrites === true,
+            mcpServers: runtime.mcpServers,
           }));
           break;
         }
