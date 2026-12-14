@@ -888,6 +888,8 @@ export const en = {
   "wfe.toolInvalid": "Missing a valid tool in {id}.",
   "wfe.argsObject": "args must be an object in {id}.",
   "wfe.paginateObject": "paginate must be an object in {id}.",
+  "wfe.sharedInvalid": "variables.json is not valid: check the zone JSON.",
+  "wfe.sharedName": "The name {name} is not valid: use letters, numbers, underscore or dot.",
   "wfe.outputTypeMismatch": "The output of {id} is not {type}; it is kept as is.",
   "wfe.outputTypeInvalid": "Invalid output in {id}: use String, Number, Boolean, Object or Array<Type>.",
   "wfe.paginatePath": "Missing paginate.path in {id}.",

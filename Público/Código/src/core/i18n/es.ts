@@ -893,6 +893,8 @@ export const es: Record<MessageKey, string> = {
   "wfe.toolInvalid": "Falta una herramienta válida en {id}.",
   "wfe.argsObject": "args debe ser un objeto en {id}.",
   "wfe.paginateObject": "paginate debe ser un objeto en {id}.",
+  "wfe.sharedInvalid": "variables.json no es válido: revisa el JSON de la zona.",
+  "wfe.sharedName": "El nombre {name} no es válido: usa letras, números, guion bajo o punto.",
   "wfe.outputTypeMismatch": "La salida de {id} no es {type}; se guarda tal cual.",
   "wfe.outputTypeInvalid": "Salida no válida en {id}: usa String, Number, Boolean, Object o Array<Tipo>.",
   "wfe.paginatePath": "Falta paginate.path en {id}.",
