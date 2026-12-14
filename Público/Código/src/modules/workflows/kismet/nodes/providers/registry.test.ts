@@ -1,0 +1,40 @@
+import { describe, expect, test } from "bun:test";
+import { withLocale } from "../../../../../core/i18n";
+import { providerAvailability, providerFor, providerForNode, providerList } from "./registry";
+import type { ProviderDefinition, ProviderHost } from "./types";
+
+const ready: ProviderHost = { composioReady: true, dataview: true, templater: true };
+const bare: ProviderHost = { composioReady: false, dataview: false, templater: false };
+
+const demo: ProviderDefinition = {
+  id: "composio",
+  title: "Demo",
+  nodes: ["vault"],
+  availability: () => ({ available: true }),
+};
+
+describe("registro de proveedores (P269)", () => {
+  test("los tres proveedores actuales aportan sus nodos", () => {
+    expect(providerList.map((provider) => provider.id)).toEqual(["composio", "dataview", "templater"]);
+    expect(providerForNode("tool")?.id).toBe("composio");
+    expect(providerForNode("account")?.id).toBe("composio");
+    expect(providerForNode("dataview")?.id).toBe("dataview");
+    expect(providerForNode("templater")?.id).toBe("templater");
+    expect(providerForNode("print")).toBeUndefined();
+  });
+
+  test("sin conexión ni plugins todo está desactivado, con motivo", () => withLocale("es", () => {
+    const status = providerAvailability(bare);
+    expect(status.composio).toEqual({ available: false, reason: "wf.provider.needsCatalog" });
+    expect(status.dataview.reason).toBe("wf.provider.needsDataview");
+    expect(status.templater.reason).toBe("wf.provider.needsTemplater");
+    expect(providerAvailability(ready).composio).toEqual({ available: true });
+  }));
+
+  test("un proveedor nuevo entra con la lista, sin tocar el núcleo", () => {
+    const providers = [...providerList, demo];
+    expect(providerFor("composio", providers)?.title).toBe("Composio");
+    expect(providerForNode("vault", providers)?.title).toBe("Demo");
+    expect(providerAvailability(ready, providers).composio).toEqual({ available: true });
+  });
+});

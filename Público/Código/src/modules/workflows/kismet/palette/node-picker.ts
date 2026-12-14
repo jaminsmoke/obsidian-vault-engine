@@ -11,6 +11,7 @@ import type { EventKind } from "../nodes/types";
 import {
   buildFamilyTypeChoices,
   buildFirstStepChoices,
+  setProviderHost,
   type FirstStepChoice,
 } from "./node-picker-choices";
 import { WorkflowPicker } from "../../shared/picker";
@@ -35,6 +36,8 @@ function toPickerChoice(choice: FirstStepChoice) {
 }
 
 export function pickWorkflowNode(plugin: WorkflowHost, pick: (choice: NodeChoice) => void): void {
+  // P269: el selector avisa de los proveedores sin conexión o sin plugin.
+  setProviderHost(plugin);
   openFirstStep(plugin, pick);
 }
 

@@ -1,5 +1,21 @@
+import { t } from "../../../../core/i18n";
 import { eventKindList, eventKinds } from "../nodes/families/event/presentation";
 import { nodeFamilies, nodeLibrary, type NodeDefinition, type NodeFamily } from "../nodes/library";
+import { providerFor } from "../nodes/providers/registry";
+import { providerHost } from "../nodes/providers/host";
+import type { ProviderHost } from "../nodes/providers/types";
+
+/** Host que se usa al construir el selector; el editor lo fija al abrir la paleta. */
+let host: ProviderHost = { composioReady: true, dataview: true, templater: true };
+
+/** Fija el host real (plugins activos, catálogo) para avisar de proveedores sin conexión. */
+export function setProviderHost(plugin: Parameters<typeof providerHost>[0]): void {
+  host = providerHost(plugin);
+}
+
+function activeProviderHost(): ProviderHost {
+  return host;
+}
 import { dataGroupIcons, dataGroupLabel, dataOpHelp, dataOpTitle } from "../nodes/families/data";
 import { dataOpList, dataSpec, type DataOp } from "../nodes/families/data/ops";
 import { vaultGroupIcons, vaultGroupLabel, vaultOpHelp, vaultOpTitle } from "../nodes/families/vault";
@@ -23,6 +39,8 @@ export type FirstStepChoice = {
   icon: string;
   /** Texto completo para fuzzy (nombre, familia, destino, resumen). */
   searchText: string;
+  /** Proveedor no disponible: motivo ya traducido (P269). */
+  unavailable?: string;
 };
 
 const familyIcons: Record<NodeFamily, string> = {
@@ -41,19 +59,29 @@ function familyOrder(): NodeFamily[] {
   return Object.keys(nodeFamilies) as NodeFamily[];
 }
 
+/** Motivo traducido si la familia es de un proveedor no disponible (P269). */
+function providerUnavailable(family: NodeFamily): string | undefined {
+  const provider = providerFor(family);
+  if (!provider) return undefined;
+  const status = provider.availability(activeProviderHost());
+  return status.available || !status.reason ? undefined : t(status.reason as Parameters<typeof t>[0]);
+}
+
 /** Entradas del primer paso: familias + todos los tipos (búsqueda global). */
 export function buildFirstStepChoices(): FirstStepChoice[] {
   const families: FirstStepChoice[] = familyOrder().map((family) => {
     const defs = Object.values(nodeLibrary).filter((d) => d.family === family);
     const titles = defs.map((d) => d.title).join(" · ");
     const label = nodeFamilies[family].label;
+    const unavailable = providerUnavailable(family);
     return {
       kind: "family",
       family,
       title: label,
-      detail: titles,
+      detail: unavailable ?? titles,
       icon: familyIcons[family],
       searchText: `${label} ${titles} ${family}`,
+      ...(unavailable ? { unavailable } : {}),
     };
   });
 
