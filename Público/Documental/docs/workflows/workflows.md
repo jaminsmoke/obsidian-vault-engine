@@ -314,7 +314,9 @@ output: Array<Object>
 
 Si el contrato describe un objeto, cada campo sale como un pin de salida
 propio (`result.titulo`, `result.owner`…), con su tipo, para llevarlo
-directo a otro nodo sin pasar por `data`.
+directo a otro nodo sin pasar por `data`. Los campos del sobre de Composio
+(`data`, `success`, `successful`) no se repiten: el nodo ya tiene **Dato** y
+**Éxito**.
 
 Si la respuesta real no encaja con el tipo, el nodo termina bien, guarda el
 valor tal cual y Details muestra un **Aviso** en «Última ejecución».

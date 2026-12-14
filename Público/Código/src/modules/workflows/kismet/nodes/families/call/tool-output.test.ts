@@ -40,6 +40,14 @@ describe("salida declarada de una acción (P268)", () => {
       .toEqual(["result.title:String", "result.owner:Number", "result.labels:Array<String>"]);
   });
 
+  test("el sobre de Composio no repite los pines del nodo", () => {
+    const contract = {
+      type: "object",
+      properties: { data: { type: "object" }, successful: { type: "boolean" }, error: { type: "string" } },
+    };
+    expect(toolOutputFields(contract, false).map((field) => field.key)).toEqual(["error"]);
+  });
+
   test("sin campos: lista, objeto suelto o tipo escrito", () => {
     const fields = { type: "object", properties: { title: { type: "string" } } };
     const declared = parseWorkflowNode({ type: "tool", id: "leer", tool: "GMAIL_GET", output: "String" });

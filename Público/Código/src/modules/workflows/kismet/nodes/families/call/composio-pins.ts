@@ -101,6 +101,9 @@ export function outputMismatch(type: PinType, data: unknown): boolean {
   return (data as unknown[]).some((item) => item !== undefined && item !== null && !matches(type.element as PinTypeName, item));
 }
 
+/** Campos del contrato que son el sobre de Composio y no se pintan aparte. */
+const WRAPPER_FIELDS = new Set(["data", "success", "successful", "result"]);
+
 /**
  * Campos del contrato que salen como pines de salida (P268). Solo con un
  * contrato de objeto y sin paginar; los obligatorios primero y ocho como mucho.
@@ -110,7 +113,10 @@ export function toolOutputFields(
 ): Array<{ key: string; type: PinType }> {
   if (!contract || paginate || contract.type !== "object") return [];
   const required = new Set(contract.required ?? []);
+  // `data`, `success` y `successful` repiten los pines propios del nodo
+  // (`Dato` y `Éxito`); con ellos el cuerpo enseña el mismo pin dos veces.
   const fields = Object.entries(contract.properties ?? {})
+    .filter(([key]) => !WRAPPER_FIELDS.has(key))
     .map(([key, property]) => ({ key, type: schemaPinType(property) }));
   return fields
     .sort((a, b) => Number(required.has(b.key)) - Number(required.has(a.key)))
