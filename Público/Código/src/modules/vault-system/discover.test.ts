@@ -3,6 +3,7 @@ import { discoverProjectVault } from "./discover";
 import { PROJECT_VAULT_PROTOCOL_NAME, subvaultProtocolPath } from "./model/paths";
 import {
   defaultProjectVaultProtocol,
+  parseProjectVaultProtocol,
   serializeProjectVaultProtocol,
 } from "./protocol/format";
 import { planEmptyProjectVault } from "./scaffold/scaffold-plan";
@@ -95,5 +96,49 @@ describe("discoverProjectVault", () => {
     expect(snapshot!.git).toBe("local");
     expect(snapshot!.publication).toBe("local");
     expect(snapshot!.visible).toHaveLength(6);
+  });
+});
+
+describe("carpeta real del proyecto (P273)", () => {
+  test("con `root`, zonas y subbóvedas viven bajo esa carpeta", () => {
+    const plan = planEmptyProjectVault({ id: "demo", title: "Demo" });
+    const root = "Proyecto";
+    const files = new Map<string, string>();
+    for (const file of plan.files) {
+      if (file.path === PROJECT_VAULT_PROTOCOL_NAME) continue;
+      files.set(`${root}/${file.path}`, file.content);
+    }
+    const protocol = defaultProjectVaultProtocol("demo", "Demo");
+    files.set(PROJECT_VAULT_PROTOCOL_NAME, serializeProjectVaultProtocol({ ...protocol, root }));
+    const folders = new Set([root, ...[...plan.folders].map((folder) => `${root}/${folder}`)]);
+
+    const snapshot = discoverProjectVault({
+      exists: (path) => folders.has(path) || files.has(path),
+      readText: (path) => files.get(path),
+    });
+
+    expect(snapshot).not.toBeNull();
+    expect(snapshot!.root).toBe(root);
+    expect(snapshot!.protocol.zones).toEqual({ private: "Proyecto/Privado", public: "Proyecto/Público" });
+    expect(snapshot!.subvaults).toHaveLength(6);
+    expect(snapshot!.subvaults[0]?.path.startsWith("Proyecto/")).toBe(true);
+    expect(snapshot!.issues).toEqual([]);
+  });
+
+  test("el protocolo guarda las zonas sin el prefijo", () => {
+    const protocol = defaultProjectVaultProtocol("demo", "Demo");
+    const text = serializeProjectVaultProtocol({
+      ...protocol, root: "Proyecto", zones: { private: "Proyecto/Privado", public: "Proyecto/Público" },
+    });
+    expect((JSON.parse(text) as { zones: Record<string, string> }).zones).toEqual({
+      private: "Privado", public: "Público",
+    });
+    expect(parseProjectVaultProtocol(text).root).toBe("Proyecto");
+  });
+
+  test("un root inválido se rechaza", () => {
+    expect(() => parseProjectVaultProtocol(JSON.stringify({ ...defaultProjectVaultProtocol("d", "D"), root: "../fuera" })))
+      .toThrow(/no es válida|not valid/);
+    expect(() => parseProjectVaultProtocol(JSON.stringify({ ...defaultProjectVaultProtocol("d", "D"), root: "/abs" }))).not.toThrow();
   });
 });

@@ -64,6 +64,9 @@ export function parseProjectVaultProtocol(raw: string): ProjectVaultProtocol {
     },
   };
 
+  const root = parseProjectRoot(data.root);
+  if (root) protocol.root = root;
+
   const rules = parseOptionalVaultRules(data.rules);
   if (rules) protocol.rules = rules;
 
@@ -82,8 +85,39 @@ export function parseProjectVaultProtocol(raw: string): ProjectVaultProtocol {
   return protocol;
 }
 
+/**
+ * Comprueba una carpeta de proyecto: relativa, sin `..`, sin barras invertidas
+ * y sin barra inicial ni final (P273).
+ */
+export function parseProjectRoot(value: unknown): string | undefined {
+  const text = optionalText(value);
+  if (!text) return undefined;
+  const clean = text.replace(/\\/g, "/").replace(/^\/+|\/+$/g, "");
+  const valid = clean.length > 0 && clean.length <= 120 && !clean.split("/").some(
+    (segment) => !segment || segment === "." || segment === ".." || /[:*?"<>|]/.test(segment),
+  );
+  if (!valid) throw new Error(t("vs.badRoot", { file: PROJECT_VAULT_PROTOCOL_NAME, value: text }));
+  return clean;
+}
+
+/** Quita el prefijo `root` de una ruta de zona antes de serializar (P273). */
+function stripRoot(root: string, path: string): string {
+  const base = `${root}/`;
+  return path === root ? "" : path.startsWith(base) ? path.slice(base.length) : path;
+}
+
 export function serializeProjectVaultProtocol(protocol: ProjectVaultProtocol): string {
-  return `${JSON.stringify(protocol, null, 2)}\n`;
+  const root = protocol.root;
+  const out = root
+    ? {
+      ...protocol,
+      zones: {
+        private: stripRoot(root, protocol.zones.private),
+        public: stripRoot(root, protocol.zones.public),
+      },
+    }
+    : protocol;
+  return `${JSON.stringify(out, null, 2)}\n`;
 }
 
 export function defaultProjectVaultProtocol(id: string, title: string): ProjectVaultProtocol {

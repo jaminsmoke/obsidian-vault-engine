@@ -57,6 +57,11 @@ export type ProjectVaultProtocol = {
   kind: "project-vault";
   id: string;
   title: string;
+  /**
+   * Carpeta real del proyecto dentro del vault (P273). Sin `root`, el proyecto
+   * ocupa la raíz del vault. El protocolo se queda siempre en la raíz.
+   */
+  root?: string;
   zones: {
     private: string;
     public: string;

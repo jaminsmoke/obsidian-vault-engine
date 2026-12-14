@@ -210,6 +210,7 @@ export const vaultSystemEn = {
   "vs.init.title": "Initialize Project Vault",
   "vs.init.body": "Create or complete the Privado and Público zones and protocols without overwriting or moving existing files. Your current content stays where it is. Review private data protection before publishing.",
   "vs.init.id": "Project id",
+  "vs.badRoot": "{file}: the project folder {value} is not valid.",
   "vs.init.idDesc": "Stable id in project-vault.json (slug).",
   "vs.init.idRequired": "Project id is required.",
   "vs.init.projectTitle": "Title",

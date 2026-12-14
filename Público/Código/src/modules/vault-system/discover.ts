@@ -38,26 +38,38 @@ function joinRoot(root: string, relative: string): string {
  * No crea archivos; solo lee.
  */
 export function discoverProjectVault(options: DiscoverOptions): ProjectVaultSnapshot | null {
-  const root = posix(options.root ?? "");
-  const protocolPath = joinRoot(root, PROJECT_VAULT_PROTOCOL_NAME);
+  const start = posix(options.root ?? "");
+  const protocolPath = joinRoot(start, PROJECT_VAULT_PROTOCOL_NAME);
   const raw = options.readText(protocolPath);
   if (raw === undefined) return null;
 
   let protocol = parseProjectVaultProtocol(raw);
+  // La carpeta real del proyecto manda si quien llama no indicó otra (P273).
+  const root = start || posix(protocol.root ?? "");
+  if (root) {
+    protocol = {
+      ...protocol,
+      zones: {
+        private: joinRoot(root, protocol.zones.private),
+        public: joinRoot(root, protocol.zones.public),
+      },
+    };
+  }
 
   // Los nombres de zona son fijos por protocolo (P172).
   const zoneIssues: ContainmentIssue[] = [];
-  if (
-    protocol.zones.private !== ZONE_FOLDER.private ||
-    protocol.zones.public !== ZONE_FOLDER.public
-  ) {
+  const expected = {
+    private: joinRoot(root, ZONE_FOLDER.private),
+    public: joinRoot(root, ZONE_FOLDER.public),
+  };
+  if (protocol.zones.private !== expected.private || protocol.zones.public !== expected.public) {
     zoneIssues.push({
       code: "zones_fixed",
       path: protocolPath,
     });
     protocol = {
       ...protocol,
-      zones: { private: ZONE_FOLDER.private, public: ZONE_FOLDER.public },
+      zones: { ...expected },
     };
   }
   const existsAtRoot: PathExists = (relative) => options.exists(joinRoot(root, relative));

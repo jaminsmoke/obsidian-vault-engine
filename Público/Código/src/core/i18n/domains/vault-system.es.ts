@@ -210,6 +210,7 @@ export const vaultSystemEs = {
   "vs.init.title": "Inicializar Project Vault",
   "vs.init.body": "Crea o completa las zonas Privado y Público y sus protocolos sin sobrescribir ni mover archivos existentes. El contenido que ya tienes permanece en su lugar. Revisa la protección de Privado antes de publicar.",
   "vs.init.id": "Id del proyecto",
+  "vs.badRoot": "{file}: la carpeta del proyecto {value} no es válida.",
   "vs.init.idDesc": "Id estable en project-vault.json (slug).",
   "vs.init.idRequired": "El id del proyecto es obligatorio.",
   "vs.init.projectTitle": "Título",

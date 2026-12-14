@@ -25,6 +25,16 @@ import {
   teardownSyntheticRoot,
 } from "./explorer-synthetic-root";
 
+/** Carpeta real de la raíz del proyecto en el árbol (P273). */
+function realProjectFolder(rootChildren: HTMLElement, path: string): HTMLElement | undefined {
+  for (const title of Array.from(rootChildren.querySelectorAll(".nav-folder-title[data-path]"))) {
+    if (!isHtmlElement(title) || title.getAttribute("data-path") !== path) continue;
+    const folder = title.parentElement;
+    if (folder && isHtmlElement(folder)) return folder;
+  }
+  return undefined;
+}
+
 export function paintExplorer(composio: VaultEnginePlugin): void {
   const snapshot = composio.projectVault;
   const docs = new Set<Document>([composio.app.workspace.containerEl.ownerDocument]);
@@ -57,23 +67,43 @@ export function paintExplorer(composio: VaultEnginePlugin): void {
         orphan.remove();
       }
 
-      const synthetic = ensureSyntheticRoot(rootChildren, snapshot);
-      if (rootChildren.firstElementChild !== synthetic) {
-        rootChildren.insertBefore(synthetic, rootChildren.firstChild);
-      }
-      markProjectMembers(rootChildren, synthetic);
-      reapplyProjectCollapsed(synthetic);
+      const real = snapshot.root ? realProjectFolder(rootChildren, snapshot.root) : undefined;
+      if (real) {
+        // Proyecto con carpeta real (P273): la cabecera la pinta Obsidian y el
+        // colapso es el nativo. No hay cabecera sintética.
+        teardownSyntheticRoot(rootChildren);
+        const bucket = real.querySelector(":scope > .nav-folder-children");
+        if (bucket && isHtmlElement(bucket)) markProjectMembers(bucket, real);
+        const realTitle = real.querySelector(":scope > .nav-folder-title");
+        if (realTitle && isHtmlElement(realTitle)) {
+          paintFolderTitle(
+            realTitle,
+            composio,
+            "project",
+            vaultTreeRoleDisplay("project"),
+            vaultTrackLabelForNode(snapshot.git, "project"),
+            { kind: "project" },
+          );
+        }
+      } else {
+        const synthetic = ensureSyntheticRoot(rootChildren, snapshot);
+        if (rootChildren.firstElementChild !== synthetic) {
+          rootChildren.insertBefore(synthetic, rootChildren.firstChild);
+        }
+        markProjectMembers(rootChildren, synthetic);
+        reapplyProjectCollapsed(synthetic);
 
-      const syntheticTitle = synthetic.querySelector(":scope > .nav-folder-title");
-      if (syntheticTitle && isHtmlElement(syntheticTitle)) {
-        paintFolderTitle(
-          syntheticTitle,
-          composio,
-          "project",
-          vaultTreeRoleDisplay("project"),
-          vaultTrackLabelForNode(snapshot.git, "project"),
-          { kind: "project" },
-        );
+        const syntheticTitle = synthetic.querySelector(":scope > .nav-folder-title");
+        if (syntheticTitle && isHtmlElement(syntheticTitle)) {
+          paintFolderTitle(
+            syntheticTitle,
+            composio,
+            "project",
+            vaultTreeRoleDisplay("project"),
+            vaultTrackLabelForNode(snapshot.git, "project"),
+            { kind: "project" },
+          );
+        }
       }
 
       for (const title of Array.from(
