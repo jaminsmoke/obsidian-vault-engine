@@ -478,6 +478,7 @@ export const es: Record<MessageKey, string> = {
   "wf.details.yamlObject": "La configuración YAML del nodo debe ser un objeto.",
   "wf.details.paginateHelp": "Ruta de la lista en la respuesta; vacía para no paginar.",
   "wf.details.runWarning": "Aviso",
+  "wf.provider.nodeUnavailable": "Nodo de un proveedor no disponible. {reason}",
   "wf.provider.needsCatalog": "Conecta Composio para usar sus acciones.",
   "wf.provider.needsDataview": "Activa el plugin Dataview.",
   "wf.provider.needsTemplater": "Activa el plugin Templater.",

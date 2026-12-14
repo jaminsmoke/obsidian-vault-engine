@@ -4,6 +4,8 @@ import type { WorkflowHost } from "../../host";
 import type { Card, Draft } from "../editor/scene/document";
 import type { WorkflowDetailsSession } from "../editor/surface";
 import { nodeLibrary } from "../nodes/library";
+import { providerHost } from "../nodes/providers/host";
+import { providerReasonForNode } from "../nodes/providers/registry";
 import { callDestinations, isCallNode } from "../nodes/families/call/presentation";
 import { eventKinds } from "../nodes/families/event/presentation";
 import type { EventNode, WorkflowNode } from "../nodes/types";
@@ -168,6 +170,13 @@ export function renderNodeView(parent: HTMLElement, options: NodeViewOptions): N
     },
   });
   if (!options.live) detailNote(general.body, t("wf.details.needsEditor"));
+  // P269: un nodo de un proveedor sin conexión se conserva y avisa aquí.
+  const providerReason = providerReasonForNode(node.type, providerHost(options.plugin));
+  if (providerReason) {
+    detailNote(general.body, t("wf.provider.nodeUnavailable", {
+      reason: t(providerReason as Parameters<typeof t>[0]),
+    }), true);
+  }
 
   // 2–3. Configuración de la familia y Datos.
   familyProperties(body, context);

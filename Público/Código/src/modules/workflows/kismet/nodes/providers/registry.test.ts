@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { withLocale } from "../../../../../core/i18n";
-import { providerAvailability, providerFor, providerForNode, providerList } from "./registry";
+import { providerAvailability, providerFor, providerForNode, providerList, providerReasonForNode } from "./registry";
 import type { ProviderDefinition, ProviderHost } from "./types";
 
 const ready: ProviderHost = { composioReady: true, dataview: true, templater: true };
@@ -32,6 +32,13 @@ describe("registro de proveedores (P269)", () => {
     expect(status.templater.reason).toBe("wf.provider.needsTemplater");
     expect(providerAvailability(ready).composio).toEqual({ available: true });
   }));
+
+  test("un nodo guardado de un proveedor sin conexión avisa con su motivo", () => {
+    expect(providerReasonForNode("tool", bare)).toBe("wf.provider.needsCatalog");
+    expect(providerReasonForNode("dataview", bare)).toBe("wf.provider.needsDataview");
+    expect(providerReasonForNode("tool", ready)).toBeUndefined();
+    expect(providerReasonForNode("print", bare)).toBeUndefined();
+  });
 
   test("un proveedor nuevo entra con la lista, sin tocar el núcleo", () => {
     const providers = [...providerList, demo];

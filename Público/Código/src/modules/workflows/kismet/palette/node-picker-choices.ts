@@ -158,9 +158,11 @@ function typeChoices(definition: NodeDefinition): FirstStepChoice[] {
 
 /** Tipos de una familia (segundo paso); en Evento, sus subtipos. */
 export function buildFamilyTypeChoices(family: NodeFamily): FirstStepChoice[] {
+  const unavailable = providerUnavailable(family);
   return Object.values(nodeLibrary)
     .filter((definition) => definition.family === family)
-    .flatMap((definition) => typeChoices(definition));
+    .flatMap((definition) => typeChoices(definition))
+    .map((choice) => (unavailable ? { ...choice, unavailable } : choice));
 }
 
 /** Filtra por subcadena (case-insensitive) sobre searchText; para tests sin FuzzySuggestModal. */

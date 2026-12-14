@@ -473,6 +473,7 @@ export const en = {
   "wf.details.yamlObject": "The node's YAML configuration must be an object.",
   "wf.details.paginateHelp": "Path of the list in the response; leave empty to not paginate.",
   "wf.details.runWarning": "Warning",
+  "wf.provider.nodeUnavailable": "Node from an unavailable provider. {reason}",
   "wf.provider.needsCatalog": "Connect Composio to use its actions.",
   "wf.provider.needsDataview": "Enable the Dataview plugin.",
   "wf.provider.needsTemplater": "Enable the Templater plugin.",

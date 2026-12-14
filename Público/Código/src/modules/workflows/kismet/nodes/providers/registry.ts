@@ -27,6 +27,19 @@ export function providerForNode(
   return providers.find((provider) => provider.family.nodes.some((node) => node.type === type));
 }
 
+/**
+ * Motivo (clave i18n) por el que el proveedor de este nodo no está disponible,
+ * o `undefined` si lo está o el nodo no es de un proveedor (P269).
+ */
+export function providerReasonForNode(
+  type: WorkflowNode["type"], host: ProviderHost, providers: readonly ProviderDefinition[] = providerList,
+): string | undefined {
+  const provider = providerForNode(type, providers);
+  if (!provider) return undefined;
+  const status = provider.availability(host);
+  return status.available ? undefined : status.reason;
+}
+
 /** Disponibilidad de cada proveedor con el host actual, por familia. */
 export function providerAvailability(
   host: ProviderHost, providers: readonly ProviderDefinition[] = providerList,
