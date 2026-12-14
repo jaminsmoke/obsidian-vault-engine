@@ -1,6 +1,7 @@
 import { isRecord } from "../../../../../../core/data/guards";
 import { t } from "../../../../../../core/i18n";
 import { MAX_WORKFLOW_ITEMS, DEFAULT_DATAVIEW_LIMIT } from "../../../../../../core/runtime/time/limits";
+import { parsePinType } from "../../pin-types";
 import { assertAccountAlias } from "./composio-pins";
 import { positiveInt, string } from "../../fields";
 import { workflowId } from "../../outputs";
@@ -51,9 +52,15 @@ export function parseCallNode(
       const pagination = isRecord(data.paginate) ? data.paginate : undefined;
       const path = string(pagination?.path);
       if (pagination && !path) throw new Error(t("wfe.paginatePath", { id }));
+      // Salida declarada (P268): solo tipos de dato válidos.
+      const output = string(data.output);
+      if (output !== undefined && !parsePinType(output)) {
+        throw new Error(t("wfe.outputTypeInvalid", { id }));
+      }
       return {
         id, label, type, tool, toolkit: string(data.toolkit), account,
         args: isRecord(data.args) ? data.args : {},
+        output,
         promoted: Array.isArray(data.promoted)
           ? data.promoted.filter((key): key is string => typeof key === "string" && key.trim().length > 0)
           : undefined,

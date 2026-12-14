@@ -50,6 +50,8 @@ export type ToolNode = NamedNode & {
   args: Record<string, unknown>;
   /** Parámetros opcionales promovidos a pin. */
   promoted?: string[];
+  /** Tipo declarado de la salida (`Object`, `Array<String>`…), en texto (P268). */
+  output?: string;
   paginate?: { path: string; pageSize: number; maxPages: number };
 };
 /** Nodo puro: referencia `Account` de un toolkit y un alias (P264). */

@@ -135,7 +135,7 @@ export function dataPins(node: WorkflowNode, context: DataPinContext = {}): Data
         pins.push({ key: pin.key, label: pin.key, direction: "input", type: pin.type, row: row++ });
       }
       pins.push({ key: "success", label: t("wf.composio.pin.success"), direction: "output", type: pinType("Boolean"), row: 2 });
-      const outType = toolOutputType(Boolean(node.paginate), context.toolOutputSchema);
+      const outType = toolOutputType(Boolean(node.paginate), context.toolOutputSchema, node.output);
       pins.push({ key: "result", label: t("wf.composio.pin.result"), direction: "output", type: outType, row: 3 });
       // `data-next` sigue siendo el dato de flujo (Any/Array) para no romper cables antiguos.
       pins.push({ key: dataOutputKey("next"), label: output.label, direction: "output", type: output.type, row: 1, port: "next" });

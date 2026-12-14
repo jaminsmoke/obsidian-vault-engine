@@ -1,7 +1,7 @@
 import { isRecord } from "../../../../../../core/data/guards";
 import { t } from "../../../../../../core/i18n";
 import type { JsonSchema, JsonSchemaProperty } from "../../../../../../integrations/others/composio/client";
-import { pinType, type PinType, type PinTypeName } from "../../pin-types";
+import { parsePinType, pinType, type PinType, type PinTypeName } from "../../pin-types";
 
 /** Pin de entrada generado desde `input_parameters` (P264). */
 export type ComposioInputPin = {
@@ -70,7 +70,10 @@ export function composioInputPins(schema: JsonSchema | undefined, promoted: read
  * objetos) y, si la API publica `output_parameters`, manda el contrato;
  * sin contrato la salida sigue siendo `Object`, como en la fase 6.
  */
-export function toolOutputType(paginate: boolean, contract?: JsonSchema): PinType {
+export function toolOutputType(paginate: boolean, contract?: JsonSchema, declared?: string): PinType {
+  // Lo escrito en el nodo (`output:`) manda sobre el contrato (P268).
+  const written = parsePinType(declared);
+  if (written) return written;
   if (paginate) return pinType("Array", "Object");
   if (!contract) return pinType("Object");
   const type = schemaPinType(contract);

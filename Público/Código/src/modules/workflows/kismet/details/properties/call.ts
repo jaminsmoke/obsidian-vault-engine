@@ -55,6 +55,14 @@ function toolProperties(body: HTMLElement, parent: HTMLElement, context: Propert
     control: (cell, commit) => textControl(cell, { value: node.toolkit ?? catalog?.toolkit?.slug ?? "", onCommit: commit }),
     toYaml: (value) => value.trim() || undefined,
   });
+  // Salida (P268): tipo del pin `result`; vacío deja el contrato de la acción.
+  property<string>(body, context, {
+    key: "output", label: t("wf.field.output"), help: t("wf.details.outputHelp"),
+    control: (cell, commit) => textControl(cell, {
+      value: node.output, placeholder: "Object", onCommit: commit,
+    }),
+    toYaml: (text) => text.trim() || undefined,
+  });
   for (const key of composioOptionalKeys(catalog?.input_parameters)) {
     property<boolean>(body, context, {
       key: `promoted.${key}`, label: `${key} · ${t("wf.composio.promote")}`,
