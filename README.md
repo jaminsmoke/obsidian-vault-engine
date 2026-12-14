@@ -110,7 +110,7 @@ If you want to support development: [GitHub Sponsors](https://github.com/sponsor
 
 ## Development
 
-The npm package lives under `ObsidianVaultEngine/Público/Código/` (Project Vault root stays the repo root):
+The npm package lives under `ObsidianVaultEngine/Público/Código/`. The repo root keeps `README.md`, `LICENSE`, `SECURITY.md`, `CONTRIBUTING.md`, `icon.svg` and `scripts/`:
 
 ```bash
 cd ObsidianVaultEngine/Público/Código
@@ -122,7 +122,7 @@ bun run lint
 
 Or from the repo root: `bun run --cwd ObsidianVaultEngine/Público/Código <script>`.
 
-Tests live beside the module they cover (`ObsidianVaultEngine/Público/Código/src/**/*.test.ts`), not in a separate `test/` folder. Build outputs `main.js` and `styles.css` at the repo root.
+Tests live beside the module they cover (`ObsidianVaultEngine/Público/Código/src/**/*.test.ts`), not in a separate `test/` folder. Build outputs `main.js` and `styles.css` next to `package.json`, together with `manifest.json` and `versions.json`.
 
 Copy `main.js`, `manifest.json`, `styles.css` and `versions.json` to
 `<vault>/.obsidian/plugins/vault-engine/` and enable the plugin.

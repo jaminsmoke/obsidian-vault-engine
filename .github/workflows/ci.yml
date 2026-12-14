@@ -42,7 +42,7 @@ jobs:
         run: bun run knip
 
       - name: Comprobar artefactos
-        working-directory: ObsidianVaultEngine
+        working-directory: ObsidianVaultEngine/Público/Código
         run: |
           for file in main.js manifest.json styles.css; do
             if [ ! -s "$file" ]; then

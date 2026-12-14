@@ -1,6 +1,6 @@
 # scripts — scripts sueltos de la raíz
 
-Scripts de mantenimiento del repo que no pertenecen al paquete npm (`Público/Código/scripts/` es otra cosa).
+Scripts de mantenimiento del repo que no pertenecen al paquete npm (`ObsidianVaultEngine/Público/Código/scripts/` es otra cosa).
 
 | Ruta | Qué es |
 | --- | --- |
@@ -9,5 +9,5 @@ Scripts de mantenimiento del repo que no pertenecen al paquete npm (`Público/C�
 
 ## Reglas
 
-- Si un script lo necesita el build del plugin, va a `Público/Código/scripts/`, no aquí.
+- Si un script lo necesita el build del plugin, va a `ObsidianVaultEngine/Público/Código/scripts/`, no aquí.
 - Mapa vivo: al añadir un script que se quede, listarlo aquí en el mismo cambio.

@@ -24,10 +24,10 @@ Common commands (run inside `ObsidianVaultEngine/Público/Código` unless noted)
 
 | Command | What it does |
 | --- | --- |
-| `bun run build` | Type-check (`tsc`) and production build (writes `main.js` / `styles.css` at the repo root) |
+| `bun run build` | Type-check (`tsc`) and production build (writes `main.js` / `styles.css` next to `package.json`) |
 | `bun run lint` | ESLint over the package |
 | `bun test` | Run the test suite |
-| `bun run bump <version>` | Bump the version in package, root `manifest.json` and `versions.json` |
+| `bun run bump <version>` | Bump the version in `package.json`, `manifest.json` and `versions.json` (all in the package root) |
 
 The pre-commit hook (`.githooks/pre-commit`) runs lint, tests and the build against `ObsidianVaultEngine/Público/Código`. CI runs the same checks plus `bun audit --audit-level=high` and a secret scan.
 
@@ -36,7 +36,7 @@ The pre-commit hook (`.githooks/pre-commit`) runs lint, tests and the build agai
 - **Files and folders:** kebab-case (`safe-mode.ts`, `settings-mapping.ts`).
 - **Types and classes:** PascalCase. **Functions and variables:** camelCase.
 - **Keep files small:** ESLint enforces an 800-line maximum per file (`max-lines`, counting non-blank, non-comment lines). Split rather than disabling the rule.
-- **Layout of `ObsidianVaultEngine/Público/Código/src/`:** `core/` holds shared building blocks (Composio client, data helpers, security, runtime, i18n), `modules/` holds product capabilities (documents/blocks, workspaces/workflows, vault-system), `host/` extracts logic from the plugin entry point, and `ui/` holds views and settings. `main.ts` stays the plugin entry point. The Obsidian Project Vault is the repo root (`project-vault.json`, `Público/` / `Privado/`); `ObsidianVaultEngine/Público/Código/` is the program/npm root; `ObsidianVaultEngine/Privado/Código/` is the local sandbox for prototypes.
+- **Layout of `ObsidianVaultEngine/Público/Código/src/`:** `core/` holds shared building blocks (Composio client, data helpers, security, runtime, i18n), `modules/` holds product capabilities (documents/blocks, workspaces/workflows, vault-system), `host/` extracts logic from the plugin entry point, and `ui/` holds views and settings. `main.ts` stays the plugin entry point. The Obsidian vault is the repo root (`project-vault.json`, `.obsidian/`); the Project Vault lives in `ObsidianVaultEngine/`; `ObsidianVaultEngine/Público/Código/` is the program/npm root; `ObsidianVaultEngine/Privado/Código/` is the local sandbox for prototypes.
 - **i18n:** user-visible strings live in `ObsidianVaultEngine/Público/Código/src/core/i18n/` (`es.ts` / `en.ts`) and are accessed with `t("key", { var })`. Both catalogues must keep exactly the same keys; English is the fallback.
 
 ## Tests
@@ -50,12 +50,12 @@ Tests follow a **SourceSide + SourceMirror** policy:
 ## Documentation
 
 - Public, user-facing docs live in [`ObsidianVaultEngine/Público/Documental/docs/`](ObsidianVaultEngine/Público/Documental/docs/README.md) (usage, blocks, workflows, security, release notes).
-- The project vault (repo root) keeps internal design notes under `ObsidianVaultEngine/Público/Documental/`. Private/local data under `Privado/` stays out of git — never commit API keys, `data.json`, or the tool catalogue under `Conexiones/`.
+- The project vault (repo root) keeps internal design notes under `ObsidianVaultEngine/Público/Documental/`. Private/local data under `ObsidianVaultEngine/Privado/` stays out of git — never commit API keys, `data.json`, or the tool catalogue under `Conexiones/`.
 - Docs in `ObsidianVaultEngine/Público/Documental/docs/` must render on GitHub: use standard Markdown links and images, not Obsidian wikilinks (`[[...]]`).
 
 ## Security
 
-Please do not commit secrets. For vulnerability reports, see [SECURITY.md](ObsidianVaultEngine/SECURITY.md).
+Please do not commit secrets. For vulnerability reports, see [SECURITY.md](SECURITY.md).
 
 ## Pull requests
 

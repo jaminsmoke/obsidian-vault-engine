@@ -12,12 +12,11 @@ if (!version || !/^\d+\.\d+\.\d+$/.test(version)) {
 }
 
 const codigoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
-const repoRoot = join(codigoRoot, "../..");
 
 const read = (path) => JSON.parse(readFileSync(path, "utf8"));
-const manifest = read(join(repoRoot, "manifest.json"));
+const manifest = read(join(codigoRoot, "manifest.json"));
 const pkg = read(join(codigoRoot, "package.json"));
-const versions = read(join(repoRoot, "versions.json"));
+const versions = read(join(codigoRoot, "versions.json"));
 
 const minAppVersion = manifest.minAppVersion;
 manifest.version = version;
@@ -29,9 +28,9 @@ const write = (path, data) => {
   if (!dryRun) writeFileSync(path, JSON.stringify(data, null, 2) + "\n");
 };
 
-write(join(repoRoot, "manifest.json"), manifest);
+write(join(codigoRoot, "manifest.json"), manifest);
 write(join(codigoRoot, "package.json"), pkg);
-write(join(repoRoot, "versions.json"), versions);
+write(join(codigoRoot, "versions.json"), versions);
 console.log(
   `${dryRun ? "Simulado" : "Listo"}: ${version} (minAppVersion ${minAppVersion}). Crea el tag ${version} para publicar.`,
 );

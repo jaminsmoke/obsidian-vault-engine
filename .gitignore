@@ -1,7 +1,7 @@
 # Dependencias y build
 node_modules/
-/ObsidianVaultEngine/main.js
-/ObsidianVaultEngine/styles.css
+/ObsidianVaultEngine/Público/Código/main.js
+/ObsidianVaultEngine/Público/Código/styles.css
 
 # Sistema
 .DS_Store

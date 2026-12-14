@@ -36,12 +36,12 @@ jobs:
         env:
           TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
         run: |
-          VERSION=$(node -p "require('./ObsidianVaultEngine/manifest.json').version")
+          VERSION=$(node -p "require('./ObsidianVaultEngine/Público/Código/manifest.json').version")
           if [ "${TAG#v}" != "$VERSION" ]; then
             echo "::error::El tag $TAG no coincide con manifest.json ($VERSION)"
             exit 1
           fi
-          MAPPED=$(node -e "const v=require('./ObsidianVaultEngine/versions.json'); process.stdout.write(v[process.argv[1]] ?? '')" "$VERSION")
+          MAPPED=$(node -e "const v=require('./ObsidianVaultEngine/Público/Código/versions.json'); process.stdout.write(v[process.argv[1]] ?? '')" "$VERSION")
           if [ -z "$MAPPED" ]; then
             echo "::error::versions.json no incluye la version $VERSION. Ejecuta: bun run --cwd ObsidianVaultEngine/Público/Código bump $VERSION"
             exit 1
@@ -57,16 +57,16 @@ jobs:
       - name: Extraer notas de la versión
         run: |
           PREVIOUS=$(git describe --tags --abbrev=0 "${TAG}^" 2>/dev/null || true)
-          bun ObsidianVaultEngine/scripts/release-notes.ts "$VERSION" --repo "$GITHUB_REPOSITORY" --previous-tag "$PREVIOUS" > release-notes.md
+          bun scripts/release-notes.ts "$VERSION" --repo "$GITHUB_REPOSITORY" --previous-tag "$PREVIOUS" > release-notes.md
           echo "Notas de $VERSION: $(wc -l < release-notes.md) líneas (versión anterior: ${PREVIOUS:-ninguna})"
 
       - name: Certificar la procedencia de los assets
         uses: actions/attest-build-provenance@v4
         with:
           subject-path: |
-            ObsidianVaultEngine/main.js
-            ObsidianVaultEngine/manifest.json
-            ObsidianVaultEngine/styles.css
+            ObsidianVaultEngine/Público/Código/main.js
+            ObsidianVaultEngine/Público/Código/manifest.json
+            ObsidianVaultEngine/Público/Código/styles.css
 
       - name: Crear release
         uses: softprops/action-gh-release@v3
@@ -74,8 +74,8 @@ jobs:
           tag_name: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
           name: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
           files: |
-            ObsidianVaultEngine/main.js
-            ObsidianVaultEngine/manifest.json
-            ObsidianVaultEngine/styles.css
-            ObsidianVaultEngine/versions.json
+            ObsidianVaultEngine/Público/Código/main.js
+            ObsidianVaultEngine/Público/Código/manifest.json
+            ObsidianVaultEngine/Público/Código/styles.css
+            ObsidianVaultEngine/Público/Código/versions.json
           body_path: release-notes.md

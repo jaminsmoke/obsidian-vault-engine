@@ -4,7 +4,6 @@ import { fileURLToPath } from "node:url";
 
 const prod = process.argv[2] === "production";
 const codigoRoot = dirname(fileURLToPath(import.meta.url));
-const repoRoot = join(codigoRoot, "../..");
 
 await Promise.all([
   esbuild.build({
@@ -17,12 +16,12 @@ await Promise.all([
     logLevel: "info",
     sourcemap: prod ? false : "inline",
     treeShaking: true,
-    outfile: join(repoRoot, "main.js"),
+    outfile: join(codigoRoot, "main.js"),
   }),
   esbuild.build({
     entryPoints: [join(codigoRoot, "src/styles.css")],
     bundle: true,
     logLevel: "info",
-    outfile: join(repoRoot, "styles.css"),
+    outfile: join(codigoRoot, "styles.css"),
   }),
 ]);

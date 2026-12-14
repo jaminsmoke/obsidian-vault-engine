@@ -34,7 +34,7 @@ tags:
 - Las dos necesitan Obsidian abierto. El CLI acepta `vault=<nombre>` cuando hay más de una bóveda.
 - Para una revisión visual, usa el CLI en segundo plano; en Windows, evita scripts de PowerShell que activen o minimicen ventanas.
 - **Project Vault** (raíz del repo): Vault Engine activa «Detect all file extensions» y filtra ruido (`node_modules`, `.git`). Con consentimiento de **Iconic**, aplica iconos Lucide a zonas/subbóvedas. Bóveda CLI: `ObsidianVaultEngine`.
-- **Raíces:** bóveda/git = raíz del repo; proyecto = `ObsidianVaultEngine/`; programa/npm = `ObsidianVaultEngine/Público/Código/`; manual público = `ObsidianVaultEngine/Público/Documental/docs/`; lógica = `ObsidianVaultEngine/Público/Lógica/` y `ObsidianVaultEngine/Privado/Lógica/`; sandbox = `ObsidianVaultEngine/Privado/Código/`. Comandos: `bun run --cwd ObsidianVaultEngine/Público/Código <script>`.
+- **Raíces:** bóveda/git = raíz del repo (README, LICENSE, SECURITY, CONTRIBUTING, icono y `scripts/`); proyecto = `ObsidianVaultEngine/` (solo `Agents.md`, `Público/` y `Privado/`); programa/npm = `ObsidianVaultEngine/Público/Código/` (con `manifest.json`, `versions.json`, `main.js` y `styles.css`); manual público = `ObsidianVaultEngine/Público/Documental/docs/`; lógica = `ObsidianVaultEngine/Público/Lógica/` y `ObsidianVaultEngine/Privado/Lógica/`; sandbox = `ObsidianVaultEngine/Privado/Código/`. Comandos: `bun run --cwd ObsidianVaultEngine/Público/Código <script>`.
 
 ## Convenciones de shell
 

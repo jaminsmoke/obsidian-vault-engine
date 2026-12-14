@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { extractReleaseNotes } from "../Público/Código/src/core/runtime/release-notes";
+import { extractReleaseNotes } from "../ObsidianVaultEngine/Público/Código/src/core/runtime/release-notes";
 
 const args = process.argv.slice(2);
 const version = args.find((arg) => !arg.startsWith("--"));

@@ -5,8 +5,9 @@ export default defineConfig([
   {
     ignores: [
       "node_modules/**",
-      // Artefactos de release en la raíz del repo.
-      "../../main.js",
+      // Artefactos de release en la raíz del paquete.
+      "main.js",
+      "styles.css",
       "../../.obsidian/**",
       "../../Privado/**",
       "../Documental/**",
