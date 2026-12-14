@@ -47,6 +47,8 @@ function openFirstStep(plugin: WorkflowHost, pick: (choice: NodeChoice) => void)
     t("wf.pickFamily"),
     buildFirstStepChoices().map(toPickerChoice),
     (choice) => {
+      // Proveedor sin conexión o sin plugin: se avisa y no se crea nada (P269).
+      if (choice.unavailable) { new Notice(choice.unavailable); return; }
       if (choice.kind === "family") {
         openFamilyStep(plugin, choice.family, pick);
         return;
@@ -81,6 +83,7 @@ function openFamilyStep(
     t("wf.pickNode"),
     buildFamilyTypeChoices(family).map(toPickerChoice),
     (choice) => {
+      if (choice.unavailable) { new Notice(choice.unavailable); return; }
       if (!choice.definition) return;
       if (choice.event) {
         pick({ definition: choice.definition, event: choice.event });
