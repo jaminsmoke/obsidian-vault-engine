@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { setLocaleOverride } from "../../../../core/i18n";
 import { WORKFLOW_FENCE_LANG } from "../../shared/fence";
 import { readWorkflowGraph } from "../../kismet/document/graph";
 import { runWorkflow } from "./run";
@@ -30,6 +31,31 @@ describe("pines de campo de una acción (P268)", () => {
       }),
     });
     expect(results.get("titulo")?.data).toBe("Hola");
+  });
+
+  test("una respuesta que no encaja deja un aviso y sigue", async () => {
+    setLocaleOverride("es");
+    const graph = readWorkflowGraph({
+      nodes: [
+        card("inicio", ["type: event", "event: manual"]),
+        card("accion", ["type: tool", "tool: GITHUB_GET", "args: {}", "output: String"]),
+        card("fin", ["type: return", "name: salida"]),
+      ],
+      edges: [
+        { fromNode: "canvas-inicio", toNode: "canvas-accion" },
+        { fromNode: "canvas-accion", toNode: "canvas-fin" },
+      ],
+    }, Bun.YAML.parse);
+    const states = new Map<string, { status: string; warning?: string }>();
+    const results = await runWorkflow(graph, "inicio", {
+      execute: () => Promise.resolve({ title: "Hola" }),
+      update: (id, state) => { states.set(id, state); },
+    });
+    expect(states.get("accion")).toMatchObject({
+      status: "done", warning: "La salida de accion no es String; se guarda tal cual.",
+    });
+    expect(results.get("salida")?.data).toEqual({ title: "Hola" });
+    setLocaleOverride(null);
   });
 
   test("sin contrato el pin de campo no existe y la ejecución no rompe", async () => {

@@ -21,7 +21,8 @@ import { evaluateDataNode } from "./data/evaluate";
 import { evaluateVaultNode } from "./vault/evaluate";
 import type { VaultBrowse } from "./vault/model";
 import {
-  composioInputPins, resolveComposioAccount, toolOutputFields, type ConnectedAccountRef,
+  composioInputPins, outputMismatch, resolveComposioAccount, toolOutputFields, toolOutputType,
+  type ConnectedAccountRef,
 } from "../../kismet/nodes/families/call/composio-pins";
 import { vaultPinLabel } from "../../kismet/nodes/families/vault";
 import { vaultSpec } from "../../kismet/nodes/families/vault/ops";
@@ -327,6 +328,8 @@ export async function runWorkflow(
     const toolArgs: Record<string, unknown>[] = [];
     let count: number | undefined;
     let result: { node: WorkflowNode; data: unknown } | undefined;
+    // Aviso que no corta la ejecución (P268: la salida no encaja con su tipo).
+    let warning: string | undefined;
     // Ramas que se recorren tras marcar el nodo como hecho (ForEach, Try).
     let control: (() => Promise<void>) | undefined;
     let signal: LoopSignal | undefined;
@@ -410,6 +413,12 @@ export async function runWorkflow(
               .map((field) => [`result.${field.key}`, value(getByPath(outputs.next?.data, field.key))])),
           });
           if (Array.isArray(outputs.next.data)) count = outputs.next.data.length;
+          {
+            const expected = toolOutputType(Boolean(node.paginate), runtime.toolOutputSchema?.(node.tool), node.output);
+            if (outputMismatch(expected, outputs.next?.data)) {
+              warning = t("wfe.outputTypeMismatch", { id: node.label ?? node.id, type: formatPinType(expected) });
+            }
+          }
           break;
         }
         case "dataview": {
@@ -588,7 +597,7 @@ export async function runWorkflow(
       runtime.update(id, { status: "error", message: errorMessage(error), trace: trace() });
       throw new WorkflowNodeError(errorMessage(error), node.label ?? node.id, isFatal(error));
     }
-    runtime.update(id, { status: "done", count, result, trace: trace() });
+    runtime.update(id, { status: "done", count, result, trace: trace(), ...(warning ? { warning } : {}) });
     produced.set(id, outputs);
     if (signal) throw signal;
     if (control) await control();

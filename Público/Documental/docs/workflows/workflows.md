@@ -311,6 +311,9 @@ Si el contrato describe un objeto, cada campo sale como un pin de salida
 propio (`result.titulo`, `result.owner`…), con su tipo, para llevarlo
 directo a otro nodo sin pasar por `data`.
 
+Si la respuesta real no encaja con el tipo, el nodo termina bien, guarda el
+valor tal cual y Details muestra un **Aviso** en «Última ejecución».
+
 En el panel Details, la fila **Salida** guarda ese tipo. Si el nodo ya se ha
 ejecutado, aparece **Última salida** con el tipo deducido de la respuesta;
 el botón lo guarda sin escribirlo. Los tipos válidos son `String`, `Number`,

@@ -81,6 +81,26 @@ export function toolOutputType(paginate: boolean, contract?: JsonSchema, declare
   return type.name === "Any" ? pinType("Object") : type;
 }
 
+/** ¿La respuesta no encaja con el tipo esperado? `Object`/`Any` aceptan todo (P268). */
+export function outputMismatch(type: PinType, data: unknown): boolean {
+  const matches = (name: PinTypeName, value: unknown): boolean => {
+    switch (name) {
+      case "String": return typeof value === "string";
+      case "Number": return typeof value === "number" && Number.isFinite(value);
+      case "Boolean": return typeof value === "boolean";
+      case "Array": return Array.isArray(value);
+      case "Object": return typeof value === "object";
+      default: return true;
+    }
+  };
+  if (type.name === "Any" || type.name === "Object") return false;
+  // Una respuesta vacía no es un desajuste: no hay dato que comparar.
+  if (data === undefined || data === null) return false;
+  if (!matches(type.name, data)) return true;
+  if (type.name !== "Array" || !type.element || type.element === "Object") return false;
+  return (data as unknown[]).some((item) => item !== undefined && item !== null && !matches(type.element as PinTypeName, item));
+}
+
 /**
  * Campos del contrato que salen como pines de salida (P268). Solo con un
  * contrato de objeto y sin paginar; los obligatorios primero y ocho como mucho.

@@ -41,4 +41,4 @@ export type WorkflowResult = { node: ReturnNode; data: unknown };
 export type WorkflowNodeState =
   | { status: "running" | "skipped" }
   | { status: "error"; message: string; trace?: WorkflowTrace }
-  | { status: "done"; count?: number; result?: { node: WorkflowNode; data: unknown }; trace?: WorkflowTrace };
+  | { status: "done"; count?: number; result?: { node: WorkflowNode; data: unknown }; trace?: WorkflowTrace; warning?: string };

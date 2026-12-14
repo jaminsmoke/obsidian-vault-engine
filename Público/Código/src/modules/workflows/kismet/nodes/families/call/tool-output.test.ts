@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { withLocale } from "../../../../../../core/i18n";
 import { dataPins } from "../../node-pins";
 import { parseWorkflowNode } from "../../parse";
-import { inferOutputType, toolOutputFields } from "./composio-pins";
+import { inferOutputType, outputMismatch, toolOutputFields } from "./composio-pins";
 
 const parse = (data: Record<string, unknown>) => parseWorkflowNode({ type: "tool", id: "leer", tool: "GMAIL_GET", ...data });
 
@@ -52,6 +52,18 @@ describe("salida declarada de una acción (P268)", () => {
     expect(keys(fields, declared)).not.toContain("result.title");
     expect(keys(fields, paged)).not.toContain("result.title");
     expect(keys(list)).not.toContain("result.title");
+  });
+
+  test("avisa cuando la respuesta no encaja con el tipo", () => {
+    expect(outputMismatch({ name: "String" }, "hola")).toBe(false);
+    expect(outputMismatch({ name: "String" }, 3)).toBe(true);
+    expect(outputMismatch({ name: "Number" }, 3)).toBe(false);
+    expect(outputMismatch({ name: "Number" }, Number.NaN)).toBe(true);
+    expect(outputMismatch({ name: "Array", element: "String" }, ["a"])).toBe(false);
+    expect(outputMismatch({ name: "Array", element: "String" }, ["a", 2])).toBe(true);
+    expect(outputMismatch({ name: "Array" }, [1, 2])).toBe(false);
+    expect(outputMismatch({ name: "Object" }, "hola")).toBe(false);
+    expect(outputMismatch({ name: "String" }, null)).toBe(false);
   });
 
   test("la lista de campos se corta en ocho", () => {

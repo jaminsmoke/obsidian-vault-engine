@@ -372,6 +372,11 @@ export class WorkflowDetailsView extends ItemView {
       const error = detailInfo(run, { key: "run.error", label: t("wf.details.runError"), text: state.message });
       error.root.classList.add("has-error");
     }
+    // P268: la salida no encaja con el tipo del nodo; el valor se conserva.
+    if (state?.status === "done" && state.warning) {
+      detailInfo(run, { key: "run.warning", label: t("wf.details.runWarning"), text: state.warning })
+        .root.classList.add("has-warning");
+    }
     const trace = stateTrace(state);
     if (trace) traceRows(run, trace);
     else detailNote(run, t("wf.details.noTrace"));
