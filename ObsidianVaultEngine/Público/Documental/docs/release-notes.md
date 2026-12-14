@@ -4,6 +4,11 @@ Cuerpo publicado en cada release de GitHub.
 
 ## Sin publicar
 
+## 0.8.107
+
+- **Nodo Petición HTTP (P277).** El proveedor `http` trae su tarjeta y su nodo. Pide con `requestUrl` de Obsidian y devuelve estado, cabeceras y cuerpo (JSON si se puede). Tiene permiso propio y otro de escritura para `POST`, `PUT`, `PATCH`, `DELETE` y `PURGE`. Los errores dicen qué pasó: sin permiso, sin URL, cabeceras mal, fallo de red o estado 4xx.
+- **Nodo Herramienta MCP (P278).** El proveedor `mcp` llama a `tools/call` por JSON-RPC. Los servidores (`nombre=url`) y los tokens (`nombre=token`) se escriben en Ajustes, nunca en el `.workflow`. Lee respuestas JSON o por eventos (SSE) y explica los fallos: sin servidores, servidor desconocido, sin herramienta o error del servidor.
+
 ## 0.8.106
 
 - **Nodos propios por proveedor (P272).** Un proveedor declara sus nodos con lectura, pines, ejecución y campos. El núcleo tiene un solo tipo genérico que delega en el registro, así que un proveedor nuevo no toca la lectura, los pines ni el motor. La tarjeta usa el icono y el nombre del proveedor, y Details pinta los campos que este declara.
