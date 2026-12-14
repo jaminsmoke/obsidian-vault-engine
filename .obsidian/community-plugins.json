@@ -1,8 +1,8 @@
 [
   "obsidian-local-rest-api",
-  "dataview",
   "templater-obsidian",
   "editing-toolbar",
   "iconic",
-  "vault-engine"
+  "vault-engine",
+  "dataview"
 ]

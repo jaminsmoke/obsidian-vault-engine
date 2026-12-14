@@ -14,8 +14,8 @@
 		{
 			"id": "consulta-card",
 			"type": "text",
-			"x": 340,
-			"y": -5,
+			"x": 337,
+			"y": -7,
 			"width": 400,
 			"height": 200,
 			"color": "5",
