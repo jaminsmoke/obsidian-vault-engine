@@ -9,6 +9,7 @@ import {
   promptHygieneConsentOnce,
   openInitProjectVaultModal,
   openDocumentMoves,
+  openMoveProjectModal,
   offerPrivateIgnore,
   refreshProjectVaultExplorer,
   registerProjectVaultExplorer,
@@ -59,6 +60,16 @@ export function registerVaultSystemHost(plugin: VaultEnginePlugin): void {
     checkCallback: (checking) => {
       if (!plugin.projectVault) return false;
       if (!checking) openVaultControlPanel(plugin, { kind: "project" });
+      return true;
+    },
+  });
+
+  plugin.addCommand({
+    id: "move-project-to-folder",
+    name: t("cmd.moveProjectRoot"),
+    checkCallback: (checking) => {
+      if (!plugin.projectVault || plugin.projectVault.root) return false;
+      if (!checking) openMoveProjectModal(plugin);
       return true;
     },
   });

@@ -19,6 +19,7 @@ export { openVaultControlPanel } from "./panel/control-panel";
 export { panelTargetIcon } from "./panel/panel-sections";
 export { registerVaultControlMenu } from "./explorer/explorer-menu";
 export { openDocumentMoves } from "./document-moves-modal";
+export { openMoveProjectModal } from "./move-project";
 export {
   offerPrivateIgnore,
   openInitProjectVaultModal,
