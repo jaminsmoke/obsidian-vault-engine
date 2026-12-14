@@ -76,6 +76,11 @@ familia, cada tipo y cada subtipo de evento lleva su propio icono. El núcleo
 (Evento, Variable, Vault, Datos, Control y Salida) va antes que las
 integraciones (Composio, Dataview y Templater).
 
+Cada integración es un **proveedor** con su nombre y sus nodos. Si falta la
+conexión o el plugin, la familia sale en el selector con el motivo: «Conecta
+Composio para usar sus acciones», «Activa el plugin Dataview» o «Activa el
+plugin Templater».
+
 Las tarjetas muestran Entrada y Salida según su función, un resumen de su
 configuración y el estado de su última ejecución (En curso, Completado, Sin
 resultados o Error). En un `if`, usa las conexiones nativas y etiqueta las
