@@ -135,12 +135,12 @@ describe("orden canónico de las propiedades (P254)", () => {
   test("Variable: Asignación con Variable y Valor", () => withLocale("es", () => {
     const view = render({ id: "a", type: "set", name: "total", value: 1 }, variableProperties);
     expect(view.parent.querySelector(".ve-details-group-title").textContent).toBe("Asignación");
-    expect(view.rows("set:variable")).toEqual(["name", "variable.type", "value"]);
+    expect(view.rows("set:variable")).toEqual(["name", "shared", "variable.type", "value"]);
   }));
 
   test("Variable: Leer variable con Variable y su tipo, sin Valor (P257)", () => withLocale("es", () => {
     const view = render({ id: "g", type: "get", name: "total" }, variableProperties);
-    expect(view.rows("get:variable")).toEqual(["name", "variable.type"]);
+    expect(view.rows("get:variable")).toEqual(["name", "shared", "variable.type"]);
     expect(view.parent.textContent).toContain("Number");
   }));
 

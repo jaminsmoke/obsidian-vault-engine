@@ -37,6 +37,31 @@ export function sharedVariablesText(variables: SharedVariables): string {
   return `${JSON.stringify(sorted, null, 2)}\n`;
 }
 
+/** Zona a la que pertenece un workflow por su ruta, si está dentro de una. */
+export function sharedZoneOf(path: string): SharedZone | undefined {
+  const top = path.split("/")[0];
+  return top === "Privado" || top === "Público" ? top : undefined;
+}
+
+/** Acceso de una ejecución a las variables de su zona (P271). */
+export type SharedAccess = {
+  read: (name: string) => Promise<unknown>;
+  write: (name: string, value: unknown) => Promise<void>;
+};
+
+/** Sin permiso de escritura, el nodo `set` compartido falla y el `get` sigue leyendo. */
+export function sharedAccess(
+  adapter: SharedAdapter, zone: SharedZone, allowWrite: boolean,
+): SharedAccess {
+  return {
+    read: async (name) => (await readSharedVariables(adapter, zone))[name],
+    write: async (name, value) => {
+      if (!allowWrite) throw new Error(t("wfe.sharedWriteDisabled"));
+      await writeSharedVariable(adapter, zone, name, value);
+    },
+  };
+}
+
 /** Lee y escribe a través del adaptador del Vault. */
 export type SharedAdapter = {
   exists(path: string): Promise<boolean>;

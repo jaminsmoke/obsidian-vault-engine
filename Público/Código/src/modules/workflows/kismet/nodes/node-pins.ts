@@ -79,7 +79,9 @@ export function dataPins(node: WorkflowNode, context: DataPinContext = {}): Data
   const variable = (name: string) => context.variables?.[name] ?? any;
   if (isPureNode(node)) {
     if (node.type === "get") {
-      pins.push({ key: "value", label: node.name, direction: "output", type: variable(node.name), row: 0 });
+      // Compartida (P271): el tipo no se declara, sale como `Any`.
+      const type = node.shared ? pinType("Any") : variable(node.name);
+      pins.push({ key: "value", label: node.name, direction: "output", type, row: 0 });
     }
     if (node.type === "account") {
       pins.push({ key: "account", label: t("wf.composio.pin.account"), direction: "output", type: pinType("Account"), row: 0 });
@@ -167,7 +169,7 @@ export function dataPins(node: WorkflowNode, context: DataPinContext = {}): Data
       break;
     case "set": {
       // Entrada `value` con el tipo de la variable (P257); la salida sigue siendo el valor guardado.
-      const type = variable(node.name);
+      const type = node.shared ? pinType("Any") : variable(node.name);
       pins.push({ key: "value", label: t("wf.pin.setValue"), direction: "input", type, row: 2 });
       pins.push({ key: dataOutputKey("next"), label: node.name, direction: "output", type, row: 1, port: "next" });
       break;

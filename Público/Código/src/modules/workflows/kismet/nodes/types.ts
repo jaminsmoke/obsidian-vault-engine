@@ -118,6 +118,8 @@ export type CallNode = NamedNode & {
 type SetNode = NamedNode & {
   type: "set";
   name: string;
+  /** Variable compartida de la zona en `variables.json` (P271). */
+  shared?: boolean;
   /** Valor escrito; si falta, llega por el cable del pin `value` (P257). */
   value?: unknown;
 };
@@ -148,6 +150,8 @@ export type DataNode = NamedNode & {
 type GetNode = NamedNode & {
   type: "get";
   name: string;
+  /** Lee de `variables.json` de la zona (P271). */
+  shared?: boolean;
 };
 /**
  * Nodo de la familia Vault (P261). La navegación es pura: `op` elige el

@@ -20,6 +20,7 @@ export type { WorkflowNodeState, WorkflowResult } from "../../run-types";
 import { evaluateDataNode } from "./data/evaluate";
 import { evaluateVaultNode } from "./vault/evaluate";
 import type { VaultBrowse } from "./vault/model";
+import type { SharedAccess } from "../shared-variables";
 import {
   composioInputPins, outputMismatch, resolveComposioAccount, toolOutputFields, toolOutputType,
   type ConnectedAccountRef,
@@ -79,6 +80,8 @@ export type WorkflowRuntime = {
   wait?: (ms: number, signal?: AbortSignal) => Promise<void>;
   /** Instantánea del Project Vault para los nodos de navegación (P261). */
   vault?: VaultBrowse;
+  /** Variables de `variables.json` de la zona del workflow (P271). */
+  shared?: SharedAccess;
   /**
    * Aviso de Obsidian del nodo `Notice` (P267). Sin él, o en disparos
    * automáticos, el texto solo queda en el resultado del nodo.
@@ -149,6 +152,12 @@ export async function runWorkflow(
       case "data":
         return evaluateDataNode(node, read, { now, clock });
       case "get": {
+        if (node.shared) {
+          if (!runtime.shared) throw new Error(t("wfe.sharedZone"));
+          const shared = await runtime.shared.read(node.name);
+          if (shared === undefined) throw new Error(t("wfe.varNotAssigned", { name: node.name }));
+          return { value: shared };
+        }
         if (!declaredVars[node.name]) throw new Error(t("wfe.varUndeclared", { name: node.name }));
         if (!(node.name in vars)) throw new Error(t("wfe.varNotAssigned", { name: node.name }));
         return { value: vars[node.name] };
@@ -493,13 +502,20 @@ export async function runWorkflow(
           break;
         }
         case "set": {
-          const spec = declaredVars[node.name];
-          if (!spec) throw new Error(t("wfe.varUndeclared", { name: node.name }));
           // Valor por cable (P257) o escrito en `value` (con `{{item}}`, `{{vars.x}}`…).
           const wiredSet = wiredInputs.get(`${id}:value`);
           const assigned = wiredSet
             ? (await wiredValue(wiredSet)).data
             : bindings(node.value, input.data, inputs, vars);
+          if (node.shared) {
+            if (!runtime.shared) throw new Error(t("wfe.sharedZone"));
+            await runtime.shared.write(node.name, assigned);
+            outputs.next = value(assigned);
+            count = 1;
+            break;
+          }
+          const spec = declaredVars[node.name];
+          if (!spec) throw new Error(t("wfe.varUndeclared", { name: node.name }));
           if (spec.legacy) vars[node.name] = validateWorkflowInput(node.name, spec.legacy, assigned);
           else if (pinValueMatches(spec.type, assigned)) vars[node.name] = assigned;
           else throw new Error(t("wfe.varType", { name: node.name, type: formatPinType(spec.type) }));

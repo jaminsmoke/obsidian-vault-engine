@@ -318,6 +318,18 @@ directo a otro nodo sin pasar por `data`. Los campos del sobre de Composio
 (`data`, `success`, `successful`) no se repiten: el nodo ya tiene **Dato** y
 **Éxito**.
 
+### Variables compartidas
+
+Un nodo de variable puede marcar **Compartida**. Entonces el valor no vive en
+el workflow, sino en `variables.json` de la zona:
+
+- `Público/Lógica/variables.json`
+- `Privado/Lógica/variables.json`
+
+El nombre puede llevar punto (`equipo.repo`) para agrupar. Leer funciona
+siempre. Escribir pide el ajuste de escritura del plugin. Si el archivo no
+existe, la zona no tiene variables. Un JSON roto da un aviso claro.
+
 Si la respuesta real no encaja con el tipo, el nodo termina bien, guarda el
 valor tal cual y Details muestra un **Aviso** en «Última ejecución».
 

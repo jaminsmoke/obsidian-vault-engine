@@ -1,7 +1,8 @@
 import { t } from "../../../../../core/i18n";
 import { declaredVariables } from "../../document/variables";
 import { formatPinType } from "../../nodes/pin-types";
-import { codeControl, selectControl } from "../ui/controls";
+import { isSharedName } from "../../../engine/shared-variables";
+import { codeControl, selectControl, textControl, toggleControl } from "../ui/controls";
 import { detailInfo } from "../ui/row";
 import { detailSection } from "../ui/section";
 import { sectionKey, type PropertyContext } from "./context";
@@ -21,15 +22,27 @@ export function variableProperties(parent: HTMLElement, context: PropertyContext
   const names = declared.includes(node.name) ? declared : [node.name, ...declared];
   property<string>(section.body, context, {
     key: "name", label: t("wf.field.variable"), noReset: true,
-    control: (cell, commit) => selectControl(cell, {
-      value: node.name, onCommit: commit, choices: names.map((name) => [name, name] as const),
-    }),
+    control: (cell, commit) => node.shared
+      // Compartida (P271): nombre libre, con punto para agrupar.
+      ? textControl(cell, { value: node.name, onCommit: commit })
+      : selectControl(cell, {
+        value: node.name, onCommit: commit, choices: names.map((name) => [name, name] as const),
+      }),
     toYaml: (name) => {
+      if (node.shared) {
+        if (!isSharedName(name)) throw new Error(t("wfe.sharedName", { name }));
+        return name;
+      }
       if (declared.length && !declared.includes(name)) throw new Error(t("wfe.varUndeclared", { name }));
       return name;
     },
   });
-  const variable = variables[node.name];
+  property<boolean>(section.body, context, {
+    key: "shared", label: t("wf.details.shared"),
+    control: (cell, commit) => toggleControl(cell, { value: node.shared === true, onCommit: commit }),
+    toYaml: (shared) => shared,
+  });
+  const variable = node.shared ? undefined : variables[node.name];
   if (variable) {
     detailInfo(section.body, { key: "variable.type", label: t("wf.details.variableType"), text: formatPinType(variable.type) });
   }
@@ -48,6 +61,7 @@ export function variableProperties(parent: HTMLElement, context: PropertyContext
       },
     });
   }
-  if (!declared.length) hint(section.body, t("wf.details.varsHint"));
+  if (!declared.length && !node.shared) hint(section.body, t("wf.details.varsHint"));
+  if (node.shared) hint(section.body, t("wf.details.sharedHint"));
   hint(section.body, t(node.type === "set" ? "wf.summary.setNext" : "wf.node.get.help"));
 }

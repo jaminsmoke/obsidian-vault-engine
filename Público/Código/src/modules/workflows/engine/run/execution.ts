@@ -14,6 +14,7 @@ import { resolveComposioAccount, type ConnectedAccountRef } from "../../kismet/n
 import type { EventKind } from "../../kismet/nodes/types";
 import type { WorkflowTarget } from "../../registry/entries";
 import { allowsPageOpen, assertExplicitTemplateRun } from "../triggers/trigger-policy";
+import { sharedAccess, sharedZoneOf, type SharedAccess } from "../shared-variables";
 import { enterCall, type CallFrame } from "./calls";
 import { assertLogicalCallAllowed } from "./logical-access";
 import {
@@ -77,6 +78,13 @@ function vaultForRun(plugin: ExecutionHost["plugin"], execution: Execution): Vau
     });
   }
   return browse;
+}
+
+/** Variables compartidas de la zona del workflow; escribe solo con el ajuste activo (P271). */
+function sharedForRun(plugin: ExecutionHost["plugin"], execution: Execution): SharedAccess | undefined {
+  const zone = sharedZoneOf(execution.path);
+  if (!zone) return undefined;
+  return sharedAccess(plugin.app.vault.adapter, zone, plugin.settings.allowVaultWrite === true);
 }
 
 /** Ejecuta un grafo conectando tools, Dataview, Templater y llamadas a otros workflows. */
@@ -144,6 +152,7 @@ export function runGraph(
       }
     },
     vault: vaultForRun(plugin, execution),
+    shared: sharedForRun(plugin, execution),
     toolSchema: (slug) => plugin.tools.find((tool) => tool.slug === slug)?.input_parameters,
     toolOutputSchema: (slug) => plugin.tools.find((tool) => tool.slug === slug)?.output_parameters,
     loadComposioAccounts: loadAccounts,
