@@ -38,9 +38,15 @@ function toolKeepsPin(node: WorkflowNode, pin: string): boolean {
   return pin === "account" || node.promoted?.includes(pin) === true || pin in node.args;
 }
 
+/** `result.<campo>` de una acción (P268): el contrato no está en el documento. */
+function toolFieldPin(node: WorkflowNode, pin: string): boolean {
+  return node.type === "tool" && /^result\.[a-zA-Z0-9_]+$/.test(pin);
+}
+
 function readDataEdge(from: WorkflowNode, to: WorkflowNode, edge: { fromPin: string; toPin: string }): WorkflowDataEdge {
   // Los tipos (lista o no) no cambian qué claves existen; basta con el contexto vacío.
-  const output = dataPins(from, { listOutput: true }).find((pin) => pin.direction === "output" && pin.key === edge.fromPin);
+  const output = dataPins(from, { listOutput: true }).find((pin) => pin.direction === "output" && pin.key === edge.fromPin)
+    ?? (toolFieldPin(from, edge.fromPin) ? { key: edge.fromPin } : undefined);
   const input = dataPins(to, { listInput: true }).find((pin) => pin.direction === "input" && pin.key === edge.toPin);
   // Sin catálogo, un cable a un parámetro se conserva si el nodo ya guardó ese argumento o lo promovió (P264).
   const dynamicToolPin = !input && toolKeepsPin(to, edge.toPin);

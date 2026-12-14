@@ -145,6 +145,7 @@ export function runGraph(
     },
     vault: vaultForRun(plugin, execution),
     toolSchema: (slug) => plugin.tools.find((tool) => tool.slug === slug)?.input_parameters,
+    toolOutputSchema: (slug) => plugin.tools.find((tool) => tool.slug === slug)?.output_parameters,
     loadComposioAccounts: loadAccounts,
     composioAliases: plugin.settings.composioAccountAliases,
     templater: async (node, item, inputs) => {

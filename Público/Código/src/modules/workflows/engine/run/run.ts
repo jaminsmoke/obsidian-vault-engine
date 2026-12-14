@@ -20,7 +20,9 @@ export type { WorkflowNodeState, WorkflowResult } from "../../run-types";
 import { evaluateDataNode } from "./data/evaluate";
 import { evaluateVaultNode } from "./vault/evaluate";
 import type { VaultBrowse } from "./vault/model";
-import { composioInputPins, resolveComposioAccount, type ConnectedAccountRef } from "../../kismet/nodes/families/call/composio-pins";
+import {
+  composioInputPins, resolveComposioAccount, toolOutputFields, type ConnectedAccountRef,
+} from "../../kismet/nodes/families/call/composio-pins";
 import { vaultPinLabel } from "../../kismet/nodes/families/vault";
 import { vaultSpec } from "../../kismet/nodes/families/vault/ops";
 import { performVaultWrite } from "./vault/write";
@@ -83,6 +85,8 @@ export type WorkflowRuntime = {
   notice?: (text: string) => void;
   /** Esquema de una acción de Composio, si el catálogo lo tiene (P264). */
   toolSchema?: (slug: string) => JsonSchema | undefined;
+  /** Contrato de salida de la acción, para los pines de campo (P268). */
+  toolOutputSchema?: (slug: string) => JsonSchema | undefined;
   /** Cuentas y alias para resolver `Account` sin guardar secretos. */
   composioAccounts?: readonly ConnectedAccountRef[];
   loadComposioAccounts?: () => Promise<readonly ConnectedAccountRef[]>;
@@ -398,7 +402,13 @@ export async function runWorkflow(
           } else {
             outputs.next = value(await toolValue(running, id, input.data, record));
           }
-          branchData.set(id, { success: value(true), result: outputs.next ?? value(undefined) });
+          branchData.set(id, {
+            success: value(true),
+            result: outputs.next ?? value(undefined),
+            // Pines de campo del contrato (P268): `result.<campo>`.
+            ...Object.fromEntries(toolOutputFields(runtime.toolOutputSchema?.(node.tool), Boolean(node.paginate))
+              .map((field) => [`result.${field.key}`, value(getByPath(outputs.next?.data, field.key))])),
+          });
           if (Array.isArray(outputs.next.data)) count = outputs.next.data.length;
           break;
         }

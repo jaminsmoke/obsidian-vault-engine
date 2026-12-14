@@ -307,6 +307,10 @@ tool: GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER
 output: Array<Object>
 ```
 
+Si el contrato describe un objeto, cada campo sale como un pin de salida
+propio (`result.titulo`, `result.owner`…), con su tipo, para llevarlo
+directo a otro nodo sin pasar por `data`.
+
 En el panel Details, la fila **Salida** guarda ese tipo. Si el nodo ya se ha
 ejecutado, aparece **Última salida** con el tipo deducido de la respuesta;
 el botón lo guarda sin escribirlo. Los tipos válidos son `String`, `Number`,

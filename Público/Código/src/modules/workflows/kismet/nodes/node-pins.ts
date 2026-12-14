@@ -1,5 +1,5 @@
 import { t } from "../../../../core/i18n";
-import { composioInputPins, toolOutputType } from "./families/call/composio-pins";
+import { composioInputPins, toolOutputFields, toolOutputType } from "./families/call/composio-pins";
 import type { JsonSchema } from "../../../../integrations/others/composio/client";
 import { dataSpec, type DataPinDecl, type DataPinKey } from "./families/data/ops";
 import { vaultPinLabel } from "./families/vault";
@@ -137,6 +137,13 @@ export function dataPins(node: WorkflowNode, context: DataPinContext = {}): Data
       pins.push({ key: "success", label: t("wf.composio.pin.success"), direction: "output", type: pinType("Boolean"), row: 2 });
       const outType = toolOutputType(Boolean(node.paginate), context.toolOutputSchema, node.output);
       pins.push({ key: "result", label: t("wf.composio.pin.result"), direction: "output", type: outType, row: 3 });
+      // Campos del contrato como salidas propias (P268); un tipo escrito manda.
+      let fieldRow = 4;
+      if (!node.output || node.output === "Object") {
+        for (const field of toolOutputFields(context.toolOutputSchema, Boolean(node.paginate))) {
+          pins.push({ key: `result.${field.key}`, label: field.key, direction: "output", type: field.type, row: fieldRow++ });
+        }
+      }
       // `data-next` sigue siendo el dato de flujo (Any/Array) para no romper cables antiguos.
       pins.push({ key: dataOutputKey("next"), label: output.label, direction: "output", type: output.type, row: 1, port: "next" });
       break;

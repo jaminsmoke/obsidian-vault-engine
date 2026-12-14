@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { withLocale } from "../../../../../../core/i18n";
 import { dataPins } from "../../node-pins";
 import { parseWorkflowNode } from "../../parse";
-import { inferOutputType } from "./composio-pins";
+import { inferOutputType, toolOutputFields } from "./composio-pins";
 
 const parse = (data: Record<string, unknown>) => parseWorkflowNode({ type: "tool", id: "leer", tool: "GMAIL_GET", ...data });
 
@@ -26,6 +26,37 @@ describe("salida declarada de una acción (P268)", () => {
     const contract = { type: "array", items: { type: "object" } };
     const result = dataPins(node, { toolOutputSchema: contract }).find((pin) => pin.key === "result");
     expect(result?.type).toEqual({ name: "String" });
+  });
+
+  test("los campos del contrato salen como pines de salida", () => {
+    const node = parseWorkflowNode({ type: "tool", id: "leer", tool: "GMAIL_GET" });
+    const contract = {
+      type: "object",
+      required: ["title"],
+      properties: { owner: { type: "integer" }, title: { type: "string" }, labels: { type: "array", items: { type: "string" } } },
+    };
+    const pins = dataPins(node, { toolOutputSchema: contract }).filter((pin) => pin.key.startsWith("result."));
+    expect(pins.map((pin) => `${pin.key}:${pin.type.name}${pin.type.element ? `<${pin.type.element}>` : ""}`))
+      .toEqual(["result.title:String", "result.owner:Number", "result.labels:Array<String>"]);
+  });
+
+  test("sin campos: lista, objeto suelto o tipo escrito", () => {
+    const fields = { type: "object", properties: { title: { type: "string" } } };
+    const declared = parseWorkflowNode({ type: "tool", id: "leer", tool: "GMAIL_GET", output: "String" });
+    const paged = parseWorkflowNode({
+      type: "tool", id: "leer", tool: "GMAIL_GET", paginate: { path: "items" },
+    });
+    const list = { type: "array", items: { type: "object" } };
+    const keys = (schema: unknown, node = parseWorkflowNode({ type: "tool", id: "leer", tool: "GMAIL_GET" })) =>
+      dataPins(node, { toolOutputSchema: schema as never }).map((pin) => pin.key);
+    expect(keys(fields, declared)).not.toContain("result.title");
+    expect(keys(fields, paged)).not.toContain("result.title");
+    expect(keys(list)).not.toContain("result.title");
+  });
+
+  test("la lista de campos se corta en ocho", () => {
+    const properties = Object.fromEntries(Array.from({ length: 12 }, (_, index) => [`c${index}`, { type: "string" }]));
+    expect(toolOutputFields({ type: "object", properties }, false)).toHaveLength(8);
   });
 
   test("deduce el tipo de una respuesta real", () => {

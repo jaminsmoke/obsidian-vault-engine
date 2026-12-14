@@ -82,6 +82,22 @@ export function toolOutputType(paginate: boolean, contract?: JsonSchema, declare
 }
 
 /**
+ * Campos del contrato que salen como pines de salida (P268). Solo con un
+ * contrato de objeto y sin paginar; los obligatorios primero y ocho como mucho.
+ */
+export function toolOutputFields(
+  contract: JsonSchema | undefined, paginate: boolean,
+): Array<{ key: string; type: PinType }> {
+  if (!contract || paginate || contract.type !== "object") return [];
+  const required = new Set(contract.required ?? []);
+  const fields = Object.entries(contract.properties ?? {})
+    .map(([key, property]) => ({ key, type: schemaPinType(property) }));
+  return fields
+    .sort((a, b) => Number(required.has(b.key)) - Number(required.has(a.key)))
+    .slice(0, 8);
+}
+
+/**
  * Tipo de salida que se deduce de una respuesta real (P268), en el texto que
  * cabe en `output:`. `undefined` es una respuesta vacía: no hay nada que deducir.
  */
