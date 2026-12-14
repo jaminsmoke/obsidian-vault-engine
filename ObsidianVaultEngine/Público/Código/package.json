@@ -1,0 +1,35 @@
+{
+  "name": "obsidian-vault-engine",
+  "version": "0.8.105",
+  "private": true,
+  "author": "JaminSmoke",
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
+    "dev": "node esbuild.config.mjs",
+    "bump": "node scripts/bump-version.mjs",
+    "lint": "eslint .",
+    "knip": "knip --include files,dependencies,devDependencies,unlisted && knip -c knip.workflows.json --include exports,types",
+    "test": "bun test",
+    "setup:hooks": "git config core.hooksPath .githooks"
+  },
+  "overrides": {
+    "eslint-plugin-n": {
+      "minimatch": "^11.0.5"
+    }
+  },
+  "devDependencies": {
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.43.13",
+    "@types/bun": "^1.4.5",
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.25.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-obsidianmd": "^0.6.0",
+    "happy-dom": "^21.0.4",
+    "knip": "^6.55.0",
+    "obsidian": "^1.8.7",
+    "tslib": "^2.9.1",
+    "typescript": "^5.7.0"
+  }
+}

@@ -6,5 +6,6 @@
   "zones": {
     "private": "Privado",
     "public": "Público"
-  }
+  },
+  "root": "ObsidianVaultEngine"
 }

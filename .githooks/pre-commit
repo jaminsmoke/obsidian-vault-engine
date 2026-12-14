@@ -1,7 +1,7 @@
 #!/bin/sh
 set -e
 
-PKG="Público/Código"
+PKG="ObsidianVaultEngine/Público/Código"
 
 echo "pre-commit: lint"
 bun run --cwd "$PKG" lint
