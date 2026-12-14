@@ -271,7 +271,7 @@ export const vaultSystemEn = {
   "cmd.moveProjectRoot": "Move project to folder",
   "vs.moveRoot.dialogTitle": "Move the project to a folder",
   "vs.moveRoot.folder": "Folder",
-  "vs.moveRoot.preview": "{count} root entries move. `.obsidian` and `project-vault.json` stay.",
+  "vs.moveRoot.preview": "{count} root entries move. The Obsidian settings folder and `project-vault.json` stay.",
   "vs.moveRoot.cancel": "Cancel",
   "vs.moveRoot.confirm": "Move",
   "vs.moveRoot.done": "Project moved to {root}: {count} entries moved.",

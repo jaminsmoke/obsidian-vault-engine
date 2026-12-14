@@ -271,7 +271,7 @@ export const vaultSystemEs = {
   "cmd.moveProjectRoot": "Mudar proyecto a carpeta",
   "vs.moveRoot.dialogTitle": "Mudar el proyecto a una carpeta",
   "vs.moveRoot.folder": "Carpeta",
-  "vs.moveRoot.preview": "Se mueven {count} entradas de la raíz. `.obsidian` y `project-vault.json` se quedan.",
+  "vs.moveRoot.preview": "Se mueven {count} entradas de la raíz. La configuración de Obsidian y `project-vault.json` se quedan.",
   "vs.moveRoot.cancel": "Cancelar",
   "vs.moveRoot.confirm": "Mudar",
   "vs.moveRoot.done": "Proyecto mudado a {root}: {count} entradas movidas.",
