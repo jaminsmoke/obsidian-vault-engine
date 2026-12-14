@@ -125,9 +125,11 @@ export function renderNodeView(parent: HTMLElement, options: NodeViewOptions): N
   const { node } = card;
   const definition = nodeLibrary[node.type];
   const lockable: PropertyContext["lockable"] = [];
+  const lastState = options.plugin.workflows.snapshot(options.path)?.nodes.get(node.id);
   const context: PropertyContext = {
     node, raw: options.raw, draft, path: options.path, plugin: options.plugin, start: options.start, memory,
     commit: options.commit, parseYaml: options.parseYaml, stringifyYaml: options.stringifyYaml, lockable,
+    lastData: lastState?.status === "done" ? lastState.result?.data : undefined,
   };
 
   const root = el(parent, "div", { cls: "ve-details-node-view" });

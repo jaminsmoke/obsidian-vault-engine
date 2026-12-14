@@ -81,6 +81,24 @@ export function toolOutputType(paginate: boolean, contract?: JsonSchema, declare
   return type.name === "Any" ? pinType("Object") : type;
 }
 
+/**
+ * Tipo de salida que se deduce de una respuesta real (P268), en el texto que
+ * cabe en `output:`. `undefined` es una respuesta vacía: no hay nada que deducir.
+ */
+export function inferOutputType(data: unknown): string | undefined {
+  if (data === undefined || data === null) return undefined;
+  if (Array.isArray(data)) {
+    const items: unknown[] = data;
+    const first = items.find((item) => item !== undefined && item !== null);
+    const element = first === undefined ? undefined : inferOutputType(first);
+    return element && element !== "Object" ? `Array<${element}>` : "Array";
+  }
+  if (typeof data === "string") return "String";
+  if (typeof data === "number") return "Number";
+  if (typeof data === "boolean") return "Boolean";
+  return "Object";
+}
+
 /** Parámetros opcionales que siguen en Details hasta que se promueven. */
 export function composioOptionalKeys(schema: JsonSchema | undefined): string[] {
   const required = new Set(schema?.required ?? []);

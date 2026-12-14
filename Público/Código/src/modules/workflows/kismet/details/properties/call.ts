@@ -6,7 +6,7 @@ import { interpolateInputs } from "../../../engine/run/values";
 import { WorkflowOutput } from "../../../cards/card/output";
 import { formatInputSpec, validateCallContract, type CallContract } from "../../nodes/families/call/contract";
 import { parseDataviewSettings } from "../../nodes/families/call/parse";
-import { composioOptionalKeys, staleArgKeys } from "../../nodes/families/call/composio-pins";
+import { composioOptionalKeys, inferOutputType, staleArgKeys } from "../../nodes/families/call/composio-pins";
 import { isWorkflowWriteTool, workflowSelectableTools } from "../../nodes/families/call/read-tools";
 import type { CallNode, DataviewNode, TemplaterNode, ToolNode } from "../../nodes/types";
 import {
@@ -63,6 +63,15 @@ function toolProperties(body: HTMLElement, parent: HTMLElement, context: Propert
     }),
     toYaml: (text) => text.trim() || undefined,
   });
+  // Inferencia (P268): la salida de la última ejecución se guarda con un clic.
+  const inferred = inferOutputType(context.lastData);
+  if (inferred) {
+    actionRow(body, context, {
+      key: "output.infer", label: t("wf.details.outputInfer"),
+      button: t("wf.details.outputInferButton", { type: inferred }),
+      onClick: () => { void context.commit({ output: inferred }); },
+    });
+  }
   for (const key of composioOptionalKeys(catalog?.input_parameters)) {
     property<boolean>(body, context, {
       key: `promoted.${key}`, label: `${key} · ${t("wf.composio.promote")}`,

@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { withLocale } from "../../../../../../core/i18n";
 import { dataPins } from "../../node-pins";
 import { parseWorkflowNode } from "../../parse";
+import { inferOutputType } from "./composio-pins";
 
 const parse = (data: Record<string, unknown>) => parseWorkflowNode({ type: "tool", id: "leer", tool: "GMAIL_GET", ...data });
 
@@ -25,6 +26,24 @@ describe("salida declarada de una acción (P268)", () => {
     const contract = { type: "array", items: { type: "object" } };
     const result = dataPins(node, { toolOutputSchema: contract }).find((pin) => pin.key === "result");
     expect(result?.type).toEqual({ name: "String" });
+  });
+
+  test("deduce el tipo de una respuesta real", () => {
+    expect(inferOutputType("hola")).toBe("String");
+    expect(inferOutputType(3)).toBe("Number");
+    expect(inferOutputType(true)).toBe("Boolean");
+    expect(inferOutputType({ title: "a" })).toBe("Object");
+    expect(inferOutputType([1, 2])).toBe("Array<Number>");
+    expect(inferOutputType(["a"])).toBe("Array<String>");
+    expect(inferOutputType([{ a: 1 }])).toBe("Array");
+    expect(inferOutputType([])).toBe("Array");
+    expect(inferOutputType(undefined)).toBeUndefined();
+    expect(inferOutputType(null)).toBeUndefined();
+  });
+
+  test("el tipo deducido es válido para el nodo", () => {
+    const inferred = inferOutputType(["a", "b"]);
+    expect(parse({ output: inferred })).toMatchObject({ output: "Array<String>" });
   });
 
   test("sin tipo escrito el contrato decide; sin contrato, Object", () => {

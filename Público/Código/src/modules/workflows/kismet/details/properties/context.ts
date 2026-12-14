@@ -20,6 +20,8 @@ export type PropertyContext = {
   stringifyYaml: (value: unknown) => string;
   /** Se desactivan mientras el workflow se ejecuta. */
   lockable: Array<{ setDisabled(disabled: boolean): void }>;
+  /** Dato que dejó este nodo en la última ejecución, si la hubo (P268). */
+  lastData?: unknown;
 };
 
 /** Clave de memoria de una sección: `tipo:sección`, igual para todos los nodos del tipo. */

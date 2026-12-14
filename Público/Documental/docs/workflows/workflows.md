@@ -293,6 +293,26 @@ En el panel Details puedes editar ruta, operador y valor; el valor se convierte
 al tipo que toca (sí/no, números o texto) y acepta referencias
 `{{input.nombre}}`.
 
+### Tipo de la salida de una acción
+
+El pin **Resultado** de una acción (`tool`) toma su tipo del contrato que
+publica la API. Si la acción no lo publica, la salida es `Object`.
+
+Puedes fijar el tipo a mano con `output`:
+
+```yaml
+type: tool
+id: consulta
+tool: GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER
+output: Array<Object>
+```
+
+En el panel Details, la fila **Salida** guarda ese tipo. Si el nodo ya se ha
+ejecutado, aparece **Última salida** con el tipo deducido de la respuesta;
+el botón lo guarda sin escribirlo. Los tipos válidos son `String`, `Number`,
+`Boolean`, `Object`, `Array` y `Array<Tipo>`; otro valor da un error al
+guardar.
+
 ### Llamadas entre workflows
 
 En un nodo `call`, `workflow` es el identificador del flujo que se ejecuta y

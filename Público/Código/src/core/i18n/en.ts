@@ -472,6 +472,8 @@ export const en = {
   "wf.details.idTaken": "There is already a node with id “{id}” in this workflow.",
   "wf.details.yamlObject": "The node's YAML configuration must be an object.",
   "wf.details.paginateHelp": "Path of the list in the response; leave empty to not paginate.",
+  "wf.details.outputInfer": "Last output",
+  "wf.details.outputInferButton": "Save {type}",
   "wf.details.outputHelp": "Type of the Result pin: String, Number, Boolean, Object or Array<String>. Empty uses the action contract.",
   "wf.details.loopHelp": "Path of the list to loop over; leave empty to loop over the whole input.",
   "wf.details.section.general": "General",

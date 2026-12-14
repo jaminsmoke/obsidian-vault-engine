@@ -477,6 +477,8 @@ export const es: Record<MessageKey, string> = {
   "wf.details.idTaken": "Ya hay un nodo con el id «{id}» en este workflow.",
   "wf.details.yamlObject": "La configuración YAML del nodo debe ser un objeto.",
   "wf.details.paginateHelp": "Ruta de la lista en la respuesta; vacía para no paginar.",
+  "wf.details.outputInfer": "Última salida",
+  "wf.details.outputInferButton": "Guardar {type}",
   "wf.details.outputHelp": "Tipo del pin Resultado: String, Number, Boolean, Object o Array<String>. Vacío usa el contrato de la acción.",
   "wf.details.loopHelp": "Ruta de la lista que se recorre; vacía para recorrer la entrada entera.",
   "wf.details.section.general": "General",
