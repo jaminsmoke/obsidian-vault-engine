@@ -4,6 +4,10 @@ Cuerpo publicado en cada release de GitHub.
 
 ## Sin publicar
 
+## 0.8.106
+
+- **Nodos propios por proveedor (P272).** Un proveedor declara sus nodos con lectura, pines, ejecución y campos. El núcleo tiene un solo tipo genérico que delega en el registro, así que un proveedor nuevo no toca la lectura, los pines ni el motor. La tarjeta usa el icono y el nombre del proveedor, y Details pinta los campos que este declara.
+
 ## 0.8.105
 
 - **Carpeta real del proyecto (P273).** El Project Vault deja de colgar de una raíz sintética: el protocolo guarda `root` y las zonas viven en una carpeta de verdad. El explorador usa el colapso nativo y el archivo sigue en la raíz del vault.
