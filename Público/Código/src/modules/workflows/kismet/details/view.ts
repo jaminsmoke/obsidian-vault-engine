@@ -15,7 +15,7 @@ import { stateTrace, traceRows } from "./trace";
 import { detailInfo, detailNote } from "./ui/row";
 import { sectionMemory } from "./ui/state";
 import { renderWorkflowView, type WorkflowView } from "./workflow-view";
-import { writeWorkflowId, writeWorkflowNode, writeWorkflowVariables } from "./write";
+import { writeWorkflowId, writeWorkflowNode, writeWorkflowSubscriptions, writeWorkflowVariables } from "./write";
 import { workflowId } from "../nodes/outputs";
 
 /** Id de la vista Obsidian del panel Details (P247). */
@@ -179,6 +179,7 @@ export class WorkflowDetailsView extends ItemView {
         },
         setWorkflowId: (workflow) => this.saveWorkflowId(path, draft, workflow),
         setVariables: (variables) => this.saveVariables(path, variables),
+        setSubscriptions: (subscriptions) => this.saveSubscriptions(path, subscriptions),
         onRun: (event) => this.live?.runEvent(event),
         hasRun: this.hasRun(path),
       });
@@ -234,6 +235,25 @@ export class WorkflowDetailsView extends ItemView {
     else {
       if (opened) throw new Error(t("wf.editor.loading"));
       await writeWorkflowVariables(this.app, path, variables, ensureIdle);
+    }
+    if (path === this.path && !this.syncLive(true)) await this.loadGraph(path);
+  }
+
+  /**
+   * Suscripciones del workflow (P266): en el editor abierto (un paso de
+   * deshacer) o, con el editor cerrado, reescribiendo `subscriptions`.
+   */
+  private async saveSubscriptions(path: string, subscriptions: readonly unknown[]): Promise<void> {
+    const ensureIdle = () => {
+      if (this.plugin.workflows.isRunning(path)) throw new Error(t("wf.details.waitRun"));
+    };
+    ensureIdle();
+    const opened = this.plugin.workflowEditor(path);
+    const live = opened?.detailsSession();
+    if (live) live.setSubscriptions(subscriptions);
+    else {
+      if (opened) throw new Error(t("wf.editor.loading"));
+      await writeWorkflowSubscriptions(this.app, path, subscriptions, ensureIdle);
     }
     if (path === this.path && !this.syncLive(true)) await this.loadGraph(path);
   }

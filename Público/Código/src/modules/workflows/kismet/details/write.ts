@@ -1,5 +1,6 @@
 import { parseYaml, stringifyYaml, type App } from "obsidian";
 import { t } from "../../../../core/i18n";
+import { rewriteSubscriptionsInJson } from "../document/subscriptions-write";
 import { rewriteVariablesInJson } from "../document/variables-write";
 import { rewriteCardInJson, type Yaml } from "../document/rewrite";
 
@@ -39,6 +40,21 @@ export async function writeWorkflowId(
   await app.vault.process(file, (source) => {
     beforeWrite();
     return eventIds.reduce((json, id) => rewriteCardInJson(json, id, { workflow }, nativeYaml), source);
+  });
+}
+
+/**
+ * Suscripciones del workflow con el editor cerrado (P266): una escritura
+ * atómica del campo `subscriptions`, validando el grafo resultante.
+ */
+export async function writeWorkflowSubscriptions(
+  app: App, path: string, subscriptions: readonly unknown[], beforeWrite: () => void,
+): Promise<void> {
+  const file = app.vault.getFileByPath(path);
+  if (!file) throw new Error(t("wfe.workflowFileNotFound"));
+  await app.vault.process(file, (source) => {
+    beforeWrite();
+    return rewriteSubscriptionsInJson(source, subscriptions, nativeYaml.parse);
   });
 }
 

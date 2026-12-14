@@ -1,6 +1,6 @@
 import { isUnderLogical } from "../../vault-system";
 import { isWorkflowSourceExtension } from "../kismet/document/format";
-import { extractWorkflowEntries, type WorkflowEntry } from "./entries";
+import { extractDocumentEntries, type DocumentScan } from "./entries";
 import { WorkflowLookup } from "./lookup";
 import { isPathInside } from "../../../core/data/paths/inside";
 
@@ -15,7 +15,7 @@ export function isInLogicalRoots(path: string): boolean {
 }
 
 export class WorkflowRegistry<File extends Source> {
-  private readonly sources = new Map<string, { file: File; entries?: Promise<WorkflowEntry[]> }>();
+  private readonly sources = new Map<string, { file: File; entries?: Promise<DocumentScan> }>();
   private index?: Promise<WorkflowLookup>;
   private loaded = false;
 
@@ -57,16 +57,17 @@ export class WorkflowRegistry<File extends Source> {
   }
 
   private async rebuild(): Promise<WorkflowLookup> {
-    const entries: Promise<WorkflowEntry[]>[] = [];
+    const scans: Promise<DocumentScan>[] = [];
     for (const [path, source] of this.sources) {
       source.entries ??= this.vault.cachedRead(source.file)
-        .then((raw) => extractWorkflowEntries(path, raw, this.parseYaml))
+        .then((raw) => extractDocumentEntries(path, raw, this.parseYaml))
         .catch(() => {
           source.entries = undefined;
-          return [];
+          return { entries: [], subscriptions: [] };
         });
-      entries.push(source.entries);
+      scans.push(source.entries);
     }
-    return new WorkflowLookup((await Promise.all(entries)).flat());
+    const ready = await Promise.all(scans);
+    return new WorkflowLookup(ready.flatMap((scan) => scan.entries), ready.flatMap((scan) => scan.subscriptions));
   }
 }

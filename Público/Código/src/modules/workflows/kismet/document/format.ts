@@ -45,9 +45,18 @@ export function withWorkflowVariables(document: WorkflowDocument, variables: Rec
   return next;
 }
 
+/** Suscripciones del workflow en el documento (P266); vacías se quitan del archivo. */
+export function withWorkflowSubscriptions(document: WorkflowDocument, subscriptions: readonly unknown[]): WorkflowDocument {
+  const next: WorkflowDocument = { ...document };
+  if (subscriptions.length) next.subscriptions = [...subscriptions];
+  else delete next.subscriptions;
+  return next;
+}
+
 function usesDataFormat(data: WorkflowDocument): boolean {
-  // Cables de datos (P256) o variables declaradas en el documento (P257).
+  // Cables de datos (P256), variables (P257) o suscripciones (P266).
   if (isRecord(data.variables) && Object.keys(data.variables).length > 0) return true;
+  if (Array.isArray(data.subscriptions) && data.subscriptions.length > 0) return true;
   return (data.edges ?? []).some((edge) => isRecord(edge) && typeof edge.fromPin === "string" && typeof edge.toPin === "string");
 }
 

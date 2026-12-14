@@ -1,5 +1,6 @@
 import { t } from "../../../core/i18n";
-import type { WorkflowEntry } from "./entries";
+import type { SubscriptionEvent } from "../kismet/document/subscriptions";
+import type { SubscriptionEntry, WorkflowEntry } from "./entries";
 
 function add(index: Map<string, WorkflowEntry[]>, key: string, entry: WorkflowEntry): void {
   const matches = index.get(key);
@@ -14,8 +15,10 @@ function describeConflict(name: string, entries: readonly WorkflowEntry[]): stri
 export class WorkflowLookup {
   private readonly workflows = new Map<string, WorkflowEntry[]>();
   private readonly custom = new Map<string, WorkflowEntry[]>();
+  private readonly subscriptions: readonly SubscriptionEntry[];
 
-  constructor(entries: readonly WorkflowEntry[]) {
+  constructor(entries: readonly WorkflowEntry[], subscriptions: readonly SubscriptionEntry[] = []) {
+    this.subscriptions = [...subscriptions];
     for (const entry of entries) {
       add(this.workflows, entry.workflow, entry);
       if (entry.kind === "custom" && entry.name) add(this.custom, entry.name, entry);
@@ -48,6 +51,17 @@ export class WorkflowLookup {
       .flat()
       .filter((entry) => entry.kind === kind && ready(entry))
       .sort((a, b) => a.workflow.localeCompare(b.workflow) || a.event.localeCompare(b.event));
+  }
+
+  /** Suscripciones de un tipo de evento del Vault (P266), por archivo y posición. */
+  listSubscriptions(kind: SubscriptionEvent): SubscriptionEntry[] {
+    return this.subscriptions
+      .filter((entry) => entry.event === kind)
+      .sort((a, b) => a.path.localeCompare(b.path) || a.index - b.index);
+  }
+
+  listAllSubscriptions(): SubscriptionEntry[] {
+    return [...this.subscriptions].sort((a, b) => a.path.localeCompare(b.path) || a.index - b.index);
   }
 
   locateCustomEvent(name: string): WorkflowEntry {

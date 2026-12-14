@@ -6,6 +6,7 @@ import { workflowDataEn } from "./domains/workflow-data.en";
 import { workflowControlEn } from "./domains/workflow-control.en";
 import { workflowPinsEn } from "./domains/workflow-pins.en";
 import { workflowVaultEn } from "./domains/workflow-vault.en";
+import { workflowSubscriptionsEn } from "./domains/workflow-subscriptions.en";
 import { workflowComposioEn } from "./domains/workflow-composio.en";
 
 export const en = {
@@ -1041,6 +1042,7 @@ export const en = {
   ...workflowControlEn,
   ...workflowVaultEn,
   ...workflowComposioEn,
+  ...workflowSubscriptionsEn,
 } as const;
 
 export type MessageKey = keyof typeof en;

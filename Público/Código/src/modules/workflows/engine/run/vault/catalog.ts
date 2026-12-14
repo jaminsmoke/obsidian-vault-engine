@@ -4,6 +4,7 @@ import { t } from "../../../../../core/i18n";
 import {
   ALL_VAULT_TYPES, ALL_VAULT_ZONES, effectivePublicAccessForPath, type ProjectVaultSnapshot,
 } from "../../../../vault-system";
+import { markSelfWrite } from "../../triggers/self-writes";
 import { defaultZoneFolders, subvaultPath, type VaultBrowse } from "./model";
 
 /**
@@ -41,20 +42,28 @@ export function vaultBrowseFor(app: App, actorPath: string, snapshot: ProjectVau
     parseYaml: (source) => parseYaml(source) as unknown,
     stringifyYaml: (value) => stringifyYaml(value),
     mutate: {
-      create: (path, content) => app.vault.create(path, content).then(() => undefined),
+      // P266: cada escritura se marca para que no dispare su propia suscripción.
+      create: async (path, content) => {
+        markSelfWrite(path);
+        await app.vault.create(path, content);
+      },
       modify: async (path, content) => {
         const file = app.vault.getFileByPath(path);
         if (!file) throw new Error(t("wfe.vault.notFile", { path }));
+        markSelfWrite(path);
         await app.vault.modify(file, content);
       },
       rename: async (path, to) => {
         const file = app.vault.getFileByPath(path);
         if (!file) throw new Error(t("wfe.vault.notFile", { path }));
+        markSelfWrite(path);
+        markSelfWrite(to);
         await app.vault.rename(file, to);
       },
       trash: async (path) => {
         const file = app.vault.getFileByPath(path);
         if (!file) throw new Error(t("wfe.vault.notFile", { path }));
+        markSelfWrite(path);
         await app.fileManager.trashFile(file);
       },
     },

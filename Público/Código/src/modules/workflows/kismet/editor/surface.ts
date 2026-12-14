@@ -3,7 +3,7 @@ import { t } from "../../../../core/i18n";
 import { errorMessage } from "../../../../core/runtime/errors";
 import type { WorkflowHost } from "../../host";
 import { ConfirmMessageModal } from "../../../../ui/modals";
-import { withWorkflowVariables, type WorkflowDocument } from "../document/format";
+import { withWorkflowSubscriptions, withWorkflowVariables, type WorkflowDocument } from "../document/format";
 import type { WorkflowEdge } from "../document/graph";
 import type { WorkflowSnapshot } from "../../engine/snapshots";
 import type { WorkflowInputs } from "../../engine/run/inputs";
@@ -445,6 +445,13 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
       inspect(document, parse);
       commit(document, t("wf.editor.updated"));
     },
+    /** Suscripciones del workflow (P266) desde el panel Details, con un solo paso de deshacer. */
+    setSubscriptions(subscriptions: readonly unknown[]) {
+      ensureEditable();
+      const document = withWorkflowSubscriptions(log.value.document, subscriptions);
+      inspect(document, parse);
+      commit(document, t("wf.editor.updated"));
+    },
     /** «Ejecutar» del panel Details (P249): pide entradas si el evento las declara. */
     runEvent(id: string) { offerRun(id); },
     detailsState: () => ({ draft: log.value, selection: picked, pins: scene.pins(), wires: scene.wires(), busy: editingLocked() }),
@@ -467,5 +474,7 @@ export async function mountWorkflowSurface(host: HTMLElement, actions: Host, sig
 
 export type WorkflowSurface = Awaited<ReturnType<typeof mountWorkflowSurface>>;
 export type WorkflowDetailsSession = Pick<
-  WorkflowSurface, "detailsState" | "editNode" | "connect" | "disconnect" | "remove" | "clearSelection" | "runEvent" | "setWorkflowId" | "setVariables"
+  WorkflowSurface,
+  "detailsState" | "editNode" | "connect" | "disconnect" | "remove" | "clearSelection" | "runEvent"
+  | "setWorkflowId" | "setVariables" | "setSubscriptions"
 >;

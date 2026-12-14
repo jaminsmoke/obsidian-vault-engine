@@ -18,7 +18,14 @@ export function allowsFileOpen(notePath: string, target: string, settings: SafeM
 }
 
 /** Disparos automáticos que lanza el controlador (no la work page). */
-export type AutomaticTrigger = "file-open" | "file-modify" | "interval" | "schedule";
+export type AutomaticTrigger =
+  | "page-open" | "file-open" | "file-modify" | "file-create" | "file-delete" | "file-rename"
+  | "interval" | "schedule";
+
+/** Disparos que reaccionan a un archivo del Vault. */
+const FILE_TRIGGERS: readonly AutomaticTrigger[] = [
+  "page-open", "file-open", "file-modify", "file-create", "file-delete", "file-rename",
+];
 
 /**
  * ¿Puede este disparo automático ejecutar el workflow `target`?
@@ -28,10 +35,13 @@ export type AutomaticTrigger = "file-open" | "file-modify" | "interval" | "sched
  */
 export function allowsAutomaticTrigger(
   trigger: AutomaticTrigger, eventKind: EventKind, notePath: string | undefined, target: string,
-  settings: SafeModeSettings,
+  settings: SafeModeSettings, options?: { subscription?: boolean },
 ): boolean {
-  if (trigger !== eventKind) return false;
-  if (trigger === "file-open" || trigger === "file-modify") {
+  const subscription = options?.subscription === true;
+  // Una suscripción (P266) no depende del tipo de evento del grafo: elige su
+  // propio evento, que puede ser manual.
+  if (!subscription && trigger !== eventKind) return false;
+  if (FILE_TRIGGERS.includes(trigger)) {
     return Boolean(notePath) && allowsFileOpen(notePath ?? "", target, settings);
   }
   return isTrustedNotePath(target, settings);

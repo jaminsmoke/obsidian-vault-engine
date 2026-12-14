@@ -3,6 +3,7 @@ import { t } from "../../../../core/i18n";
 import { dataPins, isPureNode } from "../nodes/node-pins";
 import { parseWorkflowNode } from "../nodes/parse";
 import { parseWorkflowVariables, type WorkflowVariables } from "./variables";
+import { parseWorkflowSubscriptions, type WorkflowSubscriptions } from "./subscriptions";
 import type { WorkflowNode } from "../nodes/types";
 import { flowOutputs, isForEach, portForLabel, type WorkflowPort } from "../nodes/flow-ports";
 import { WORKFLOW_FENCE_BODY_RE } from "../../shared/fence";
@@ -23,6 +24,8 @@ export type WorkflowGraph = {
   data: WorkflowDataEdge[];
   /** Variables declaradas en el documento (P257); las `vars` de los eventos siguen en cada evento. */
   variables: WorkflowVariables;
+  /** Suscripciones del documento (P266): reacciones a eventos del Vault. */
+  subscriptions?: WorkflowSubscriptions;
 };
 
 /** La arista del documento es un cable de datos (lleva `fromPin` y `toPin`). */
@@ -97,6 +100,7 @@ function assertInsideLoop(node: WorkflowNode, parents: Map<string, WorkflowEdge>
 export function readWorkflowGraph(canvas: unknown, parseYaml: (source: string) => unknown): WorkflowGraph {
   if (!isRecord(canvas) || !Array.isArray(canvas.nodes)) throw new Error(t("wfe.canvasEmpty"));
   const variables = parseWorkflowVariables(canvas.variables);
+  const subscriptions = parseWorkflowSubscriptions(canvas.subscriptions);
   const nodes = new Map<string, WorkflowNode>();
   const byCard = new Map<string, WorkflowNode>();
   const outputNames = new Set<string>();
@@ -168,5 +172,5 @@ export function readWorkflowGraph(canvas: unknown, parseYaml: (source: string) =
       throw new Error(t("wfe.setValue", { id: node.id }));
     }
   }
-  return { nodes, outgoing, data, variables };
+  return { nodes, outgoing, data, variables, subscriptions };
 }

@@ -4,6 +4,7 @@ import type { Draft } from "../editor/scene/document";
 import type { WorkflowDetailsSession } from "../editor/surface";
 import { nodeLibrary } from "../nodes/library";
 import { renderGraphControls } from "./graph-controls";
+import { renderSubscriptions } from "./subscriptions-view";
 import { renderVariables } from "./variables-view";
 import { textControl } from "./ui/controls";
 import { el } from "./ui/dom";
@@ -26,6 +27,8 @@ export type WorkflowViewOptions = {
   setWorkflowId: (workflow: string) => Promise<void>;
   /** Guarda las variables del documento (P257); lanza con el mensaje. */
   setVariables: (variables: Record<string, unknown>) => Promise<void>;
+  /** Guarda las suscripciones del documento (P266); lanza con el mensaje. */
+  setSubscriptions: (subscriptions: unknown[]) => Promise<void>;
   /** Ejecuta el workflow desde ese evento (necesita el editor abierto). */
   onRun?: (event: string) => void;
   /** Hay resultado o error de la última ejecución: «Última ejecución» abierta. */
@@ -86,6 +89,9 @@ export function renderWorkflowView(parent: HTMLElement, options: WorkflowViewOpt
 
   // 2. Variables del workflow (P257): array `Nombre | Tipo | Predeterminado`.
   const variables = renderVariables(body, graph, memory, options.setVariables);
+
+  // 2b. Suscripciones del workflow (P266): eventos del Vault y migración.
+  renderSubscriptions(body, events, graph, memory, options.setSubscriptions);
 
   const jump = (cell: HTMLElement, id: string, text: string) => {
     const button = el(cell, "button", { cls: "ve-details-row-link", text, attr: { type: "button", title: text } });

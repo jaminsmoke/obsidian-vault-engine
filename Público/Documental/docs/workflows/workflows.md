@@ -210,6 +210,42 @@ workflow que ya tiene uno, lo copia. Los relojes se revisan cada 20 s
 y se paran al cerrar Obsidian; lo que tocaba con Obsidian cerrado no se
 recupera.
 
+### Suscripciones: reacciones a archivos y páginas
+
+El panel Details del workflow tiene una sección **Suscripciones**. Cada
+suscripción reacciona a un evento del Vault sobre una referencia y ejecuta el
+workflow o lanza un evento custom. Los eventos son `file-create`,
+`file-modify`, `file-delete`, `file-rename`, `file-open` y `page-open`.
+
+La referencia puede ser `file` (ruta exacta), `folder` (la carpeta y todo lo
+que cuelga de ella), `zone` (`Privado` o `Público`) o `match` (el mismo filtro
+de `file-open`: carpeta, glob o `tag:#etiqueta`). Se guardan dentro del propio
+`.workflow`:
+
+```json
+"subscriptions": [
+  {
+    "event": "file-modify",
+    "reference": { "kind": "folder", "value": "Notas" },
+    "action": { "kind": "run" }
+  }
+]
+```
+
+La acción `run` ejecuta el workflow; si el workflow tiene varios eventos,
+indica cuál con `"action": { "kind": "run", "event": "al-guardar" }`. La
+acción `custom` lanza un evento por nombre (`"action": { "kind": "custom", "name": "limpieza" }`).
+
+Los eventos `page-open`, `file-open` y `file-modify` del nodo Evento siguen
+funcionando igual. El panel Details ofrece **Migrar a suscripción** para
+pasarlos a este modelo cuando tú lo pidas; nada se migra solo.
+
+**Sin bucles.** Las ráfagas de cambios se agrupan con `3s` de espera y los
+cambios que escribe el propio workflow no vuelven a dispararlo durante unos
+segundos. Una suscripción tampoco se dispara a sí misma mientras está en
+curso. Con modo seguro, el archivo y el workflow deben estar en carpetas de
+confianza.
+
 En el selector de nodos cada subtipo aparece por su nombre
 (**Evento · Intervalo**, **Evento · Programado**…): buscar «programado» o
 `schedule` lo encuentra y lo crea ya configurado.

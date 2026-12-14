@@ -8,6 +8,7 @@ import { workflowControlEs } from "./domains/workflow-control.es";
 import { workflowPinsEs } from "./domains/workflow-pins.es";
 import { workflowVaultEs } from "./domains/workflow-vault.es";
 import { workflowComposioEs } from "./domains/workflow-composio.es";
+import { workflowSubscriptionsEs } from "./domains/workflow-subscriptions.es";
 
 /** Spanish UI copy (complete catalog). */
 export const es: Record<MessageKey, string> = {
@@ -1046,5 +1047,6 @@ export const es: Record<MessageKey, string> = {
   ...workflowControlEs,
   ...workflowVaultEs,
   ...workflowComposioEs,
+  ...workflowSubscriptionsEs,
 };
 /* eslint-enable max-lines -- fin del catálogo */

@@ -30,6 +30,8 @@ type RunOptions = {
   opening?: WorkpageOpening;
   /** Disparo automático: abrir o modificar nota (P155, P244), intervalo o programado (P244). */
   trigger?: AutomaticTrigger;
+  /** El disparo viene de una suscripción del workflow (P266). */
+  subscription?: boolean;
   /** Confirmación explícita de esta ejecución para tools de escritura (P118). */
   confirmWrite?: boolean;
 };
@@ -50,6 +52,7 @@ export class WorkflowController {
     plugin: this.plugin,
     lookup: () => this.workflowLookup(),
     run: (path, event, options) => this.run(path, event, options),
+    custom: (name, params) => this.triggerEvent(name, params),
   });
   private readonly host: ExecutionHost = {
     plugin: this.plugin,
@@ -102,6 +105,21 @@ export class WorkflowController {
 
   onFileModify(file: TFile): Promise<void> {
     return this.triggers.onFileModify(file);
+  }
+
+  /** Suscripciones `file-create` (P266). */
+  onFileCreate(file: TFile): Promise<void> {
+    return this.triggers.onFileCreate(file);
+  }
+
+  /** Suscripciones `file-delete` (P266). */
+  onFileDelete(path: string): Promise<void> {
+    return this.triggers.onFileDelete(path);
+  }
+
+  /** Suscripciones `file-rename` (P266). */
+  onFileRename(file: TFile, previousPath: string): Promise<void> {
+    return this.triggers.onFileRename(file, previousPath);
   }
 
   tick(now = new Date()): Promise<void> {
@@ -237,8 +255,9 @@ export class WorkflowController {
         || !allowsPageOpen(options.opening, path, this.plugin.settings))) {
         throw new Error(t("wfe.pageOpenDenied"));
       }
-      if (options.trigger
-        && !allowsAutomaticTrigger(options.trigger, event.event, options.origin, path, this.plugin.settings)) {
+      if (options.trigger && !allowsAutomaticTrigger(
+        options.trigger, event.event, options.origin, path, this.plugin.settings, { subscription: options.subscription },
+      )) {
         throw new Error(t(options.trigger === "file-open" ? "wfe.fileOpenDenied" : "wfe.triggerDenied"));
       }
       execution.stack = [{ key: `${path}#${eventId}`, name: event.workflow ?? path }];
