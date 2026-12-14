@@ -1,7 +1,7 @@
 import type { ComposioTool, JsonSchema, JsonSchemaProperty } from "../client";
 
 /** Sube cuando cambia la forma del fichero para invalidar copias antiguas. */
-export const TOOL_CACHE_SHAPE = 2;
+export const TOOL_CACHE_SHAPE = 3;
 
 function compactProperty(property: JsonSchemaProperty): JsonSchemaProperty {
   const compact: JsonSchemaProperty = {};
@@ -22,8 +22,8 @@ function compactSchema(schema?: JsonSchema): JsonSchema | undefined {
 }
 
 /**
- * Deja solo lo que usan la lista, el detalle y los formularios: el resto
- * (output_parameters, versiones, scopes…) era la mayor parte del fichero.
+ * Deja solo lo que usan la lista, el detalle, los formularios y los pines de
+ * salida (P268): el resto (versiones, scopes…) era la mayor parte del fichero.
  */
 export function compactTool(tool: ComposioTool): ComposioTool {
   return {
@@ -34,6 +34,7 @@ export function compactTool(tool: ComposioTool): ComposioTool {
       ? { slug: tool.toolkit.slug, name: tool.toolkit.name, logo: tool.toolkit.logo }
       : undefined,
     input_parameters: compactSchema(tool.input_parameters),
+    output_parameters: compactSchema(tool.output_parameters),
     tags: tool.tags,
     no_auth: tool.no_auth,
   };

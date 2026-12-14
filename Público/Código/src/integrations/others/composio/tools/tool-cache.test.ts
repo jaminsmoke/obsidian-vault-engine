@@ -46,7 +46,19 @@ describe("compactTool", () => {
 
     expect("title" in owner).toBe(false);
     expect("examples" in owner).toBe(false);
-    expect("output_parameters" in compact).toBe(false);
+  });
+
+  test("conserva output_parameters para tipar la salida (P268)", () => {
+    const compact = compactTool({
+      ...tool,
+      output_parameters: {
+        type: "object",
+        properties: { title: { type: "string", description: "Título", title: "Title" } },
+      },
+    } as ComposioTool);
+
+    expect(compact.output_parameters?.type).toBe("object");
+    expect(compact.output_parameters?.properties?.title).toEqual({ type: "string", description: "Título" });
   });
 
   test("mantiene identidad, toolkit y tags", () => {
@@ -65,6 +77,7 @@ describe("compactTool", () => {
     const compact = compactTool({ slug: "X", name: "X", description: "" });
 
     expect(compact.input_parameters).toBeUndefined();
-    expect(TOOL_CACHE_SHAPE).toBe(2);
+    expect(compact.output_parameters).toBeUndefined();
+    expect(TOOL_CACHE_SHAPE).toBe(3);
   });
 });

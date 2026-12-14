@@ -65,6 +65,19 @@ export function composioInputPins(schema: JsonSchema | undefined, promoted: read
   return pins;
 }
 
+/**
+ * Tipo del pin `result` de una acción (P268). Manda `paginate` (lista de
+ * objetos) y, si la API publica `output_parameters`, manda el contrato;
+ * sin contrato la salida sigue siendo `Object`, como en la fase 6.
+ */
+export function toolOutputType(paginate: boolean, contract?: JsonSchema): PinType {
+  if (paginate) return pinType("Array", "Object");
+  if (!contract) return pinType("Object");
+  const type = schemaPinType(contract);
+  // Un contrato de objeto sin más pistas deja `Object`: sus campos son de datos.
+  return type.name === "Any" ? pinType("Object") : type;
+}
+
 /** Parámetros opcionales que siguen en Details hasta que se promueven. */
 export function composioOptionalKeys(schema: JsonSchema | undefined): string[] {
   const required = new Set(schema?.required ?? []);

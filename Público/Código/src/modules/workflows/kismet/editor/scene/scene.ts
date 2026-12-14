@@ -69,7 +69,7 @@ function vaultHeader(node: VaultNode) {
   return { title: label || vaultOpTitle(node.op), detail: bypass, annotation: `${nodeFamilies.vault.label} · ${group}`, appearance: vaultGlyph(node) };
 }
 
-function describe(draft: Draft, catalog?: readonly Pick<ComposioTool, "slug" | "tags" | "input_parameters">[]) {
+function describe(draft: Draft, catalog?: readonly Pick<ComposioTool, "slug" | "tags" | "input_parameters" | "output_parameters">[]) {
   const pins: Pin[] = [];
   const wires: Wire[] = [];
   const flow = [...draft.graph.outgoing.values()].flat();
@@ -103,11 +103,10 @@ function describe(draft: Draft, catalog?: readonly Pick<ComposioTool, "slug" | "
     // Salidas de flujo por tipo (P260): `next`, `true`/`false`, `body`/`completed`, casos, pasos…
     for (const output of flowOutputs(node)) exec(id, output.port, output.label, "output", output.row, output.port);
     const upstream = incoming.get(id);
-    const toolSchema = node.type === "tool"
-      ? catalog?.find((tool) => tool.slug === node.tool)?.input_parameters
-      : undefined;
+    const tool = node.type === "tool" ? catalog?.find((item) => item.slug === node.tool) : undefined;
     for (const data of dataPins(node, {
-      variables, listInput: Boolean(upstream && listOutput(upstream)), listOutput: listOutput(id), toolSchema,
+      variables, listInput: Boolean(upstream && listOutput(upstream)), listOutput: listOutput(id),
+      toolSchema: tool?.input_parameters, toolOutputSchema: tool?.output_parameters,
     })) {
       pin({ node: id, key: data.key, label: data.label, direction: data.direction, spec: data.type, row: data.row,
         ...(data.port ? { port: data.port } : {}) });
@@ -176,7 +175,7 @@ export function createScene(renderer: Renderer) {
   const linkId = (wire: string) => id("wire:" + wire);
 
   return {
-    sync(draft: Draft, catalog?: readonly Pick<ComposioTool, "slug" | "tags" | "input_parameters">[]) {
+    sync(draft: Draft, catalog?: readonly Pick<ComposioTool, "slug" | "tags" | "input_parameters" | "output_parameters">[]) {
       const current = describe(draft, catalog);
       const nextNodes = new Map([...draft.cards.keys()].map((key) => [nodeId(key), key]));
       const nextWires = new Map(current.wires.map((wire) => [linkId(wire.key), wire]));

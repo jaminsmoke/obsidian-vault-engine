@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { setLocaleOverride } from "../../../../../../core/i18n";
 import type { JsonSchema } from "../../../../../../integrations/others/composio/client";
 import {
-  assertAccountAlias, composioInputPins, composioOptionalKeys, isPlainSecret, resolveComposioAccount, schemaPinType, staleArgKeys,
+  assertAccountAlias, composioInputPins, composioOptionalKeys, isPlainSecret, resolveComposioAccount, schemaPinType, staleArgKeys, toolOutputType,
 } from "./composio-pins";
 
 const schema: JsonSchema = {
@@ -29,6 +29,16 @@ describe("pines dinámicos de Composio (P264)", () => {
     expect(schemaPinType({ type: "boolean" }).name).toBe("Boolean");
     expect(schemaPinType({ type: "object" }).name).toBe("Object");
     expect(schemaPinType(undefined).name).toBe("Any");
+  });
+
+  test("el contrato de salida tipa el pin result (P268)", () => {
+    expect(toolOutputType(false, undefined)).toEqual({ name: "Object" });
+    expect(toolOutputType(true, undefined)).toEqual({ name: "Array", element: "Object" });
+    expect(toolOutputType(false, { type: "string" })).toEqual({ name: "String" });
+    expect(toolOutputType(false, { type: "array", items: { type: "string" } })).toEqual({ name: "Array", element: "String" });
+    // Un objeto no llega a `Any`: sin más pistas, la salida es `Object`.
+    expect(toolOutputType(false, { type: "object", properties: { a: { type: "string" } } })).toEqual({ name: "Object" });
+    expect(toolOutputType(false, {})).toEqual({ name: "Object" });
   });
 
   test("un cable no hace falta para conservar args viejos si el esquema cambió", () => {

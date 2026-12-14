@@ -59,6 +59,8 @@ export interface JsonSchema {
   type?: string;
   properties?: Record<string, JsonSchemaProperty>;
   required?: string[];
+  /** Solo en un esquema de salida: tipo de los elementos de una lista. */
+  items?: unknown;
 }
 
 export interface ComposioTool {
@@ -67,6 +69,8 @@ export interface ComposioTool {
   description: string;
   toolkit?: { slug: string; name: string; logo?: string };
   input_parameters?: JsonSchema;
+  /** Contrato de salida que publica la API (P268); los pines salen de él. */
+  output_parameters?: JsonSchema;
   tags?: string[];
   no_auth?: boolean;
 }
